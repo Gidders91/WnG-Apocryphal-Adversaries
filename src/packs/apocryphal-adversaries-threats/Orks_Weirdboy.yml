@@ -300,6 +300,7 @@ items:
     img: modules/wng-core/assets/factions/orks.svg
     system:
       description: <p>Replace with the Ork's clan keyword (Bad Moons, Blood Axes, Deathskulls, Evil Sunz, Freebooterz, Goffs, Snakebites&hellip;).</p>
+      group: CLAN
     effects: []
     folder: null
     sort: 0
@@ -429,7 +430,29 @@ items:
       requirements: ""
       description: <p>When the Threat makes a ranged attack at an enemy within Short range, add bonus dice equal to the weapon's Salvo rating to the attack.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 1Fx0RdOTAXFYM6oj
+        name: Dakka! Dakka! Dakka!
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Dakka! Dakka! Dakka!
+              trigger: dialog
+              script: "[Script.DakkaDakkaDak00m]"
+              options:
+                hideScript: "[Script.NotRanged0000000]"
+                activateScript: "[Script.DakkaDakkaDak00a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DakkaDakkaDakka
+        _key: "!actors.items.effects!Y7l8qGVEYFOGIe8l.IPkdmazNNZc4Be7G.1Fx0RdOTAXFYM6oj"
     folder: null
     sort: 0
     ownership:
@@ -446,7 +469,28 @@ items:
       requirements: ""
       description: <p>The Threat adds +1 to its Speed when it takes the Charge action. Further, if the Threat begins its turn Engaged, then it adds +2 damage to its melee attacks.</p>
       display: true
-    effects: []
+    effects:
+      - _id: AnVTf7APu0S9aE6P
+        name: "'Ere We Go"
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Began Turn Engaged
+              trigger: dialog
+              script: "[Script.EreWeGo00000000m]"
+              options:
+                hideScript: "[Script.NotMelee00000000]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: EreWeGo
+        _key: "!actors.items.effects!Y7l8qGVEYFOGIe8l.tJTZQS9o7hoawtFR.AnVTf7APu0S9aE6P"
     folder: null
     sort: 0
     ownership:
@@ -480,7 +524,29 @@ items:
       requirements: ""
       description: <p>When a WEIRDBOY attempts a Psychic Mastery test, they do not choose a Power Level. Rather, they gain one additional Wrath die for every five ORK Threats within 20m. WEIRDBOYs do not suffer Perils of the Warp, but instead suffer 1 Mortal Wound for each 1 rolled on a Wrath Die when using a Psychic Power.</p>
       display: true
-    effects: []
+    effects:
+      - _id: nP7opsYH9T6KQGiP
+        name: WAAAGH! Energy
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Waaagh! Energy
+              trigger: dialog
+              script: "[Script.WaaaghEnergy000m]"
+              options:
+                hideScript: "[Script.NotPsychic000000]"
+                activateScript: "[Script.IsPsychic0000000]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: WaaaghEnergy
+        _key: "!actors.items.effects!Y7l8qGVEYFOGIe8l.OdcmRtajvt7dXaEe.nP7opsYH9T6KQGiP"
     folder: null
     sort: 0
     ownership:
@@ -519,9 +585,34 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
-    effects: []
+        dn: 3
+        type: resolve
+        self: true
+        specification: ""
+    effects:
+      - _id: B3tWLD1evXFQvuUm
+        name: Pinned
+        img: systems/wrath-and-glory/assets/icons/conditions/pinned.svg
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            selfOnly: true
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("pinned");
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DontWannaBeHere
+        _key: "!actors.items.effects!Y7l8qGVEYFOGIe8l.RVoxDF8r4gG3bdOa.B3tWLD1evXFQvuUm"
     folder: null
     sort: 0
     ownership:
@@ -810,7 +901,35 @@ items:
         dn: 3
         type: attribute
         specification: toughness
-    effects: []
+    effects:
+      - _id: L5Ii9Ewj7HTjaq4R
+        name: ‘Eadbanger
+        img: modules/wng-core/assets/icons/powers/power.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            avoidTest:
+              value: custom
+              opposed: false
+              prevention: true
+              reversed: false
+              dn: "3"
+              type: attribute
+              specification: toughness
+          scriptData:
+            - label: Head Explodes
+              trigger: immediate
+              script: "[Script.Eadbanger000000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Eadbanger
+        _key: "!actors.items.effects!Y7l8qGVEYFOGIe8l.PH24yTU1dDsDTE2q.L5Ii9Ewj7HTjaq4R"
     folder: null
     sort: 0
     ownership:
@@ -901,6 +1020,11 @@ items:
         base: 0
         bonus: 0
         rank: none
+        enabled: true
+        otherDamage:
+          mortal: 1d3
+          wounds: "0"
+          shock: "0"
       ed:
         base: 0
         bonus: 0
@@ -1005,7 +1129,34 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: IlyVq4kcjlACh3WG
+        name: Fists of Gork
+        img: modules/wng-core/assets/icons/powers/power.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+          scriptData: []
+          changes:
+            - key: system.attributes.strength.bonus
+              type: add
+              value: 4
+              phase: initial
+              priority: null
+            - key: system.skills.weaponSkill.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: FistsOfGork
+        _key: "!actors.items.effects!Y7l8qGVEYFOGIe8l.Ynw8ncOHpbv6lhEv.IlyVq4kcjlACh3WG"
     folder: null
     sort: 0
     ownership:
@@ -1067,7 +1218,32 @@ items:
         dn: 3
         type: resolve
         specification: ""
-    effects: []
+    effects:
+      - _id: QJwjCKRVxNEbLRaZ
+        name: Roar of Mork
+        img: modules/wng-core/assets/icons/powers/power.webp
+        type: base
+        system:
+          transferData:
+            type: area
+            documentType: Actor
+            area:
+              radius: "18"
+            filter: return this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Roar of Mork
+              trigger: dialog
+              script: "[Script.RoarOfMorkRes00m]"
+              options:
+                hideScript: "[Script.NotResolve000000]"
+                activateScript: "[Script.IsResolve0000000]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: RoarOfMorkResolve
+        _key: "!actors.items.effects!Y7l8qGVEYFOGIe8l.2iJ7iM0ztNLn85gO.QJwjCKRVxNEbLRaZ"
     folder: null
     sort: 0
     ownership:
@@ -1134,7 +1310,33 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 2RVTZrwLaTcb5cuE
+        name: Warpath
+        img: modules/wng-core/assets/icons/powers/power.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+          scriptData:
+            - label: Warpath
+              trigger: dialog
+              script: "[Script.Warpath00000000m]"
+              options:
+                hideScript: "[Script.NotMelee00000000]"
+                activateScript: "[Script.IsMelee000000000]"
+            - label: Ends on the Caster's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Warpath
+        _key: "!actors.items.effects!Y7l8qGVEYFOGIe8l.EjQ2Q62hHSg0c4EI.2RVTZrwLaTcb5cuE"
     folder: null
     sort: 0
     ownership:

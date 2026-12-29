@@ -498,8 +498,6 @@ items:
         - name: rending
           rating: 2
         - name: reaping
-          custom: true
-          display: Reaping
       upgrades: []
     effects: []
     folder: null
@@ -546,8 +544,7 @@ items:
       salvo: 0
       traits:
         - name: mortal
-          custom: true
-          display: Mortal (d3)
+          rating: 1d3
       upgrades: []
     effects: []
     folder: null
@@ -907,7 +904,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: HIYl1aNSaBViRtOm
+        name: Mortal Wounds
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDeterminat]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds
+        _key: "!actors.items.effects!EByqX75faKtrZHXJ.wXb72Yxs3OICLNP1.HIYl1aNSaBViRtOm"
     folder: null
     sort: 0
     ownership:

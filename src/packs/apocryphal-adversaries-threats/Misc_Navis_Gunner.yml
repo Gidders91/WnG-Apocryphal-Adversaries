@@ -371,8 +371,6 @@ items:
         - name: rapidFire
           rating: 2
         - name: reliable
-          custom: true
-          display: Reliable
       upgrades: []
     effects: []
     folder: null
@@ -565,7 +563,30 @@ items:
       requirements: ""
       description: <p>This Threat reduces the AP of incoming attacks by one step (e.g. from AP -1 to AP 0).</p>
       display: true
-    effects: []
+    effects:
+      - _id: JgCHpcbVP1tb1rx9
+        name: Void Armour
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Void Armour
+              trigger: dialog
+              script: "[Script.VoidArmour00000m]"
+              options:
+                hideScript: "[Script.VoidArmour00000h]"
+                activateScript: "[Script.VoidArmour00000a]"
+                targeter: true
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: VoidArmour
+        _key: "!actors.items.effects!uiBcWeWSR4ImiS05.pUlkDpFZT7cyqpqn.JgCHpcbVP1tb1rx9"
     folder: null
     sort: 0
     ownership:

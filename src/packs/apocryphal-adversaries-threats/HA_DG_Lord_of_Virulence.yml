@@ -422,10 +422,57 @@ items:
         - name: heavy
           rating: 6
         - name: inflict
-          custom: true
-          display: Inflict (Poisoned 4)
+          rating: Poisoned 4
       upgrades: []
-    effects: []
+    effects:
+      - _id: navdXTnYYJwg1RGI
+        name: Poisoned [4]
+        img: systems/wrath-and-glory/assets/icons/conditions/poisoned.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("poisoned", {"wrath-and-glory": {value: 4}});
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+          world:
+            autoInflict:
+              id: poisoned
+              value: 4
+        _key: "!actors.items.effects!igwFb2an5TVuPill.ecIOthnDtERf27uc.navdXTnYYJwg1RGI"
+      - _id: ctmFeGCQdJFbdj46
+        name: On Fire
+        img: systems/wrath-and-glory/assets/icons/conditions/onfire.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("onfire");
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Flamer
+        _key: "!actors.items.effects!igwFb2an5TVuPill.ecIOthnDtERf27uc.ctmFeGCQdJFbdj46"
     folder: null
     sort: 0
     ownership:
@@ -471,12 +518,37 @@ items:
       traits:
         - name: brutal
         - name: inflict
-          custom: true
-          display: Inflict (Poisoned 5)
+          rating: Poisoned 5
         - name: unwieldy
           rating: 2
       upgrades: []
-    effects: []
+    effects:
+      - _id: lmKxu7mE12YFZxn7
+        name: Poisoned [5]
+        img: systems/wrath-and-glory/assets/icons/conditions/poisoned.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("poisoned", {"wrath-and-glory": {value: 5}});
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+          world:
+            autoInflict:
+              id: poisoned
+              value: 5
+        _key: "!actors.items.effects!igwFb2an5TVuPill.TAEKOcOAIYchhzVe.lmKxu7mE12YFZxn7"
     folder: null
     sort: 0
     ownership:
@@ -523,10 +595,35 @@ items:
         - name: blast
           rating: 6
         - name: inflict
-          custom: true
-          display: Inflict (Poisoned 4)
+          rating: Poisoned 4
       upgrades: []
-    effects: []
+    effects:
+      - _id: 1nl4vYFSb4MPUORs
+        name: Poisoned [4]
+        img: systems/wrath-and-glory/assets/icons/conditions/poisoned.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("poisoned", {"wrath-and-glory": {value: 4}});
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+          world:
+            autoInflict:
+              id: poisoned
+              value: 4
+        _key: "!actors.items.effects!igwFb2an5TVuPill.Kre17qucdicvh4IU.1nl4vYFSb4MPUORs"
     folder: null
     sort: 0
     ownership:
@@ -842,7 +939,29 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: X3c9wDCVWr3kDWwU
+        name: Ignore Shock
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ignore Shock
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetIgnoreShock
+        _key: "!actors.items.effects!igwFb2an5TVuPill.09l1B2eQ5gv34cqG.X3c9wDCVWr3kDWwU"
     folder: null
     sort: 0
     ownership:

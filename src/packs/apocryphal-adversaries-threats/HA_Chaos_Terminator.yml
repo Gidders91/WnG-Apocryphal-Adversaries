@@ -739,8 +739,6 @@ items:
       salvo: 0
       traits:
         - name: paired
-          custom: true
-          display: Paired
         - name: tearing
       upgrades: []
     effects: []
@@ -951,7 +949,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 0PMkOn9ru3SKCHpV
+        name: Mortal Wounds
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDeterminat]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds
+        _key: "!actors.items.effects!TdIIxw7XOn5NVVW3.EAZcLDy1fLX4tpig.0PMkOn9ru3SKCHpV"
     folder: null
     sort: 0
     ownership:

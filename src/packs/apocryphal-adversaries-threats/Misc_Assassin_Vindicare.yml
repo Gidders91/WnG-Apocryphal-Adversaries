@@ -370,8 +370,6 @@ items:
         - name: sniper
           rating: 3
         - name: reliable
-          custom: true
-          display: Reliable
       upgrades: []
     effects: []
     folder: null
@@ -419,8 +417,6 @@ items:
       traits:
         - name: pistol
         - name: reliable
-          custom: true
-          display: Reliable
       upgrades: []
     effects: []
     folder: null
@@ -515,8 +511,6 @@ items:
         - name: blast
           rating: 10
         - name: gas
-          custom: true
-          display: Gas
       upgrades: []
     effects: []
     folder: null
@@ -552,7 +546,29 @@ items:
       requirements: ""
       description: <p>When the Threat Aims and makes a called shot, double the number of ED gained.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 3nazExwFAFspq6qj
+        name: Deadshot
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Called Shot while Aiming
+              trigger: dialog
+              script: "[Script.ime58RCjvZ2u1LNH]"
+              options:
+                hideScript: "[Script.QD4ZJ2Sd9iITaEib]"
+                activateScript: "[Script.ff5frSeyo5vLemR4]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Deadshot
+        _key: "!actors.items.effects!4cVox7O86alom55N.8I7xm34w4gzzths7.3nazExwFAFspq6qj"
     folder: null
     sort: 0
     ownership:
@@ -569,7 +585,35 @@ items:
       requirements: ""
       description: <p>When in shadows or cover, this Threat gains +2d on Stealth tests and +2 Defence.</p>
       display: true
-    effects: []
+    effects:
+      - _id: attmkPgQn6DsRo4Y
+        name: Stealth Suit
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Target in Shadows or Cover
+              trigger: dialog
+              script: "[Script.StealthSuit0000m]"
+              options:
+                hideScript: "[Script.NotAttack0000000]"
+                targeter: true
+            - label: Stealth Suit
+              trigger: dialog
+              script: "[Script.StealthSuit0001m]"
+              options:
+                hideScript: "[Script.StealthSuit0001h]"
+                activateScript: "[Script.StealthSuit0001a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: StealthSuit
+        _key: "!actors.items.effects!4cVox7O86alom55N.UIDQVcPqaHarZETh.attmkPgQn6DsRo4Y"
     folder: null
     sort: 0
     ownership:
@@ -603,7 +647,29 @@ items:
       requirements: ""
       description: <p>The Threat ignores darkness and fog, and targets receive no benefit from Cover.</p>
       display: true
-    effects: []
+    effects:
+      - _id: MDXH95sm3B0QFISS
+        name: Spy Mask
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ignore Cover
+              trigger: dialog
+              script: "[Script.SpyMask00000000m]"
+              options:
+                hideScript: "[Script.SpyMask00000000h]"
+                activateScript: "[Script.SpyMask00000000a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SpyMask
+        _key: "!actors.items.effects!4cVox7O86alom55N.yKNPcL6SNruQHKs6.MDXH95sm3B0QFISS"
     folder: null
     sort: 0
     ownership:
@@ -685,7 +751,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: T6maJzTlot4GqEHh
+        name: Mortal Wounds
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDeterminat]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds
+        _key: "!actors.items.effects!4cVox7O86alom55N.B4PwzmCt9ektVXEK.T6maJzTlot4GqEHh"
     folder: null
     sort: 0
     ownership:

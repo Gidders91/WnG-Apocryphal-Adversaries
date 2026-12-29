@@ -10,7 +10,29 @@ system:
   requirements: ""
   description: <p>(GREATER DAEMON / DAEMON PRINCE only.) At the start of the second, and each subsequent, round of combat, add +1 to the Adversary’s Strength and to the Damage rating of its melee attacks.</p>
   display: true
-effects: []
+effects:
+  - _id: OBtXEc0dgwMpo6bU
+    name: "Adversary Trait: Savage Hedonist"
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Savage Hedonist (+1 Strength and Damage a Round)
+          trigger: dialog
+          script: "[Script.SavageHedonis00m]"
+          options:
+            hideScript: "[Script.SavageHedonis00h]"
+            activateScript: "[Script.SavageHedonis00a]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: SavageHedonist
+    _key: "!items.effects!fTcPZWJUKOidZAaX.OBtXEc0dgwMpo6bU"
 ownership:
   default: 0
 flags: {}

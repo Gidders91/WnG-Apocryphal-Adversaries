@@ -459,8 +459,6 @@ items:
       traits:
         - name: parry
         - name: reaping
-          custom: true
-          display: Reaping
       upgrades: []
     effects: []
     folder: null
@@ -575,7 +573,27 @@ items:
       requirements: ""
       description: <p>This Threat is immune to the Fear, Terror, Pinned, and Staggered conditions.</p>
       display: true
-    effects: []
+    effects:
+      - _id: UXjIS3hMJkMMBN5X
+        name: Monstrous Creature
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Condition Immunity
+              trigger: updateDocument
+              script: "[Script.MonstrousTerr00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MonstrousTerror
+        _key: "!actors.items.effects!c7Au1aFUUaBRYgbk.lHu9JCh2R61WoxOh.UXjIS3hMJkMMBN5X"
     folder: null
     sort: 0
     ownership:
@@ -609,7 +627,37 @@ items:
       requirements: ""
       description: <p>Enemies within 6m of Be’Lakor reduce their Resolve and Conviction by 1, to a minimum of 1.</p>
       display: true
-    effects: []
+    effects:
+      - _id: hnFcVFNw6ywRB5cB
+        name: Lord of Torment
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "6"
+            filter: return this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData: []
+          changes:
+            - key: system.combat.resolve.bonus
+              type: add
+              value: -1
+              phase: initial
+              priority: null
+            - key: system.combat.conviction.bonus
+              type: add
+              value: -1
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: LordOfTorment
+        _key: "!actors.items.effects!c7Au1aFUUaBRYgbk.cnwHLWaJ1HSVXve4.hnFcVFNw6ywRB5cB"
     folder: null
     sort: 0
     ownership:
@@ -648,8 +696,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        self: false
+        dn: 5
+        type: resolve
+        specification: terror
     effects: []
     folder: null
     sort: 0
@@ -732,7 +782,49 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: uHVeYrpQhw0gyEum
+        name: Mortal Wounds
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDeterminat]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds
+        _key: "!actors.items.effects!c7Au1aFUUaBRYgbk.wnSRBQg6xagSqkLl.uHVeYrpQhw0gyEum"
+      - _id: Lj8TtviXY8LTA1P1
+        name: Ignore Shock
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ignore Shock
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetIgnoreShock
+        _key: "!actors.items.effects!c7Au1aFUUaBRYgbk.wnSRBQg6xagSqkLl.Lj8TtviXY8LTA1P1"
     folder: null
     sort: 0
     ownership:

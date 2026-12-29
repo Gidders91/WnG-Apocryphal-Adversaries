@@ -39,10 +39,35 @@ system:
   traits:
     - name: parry
     - name: inflict
-      custom: true
-      display: Inflict (Hindered 3)
+      rating: Hindered 3
   upgrades: []
-effects: []
+effects:
+  - _id: 1KEN0J379M13GGyf
+    name: Hindered [3]
+    img: systems/wrath-and-glory/assets/icons/conditions/hindered.svg
+    type: base
+    system:
+      transferData:
+        type: damage
+        documentType: Actor
+      scriptData:
+        - label: Add Condition
+          trigger: immediate
+          script: |-
+            await this.actor.addCondition("hindered", {"wrath-and-glory": {value: 3}});
+            return false;
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: Inflict
+      world:
+        autoInflict:
+          id: hindered
+          value: 3
+    _key: "!items.effects!kMT5m5LcrspMiI0J.1KEN0J379M13GGyf"
 ownership:
   default: 0
 flags: {}

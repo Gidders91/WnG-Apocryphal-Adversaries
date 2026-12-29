@@ -569,12 +569,37 @@ items:
       traits:
         - name: agonising
         - name: inflict
-          custom: true
-          display: Inflict (Poisoned 4)
+          rating: Poisoned 4
         - name: pistol
         - name: silent
       upgrades: []
-    effects: []
+    effects:
+      - _id: DZ0O0J2aRXoxaA0M
+        name: Poisoned [4]
+        img: systems/wrath-and-glory/assets/icons/conditions/poisoned.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("poisoned", {"wrath-and-glory": {value: 4}});
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+          world:
+            autoInflict:
+              id: poisoned
+              value: 4
+        _key: "!actors.items.effects!Mc63YxCGR0lyf50Z.zJISDvuYkisVXtBx.DZ0O0J2aRXoxaA0M"
     folder: null
     sort: 0
     ownership:
@@ -1054,8 +1079,6 @@ items:
         - name: brutal
         - name: force
         - name: nemesis
-          custom: true
-          display: Nemesis
         - name: unwieldy
           rating: 2
       upgrades: []
@@ -1093,7 +1116,38 @@ items:
       requirements: ""
       description: <p>IMPERIUM allies within 6m may use the Inquisitor’s Conviction and Resolve.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 8f5IQEjCELXT3eQn
+        name: Unlimited Authority
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "6"
+            filter: return !this.actor.hasKeyword("IMPERIUM") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Use the Leader's Resolve
+              trigger: dialog
+              script: "[Script.UseLeaderResolve]"
+              options:
+                hideScript: "[Script.HideLeaderResolv]"
+                activateScript: "[Script.UnlimitedAuth00a]"
+            - label: Use the Leader's Conviction
+              trigger: dialog
+              script: "[Script.UseLeaderConvict]"
+              options:
+                hideScript: "[Script.HideLeaderConvic]"
+                activateScript: "[Script.UnlimitedAuth01a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: UnlimitedAuthority
+        _key: "!actors.items.effects!Mc63YxCGR0lyf50Z.mi67YgshBEvmCwwU.8f5IQEjCELXT3eQn"
     folder: null
     sort: 0
     ownership:
@@ -1150,8 +1204,32 @@ items:
         shock: ""
       test:
         dn: null
-        type: ""
-    effects: []
+        type: attribute
+        self: true
+        specification: willpower
+    effects:
+      - _id: ZTi4NiaNTfizotVo
+        name: "Reaction: Iron Will"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Iron Will (1 Ruin)
+              trigger: dialog
+              script: "[Script.TierDice00000000]"
+              options:
+                hideScript: "[Script.IronWill0000000h]"
+                submissionScript: "[Script.SpendRuin0000000]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: IronWill
+        _key: "!actors.items.effects!Mc63YxCGR0lyf50Z.dYBCkf8KDQR1HNEU.ZTi4NiaNTfizotVo"
     folder: null
     sort: 0
     ownership:
@@ -1192,7 +1270,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: aMAkvSnOgPWjdUUW
+        name: Mortal Wounds
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDeterminat]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds
+        _key: "!actors.items.effects!Mc63YxCGR0lyf50Z.e63BDBhNVZKVLDMd.aMAkvSnOgPWjdUUW"
     folder: null
     sort: 0
     ownership:

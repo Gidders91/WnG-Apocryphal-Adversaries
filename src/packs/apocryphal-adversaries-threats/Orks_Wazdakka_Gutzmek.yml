@@ -300,6 +300,7 @@ items:
     img: modules/wng-core/assets/factions/orks.svg
     system:
       description: <p>The fastest Ork clan, who believe red vehicles go faster and live for the Kult of Speed.</p>
+      group: CLAN
     effects: []
     folder: null
     sort: 0
@@ -504,8 +505,6 @@ items:
       salvo: 0
       traits:
         - name: barrage
-          custom: true
-          display: Barrage
         - name: blast
           rating: 4
         - name: mounted
@@ -529,7 +528,28 @@ items:
       requirements: ""
       description: <p>The Threat adds +1 to its Speed when it takes the Charge action. Further, if the Threat begins its turn Engaged, then it adds +2 damage to its melee attacks.</p>
       display: true
-    effects: []
+    effects:
+      - _id: ksFtz8LBLzJc7VQ9
+        name: "'Ere We Go"
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Began Turn Engaged
+              trigger: dialog
+              script: "[Script.EreWeGo00000000m]"
+              options:
+                hideScript: "[Script.NotMelee00000000]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: EreWeGo
+        _key: "!actors.items.effects!CjFP7FX3wzY3FyMs.unQh3lZWBB5hAVh3.ksFtz8LBLzJc7VQ9"
     folder: null
     sort: 0
     ownership:
@@ -563,7 +583,29 @@ items:
       requirements: ""
       description: <p>If Wazdakka is on his bike and moved in his last turn, he adds +2 to his Defence.</p>
       display: true
-    effects: []
+    effects:
+      - _id: dIRifES6gsiI4jYH
+        name: Cloud of Smoke
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Target Moved Last Turn
+              trigger: dialog
+              script: "[Script.CloudOfSmoke000m]"
+              options:
+                hideScript: "[Script.NotAttack0000000]"
+                targeter: true
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: CloudOfSmoke
+        _key: "!actors.items.effects!CjFP7FX3wzY3FyMs.07aMuRTYycK6xIEI.dIRifES6gsiI4jYH"
     folder: null
     sort: 0
     ownership:
@@ -580,7 +622,31 @@ items:
       requirements: ""
       description: <p>At the end of each turn in which Wazdakka travelled at Breakneck Speed, he gains 1 Ruin. He converts two additional dice to Wrath Dice when he is not travelling at Breakneck Speed, as he resents being forced to go slowly.</p>
       display: true
-    effects: []
+    effects:
+      - _id: xE2Sg0cmTtueQzs3
+        name: Da Need for Speed!
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Not Travelling at Breakneck Speed
+              trigger: dialog
+              script: "[Script.DaNeedForSpee00m]"
+              options: {}
+            - label: Travelled at Breakneck Speed
+              trigger: manual
+              script: "[Script.GainRuin00000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DaNeedForSpeed
+        _key: "!actors.items.effects!CjFP7FX3wzY3FyMs.qZ9ffGZpIocgz26n.xE2Sg0cmTtueQzs3"
     folder: null
     sort: 0
     ownership:
@@ -597,7 +663,29 @@ items:
       requirements: ""
       description: <p>When the Threat makes a ranged attack at an enemy within Short range, add bonus dice equal to the weapon's Salvo rating to the attack.</p>
       display: true
-    effects: []
+    effects:
+      - _id: OTiq7r9kCUCKupZh
+        name: Dakka! Dakka! Dakka!
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Dakka! Dakka! Dakka!
+              trigger: dialog
+              script: "[Script.DakkaDakkaDak00m]"
+              options:
+                hideScript: "[Script.NotRanged0000000]"
+                activateScript: "[Script.DakkaDakkaDak00a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DakkaDakkaDakka
+        _key: "!actors.items.effects!CjFP7FX3wzY3FyMs.5rXUQ6zedVyAdpWq.OTiq7r9kCUCKupZh"
     folder: null
     sort: 0
     ownership:
@@ -631,7 +719,29 @@ items:
       requirements: ""
       description: <p>Orks gain 1 Icon on all Resolve tests for every 10 Ork Threats present on the battlefield.</p>
       display: true
-    effects: []
+    effects:
+      - _id: yGSdBPIkgo6UiyAN
+        name: Mob Rule
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Bonus Icons for Resolve Tests
+              trigger: dialog
+              script: "[Script.h1WkW797i4p2I1fo]"
+              options:
+                hideScript: "[Script.sPGM5PQudnBtx7f3]"
+                activateScript: "[Script.RVndp78fwAn8MGAw]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MobRule
+        _key: "!actors.items.effects!CjFP7FX3wzY3FyMs.et33OfhNKhg00nEc.yGSdBPIkgo6UiyAN"
     folder: null
     sort: 0
     ownership:
@@ -648,7 +758,34 @@ items:
       requirements: ""
       description: <p>Wazdakka adds +2 to his Conviction and Resolve while mounted on his bike. This increases to +3 on any turn in which he travels at Breakneck Speed.</p>
       display: true
-    effects: []
+    effects:
+      - _id: qnqnVWa9K3d4fmi4
+        name: Speed Freek
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData: []
+          changes:
+            - key: system.combat.conviction.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+            - key: system.combat.resolve.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SpeedFreek
+        _key: "!actors.items.effects!CjFP7FX3wzY3FyMs.Hf6OeuU67aViM3pG.qnqnVWa9K3d4fmi4"
     folder: null
     sort: 0
     ownership:
@@ -665,7 +802,37 @@ items:
       requirements: ""
       description: <p>Allied EVIL SUNZ SPEED FREEKS within 6m of Wazdakka add +2 dice on all ranged attacks and Pilot tests.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 4TZqB5gZWYAKgrBU
+        name: Speedboss
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "6"
+            filter: return !this.actor.hasKeyword("SPEED FREEK") || !this.actor.sharesKeywordGroup(this.effect.sourceActor, "CLAN");
+          scriptData: []
+          changes:
+            - key: system.skills.ballisticSkill.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+            - key: system.skills.pilot.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Speedboss
+        _key: "!actors.items.effects!CjFP7FX3wzY3FyMs.DUW8iqVc2A6XGoma.4TZqB5gZWYAKgrBU"
     folder: null
     sort: 0
     ownership:
@@ -745,9 +912,31 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
-    effects: []
+        dn: 3
+        type: skill
+        self: true
+        specification: tech
+    effects:
+      - _id: SNdamosidj3Sl84Y
+        name: Mekaniak
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Item
+          scriptData:
+            - label: Mekaniak
+              trigger: rollTest
+              script: "[Script.Mekaniak0000000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Mekaniak
+        _key: "!actors.items.effects!CjFP7FX3wzY3FyMs.6fHagrsCdynL4QKk.SNdamosidj3Sl84Y"
     folder: null
     sort: 0
     ownership:
@@ -788,7 +977,29 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: t4Fl8waHAwYRgHWv
+        name: "Ruin: Crashin' Through"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Crashin' Through (1 Ruin)
+              trigger: dialog
+              script: "[Script.CrashinThroug00m]"
+              options:
+                hideScript: "[Script.NotMelee00000000]"
+                submissionScript: "[Script.SpendRuin0000000]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: CrashinThrough
+        _key: "!actors.items.effects!CjFP7FX3wzY3FyMs.sNWFSwAv4BBRY0kw.t4Fl8waHAwYRgHWv"
     folder: null
     sort: 0
     ownership:

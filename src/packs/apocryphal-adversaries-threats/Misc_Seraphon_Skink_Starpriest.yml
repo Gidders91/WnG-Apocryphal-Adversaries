@@ -473,7 +473,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>Select one SERAPHON mob, or up to 5 individual SERAPHON allies, within 12m, as a Ruin Action. Until the start of this Threat’s next turn, all those SERAPHON weapons gain the Fleshbane trait, or the Mortal (1) trait if they already have Fleshbane.</p>
       display: true
@@ -498,7 +498,31 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: Er218FQneKhUqpaf
+        name: "Ruin: Serpent Staff"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+          scriptData:
+            - label: Fleshbane or Mortal (1)
+              trigger: prepareOwnedItemBaseData
+              script: "[Script.SerpentStaff000m]"
+              options: {}
+            - label: Ends on the Starpriest's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SerpentStaff
+        _key: "!actors.items.effects!9a98NNwCbDgxQjeD.haUW2WOCewHzZ86R.Er218FQneKhUqpaf"
     folder: null
     sort: 0
     ownership:
@@ -539,7 +563,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 4KTr6R2utYZDZp3x
+        name: Mortal Wounds
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDeterminat]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds
+        _key: "!actors.items.effects!9a98NNwCbDgxQjeD.B56HM7jyusV4fkFW.4KTr6R2utYZDZp3x"
     folder: null
     sort: 0
     ownership:

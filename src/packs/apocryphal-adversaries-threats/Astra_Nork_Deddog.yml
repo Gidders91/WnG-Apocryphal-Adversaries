@@ -442,8 +442,6 @@ items:
       salvo: 0
       traits:
         - name: reliable
-          custom: true
-          display: Reliable
       upgrades: []
     effects: []
     folder: null
@@ -490,12 +488,37 @@ items:
       salvo: 0
       traits:
         - name: inflict
-          custom: true
-          display: Inflict (Staggered)
+          rating: Staggered
         - name: mortal
           rating: 1
       upgrades: []
-    effects: []
+    effects:
+      - _id: U8g8FzoEWKGi7dMu
+        name: Staggered
+        img: systems/wrath-and-glory/assets/icons/conditions/staggered.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("staggered");
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+          world:
+            autoInflict:
+              id: staggered
+              value: null
+        _key: "!actors.items.effects!3Ne0GdBoLfzopqzZ.4pughwIjDALe9L25.U8g8FzoEWKGi7dMu"
     folder: null
     sort: 0
     ownership:
@@ -559,7 +582,29 @@ items:
       requirements: ""
       description: <p>When this Threat charges, it adds +Tier bonus dice to the melee attack.</p>
       display: true
-    effects: []
+    effects:
+      - _id: ceF76sH9D6H9ZS8Y
+        name: Avalanche of Muscle
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Avalanche of Muscle
+              trigger: dialog
+              script: "[Script.TierDice00000000]"
+              options:
+                hideScript: "[Script.NotMelee00000000]"
+                activateScript: "[Script.AvalancheOfMu00a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AvalancheOfMuscle
+        _key: "!actors.items.effects!3Ne0GdBoLfzopqzZ.yDprY22KXZ8i7NFU.ceF76sH9D6H9ZS8Y"
     folder: null
     sort: 0
     ownership:

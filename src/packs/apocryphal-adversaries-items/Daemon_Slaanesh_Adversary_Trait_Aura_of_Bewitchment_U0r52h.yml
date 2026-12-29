@@ -10,7 +10,30 @@ system:
   requirements: ""
   description: <p>(GREATER DAEMON / DAEMON PRINCE only.) Any non-SLAANESH creature which begins its turn within 6m of this Adversary suffers the Hindered and Vulnerable conditions until the start of their next turn.</p>
   display: true
-effects: []
+effects:
+  - _id: 4zTPPOOy1q5371kF
+    name: "Adversary Trait: Aura of Bewitchment"
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "6"
+        filter: return this.actor.hasKeyword("SLAANESH")
+      scriptData:
+        - label: Hindered and Vulnerable
+          trigger: startTurn
+          script: "[Script.AuraOfBewitch00m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: AuraOfBewitchment
+    _key: "!items.effects!U0r52hJ6SUgSXg40.4zTPPOOy1q5371kF"
 ownership:
   default: 0
 flags: {}

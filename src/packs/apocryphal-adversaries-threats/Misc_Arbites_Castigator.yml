@@ -512,7 +512,33 @@ items:
         - name: blast
           rating: 6
       upgrades: []
-    effects: []
+    effects:
+      - _id: 6Jzy6p5kYQatIZh3
+        name: Blinded and Vulnerable [2]
+        img: systems/wrath-and-glory/assets/icons/conditions/blinded.svg
+        type: base
+        system:
+          transferData:
+            type: area
+            documentType: Actor
+            area:
+              radius: "6"
+              duration: instantaneous
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("blinded");
+                await this.actor.addCondition("vulnerable", {"wrath-and-glory": {value: 2}});
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: StunGrenade
+        _key: "!actors.items.effects!tKZsEIeImgvihbYD.p8RjykK8vUg3Yiaw.6Jzy6p5kYQatIZh3"
     folder: null
     sort: 0
     ownership:
@@ -563,7 +589,27 @@ items:
       requirements: ""
       description: <p>When this Threat makes a ranged attack at short range with a Shotgun or Shotpistol, each Exalted Icon shifted adds +2ED rather than +1.</p>
       display: true
-    effects: []
+    effects:
+      - _id: HgHlw9hDzZTezGkZ
+        name: Ruthless Efficiency
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ruthless Efficiency
+              trigger: preComputeDamage
+              script: "[Script.RuthlessEffic00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: RuthlessEfficiency
+        _key: "!actors.items.effects!tKZsEIeImgvihbYD.53Pd9wktzQdyDhP8.HgHlw9hDzZTezGkZ"
     folder: null
     sort: 0
     ownership:
@@ -602,8 +648,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        self: false
+        dn: 3
+        type: resolve
+        specification: fear
     effects: []
     folder: null
     sort: 0
@@ -645,7 +693,29 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 2GfktJcQua5rpfdh
+        name: "Ruin: Executioner Shell"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Executioner Shell (1 Ruin)
+              trigger: dialog
+              script: "[Script.ExecutionerSh00m]"
+              options:
+                hideScript: "[Script.ExecutionerSh00h]"
+                submissionScript: "[Script.SpendRuin0000000]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ExecutionerShell
+        _key: "!actors.items.effects!tKZsEIeImgvihbYD.xdSWGOcyAn5BZeGC.2GfktJcQua5rpfdh"
     folder: null
     sort: 0
     ownership:

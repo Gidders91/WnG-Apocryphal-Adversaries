@@ -394,11 +394,36 @@ items:
       traits:
         - name: assault
         - name: inflict
-          custom: true
-          display: Inflict (On Fire)
+          rating: On Fire
         - name: melta
       upgrades: []
-    effects: []
+    effects:
+      - _id: VyOjkR9JTGNULh2A
+        name: On Fire
+        img: systems/wrath-and-glory/assets/icons/conditions/onfire.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("onfire");
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+          world:
+            autoInflict:
+              id: onfire
+              value: null
+        _key: "!actors.items.effects!jXpXJW4ARyDXSK8U.MNrekasejQZsXMsH.VyOjkR9JTGNULh2A"
     folder: null
     sort: 0
     ownership:
@@ -446,7 +471,29 @@ items:
         - name: flamer
         - name: melta
       upgrades: []
-    effects: []
+    effects:
+      - _id: uK0Td05GE5IXdkq6
+        name: On Fire
+        img: systems/wrath-and-glory/assets/icons/conditions/onfire.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("onfire");
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Flamer
+        _key: "!actors.items.effects!jXpXJW4ARyDXSK8U.A4wpNf9ZyY8aSKRc.uK0Td05GE5IXdkq6"
     folder: null
     sort: 0
     ownership:
@@ -492,10 +539,35 @@ items:
       traits:
         - name: brutal
         - name: inflict
-          custom: true
-          display: Inflict (On Fire)
+          rating: On Fire
       upgrades: []
-    effects: []
+    effects:
+      - _id: CIFOMmpQOpVED35Q
+        name: On Fire
+        img: systems/wrath-and-glory/assets/icons/conditions/onfire.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("onfire");
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+          world:
+            autoInflict:
+              id: onfire
+              value: null
+        _key: "!actors.items.effects!jXpXJW4ARyDXSK8U.FS4FCNM3Os4HTQtP.CIFOMmpQOpVED35Q"
     folder: null
     sort: 0
     ownership:
@@ -787,7 +859,49 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: NuGF9elSJU8w0ccz
+        name: Mortal Wounds
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDeterminat]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds
+        _key: "!actors.items.effects!jXpXJW4ARyDXSK8U.XwIPI2fT84Ig4Abp.NuGF9elSJU8w0ccz"
+      - _id: hzhrcz2Pdm5xMSnY
+        name: Ignore Shock
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ignore Shock
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetIgnoreShock
+        _key: "!actors.items.effects!jXpXJW4ARyDXSK8U.XwIPI2fT84Ig4Abp.hzhrcz2Pdm5xMSnY"
     folder: null
     sort: 0
     ownership:

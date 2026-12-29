@@ -39,7 +39,29 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: rUJNMCFjcDGr4FXC
+    name: Poisoned [3]
+    img: systems/wrath-and-glory/assets/icons/conditions/poisoned.svg
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+      scriptData:
+        - label: Add Condition
+          trigger: immediate
+          script: |-
+            await this.actor.addCondition("poisoned", {"wrath-and-glory": {value: 3}});
+            return false;
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: NurglesRot
+    _key: "!items.effects!G1BYaabcQeSfLIYS.rUJNMCFjcDGr4FXC"
 ownership:
   default: 0
 flags: {}

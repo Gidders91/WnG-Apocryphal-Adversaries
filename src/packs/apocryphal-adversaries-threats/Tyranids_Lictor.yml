@@ -513,7 +513,29 @@ items:
       requirements: ""
       description: <p>This Threat reduces the Multi-Attack penalty by 2 DN, as though it had the Dual Wield Talent.</p>
       display: true
-    effects: []
+    effects:
+      - _id: NhmY6lhGUM7CY2Vp
+        name: Second Strike
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Multi-Attack
+              trigger: dialog
+              script: "[Script.MultiAttackLess2]"
+              options:
+                hideScript: "[Script.SecondStrike000h]"
+                activateScript: "[Script.SecondStrike000a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SecondStrike
+        _key: "!actors.items.effects!zBecA8HRAojp01nm.izxyLXxdwrpywVRU.NhmY6lhGUM7CY2Vp"
     folder: null
     sort: 0
     ownership:

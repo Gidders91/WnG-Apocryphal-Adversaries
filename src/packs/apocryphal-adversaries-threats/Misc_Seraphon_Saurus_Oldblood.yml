@@ -510,7 +510,54 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: hzZTPX1pV45smSVJ
+        name: Wrath of the Seraphon
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Wrath of the Seraphon
+              trigger: dialog
+              script: "[Script.WrathOfTheSer00m]"
+              options:
+                hideScript: "[Script.WrathOfTheSer00h]"
+                activateScript: "[Script.WrathOfTheSer00a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: WrathOfTheSeraphon
+        _key: "!actors.items.effects!FElSSSJBSjiCD6JP.0RY116ZTPSP7LUOZ.hzZTPX1pV45smSVJ"
+      - _id: LTSCDwxKefdUWtNN
+        name: Wrath of the Seraphon (Aura)
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "12"
+            filter: return !this.actor.hasKeyword("SAURUS")
+          scriptData:
+            - label: Oldblood Made an All-Out Attack
+              trigger: dialog
+              script: "[Script.WrathOfTheSer10m]"
+              options:
+                hideScript: "[Script.NotMelee00000000]"
+                activateScript: "[Script.WrathOfTheSer10a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: WrathOfTheSeraphon
+        _key: "!actors.items.effects!FElSSSJBSjiCD6JP.0RY116ZTPSP7LUOZ.LTSCDwxKefdUWtNN"
     folder: null
     sort: 0
     ownership:

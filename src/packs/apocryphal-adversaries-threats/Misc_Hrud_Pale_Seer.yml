@@ -381,9 +381,7 @@ items:
       traits:
         - name: brutal
         - name: force
-        - name: warpweapon
-          custom: true
-          display: Warp Weapon
+        - name: warpWeapons
       upgrades: []
     effects: []
     folder: null
@@ -419,7 +417,27 @@ items:
       requirements: ""
       description: <p>At the start of each of the Pale Seer’s turns, gain 1 Ruin.</p>
       display: true
-    effects: []
+    effects:
+      - _id: WCtV3Q555IQzSPwa
+        name: Architect of Ruin
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Gain Ruin
+              trigger: startTurn
+              script: "[Script.GainRuin00000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: StartTurnRuin
+        _key: "!actors.items.effects!N9ITuoGCKLL0aGTb.MNKSiBSDbL3Xr5uk.WCtV3Q555IQzSPwa"
     folder: null
     sort: 0
     ownership:
@@ -436,7 +454,27 @@ items:
       requirements: ""
       description: <p>Hrud increase their Defence by +1 due to a pall of darkness (already included). They may also re-roll 2 dice on Stealth tests.</p>
       display: true
-    effects: []
+    effects:
+      - _id: lSqKlxD9Vu7pxNXE
+        name: Gloomshroud
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Stealth Reminder
+              trigger: rollTest
+              script: "[Script.Gloomshroud0000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Gloomshroud
+        _key: "!actors.items.effects!N9ITuoGCKLL0aGTb.uM1hItz9q1wv4fZr.lSqKlxD9Vu7pxNXE"
     folder: null
     sort: 0
     ownership:
@@ -593,7 +631,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: sp0dNakWWsUH1vxc
+        name: Mortal Wounds
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDeterminat]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds
+        _key: "!actors.items.effects!N9ITuoGCKLL0aGTb.q59TVy1p3PJW9jkb.sp0dNakWWsUH1vxc"
     folder: null
     sort: 0
     ownership:

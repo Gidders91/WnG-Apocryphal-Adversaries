@@ -424,8 +424,7 @@ items:
       ammo: ""
       salvo: 0
       traits:
-        - &ref_0
-          name: assault
+        - name: assault
         - name: blast
           rating: 6
       upgrades: []
@@ -474,8 +473,7 @@ items:
       salvo: 0
       traits:
         - name: mortal
-          custom: true
-          display: Mortal (1)
+          rating: "1"
       upgrades: []
     effects: []
     folder: null
@@ -521,10 +519,9 @@ items:
       ammo: ""
       salvo: 0
       traits:
-        - *ref_0
+        - name: assault
         - name: mortal
-          custom: true
-          display: Mortal (1)
+          rating: "1"
       upgrades: []
     effects: []
     folder: null
@@ -669,7 +666,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: NDyWf06AQHMKb7Jy
+        name: Mortal Wounds
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDeterminat]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds
+        _key: "!actors.items.effects!kaiaYy0pqQypn89N.MvgzbNqGj6fPivBn.NDyWf06AQHMKb7Jy"
     folder: null
     sort: 0
     ownership:

@@ -676,7 +676,29 @@ items:
       requirements: ""
       description: <p>Shadowsun reduces the Multi-Attack penalty by 2 DN, as though she had the Dual Wield Talent.</p>
       display: true
-    effects: []
+    effects:
+      - _id: CGy9TyhS59oMresE
+        name: Second Strike
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Multi-Attack
+              trigger: dialog
+              script: "[Script.MultiAttackLess2]"
+              options:
+                hideScript: "[Script.SecondStrike000h]"
+                activateScript: "[Script.SecondStrike000a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SecondStrike
+        _key: "!actors.items.effects!tBX8BQ9emYpnPUeW.XHlkgaf83VAodvRV.CGy9TyhS59oMresE"
     folder: null
     sort: 0
     ownership:
@@ -867,7 +889,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: qEsOZguouqX2z3BZ
+        name: Mortal Wounds
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDeterminat]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds
+        _key: "!actors.items.effects!tBX8BQ9emYpnPUeW.eSrJOJCisr5nJ5UA.qEsOZguouqX2z3BZ"
     folder: null
     sort: 0
     ownership:

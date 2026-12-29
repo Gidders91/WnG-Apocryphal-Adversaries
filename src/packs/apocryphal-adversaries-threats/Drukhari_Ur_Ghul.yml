@@ -444,7 +444,49 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: o0afi7OrO2WLAEz1
+        name: Mortal Wounds
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDeterminat]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds
+        _key: "!actors.items.effects!ujtEN1fi8p3ocHhw.lRocPzycqFK9FH9q.o0afi7OrO2WLAEz1"
+      - _id: uE2OIFKwNVA4I2bH
+        name: Ignore Shock
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ignore Shock
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetIgnoreShock
+        _key: "!actors.items.effects!ujtEN1fi8p3ocHhw.lRocPzycqFK9FH9q.uE2OIFKwNVA4I2bH"
     folder: null
     sort: 0
     ownership:

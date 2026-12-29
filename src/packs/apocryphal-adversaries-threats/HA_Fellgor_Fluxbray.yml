@@ -395,8 +395,6 @@ items:
         - name: parry
         - name: tearing
         - name: reaping
-          custom: true
-          display: Reaping
       upgrades: []
     effects: []
     folder: null
@@ -483,7 +481,29 @@ items:
       requirements: ""
       description: <p>The Threat reduces the DN of a melee Multi-Attack by 2, as if they had the Dual Wield talent.</p>
       display: true
-    effects: []
+    effects:
+      - _id: msoA8X0wJ6EpyKY2
+        name: Second Strike
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Multi-Attack
+              trigger: dialog
+              script: "[Script.MultiAttackLess2]"
+              options:
+                hideScript: "[Script.SecondStrike000h]"
+                activateScript: "[Script.SecondStrike000a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SecondStrike
+        _key: "!actors.items.effects!7OGu3ywxNCrbV0ph.9knz3cXiEArd2AHZ.msoA8X0wJ6EpyKY2"
     folder: null
     sort: 0
     ownership:

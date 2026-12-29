@@ -462,10 +462,35 @@ items:
       salvo: 0
       traits:
         - name: inflict
-          custom: true
-          display: Inflict (Hindered)
+          rating: Hindered
       upgrades: []
-    effects: []
+    effects:
+      - _id: oAsflj0ZMBFztOfB
+        name: Hindered
+        img: systems/wrath-and-glory/assets/icons/conditions/hindered.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("hindered");
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+          world:
+            autoInflict:
+              id: hindered
+              value: null
+        _key: "!actors.items.effects!bU8gqtYxhbG2NtLL.VuObkHaaUUvGZutj.oAsflj0ZMBFztOfB"
     folder: null
     sort: 0
     ownership:
@@ -533,7 +558,30 @@ items:
       requirements: ""
       description: <p>This Threat reduces the AP of incoming attacks by one step (e.g. from AP -1 to AP 0).</p>
       display: true
-    effects: []
+    effects:
+      - _id: xzIA8DBDJGopCXZE
+        name: Void Armour
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Void Armour
+              trigger: dialog
+              script: "[Script.VoidArmour00000m]"
+              options:
+                hideScript: "[Script.VoidArmour00000h]"
+                activateScript: "[Script.VoidArmour00000a]"
+                targeter: true
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: VoidArmour
+        _key: "!actors.items.effects!bU8gqtYxhbG2NtLL.gYWFhYKsaFpRwci6.xzIA8DBDJGopCXZE"
     folder: null
     sort: 0
     ownership:

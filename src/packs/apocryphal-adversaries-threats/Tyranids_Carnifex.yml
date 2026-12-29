@@ -380,8 +380,6 @@ items:
       salvo: 0
       traits:
         - name: paired
-          custom: true
-          display: Paired
       upgrades: []
     effects: []
     folder: null
@@ -570,8 +568,6 @@ items:
       salvo: 0
       traits:
         - name: reaping
-          custom: true
-          display: Reaping
       upgrades: []
     effects: []
     folder: null
@@ -618,10 +614,35 @@ items:
       salvo: 0
       traits:
         - name: inflict
-          custom: true
-          display: Inflict (Staggered)
+          rating: Staggered
       upgrades: []
-    effects: []
+    effects:
+      - _id: 3kJaSJzqRgOF0bPd
+        name: Staggered
+        img: systems/wrath-and-glory/assets/icons/conditions/staggered.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("staggered");
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+          world:
+            autoInflict:
+              id: staggered
+              value: null
+        _key: "!actors.items.effects!IUHTXUq4SA2smJTL.Eulssaz4VwlYwQCB.3kJaSJzqRgOF0bPd"
     folder: null
     sort: 0
     ownership:
@@ -720,7 +741,27 @@ items:
       requirements: ""
       description: "<p>Monstrous Creature: This Threat is immune to the Fear, Pinned, and Staggered conditions.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: xNkciT8t0JrwxC41
+        name: Monstrous Creature
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Condition Immunity
+              trigger: updateDocument
+              script: "[Script.Monstrous000000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Monstrous
+        _key: "!actors.items.effects!IUHTXUq4SA2smJTL.5dFVk1TfVr2IDylY.xNkciT8t0JrwxC41"
     folder: null
     sort: 0
     ownership:
@@ -737,7 +778,29 @@ items:
       requirements: ""
       description: "<p>Second Strike: this Threat reduces the Multi-Attack penalty by 2 DN, as though it had the Dual Wield Talent.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: bbPgORwU7KGD9udF
+        name: Second Strike
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Multi-Attack
+              trigger: dialog
+              script: "[Script.MultiAttackLess2]"
+              options:
+                hideScript: "[Script.SecondStrike000h]"
+                activateScript: "[Script.SecondStrike000a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SecondStrike
+        _key: "!actors.items.effects!IUHTXUq4SA2smJTL.ZWBibJaZJgwZfr8U.bbPgORwU7KGD9udF"
     folder: null
     sort: 0
     ownership:
@@ -861,8 +924,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        self: false
+        dn: 3
+        type: resolve
+        specification: terror
     effects: []
     folder: null
     sort: 0
@@ -945,7 +1010,29 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 1JIIgKISonseE18k
+        name: Ignore Shock
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ignore Shock
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetIgnoreShock
+        _key: "!actors.items.effects!IUHTXUq4SA2smJTL.tr06ejsJOZ9FXoXI.1JIIgKISonseE18k"
     folder: null
     sort: 0
     ownership:

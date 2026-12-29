@@ -10,7 +10,32 @@ system:
   requirements: ""
   description: <p>(Beast Snagga.) While a friendly SQUIG is within 6m of this Adversary, each time it makes a melee attack the weapon inflicts additional ED equal to the game's Tier.</p>
   display: true
-effects: []
+effects:
+  - _id: zSAy0ZYrMb9vxslw
+    name: Beastgob
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "6"
+        filter: return !this.actor.hasKeyword("SQUIG")
+      scriptData:
+        - label: Beastgob
+          trigger: dialog
+          script: "[Script.TierED0000000000]"
+          options:
+            hideScript: "[Script.NotMelee00000000]"
+            activateScript: "[Script.IsMelee000000000]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: Beastgob
+    _key: "!items.effects!VIhmhRwAzg5Kk3US.zSAy0ZYrMb9vxslw"
 ownership:
   default: 0
 flags: {}

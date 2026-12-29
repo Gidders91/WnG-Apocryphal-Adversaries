@@ -367,8 +367,6 @@ items:
       salvo: 0
       traits:
         - name: paired
-          custom: true
-          display: Paired
       upgrades: []
     effects: []
     folder: null
@@ -485,7 +483,29 @@ items:
       requirements: ""
       description: "<p>Second Strike: this Threat reduces the Multi-Attack penalty by 2 DN, as though it had the Dual Wield Talent.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: ztZ6XeISsyROYkFK
+        name: Second Strike
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Multi-Attack
+              trigger: dialog
+              script: "[Script.MultiAttackLess2]"
+              options:
+                hideScript: "[Script.SecondStrike000h]"
+                activateScript: "[Script.SecondStrike000a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SecondStrike
+        _key: "!actors.items.effects!1D778sNPpUR1KBWt.UjEquT9ckvgA4unX.ztZ6XeISsyROYkFK"
     folder: null
     sort: 0
     ownership:
@@ -592,8 +612,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        self: false
+        dn: 3
+        type: resolve
+        specification: fear
     effects: []
     folder: null
     sort: 0

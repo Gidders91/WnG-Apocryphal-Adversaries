@@ -463,7 +463,33 @@ items:
         - name: blast
           rating: 6
       upgrades: []
-    effects: []
+    effects:
+      - _id: XVCnoUnRSXQPFCO2
+        name: Blinded and Vulnerable [2]
+        img: systems/wrath-and-glory/assets/icons/conditions/blinded.svg
+        type: base
+        system:
+          transferData:
+            type: area
+            documentType: Actor
+            area:
+              radius: "6"
+              duration: instantaneous
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("blinded");
+                await this.actor.addCondition("vulnerable", {"wrath-and-glory": {value: 2}});
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: StunGrenade
+        _key: "!actors.items.effects!4793pBkVB2MW9USh.IXsvvsIpkXEMtrPT.XVCnoUnRSXQPFCO2"
     folder: null
     sort: 0
     ownership:
@@ -652,10 +678,35 @@ items:
         - name: blast
           rating: 4
         - name: inflict
-          custom: true
-          display: Inflict (Restrained 4)
+          rating: Restrained 4
       upgrades: []
-    effects: []
+    effects:
+      - _id: znEna3RYKMxgBBFT
+        name: Restrained [4]
+        img: systems/wrath-and-glory/assets/icons/conditions/restrained.svg
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("restrained", {"wrath-and-glory": {value: 4}});
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+          world:
+            autoInflict:
+              id: restrained
+              value: 4
+        _key: "!actors.items.effects!4793pBkVB2MW9USh.EgT1isSf7fwK2Gvt.znEna3RYKMxgBBFT"
     folder: null
     sort: 0
     ownership:
@@ -689,7 +740,29 @@ items:
       requirements: ""
       description: <p>When this Threat makes a ranged attack, they may shift Exalted Icons on the attack to inflict the Pinned 3 condition on one enemy per Exalted Icon within 5m of the target.</p>
       display: true
-    effects: []
+    effects:
+      - _id: Krb61FYJCWM3W16y
+        name: Pinned [3]
+        img: systems/wrath-and-glory/assets/icons/conditions/pinned.svg
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("pinned", {"wrath-and-glory": {value: 3}});
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: CrowdSuppression
+        _key: "!actors.items.effects!4793pBkVB2MW9USh.IjS75nnzAJ0mXAOi.Krb61FYJCWM3W16y"
     folder: null
     sort: 0
     ownership:
@@ -728,8 +801,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        self: false
+        dn: 3
+        type: resolve
+        specification: fear
     effects: []
     folder: null
     sort: 0

@@ -409,8 +409,7 @@ items:
           rating: 2
         - name: pistol
         - name: volatile
-          custom: true
-          display: Volatile (1d3)
+          rating: 1d3
       upgrades: []
     effects: []
     folder: null
@@ -460,7 +459,7 @@ items:
         - name: rending
           rating: 2
         - name: tearing
-        - name: overwhelm
+        - name: overwhelming
       upgrades: []
     effects: []
     folder: null
@@ -839,7 +838,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: ttNwWWqo8dv2RyKr
+        name: Mortal Wounds
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDeterminat]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds
+        _key: "!actors.items.effects!TSVoPqcYJjmCIrXT.j73WHP1psuRrWv6o.ttNwWWqo8dv2RyKr"
     folder: null
     sort: 0
     ownership:

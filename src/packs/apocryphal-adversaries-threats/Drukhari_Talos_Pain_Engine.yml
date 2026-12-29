@@ -382,8 +382,6 @@ items:
         - name: heavy
           rating: 4
         - name: fleshbane
-          custom: true
-          display: Fleshbane
       upgrades: []
     effects: []
     folder: null
@@ -431,8 +429,6 @@ items:
       traits:
         - name: brutal
         - name: paired
-          custom: true
-          display: Paired
       upgrades: []
     effects: []
     folder: null
@@ -483,7 +479,29 @@ items:
         - name: brutal
         - name: flamer
       upgrades: []
-    effects: []
+    effects:
+      - _id: fsT2bDWyqloTWkip
+        name: On Fire
+        img: systems/wrath-and-glory/assets/icons/conditions/onfire.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("onfire");
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Flamer
+        _key: "!actors.items.effects!mu4cb3Vz2Lbqp8id.FI95EpPswweIQmZ4.fsT2bDWyqloTWkip"
     folder: null
     sort: 0
     ownership:
@@ -528,11 +546,7 @@ items:
       salvo: 0
       traits:
         - name: overwhelming
-          custom: true
-          display: Overwhelming
         - name: reaping
-          custom: true
-          display: Reaping
       upgrades: []
     effects: []
     folder: null
@@ -761,7 +775,29 @@ items:
       requirements: ""
       description: "<p>Second Strike: this Threat reduces the Multi-Attack penalty by 2 DN, as though it had the Dual Wield Talent.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: jtFn0qsrp8In39G1
+        name: Second Strike
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Multi-Attack
+              trigger: dialog
+              script: "[Script.MultiAttackLess2]"
+              options:
+                hideScript: "[Script.SecondStrike000h]"
+                activateScript: "[Script.SecondStrike000a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SecondStrike
+        _key: "!actors.items.effects!mu4cb3Vz2Lbqp8id.M7owLZviXIQyZukm.jtFn0qsrp8In39G1"
     folder: null
     sort: 0
     ownership:
@@ -778,7 +814,27 @@ items:
       requirements: ""
       description: "<p>Monstrous Creature: This Threat is immune to the Fear, Pinned, and Staggered conditions.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: l6M7aJqjVQ9exKg0
+        name: Monstrous Creature
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Condition Immunity
+              trigger: updateDocument
+              script: "[Script.Monstrous000000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Monstrous
+        _key: "!actors.items.effects!mu4cb3Vz2Lbqp8id.Qmq1y29KDlvPzFt9.l6M7aJqjVQ9exKg0"
     folder: null
     sort: 0
     ownership:
@@ -834,8 +890,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        self: false
+        dn: 3
+        type: resolve
+        specification: terror
     effects: []
     folder: null
     sort: 0
@@ -918,7 +976,49 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: RWYoTp7aqe8PW6ak
+        name: Mortal Wounds
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDeterminat]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds
+        _key: "!actors.items.effects!mu4cb3Vz2Lbqp8id.k89fLfn7R2IOaH3h.RWYoTp7aqe8PW6ak"
+      - _id: EwqOMOMLA0BvzRHt
+        name: Ignore Shock
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ignore Shock
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetIgnoreShock
+        _key: "!actors.items.effects!mu4cb3Vz2Lbqp8id.k89fLfn7R2IOaH3h.EwqOMOMLA0BvzRHt"
     folder: null
     sort: 0
     ownership:

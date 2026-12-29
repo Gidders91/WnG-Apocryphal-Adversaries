@@ -369,8 +369,6 @@ items:
         - name: assault
         - name: spread
         - name: reliable
-          custom: true
-          display: Reliable
       upgrades: []
     effects: []
     folder: null
@@ -517,7 +515,30 @@ items:
       requirements: ""
       description: <p>This Threat reduces the AP of incoming attacks by one step (e.g. from AP -1 to AP 0).</p>
       display: true
-    effects: []
+    effects:
+      - _id: 4kxxAoGR1jyx7JvC
+        name: Void Armour
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Void Armour
+              trigger: dialog
+              script: "[Script.VoidArmour00000m]"
+              options:
+                hideScript: "[Script.VoidArmour00000h]"
+                activateScript: "[Script.VoidArmour00000a]"
+                targeter: true
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: VoidArmour
+        _key: "!actors.items.effects!xVPgmd4bSHp5JgZF.4gjx6AEmIzFdiEdi.4kxxAoGR1jyx7JvC"
     folder: null
     sort: 0
     ownership:
@@ -615,7 +636,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>Spend 1 Ruin as a Ruin Action to scan around a CAT Unit. Until the Surveyor’s next turn, enemies within 6m of the CAT Unit are Vulnerable.</p>
       display: true
@@ -640,7 +661,33 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: Sr7YhkFRLdEbkBax
+        name: Vulnerable [1]
+        img: systems/wrath-and-glory/assets/icons/conditions/vulnerable.svg
+        type: base
+        system:
+          transferData:
+            type: area
+            documentType: Actor
+            area:
+              radius: "6"
+              duration: instantaneous
+            filter: return this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("vulnerable", {"wrath-and-glory": {value: 1}});
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Surveillance
+        _key: "!actors.items.effects!xVPgmd4bSHp5JgZF.0Lxpu7rQB4bHOdjb.Sr7YhkFRLdEbkBax"
     folder: null
     sort: 0
     ownership:

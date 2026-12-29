@@ -442,8 +442,6 @@ items:
       salvo: 0
       traits:
         - name: reliable
-          custom: true
-          display: Reliable
       upgrades: []
     effects: []
     folder: null
@@ -509,7 +507,29 @@ items:
       requirements: ""
       description: <p>When this Threat charges, it adds +Tier bonus dice to the melee attack.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 8WPlCopgfflnfN0U
+        name: Avalanche of Muscle
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Avalanche of Muscle
+              trigger: dialog
+              script: "[Script.TierDice00000000]"
+              options:
+                hideScript: "[Script.NotMelee00000000]"
+                activateScript: "[Script.AvalancheOfMu00a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AvalancheOfMuscle
+        _key: "!actors.items.effects!rU51yL7gxOlOyyAW.HMaCLfxdgGtKvrck.8WPlCopgfflnfN0U"
     folder: null
     sort: 0
     ownership:

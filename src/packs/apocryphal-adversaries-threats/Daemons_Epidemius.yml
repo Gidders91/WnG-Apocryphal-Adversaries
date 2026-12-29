@@ -348,7 +348,27 @@ items:
       base: 0
       traits: []
       invulnerable: true
-    effects: []
+    effects:
+      - _id: AMdlqPkfVIBl42eJ
+        name: Daemonic Aura [+1 vs ranged]
+        img: modules/wng-core/assets/icons/armour/armour.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Daemonic Aura
+              trigger: preTakeDamage
+              script: "[Script.RangedResilience]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DaemonicAura1
+        _key: "!actors.items.effects!03ozioIjy75vw4Se.EUMwLYy3xN3xlxA0.AMdlqPkfVIBl42eJ"
     folder: null
     sort: 0
     ownership:
@@ -393,14 +413,38 @@ items:
       salvo: 0
       traits:
         - name: inflict
-          custom: true
-          display: Inflict (Poisoned 7)
+          rating: Poisoned 7
         - name: mortal
-          custom: true
-          display: Mortal (1)
+          rating: "1"
         - name: parry
       upgrades: []
-    effects: []
+    effects:
+      - _id: kMtmVGA77eBaQIWc
+        name: Poisoned [7]
+        img: systems/wrath-and-glory/assets/icons/conditions/poisoned.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("poisoned", {"wrath-and-glory": {value: 7}});
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+          world:
+            autoInflict:
+              id: poisoned
+              value: 7
+        _key: "!actors.items.effects!03ozioIjy75vw4Se.aqtLOsTDTmMAAflC.kMtmVGA77eBaQIWc"
     folder: null
     sort: 0
     ownership:
@@ -558,8 +602,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        self: false
+        dn: 5
+        type: resolve
+        specification: fear
     effects: []
     folder: null
     sort: 0
@@ -683,7 +729,49 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 6G4VEklkpoNaccGy
+        name: Mortal Wounds
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDeterminat]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds
+        _key: "!actors.items.effects!03ozioIjy75vw4Se.xYZA6I427PagcQSz.6G4VEklkpoNaccGy"
+      - _id: CkoWaF7Xxe7SgUSY
+        name: Ignore Shock
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ignore Shock
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetIgnoreShock
+        _key: "!actors.items.effects!03ozioIjy75vw4Se.xYZA6I427PagcQSz.CkoWaF7Xxe7SgUSY"
     folder: null
     sort: 0
     ownership:

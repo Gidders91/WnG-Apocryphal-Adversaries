@@ -361,7 +361,27 @@ items:
       base: 0
       traits: []
       invulnerable: true
-    effects: []
+    effects:
+      - _id: h1Rb6697tJD0UZxP
+        name: Daemonic Aura [+1 vs ranged]
+        img: modules/wng-core/assets/icons/armour/armour.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Daemonic Aura
+              trigger: preTakeDamage
+              script: "[Script.RangedResilience]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DaemonicAura1
+        _key: "!actors.items.effects!ei7lfdeaVP4OXDEx.3PARrLXihLOvNqzV.h1Rb6697tJD0UZxP"
     folder: null
     sort: 0
     ownership:
@@ -452,8 +472,6 @@ items:
       salvo: 0
       traits:
         - name: reaping
-          custom: true
-          display: Reaping
       upgrades: []
     effects: []
     folder: null
@@ -552,7 +570,110 @@ items:
       requirements: ""
       description: <p>Replace [MARK OF CHAOS] with KHORNE, NURGLE, TZEENTCH, or SLAANESH. <strong>Touched by the Warp:</strong> if not KHORNE, gains PSYKER + Psychic Mastery 13 and knows Smite/Psyniscience/Deny the Witch plus powers from its Mark. <strong>Champion of Khorne:</strong> +2 Strength, +2 Weapon Skill. <strong>Champion of Nurgle:</strong> +2 Toughness (also Resilience/Wounds/Determination), no longer spends Ruin for Determination, knows 1 Warprot power. <strong>Champion of Slaanesh:</strong> +2 Initiative (affects Defence) and Speed, knows 1 Soulstain power. <strong>Champion of Tzeentch:</strong> +2 Willpower (Resolve/Conviction), +2 Psychic Mastery, knows 2 Pandaemoniac powers.</p>
       display: true
-    effects: []
+    effects:
+      - _id: yjUzPCmxZblNQIGT
+        name: Champion of Khorne
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData: []
+          changes:
+            - key: system.attributes.strength.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+            - key: system.skills.weaponSkill.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: true
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DaemonicAllegiance
+        _key: "!actors.items.effects!ei7lfdeaVP4OXDEx.kVhfqunhglzxja6x.yjUzPCmxZblNQIGT"
+      - _id: feKCj8iPLJ7NFbPY
+        name: Champion of Nurgle
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData: []
+          changes:
+            - key: system.attributes.toughness.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: true
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DaemonicAllegiance
+        _key: "!actors.items.effects!ei7lfdeaVP4OXDEx.kVhfqunhglzxja6x.feKCj8iPLJ7NFbPY"
+      - _id: PYotp0MTiUNgF1PA
+        name: Champion of Slaanesh
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData: []
+          changes:
+            - key: system.attributes.initiative.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+            - key: system.combat.speed
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: true
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DaemonicAllegiance
+        _key: "!actors.items.effects!ei7lfdeaVP4OXDEx.kVhfqunhglzxja6x.PYotp0MTiUNgF1PA"
+      - _id: kmbSNUSoZgX4lsRE
+        name: Champion of Tzeentch
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData: []
+          changes:
+            - key: system.attributes.willpower.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+            - key: system.skills.psychicMastery.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: true
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DaemonicAllegiance
+        _key: "!actors.items.effects!ei7lfdeaVP4OXDEx.kVhfqunhglzxja6x.kmbSNUSoZgX4lsRE"
     folder: null
     sort: 0
     ownership:
@@ -586,7 +707,27 @@ items:
       requirements: ""
       description: <p>This Threat is immune to the Fear, Terror, Pinned, and Staggered conditions.</p>
       display: true
-    effects: []
+    effects:
+      - _id: XJInxBDh2P8IT193
+        name: Monstrous Creature
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Condition Immunity
+              trigger: updateDocument
+              script: "[Script.MonstrousTerr00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MonstrousTerror
+        _key: "!actors.items.effects!ei7lfdeaVP4OXDEx.9X1V2B45w96VgwkY.XJInxBDh2P8IT193"
     folder: null
     sort: 0
     ownership:
@@ -625,8 +766,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        self: false
+        dn: 5
+        type: resolve
+        specification: terror
     effects: []
     folder: null
     sort: 0
@@ -750,7 +893,49 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 8EElcfuZQTwJh2Zv
+        name: Mortal Wounds
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDeterminat]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds
+        _key: "!actors.items.effects!ei7lfdeaVP4OXDEx.yOhXdRmkhRSbA5MV.8EElcfuZQTwJh2Zv"
+      - _id: MWilranlmgvdv5sx
+        name: Ignore Shock
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ignore Shock
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetIgnoreShock
+        _key: "!actors.items.effects!ei7lfdeaVP4OXDEx.yOhXdRmkhRSbA5MV.MWilranlmgvdv5sx"
     folder: null
     sort: 0
     ownership:

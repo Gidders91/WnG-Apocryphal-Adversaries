@@ -367,10 +367,7 @@ items:
       salvo: 3
       traits:
         - name: assault
-        - &ref_0
-          name: fleshbane
-          custom: true
-          display: Fleshbane
+        - name: fleshbane
       upgrades: []
     effects: []
     folder: null
@@ -416,7 +413,7 @@ items:
       ammo: ""
       salvo: 2
       traits:
-        - *ref_0
+        - name: fleshbane
         - name: pistol
       upgrades: []
     effects: []
@@ -556,7 +553,7 @@ items:
       salvo: 0
       traits:
         - name: agonising
-        - *ref_0
+        - name: fleshbane
       upgrades: []
     effects: []
     folder: null
@@ -602,12 +599,37 @@ items:
       ammo: ""
       salvo: 0
       traits:
-        - *ref_0
+        - name: fleshbane
         - name: inflict
-          custom: true
-          display: Inflict (Poisoned 7)
+          rating: Poisoned 7
       upgrades: []
-    effects: []
+    effects:
+      - _id: ToTt6ueuf1styuzY
+        name: Poisoned [7]
+        img: systems/wrath-and-glory/assets/icons/conditions/poisoned.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("poisoned", {"wrath-and-glory": {value: 7}});
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+          world:
+            autoInflict:
+              id: poisoned
+              value: 7
+        _key: "!actors.items.effects!EzoXk8mg8L4cOJuJ.qH3J7f8ZXxbKWgOq.ToTt6ueuf1styuzY"
     folder: null
     sort: 0
     ownership:

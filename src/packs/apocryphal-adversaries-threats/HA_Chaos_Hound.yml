@@ -380,10 +380,35 @@ items:
       salvo: 0
       traits:
         - name: inflict
-          custom: true
-          display: Inflict (Bleeding)
+          rating: Bleeding
       upgrades: []
-    effects: []
+    effects:
+      - _id: ExF6SrMEtvMiBHTI
+        name: Bleeding
+        img: systems/wrath-and-glory/assets/icons/conditions/bleeding.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("bleeding");
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+          world:
+            autoInflict:
+              id: bleeding
+              value: null
+        _key: "!actors.items.effects!ApB2Qe5fOAQd5DzR.cvNujTJzzu5ijmdr.ExF6SrMEtvMiBHTI"
     folder: null
     sort: 0
     ownership:
@@ -456,8 +481,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        self: false
+        dn: 3
+        type: resolve
+        specification: fear
     effects: []
     folder: null
     sort: 0

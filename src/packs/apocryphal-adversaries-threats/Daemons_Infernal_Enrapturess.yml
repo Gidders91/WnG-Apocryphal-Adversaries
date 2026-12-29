@@ -348,7 +348,27 @@ items:
       base: 0
       traits: []
       invulnerable: true
-    effects: []
+    effects:
+      - _id: pdvCKEVl7vxPi6Si
+        name: Daemonic Aura [+1 vs ranged]
+        img: modules/wng-core/assets/icons/armour/armour.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Daemonic Aura
+              trigger: preTakeDamage
+              script: "[Script.RangedResilience]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DaemonicAura1
+        _key: "!actors.items.effects!a7fQwzViyBYEbZDw.CtnlzrzRGHR1FTya.pdvCKEVl7vxPi6Si"
     folder: null
     sort: 0
     ownership:
@@ -440,8 +460,6 @@ items:
       salvo: 6
       traits:
         - name: cacophony
-          custom: true
-          display: Cacophony
       upgrades: []
     effects: []
     folder: null
@@ -488,8 +506,6 @@ items:
       salvo: 0
       traits:
         - name: cacophony
-          custom: true
-          display: Cacophony
       upgrades: []
     effects: []
     folder: null
@@ -615,8 +631,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        self: false
+        dn: 4
+        type: resolve
+        specification: fear
     effects: []
     folder: null
     sort: 0
@@ -781,7 +799,49 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: nlsRtO1QpDcekuo0
+        name: Mortal Wounds
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDeterminat]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds
+        _key: "!actors.items.effects!a7fQwzViyBYEbZDw.8lbBOTWz599uIqLQ.nlsRtO1QpDcekuo0"
+      - _id: znTREN8Nbsf9Y2KZ
+        name: Ignore Shock
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ignore Shock
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetIgnoreShock
+        _key: "!actors.items.effects!a7fQwzViyBYEbZDw.8lbBOTWz599uIqLQ.znTREN8Nbsf9Y2KZ"
     folder: null
     sort: 0
     ownership:

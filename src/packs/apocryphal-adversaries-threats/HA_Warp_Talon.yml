@@ -433,8 +433,6 @@ items:
       traits:
         - name: tearing
         - name: reaping
-          custom: true
-          display: Reaping
       upgrades: []
     effects: []
     folder: null
@@ -644,7 +642,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: bMcn3BPAtqH0tsFG
+        name: Mortal Wounds
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDeterminat]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds
+        _key: "!actors.items.effects!JlM0PW1HI84Doy6f.cqxrYDEPzYFcRC2X.bMcn3BPAtqH0tsFG"
     folder: null
     sort: 0
     ownership:

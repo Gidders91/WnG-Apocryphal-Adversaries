@@ -489,15 +489,38 @@ items:
         - name: blast
           rating: 4
         - name: fleshbane
-          custom: true
-          display: Fleshbane
         - name: inflict
-          custom: true
-          display: Inflict (Hindered 2)
+          rating: Hindered 2
         - name: mortal
           rating: 1
       upgrades: []
-    effects: []
+    effects:
+      - _id: 7K0fjaTb2EamCaKu
+        name: Hindered [2]
+        img: systems/wrath-and-glory/assets/icons/conditions/hindered.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("hindered", {"wrath-and-glory": {value: 2}});
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+          world:
+            autoInflict:
+              id: hindered
+              value: 2
+        _key: "!actors.items.effects!kOEn1ew3uin8mnzV.s03JAq7UUNzj03PK.7K0fjaTb2EamCaKu"
     folder: null
     sort: 0
     ownership:

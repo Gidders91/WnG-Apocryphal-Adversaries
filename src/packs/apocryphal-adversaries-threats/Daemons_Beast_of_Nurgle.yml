@@ -348,7 +348,27 @@ items:
       base: 0
       traits: []
       invulnerable: true
-    effects: []
+    effects:
+      - _id: rsqB1G53IuJeYy3x
+        name: Daemonic Aura [+1 vs ranged]
+        img: modules/wng-core/assets/icons/armour/armour.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Daemonic Aura
+              trigger: preTakeDamage
+              script: "[Script.RangedResilience]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DaemonicAura1
+        _key: "!actors.items.effects!6NX7Q8EnqNtzmLfh.0pC5AQGZVJY8LkfP.rsqB1G53IuJeYy3x"
     folder: null
     sort: 0
     ownership:
@@ -393,13 +413,37 @@ items:
       salvo: 0
       traits:
         - name: inflict
-          custom: true
-          display: Inflict (Poisoned 5)
+          rating: Poisoned 5
         - name: mortal
-          custom: true
-          display: Mortal (1)
+          rating: "1"
       upgrades: []
-    effects: []
+    effects:
+      - _id: 4CoVBNl1smD1obhP
+        name: Poisoned [5]
+        img: systems/wrath-and-glory/assets/icons/conditions/poisoned.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("poisoned", {"wrath-and-glory": {value: 5}});
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+          world:
+            autoInflict:
+              id: poisoned
+              value: 5
+        _key: "!actors.items.effects!6NX7Q8EnqNtzmLfh.fxPcn7EVUiX1UKi7.4CoVBNl1smD1obhP"
     folder: null
     sort: 0
     ownership:
@@ -489,8 +533,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        self: false
+        dn: 4
+        type: resolve
+        specification: fear
     effects: []
     folder: null
     sort: 0
@@ -507,7 +553,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>When a Beast of Nurgle moves, spend 1 Ruin to exude a paralytic slime trail (3m wide, as long as its movement) lasting until its next turn. Any non-NURGLE creature that moves into it must pass a DN 5 Toughness Test or become Poisoned (5).</p>
       display: true
@@ -530,9 +576,33 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
-    effects: []
+        dn: 5
+        type: attribute
+        self: false
+        specification: toughness
+    effects:
+      - _id: bc2j3tV45mJfQJwi
+        name: Poisoned [5]
+        img: systems/wrath-and-glory/assets/icons/conditions/poisoned.svg
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("poisoned", {"wrath-and-glory": {value: 5}});
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SlimeTrail
+        _key: "!actors.items.effects!6NX7Q8EnqNtzmLfh.JPXH05pACMIJkqnt.bc2j3tV45mJfQJwi"
     folder: null
     sort: 0
     ownership:
@@ -614,7 +684,31 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: ZFAvAsslklPN96lI
+        name: "Annihilation: Gooey Demise"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: area
+            documentType: Actor
+            area:
+              radius: "3"
+              duration: instantaneous
+            filter: return this.actor.hasKeyword("NURGLE")
+          scriptData:
+            - label: 1d3 Mortal Wounds and Poisoned
+              trigger: immediate
+              script: "[Script.GooeyDemise0000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: GooeyDemise
+        _key: "!actors.items.effects!6NX7Q8EnqNtzmLfh.GstPYQnggKmYwRlk.ZFAvAsslklPN96lI"
     folder: null
     sort: 0
     ownership:
@@ -655,7 +749,49 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: s1ZMlJeOWT1jQA7A
+        name: Mortal Wounds
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDeterminat]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds
+        _key: "!actors.items.effects!6NX7Q8EnqNtzmLfh.6JRWtD2hk1GaLrRL.s1ZMlJeOWT1jQA7A"
+      - _id: nGw2Sy54J1pkyhfi
+        name: Ignore Shock
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ignore Shock
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetIgnoreShock
+        _key: "!actors.items.effects!6NX7Q8EnqNtzmLfh.6JRWtD2hk1GaLrRL.nGw2Sy54J1pkyhfi"
     folder: null
     sort: 0
     ownership:

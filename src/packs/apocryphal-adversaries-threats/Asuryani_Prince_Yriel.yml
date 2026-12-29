@@ -405,9 +405,7 @@ items:
       ammo: ""
       salvo: 0
       traits:
-        - name: warpweapon
-          custom: true
-          display: Warp Weapon
+        - name: warpWeapons
       upgrades: []
     effects: []
     folder: null
@@ -640,7 +638,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 90Ysre8R1DEwrT7s
+        name: Mortal Wounds
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDeterminat]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds
+        _key: "!actors.items.effects!9P46eQ09jEsIhc0s.rXFNxREEFdDQjj5d.90Ysre8R1DEwrT7s"
     folder: null
     sort: 0
     ownership:

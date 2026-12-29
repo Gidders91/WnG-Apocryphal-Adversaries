@@ -300,6 +300,7 @@ items:
     img: modules/wng-core/assets/factions/orks.svg
     system:
       description: <p>Replace with the Ork's clan keyword (Bad Moons, Blood Axes, Deathskulls, Evil Sunz, Freebooterz, Goffs, Snakebites&hellip;).</p>
+      group: CLAN
     effects: []
     folder: null
     sort: 0
@@ -382,7 +383,29 @@ items:
         - name: assault
         - name: flamer
       upgrades: []
-    effects: []
+    effects:
+      - _id: kNxrlYsx4wfnDrlp
+        name: On Fire
+        img: systems/wrath-and-glory/assets/icons/conditions/onfire.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("onfire");
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Flamer
+        _key: "!actors.items.effects!VPuumeuY4YTTFSjl.IKXchh51PO2Mh9uh.kNxrlYsx4wfnDrlp"
     folder: null
     sort: 0
     ownership:
@@ -427,10 +450,35 @@ items:
       salvo: 0
       traits:
         - name: inflict
-          custom: true
-          display: Inflict (On Fire)
+          rating: On Fire
       upgrades: []
-    effects: []
+    effects:
+      - _id: osxrsp8zOH0Bhyus
+        name: On Fire
+        img: systems/wrath-and-glory/assets/icons/conditions/onfire.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("onfire");
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+          world:
+            autoInflict:
+              id: onfire
+              value: null
+        _key: "!actors.items.effects!VPuumeuY4YTTFSjl.7stzGLnQQNsCmqPZ.osxrsp8zOH0Bhyus"
     folder: null
     sort: 0
     ownership:
@@ -464,7 +512,28 @@ items:
       requirements: ""
       description: <p>The Threat adds +1 to its Speed when it takes the Charge action. Further, if the Threat begins its turn Engaged, then it adds +2 damage to its melee attacks.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 1ag52lnJxd0UqLhG
+        name: "'Ere We Go"
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Began Turn Engaged
+              trigger: dialog
+              script: "[Script.EreWeGo00000000m]"
+              options:
+                hideScript: "[Script.NotMelee00000000]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: EreWeGo
+        _key: "!actors.items.effects!VPuumeuY4YTTFSjl.8syoaivhsJvb2klS.1ag52lnJxd0UqLhG"
     folder: null
     sort: 0
     ownership:
@@ -481,7 +550,29 @@ items:
       requirements: ""
       description: <p>When the Threat makes a ranged attack at an enemy within Short range, add bonus dice equal to the weapon's Salvo rating to the attack.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 3G1n5TYpGtLPegMO
+        name: Dakka! Dakka! Dakka!
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Dakka! Dakka! Dakka!
+              trigger: dialog
+              script: "[Script.DakkaDakkaDak00m]"
+              options:
+                hideScript: "[Script.NotRanged0000000]"
+                activateScript: "[Script.DakkaDakkaDak00a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DakkaDakkaDakka
+        _key: "!actors.items.effects!VPuumeuY4YTTFSjl.oCzVJ5k6m1KX482x.3G1n5TYpGtLPegMO"
     folder: null
     sort: 0
     ownership:
@@ -498,7 +589,29 @@ items:
       requirements: ""
       description: <p>Orks gain 1 Icon on all Resolve tests for every 10 Ork Threats present on the battlefield.</p>
       display: true
-    effects: []
+    effects:
+      - _id: qVhFKps6MXG3BXlE
+        name: Mob Rule
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Bonus Icons for Resolve Tests
+              trigger: dialog
+              script: "[Script.h1WkW797i4p2I1fo]"
+              options:
+                hideScript: "[Script.sPGM5PQudnBtx7f3]"
+                activateScript: "[Script.RVndp78fwAn8MGAw]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MobRule
+        _key: "!actors.items.effects!VPuumeuY4YTTFSjl.wurvyVeFBMPjjbUg.qVhFKps6MXG3BXlE"
     folder: null
     sort: 0
     ownership:
@@ -515,7 +628,28 @@ items:
       requirements: ""
       description: <p>This Threat can move at full speed while it has a Stealth Score. When making a melee Surprise Attack, the Threat's melee weapon gains the Brutal weapon trait.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 1gyocLOnZs8z0IFz
+        name: Throat Slittas
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Melee Surprise Attack
+              trigger: dialog
+              script: "[Script.BrutalAttack0000]"
+              options:
+                hideScript: "[Script.NotMelee00000000]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ThroatSlitta
+        _key: "!actors.items.effects!VPuumeuY4YTTFSjl.omk939HozlCAF7fe.1gyocLOnZs8z0IFz"
     folder: null
     sort: 0
     ownership:
@@ -556,7 +690,28 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: UjUApdO4jhW1lJlW
+        name: "Battlecry: Sneaky Gitz"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Use Stealth Pool
+              trigger: dialog
+              script: "[Script.StealthPool00000]"
+              options:
+                hideScript: "[Script.AfterFirstRound0]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: KunninInfiltrator
+        _key: "!actors.items.effects!VPuumeuY4YTTFSjl.uWdxakkQ7WvonxAW.UjUApdO4jhW1lJlW"
     folder: null
     sort: 0
     ownership:

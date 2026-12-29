@@ -393,11 +393,36 @@ items:
       salvo: 0
       traits:
         - name: inflict
-          custom: true
-          display: Inflict (Prone)
+          rating: Prone
         - name: spread
       upgrades: []
-    effects: []
+    effects:
+      - _id: deUezgd16yfKMc4Z
+        name: Prone
+        img: systems/wrath-and-glory/assets/icons/conditions/prone.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("prone");
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+          world:
+            autoInflict:
+              id: prone
+              value: null
+        _key: "!actors.items.effects!EKCEQZ7jcQAv4lhN.DIK4xwbMmY70CTnj.deUezgd16yfKMc4Z"
     folder: null
     sort: 0
     ownership:
@@ -414,7 +439,30 @@ items:
       requirements: ""
       description: <p>The Threat becomes Frenzied when within 8m of an enemy who is Bleeding.</p>
       display: true
-    effects: []
+    effects:
+      - _id: PmamHxQgrUiviOEc
+        name: Frenzied
+        img: systems/wrath-and-glory/assets/icons/conditions/frenzied.svg
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            selfOnly: true
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("frenzied");
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: BloodForTheBloodGod
+        _key: "!actors.items.effects!EKCEQZ7jcQAv4lhN.eRZNGFeUmAcFJ3EH.PmamHxQgrUiviOEc"
     folder: null
     sort: 0
     ownership:
@@ -504,8 +552,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        self: false
+        dn: 4
+        type: resolve
+        specification: fear
     effects: []
     folder: null
     sort: 0
@@ -588,7 +638,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: KSoozCogIIeSkiwN
+        name: Mortal Wounds
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDeterminat]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds
+        _key: "!actors.items.effects!EKCEQZ7jcQAv4lhN.FATHdWvtAWBj4e5O.KSoozCogIIeSkiwN"
     folder: null
     sort: 0
     ownership:

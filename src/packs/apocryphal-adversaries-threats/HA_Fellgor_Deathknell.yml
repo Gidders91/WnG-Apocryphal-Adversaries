@@ -427,10 +427,35 @@ items:
       traits:
         - name: brutal
         - name: inflict
-          custom: true
-          display: Inflict (Hindered)
+          rating: Hindered
       upgrades: []
-    effects: []
+    effects:
+      - _id: eOLUwuZZRtZn6z0H
+        name: Hindered
+        img: systems/wrath-and-glory/assets/icons/conditions/hindered.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("hindered");
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+          world:
+            autoInflict:
+              id: hindered
+              value: null
+        _key: "!actors.items.effects!YESWdI0ri1JUv4cI.0lNCoHstMOGPkzOJ.eOLUwuZZRtZn6z0H"
     folder: null
     sort: 0
     ownership:

@@ -300,6 +300,7 @@ items:
     img: modules/wng-core/assets/factions/orks.svg
     system:
       description: <p>The old-ways Ork clan of beast-hunters who shun high technology and favour squig mounts.</p>
+      group: CLAN
     effects: []
     folder: null
     sort: 0
@@ -438,7 +439,28 @@ items:
       requirements: ""
       description: <p>Add +Tier bonus dice to attacks made against enemy Monstrous Creatures and Vehicles.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 7EFPCbIaK8nWQm06
+        name: Beast Snagga
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Attacking Monster or Vehicle
+              trigger: dialog
+              script: "[Script.TierDice00000000]"
+              options:
+                hideScript: "[Script.NotAttack0000000]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: BeastSnagga
+        _key: "!actors.items.effects!cTHZvrqtVog0oc4p.fi8cnSMZ8ZLVHSF8.7EFPCbIaK8nWQm06"
     folder: null
     sort: 0
     ownership:
@@ -472,7 +494,29 @@ items:
       requirements: ""
       description: <p>When the Threat makes a ranged attack at an enemy within Short range, add bonus dice equal to the weapon's Salvo rating to the attack.</p>
       display: true
-    effects: []
+    effects:
+      - _id: J4kmppp7Dz4r16l4
+        name: Dakka! Dakka! Dakka!
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Dakka! Dakka! Dakka!
+              trigger: dialog
+              script: "[Script.DakkaDakkaDak00m]"
+              options:
+                hideScript: "[Script.NotRanged0000000]"
+                activateScript: "[Script.DakkaDakkaDak00a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DakkaDakkaDakka
+        _key: "!actors.items.effects!cTHZvrqtVog0oc4p.lfKnCjcyTFg29nur.J4kmppp7Dz4r16l4"
     folder: null
     sort: 0
     ownership:
@@ -489,7 +533,28 @@ items:
       requirements: ""
       description: <p>The Threat adds +1 to its Speed when it takes the Charge action. Further, if the Threat begins its turn Engaged, then it adds +2 damage to its melee attacks.</p>
       display: true
-    effects: []
+    effects:
+      - _id: EHetesLqsVLHsxPC
+        name: "'Ere We Go"
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Began Turn Engaged
+              trigger: dialog
+              script: "[Script.EreWeGo00000000m]"
+              options:
+                hideScript: "[Script.NotMelee00000000]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: EreWeGo
+        _key: "!actors.items.effects!cTHZvrqtVog0oc4p.rxEtT7rjGcyUckuS.EHetesLqsVLHsxPC"
     folder: null
     sort: 0
     ownership:
@@ -506,7 +571,32 @@ items:
       requirements: ""
       description: <p>Anyone who begins their turn engaged with Zogwort must pass a DN 4 Agility test or suffer 1 Mortal Wound and the Poisoned 4 condition.</p>
       display: true
-    effects: []
+      test:
+        self: false
+        dn: 4
+        type: attribute
+        specification: agility
+    effects:
+      - _id: gObjp7k0D6F6ywGJ
+        name: Nest of Vipers
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+          scriptData:
+            - label: 1 Mortal Wound and Poisoned
+              trigger: immediate
+              script: "[Script.NestOfVipers000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: NestOfVipers
+        _key: "!actors.items.effects!cTHZvrqtVog0oc4p.oSldkmXvCmdAw73V.gObjp7k0D6F6ywGJ"
     folder: null
     sort: 0
     ownership:
@@ -523,7 +613,52 @@ items:
       requirements: ""
       description: <p>This Threat increases its Determination by +Tier dice. In addition, SQUIGS within 6m add +Tier ED to damage rolls for melee attacks after charging.</p>
       display: true
-    effects: []
+    effects:
+      - _id: kNCNdgfZkySMTkle
+        name: Snakebite
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination
+              trigger: prepareBaseData
+              script: "[Script.Snakebite000000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Snakebite
+        _key: "!actors.items.effects!cTHZvrqtVog0oc4p.oeEDsXW1IK9G5w5a.kNCNdgfZkySMTkle"
+      - _id: yyvXN2VxgULDZX16
+        name: Snakebite (Aura)
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "6"
+            filter: return !this.actor.hasKeyword("SQUIG")
+          scriptData:
+            - label: Charging Squig
+              trigger: dialog
+              script: "[Script.TierED0000000000]"
+              options:
+                hideScript: "[Script.NotMelee00000000]"
+                activateScript: "[Script.Snakebite000010a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Snakebite
+        _key: "!actors.items.effects!cTHZvrqtVog0oc4p.oeEDsXW1IK9G5w5a.yyvXN2VxgULDZX16"
     folder: null
     sort: 0
     ownership:
@@ -540,7 +675,29 @@ items:
       requirements: ""
       description: <p>When a WEIRDBOY attempts a Psychic Mastery test, they do not choose a Power Level. Rather, they gain one additional Wrath die for every five ORK Threats within 20m. WEIRDBOYs do not suffer Perils of the Warp, but instead suffer 1 Mortal Wound for each 1 rolled on a Wrath Die when using a Psychic Power.</p>
       display: true
-    effects: []
+    effects:
+      - _id: VOtVQKjOCoiduIcY
+        name: WAAAGH! Energy
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Waaagh! Energy
+              trigger: dialog
+              script: "[Script.WaaaghEnergy000m]"
+              options:
+                hideScript: "[Script.NotPsychic000000]"
+                activateScript: "[Script.IsPsychic0000000]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: WaaaghEnergy
+        _key: "!actors.items.effects!cTHZvrqtVog0oc4p.XVczEgcg66SrxA9S.VOtVQKjOCoiduIcY"
     folder: null
     sort: 0
     ownership:
@@ -870,7 +1027,35 @@ items:
         dn: 3
         type: attribute
         specification: toughness
-    effects: []
+    effects:
+      - _id: StlLQsXxkg2h8nzo
+        name: ‘Eadbanger
+        img: modules/wng-core/assets/icons/powers/power.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            avoidTest:
+              value: custom
+              opposed: false
+              prevention: true
+              reversed: false
+              dn: "3"
+              type: attribute
+              specification: toughness
+          scriptData:
+            - label: Head Explodes
+              trigger: immediate
+              script: "[Script.Eadbanger000000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Eadbanger
+        _key: "!actors.items.effects!cTHZvrqtVog0oc4p.VSlCWP1OWxqx9XGG.StlLQsXxkg2h8nzo"
     folder: null
     sort: 0
     ownership:
@@ -961,6 +1146,11 @@ items:
         base: 0
         bonus: 0
         rank: none
+        enabled: true
+        otherDamage:
+          mortal: 1d3
+          wounds: "0"
+          shock: "0"
       ed:
         base: 0
         bonus: 0
@@ -1065,7 +1255,34 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 05fmz1NAlLW6zGA0
+        name: Fists of Gork
+        img: modules/wng-core/assets/icons/powers/power.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+          scriptData: []
+          changes:
+            - key: system.attributes.strength.bonus
+              type: add
+              value: 4
+              phase: initial
+              priority: null
+            - key: system.skills.weaponSkill.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: FistsOfGork
+        _key: "!actors.items.effects!cTHZvrqtVog0oc4p.77H67nybkQpOCc5x.05fmz1NAlLW6zGA0"
     folder: null
     sort: 0
     ownership:
@@ -1127,7 +1344,32 @@ items:
         dn: 3
         type: resolve
         specification: ""
-    effects: []
+    effects:
+      - _id: vUdXK7RAXkQbqawO
+        name: Roar of Mork
+        img: modules/wng-core/assets/icons/powers/power.webp
+        type: base
+        system:
+          transferData:
+            type: area
+            documentType: Actor
+            area:
+              radius: "18"
+            filter: return this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Roar of Mork
+              trigger: dialog
+              script: "[Script.RoarOfMorkRes00m]"
+              options:
+                hideScript: "[Script.NotResolve000000]"
+                activateScript: "[Script.IsResolve0000000]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: RoarOfMorkResolve
+        _key: "!actors.items.effects!cTHZvrqtVog0oc4p.5peX14uJB7wgWYm8.vUdXK7RAXkQbqawO"
     folder: null
     sort: 0
     ownership:
@@ -1194,7 +1436,33 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 0QGW33p4HXQKKMIJ
+        name: Warpath
+        img: modules/wng-core/assets/icons/powers/power.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+          scriptData:
+            - label: Warpath
+              trigger: dialog
+              script: "[Script.Warpath00000000m]"
+              options:
+                hideScript: "[Script.NotMelee00000000]"
+                activateScript: "[Script.IsMelee000000000]"
+            - label: Ends on the Caster's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Warpath
+        _key: "!actors.items.effects!cTHZvrqtVog0oc4p.2fACnji88Jr7pGbm.0QGW33p4HXQKKMIJ"
     folder: null
     sort: 0
     ownership:
@@ -1249,7 +1517,36 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: T6i8fwioSxfYbaoc
+        name: Beastscent
+        img: modules/wng-core/assets/icons/powers/power.webp
+        type: base
+        system:
+          transferData:
+            type: area
+            documentType: Actor
+            area:
+              radius: "6"
+          scriptData:
+            - label: Beast Snagga Ignores Cover
+              trigger: dialog
+              script: "[Script.Beastscent00000m]"
+              options:
+                hideScript: "[Script.Beastscent00000h]"
+                activateScript: "[Script.Beastscent00000a]"
+                targeter: true
+            - label: Ends on the Caster's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Beastscent
+        _key: "!actors.items.effects!cTHZvrqtVog0oc4p.uaGXJ4sjn1S9EcQJ.T6i8fwioSxfYbaoc"
     folder: null
     sort: 0
     ownership:
@@ -1277,6 +1574,11 @@ items:
         base: 0
         bonus: 0
         rank: none
+        enabled: true
+        otherDamage:
+          mortal: 1d3
+          wounds: "0"
+          shock: "0"
       ed:
         base: 0
         bonus: 0
@@ -1414,7 +1716,32 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 2SRB2YueOlGLomNF
+        name: Roar of Mork
+        img: modules/wng-core/assets/icons/powers/power.webp
+        type: base
+        system:
+          transferData:
+            type: area
+            documentType: Actor
+            area:
+              radius: "18"
+            filter: return this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Roar of Mork
+              trigger: dialog
+              script: "[Script.RoarOfMorkSpe00m]"
+              options:
+                hideScript: "[Script.NotResolve000000]"
+                activateScript: "[Script.IsResolve0000000]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: RoarOfMorkSpeed
+        _key: "!actors.items.effects!cTHZvrqtVog0oc4p.ugfTGtVbI1MnvZOp.2SRB2YueOlGLomNF"
     folder: null
     sort: 0
     ownership:
@@ -1473,7 +1800,37 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: jZGKrZZ0z3rfk5hM
+        name: Spirit of Gork
+        img: modules/wng-core/assets/icons/powers/power.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+          scriptData:
+            - label: Mortal (1) Bite
+              trigger: preApplyDamage
+              script: "[Script.MeleeExaltedMort]"
+              options: {}
+            - label: Ends on the Caster's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+          changes:
+            - key: system.skills.weaponSkill.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SpiritOfGork
+        _key: "!actors.items.effects!cTHZvrqtVog0oc4p.a40Q8RISPU7hTRFV.jZGKrZZ0z3rfk5hM"
     folder: null
     sort: 0
     ownership:
@@ -1501,6 +1858,11 @@ items:
         base: 0
         bonus: 0
         rank: none
+        enabled: true
+        otherDamage:
+          mortal: 1d3
+          wounds: "0"
+          shock: "0"
       ed:
         base: 0
         bonus: 0
@@ -1526,7 +1888,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 15vMrkumGuJ98MJ8
+        name: Squiggly Curse
+        img: modules/wng-core/assets/icons/powers/power.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Item
+          scriptData:
+            - label: Add Tier
+              trigger: preComputeDamage
+              script: "[Script.SquigglyCurse00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SquigglyCurse
+        _key: "!actors.items.effects!cTHZvrqtVog0oc4p.8N6vY93nCj2LYoPC.15vMrkumGuJ98MJ8"
     folder: null
     sort: 0
     ownership:

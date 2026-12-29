@@ -367,10 +367,59 @@ items:
       salvo: 0
       traits:
         - name: inflict
-          custom: true
-          display: Inflict (Poisoned 5)
+          rating: Poisoned 5
       upgrades: []
-    effects: []
+    effects:
+      - _id: 6FG83xLLsZpNSKLE
+        name: Poisoned [5]
+        img: systems/wrath-and-glory/assets/icons/conditions/poisoned.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("poisoned", {"wrath-and-glory": {value: 5}});
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+          world:
+            autoInflict:
+              id: poisoned
+              value: 5
+        _key: "!actors.items.effects!dqKzvLiWirH7SX59.9CUHlGSNcoDuIpR0.6FG83xLLsZpNSKLE"
+      - _id: o1QMQ74DfqOaNxw8
+        name: Paralytic Neurotoxins
+        img: modules/wng-core/assets/icons/weapons/melee-weapon.webp
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData:
+            - label: Restrained
+              trigger: immediate
+              script: "[Script.ParalyticNeur00m]"
+              options: {}
+            - label: Paralytic Neurotoxins
+              trigger: startTurn
+              script: "[Script.ParalyticNeur01m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ParalyticNeurotoxins
+        _key: "!actors.items.effects!dqKzvLiWirH7SX59.9CUHlGSNcoDuIpR0.o1QMQ74DfqOaNxw8"
     folder: null
     sort: 0
     ownership:
@@ -510,12 +559,61 @@ items:
       traits:
         - name: agonising
         - name: inflict
-          custom: true
-          display: Inflict (Poisoned 4)
+          rating: Poisoned 4
         - name: pistol
         - name: silent
       upgrades: []
-    effects: []
+    effects:
+      - _id: bZ98AFx4ouhPovcq
+        name: Poisoned [4]
+        img: systems/wrath-and-glory/assets/icons/conditions/poisoned.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("poisoned", {"wrath-and-glory": {value: 4}});
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+          world:
+            autoInflict:
+              id: poisoned
+              value: 4
+        _key: "!actors.items.effects!dqKzvLiWirH7SX59.gkTwgG8fMKTw39fd.bZ98AFx4ouhPovcq"
+      - _id: 7G44XzljRz3u2ebl
+        name: Paralytic Neurotoxins
+        img: modules/wng-core/assets/icons/weapons/ranged-weapon.webp
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData:
+            - label: Restrained
+              trigger: immediate
+              script: "[Script.ParalyticNeur00m]"
+              options: {}
+            - label: Paralytic Neurotoxins
+              trigger: startTurn
+              script: "[Script.ParalyticNeur01m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ParalyticNeurotoxins
+        _key: "!actors.items.effects!dqKzvLiWirH7SX59.gkTwgG8fMKTw39fd.7G44XzljRz3u2ebl"
     folder: null
     sort: 0
     ownership:
@@ -613,7 +711,29 @@ items:
       requirements: ""
       description: <p>The Threat reduces the DN of a melee Multi-Attack by 2, as if they had the Dual Wield talent.</p>
       display: true
-    effects: []
+    effects:
+      - _id: qbD7Atuz0J5IaHmw
+        name: Second Strike
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Multi-Attack
+              trigger: dialog
+              script: "[Script.MultiAttackLess2]"
+              options:
+                hideScript: "[Script.SecondStrike000h]"
+                activateScript: "[Script.SecondStrike000a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SecondStrike
+        _key: "!actors.items.effects!dqKzvLiWirH7SX59.Tvx02PMANqvWZ9sk.qbD7Atuz0J5IaHmw"
     folder: null
     sort: 0
     ownership:
@@ -736,7 +856,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: RNWfAfMXuS4SltWZ
+        name: Mortal Wounds
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDeterminat]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds
+        _key: "!actors.items.effects!dqKzvLiWirH7SX59.oQVjzRTERLgnJJOy.RNWfAfMXuS4SltWZ"
     folder: null
     sort: 0
     ownership:

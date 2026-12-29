@@ -433,7 +433,27 @@ items:
           custom: true
           display: Blessed (2)
       upgrades: []
-    effects: []
+    effects:
+      - _id: 4xyajsLbgXzjMn3P
+        name: Psyk-Out Grenade
+        img: modules/wng-core/assets/icons/weapons/grenade.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Item
+          scriptData:
+            - label: Mortal Wounds to Psykers and Daemons
+              trigger: preApplyDamage
+              script: "[Script.AnathemaMortal00]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PsykOutGrenade
+        _key: "!actors.items.effects!qdGhfUApK3L60REw.Q93A5nDgPCWP7LIQ.4xyajsLbgXzjMn3P"
     folder: null
     sort: 0
     ownership:
@@ -467,7 +487,55 @@ items:
       requirements: ""
       description: <p>This Threat may not be affected by Psychic Powers, and any PSYKER attempting or targeting a psychic power within 10m adds +4 DN.</p>
       display: true
-    effects: []
+    effects:
+      - _id: euRe8XJvjaIhEKXs
+        name: Oblivion Knight
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Targeting an Untouchable
+              trigger: dialog
+              script: "[Script.UntouchableSe00m]"
+              options:
+                hideScript: "[Script.NotPsychic000000]"
+                activateScript: "[Script.IsPsychic0000000]"
+                targeter: true
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: UntouchableSelf
+        _key: "!actors.items.effects!qdGhfUApK3L60REw.jMBpZjEbbaoW8kJA.euRe8XJvjaIhEKXs"
+      - _id: VfN91KylMB8hFv8B
+        name: Untouchable (Aura)
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "10"
+            filter: return !this.actor.hasKeyword("PSYKER")
+          scriptData:
+            - label: Untouchable
+              trigger: dialog
+              script: "[Script.OblivionKnigh00m]"
+              options:
+                hideScript: "[Script.NotPsychic000000]"
+                activateScript: "[Script.IsPsychic0000000]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: OblivionKnight
+        _key: "!actors.items.effects!qdGhfUApK3L60REw.jMBpZjEbbaoW8kJA.VfN91KylMB8hFv8B"
     folder: null
     sort: 0
     ownership:
@@ -484,7 +552,52 @@ items:
       requirements: ""
       description: <p>Attacks against PSYKERS and DAEMONS gain +4ED. DAEMONS may not roll Determination while within 10m.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 7lGFZgUdFDN2z7ul
+        name: Daughter of the Abyss
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Attacking a Psyker or Daemon
+              trigger: dialog
+              script: "[Script.CenturaAbyss000m]"
+              options:
+                hideScript: "[Script.NotAttack0000000]"
+                activateScript: "[Script.VersusAnathema00]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: CenturaAbyss
+        _key: "!actors.items.effects!qdGhfUApK3L60REw.VvSAJdzwDE88AFt3.7lGFZgUdFDN2z7ul"
+      - _id: eMMQcTY1zEYkqeLM
+        name: Daughter of the Abyss (Aura)
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "10"
+            filter: return !this.actor.hasKeyword("DAEMON")
+          scriptData:
+            - label: No Determination
+              trigger: preTakeDamage
+              script: "[Script.NoDetermination0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: CenturaAbyss
+        _key: "!actors.items.effects!qdGhfUApK3L60REw.VvSAJdzwDE88AFt3.eMMQcTY1zEYkqeLM"
     folder: null
     sort: 0
     ownership:
@@ -501,7 +614,32 @@ items:
       requirements: ""
       description: <p>Allied ANATHEMA PSYKANA within 6m increase their Speed by +2.</p>
       display: true
-    effects: []
+    effects:
+      - _id: d0NSd03Q8u0ehMVI
+        name: Seeker's Instincts
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "6"
+            filter: return !this.actor.hasKeyword("ANATHEMA PSYKANA")
+          scriptData: []
+          changes:
+            - key: system.combat.speed
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SeekersInstincts
+        _key: "!actors.items.effects!qdGhfUApK3L60REw.U7VoCtEj3wwWTmTt.d0NSd03Q8u0ehMVI"
     folder: null
     sort: 0
     ownership:
@@ -518,7 +656,27 @@ items:
       requirements: ""
       description: <p>The Threat adds +2 Resilience against Blast attacks.</p>
       display: true
-    effects: []
+    effects:
+      - _id: sfXyU2MwjIBTuhxL
+        name: Voidsheen Cloak
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Voidsheen Cloak
+              trigger: preTakeDamage
+              script: "[Script.VoidsheenCloa00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: VoidsheenCloak
+        _key: "!actors.items.effects!qdGhfUApK3L60REw.7D0RgXpKslIKZmPu.sfXyU2MwjIBTuhxL"
     folder: null
     sort: 0
     ownership:
@@ -557,8 +715,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        self: false
+        dn: 4
+        type: resolve
+        specification: fear
     effects: []
     folder: null
     sort: 0
@@ -575,7 +735,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>When an enemy makes an attack while within 8m, the Threat may spend 1 Ruin to inflict the Hindered (2) condition on the attacker as a Reflexive Action.</p>
       display: true
@@ -600,7 +760,29 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: MZBRAIivVzKtnb4e
+        name: Hindered [2]
+        img: systems/wrath-and-glory/assets/icons/conditions/hindered.svg
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("hindered", {"wrath-and-glory": {value: 2}});
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: CreepingDread
+        _key: "!actors.items.effects!qdGhfUApK3L60REw.t7SceRsLeItRDOIh.MZBRAIivVzKtnb4e"
     folder: null
     sort: 0
     ownership:
@@ -641,7 +823,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 3OyQBJuzjy2yVJ3a
+        name: Mortal Wounds
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDeterminat]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds
+        _key: "!actors.items.effects!qdGhfUApK3L60REw.y86Dt3NDNUoUyBnK.3OyQBJuzjy2yVJ3a"
     folder: null
     sort: 0
     ownership:

@@ -407,8 +407,6 @@ items:
       traits:
         - name: parry
         - name: paired
-          custom: true
-          display: Paired
       upgrades: []
     effects: []
     folder: null
@@ -642,7 +640,29 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: K3CD2LLfgFlldo0q
+        name: Ignore Shock
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ignore Shock
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetIgnoreShock
+        _key: "!actors.items.effects!diB9F1djkrw9N7l0.fsHkMJLX1SO3jNW7.K3CD2LLfgFlldo0q"
     folder: null
     sort: 0
     ownership:

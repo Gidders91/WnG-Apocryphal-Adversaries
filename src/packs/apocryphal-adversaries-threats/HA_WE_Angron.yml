@@ -445,7 +445,7 @@ items:
       salvo: 0
       traits:
         - name: brutal
-        - name: overwhelm
+        - name: overwhelming
       upgrades: []
     effects: []
     folder: null
@@ -561,7 +561,27 @@ items:
       requirements: ""
       description: <p>This Threat is immune to the Fear, Pinned, and Staggered conditions.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 5AWDpTO4CK3l2rbC
+        name: Monstrous Creature
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Condition Immunity
+              trigger: updateDocument
+              script: "[Script.Monstrous000000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Monstrous
+        _key: "!actors.items.effects!heNoOBUVfp7FavOt.oefV1e0xNaODvNcQ.5AWDpTO4CK3l2rbC"
     folder: null
     sort: 0
     ownership:
@@ -668,8 +688,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        self: false
+        dn: 8
+        type: resolve
+        specification: terror
     effects: []
     folder: null
     sort: 0
@@ -793,7 +815,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: jZDE4fvsOUUIfDyJ
+        name: Mortal Wounds
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDeterminat]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds
+        _key: "!actors.items.effects!heNoOBUVfp7FavOt.S2EXI6runSP3xFDh.jZDE4fvsOUUIfDyJ"
     folder: null
     sort: 0
     ownership:

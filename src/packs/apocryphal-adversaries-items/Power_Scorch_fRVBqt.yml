@@ -40,7 +40,29 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: 2DbumTow2Bf1bVfF
+    name: On Fire
+    img: systems/wrath-and-glory/assets/icons/conditions/onfire.svg
+    type: base
+    system:
+      transferData:
+        type: damage
+        documentType: Actor
+      scriptData:
+        - label: Add Condition
+          trigger: immediate
+          script: |-
+            await this.actor.addCondition("onfire");
+            return false;
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: Scorch
+    _key: "!items.effects!fRVBqtGVKB7eJHAX.2DbumTow2Bf1bVfF"
 ownership:
   default: 0
 flags: {}

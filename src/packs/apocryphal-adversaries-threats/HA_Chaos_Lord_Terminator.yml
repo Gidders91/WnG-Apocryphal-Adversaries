@@ -659,8 +659,6 @@ items:
       salvo: 0
       traits:
         - name: paired
-          custom: true
-          display: Paired
         - name: tearing
       upgrades: []
     effects: []
@@ -993,7 +991,49 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: j8YdlpV7hvJsgiOQ
+        name: Mortal Wounds
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDeterminat]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds
+        _key: "!actors.items.effects!HNXcPvPBk7eA5k8b.gwhHP055K6FjWU6K.j8YdlpV7hvJsgiOQ"
+      - _id: erlcoYXjOCfouiwB
+        name: Ignore Shock
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ignore Shock
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetIgnoreShock
+        _key: "!actors.items.effects!HNXcPvPBk7eA5k8b.gwhHP055K6FjWU6K.erlcoYXjOCfouiwB"
     folder: null
     sort: 0
     ownership:

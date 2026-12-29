@@ -427,10 +427,35 @@ items:
       salvo: 0
       traits:
         - name: inflict
-          custom: true
-          display: Inflict (Bleeding)
+          rating: Bleeding
       upgrades: []
-    effects: []
+    effects:
+      - _id: 5MCcsl6PMOjHkrbk
+        name: Bleeding
+        img: systems/wrath-and-glory/assets/icons/conditions/bleeding.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("bleeding");
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+          world:
+            autoInflict:
+              id: bleeding
+              value: null
+        _key: "!actors.items.effects!1FinFlSAnT8s0y8p.L6vX1eLZUSrOAedy.5MCcsl6PMOjHkrbk"
     folder: null
     sort: 0
     ownership:
@@ -464,7 +489,29 @@ items:
       requirements: ""
       description: <p>The Threat reduces the DN of a melee Multi-Attack by 2, as if they had the Dual Wield talent.</p>
       display: true
-    effects: []
+    effects:
+      - _id: sicv8o5ne1HC0Z7Q
+        name: Second Strike
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Multi-Attack
+              trigger: dialog
+              script: "[Script.MultiAttackLess2]"
+              options:
+                hideScript: "[Script.SecondStrike000h]"
+                activateScript: "[Script.SecondStrike000a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SecondStrike
+        _key: "!actors.items.effects!1FinFlSAnT8s0y8p.Cig62ckGG21sUP0P.sicv8o5ne1HC0Z7Q"
     folder: null
     sort: 0
     ownership:

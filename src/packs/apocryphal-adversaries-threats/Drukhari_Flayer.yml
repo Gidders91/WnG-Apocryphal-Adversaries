@@ -394,11 +394,7 @@ items:
       traits:
         - name: agonising
         - name: sustained
-          custom: true
-          display: Sustained
         - name: paired
-          custom: true
-          display: Paired
       upgrades: []
     effects: []
     folder: null
@@ -615,7 +611,49 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: gUQWNG0I2nt9WTP7
+        name: Mortal Wounds
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDeterminat]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds
+        _key: "!actors.items.effects!yKzgdVdbMyixFLce.4kpaZcUiqrSJmBzZ.gUQWNG0I2nt9WTP7"
+      - _id: LjMDVnaUwCuPmwPQ
+        name: Ignore Shock
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ignore Shock
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetIgnoreShock
+        _key: "!actors.items.effects!yKzgdVdbMyixFLce.4kpaZcUiqrSJmBzZ.LjMDVnaUwCuPmwPQ"
     folder: null
     sort: 0
     ownership:

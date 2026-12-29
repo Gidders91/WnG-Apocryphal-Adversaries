@@ -395,8 +395,6 @@ items:
         - name: rapidFire
           rating: 1
         - name: reliable
-          custom: true
-          display: Reliable
       upgrades: []
     effects: []
     folder: null
@@ -570,7 +568,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: GVWMP9u7W946cwM9
+        name: Mortal Wounds
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDeterminat]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds
+        _key: "!actors.items.effects!kJTu2wIko9xEzset.GuOEvtSjh3czNj7V.GVWMP9u7W946cwM9"
     folder: null
     sort: 0
     ownership:

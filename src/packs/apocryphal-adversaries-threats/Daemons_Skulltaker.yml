@@ -395,8 +395,7 @@ items:
         - name: brutal
         - name: parry
         - name: mortal
-          custom: true
-          display: Mortal (1)
+          rating: "1"
       upgrades: []
     effects: []
     folder: null
@@ -415,7 +414,30 @@ items:
       requirements: ""
       description: <p>The Threat becomes Frenzied when within 8m of an enemy who is Bleeding.</p>
       display: true
-    effects: []
+    effects:
+      - _id: TyofmxvopgspYRmS
+        name: Frenzied
+        img: systems/wrath-and-glory/assets/icons/conditions/frenzied.svg
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            selfOnly: true
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("frenzied");
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: BloodForTheBloodGod
+        _key: "!actors.items.effects!o4jKEhJ6aQ9k1jKg.ciHnKQ4GxODsFPMD.TyofmxvopgspYRmS"
     folder: null
     sort: 0
     ownership:
@@ -539,8 +561,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        self: false
+        dn: 4
+        type: resolve
+        specification: fear
     effects: []
     folder: null
     sort: 0
@@ -705,7 +729,49 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 99wkXdaqk1zYsWSg
+        name: Mortal Wounds
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDeterminat]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds
+        _key: "!actors.items.effects!o4jKEhJ6aQ9k1jKg.53vKRPR3WQ4HD3t4.99wkXdaqk1zYsWSg"
+      - _id: Rfqu6jDLfSCxWraZ
+        name: Ignore Shock
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ignore Shock
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetIgnoreShock
+        _key: "!actors.items.effects!o4jKEhJ6aQ9k1jKg.53vKRPR3WQ4HD3t4.Rfqu6jDLfSCxWraZ"
     folder: null
     sort: 0
     ownership:

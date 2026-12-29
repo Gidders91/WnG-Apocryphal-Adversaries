@@ -484,13 +484,57 @@ items:
       salvo: null
       traits:
         - name: blast
-          custom: true
-          display: Blast (D3+3)
+          rating: 1d3+3
         - name: inflict
-          custom: true
-          display: Inflict (On Fire)
+          rating: On Fire
       upgrades: []
-    effects: []
+    effects:
+      - _id: 9WZE6H2FSsNOK6Qy
+        name: On Fire
+        img: systems/wrath-and-glory/assets/icons/conditions/onfire.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("onfire");
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+          world:
+            autoInflict:
+              id: onfire
+              value: null
+        _key: "!actors.items.effects!qp3eLMoQzueuJUnQ.KhVADLQsx1omJpj7.9WZE6H2FSsNOK6Qy"
+      - _id: 0wFRtw22hP9W9qpA
+        name: Roll Blast
+        img: modules/wng-core/assets/icons/weapons/grenade.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Item
+          scriptData:
+            - label: Roll Blast
+              trigger: rollWeaponTest
+              script: "[Script.RollBlast0000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: RollBlast
+        _key: "!actors.items.effects!qp3eLMoQzueuJUnQ.KhVADLQsx1omJpj7.0wFRtw22hP9W9qpA"
     folder: null
     sort: 0
     ownership:
@@ -630,7 +674,29 @@ items:
         - name: assault
         - name: flamer
       upgrades: []
-    effects: []
+    effects:
+      - _id: r7z5nj8nVjXzI7k6
+        name: On Fire
+        img: systems/wrath-and-glory/assets/icons/conditions/onfire.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("onfire");
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Flamer
+        _key: "!actors.items.effects!qp3eLMoQzueuJUnQ.TIdVg4rEx3t31AwG.r7z5nj8nVjXzI7k6"
     folder: null
     sort: 0
     ownership:

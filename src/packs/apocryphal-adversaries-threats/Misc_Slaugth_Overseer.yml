@@ -355,11 +355,8 @@ items:
       traits:
         - name: brutal
         - name: careful
-          custom: true
-          display: Careful
         - name: mortal
-          custom: true
-          display: Mortal (1d3)
+          rating: 1d3
       upgrades: []
     effects: []
     folder: null
@@ -407,8 +404,6 @@ items:
       traits:
         - name: brutal
         - name: fleshbane
-          custom: true
-          display: Fleshbane
       upgrades: []
     effects: []
     folder: null
@@ -444,7 +439,28 @@ items:
       requirements: ""
       description: <p>This Threat adds +2 bonus dice to all tests to climb or escape from being Restrained.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 44W9BRjxFPinZSav
+        name: Elasticity
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Climbing or Escaping Restrained
+              trigger: dialog
+              script: "[Script.Elasticity00000m]"
+              options:
+                hideScript: "[Script.Elasticity00000h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Elasticity
+        _key: "!actors.items.effects!6zFBP3fHIIaiGdOM.jtB2qMxVRyWD4apg.44W9BRjxFPinZSav"
     folder: null
     sort: 0
     ownership:
@@ -461,7 +477,30 @@ items:
       requirements: ""
       description: <p>This Threat cannot be affected by any TELEPATHY psychic powers and adds +2 to the DN of all other psychic powers.</p>
       display: true
-    effects: []
+    effects:
+      - _id: xaWMK9Op2AepxuaV
+        name: Psychic Null
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Psychic Null
+              trigger: dialog
+              script: "[Script.PsychicNull0000m]"
+              options:
+                hideScript: "[Script.NotPsychic000000]"
+                activateScript: "[Script.IsPsychic0000000]"
+                targeter: true
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PsychicNull
+        _key: "!actors.items.effects!6zFBP3fHIIaiGdOM.7wCBMDAGzQaIphzv.xaWMK9Op2AepxuaV"
     folder: null
     sort: 0
     ownership:
@@ -495,7 +534,31 @@ items:
       requirements: ""
       description: <p>This Threat suffers no penalties for being Wounded and cannot suffer the Bleeding condition. They heal 2d3+2 Wounds at the start of each turn.</p>
       display: true
-    effects: []
+    effects:
+      - _id: W3HH22MH2vKRVBOu
+        name: Undying
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Condition Immunity
+              trigger: updateDocument
+              script: "[Script.UndyingOverse00m]"
+              options: {}
+            - label: Heal 2d3+2 Wounds
+              trigger: startTurn
+              script: "[Script.UndyingOverse01m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: UndyingOverseer
+        _key: "!actors.items.effects!6zFBP3fHIIaiGdOM.JkUBTwucdf3SU0i1.W3HH22MH2vKRVBOu"
     folder: null
     sort: 0
     ownership:
@@ -534,8 +597,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        self: false
+        dn: 5
+        type: resolve
+        specification: fear
     effects: []
     folder: null
     sort: 0
@@ -577,7 +642,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: dbygueBYRNWlo1J2
+        name: Neurophage
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Consume Brain
+              trigger: manual
+              script: "[Script.GainRuin00000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Neurophage
+        _key: "!actors.items.effects!6zFBP3fHIIaiGdOM.jX1YuPUAg4O6tjgc.dbygueBYRNWlo1J2"
     folder: null
     sort: 0
     ownership:
@@ -618,7 +703,33 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: r05Vuncbsp2lE3GN
+        name: "Ruin: Necrotic Grasp"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: "Necrotic Grasp: Range 5 and Mortal (1) (1 Ruin)"
+              trigger: dialog
+              script: "[Script.NecroticGrasp00m]"
+              options:
+                hideScript: "[Script.NotMelee00000000]"
+                submissionScript: "[Script.SpendRuin0000000]"
+            - label: Mortal (1)
+              trigger: preApplyDamage
+              script: "[Script.NecroticGrasp01m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: NecroticGrasp
+        _key: "!actors.items.effects!6zFBP3fHIIaiGdOM.Z4uEeFLnnpVrekic.r05Vuncbsp2lE3GN"
     folder: null
     sort: 0
     ownership:

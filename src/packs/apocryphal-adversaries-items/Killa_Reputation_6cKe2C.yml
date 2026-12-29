@@ -10,7 +10,57 @@ system:
   requirements: ""
   description: <p>(Freebooterz.) Enemies within 3m of this Adversary add +1 to the DN to all Resolve tests. FREEBOOTER ORKS within 6m of the Adversary add +1 to their Resolve.</p>
   display: true
-effects: []
+effects:
+  - _id: A9x2ThQtDAjgpGNg
+    name: Killer Reputation (Enemies)
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "3"
+        filter: return this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Killer Reputation
+          trigger: dialog
+          script: "[Script.KillerReputat00m]"
+          options:
+            hideScript: "[Script.NotResolve000000]"
+            activateScript: "[Script.IsResolve0000000]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: KillerReputation
+    _key: "!items.effects!tAunCJue69BwWQ54.A9x2ThQtDAjgpGNg"
+  - _id: ZfjzeWtGgpIhMIlV
+    name: Killer Reputation (Freebooterz)
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "6"
+        filter: return !this.actor.hasKeyword(["FREEBOOTER", "FREEBOOTERZ"])
+      scriptData: []
+      changes:
+        - key: system.combat.resolve.bonus
+          type: add
+          value: 1
+          phase: initial
+          priority: null
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: KillerReputation
+    _key: "!items.effects!tAunCJue69BwWQ54.ZfjzeWtGgpIhMIlV"
 ownership:
   default: 0
 flags: {}

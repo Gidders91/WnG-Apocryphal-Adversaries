@@ -394,8 +394,6 @@ items:
       traits:
         - name: brutal
         - name: paired
-          custom: true
-          display: Paired
       upgrades: []
     effects: []
     folder: null
@@ -606,7 +604,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: lz9T3jqkrDGeKjE0
+        name: Mortal Wounds
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDeterminat]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds
+        _key: "!actors.items.effects!sZEPP2w5j6Kt00Ed.yVeRljmW8xPWF4K7.lz9T3jqkrDGeKjE0"
     folder: null
     sort: 0
     ownership:

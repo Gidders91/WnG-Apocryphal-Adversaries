@@ -380,8 +380,6 @@ items:
       salvo: 0
       traits:
         - name: tearing
-          custom: true
-          display: Tearing
       upgrades: []
     effects: []
     folder: null
@@ -474,8 +472,6 @@ items:
       salvo: 0
       traits:
         - name: reaping
-          custom: true
-          display: Reaping
       upgrades: []
     effects: []
     folder: null
@@ -579,7 +575,29 @@ items:
       requirements: ""
       description: <p>This Threat reduces the Multi-Attack penalty by 2 DN, as though it had the Dual Wield Talent.</p>
       display: true
-    effects: []
+    effects:
+      - _id: ZYK54k0S67gkVVno
+        name: Second Strike
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Multi-Attack
+              trigger: dialog
+              script: "[Script.MultiAttackLess2]"
+              options:
+                hideScript: "[Script.SecondStrike000h]"
+                activateScript: "[Script.SecondStrike000a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SecondStrike
+        _key: "!actors.items.effects!svu0qcJJbjYDhxqc.rwy4ZHopyGR8Asl2.ZYK54k0S67gkVVno"
     folder: null
     sort: 0
     ownership:

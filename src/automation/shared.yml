@@ -1,0 +1,199 @@
+# Scripts and rules used by more than one faction.
+# "scripts" are named: any rule in this folder can use one by writing $Name.
+scripts:
+  # ---- Conditions for hiding or ticking a dialog option
+  IsMelee: return args.weapon?.isMelee;
+  NotMelee: return !args.weapon?.isMelee;
+  IsRanged: return args.weapon?.isRanged;
+  NotRanged: return !args.weapon?.isRanged;
+  IsAttack: return !!args.weapon;
+  NotAttack: return !args.weapon;
+  IsPsychic: return args.skill == "psychicMastery";
+  NotPsychic: return args.skill != "psychicMastery";
+  IsResolve: return args.context.resolve;
+  NotResolve: return !args.context.resolve;
+  IsWounded: return args.actor.statuses.has("wounded");
+  NotWounded: return !args.actor.statuses.has("wounded");
+  IsMulti: return args.context.multi > 1;
+  NotMulti: return !(args.context.multi > 1);
+
+  # ---- Ruin
+  GainRuin: |
+    game.wng.RuinGloryCounter.changeCounter(1, "ruin");
+    this.script.notification("Gained 1 Ruin");
+  SpendRuin: |
+    game.wng.RuinGloryCounter.changeCounter(-1, "ruin");
+    this.script.notification("Spent 1 Ruin");
+  GainRuin1d3: |
+    let roll = await new Roll("1d3").evaluate();
+    game.wng.RuinGloryCounter.changeCounter(roll.total, "ruin");
+    this.script.notification(`Gained ${roll.total} Ruin`);
+
+  # ---- Determination
+  MortalDetermination: args.mortalDetermination = true;
+  IgnoreShock: args.fields.ignoreShock = true;
+  IsDetermination: return args.context.determination;
+  NotDetermination: return !args.context.determination;
+  RecoverShock: |
+    // Regain 1 Shock for every Exalted Icon on the Determination roll
+    let det = args.report?.determination;
+    if (!det) return;
+
+    let exalted = det.result.dice.filter(d => d.result == 6).length;
+    let cancel = Math.min(exalted, args.shock);
+    args.shock -= cancel;
+
+    let leftover = exalted - cancel;
+    let current = this.actor.system.combat.shock.value;
+    if (leftover > 0 && current > 0) {
+        args.updateObj["system.combat.shock.value"] = Math.max(0, current - leftover);
+    }
+  AddAttackED: |
+    // The damage card is linked when Determination is rolled from Apply Damage
+    let damage = game.messages.get(args.context.message)?.system.damage;
+    args.fields.pool += damage?.result.ed || 0;
+
+  # ---- Penalties, extra dice and re-rolls
+  IgnoreWounded: args.fields.difficulty--;
+  # Tier is read from the system setting, because vehicles have none and the dialog's own "tier" fails against them
+  TierDice: args.fields.pool += game.settings.get("wrath-and-glory", "tier");
+  TierED: args.fields.ed.value += game.settings.get("wrath-and-glory", "tier");
+  TierDN: args.fields.difficulty += game.settings.get("wrath-and-glory", "tier");
+  TierDiceAndED: |
+    let tier = game.settings.get("wrath-and-glory", "tier");
+    args.fields.pool += tier;
+    args.fields.ed.value += tier;
+  MultiAttackLess2: args.fields.difficulty -= 2;
+  BrutalAttack: args.fields.damageDice.values.threes += 1; args.fields.damageDice.values.fives += 1;
+  StealthPool: args.fields.pool = args.actor.system.skills.stealth.total;
+  AfterFirstRound: return game.combat?.round >= 2;
+  RerollOnes: |
+    let ones = args.result.dice.filter(d => d.result == 1).length;
+    if (ones) this.script.notification(`You may re-roll ${ones} dice that rolled 1.`);
+
+  MeleeRerollOnes: |
+    let ones = args.result.dice.filter(d => d.result == 1).length;
+    if (args.weapon?.isMelee && ones) this.script.notification(`You may re-roll ${ones} dice that rolled 1.`);
+
+  # ---- Auras that lend the leader's Resolve or Conviction
+  UseLeaderResolve: args.fields.pool = Math.max(args.fields.pool, this.effect.sourceActor.system.combat.resolve.total);
+  HideLeaderResolve: return !args.context.resolve || !this.effect.sourceActor;
+  UseLeaderConviction: args.fields.pool = Math.max(args.fields.pool, this.effect.sourceActor.system.combat.conviction.total);
+  HideLeaderConviction: return !args.context.conviction || !this.effect.sourceActor;
+
+  # ---- Durations
+  UntilSourceTurn: |
+    // "Until the start of X's next turn"
+    let source = this.effect.sourceActor;
+    if (source && args.combat.combatant?.actor?.uuid == source.uuid) await this.effect.delete();
+
+  # ---- Weapons
+  RollBlast: |
+    // Blast rating written as dice, e.g. Blast (2d3)
+    let rating = this.item.system.traits.has("blast")?.rating;
+    if (!rating || Number.isNumeric(rating)) return;
+    let roll = await new Roll(rating).evaluate();
+    args.result.blast = roll.total;
+    if (args.testData.salvo == "barrage") args.result.blast += Number(this.item.system.salvo) || 0;
+  ExaltedMortal: |
+    let exalted = args.damageRoll?.result.dice.filter(d => d.result == 6).length || 0;
+    if (exalted) args.modifiers.mortal.push({ label: this.effect.name, value: exalted });
+  MeleeExaltedMortal: |
+    let exalted = args.damageRoll?.result.dice.filter(d => d.result == 6).length || 0;
+    if (args.test?.weapon?.isMelee && exalted) args.modifiers.mortal.push({ label: this.effect.name, value: exalted });
+
+rules:
+  # ---- Determination abilities, matched on their printed wording
+  DetMortalWounds:
+    types: [ability]
+    text: (may|can) roll Determination against Mortal Wounds|Determination may be rolled against Mortal Wounds|vs Mortal Wounds|may cancel Mortal Wounds
+    skip: With a Slabshield
+    match: ^determination
+    effects:
+      - name: Mortal Wounds
+        scripts:
+          - { trigger: preTakeDamage, label: Determination against Mortal Wounds, script: $MortalDetermination }
+  DetIgnoreShock:
+    types: [ability]
+    text: (ignored|negated) (instead of|rather than)( being)? convert(ed)?|ignored, not converted to Shock|not suffer Shock (when rolling Determination|for wounds negated)|does not cost Shock|no Shock or Ruin cost
+    match: ^determination
+    effects:
+      - name: Ignore Shock
+        scripts:
+          - { trigger: dialog, label: Ignore Shock, script: $IgnoreShock, hide: $NotDetermination, activate: $IsDetermination }
+  DetRecoverShock:
+    types: [ability]
+    text: (regain(s|ing)?|recover(s|ing)?) 1 Shock for (every|each) Exalted Icon|Each Exalted Icon (rolled recovers|restores) 1 Shock
+    match: ^determination
+    effects:
+      - name: Recover Shock
+        scripts:
+          - { trigger: takeDamage, label: Recover Shock, script: $RecoverShock }
+  DetAddED:
+    types: [ability]
+    text: additional dice equal to the ED of the attack
+    match: ^determination
+    effects:
+      - name: Add Attack ED
+        scripts:
+          - { trigger: dialog, label: Add the attack's ED, script: $AddAttackED, hide: $NotDetermination, activate: $IsDetermination }
+
+  # ---- Ruin at the start of the turn
+  StartTurnRuin:
+    types: [talent, gear]
+    text: ^(\([^)]*\) )?At the start of each of .{1,60} turns?,? (gain 1 Ruin|add 1 to Ruin)
+    effects:
+      - scripts:
+          - { trigger: startTurn, label: Gain Ruin, script: $GainRuin }
+  StartTurnRuin1d3:
+    types: [talent]
+    text: ^At the start of each of .{1,60} turns?,? add 1d3 to Ruin
+    effects:
+      - scripts:
+          - { trigger: startTurn, label: Gain Ruin, script: $GainRuin1d3 }
+
+  # ---- Common talents
+  MonstrousTerror:
+    rules: [Monstrous Creature]
+    text: immune to the Fear, Terror, Pinned,? and Staggered conditions
+    effects:
+      - scripts:
+          - trigger: updateDocument
+            label: Condition Immunity
+            script: |
+              for (let key of ["fear", "terror", "pinned", "staggered"]) {
+                  let condition = this.actor.hasCondition(key);
+                  if (!condition) continue;
+                  await condition.delete();
+                  this.script.notification(`Removed ${condition.name}`);
+              }
+  Monstrous:
+    rules: [Monstrous Creature]
+    text: immune to the Fear, Pinned,? and Staggered conditions
+    effects:
+      - scripts:
+          - trigger: updateDocument
+            label: Condition Immunity
+            script: |
+              for (let key of ["fear", "pinned", "staggered"]) {
+                  let condition = this.actor.hasCondition(key);
+                  if (!condition) continue;
+                  await condition.delete();
+                  this.script.notification(`Removed ${condition.name}`);
+              }
+  SecondStrike:
+    rules: [Second Strike]
+    text: (reduces the DN of a melee Multi-Attack by 2|reduces the Multi-Attack Penalty by 2)
+    effects:
+      - scripts:
+          - { trigger: dialog, label: Multi-Attack, script: $MultiAttackLess2, hide: return !args.weapon?.isMelee || !(args.context.multi > 1);, activate: return true; }
+  UnbridledViolence:
+    rules: [Unbridled Violence, Slasha]
+    effects:
+      - scripts:
+          - { trigger: dialog, label: Reduced Multi-Attack Penalty, script: $MultiAttackLess2, hide: $NotMulti, activate: $IsMulti }
+  BloodForTheBloodGod:
+    rules: [Blood for the Blood God]
+    text: ^The Threat becomes Frenzied when within 8m of an enemy who is Bleeding
+    effects:
+      - { condition: frenzied, transfer: self }

@@ -39,7 +39,33 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: SlkyETPDeoZg81eD
+    name: Hindered [2]
+    img: systems/wrath-and-glory/assets/icons/conditions/hindered.svg
+    type: base
+    system:
+      transferData:
+        type: area
+        documentType: Actor
+        area:
+          radius: "6"
+          duration: instantaneous
+        filter: return this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Add Condition
+          trigger: immediate
+          script: |-
+            await this.actor.addCondition("hindered", {"wrath-and-glory": {value: 2}});
+            return false;
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: SymphonyOfPain
+    _key: "!items.effects!YH8XP6heFi6IQBMZ.SlkyETPDeoZg81eD"
 ownership:
   default: 0
 flags: {}

@@ -379,8 +379,7 @@ items:
       ammo: ""
       salvo: 0
       traits:
-        - &ref_0
-          name: agonising
+        - name: agonising
       upgrades: []
     effects: []
     folder: null
@@ -427,11 +426,37 @@ items:
       salvo: 3
       traits:
         - name: assault
-        - *ref_0
+        - name: agonising
         - name: inflict
           rating: Pinned
       upgrades: []
-    effects: []
+    effects:
+      - _id: RfWntdKhM7IFUi27
+        name: Pinned
+        img: systems/wrath-and-glory/assets/icons/conditions/pinned.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("pinned");
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+          world:
+            autoInflict:
+              id: pinned
+              value: null
+        _key: "!actors.items.effects!5dvx3nKLe0fluFvi.O5uZAduWsuCp0ct8.RfWntdKhM7IFUi27"
     folder: null
     sort: 0
     ownership:

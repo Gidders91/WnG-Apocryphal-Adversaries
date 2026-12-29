@@ -385,8 +385,6 @@ items:
         - name: rapidFire
           rating: 3
         - name: tesla
-          custom: true
-          display: Tesla
       upgrades: []
     effects: []
     folder: null
@@ -456,7 +454,27 @@ items:
       requirements: ""
       description: <p>At the start of each of the Slann’s turns, gain 1 Ruin.</p>
       display: true
-    effects: []
+    effects:
+      - _id: bjLpWXIQT5i4teRD
+        name: Foresight
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Gain Ruin
+              trigger: startTurn
+              script: "[Script.GainRuin00000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: StartTurnRuin
+        _key: "!actors.items.effects!5MViDw0Cha2glhN8.Mz3TFlGU0MC0ZZU8.bjLpWXIQT5i4teRD"
     folder: null
     sort: 0
     ownership:
@@ -613,7 +631,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: KlzMuQZFsFxxfa6Q
+        name: Mortal Wounds
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDeterminat]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds
+        _key: "!actors.items.effects!5MViDw0Cha2glhN8.z0m855ciUmknUZ28.KlzMuQZFsFxxfa6Q"
     folder: null
     sort: 0
     ownership:

@@ -406,8 +406,6 @@ items:
       salvo: 0
       traits:
         - name: paired
-          custom: true
-          display: Paired
       upgrades: []
     effects: []
     folder: null
@@ -522,7 +520,27 @@ items:
       requirements: ""
       description: "<p>Monstrous Creature: This Threat is immune to the Fear, Terror, Pinned, and Staggered conditions.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: 4mmvDwGsUZuqwCh7
+        name: Monstrous Creature
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Condition Immunity
+              trigger: updateDocument
+              script: "[Script.MonstrousTerr00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MonstrousTerror
+        _key: "!actors.items.effects!klbjuXJfi84q35rl.ndZuFQW5cmcNpFbk.4mmvDwGsUZuqwCh7"
     folder: null
     sort: 0
     ownership:
@@ -556,7 +574,29 @@ items:
       requirements: ""
       description: "<p>Second Strike: this Threat reduces the Multi-Attack penalty by 2 DN, as though it had the Dual Wield Talent.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: oJiMvZfwx4qgqnwW
+        name: Second Strike
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Multi-Attack
+              trigger: dialog
+              script: "[Script.MultiAttackLess2]"
+              options:
+                hideScript: "[Script.SecondStrike000h]"
+                activateScript: "[Script.SecondStrike000a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SecondStrike
+        _key: "!actors.items.effects!klbjuXJfi84q35rl.SL1MGogmWfokNMHO.oJiMvZfwx4qgqnwW"
     folder: null
     sort: 0
     ownership:
@@ -663,8 +703,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        self: false
+        dn: 5
+        type: resolve
+        specification: terror
     effects: []
     folder: null
     sort: 0
@@ -829,7 +871,49 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: aKOBQsH0Gcfjie8N
+        name: Mortal Wounds
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDeterminat]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds
+        _key: "!actors.items.effects!klbjuXJfi84q35rl.3MVaBbo7synyGeTu.aKOBQsH0Gcfjie8N"
+      - _id: OpTv9CKjUETxYC1Q
+        name: Ignore Shock
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ignore Shock
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetIgnoreShock
+        _key: "!actors.items.effects!klbjuXJfi84q35rl.3MVaBbo7synyGeTu.OpTv9CKjUETxYC1Q"
     folder: null
     sort: 0
     ownership:

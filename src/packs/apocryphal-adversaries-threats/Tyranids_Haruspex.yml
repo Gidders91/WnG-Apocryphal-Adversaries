@@ -382,10 +382,35 @@ items:
         - name: assault
         - name: pistol
         - name: inflict
-          custom: true
-          display: Inflict (Restrained 5)
+          rating: Restrained 5
       upgrades: []
-    effects: []
+    effects:
+      - _id: CXcCfwZxGpQnUCYJ
+        name: Restrained [5]
+        img: systems/wrath-and-glory/assets/icons/conditions/restrained.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("restrained", {"wrath-and-glory": {value: 5}});
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+          world:
+            autoInflict:
+              id: restrained
+              value: 5
+        _key: "!actors.items.effects!3WFXFxjBrUulKMEi.JZMiRt3YhJXE1zjJ.CXcCfwZxGpQnUCYJ"
     folder: null
     sort: 0
     ownership:
@@ -430,13 +455,36 @@ items:
       salvo: 0
       traits:
         - name: inflict
-          custom: true
-          display: Inflict (Restrained 5)
+          rating: Restrained 5
         - name: reaping
-          custom: true
-          display: Reaping
       upgrades: []
-    effects: []
+    effects:
+      - _id: jPHvfXEw7LsrUcPC
+        name: Restrained [5]
+        img: systems/wrath-and-glory/assets/icons/conditions/restrained.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("restrained", {"wrath-and-glory": {value: 5}});
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+          world:
+            autoInflict:
+              id: restrained
+              value: 5
+        _key: "!actors.items.effects!3WFXFxjBrUulKMEi.serv4I3NU3TFlC3x.jPHvfXEw7LsrUcPC"
     folder: null
     sort: 0
     ownership:
@@ -516,7 +564,27 @@ items:
       requirements: ""
       description: "<p>Monstrous Creature: This Threat is immune to the Fear, Terror, Pinned, and Staggered conditions.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: QptWV7sWdVn3eZGT
+        name: Monstrous Creature
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Condition Immunity
+              trigger: updateDocument
+              script: "[Script.MonstrousTerr00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MonstrousTerror
+        _key: "!actors.items.effects!3WFXFxjBrUulKMEi.rMtAp4xXIKEKBzip.QptWV7sWdVn3eZGT"
     folder: null
     sort: 0
     ownership:
@@ -606,8 +674,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        self: false
+        dn: 3
+        type: resolve
+        specification: terror
     effects: []
     folder: null
     sort: 0
@@ -649,7 +719,29 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: menTsfQCfAisHwgl
+        name: Ignore Shock
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ignore Shock
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetIgnoreShock
+        _key: "!actors.items.effects!3WFXFxjBrUulKMEi.nSPh77czlrFelbUQ.menTsfQCfAisHwgl"
     folder: null
     sort: 0
     ownership:

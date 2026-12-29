@@ -478,7 +478,27 @@ items:
           custom: true
           display: Blessed (2)
       upgrades: []
-    effects: []
+    effects:
+      - _id: sTgSunQpswpmRvua
+        name: Psyk-Out Grenade
+        img: modules/wng-core/assets/icons/weapons/grenade.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Item
+          scriptData:
+            - label: Mortal Wounds to Psykers and Daemons
+              trigger: preApplyDamage
+              script: "[Script.AnathemaMortal00]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PsykOutGrenade
+        _key: "!actors.items.effects!1dPxedEOpjSpipzN.7dvUaYeLXsK8xb5h.sTgSunQpswpmRvua"
     folder: null
     sort: 0
     ownership:
@@ -529,7 +549,55 @@ items:
       requirements: ""
       description: <p>This Threat may not be affected by Psychic Powers, and any PSYKER attempting or targeting a psychic power within 7m adds +4 DN.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 6opPwnY4Dy9PWHg3
+        name: Untouchable
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Targeting an Untouchable
+              trigger: dialog
+              script: "[Script.UntouchableSe00m]"
+              options:
+                hideScript: "[Script.NotPsychic000000]"
+                activateScript: "[Script.IsPsychic0000000]"
+                targeter: true
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: UntouchableSelf
+        _key: "!actors.items.effects!1dPxedEOpjSpipzN.hMdlYKF690UlU8Vp.6opPwnY4Dy9PWHg3"
+      - _id: RIlCEkGbmZmymUnP
+        name: Untouchable (Aura)
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "7"
+            filter: return !this.actor.hasKeyword("PSYKER")
+          scriptData:
+            - label: Untouchable
+              trigger: dialog
+              script: "[Script.UntouchableCu00m]"
+              options:
+                hideScript: "[Script.NotPsychic000000]"
+                activateScript: "[Script.IsPsychic0000000]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: UntouchableCulexus
+        _key: "!actors.items.effects!1dPxedEOpjSpipzN.hMdlYKF690UlU8Vp.RIlCEkGbmZmymUnP"
     folder: null
     sort: 0
     ownership:
@@ -546,7 +614,50 @@ items:
       requirements: ""
       description: <p>Attacks against PSYKERS and DAEMONS suffer 1 Mortal Wound for each Exalted Icon rolled on the ED. DAEMONS may not roll Determination while within 7m.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 3txGz6KdfGEpe9Vm
+        name: Anathema
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Anathema
+              trigger: preApplyDamage
+              script: "[Script.AnathemaMortal00]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Anathema
+        _key: "!actors.items.effects!1dPxedEOpjSpipzN.q2m7AkJdJfGluU7f.3txGz6KdfGEpe9Vm"
+      - _id: f8jS24lXJJ8kRlF0
+        name: Anathema (Aura)
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "7"
+            filter: return !this.actor.hasKeyword("DAEMON")
+          scriptData:
+            - label: No Determination
+              trigger: preTakeDamage
+              script: "[Script.NoDetermination0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Anathema
+        _key: "!actors.items.effects!1dPxedEOpjSpipzN.q2m7AkJdJfGluU7f.f8jS24lXJJ8kRlF0"
     folder: null
     sort: 0
     ownership:
@@ -585,8 +696,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        self: false
+        dn: 5
+        type: resolve
+        specification: terror
     effects: []
     folder: null
     sort: 0
@@ -628,7 +741,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: cZobwA2N7rbnnP46
+        name: Mortal Wounds
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDeterminat]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds
+        _key: "!actors.items.effects!1dPxedEOpjSpipzN.ltcw8lXsdTEozvz8.cZobwA2N7rbnnP46"
     folder: null
     sort: 0
     ownership:

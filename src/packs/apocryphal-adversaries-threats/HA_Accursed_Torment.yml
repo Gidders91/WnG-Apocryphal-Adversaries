@@ -431,12 +431,8 @@ items:
       ammo: ""
       salvo: 0
       traits:
-        - name: overwhelm
-          custom: true
-          display: Overwhelm
+        - name: overwhelming
         - name: reaping
-          custom: true
-          display: Reaping
       upgrades: []
     effects: []
     folder: null
@@ -511,8 +507,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        self: false
+        dn: 5
+        type: resolve
+        specification: fear
     effects: []
     folder: null
     sort: 0
@@ -636,7 +634,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 2rDqs89P7JQnuNNf
+        name: Mortal Wounds
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDeterminat]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds
+        _key: "!actors.items.effects!A5BjxERzaawLdC88.b3LTlrPrJVPqKEN1.2rDqs89P7JQnuNNf"
     folder: null
     sort: 0
     ownership:

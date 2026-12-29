@@ -40,7 +40,73 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: IuCOwvxTdkf0CN96
+    name: Exhausted
+    img: systems/wrath-and-glory/assets/icons/conditions/exhausted.svg
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+      scriptData:
+        - label: Add Condition
+          trigger: immediate
+          script: |-
+            await this.actor.addCondition("exhausted");
+            return false;
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: Wither
+    _key: "!items.effects!HOqza39plM8HVewM.IuCOwvxTdkf0CN96"
+  - _id: bjvXO7AfgyjZfGCN
+    name: Hindered [1]
+    img: systems/wrath-and-glory/assets/icons/conditions/hindered.svg
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+      scriptData:
+        - label: Add Condition
+          trigger: immediate
+          script: |-
+            await this.actor.addCondition("hindered", {"wrath-and-glory": {value: 1}});
+            return false;
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: Wither
+    _key: "!items.effects!HOqza39plM8HVewM.bjvXO7AfgyjZfGCN"
+  - _id: 2ruKLgDjAazTuOtw
+    name: Vulnerable [1]
+    img: systems/wrath-and-glory/assets/icons/conditions/vulnerable.svg
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+      scriptData:
+        - label: Add Condition
+          trigger: immediate
+          script: |-
+            await this.actor.addCondition("vulnerable", {"wrath-and-glory": {value: 1}});
+            return false;
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: Wither
+    _key: "!items.effects!HOqza39plM8HVewM.2ruKLgDjAazTuOtw"
 ownership:
   default: 0
 flags: {}

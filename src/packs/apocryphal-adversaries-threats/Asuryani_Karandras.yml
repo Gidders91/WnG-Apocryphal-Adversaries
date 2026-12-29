@@ -492,8 +492,6 @@ items:
         - name: parry
         - name: silent
         - name: reaping
-          custom: true
-          display: Reaping
       upgrades: []
     effects: []
     folder: null
@@ -597,7 +595,29 @@ items:
       requirements: ""
       description: <p>Karandras reduces the Multi-Attack Penalty by 2 DN, as though he had the Dual Wield Talent.</p>
       display: true
-    effects: []
+    effects:
+      - _id: sftDw9xbbP144aRY
+        name: Second Strike
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Multi-Attack
+              trigger: dialog
+              script: "[Script.MultiAttackLess2]"
+              options:
+                hideScript: "[Script.SecondStrike000h]"
+                activateScript: "[Script.SecondStrike000a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SecondStrike
+        _key: "!actors.items.effects!LBTg2sfwuFd6dxyT.1oqCOSJR0IUgo9eG.sftDw9xbbP144aRY"
     folder: null
     sort: 0
     ownership:
@@ -812,7 +832,49 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: Gy4aZBTCidwj31ZW
+        name: Mortal Wounds
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDeterminat]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds
+        _key: "!actors.items.effects!LBTg2sfwuFd6dxyT.iNUJWqpb4WDmkshZ.Gy4aZBTCidwj31ZW"
+      - _id: LgmKm8n85d2rBkOK
+        name: Ignore Shock
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ignore Shock
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetIgnoreShock
+        _key: "!actors.items.effects!LBTg2sfwuFd6dxyT.iNUJWqpb4WDmkshZ.LgmKm8n85d2rBkOK"
     folder: null
     sort: 0
     ownership:

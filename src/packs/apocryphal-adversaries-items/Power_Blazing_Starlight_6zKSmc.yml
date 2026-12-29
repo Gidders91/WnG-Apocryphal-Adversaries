@@ -40,7 +40,33 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: JTgXox4iZLIRhLOw
+    name: Blinded
+    img: systems/wrath-and-glory/assets/icons/conditions/blinded.svg
+    type: base
+    system:
+      transferData:
+        type: area
+        documentType: Actor
+        area:
+          radius: "8"
+          duration: instantaneous
+        filter: return this.actor.hasKeyword("SERAPHON")
+      scriptData:
+        - label: Add Condition
+          trigger: immediate
+          script: |-
+            await this.actor.addCondition("blinded");
+            return false;
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: BlazingStarlight
+    _key: "!items.effects!6zKSmcMj0BKqeFxe.JTgXox4iZLIRhLOw"
 ownership:
   default: 0
 flags: {}

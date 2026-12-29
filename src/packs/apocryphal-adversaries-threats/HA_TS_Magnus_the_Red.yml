@@ -546,7 +546,27 @@ items:
       requirements: ""
       description: <p>This Threat is immune to the Fear, Pinned, and Staggered conditions.</p>
       display: true
-    effects: []
+    effects:
+      - _id: DAU8kS0zcNAq2FBQ
+        name: Monstrous Creature
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Condition Immunity
+              trigger: updateDocument
+              script: "[Script.Monstrous000000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Monstrous
+        _key: "!actors.items.effects!6FrU12ttlgkpYGaO.TrJONBeVAf6qRs54.DAU8kS0zcNAq2FBQ"
     folder: null
     sort: 0
     ownership:
@@ -636,8 +656,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        self: false
+        dn: 7
+        type: resolve
+        specification: terror
     effects: []
     folder: null
     sort: 0
@@ -802,7 +824,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: qjpvQ3hNWuYYcoCK
+        name: Mortal Wounds
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDeterminat]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds
+        _key: "!actors.items.effects!6FrU12ttlgkpYGaO.Pzx91OGVDP9iYSN7.qjpvQ3hNWuYYcoCK"
     folder: null
     sort: 0
     ownership:

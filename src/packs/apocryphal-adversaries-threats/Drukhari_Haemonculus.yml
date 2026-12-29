@@ -358,13 +358,8 @@ items:
       salvo: 1
       traits:
         - name: pistol
-        - &ref_0
-          name: fleshbane
-          custom: true
-          display: Fleshbane
+        - name: fleshbane
         - name: tearing
-          custom: true
-          display: Tearing
       upgrades: []
     effects: []
     folder: null
@@ -410,10 +405,8 @@ items:
       ammo: ""
       salvo: 0
       traits:
-        - *ref_0
+        - name: fleshbane
         - name: reaping
-          custom: true
-          display: Reaping
       upgrades: []
     effects: []
     folder: null
@@ -459,7 +452,7 @@ items:
       ammo: ""
       salvo: 0
       traits:
-        - *ref_0
+        - name: fleshbane
       upgrades: []
     effects: []
     folder: null
@@ -512,7 +505,29 @@ items:
       requirements: ""
       description: "<p>Second Strike: this Threat reduces the Multi-Attack penalty by 2 DN, as though it had the Dual Wield Talent.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: vtqDdkJsm8A4G9A9
+        name: Second Strike
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Multi-Attack
+              trigger: dialog
+              script: "[Script.MultiAttackLess2]"
+              options:
+                hideScript: "[Script.SecondStrike000h]"
+                activateScript: "[Script.SecondStrike000a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SecondStrike
+        _key: "!actors.items.effects!6EwwN2b1WwEfGeFg.hczagT5uOTkEmGrk.vtqDdkJsm8A4G9A9"
     folder: null
     sort: 0
     ownership:
@@ -710,7 +725,49 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: UoPuiqvPf9IXra6L
+        name: Mortal Wounds
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDeterminat]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds
+        _key: "!actors.items.effects!6EwwN2b1WwEfGeFg.I6XVsZHaiBjncrn7.UoPuiqvPf9IXra6L"
+      - _id: 1lP1q4C5lZbq0jk2
+        name: Ignore Shock
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ignore Shock
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetIgnoreShock
+        _key: "!actors.items.effects!6EwwN2b1WwEfGeFg.I6XVsZHaiBjncrn7.1lP1q4C5lZbq0jk2"
     folder: null
     sort: 0
     ownership:

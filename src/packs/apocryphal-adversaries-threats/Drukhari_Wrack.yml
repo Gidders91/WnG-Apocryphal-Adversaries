@@ -357,10 +357,7 @@ items:
       ammo: ""
       salvo: 0
       traits:
-        - &ref_0
-          name: fleshbane
-          custom: true
-          display: Fleshbane
+        - name: fleshbane
       upgrades: []
     effects: []
     folder: null
@@ -410,7 +407,29 @@ items:
         - name: assault
         - name: flamer
       upgrades: []
-    effects: []
+    effects:
+      - _id: gHahXe97U3L4g00b
+        name: On Fire
+        img: systems/wrath-and-glory/assets/icons/conditions/onfire.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("onfire");
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Flamer
+        _key: "!actors.items.effects!UBKffYQmdNhAKMj7.rMVKXyKDpzpjYhMl.gHahXe97U3L4g00b"
     folder: null
     sort: 0
     ownership:
@@ -455,12 +474,37 @@ items:
       salvo: 1
       traits:
         - name: assault
-        - *ref_0
+        - name: fleshbane
         - name: inflict
-          custom: true
-          display: Inflict (Bleeding)
+          rating: Bleeding
       upgrades: []
-    effects: []
+    effects:
+      - _id: bIXzgLSwurmoe6au
+        name: Bleeding
+        img: systems/wrath-and-glory/assets/icons/conditions/bleeding.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("bleeding");
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+          world:
+            autoInflict:
+              id: bleeding
+              value: null
+        _key: "!actors.items.effects!UBKffYQmdNhAKMj7.YkOlefm7Xouaxdft.bIXzgLSwurmoe6au"
     folder: null
     sort: 0
     ownership:
@@ -651,7 +695,49 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: Lm5S1hSxYhJXIETY
+        name: Mortal Wounds
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDeterminat]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds
+        _key: "!actors.items.effects!UBKffYQmdNhAKMj7.EjT4TWw8d6udTpPn.Lm5S1hSxYhJXIETY"
+      - _id: KbHuU6FFUhMC2X17
+        name: Ignore Shock
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ignore Shock
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetIgnoreShock
+        _key: "!actors.items.effects!UBKffYQmdNhAKMj7.EjT4TWw8d6udTpPn.KbHuU6FFUhMC2X17"
     folder: null
     sort: 0
     ownership:

@@ -368,8 +368,6 @@ items:
       traits:
         - name: assault
         - name: fleshbane
-          custom: true
-          display: Fleshbane
       upgrades: []
     effects: []
     folder: null
@@ -463,8 +461,6 @@ items:
       traits:
         - name: assault
         - name: fleshbane
-          custom: true
-          display: Fleshbane
       upgrades: []
     effects: []
     folder: null
@@ -547,7 +543,34 @@ items:
       requirements: ""
       description: "<p>Skinks may add a Star-Buckler: +1 to Defence and Resilience.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: g0mJiXumawmgLjmv
+        name: Star-Buckler (option)
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData: []
+          changes:
+            - key: system.combat.defence.bonus
+              type: add
+              value: 1
+              phase: initial
+              priority: null
+            - key: system.combat.resilience.bonus
+              type: add
+              value: 1
+              phase: initial
+              priority: null
+        disabled: true
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: StarBuckler
+        _key: "!actors.items.effects!Q8I2Bp4eBNQf4y30.p36yvWclDzU7Licc.g0mJiXumawmgLjmv"
     folder: null
     sort: 0
     ownership:

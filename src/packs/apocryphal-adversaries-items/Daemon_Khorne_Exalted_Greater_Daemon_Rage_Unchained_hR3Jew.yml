@@ -10,7 +10,35 @@ system:
   requirements: ""
   description: <p>This Exalted Daemon suffers no penalty for being Wounded, and adds +Tier bonus dice to its melee attacks while wounded.</p>
   display: true
-effects: []
+effects:
+  - _id: EaEZAncY3c403sFN
+    name: "Exalted Greater Daemon: Rage Unchained"
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Ignore Wounded Penalty
+          trigger: dialog
+          script: "[Script.IgnoreWounded000]"
+          options:
+            hideScript: "[Script.NotWounded000000]"
+            activateScript: "[Script.IsWounded0000000]"
+        - label: Bonus Dice while Wounded
+          trigger: dialog
+          script: "[Script.TierDice00000000]"
+          options:
+            hideScript: "[Script.DeepeningFury01h]"
+            activateScript: "[Script.DeepeningFury01a]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: DeepeningFury
+    _key: "!items.effects!hR3JewZ3ibzrdVzh.EaEZAncY3c403sFN"
 ownership:
   default: 0
 flags: {}

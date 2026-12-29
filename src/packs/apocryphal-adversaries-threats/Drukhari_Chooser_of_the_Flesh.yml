@@ -360,8 +360,6 @@ items:
         - name: brutal
         - name: silent
         - name: reaping
-          custom: true
-          display: Reaping
       upgrades: []
     effects: []
     folder: null
@@ -409,8 +407,7 @@ items:
       traits:
         - name: assault
         - name: mortal
-          custom: true
-          display: Mortal (1)
+          rating: "1"
         - name: rapidFire
           rating: 2
       upgrades: []
@@ -704,7 +701,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: AAXN785AdOHL1T2z
+        name: Mortal Wounds
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDeterminat]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds
+        _key: "!actors.items.effects!WW1Yi7lYVfHWlbrb.MK4ylCJwe4aAgSN5.AAXN785AdOHL1T2z"
     folder: null
     sort: 0
     ownership:

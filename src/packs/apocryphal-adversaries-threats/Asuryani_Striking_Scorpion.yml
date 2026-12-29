@@ -578,7 +578,29 @@ items:
       requirements: ""
       description: <p>This Threat reduces the Multi-Attack penalty by 2 DN, as though it had the Dual Wield Talent.</p>
       display: true
-    effects: []
+    effects:
+      - _id: T1a4kGs8soEj3EMp
+        name: Second Strike
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Multi-Attack
+              trigger: dialog
+              script: "[Script.MultiAttackLess2]"
+              options:
+                hideScript: "[Script.SecondStrike000h]"
+                activateScript: "[Script.SecondStrike000a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SecondStrike
+        _key: "!actors.items.effects!SbqKVa2TlT5M81JM.EelMry4YDzo1R7wb.T1a4kGs8soEj3EMp"
     folder: null
     sort: 0
     ownership:
@@ -660,7 +682,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: IuXQfqtSIZZHyvfx
+        name: Mortal Wounds
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDeterminat]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds
+        _key: "!actors.items.effects!SbqKVa2TlT5M81JM.rmrQHboYySQMvAzJ.IuXQfqtSIZZHyvfx"
     folder: null
     sort: 0
     ownership:

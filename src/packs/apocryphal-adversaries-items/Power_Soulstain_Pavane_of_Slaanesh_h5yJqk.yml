@@ -39,7 +39,49 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: ev21N24i4At02Gn6
+    name: Restrained
+    img: systems/wrath-and-glory/assets/icons/conditions/restrained.svg
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+      scriptData:
+        - label: Add Condition
+          trigger: immediate
+          script: |-
+            await this.actor.addCondition("restrained");
+            return false;
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: PavaneOfSlaanesh
+    _key: "!items.effects!h5yJqkLndTUogIJ4.ev21N24i4At02Gn6"
+  - _id: PB29cKgRutPds8d4
+    name: Pavane of Slaanesh
+    img: modules/wng-core/assets/icons/powers/power.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+      scriptData:
+        - label: 1d3 Mortal Wounds
+          trigger: startTurn
+          script: "[Script.PavaneOfSlaan10m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: PavaneOfSlaanesh
+    _key: "!items.effects!h5yJqkLndTUogIJ4.PB29cKgRutPds8d4"
 ownership:
   default: 0
 flags: {}

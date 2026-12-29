@@ -498,7 +498,30 @@ items:
       requirements: ""
       description: <p>Saurus add +1 to Defence and Resilience if there are one or more Saurus within 1m.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 8pWo3Uyt8EEN9tzk
+        name: Ordered Cohort
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "1"
+            filter: return !this.actor.hasKeyword("SAURUS")
+          scriptData:
+            - label: Ordered Cohort
+              trigger: prePrepareDerivedData
+              script: "[Script.OrderedCohort00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: OrderedCohort
+        _key: "!actors.items.effects!J6Rqxf6vPyzDkYAa.TtJ5a5NYmVvzbQCn.8pWo3Uyt8EEN9tzk"
     folder: null
     sort: 0
     ownership:

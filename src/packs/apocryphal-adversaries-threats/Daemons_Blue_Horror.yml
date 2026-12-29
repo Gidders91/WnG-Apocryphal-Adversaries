@@ -361,7 +361,27 @@ items:
       base: 0
       traits: []
       invulnerable: true
-    effects: []
+    effects:
+      - _id: O2e11UC9sh29fhgx
+        name: Daemonic Aura [+2 vs ranged]
+        img: modules/wng-core/assets/icons/armour/armour.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Daemonic Aura
+              trigger: preTakeDamage
+              script: "[Script.RangedResilience]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DaemonicAura2
+        _key: "!actors.items.effects!2bvrE8kJeeDEvMCk.ynKI7J8lnk6GmC3z.O2e11UC9sh29fhgx"
     folder: null
     sort: 0
     ownership:
@@ -452,13 +472,36 @@ items:
       traits:
         - name: assault
         - name: corrupting
-          custom: true
-          display: Corrupting
         - name: inflict
-          custom: true
-          display: Inflict (On Fire)
+          rating: On Fire
       upgrades: []
-    effects: []
+    effects:
+      - _id: p1EXEQGfsoL2w8vi
+        name: On Fire
+        img: systems/wrath-and-glory/assets/icons/conditions/onfire.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("onfire");
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+          world:
+            autoInflict:
+              id: onfire
+              value: null
+        _key: "!actors.items.effects!2bvrE8kJeeDEvMCk.virFhGEBRNeQLnRl.p1EXEQGfsoL2w8vi"
     folder: null
     sort: 0
     ownership:
@@ -531,8 +574,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        self: false
+        dn: 3
+        type: resolve
+        specification: fear
     effects: []
     folder: null
     sort: 0
@@ -697,7 +742,49 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: VjOLwIxdKWfIdjbL
+        name: Mortal Wounds
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDeterminat]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds
+        _key: "!actors.items.effects!2bvrE8kJeeDEvMCk.PR6neLPeNXY1Gfd1.VjOLwIxdKWfIdjbL"
+      - _id: hhKCZvOKr8jipiBM
+        name: Ignore Shock
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ignore Shock
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetIgnoreShock
+        _key: "!actors.items.effects!2bvrE8kJeeDEvMCk.PR6neLPeNXY1Gfd1.hhKCZvOKr8jipiBM"
     folder: null
     sort: 0
     ownership:

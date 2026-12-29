@@ -374,7 +374,27 @@ items:
       base: 0
       traits: []
       invulnerable: true
-    effects: []
+    effects:
+      - _id: u7nJfT8uIOT2zm4d
+        name: Daemonic Aura [+2 vs ranged]
+        img: modules/wng-core/assets/icons/armour/armour.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Daemonic Aura
+              trigger: preTakeDamage
+              script: "[Script.RangedResilience]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DaemonicAura2
+        _key: "!actors.items.effects!Ig6wrCiECTVwIpLv.br39TjRatKZT3uP8.u7nJfT8uIOT2zm4d"
     folder: null
     sort: 0
     ownership:
@@ -420,12 +440,8 @@ items:
       traits:
         - name: brutal
         - name: corrupting
-          custom: true
-          display: Corrupting
         - name: force
-        - name: warpweapon
-          custom: true
-          display: Warp Weapon
+        - name: warpWeapons
       upgrades: []
     effects: []
     folder: null
@@ -489,7 +505,27 @@ items:
       requirements: ""
       description: <p>At the start of each of Kairos’ turns, add 1d3 to Ruin.</p>
       display: true
-    effects: []
+    effects:
+      - _id: fVDdohIvEBtfGxV6
+        name: Avatar of Prophecy
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Gain Ruin
+              trigger: startTurn
+              script: "[Script.GainRuin1d300000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: StartTurnRuin1d3
+        _key: "!actors.items.effects!Ig6wrCiECTVwIpLv.UYrGZG4UyfvLS9VV.fVDdohIvEBtfGxV6"
     folder: null
     sort: 0
     ownership:
@@ -557,7 +593,27 @@ items:
       requirements: ""
       description: <p>This Threat is immune to the Fear, Terror, Pinned, and Staggered conditions.</p>
       display: true
-    effects: []
+    effects:
+      - _id: OKjp1MUIGW1y7two
+        name: Monstrous Creature
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Condition Immunity
+              trigger: updateDocument
+              script: "[Script.MonstrousTerr00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MonstrousTerror
+        _key: "!actors.items.effects!Ig6wrCiECTVwIpLv.nBLHaJvlaVyCPSzG.OKjp1MUIGW1y7two"
     folder: null
     sort: 0
     ownership:
@@ -698,8 +754,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        self: false
+        dn: 5
+        type: resolve
+        specification: terror
     effects: []
     folder: null
     sort: 0
@@ -864,7 +922,49 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: RjVGaKv1D5ftC5Fv
+        name: Mortal Wounds
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDeterminat]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds
+        _key: "!actors.items.effects!Ig6wrCiECTVwIpLv.0emPOXgYWyxpEKbG.RjVGaKv1D5ftC5Fv"
+      - _id: xvryW0tm6aUzmIgU
+        name: Ignore Shock
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ignore Shock
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetIgnoreShock
+        _key: "!actors.items.effects!Ig6wrCiECTVwIpLv.0emPOXgYWyxpEKbG.xvryW0tm6aUzmIgU"
     folder: null
     sort: 0
     ownership:

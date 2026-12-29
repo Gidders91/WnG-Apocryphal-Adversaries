@@ -381,9 +381,7 @@ items:
       traits:
         - name: pistol
         - name: supercharge
-        - name: warpweapon
-          custom: true
-          display: Warp Weapon
+        - name: warpWeapons
       upgrades: []
     effects: []
     folder: null
@@ -430,9 +428,7 @@ items:
       salvo: 0
       traits:
         - name: force
-        - name: warpweapon
-          custom: true
-          display: Warp Weapon
+        - name: warpWeapons
       upgrades: []
     effects: []
     folder: null
@@ -468,7 +464,27 @@ items:
       requirements: ""
       description: <p>Hrud increase their Defence by +1 due to a pall of darkness (already included). They may also re-roll 2 dice on Stealth tests.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 4MZ2gRZINsfwCCh7
+        name: Gloomshroud
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Stealth Reminder
+              trigger: rollTest
+              script: "[Script.Gloomshroud0000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Gloomshroud
+        _key: "!actors.items.effects!04cQGD9KPrgAsrWc.5hECeOJGI5zsQx2o.4MZ2gRZINsfwCCh7"
     folder: null
     sort: 0
     ownership:

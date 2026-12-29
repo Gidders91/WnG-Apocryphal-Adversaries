@@ -38,13 +38,36 @@ system:
   salvo: 0
   traits:
     - name: reaping
-      custom: true
-      display: Reaping
     - name: inflict
-      custom: true
-      display: Inflict (On Fire)
+      rating: On Fire
   upgrades: []
-effects: []
+effects:
+  - _id: pK3lC8Iv4UOsxlMN
+    name: On Fire
+    img: systems/wrath-and-glory/assets/icons/conditions/onfire.svg
+    type: base
+    system:
+      transferData:
+        type: damage
+        documentType: Actor
+      scriptData:
+        - label: Add Condition
+          trigger: immediate
+          script: |-
+            await this.actor.addCondition("onfire");
+            return false;
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: Inflict
+      world:
+        autoInflict:
+          id: onfire
+          value: null
+    _key: "!items.effects!JWJ55aLU6tEmrdPI.pK3lC8Iv4UOsxlMN"
 ownership:
   default: 0
 flags: {}

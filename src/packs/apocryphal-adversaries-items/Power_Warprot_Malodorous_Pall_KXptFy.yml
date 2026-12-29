@@ -39,7 +39,30 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: UaRMpEmAuFhXs8Jo
+    name: Malodorous Pall
+    img: modules/wng-core/assets/icons/powers/power.webp
+    type: base
+    system:
+      transferData:
+        type: area
+        documentType: Actor
+        area:
+          radius: "8"
+        filter: return this.actor.hasKeyword("NURGLE")
+      scriptData:
+        - label: Blinded and Staggered
+          trigger: startTurn
+          script: "[Script.MalodorousPal00m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: MalodorousPall
+    _key: "!items.effects!KXptFyGa1cCttU17.UaRMpEmAuFhXs8Jo"
 ownership:
   default: 0
 flags: {}

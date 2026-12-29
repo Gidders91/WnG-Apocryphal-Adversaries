@@ -382,8 +382,6 @@ items:
         - name: rapidFire
           rating: 1
         - name: reliable
-          custom: true
-          display: Reliable
       upgrades: []
     effects: []
     folder: null
@@ -569,16 +567,58 @@ items:
       salvo: null
       traits:
         - name: blast
-          custom: true
-          display: Blast (1d3+5)
+          rating: 1d3+5
         - name: indirect
-          custom: true
-          display: Indirect
         - name: inflict
-          custom: true
-          display: Inflict (On Fire)
+          rating: On Fire
       upgrades: []
-    effects: []
+    effects:
+      - _id: URKTrVhYSRpc73Zk
+        name: On Fire
+        img: systems/wrath-and-glory/assets/icons/conditions/onfire.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("onfire");
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+          world:
+            autoInflict:
+              id: onfire
+              value: null
+        _key: "!actors.items.effects!JsacEZ3CJzyQ5wby.8v95eAyVMp1y4Yz8.URKTrVhYSRpc73Zk"
+      - _id: chYzbaP4rBdxTEt1
+        name: Roll Blast
+        img: modules/wng-core/assets/icons/weapons/grenade.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Item
+          scriptData:
+            - label: Roll Blast
+              trigger: rollWeaponTest
+              script: "[Script.RollBlast0000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: RollBlast
+        _key: "!actors.items.effects!JsacEZ3CJzyQ5wby.8v95eAyVMp1y4Yz8.chYzbaP4rBdxTEt1"
     folder: null
     sort: 0
     ownership:

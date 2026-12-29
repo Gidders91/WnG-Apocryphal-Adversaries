@@ -40,7 +40,51 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: 2B4HWjGqfR9cFdZc
+    name: Psychic Pursuit
+    img: modules/wng-core/assets/icons/powers/power.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        selfOnly: true
+      scriptData:
+        - label: Locating or Tracking the Target
+          trigger: dialog
+          script: "[Script.PsychicPursui00m]"
+          options:
+            hideScript: "[Script.PsychicPursui00h]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: PsychicPursuit
+    _key: "!items.effects!lyBDJQBQVRwiQonH.2B4HWjGqfR9cFdZc"
+  - _id: Hi9vS6K92zURS6bh
+    name: Psychic Pursuit (Ally)
+    img: modules/wng-core/assets/icons/powers/power.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Attacking or Spotting the Target
+          trigger: dialog
+          script: "[Script.PsychicPursui10m]"
+          options:
+            hideScript: "[Script.PsychicPursui10h]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: PsychicPursuit
+    _key: "!items.effects!lyBDJQBQVRwiQonH.Hi9vS6K92zURS6bh"
 ownership:
   default: 0
 flags: {}

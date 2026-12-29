@@ -348,7 +348,27 @@ items:
       base: 0
       traits: []
       invulnerable: true
-    effects: []
+    effects:
+      - _id: MmpY9sHouLJ0Q6pM
+        name: Daemonic Aura [+2 vs ranged]
+        img: modules/wng-core/assets/icons/armour/armour.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Daemonic Aura
+              trigger: preTakeDamage
+              script: "[Script.RangedResilience]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DaemonicAura2
+        _key: "!actors.items.effects!8oVNK8YzApZc6ZkH.0wKUsxaXl7pkIh6T.MmpY9sHouLJ0Q6pM"
     folder: null
     sort: 0
     ownership:
@@ -478,7 +498,32 @@ items:
       requirements: ""
       description: <p>An enemy PSYKER within 12m of The Blue Scribes must add +2 to the DN of any Psychic Power they attempt. If they fail to activate it, that power is Syphoned and cannot be used again by that PSYKER until they take a Respite or Regroup.</p>
       display: true
-    effects: []
+    effects:
+      - _id: scaTSpbIzpkJPgmC
+        name: P'tarix's Sorcerous Syphon
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "12"
+            filter: return !this.actor.hasKeyword("PSYKER") || this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Sorcerous Syphon
+              trigger: dialog
+              script: "[Script.SorcerousSyph00m]"
+              options:
+                hideScript: "[Script.NotPsychic000000]"
+                activateScript: "[Script.IsPsychic0000000]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SorcerousSyphon
+        _key: "!actors.items.effects!8oVNK8YzApZc6ZkH.DKIxxsSp1vBVAcVz.scaTSpbIzpkJPgmC"
     folder: null
     sort: 0
     ownership:
@@ -517,8 +562,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        self: false
+        dn: 4
+        type: resolve
+        specification: fear
     effects: []
     folder: null
     sort: 0
@@ -601,7 +648,49 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 7JpoJjwsVBbF82Gn
+        name: Mortal Wounds
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDeterminat]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds
+        _key: "!actors.items.effects!8oVNK8YzApZc6ZkH.8LdVmI8uFy5KO4hE.7JpoJjwsVBbF82Gn"
+      - _id: GfV32Ix1VLKsHNQT
+        name: Ignore Shock
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ignore Shock
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetIgnoreShock
+        _key: "!actors.items.effects!8oVNK8YzApZc6ZkH.8LdVmI8uFy5KO4hE.GfV32Ix1VLKsHNQT"
     folder: null
     sort: 0
     ownership:

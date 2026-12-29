@@ -38,13 +38,32 @@ system:
   salvo: 0
   traits:
     - name: blast
-      custom: true
-      display: Blast (1d3+6)
+      rating: 1d3+6
     - name: mounted
       custom: true
       display: Mounted (Huge)
   upgrades: []
-effects: []
+effects:
+  - _id: LqLw3uQgDZiKdlXE
+    name: Roll Blast
+    img: modules/wng-core/assets/icons/weapons/ranged-weapon.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Item
+      scriptData:
+        - label: Roll Blast
+          trigger: rollWeaponTest
+          script: "[Script.RollBlast0000000]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: RollBlast
+    _key: "!items.effects!eYHdTDdsg1tjWFN4.LqLw3uQgDZiKdlXE"
 ownership:
   default: 0
 flags: {}

@@ -394,8 +394,6 @@ items:
       traits:
         - name: pistol
         - name: reliable
-          custom: true
-          display: Reliable
       upgrades: []
     effects: []
     folder: null
@@ -674,7 +672,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: BbRvo4brNzsuAKJl
+        name: Mortal Wounds
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDeterminat]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds
+        _key: "!actors.items.effects!YReQ40mozLXEzpY5.AjPBQzChE6q4MUpR.BbRvo4brNzsuAKJl"
     folder: null
     sort: 0
     ownership:

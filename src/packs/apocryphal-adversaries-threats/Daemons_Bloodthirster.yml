@@ -451,8 +451,6 @@ items:
       salvo: 0
       traits:
         - name: reaping
-          custom: true
-          display: Reaping
       upgrades: []
     effects: []
     folder: null
@@ -500,10 +498,57 @@ items:
       traits:
         - name: flamer
         - name: inflict
-          custom: true
-          display: Inflict (Terror)
+          rating: Terror
       upgrades: []
-    effects: []
+    effects:
+      - _id: rVUsxiXuN2rNqvgD
+        name: Terror
+        img: systems/wrath-and-glory/assets/icons/conditions/terror.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("terror");
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+          world:
+            autoInflict:
+              id: terror
+              value: null
+        _key: "!actors.items.effects!VhASUYWmRvYM6NxV.Lam2xpPAQG5K9b2v.rVUsxiXuN2rNqvgD"
+      - _id: 3fqFNpZ4CnBrugxa
+        name: On Fire
+        img: systems/wrath-and-glory/assets/icons/conditions/onfire.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("onfire");
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Flamer
+        _key: "!actors.items.effects!VhASUYWmRvYM6NxV.Lam2xpPAQG5K9b2v.3fqFNpZ4CnBrugxa"
     folder: null
     sort: 0
     ownership:
@@ -548,11 +593,7 @@ items:
       salvo: 0
       traits:
         - name: overwhelming
-          custom: true
-          display: Overwhelming
         - name: reaping
-          custom: true
-          display: Reaping
       upgrades: []
     effects: []
     folder: null
@@ -599,13 +640,64 @@ items:
       salvo: 0
       traits:
         - name: inflict
-          custom: true
-          display: Inflict (On Fire)
+          rating: On Fire
         - name: inflict2
           custom: true
           display: Inflict (Restrained)
       upgrades: []
-    effects: []
+    effects:
+      - _id: 7sMU4fyoSJXR4BMH
+        name: On Fire
+        img: systems/wrath-and-glory/assets/icons/conditions/onfire.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("onfire");
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+          world:
+            autoInflict:
+              id: onfire
+              value: null
+        _key: "!actors.items.effects!VhASUYWmRvYM6NxV.R2cGEOGmkk8El2gG.7sMU4fyoSJXR4BMH"
+      - _id: CGtxCBEybne0Uqnh
+        name: Restrained
+        img: systems/wrath-and-glory/assets/icons/conditions/restrained.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("restrained");
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+          world:
+            autoInflict:
+              id: restrained
+              value: null
+        _key: "!actors.items.effects!VhASUYWmRvYM6NxV.R2cGEOGmkk8El2gG.CGtxCBEybne0Uqnh"
     folder: null
     sort: 0
     ownership:
@@ -697,8 +789,6 @@ items:
       traits:
         - name: brutal
         - name: reaping
-          custom: true
-          display: Reaping
       upgrades: []
     effects: []
     folder: null
@@ -717,7 +807,27 @@ items:
       requirements: ""
       description: <p>At the start of each of this Threat’s turns, add 1d3 to Ruin.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 0CtPMmns4EXY4sZA
+        name: Avatar of Carnage
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Gain Ruin
+              trigger: startTurn
+              script: "[Script.GainRuin1d300000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: StartTurnRuin1d3
+        _key: "!actors.items.effects!VhASUYWmRvYM6NxV.dCIMewwm60YXB8ZK.0CtPMmns4EXY4sZA"
     folder: null
     sort: 0
     ownership:
@@ -734,7 +844,30 @@ items:
       requirements: ""
       description: <p>The Threat becomes Frenzied when within 8m of an enemy who is Bleeding.</p>
       display: true
-    effects: []
+    effects:
+      - _id: kOMN0nCz7xbwRzP0
+        name: Frenzied
+        img: systems/wrath-and-glory/assets/icons/conditions/frenzied.svg
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            selfOnly: true
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("frenzied");
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: BloodForTheBloodGod
+        _key: "!actors.items.effects!VhASUYWmRvYM6NxV.UgPIAH3p1LlV3GKF.kOMN0nCz7xbwRzP0"
     folder: null
     sort: 0
     ownership:
@@ -802,7 +935,27 @@ items:
       requirements: ""
       description: <p>This Threat is immune to the Fear, Terror, Pinned, and Staggered conditions.</p>
       display: true
-    effects: []
+    effects:
+      - _id: zjC6QxI7UCFXVe36
+        name: Monstrous Creature
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Condition Immunity
+              trigger: updateDocument
+              script: "[Script.MonstrousTerr00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MonstrousTerror
+        _key: "!actors.items.effects!VhASUYWmRvYM6NxV.gZz0HE7dkPxaoitH.zjC6QxI7UCFXVe36"
     folder: null
     sort: 0
     ownership:
@@ -858,8 +1011,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        self: false
+        dn: 5
+        type: resolve
+        specification: terror
     effects: []
     folder: null
     sort: 0
@@ -983,7 +1138,49 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: w41m34FSvMIeCedM
+        name: Mortal Wounds
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDeterminat]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds
+        _key: "!actors.items.effects!VhASUYWmRvYM6NxV.Zvlt38sMfAVzZMHb.w41m34FSvMIeCedM"
+      - _id: SdjUalWFTqYciMrd
+        name: Ignore Shock
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ignore Shock
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetIgnoreShock
+        _key: "!actors.items.effects!VhASUYWmRvYM6NxV.Zvlt38sMfAVzZMHb.SdjUalWFTqYciMrd"
     folder: null
     sort: 0
     ownership:

@@ -320,8 +320,6 @@ items:
       salvo: 6
       traits:
         - name: barrage
-          custom: true
-          display: Barrage
         - name: blast
           rating: "6"
         - name: mounted
@@ -373,18 +371,41 @@ items:
       salvo: 6
       traits:
         - name: barrage
-          custom: true
-          display: Barrage
         - name: blast
           rating: "10"
         - name: inflict
-          custom: true
-          display: Inflict (Pinned)
+          rating: Pinned
         - name: mounted
           custom: true
           display: Mounted (Huge)
       upgrades: []
-    effects: []
+    effects:
+      - _id: hh3btkkvAln7b62D
+        name: Pinned
+        img: systems/wrath-and-glory/assets/icons/conditions/pinned.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("pinned");
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+          world:
+            autoInflict:
+              id: pinned
+              value: null
+        _key: "!actors.items.effects!rhsj3Iv8g0p8asag.GZY94coP0PB64WQq.hh3btkkvAln7b62D"
     folder: null
     sort: 0
     ownership:

@@ -701,8 +701,6 @@ items:
         - name: heavy
           rating: 6
         - name: indirect
-          custom: true
-          display: Indirect
       upgrades: []
     effects: []
     folder: null
@@ -888,7 +886,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: tMSyttYDsHmA7vmu
+        name: Mortal Wounds
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDeterminat]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds
+        _key: "!actors.items.effects!hrZLbJwZcvVId1gU.u8erHkmRSv6Cj9dl.tMSyttYDsHmA7vmu"
     folder: null
     sort: 0
     ownership:

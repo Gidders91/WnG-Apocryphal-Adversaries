@@ -361,7 +361,27 @@ items:
       base: 0
       traits: []
       invulnerable: true
-    effects: []
+    effects:
+      - _id: yKhZH0n3ufeXjjgM
+        name: Daemonic Aura [+2 vs ranged]
+        img: modules/wng-core/assets/icons/armour/armour.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Daemonic Aura
+              trigger: preTakeDamage
+              script: "[Script.RangedResilience]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DaemonicAura2
+        _key: "!actors.items.effects!WMd1nWI32TltjwAD.o7VUsqExHLYOPgzq.yKhZH0n3ufeXjjgM"
     folder: null
     sort: 0
     ownership:
@@ -491,7 +511,32 @@ items:
       requirements: ""
       description: <p>Friendly TZEENTCH DAEMONs within 12m may use The Changeling’s Resolve instead of their own.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 5x0a2Kpph3rxWqer
+        name: Warp Tether
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "12"
+            filter: return !this.actor.hasKeyword("TZEENTCH") || !this.actor.hasKeyword("DAEMON") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Use the Daemon's Resolve
+              trigger: dialog
+              script: "[Script.UseLeaderResolve]"
+              options:
+                hideScript: "[Script.HideLeaderResolv]"
+                activateScript: "[Script.WarpTether00000a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: WarpTether
+        _key: "!actors.items.effects!WMd1nWI32TltjwAD.XwSCJzbHHjHDVJB4.5x0a2Kpph3rxWqer"
     folder: null
     sort: 0
     ownership:
@@ -530,8 +575,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        self: false
+        dn: 4
+        type: resolve
+        specification: fear
     effects: []
     folder: null
     sort: 0
@@ -737,7 +784,49 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: dxuJcGhB6WooBdXd
+        name: Mortal Wounds
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDeterminat]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds
+        _key: "!actors.items.effects!WMd1nWI32TltjwAD.o83zrW21bs5opMIH.dxuJcGhB6WooBdXd"
+      - _id: 2VvDHLpRCmblfFCE
+        name: Ignore Shock
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ignore Shock
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetIgnoreShock
+        _key: "!actors.items.effects!WMd1nWI32TltjwAD.o83zrW21bs5opMIH.2VvDHLpRCmblfFCE"
     folder: null
     sort: 0
     ownership:

@@ -10,7 +10,27 @@ system:
   requirements: ""
   description: <p>Increase the Adversary’s Maximum Wounds by an amount equal to half their Toughness (round up).</p>
   display: true
-effects: []
+effects:
+  - _id: jOl9mSOPBPA6KbRw
+    name: "Adversary Trait: Heaving Mass"
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Maximum Wounds
+          trigger: prepareDerivedData
+          script: "[Script.HeavingMass0000m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: HeavingMass
+    _key: "!items.effects!pwH7Vz6koiuzkkht.jOl9mSOPBPA6KbRw"
 ownership:
   default: 0
 flags: {}

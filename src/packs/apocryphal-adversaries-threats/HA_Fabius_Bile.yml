@@ -393,8 +393,6 @@ items:
       salvo: 3
       traits:
         - name: fleshbane
-          custom: true
-          display: Fleshbane
         - name: pistol
       upgrades: []
     effects: []
@@ -489,8 +487,6 @@ items:
       salvo: 0
       traits:
         - name: reaping
-          custom: true
-          display: Reaping
       upgrades: []
     effects: []
     folder: null
@@ -835,7 +831,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: kKrV2OJCAarn9VI8
+        name: Mortal Wounds
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDeterminat]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds
+        _key: "!actors.items.effects!vyhaBmTPwulayms3.uClp7OTtP6VvQJaA.kKrV2OJCAarn9VI8"
     folder: null
     sort: 0
     ownership:

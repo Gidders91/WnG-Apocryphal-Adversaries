@@ -516,7 +516,29 @@ items:
         - name: flamer
         - name: pistol
       upgrades: []
-    effects: []
+    effects:
+      - _id: SrSc6ctUebToFKfl
+        name: On Fire
+        img: systems/wrath-and-glory/assets/icons/conditions/onfire.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("onfire");
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Flamer
+        _key: "!actors.items.effects!PySL518GQN0gJZMS.hZUtjH7TGaJpIEK9.SrSc6ctUebToFKfl"
     folder: null
     sort: 0
     ownership:
@@ -747,7 +769,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: nTnhv74dbgPQ9HCZ
+        name: Mortal Wounds
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDeterminat]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds
+        _key: "!actors.items.effects!PySL518GQN0gJZMS.PB5yWQ776xAA5JNH.nTnhv74dbgPQ9HCZ"
     folder: null
     sort: 0
     ownership:

@@ -459,7 +459,38 @@ items:
       requirements: ""
       description: <p>INQUISITION allies within 6m may use the Interrogator’s Conviction and Resolve.</p>
       display: true
-    effects: []
+    effects:
+      - _id: zjRhBsPd37HbTc76
+        name: Holy Ordos
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "6"
+            filter: return !this.actor.hasKeyword("INQUISITION")
+          scriptData:
+            - label: Use the Leader's Resolve
+              trigger: dialog
+              script: "[Script.UseLeaderResolve]"
+              options:
+                hideScript: "[Script.HideLeaderResolv]"
+                activateScript: "[Script.LeaderPresenc00a]"
+            - label: Use the Leader's Conviction
+              trigger: dialog
+              script: "[Script.UseLeaderConvict]"
+              options:
+                hideScript: "[Script.HideLeaderConvic]"
+                activateScript: "[Script.LeaderPresenc01a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: LeaderPresence
+        _key: "!actors.items.effects!hrI244agsZMT1GY5.fZTmQmznw8ie9xfM.zjRhBsPd37HbTc76"
     folder: null
     sort: 0
     ownership:

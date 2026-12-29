@@ -408,9 +408,7 @@ items:
         - name: assault
         - name: heavy
           rating: 6
-        - name: warpweapon
-          custom: true
-          display: Warp Weapon
+        - name: warpWeapons
       upgrades: []
     effects: []
     folder: null
@@ -506,9 +504,7 @@ items:
           rating: "4"
         - name: heavy
           rating: 6
-        - name: warpweapon
-          custom: true
-          display: Warp Weapon
+        - name: warpWeapons
       upgrades: []
     effects: []
     folder: null
@@ -677,7 +673,29 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: brNM5TG6XqUgVMGs
+        name: Ignore Shock
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ignore Shock
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetIgnoreShock
+        _key: "!actors.items.effects!ARCsabuN7ggCVA4b.47tgyaLYk0RHViig.brNM5TG6XqUgVMGs"
     folder: null
     sort: 0
     ownership:

@@ -394,14 +394,37 @@ items:
       traits:
         - name: pistol
         - name: fleshbane
-          custom: true
-          display: Fleshbane
         - name: inflict
-          custom: true
-          display: Inflict (Poisoned 7)
+          rating: Poisoned 7
         - name: tearing
       upgrades: []
-    effects: []
+    effects:
+      - _id: m3fB0fEAnSoopIBD
+        name: Poisoned [7]
+        img: systems/wrath-and-glory/assets/icons/conditions/poisoned.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("poisoned", {"wrath-and-glory": {value: 7}});
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+          world:
+            autoInflict:
+              id: poisoned
+              value: 7
+        _key: "!actors.items.effects!lUWLpB7VdI8YqULx.ZUBNM5QfEsb3Z58i.m3fB0fEAnSoopIBD"
     folder: null
     sort: 0
     ownership:
@@ -491,21 +514,41 @@ items:
       salvo: 0
       traits:
         - name: fleshbane
-          custom: true
-          display: Fleshbane
         - name: gas
-          custom: true
-          display: Gas
         - name: blast
           rating: 8
         - name: mortal
-          custom: true
-          display: Mortal (1)
+          rating: "1"
         - name: inflict
-          custom: true
-          display: Inflict (Poisoned 5)
+          rating: Poisoned 5
       upgrades: []
-    effects: []
+    effects:
+      - _id: XVjDV6Z9l1qVh0ak
+        name: Poisoned [5]
+        img: systems/wrath-and-glory/assets/icons/conditions/poisoned.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("poisoned", {"wrath-and-glory": {value: 5}});
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+          world:
+            autoInflict:
+              id: poisoned
+              value: 5
+        _key: "!actors.items.effects!lUWLpB7VdI8YqULx.yY9ohH9MZDgf2XIW.XVjDV6Z9l1qVh0ak"
     folder: null
     sort: 0
     ownership:

@@ -442,9 +442,7 @@ items:
       traits:
         - name: force
         - name: parry
-        - name: warpweapon
-          custom: true
-          display: Warp Weapon
+        - name: warpWeapons
       upgrades: []
     effects: []
     folder: null
@@ -492,9 +490,7 @@ items:
       traits:
         - name: assault
         - name: force
-        - name: warpweapon
-          custom: true
-          display: Warp Weapon
+        - name: warpWeapons
       upgrades: []
     effects: []
     folder: null
@@ -891,7 +887,49 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: DUg2jnAsEzneyAo2
+        name: Mortal Wounds
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDeterminat]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds
+        _key: "!actors.items.effects!YPVYX7TMskEY4XDe.p1o3MaS1y4Js8lpo.DUg2jnAsEzneyAo2"
+      - _id: bzYAjGwpWbN2OYh9
+        name: Ignore Shock
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ignore Shock
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetIgnoreShock
+        _key: "!actors.items.effects!YPVYX7TMskEY4XDe.p1o3MaS1y4Js8lpo.bzYAjGwpWbN2OYh9"
     folder: null
     sort: 0
     ownership:

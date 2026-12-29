@@ -546,8 +546,6 @@ items:
       salvo: 0
       traits:
         - name: paired
-          custom: true
-          display: Paired
         - name: parry
       upgrades: []
     effects: []
@@ -641,8 +639,6 @@ items:
       traits:
         - name: assault
         - name: reaping
-          custom: true
-          display: Reaping
       upgrades: []
     effects: []
     folder: null
@@ -927,7 +923,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: LpVR5ekNG43vhIfX
+        name: Mortal Wounds
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDeterminat]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds
+        _key: "!actors.items.effects!sMGFebvxNfA31NCy.o12zh7zRA3HJu99y.LpVR5ekNG43vhIfX"
     folder: null
     sort: 0
     ownership:

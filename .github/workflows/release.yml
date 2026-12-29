@@ -54,6 +54,7 @@ jobs:
           mkdir -p "dist/$ID/packs"
           cp module.json "dist/$ID/"
           [ -d assets ] && cp -r assets "dist/$ID/" || true
+          cp -r scripts "dist/$ID/"
           for d in packs/*/; do [ -d "$d" ] && cp -r "$d" "dist/$ID/packs/" || true; done
           find "dist/$ID/packs" -name "*.db" -delete 2>/dev/null || true
           # LevelDB runtime artefacts: Foundry recreates these on first open,

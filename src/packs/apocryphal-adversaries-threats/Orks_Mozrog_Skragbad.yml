@@ -300,6 +300,7 @@ items:
     img: modules/wng-core/assets/factions/orks.svg
     system:
       description: <p>The old-ways Ork clan of beast-hunters who shun high technology and favour squig mounts.</p>
+      group: CLAN
     effects: []
     folder: null
     sort: 0
@@ -459,7 +460,28 @@ items:
       requirements: ""
       description: <p>The Threat adds +1 to its Speed when it takes the Charge action. Further, if the Threat begins its turn Engaged, then it adds +2 damage to its melee attacks.</p>
       display: true
-    effects: []
+    effects:
+      - _id: K3ZHAFcNMOYZMP16
+        name: "'Ere We Go"
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Began Turn Engaged
+              trigger: dialog
+              script: "[Script.EreWeGo00000000m]"
+              options:
+                hideScript: "[Script.NotMelee00000000]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: EreWeGo
+        _key: "!actors.items.effects!o4l2wkHvtHjO1VLE.qWKfGTZ1bT91RxI6.K3ZHAFcNMOYZMP16"
     folder: null
     sort: 0
     ownership:
@@ -476,7 +498,32 @@ items:
       requirements: ""
       description: <p>Allied SNAKEBITE BEAST SNAGGAS within 6m of the Beastboss add +2 dice on all melee attacks.</p>
       display: true
-    effects: []
+    effects:
+      - _id: Vl97GRGMkkLdhSDS
+        name: Beastboss
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "6"
+            filter: return !this.actor.hasKeyword("BEAST SNAGGA") || !this.actor.sharesKeywordGroup(this.effect.sourceActor, "CLAN");
+          scriptData: []
+          changes:
+            - key: system.skills.weaponSkill.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Beastboss
+        _key: "!actors.items.effects!o4l2wkHvtHjO1VLE.qJpaszj9gCxp6JQE.Vl97GRGMkkLdhSDS"
     folder: null
     sort: 0
     ownership:
@@ -493,7 +540,28 @@ items:
       requirements: ""
       description: <p>Add +Tier bonus dice to attacks made against enemy Monstrous Creatures and Vehicles.</p>
       display: true
-    effects: []
+    effects:
+      - _id: tq7kwsctHP7dT4h0
+        name: Beast Snagga
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Attacking Monster or Vehicle
+              trigger: dialog
+              script: "[Script.TierDice00000000]"
+              options:
+                hideScript: "[Script.NotAttack0000000]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: BeastSnagga
+        _key: "!actors.items.effects!o4l2wkHvtHjO1VLE.PCBksOC74gWLEWqn.tq7kwsctHP7dT4h0"
     folder: null
     sort: 0
     ownership:
@@ -527,7 +595,29 @@ items:
       requirements: ""
       description: <p>When the Threat makes a ranged attack at an enemy within Short range, add bonus dice equal to the weapon's Salvo rating to the attack.</p>
       display: true
-    effects: []
+    effects:
+      - _id: LW5hDX3ilcl4Rnys
+        name: Dakka! Dakka! Dakka!
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Dakka! Dakka! Dakka!
+              trigger: dialog
+              script: "[Script.DakkaDakkaDak00m]"
+              options:
+                hideScript: "[Script.NotRanged0000000]"
+                activateScript: "[Script.DakkaDakkaDak00a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DakkaDakkaDakka
+        _key: "!actors.items.effects!o4l2wkHvtHjO1VLE.XNXMvQ3pXJyzgUT4.LW5hDX3ilcl4Rnys"
     folder: null
     sort: 0
     ownership:
@@ -544,7 +634,52 @@ items:
       requirements: ""
       description: <p>This Threat increases its Determination by +Tier dice. In addition, SQUIGS within 6m add +Tier ED to damage rolls for melee attacks after charging.</p>
       display: true
-    effects: []
+    effects:
+      - _id: uGwbaiXOX1CQvUiS
+        name: Snakebite
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination
+              trigger: prepareBaseData
+              script: "[Script.Snakebite000000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Snakebite
+        _key: "!actors.items.effects!o4l2wkHvtHjO1VLE.tNIqVam0QlX6II5p.uGwbaiXOX1CQvUiS"
+      - _id: 5iRYfi5FPqi7ntJq
+        name: Snakebite (Aura)
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "6"
+            filter: return !this.actor.hasKeyword("SQUIG")
+          scriptData:
+            - label: Charging Squig
+              trigger: dialog
+              script: "[Script.TierED0000000000]"
+              options:
+                hideScript: "[Script.NotMelee00000000]"
+                activateScript: "[Script.Snakebite000010a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Snakebite
+        _key: "!actors.items.effects!o4l2wkHvtHjO1VLE.tNIqVam0QlX6II5p.5iRYfi5FPqi7ntJq"
     folder: null
     sort: 0
     ownership:
@@ -578,7 +713,29 @@ items:
       requirements: ""
       description: <p>Orks gain 1 Icon on all Resolve tests for every 10 Ork Threats present on the battlefield.</p>
       display: true
-    effects: []
+    effects:
+      - _id: dDNiDEfF97ChLXa0
+        name: Mob Rule
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Bonus Icons for Resolve Tests
+              trigger: dialog
+              script: "[Script.h1WkW797i4p2I1fo]"
+              options:
+                hideScript: "[Script.sPGM5PQudnBtx7f3]"
+                activateScript: "[Script.RVndp78fwAn8MGAw]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MobRule
+        _key: "!actors.items.effects!o4l2wkHvtHjO1VLE.KP8VLk3NyiHdNMtB.dDNiDEfF97ChLXa0"
     folder: null
     sort: 0
     ownership:
@@ -617,9 +774,45 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
-    effects: []
+        self: false
+        dn: 3
+        type: resolve
+        specification: fear
+    effects:
+      - _id: UU6fXyeZISkQczzf
+        name: "Battlecry: WAAAGH!"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "99"
+            filter: return !this.actor.hasKeyword(["ORK", "SQUIG"])
+          scriptData:
+            - label: First Round Only
+              trigger: startRound
+              script: "[Script.Waaagh000000000m]"
+              options: {}
+          changes:
+            - key: system.combat.speed
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+            - key: system.combat.resolve.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Waaagh
+        _key: "!actors.items.effects!o4l2wkHvtHjO1VLE.mpivSXzgwBSL2geO.UU6fXyeZISkQczzf"
     folder: null
     sort: 0
     ownership:
@@ -701,7 +894,69 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: AsHwZT3vUnCv3P1g
+        name: Mortal Wounds
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDeterminat]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds
+        _key: "!actors.items.effects!o4l2wkHvtHjO1VLE.UH0w5EitmSB6vDM4.AsHwZT3vUnCv3P1g"
+      - _id: LoC3tBiYkkfcJBNE
+        name: Recover Shock
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Recover Shock
+              trigger: takeDamage
+              script: "[Script.RecoverShock0000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetRecoverShock
+        _key: "!actors.items.effects!o4l2wkHvtHjO1VLE.UH0w5EitmSB6vDM4.LoC3tBiYkkfcJBNE"
+      - _id: zfdaokA9OHJR9Krq
+        name: Add Attack ED
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Add the attack's ED
+              trigger: dialog
+              script: "[Script.AddAttackED00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetAddED
+        _key: "!actors.items.effects!o4l2wkHvtHjO1VLE.UH0w5EitmSB6vDM4.zfdaokA9OHJR9Krq"
     folder: null
     sort: 0
     ownership:

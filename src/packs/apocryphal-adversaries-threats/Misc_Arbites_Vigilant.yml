@@ -498,7 +498,27 @@ items:
       requirements: ""
       description: <p>When this Threat makes a ranged attack at short range with a Shotgun or Shotpistol, each Exalted Icon shifted adds +2ED rather than +1.</p>
       display: true
-    effects: []
+    effects:
+      - _id: EPxBFamUYarCr82b
+        name: Ruthless Efficiency
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ruthless Efficiency
+              trigger: preComputeDamage
+              script: "[Script.RuthlessEffic00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: RuthlessEfficiency
+        _key: "!actors.items.effects!2R4acYfwO4SrYoSx.kKP55uIhuClUrBFr.EPxBFamUYarCr82b"
     folder: null
     sort: 0
     ownership:
@@ -537,8 +557,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        self: false
+        dn: 3
+        type: resolve
+        specification: fear
     effects: []
     folder: null
     sort: 0
@@ -580,7 +602,29 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: gku8Vvqlj17zd9pm
+        name: "Ruin: Executioner Shell"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Executioner Shell (1 Ruin)
+              trigger: dialog
+              script: "[Script.ExecutionerSh00m]"
+              options:
+                hideScript: "[Script.ExecutionerSh00h]"
+                submissionScript: "[Script.SpendRuin0000000]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ExecutionerShell
+        _key: "!actors.items.effects!2R4acYfwO4SrYoSx.jhuQ0T31wSg3L5OY.gku8Vvqlj17zd9pm"
     folder: null
     sort: 0
     ownership:

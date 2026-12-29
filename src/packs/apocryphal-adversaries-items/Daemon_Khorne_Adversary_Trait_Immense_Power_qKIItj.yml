@@ -10,7 +10,33 @@ system:
   requirements: ""
   description: <p>(GREATER DAEMON / DAEMON PRINCE only.) This Adversary’s melee attacks gain the Brutal trait. If they already have Brutal, add +2ED instead.</p>
   display: true
-effects: []
+effects:
+  - _id: YkoBkeGtXVoyAOMr
+    name: "Adversary Trait: Immense Power"
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Add Brutal
+          trigger: prepareOwnedItemBaseData
+          script: "[Script.ImmensePower000m]"
+          options: {}
+        - label: Already Brutal
+          trigger: dialog
+          script: "[Script.ImmensePower001m]"
+          options:
+            hideScript: "[Script.ImmensePower001h]"
+            activateScript: "[Script.ImmensePower001a]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: ImmensePower
+    _key: "!items.effects!qKIItjzIVQ6vJyHK.YkoBkeGtXVoyAOMr"
 ownership:
   default: 0
 flags: {}

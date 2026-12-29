@@ -14,12 +14,10 @@ and threat-tier options.
 outstanding supplement is the work-in-progress Adeptus Astartes, which will be
 added once Nathan finalises it.
 
-> Compatible with Foundry VTT **v11–v14**, verified on **v14**. Module id:
-> `wng-apocryphal-adversaries`.
+> Requires Foundry VTT **v14**. Module id: `wng-apocryphal-adversaries`.
 >
-> Wrath & Glory **8.0.0+ is Foundry v14 exclusive**, so a current system install
-> is on v14. Older Foundry generations still work with correspondingly older
-> system releases.
+> The scripted abilities need Wrath & Glory **8.1.2 or later**, which is Foundry
+> v14 only.
 >
 > Companion to
 > [An Abundance of Apocrypha](https://github.com/flippelt/WnG-Apocrypha-FoundryVTT)
@@ -43,7 +41,7 @@ https://github.com/flippelt/WnG-Apocryphal-Adversaries/releases/latest/download/
    drag threats onto the canvas.
 
 Requires the [Wrath & Glory](https://github.com/moo-man/WrathAndGlory-FoundryVTT)
-system (`wrath-and-glory`, 4.0.1+, verified on 8.1.2).
+system (`wrath-and-glory`, 8.1.2+, verified on 8.3.0).
 
 Most entries are `threat` actors. Grav-tanks, aircraft and war machines that
 the source prints as vehicles are `vehicle` actors. Adversary traits, relics and
@@ -114,6 +112,32 @@ confirm the compendium loads.
 Pack and unpack run on macOS, Linux, and Windows. LevelDB files are marked
 binary in `.gitattributes` so Git does not corrupt them with line-ending
 conversion.
+
+### Automation
+
+Abilities, talents, powers and traits are scripted from one place,
+`src/automation/`. Each rule there names the items it applies to and the effects
+they get. After changing it, or adding a threat, run:
+
+```bash
+npm run automate
+npm run validate
+npm run pack
+```
+
+| File | Holds |
+| --- | --- |
+| `src/automation/shared.yml` | Scripts and rules used by every faction |
+| `src/automation/<faction>.yml` | One faction's rules |
+| `tools/automate.mjs` | Adds the effects to `src/packs/` and writes `scripts/library.js` |
+| `scripts/library.js` | Every script, loaded by the module. Generated, so do not edit it |
+| `scripts/TGInitialisation.js` | The *Abundance of Apocrypha* weapon traits, such as Fleshbane and Mortal |
+
+- `npm run automate` replaces only the effects it made. Effects added by hand are
+  left alone.
+- Every weapon with an Inflict or Flamer trait gets its condition automatically.
+- Bonuses the source calls "included" are already in the actor's bonus fields, so
+  they must not be given an effect as well.
 
 ### Releasing
 

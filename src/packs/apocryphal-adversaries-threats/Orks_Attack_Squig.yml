@@ -234,9 +234,9 @@ system:
       total: 0
     stealth: 0
   bio:
-    species: ''
+    species: ""
     faction: Orks
-    archetype: ''
+    archetype: ""
     threat:
       first: T
       second: T
@@ -247,18 +247,7 @@ system:
     ruin: 0
   corruption:
     current: 0
-  notes: >-
-    <p>A Squig ("Squiggly Beast") is the simplest known form of Orkoid life,
-    filling countless roles in the Ork ecosystem &mdash; food, hair, medical,
-    face-eater and more. An Attack Squig is one of the most common types: a
-    bouncing ball of claws and razor-sharp teeth with immense variation between
-    individuals. Gretchin use them as a food source (if the Squig doesn't eat
-    them first) or as a weapon of war, driving herds into the
-    enemy.</p><p><em>Variants &mdash; A <strong>Bomb Squig</strong> has explosives
-    strapped on; instead of biting, one that gets within 1m of an enemy Detonates
-    (the Bomb Squig Explosion profile, included unequipped below) and then dies. A
-    <strong>Squighound</strong> ("Growler") is used by Runtherdz to keep Gretchin
-    and slaves in line, and grants the Squig Hound bonus.</em></p>
+  notes: "<p>A Squig (\"Squiggly Beast\") is the simplest known form of Orkoid life, filling countless roles in the Ork ecosystem &mdash; food, hair, medical, face-eater and more. An Attack Squig is one of the most common types: a bouncing ball of claws and razor-sharp teeth with immense variation between individuals. Gretchin use them as a food source (if the Squig doesn't eat them first) or as a weapon of war, driving herds into the enemy.</p><p><em>Variants &mdash; A <strong>Bomb Squig</strong> has explosives strapped on; instead of biting, one that gets within 1m of an enemy Detonates (the Bomb Squig Explosion profile, included unequipped below) and then dies. A <strong>Squighound</strong> (\"Growler\") is used by Runtherdz to keep Gretchin and slaves in line, and grants the Squig Hound bonus.</em></p>"
 prototypeToken:
   name: Attack Squig
   displayName: 20
@@ -297,16 +286,14 @@ items:
     _id: qdzOxOcErxc8hIxR
     img: modules/wng-core/assets/factions/orks.svg
     system:
-      description: >-
-        <p>The simplest form of Orkoid life: fungoid beasts bred and herded
-        throughout Ork society.</p>
+      description: "<p>The simplest form of Orkoid life: fungoid beasts bred and herded throughout Ork society.</p>"
     effects: []
     folder: null
     sort: 0
     ownership:
       default: 0
     flags: {}
-    _key: '!actors.items!Tz1pFwhGjeH9Vw9j.qdzOxOcErxc8hIxR'
+    _key: "!actors.items!Tz1pFwhGjeH9Vw9j.qdzOxOcErxc8hIxR"
   - name: Tough Hide
     type: armour
     _id: kTybdt9iX9z3rCUv
@@ -314,9 +301,9 @@ items:
     system:
       quantity: 1
       rarity: common
-      description: ''
+      description: ""
       value: 0
-      keywords: ''
+      keywords: ""
       equipped: true
       rating: 2
       base: 0
@@ -328,7 +315,7 @@ items:
     ownership:
       default: 0
     flags: {}
-    _key: '!actors.items!Tz1pFwhGjeH9Vw9j.kTybdt9iX9z3rCUv'
+    _key: "!actors.items!Tz1pFwhGjeH9Vw9j.kTybdt9iX9z3rCUv"
   - name: Big Chompy Teef
     type: weapon
     _id: 9uIWlUGLT96FAh1a
@@ -336,9 +323,9 @@ items:
     system:
       quantity: 1
       rarity: common
-      description: ''
+      description: ""
       value: 0
-      keywords: ''
+      keywords: ""
       equipped: true
       attack:
         base: 0
@@ -363,7 +350,7 @@ items:
         long: 0
         melee: 1
         thrown: null
-      ammo: ''
+      ammo: ""
       salvo: 0
       traits:
         - name: brutal
@@ -374,7 +361,7 @@ items:
     ownership:
       default: 0
     flags: {}
-    _key: '!actors.items!Tz1pFwhGjeH9Vw9j.9uIWlUGLT96FAh1a'
+    _key: "!actors.items!Tz1pFwhGjeH9Vw9j.9uIWlUGLT96FAh1a"
   - name: Bomb Squig Explosion
     type: weapon
     _id: B9yCKyatCAVYal9z
@@ -382,11 +369,9 @@ items:
     system:
       quantity: 1
       rarity: common
-      description: >-
-        <p>Bomb Squig variant only: when the Bomb Squig gets within 1m of an enemy
-        it Detonates with this profile, then dies.</p>
+      description: "<p>Bomb Squig variant only: when the Bomb Squig gets within 1m of an enemy it Detonates with this profile, then dies.</p>"
       value: 0
-      keywords: ''
+      keywords: ""
       equipped: false
       attack:
         base: 0
@@ -411,31 +396,49 @@ items:
         long: 0
         melee: 0
         thrown: null
-      ammo: ''
+      ammo: ""
       salvo: 0
       traits:
         - name: brutal
         - name: blast
           rating: 2d3
       upgrades: []
-    effects: []
+    effects:
+      - _id: EbdOkt7MfDilz5iJ
+        name: Roll Blast
+        img: modules/wng-core/assets/icons/weapons/grenade.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Item
+          scriptData:
+            - label: Roll Blast
+              trigger: rollWeaponTest
+              script: "[Script.RollBlast0000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: RollBlast
+        _key: "!actors.items.effects!Tz1pFwhGjeH9Vw9j.B9yCKyatCAVYal9z.EbdOkt7MfDilz5iJ"
     folder: null
     sort: 0
     ownership:
       default: 0
     flags: {}
-    _key: '!actors.items!Tz1pFwhGjeH9Vw9j.B9yCKyatCAVYal9z'
+    _key: "!actors.items!Tz1pFwhGjeH9Vw9j.B9yCKyatCAVYal9z"
   - name: Bouncing Gait
     type: talent
     _id: 9Ypw3YapMFBzHfx1
     img: modules/wng-core/assets/icons/talents/talent.webp
     system:
-      effect: ''
+      effect: ""
       cost: 0
-      requirements: ''
-      description: >-
-        <p>A Squig adds +1d3 to its Speed each time it runs, charges, or
-        sprints.</p>
+      requirements: ""
+      description: <p>A Squig adds +1d3 to its Speed each time it runs, charges, or sprints.</p>
       display: true
     effects: []
     folder: null
@@ -443,60 +446,103 @@ items:
     ownership:
       default: 0
     flags: {}
-    _key: '!actors.items!Tz1pFwhGjeH9Vw9j.9Ypw3YapMFBzHfx1'
+    _key: "!actors.items!Tz1pFwhGjeH9Vw9j.9Ypw3YapMFBzHfx1"
   - name: Squig Hound
     type: talent
     _id: Mc8qlFiZKVr0sGdV
     img: modules/wng-core/assets/icons/talents/talent.webp
     system:
-      effect: ''
+      effect: ""
       cost: 0
-      requirements: ''
-      description: >-
-        <p>GRETCHIN within 3m of a Squig Hound add +2 to their Resolve.</p>
+      requirements: ""
+      description: <p>GRETCHIN within 3m of a Squig Hound add +2 to their Resolve.</p>
       display: true
-    effects: []
+    effects:
+      - _id: TILMI7jPEnPfHHIs
+        name: Squig Hound
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "3"
+            filter: return !this.actor.hasKeyword("GRETCHIN")
+          scriptData: []
+          changes:
+            - key: system.combat.resolve.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SquigHound
+        _key: "!actors.items.effects!Tz1pFwhGjeH9Vw9j.Mc8qlFiZKVr0sGdV.TILMI7jPEnPfHHIs"
     folder: null
     sort: 0
     ownership:
       default: 0
     flags: {}
-    _key: '!actors.items!Tz1pFwhGjeH9Vw9j.Mc8qlFiZKVr0sGdV'
+    _key: "!actors.items!Tz1pFwhGjeH9Vw9j.Mc8qlFiZKVr0sGdV"
   - name: Squigz Gone Wild
     type: talent
     _id: G0VL6aPPZsRBGu7I
     img: modules/wng-core/assets/icons/talents/talent.webp
     system:
-      effect: ''
+      effect: ""
       cost: 0
-      requirements: ''
-      description: >-
-        <p>A Squig which starts its turn without an Ork within 3m, or a RUNTHERD
-        within 6m, becomes Frenzied.</p>
+      requirements: ""
+      description: <p>A Squig which starts its turn without an Ork within 3m, or a RUNTHERD within 6m, becomes Frenzied.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 882qaqupq6dAK1H5
+        name: Frenzied
+        img: systems/wrath-and-glory/assets/icons/conditions/frenzied.svg
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            selfOnly: true
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("frenzied");
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SquigzGoneWild
+        _key: "!actors.items.effects!Tz1pFwhGjeH9Vw9j.G0VL6aPPZsRBGu7I.882qaqupq6dAK1H5"
     folder: null
     sort: 0
     ownership:
       default: 0
     flags: {}
-    _key: '!actors.items!Tz1pFwhGjeH9Vw9j.G0VL6aPPZsRBGu7I'
-  - name: 'Mob Ability: Bouncing Charge'
+    _key: "!actors.items!Tz1pFwhGjeH9Vw9j.G0VL6aPPZsRBGu7I"
+  - name: "Mob Ability: Bouncing Charge"
     type: ability
     _id: 6HdsRIow3bd2fwbG
     img: modules/wng-core/assets/icons/abilities/ability.webp
     system:
       dn: 0
-      type: ''
-      specification: ''
-      effect: ''
+      type: ""
+      specification: ""
+      effect: ""
       cost: 0
-      requirements: ''
-      description: >-
-        <p>A Mob of Attack Squigs add Inflict (Knockdown) to their melee attacks
-        when they charge.</p>
+      requirements: ""
+      description: <p>A Mob of Attack Squigs add Inflict (Knockdown) to their melee attacks when they charge.</p>
       display: true
-      abilityType: ''
+      abilityType: ""
       traits: []
       damage:
         base: 0
@@ -511,30 +557,30 @@ items:
         bonus: 0
         rank: none
       otherDamage:
-        mortalWounds: ''
-        wounds: ''
-        shock: ''
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
       test:
         dn: null
-        type: ''
+        type: ""
     effects: []
     folder: null
     sort: 0
     ownership:
       default: 0
     flags: {}
-    _key: '!actors.items!Tz1pFwhGjeH9Vw9j.6HdsRIow3bd2fwbG'
+    _key: "!actors.items!Tz1pFwhGjeH9Vw9j.6HdsRIow3bd2fwbG"
   - name: Determination
     type: ability
     _id: ZJBrGJI5Hrl3Wuch
     img: modules/wng-core/assets/icons/abilities/ability.webp
     system:
       dn: 0
-      type: ''
-      specification: ''
-      effect: ''
+      type: ""
+      specification: ""
+      effect: ""
       cost: 0
-      requirements: ''
+      requirements: ""
       description: <p>Spend 1 Ruin to roll 3d6.</p>
       display: true
       abilityType: determination
@@ -552,19 +598,19 @@ items:
         bonus: 0
         rank: none
       otherDamage:
-        mortalWounds: ''
-        wounds: ''
-        shock: ''
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
       test:
         dn: null
-        type: ''
+        type: ""
     effects: []
     folder: null
     sort: 0
     ownership:
       default: 0
     flags: {}
-    _key: '!actors.items!Tz1pFwhGjeH9Vw9j.ZJBrGJI5Hrl3Wuch'
+    _key: "!actors.items!Tz1pFwhGjeH9Vw9j.ZJBrGJI5Hrl3Wuch"
 effects: []
 sort: 0
 ownership:
@@ -583,4 +629,4 @@ flags:
     autoWounded: true
     autoExhausted: true
     generateMetaCurrencies: true
-_key: '!actors!Tz1pFwhGjeH9Vw9j'
+_key: "!actors!Tz1pFwhGjeH9Vw9j"

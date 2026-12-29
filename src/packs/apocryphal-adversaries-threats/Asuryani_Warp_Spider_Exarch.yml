@@ -408,12 +408,37 @@ items:
         - name: assault
         - name: brutal
         - name: inflict
-          custom: true
-          display: Inflict (Restrained)
+          rating: Restrained
         - name: rending
           rating: 4
       upgrades: []
-    effects: []
+    effects:
+      - _id: ySKmmS773c9ez6lp
+        name: Restrained
+        img: systems/wrath-and-glory/assets/icons/conditions/restrained.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("restrained");
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+          world:
+            autoInflict:
+              id: restrained
+              value: null
+        _key: "!actors.items.effects!9PL5Z28JTsnAMb5Q.cRmYbq12YwaKPD47.ySKmmS773c9ez6lp"
     folder: null
     sort: 0
     ownership:
@@ -505,8 +530,6 @@ items:
       salvo: 0
       traits:
         - name: paired
-          custom: true
-          display: Paired
       upgrades: []
     effects: []
     folder: null
@@ -555,8 +578,7 @@ items:
         - name: rapidFire
           rating: 1
         - name: mortal
-          custom: true
-          display: Mortal (d3)
+          rating: 1d3
       upgrades: []
     effects: []
     folder: null
@@ -841,7 +863,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: cxPrYdg7tO9F8Jpl
+        name: Mortal Wounds
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDeterminat]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds
+        _key: "!actors.items.effects!9PL5Z28JTsnAMb5Q.6rvBb077bZ1hOi9g.cxPrYdg7tO9F8Jpl"
     folder: null
     sort: 0
     ownership:

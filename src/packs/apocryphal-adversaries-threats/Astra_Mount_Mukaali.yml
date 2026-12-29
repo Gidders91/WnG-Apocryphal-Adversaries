@@ -367,12 +367,37 @@ items:
       salvo: 0
       traits:
         - name: inflict
-          custom: true
-          display: Inflict (Prone)
+          rating: Prone
         - name: unwieldy
           rating: 2
       upgrades: []
-    effects: []
+    effects:
+      - _id: C6lQDyEW4nQO0BwK
+        name: Prone
+        img: systems/wrath-and-glory/assets/icons/conditions/prone.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("prone");
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+          world:
+            autoInflict:
+              id: prone
+              value: null
+        _key: "!actors.items.effects!r20YS6Xfr0hhRlfq.UA91oO7BDzqXo1QV.C6lQDyEW4nQO0BwK"
     folder: null
     sort: 0
     ownership:
