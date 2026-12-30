@@ -128,20 +128,20 @@ rules:
       - { name: 5. Serpentin, disabled: true, scripts: [{ label: Serpentin, add: { pool: 3 }, when: melee }] }
       - { name: 6. Splintermind, disabled: true, changes: [[system.combat.resolve.bonus, add, 2]], scripts: [{ label: Splintermind, add: { pool: 2 }, when: ranged }] }
   ShadowField:
-    # 9d6 in place of Toughness. The armour item holds the *8 AR and the Power Field trait, and all of it stops
+    # 9d6 in place of Toughness (Apocrypha v9, p.411). The armour item holds the *8 AR and the Power Field trait, and all of it stops
     # when the field fails, because the script takes it off. Equip it again for the next scene
     rules: [Shadow Field]
     types: [armour]
-    only: [Archon, Asdrubael Vect, Duke Sliscus]
+    only: [Archon, Duke Sliscus]
     transfer: { equip: true }
     scripts:
       - { add: { pool: 6 }, when: determination }
       - { trigger: dialog, label: Ignore Shock, script: $IgnoreShock, hide: $NotDetermination, activate: $IsDetermination }
       - { trigger: takeDamage, label: Shadow Field Fails, script: $ShadowFieldFails }
-  ShadowFieldSathonyx:
+  ShadowFieldToughness4:
     rules: [Shadow Field]
     types: [armour]
-    only: [Baron Sathonyx]
+    only: [Asdrubael Vect, Baron Sathonyx]
     transfer: { equip: true }
     scripts:
       - { add: { pool: 5 }, when: determination }
@@ -614,8 +614,6 @@ rules:
   OneStepAhead: { rules: [Determination], only: [Aurelia Malys], scripts: [{ label: One Step Ahead, add: { pool: 6 }, when: determination }] }
   QuicksilverDodge: { rules: [Determination], only: [Lelith Hesperax], scripts: [{ label: Quicksilver Dodge, add: { pool: 8 }, when: determination }] }
   LightningDodge: { rules: [Determination], only: [Succubus], scripts: [{ label: Lightning Dodge, add: { pool: 4 }, when: determination }] }
-  # A Wychsuit has the Agile trait: Agility in place of Toughness (Apocrypha v9, p.397 and 398). Not so for the Reaver, whose Agility is 6
+  # A Wychsuit has the Agile trait: Agility in place of Toughness (Apocrypha v9, p.397 and 398)
   Wychsuit: { rules: [Determination], only: [Hekatrix, Hekatrix Bloodbrides, Wych], scripts: [{ label: Agile (Wychsuit), add: { pool: 3 }, when: determination }] }
-  ReaverDice: { rules: [Determination], only: [Reaver], scripts: [{ label: Printed Dice, add: { pool: 3 }, when: determination }] }
-  VectDice: { rules: [Determination], only: [Asdrubael Vect], scripts: [{ label: Printed Dice, add: { pool: -1 }, when: determination }] }
-  ClawedFiendDice: { rules: [Determination], only: [Clawed Fiend], scripts: [{ label: Printed Dice, add: { pool: -4 }, when: determination }] }
+  WychsuitReaver: { rules: [Determination], only: [Reaver], scripts: [{ label: Agile (Wychsuit), add: { pool: 4 }, when: determination }] }

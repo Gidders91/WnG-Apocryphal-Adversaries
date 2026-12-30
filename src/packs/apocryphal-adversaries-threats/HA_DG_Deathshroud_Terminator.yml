@@ -362,7 +362,30 @@ items:
       base: 0
       traits: []
       invulnerable: false
-    effects: []
+    effects:
+      - _id: F60ghUhiSEhzDjjb
+        name: Cataphractii Armour
+        img: modules/wng-core/assets/icons/armour/armour.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+            equipTransfer: true
+          scriptData:
+            - label: Cataphractii Field Generator
+              trigger: dialog
+              script: "[Script.CataphractZKl00m]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: CataphractiiFieldGenerator
+        _key: "!actors.items.effects!EFsSOLwQuSpn462i.ktT1DRp2BseUNfHQ.F60ghUhiSEhzDjjb"
     folder: null
     sort: 0
     ownership:
@@ -1057,7 +1080,7 @@ items:
         dn: null
         type: ""
     effects:
-      - _id: IuUgwStYFexP7nbR
+      - _id: TqQy8RluIw4VP6vF
         name: Determination
         img: modules/wng-core/assets/icons/abilities/ability.webp
         type: base
@@ -1066,12 +1089,6 @@ items:
             type: document
             documentType: Actor
           scriptData:
-            - label: Printed Dice
-              trigger: dialog
-              script: "[Script.DeathGuardtoU00m]"
-              options:
-                hideScript: "[Script.NotDetermination]"
-                activateScript: "[Script.IsDetermination0]"
             - label: Determination against Mortal Wounds
               trigger: preTakeDamage
               script: "[Script.MortalDetermi2jU]"
@@ -1087,8 +1104,8 @@ items:
         statuses: []
         flags:
           wng-apocryphal-adversaries:
-            automation: DeathGuardDice, DetMortalWounds, DetIgnoreShock
-        _key: "!actors.items.effects!EFsSOLwQuSpn462i.ydCevoHDUQ46zeHU.IuUgwStYFexP7nbR"
+            automation: DetMortalWounds, DetIgnoreShock
+        _key: "!actors.items.effects!EFsSOLwQuSpn462i.ydCevoHDUQ46zeHU.TqQy8RluIw4VP6vF"
     folder: null
     sort: 0
     ownership:

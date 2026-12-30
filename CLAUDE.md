@@ -46,6 +46,7 @@ After changing a rule or a source, in this order:
     Guardian Field's +2 Resilience.
   - Determination: a dialog option that ticks itself, `{ add: { pool: 6 }, when: determination }`, on the
     named talent (Warp Field) or on the Threat's Determination ability. The sheet keeps showing Toughness.
+    Label it with its source, never "Printed Dice". Without a source, ask.
   - Armour and shields on the Resilience line: an armour item each, all worn (Autarch Armour and Force Shield).
     The Shield trait adds AR to Defence.
   - Astartes' +1 Resolve: Space Marine Implants, a dialog option that ticks itself on Resolve tests. The sheet

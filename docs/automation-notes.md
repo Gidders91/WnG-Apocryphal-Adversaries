@@ -5,7 +5,7 @@ the README explains the format. Last updated for W&G 8.3.0 and Foundry 14.
 
 ## State
 
-- All ten factions are scripted: 1,195 rules, 1,769 scripts, 3,529 effects, 130 Fear or Terror tests.
+- All ten factions are scripted: 1,183 rules, 1,757 scripts, 3,519 effects, 130 Fear or Terror tests.
 - About 420 distinct rules stay as text. Most are movement, extra attacks or turns, summoning, Ruin refunds,
   lists of known powers, or options for the GM.
 - The first live test (30 December 2026) confirmed that On Fire and Marked apply. The faults it found are
@@ -13,11 +13,9 @@ the README explains the format. Last updated for W&G 8.3.0 and Foundry 14.
 
 ## Open questions
 
-- **Printed Determination dice.** 20 Threats have a ticked option that adds or takes dice, so that they roll the number
-  the book prints: Pask, Kamir, Tank Crew, Exalted Flamer, Karanak, Vect, Clawed Fiend, Reaver, Blightlord and
-  Deathshroud Terminators, Vashtorr, Cyber-Mastiff, Eshin Deathmaster and Gloom-Runners, Gheistskull, Canoptek
-  Plasmacyte, Reanimator and Spyder, Technomancer, Stormboy. Nothing printed explains it, apart from the number. At
-  least Pask (3d6) and Vashtorr (9d6) have the dice of the stat block that their Resilience was copied from.
+- **Skills that look copied in the book.** Tzaangor Enlightened print the Shaman's skill line (Psychic Mastery 8, though
+  they are no PSYKER), and the sheet has Psychic Mastery 6 and Weapon Skill 8. The Arbites Gunner prints the
+  Chirurgant's Medicae 8, and the sheet has 6. The maintainer has not ruled on them.
 - **Aspect Armour and Ghostplate without Power Field.** Crimson Hunter, Nuadhu, Shining Spears and their Exarch,
   Scourge and Solarite wear armour that has the trait in the *Apocrypha*, but their Determination does not
   mention Mortal Wounds. They do not have the trait. Nor does the MV84 Shielded Missile Drone.
@@ -94,10 +92,6 @@ Left as the system calculates them:
 
 | Threat | Value | Calculated | Printed |
 | --- | --- | --- | --- |
-| Illic Nightspear | Determination | 4 | 3 |
-| Kroot Shaper | Determination | 4 | 3 |
-| Longstrike | Determination | 3 | 4 |
-| Ur-Ghul | Determination | 4 | 6 |
 | Infernal Enrapturess, Tormentbringer, Tranceweaver | Resilience | 9 | 8 |
 | Knight-Centura | Voidsheen Cloak | *1 AR (and in the *Apocrypha*) | *2 AR |
 
@@ -129,6 +123,32 @@ and for 5 HERETIC ASTARTES without Space Marine Implants (Daemon Prince, Helbrut
 
 Passive Awareness was rounded down in print for Clawed Fiend (3, now 4), Mad Dok Grotsnik (2, now 3), Haruspex,
 Hive Guard, Ravener, Tyrannofex and Tyrant Guard (5, now 6).
+
+Determination dice, ruled slips on 30 December 2026. The sheet's text has the calculated number as well, so that it
+agrees with the roll:
+
+| Threat | Calculated | Printed | Likely cause |
+| --- | --- | --- | --- |
+| Knight-Commander Pask | 4 | 3 | Tank Commander's stat block |
+| Vashtorr the Arkifane | 11 | 9 | Daemon Prince's stat block |
+| Karanak | 8 | 6 | Flesh Hound's stat block |
+| Exalted Flamer | 6 | 5 | Flamer's stat block |
+| Canoptek Plasmacyte | 7 | 3 | Canoptek Scarab's stat block |
+| Asdrubael Vect, once his Shadow Field fails | 4 | 3 | Archon's stat block |
+| Reaver | 6 | 5 | Wych's stat block. His Wychsuit is Agile, and his Agility is 6 |
+| Fire Dragon Exarch | 5 | 4 | The other Exarchs, with Toughness 4 |
+| Old Zogwort | 9 | 8 | Weirdboy's stat block |
+| Ur-Ghul | 4 | 6 | Sslyth's stat block |
+| Mogul Kamir | 5 | 4 | Fits Toughness 4 |
+| Clawed Fiend | 8 | 4 | |
+| Tank Crew | 3 | 2 | |
+| Canoptek Spyder, Canoptek Reanimator | 11, 9 | 10, 8 | |
+| Stormboy | 7 | 6 | |
+| Cryptek Technomancer | 5 | 6 | |
+| Illic Nightspear, Kroot Shaper | 4 | 3 | |
+| Longstrike | 3 | 4 | |
+
+The Clawed Fiend prints 1 Wound. The maintainer chose 10.
 
 Defence, Resilience and the rest of the hidden bonuses, removed on the maintainer's word (30 December 2026). The
 causes are deduced from the printed numbers:
@@ -164,6 +184,10 @@ causes are deduced from the printed numbers:
 
 Left as printed:
 
+- Blightlord and Deathshroud Terminators roll 2 dice more for the Cataphractii Field Generator (*Apocrypha* p.406). The
+  Lords of Contagion and Virulence and Typhus wear the same armour and print Toughness only, so they do not.
+- Eshin Deathmaster, Eshin Gloom-Runners, Cyber-Mastiff and Gheistskull roll exactly their Agility. No rule says so, but
+  the *Apocrypha* prints the same for the last two (p.462 and 470).
 - Wrack and Acothyst print Resilience 8 without a reason. They have Gnarlskin, +2 Resilience (*Apocrypha* p.454, Wrack
   wargear on p.96). The three C'tan Shards print 16, 16 and 17. They have a Necrodermis of 4, 4 and 5 AR, the body that
   their text describes (Necrons p.33). The stat blocks name neither.

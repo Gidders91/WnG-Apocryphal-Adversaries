@@ -42,10 +42,9 @@ test("dice of Extra Damage are rolled", () => {
   }
 });
 
-test("Threats roll the Determination dice their own text prints", () => {
-  // Their Toughness and their text disagree in the book. See docs/automation-notes.md
-  const known = ["Illic Nightspear", "Ur-Ghul", "Kroot Shaper", "Longstrike"];
-  for (const actor of threats.filter((t) => t.type === "threat" && !known.includes(t.name))) {
+test("Threats roll the Determination dice their own text gives", () => {
+  // Where the book's dice were ruled a slip, the text has the right number: see docs/automation-notes.md
+  for (const actor of threats.filter((t) => t.type === "threat")) {
     const printed = printedDetermination(actor);
     if (printed) assert.equal(calculate(actor).determination, printed, actor.name);
     assert.equal(actor.system.combat.determination.bonus, 0, `${actor.name}: a hidden bonus`);
@@ -70,6 +69,39 @@ test("a bonus comes from the ability that prints it", () => {
     assert.equal(calculate(actor, { effects: false })[statistic], without, name);
     assert.equal(calculate(actor)[statistic], shown, name);
   }
+});
+
+test("Determination dice beyond Toughness have a source", () => {
+  const added = (name) => threat(name).items.flatMap((i) => i.effects ?? []).flatMap((e) => e.system.scriptData).map((s) => s.label);
+  assert.ok(!threats.some((t) => t.items.some((i) => (i.effects ?? []).some((e) => e.system.scriptData.some((s) => s.label === "Printed Dice")))));
+  for (const [name, label, dice] of [
+    ["Blightlord Terminator", "Cataphractii Field Generator", 9],
+    ["Deathshroud Terminator", "Cataphractii Field Generator", 9],
+    ["Reaver", "Agile (Wychsuit)", 6],
+    ["Eshin Deathmaster", "Agility in Place of Toughness", 7],
+    ["Eshin Gloom-Runners", "Agility in Place of Toughness", 6],
+    ["Arbites R-VR Cyber-Mastiff", "Agility in Place of Toughness", 4],
+    ["Navis Gheistskull", "Agility in Place of Toughness", 2],
+  ]) {
+    assert.ok(added(name).includes(label), name);
+    assert.equal(calculate(threat(name)).determination, dice, name);
+  }
+  for (const [name, dice] of [["Clawed Fiend", 8], ["Vashtorr the Arkifane", 11], ["Stormboy", 7], ["Old Zogwort", 9]]) assert.equal(calculate(threat(name)).determination, dice, name);
+});
+
+test("sheets that were wrong show what the PDF prints", () => {
+  const value = ({ base, rating, bonus }) => base + rating + bonus;
+  const attribute = (name, key) => value(threat(name).system.attributes[key]);
+  assert.deepEqual([attribute("Chaos Terminator", "strength"), attribute("Plague Surgeon", "intellect"), attribute("Demolition Veteran", "intellect"), attribute("Hellion", "intellect")], [9, 7, 4, 3]);
+  for (const weapon of ["Chainaxe", "Power Sword"]) assert.equal(item(weapon, "Chaos Terminator").system.damage.base + 9, 14, weapon);
+  for (const name of ["Haruspex", "Exocrine"]) {
+    const { defence, conviction, resolve } = calculate(threat(name));
+    assert.deepEqual([defence, conviction, resolve], [3, 6, 5], name);
+  }
+  for (const [name, speed] of [["Eightbound", 9], ["Exalted Eightbound", 9], ["Grox", 6], ["Scarab Occult Terminator", 6], ["Poxwalker", 4]]) assert.equal(threat(name).system.combat.speed, speed, name);
+  assert.equal(calculate(threat("Navis Gheistskull")).resilience, 2);
+  assert.equal(attribute("Mandrake", "agility") + value(threat("Mandrake").system.skills.stealth), 12);
+  assert.equal(threat("Clawed Fiend").system.combat.wounds.max, 10); // the book prints 1, the maintainer chose 10
 });
 
 test("there are no hidden bonuses", () => {
@@ -154,7 +186,7 @@ test("a shield adds its AR to Defence as well", () => {
 });
 
 test("a Shadow Field that fails leaves the second values printed", () => {
-  for (const [name, before, after] of [["Archon", [12, 9], [8, 3]], ["Asdrubael Vect", [13, 9], [9, 3]], ["Duke Sliscus", [12, 9], [8, 3]], ["Baron Sathonyx", [13, 9], [8, 4]]]) {
+  for (const [name, before, after] of [["Archon", [12, 9], [8, 3]], ["Asdrubael Vect", [13, 9], [9, 4]], ["Duke Sliscus", [12, 9], [8, 3]], ["Baron Sathonyx", [13, 9], [8, 4]]]) {
     const actor = structuredClone(threat(name));
     const shown = () => [calculate(actor).resilience, calculate(actor).determination];
     assert.deepEqual(shown(), before, name);
