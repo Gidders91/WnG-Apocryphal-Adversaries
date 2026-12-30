@@ -41,7 +41,31 @@ system:
     - name: inflict
       rating: Hindered 2
   upgrades: []
-effects: []
+effects:
+  - _id: 5jqMP0XSZD9EV78o
+    name: Soulstealer [1d3]
+    img: modules/wng-core/assets/icons/weapons/melee-weapon.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Item
+      scriptData:
+        - label: Heal on a Kill
+          trigger: applyDamage
+          script: "[Script.Soulstealer0000m]"
+          options: {}
+        - label: Mortal (1) against AELDARI and DRUKHARI
+          trigger: preApplyDamage
+          script: "[Script.Soulstealer0001m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: Soulstealer
+    _key: "!items.effects!fXldQ4YteIEEyfAd.5jqMP0XSZD9EV78o"
 ownership:
   default: 0
 flags: {}

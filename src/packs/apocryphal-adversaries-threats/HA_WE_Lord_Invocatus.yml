@@ -58,7 +58,7 @@ system:
     athletics:
       label: SKILL.ATHLETICS
       attribute: strength
-      rating: 0
+      rating: 1
       base: 0
       bonus: 0
       cost: 0
@@ -82,7 +82,7 @@ system:
     cunning:
       label: SKILL.CUNNING
       attribute: fellowship
-      rating: 0
+      rating: 5
       base: 0
       bonus: 0
       cost: 0
@@ -90,7 +90,7 @@ system:
     deception:
       label: SKILL.DECEPTION
       attribute: fellowship
-      rating: 0
+      rating: 5
       base: 0
       bonus: 0
       cost: 0
@@ -98,7 +98,7 @@ system:
     insight:
       label: SKILL.INSIGHT
       attribute: fellowship
-      rating: 0
+      rating: 5
       base: 0
       bonus: 0
       cost: 0
@@ -106,7 +106,7 @@ system:
     intimidation:
       label: SKILL.INTIMIDATION
       attribute: willpower
-      rating: 0
+      rating: 4
       base: 0
       bonus: 0
       cost: 0
@@ -114,7 +114,7 @@ system:
     investigation:
       label: SKILL.INVESTIGATION
       attribute: intellect
-      rating: 0
+      rating: 5
       base: 0
       bonus: 0
       cost: 0
@@ -130,7 +130,7 @@ system:
     medicae:
       label: SKILL.MEDICAE
       attribute: intellect
-      rating: 0
+      rating: 5
       base: 0
       bonus: 0
       cost: 0
@@ -138,7 +138,7 @@ system:
     persuasion:
       label: SKILL.PERSUASION
       attribute: fellowship
-      rating: 0
+      rating: 5
       base: 0
       bonus: 0
       cost: 0
@@ -146,7 +146,7 @@ system:
     pilot:
       label: SKILL.PILOT
       attribute: agility
-      rating: 0
+      rating: 4
       base: 0
       bonus: 0
       cost: 0
@@ -154,7 +154,7 @@ system:
     psychicMastery:
       label: SKILL.PSYCHIC_MASTERY
       attribute: willpower
-      rating: 0
+      rating: 4
       base: 0
       bonus: 0
       cost: 0
@@ -162,7 +162,7 @@ system:
     scholar:
       label: SKILL.SCHOLAR
       attribute: intellect
-      rating: 0
+      rating: 5
       base: 0
       bonus: 0
       cost: 0
@@ -170,7 +170,7 @@ system:
     stealth:
       label: SKILL.STEALTH
       attribute: agility
-      rating: 0
+      rating: 4
       base: 0
       bonus: 0
       cost: 0
@@ -178,7 +178,7 @@ system:
     survival:
       label: SKILL.SURVIVAL
       attribute: willpower
-      rating: 0
+      rating: 4
       base: 0
       bonus: 0
       cost: 0
@@ -186,7 +186,7 @@ system:
     tech:
       label: SKILL.TECH
       attribute: intellect
-      rating: 0
+      rating: 5
       base: 0
       bonus: 0
       cost: 0
@@ -244,7 +244,7 @@ system:
       fourth: A
       fifth: A
   resources:
-    ruin: 0
+    ruin: 7
   corruption:
     current: 0
   notes: <p>Lord Invocatus — the “Horseman of the Apocalypse,” a World Eaters Chaos Lord who leads thunderous charges from atop his Khornate Juggernaut.</p>
@@ -456,7 +456,27 @@ items:
         - name: rending
           rating: 2
       upgrades: []
-    effects: []
+    effects:
+      - _id: zj2Q8m5uzNhHpqPv
+        name: Coward’s Bane
+        img: modules/wng-core/assets/icons/weapons/melee-weapon.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Item
+          scriptData:
+            - label: No Determination
+              trigger: preApplyDamage
+              script: "[Script.NoDetermination0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: WeaponNoDetermination
+        _key: "!actors.items.effects!eZkENVgZr83JXwtv.8SbPYN3pId7KKFDj.zj2Q8m5uzNhHpqPv"
     folder: null
     sort: 0
     ownership:
@@ -468,9 +488,9 @@ items:
     _id: dYdw6fhaS9XwV8K1
     img: modules/wng-core/assets/icons/weapons/grenade.webp
     system:
-      quantity: 1
+      quantity: 2
       rarity: common
-      description: <p>2 grenades. Thrown 2m.</p>
+      description: <p>2 grenades. Thrown 44m.</p>
       value: 0
       keywords: ""
       equipped: 44
@@ -490,15 +510,15 @@ items:
         base: 0
         bonus: 0
         rank: none
-      category: ranged
+      category: grenade-missile
       range:
         short: 0
-        medium: 0
-        long: 0
+        medium: 44
+        long: 44
         melee: 0
-        thrown: null
+        thrown: 4
       ammo: ""
-      salvo: null
+      salvo: 0
       traits:
         - name: blast
           rating: 6
@@ -515,9 +535,9 @@ items:
     _id: jIuZ6w2LCuOnNzHY
     img: modules/wng-core/assets/icons/weapons/grenade.webp
     system:
-      quantity: 1
+      quantity: 2
       rarity: common
-      description: <p>2 grenades. Thrown 2m.</p>
+      description: <p>2 grenades. Thrown 44m.</p>
       value: 0
       keywords: ""
       equipped: 44
@@ -537,15 +557,15 @@ items:
         base: -2
         bonus: 0
         rank: none
-      category: ranged
+      category: grenade-missile
       range:
         short: 0
-        medium: 0
-        long: 0
+        medium: 44
+        long: 44
         melee: 0
-        thrown: null
+        thrown: 4
       ammo: ""
-      salvo: null
+      salvo: 0
       traits:
         - name: blast
           rating: 4

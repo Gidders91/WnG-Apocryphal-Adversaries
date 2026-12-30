@@ -43,6 +43,12 @@ scripts:
     let pool = (canvas.scene.getFlag("world", "painTokens") || 0) + 1;
     await canvas.scene.setFlag("world", "painTokens", pool);
     this.script.message(`Gained 1 Pain Token. Pool: ${pool}`);
+  GainPainFromName: |
+    let roll = await new Roll(this.effect.specifier.replace("Tier", game.settings.get("wrath-and-glory", "tier"))).evaluate();
+    let pool = (canvas.scene.getFlag("world", "painTokens") || 0) + roll.total;
+    await canvas.scene.setFlag("world", "painTokens", pool);
+    this.script.message(`Gained ${roll.total} Pain Tokens. Pool: ${pool}`);
+    return false;
   SpendPainTokens: |
     let spent = args.context.flags.painTokens;
     if (!spent) return;
@@ -171,9 +177,13 @@ rules:
       - trigger: rollTest
         label: Wrath Critical
         script: |
-          if (!args.result.isWrathCritical || !this.actor.system.combat.wounds.value) return;
-          let roll = await new Roll("1d3").evaluate();
-          this.actor.applyHealing({ wounds: Math.min(roll.total, this.actor.system.combat.wounds.value) }, { messageData: this.script.getChatData() });
+          if (!args.result.isWrathCritical) return;
+          let wounds = this.actor.system.combat.wounds.value;
+          if (wounds && await this.script.dialog(`<p><strong>Resurgent Vigour</strong>: ${this.actor.name} may heal 1d3 Wounds. If not, gain 1 Pain Token.</p>`)) {
+              let roll = await new Roll("1d3").evaluate();
+              return this.actor.applyHealing({ wounds: Math.min(roll.total, wounds) }, { messageData: this.script.getChatData() });
+          }
+          $GainPainToken
   WrathCriticalNotes:
     rules: [Onslaught]
     types: [ability]
@@ -461,8 +471,16 @@ rules:
     scripts: [{ note: May re-roll ED that roll 1, when: attack }]
   AnimusVitae:
     rules: [The Animus Vitae]
-    transfer: { area: 6 }
-    inflicts: 1d3 + Tier
+    effects:
+      - { transfer: { area: 6 }, inflicts: 1d3 + Tier }
+      - name: "The Animus Vitae (Pain Tokens) [1d3]"
+        transfer: self
+        scripts: [{ trigger: immediate, label: Gain 1d3 Pain Tokens, script: $GainPainFromName }]
+  PainSyphon:
+    rules: [Pain Syphon]
+    name: "Pain Syphon [1d3 + Tier]"
+    transfer: self
+    scripts: [{ trigger: immediate, label: Gain Pain Tokens, script: $GainPainFromName }]
 
   # ---- Kabals, Cults and Covens to choose from
   KabalBlackHeart:
@@ -544,6 +562,8 @@ rules:
           let roll = await new Roll(this.effect.specifier.replace("Tier", game.settings.get("wrath-and-glory", "tier"))).evaluate();
           let shock = Math.min(roll.total, this.actor.system.combat.shock.value);
           if (shock) await this.actor.applyHealing({ shock }, { messageData: this.script.getChatData() });
+          if (!/additional Pain Token/i.test(this.item.system.description)) return;
+          $GainPainToken
   CriticalMortalWounds:
     rules: [Deadly Venom, Deadly Strike]
     text: (1d3(?:\+2)?) Mortal Wounds
@@ -602,7 +622,21 @@ rules:
     scripts: [{ trigger: immediate, label: Roll 1d6, script: $RestoredToLife }]
 
   # ---- Bonuses the stat block already includes
-  UmbralEntities: { rules: [Umbral Entities, Shrouded from Sight], changes: [[system.combat.defence.bonus, add, 2]] }
+  # scripts/umbral-entities.js switches "In Area of Shadow" on and off with the lighting. The button does it by hand
+  UmbralEntities:
+    rules: [Umbral Entities]
+    effects:
+      - changes: [[system.combat.defence.bonus, add, 2]]
+        scripts:
+          - trigger: manual
+            label: In or Out of the Shadows
+            script: |
+              let shadow = this.item.effects.find((e) => e.name == "In Area of Shadow");
+              await shadow?.update({ disabled: !shadow.disabled });
+      - name: In Area of Shadow
+        disabled: true
+        scripts:
+          - { trigger: prepareBaseData, label: Resilience, script: 'this.actor.system.combat.resilience.bonus += game.settings.get("wrath-and-glory", "tier");' }
   ToweringArrogance:
     # It says +2 Resolve, but Lady Malys' printed Resolve only includes +1
     rules: [Towering Arrogance]

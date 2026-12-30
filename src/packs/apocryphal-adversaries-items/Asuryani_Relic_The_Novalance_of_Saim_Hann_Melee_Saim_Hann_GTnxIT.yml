@@ -32,13 +32,38 @@ system:
     short: 0
     medium: 0
     long: 0
-    melee: 1
+    melee: 2
     thrown: null
   ammo: ""
   salvo: 0
   traits: []
   upgrades: []
-effects: []
+effects:
+  - _id: HkUcpZjEZBSC7u0u
+    name: The Novalance of Saim-Hann (Melee) [Saim-Hann]
+    img: modules/wng-core/assets/icons/weapons/melee-weapon.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Item
+      scriptData:
+        - label: Charging while Mounted
+          trigger: dialog
+          script: "[Script.Novalance000000m]"
+          options:
+            activateScript: "[Script.Novalance000000a]"
+        - label: One More ED for Each Exalted Icon
+          trigger: preComputeDamage
+          script: "[Script.ExtraED000000000]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: Novalance
+    _key: "!items.effects!GTnxITP9ylh8NHmo.HkUcpZjEZBSC7u0u"
 ownership:
   default: 0
 flags: {}

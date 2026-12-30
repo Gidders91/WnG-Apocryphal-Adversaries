@@ -244,7 +244,7 @@ system:
       fourth: A
       fifth: A
   resources:
-    ruin: 0
+    ruin: 5
   corruption:
     current: 0
   notes: <p>Trazyn the Infinite — self-proclaimed Archaeovist of the Solemnace Galleries, who “liberates” treasures across the galaxy and often sends surrogate hosts disguised as himself to do his work.</p>
@@ -405,7 +405,27 @@ items:
         - name: brutal
         - name: warpWeapons
       upgrades: []
-    effects: []
+    effects:
+      - _id: J8kHkPNylRk7vJx6
+        name: Empathic Obliterator
+        img: modules/wng-core/assets/icons/weapons/melee-weapon.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Item
+          scriptData:
+            - label: 1d3 Mortal Wounds to Enemies within 6m of the Slain
+              trigger: applyDamage
+              script: "[Script.EmpathicObycY00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: EmpathicObliterator
+        _key: "!actors.items.effects!evzEfbQF1egnBaLu.6jtKxzQKuV1zomG3.J8kHkPNylRk7vJx6"
     folder: null
     sort: 0
     ownership:

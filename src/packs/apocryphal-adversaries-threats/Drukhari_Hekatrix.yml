@@ -244,7 +244,7 @@ system:
       fourth: T
       fifth: T
   resources:
-    ruin: 0
+    ruin: 1
   corruption:
     current: 0
   notes: <p>Hekatrix — the veteran Wych who leads a squad of Wyches and reports to the Cult’s Succubus (the Wych chassis with leadership and finer wargear).</p>
@@ -637,6 +637,81 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!qcEY4FWQi7HZVBnE.d82CZ92QOaiCV0KM"
+  - name: Phantasm Grenade Launcher
+    type: weapon
+    img: modules/wng-core/assets/icons/weapons/ranged-weapon.webp
+    system:
+      quantity: 1
+      rarity: common
+      description: <p>Spend 1 Ruin to attack with it. Any enemy hit by the blast must pass a DN 3 Resolve test or suffer 1d3 Mortal Wounds.</p>
+      value: 0
+      keywords: ""
+      equipped: false
+      attack:
+        base: 0
+        bonus: 0
+        rank: none
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      category: ranged
+      range:
+        short: 9
+        medium: 18
+        long: 27
+        melee: 0
+        thrown: null
+      ammo: ""
+      salvo: 0
+      traits:
+        - name: assault
+        - name: blast
+          rating: 6
+      upgrades: []
+    _id: 4Yn1KglmJiHPZN0X
+    effects:
+      - _id: oT1eSyiEWahumRjO
+        name: Mortal Wounds [1d3]
+        img: modules/wng-core/assets/icons/weapons/ranged-weapon.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            avoidTest:
+              value: custom
+              opposed: false
+              prevention: true
+              reversed: false
+              dn: "3"
+              type: resolve
+          scriptData:
+            - label: Mortal Wounds
+              trigger: immediate
+              script: "[Script.MortalFromName00]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PhantasmGrenadeLauncher
+        _key: "!actors.items.effects!qcEY4FWQi7HZVBnE.4Yn1KglmJiHPZN0X.oT1eSyiEWahumRjO"
+    folder: null
+    sort: 0
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!qcEY4FWQi7HZVBnE.4Yn1KglmJiHPZN0X"
   - name: Blade Artist
     type: talent
     _id: xIulg2IxYwQSL0UC
@@ -1152,6 +1227,47 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!qcEY4FWQi7HZVBnE.bYUdRGmAjgo3bYbe"
+  - name: "Ruin: No Method of Death Beyond Our Grasp"
+    type: ability
+    _id: 0AmRZrjZDVcpOQSx
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 1
+      requirements: ""
+      description: <p>Spend 1 Ruin after the Hekatrix makes an attack. The Hekatrix may immediately make an additional attack.</p>
+      display: true
+      abilityType: ruin
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 0
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!qcEY4FWQi7HZVBnE.0AmRZrjZDVcpOQSx"
 effects: []
 sort: 0
 ownership:

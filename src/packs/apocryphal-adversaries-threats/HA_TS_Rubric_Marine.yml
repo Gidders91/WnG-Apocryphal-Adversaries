@@ -770,6 +770,46 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!s8Zro0AZYdBzdZ42.4tufFzxNNbnWqZ1v"
+  - name: Icon of Flame (option)
+    type: talent
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    system:
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>One Rubric Marine may carry an Icon of Flame. TZEENTCH Threats within 6m of the Icon Bearer add Inflict (On Fire) to all their attacks. In addition, when a THOUSAND SONS PSYKER within 6m performs a ritual, they generate +1 Ritual Points.</p>
+      display: true
+    _id: CKTYP26w0ucskpLT
+    effects:
+      - _id: BurANTyMqJFsYKM0
+        name: Icon of Flame (option)
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "6"
+            filter: return !this.actor.hasKeyword("TZEENTCH") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Icon of Flame (option)
+              trigger: prepareOwnedItemBaseData
+              script: "[Script.IconOfFlame0000m]"
+              options: {}
+        disabled: true
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: IconOfFlame
+        _key: "!actors.items.effects!s8Zro0AZYdBzdZ42.CKTYP26w0ucskpLT.BurANTyMqJFsYKM0"
+    folder: null
+    sort: 0
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!s8Zro0AZYdBzdZ42.CKTYP26w0ucskpLT"
   - name: Determination
     type: ability
     _id: NQNFVaD1LAIjowh9

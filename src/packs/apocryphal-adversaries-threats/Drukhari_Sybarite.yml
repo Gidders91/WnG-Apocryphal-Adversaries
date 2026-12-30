@@ -244,7 +244,7 @@ system:
       fourth: T
       fifth: T
   resources:
-    ruin: 0
+    ruin: 1
   corruption:
     current: 0
   notes: <p>Sybarite — the veteran leader of a band of Kabalite Warriors, master of the brutal craft of war (same chassis as the Kabalite Warrior, with leadership and finer wargear).</p>
@@ -578,6 +578,81 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!g5Z6xhZek3kuW86V.TpfTuwzGkBRK89lv"
+  - name: Phantasm Grenade Launcher
+    type: weapon
+    img: modules/wng-core/assets/icons/weapons/ranged-weapon.webp
+    system:
+      quantity: 1
+      rarity: common
+      description: <p>Spend 1 Ruin to attack with it. Any enemy hit by the blast must pass a DN 3 Resolve test or suffer 1d3 Mortal Wounds.</p>
+      value: 0
+      keywords: ""
+      equipped: false
+      attack:
+        base: 0
+        bonus: 0
+        rank: none
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      category: ranged
+      range:
+        short: 9
+        medium: 18
+        long: 27
+        melee: 0
+        thrown: null
+      ammo: ""
+      salvo: 0
+      traits:
+        - name: assault
+        - name: blast
+          rating: 6
+      upgrades: []
+    _id: FbICj2eJD6eKzhJN
+    effects:
+      - _id: vIH6utVkUsmCF6e2
+        name: Mortal Wounds [1d3]
+        img: modules/wng-core/assets/icons/weapons/ranged-weapon.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            avoidTest:
+              value: custom
+              opposed: false
+              prevention: true
+              reversed: false
+              dn: "3"
+              type: resolve
+          scriptData:
+            - label: Mortal Wounds
+              trigger: immediate
+              script: "[Script.MortalFromName00]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PhantasmGrenadeLauncher
+        _key: "!actors.items.effects!g5Z6xhZek3kuW86V.FbICj2eJD6eKzhJN.vIH6utVkUsmCF6e2"
+    folder: null
+    sort: 0
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!g5Z6xhZek3kuW86V.FbICj2eJD6eKzhJN"
   - name: Blade Artist
     type: talent
     _id: 4O1GA6crW6a0phim
@@ -797,6 +872,108 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!g5Z6xhZek3kuW86V.4lWo30hO8NpnXQ76"
+  - name: "Wrath: Never Stationary"
+    type: ability
+    _id: Wf2dKvI7h0udsCSN
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>If a Sybarite rolls a Wrath critical on any Test, it may move up to double its Speed after the Test resolves.</p>
+      display: true
+      abilityType: wrath
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects:
+      - _id: S84EPUfttcIYELoc
+        name: "Wrath: Never Stationary"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Never Stationary
+              trigger: rollTest
+              script: "[Script.NeverStatiGhR00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: NeverStationary
+        _key: "!actors.items.effects!g5Z6xhZek3kuW86V.Wf2dKvI7h0udsCSN.S84EPUfttcIYELoc"
+    folder: null
+    sort: 0
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!g5Z6xhZek3kuW86V.Wf2dKvI7h0udsCSN"
+  - name: "Ruin: Never Stationary"
+    type: ability
+    _id: dLeGn9gdd5ETKVcx
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 1
+      requirements: ""
+      description: <p>Spend 1 Ruin. The Sybarite may activate Never Stationary as though it had rolled a Wrath Critical.</p>
+      display: true
+      abilityType: ruin
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 0
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!g5Z6xhZek3kuW86V.dLeGn9gdd5ETKVcx"
 effects: []
 sort: 0
 ownership:

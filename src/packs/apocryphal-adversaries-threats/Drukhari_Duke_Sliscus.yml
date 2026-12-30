@@ -244,7 +244,7 @@ system:
       fourth: A
       fifth: A
   resources:
-    ruin: 0
+    ruin: 5
   corruption:
     current: 0
   notes: "<p>Duke Traevelliath Sliscus, The Serpent — the most capricious of Aeldari pirate lords, commander of the Sky Serpents. Shadow Field: Resilience 12 (*8 AR), dropping to 8 (Ghostplate 4/*2) once it fails.</p>"
@@ -405,7 +405,28 @@ items:
       base: 0
       traits: []
       invulnerable: false
-    effects: []
+    effects:
+      - _id: ItaTckfpPvanJvNj
+        name: Ghostplate [2]
+        img: modules/wng-core/assets/icons/armour/armour.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+            equipTransfer: true
+          scriptData:
+            - label: AR that AP Cannot Reduce
+              trigger: preTakeDamage
+              script: "[Script.Ghostplate00000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Ghostplate
+        _key: "!actors.items.effects!1wthDTHlAKCfZUJU.RWrOTz5SaYJ6vYUS.ItaTckfpPvanJvNj"
     folder: null
     sort: 0
     ownership:

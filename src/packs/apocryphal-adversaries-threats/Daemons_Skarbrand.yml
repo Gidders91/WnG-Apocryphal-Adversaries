@@ -244,7 +244,7 @@ system:
       fourth: A
       fifth: A
   resources:
-    ruin: 0
+    ruin: 8
   corruption:
     current: 0
   notes: <p>Skarbrand, The Exiled One — the mightiest Bloodthirster, exiled for striking at Khorne himself; wrath incarnate.</p>
@@ -407,7 +407,29 @@ items:
       salvo: 0
       traits: []
       upgrades: []
-    effects: []
+    effects:
+      - _id: BjJBkDlBk0MIWEq4
+        name: Slaughter & Carnage (Strike)
+        img: modules/wng-core/assets/icons/weapons/melee-weapon.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Item
+          scriptData:
+            - label: Slaughter & Carnage
+              trigger: dialog
+              script: "[Script.WeaponMultVO500m]"
+              options:
+                hideScript: "[Script.NotMulti00000000]"
+                activateScript: "[Script.IsMulti000000000]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: WeaponMultiAttackLessTier
+        _key: "!actors.items.effects!eCSS9TdhDuapOM8y.LGpl5Qvvz3TCeg5Q.BjJBkDlBk0MIWEq4"
     folder: null
     sort: 0
     ownership:

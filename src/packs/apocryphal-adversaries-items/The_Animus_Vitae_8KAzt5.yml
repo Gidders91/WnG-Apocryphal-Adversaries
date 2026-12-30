@@ -7,7 +7,7 @@ sort: 0
 system:
   quantity: 1
   rarity: unique
-  description: "<p>A thrown orb (Damage 0, Range = Strength ×4, Blast (6)). One use only: any creature caught in the blast suffers 1d3+Tier Mortal Wounds. Allied DRUKHARI in the scene count the current round as 1 higher for Power Through Pain.</p>"
+  description: <p>Damage 0 / AP – / Range Strength x4 (T) / Salvo – / Blast (6)</p><p>One use only. Any creature caught in the blast suffers 1d3 +Tier Mortal Wounds. Immediately gain 1d3 Pain Tokens.</p>
   value: 0
   keywords: ""
   effect: ""
@@ -36,6 +36,28 @@ effects:
       wng-apocryphal-adversaries:
         automation: AnimusVitae
     _key: "!items.effects!8KAzt5LhNRXHPgTC.OKNfbAJxJ9RoRbGN"
+  - _id: E5SLGWGfE52ZFi8F
+    name: The Animus Vitae (Pain Tokens) [1d3]
+    img: modules/wng-core/assets/icons/gear/gear.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        selfOnly: true
+        testIndependent: true
+      scriptData:
+        - label: Gain 1d3 Pain Tokens
+          trigger: immediate
+          script: "[Script.GainPainFromName]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: AnimusVitae
+    _key: "!items.effects!8KAzt5LhNRXHPgTC.E5SLGWGfE52ZFi8F"
 ownership:
   default: 0
 flags: {}

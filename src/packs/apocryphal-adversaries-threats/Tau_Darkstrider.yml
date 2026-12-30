@@ -244,7 +244,7 @@ system:
       fourth: A
       fifth: A
   resources:
-    ruin: 0
+    ruin: 4
   corruption:
     current: 0
   notes: <p>Darkstrider (El’Myamoto) — an unconventional Pathfinder sub-commander who attacks from unexpected angles and exposes enemy weaknesses with his Structural Analyser; a favourite of Shadowsun.</p>
@@ -441,7 +441,7 @@ items:
     _id: YHnQqMXARWic9Llm
     img: modules/wng-core/assets/icons/weapons/ranged-weapon.webp
     system:
-      quantity: 1
+      quantity: 2
       rarity: common
       description: <p>2 ammo. Range 16m. Salvo —. Enemies hit are Blinded until the end of their next turn.</p>
       value: 0
@@ -463,20 +463,44 @@ items:
         base: 0
         bonus: 0
         rank: none
-      category: ranged
+      category: grenade-missile
       range:
-        short: 16
+        short: 0
         medium: 16
         long: 16
         melee: 0
-        thrown: null
+        thrown: 4
       ammo: ""
-      salvo: null
+      salvo: 0
       traits:
         - name: blast
           rating: "6"
       upgrades: []
-    effects: []
+    effects:
+      - _id: HrXF68eNtjMKn2yT
+        name: Photon Grenade
+        img: modules/wng-core/assets/icons/weapons/ranged-weapon.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: await this.actor.addCondition("blinded");
+              options: {}
+            - label: Until the End of the Next Turn
+              trigger: endTurn
+              script: "[Script.PhotonGrenade00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PhotonGrenade
+        _key: "!actors.items.effects!XxnFCLSHvmDxu3nK.YHnQqMXARWic9Llm.HrXF68eNtjMKn2yT"
     folder: null
     sort: 0
     ownership:

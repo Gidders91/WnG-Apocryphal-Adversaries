@@ -1,6 +1,6 @@
 # An Abundance of Apocryphal Adversaries, automated fork
 
-A Foundry VTT 14 module for the Wrath & Glory system: 594 Threats and 702 items from Nathan
+A Foundry VTT 14 module for the Wrath & Glory system: 594 Threats and 704 items from Nathan
 Dowdell's fan bestiary. This fork (Gidders91) adds scripts for their rules.
 Upstream is flippelt/WnG-Apocryphal-Adversaries.
 
@@ -30,8 +30,8 @@ After changing a rule or a source, in this order:
 ## Where things are
 
 - `src/packs/`: the YAML sources. Edit these, never `packs/`.
-- `src/automation/`: every rule. `shared.yml` for all factions, then one file per faction. The short
-  forms are listed at the top of `tools/automate.mjs`.
+- `src/automation/`: every rule. `shared.yml` for all factions, `wargear.yml` for rules printed on one
+  weapon or armour, then one file per faction. The short forms are listed at the top of `tools/automate.mjs`.
 - `scripts/library.js`: generated. Do not edit it.
 - `scripts/TGInitialisation.js`: weapon traits. A weapon only needs the trait, never its own script.
 - Keep all automation in this one module.
@@ -66,6 +66,15 @@ After changing a rule or a source, in this order:
 - **Melee damage.** A stat block prints the total, a weapon profile prints (S) + X. Weapons on Threats
   store X, so that the sheet shows the total. If Strength does not apply, set `damage.attribute: ""`
   and say so in the description.
+- **Thrown weapons.** Category `grenade-missile`, with `range.thrown` × Strength equal to the printed range, and the
+  printed number as quantity. A launcher is `ranged`, with an item for each grenade.
+- **Potency.** In the power's own Potency list, not in its description. `property` puts the choice into
+  `test.result.potency`, where a script can read it.
+- **Mob rules.** In the sheet's own Mob list, with the size the book prints.
+- **Dice as Salvo.** The system takes a number only. Salvo is 0, the description is "Salvo 1d3.", and `DiceSalvo` rolls it.
+- **Variants.** "The same statistics with the following adjustments" keeps every rule and weapon that the adjustments do
+  not replace.
+- **Two sheets differ from print.** Tzaangor Enlightened and the Arbites Gunner keep their skills. See the notes.
 - **Tokens.** Scale is always 1. Size shows in width, height and depth: Large 2, Huge 3, Gargantuan 4, others 1.
 - **Marked.** The +2 dice are ticked for T'au attackers only.
 - **Repression Baton.** Damage 3, as printed.

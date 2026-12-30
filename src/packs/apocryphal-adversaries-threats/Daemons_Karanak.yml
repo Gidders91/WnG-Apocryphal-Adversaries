@@ -244,7 +244,7 @@ system:
       fourth: A
       fifth: A
   resources:
-    ruin: 0
+    ruin: 3
   corruption:
     current: 0
   notes: <p>Karanak, the Hound of Vengeance — Khorne’s three-headed favoured hound, the incarnation of the Blood God’s vengeance.</p>
@@ -417,7 +417,31 @@ items:
         - name: inflict
           rating: Bleeding
       upgrades: []
-    effects: []
+    effects:
+      - _id: 6yI0FCFs9Z7nbkNH
+        name: Soul-Rending Fangs
+        img: modules/wng-core/assets/icons/weapons/melee-weapon.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Item
+          scriptData:
+            - label: Against Karanak's Prey
+              trigger: dialog
+              script: "[Script.SoulRendinobv00m]"
+              options: {}
+            - label: Mortal (2)
+              trigger: preApplyDamage
+              script: "[Script.SoulRendinobv01m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SoulRendingFangs
+        _key: "!actors.items.effects!tEFFvlLxl3qeFEdg.ETi5AtQyabDPJ8lc.6yI0FCFs9Z7nbkNH"
     folder: null
     sort: 0
     ownership:

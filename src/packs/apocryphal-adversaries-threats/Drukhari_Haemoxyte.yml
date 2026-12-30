@@ -248,6 +248,14 @@ system:
   corruption:
     current: 0
   notes: <p>Haemoxyte — an augmented Wrack grafted with gene-stock from many races, considered the pinnacle of the fleshcrafting art and tasked with vital duties.</p>
+  mob:
+    value: null
+    abilities:
+      list:
+        - uuid: ""
+          id: Bnc2rJtbxk8yMj6g
+          name: "Mob: Prey on the Weak"
+          requiredMob: 1
 prototypeToken:
   name: Haemoxyte
   displayName: 20
@@ -727,6 +735,45 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!1wk9FoQrhJE6biLT.niW9UNksuHFabM0g"
+  - name: "Mob: Prey on the Weak"
+    type: talent
+    _id: Bnc2rJtbxk8yMj6g
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    system:
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>When making an attack against an enemy under the effects of Fear, Terror, or Pinning, this mob may spend 1 Ruin to add +Tier bonus dice to the attack.</p>
+      display: true
+    effects:
+      - _id: QRXWyBL604Kksm6S
+        name: "Mob: Prey on the Weak"
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Target has Fear (1 Ruin)
+              trigger: dialog
+              script: "[Script.PreyOnTheWfqC00m]"
+              options:
+                hideScript: "[Script.PreyOnTheWfqC00h]"
+                submissionScript: "[Script.SpendRuin0000000]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PreyOnTheWeakMob
+        _key: "!actors.items.effects!1wk9FoQrhJE6biLT.Bnc2rJtbxk8yMj6g.QRXWyBL604Kksm6S"
+    folder: null
+    sort: 0
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!1wk9FoQrhJE6biLT.Bnc2rJtbxk8yMj6g"
   - name: "Wrath: Resurgent Vigour"
     type: ability
     _id: lX5DhHxHtbflR0kh
@@ -738,7 +785,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>If this Threat rolls a Wrath Critical on any Test, it may immediately heal 1d3 Wounds.</p>
+      description: <p>If this Threat rolls a Wrath critical on any Test, they may immediately heal 1d3 Wounds or gain 1 Pain Token.</p>
       display: true
       abilityType: wrath
       traits: []

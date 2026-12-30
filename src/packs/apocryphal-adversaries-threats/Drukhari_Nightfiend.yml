@@ -244,7 +244,7 @@ system:
       fourth: T
       fifth: T
   resources:
-    ruin: 0
+    ruin: 1
   corruption:
     current: 0
   notes: <p>Nightfiend — a Mandrake champion whose oubliex fetishes trap tormented souls to suffer in its place.</p>
@@ -630,7 +630,11 @@ items:
           transferData:
             type: document
             documentType: Actor
-          scriptData: []
+          scriptData:
+            - label: In or Out of the Shadows
+              trigger: manual
+              script: "[Script.UmbralEntiHPr00m]"
+              options: {}
           changes:
             - key: system.combat.defence.bonus
               type: add
@@ -644,6 +648,26 @@ items:
           wng-apocryphal-adversaries:
             automation: UmbralEntities
         _key: "!actors.items.effects!klDZtK1TVCj7KFmb.xdAqnmJyBrVN60De.bT2pHnKIZjNm9FOP"
+      - _id: Ves8TZl3YS02ZA5p
+        name: In Area of Shadow
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Resilience
+              trigger: prepareBaseData
+              script: "[Script.UmbralEntiHPr10m]"
+              options: {}
+        disabled: true
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: UmbralEntities
+        _key: "!actors.items.effects!klDZtK1TVCj7KFmb.xdAqnmJyBrVN60De.Ves8TZl3YS02ZA5p"
     folder: null
     sort: 0
     ownership:

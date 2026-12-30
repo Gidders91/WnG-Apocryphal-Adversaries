@@ -244,7 +244,7 @@ system:
       fourth: A
       fifth: A
   resources:
-    ruin: 0
+    ruin: 7
   corruption:
     current: 0
   notes: <p>Great Unclean One — the corpulent Greater Daemon of Nurgle, harbinger of plagues, spilling Nurglings from its rotting belly. Knows 2 Warprot powers.</p>
@@ -1005,7 +1005,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>This Threat may attempt to activate any psychic power it knows. It knows Smite, Psyniscience, Deny the Witch, and 2 powers from the Warprot discipline (authored in the items pack).</p>
+      description: <p>This Threat may attempt to activate any psychic power it knows. It knows Smite, Psyniscience, Deny the Witch, and 2 powers from the Warprot discipline.</p>
       display: true
       abilityType: action
       traits: []
@@ -1143,6 +1143,131 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!AeV6wS7qGvY57o2U.mG8CGR3YAv4XnB0c"
+  - name: The Bell Tolls
+    type: ability
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>As a Simple Action, a Great Unclean One with a Doomsday Bell may select one mob of NURGLE LESSER DAEMONS within 12m. Roll 7d6. For each Icon rolled, a new member of that mob appears.</p>
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    _id: q1vx9SuU8fhIGDRl
+    effects:
+      - _id: feCvRpIjcTkx0ov0
+        name: The Bell Tolls
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("NURGLE") || !this.actor.hasKeyword("LESSER DAEMON")
+          scriptData:
+            - label: A New Member for Each Icon on 7d6
+              trigger: immediate
+              script: "[Script.TheBellTolls000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TheBellTolls
+        _key: "!actors.items.effects!AeV6wS7qGvY57o2U.q1vx9SuU8fhIGDRl.feCvRpIjcTkx0ov0"
+    folder: null
+    sort: 0
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!AeV6wS7qGvY57o2U.q1vx9SuU8fhIGDRl"
+  - name: Vile Offering
+    type: ability
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>When a Great Unclean One with a Bileblade attempts to activate a Psychic Power, it may suffer 1d3 Mortal Wounds (Determination may not be rolled) to add bonus dice equal to the game’s Tier to that Psychic Mastery test.</p>
+      display: true
+      abilityType: ""
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    _id: sOeUW5l2pshTpswe
+    effects:
+      - _id: MkainNot7dePKayl
+        name: Vile Offering
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Vile Offering (1d3 Mortal Wounds)
+              trigger: dialog
+              script: "[Script.TierDice00000000]"
+              options:
+                hideScript: "[Script.NotPsychic000000]"
+                submissionScript: "[Script.VileOffering000s]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: VileOffering
+        _key: "!actors.items.effects!AeV6wS7qGvY57o2U.sOeUW5l2pshTpswe.MkainNot7dePKayl"
+    folder: null
+    sort: 0
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!AeV6wS7qGvY57o2U.sOeUW5l2pshTpswe"
 effects: []
 sort: 0
 ownership:

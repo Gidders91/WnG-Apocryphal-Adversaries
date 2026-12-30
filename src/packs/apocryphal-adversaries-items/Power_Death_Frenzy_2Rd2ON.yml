@@ -8,7 +8,7 @@ system:
   dn: "6"
   type: ""
   specification: ""
-  description: <p>Select a single HRUD mob within range. Until the start of the Pale Seer’s next turn, that mob is Frenzied, and any HRUD in it who are slain remain active until the end of the mob’s next turn (then succumb). <em>Potency:</em> [1] The mob adds +1ED to the damage of all melee attacks. [2] Target one additional mob.</p>
+  description: <p>Select a single HRUD mob within range. Until the start of the Pale Seer’s next turn, that mob is Frenzied, and any HRUD in it who are slain remain active until the end of the mob’s next turn (then succumb).</p>
   effect: ""
   cost: 0
   activation: action
@@ -36,7 +36,19 @@ system:
     mortalWounds: ""
     wounds: ""
     shock: ""
-  potency: []
+  potency:
+    - cost: 1
+      description: The target mob add +1ED to the damage of all melee attacks.
+      initial: "0"
+      property: EDBonus
+      single: false
+      value: "1"
+    - cost: 2
+      description: The power may target one additional mob.
+      initial: ""
+      property: ""
+      single: false
+      value: ""
   test:
     dn: null
     type: ""

@@ -346,3 +346,75 @@ test("Lords' Approval needs an Officer of the same regiment within 9m", () => {
     assert.equal(offer(script(item("Lords’ Approval")), { actor, weapon: createWeapon("melee") }).ticked, near, name);
   }
 });
+
+// ---------------------------------------------------------------- Rules printed on wargear
+
+// What the attacker's and the target's scripts do to the damage. "roll" is what the ED showed
+const damaging = (target, roll = []) => ({
+  wounds: 0, shock: 0, mortal: 0, ap: 0, actor: target, allowDetermination: true, test: { context: { flags: {} }, result: {} },
+  damageRoll: { result: { dice: roll.map((result) => ({ result })) } }, modifiers: { ap: [], mortal: [], wounds: [], shock: [], damage: [], resilience: [] },
+});
+
+test("Dual Pistols and the like reduce the penalty of a Multi-Attack only", () => {
+  for (const [name, owner, less] of [["Hot-Shot Laspistols (paired)", "Aquilon Gunfighter", 2], ["Dissecting Claws", "Fiend of Slaanesh", 2], ["Slaughter & Carnage (Strike)", "Skarbrand, The Exiled One", 3]]) {
+    const option = script(item(name, owner));
+    assert.ok(offer(option, { context: { flags: {}, multi: 1 } }).hidden, name);
+    const { ticked, fields } = offer(option, { fields: { difficulty: 7 }, context: { flags: {}, multi: 2 } });
+    assert.deepEqual([ticked, fields.difficulty], [true, 7 - less], name);
+  }
+});
+
+test("rules on a weapon stay with that weapon", () => {
+  // Rules for all of the owner's tests, for those that are hit, and changes to the weapon's own data
+  const others = ["Flesh Hooks", "Traktor Blasta", "Pietrov's Mk 45 [Valhallan]", "Eightfold-Cursed Crozius [Word Bearers]", "Foetid"];
+  for (const owner of [...threats, ...items]) for (const i of owner.items ?? [owner]) {
+    if (i.type !== "weapon") continue;
+    for (const effect of i.effects ?? []) {
+      const { type, documentType } = effect.system.transferData;
+      assert.ok(documentType === "Item" || ["target", "damage", "area"].includes(type) || others.includes(effect.name), `${owner.name}: ${i.name}, ${effect.name}`);
+    }
+  }
+});
+
+test("Life Leech heals when the target is slain, and not before", async () => {
+  const healed = async (wounds, mob = 0) => {
+    const target = createActor("Target", { side: 2 }); // 4 of 10 Wounds suffered
+    target.system.mob.value = mob;
+    const keeper = createActor("Keeper");
+    clearLog();
+    await runAsync(script(item("Sinistrous Hand", "Keeper of Secrets")).script, { actor: keeper, effect: { specifier: "1d3+2" }, script: { getChatData: () => ({}) } }, { ...damaging(target), wounds });
+    return log.some((line) => line.startsWith("Keeper heals"));
+  };
+  assert.deepEqual([await healed(0), await healed(6), await healed(7), await healed(1, 10)], [false, false, true, true]);
+});
+
+test("AP cannot reduce Ghostplate below 2, whatever adds AP later", () => {
+  for (const [ap, more, reduced] of [[0, 0, 0], [1, 0, 1], [2, 0, 2], [4, 0, 2], [1, 3, 2]]) {
+    const target = createActor("Scourge");
+    target.system.combat.resilience.armour = 4;
+    const args = { ...damaging(target), ap };
+    run(script(item("Ghostplate", "Scourge")).script, { actor: target, effect: { name: "Ghostplate", specifier: "2" } }, args);
+    args.modifiers.ap.push({ label: "Rending", value: more });
+    assert.equal(args.modifiers.ap.reduce((sum, mod) => sum + mod.value, ap), reduced, `AP -${ap} and ${more} more`);
+  }
+});
+
+test("a dice Salvo adds its roll for Full Auto, and again for Dakka! at Short range", async () => {
+  for (const [salvo, range, dakka, dice] of [["", "medium", true, 0], ["fullAuto", "medium", true, 3], ["", "short", true, 3], ["fullAuto", "short", true, 6], ["fullAuto", "short", false, 3]]) {
+    const args = { testData: { salvo, range, pool: 8 } };
+    const actor = { items: { getName: () => (dakka ? {} : undefined) } };
+    await runAsync(script(item("Deffgun", "Loota Boy")).script, { actor, effect: { specifier: "1d3" }, script: { message() {} } }, args);
+    assert.equal(args.testData.pool, 8 + dice, `${salvo} ${range} ${dakka}`);
+  }
+});
+
+test("Relic: Effluvior adds Strength, as its (S) prints", () => {
+  const { ticked, fields } = offer(script(item("Relic: Effluvior")), { actor: createActor("Bearer"), weapon: ranged() });
+  assert.deepEqual([ticked, fields.damage], [true, 5]);
+});
+
+test("Mandrakes gain Resilience only while in an area of shadow", () => {
+  const [effect, ...more] = item("Umbral Entities", "Mandrake").effects.filter((e) => e.disabled);
+  assert.ok(effect && !more.length);
+  assert.match(effect.name, /Shadow/);
+});

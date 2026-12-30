@@ -486,7 +486,7 @@ items:
     _id: gIjJfRUYF9v5dmYn
     img: modules/wng-core/assets/icons/weapons/ranged-weapon.webp
     system:
-      quantity: 1
+      quantity: 2
       rarity: common
       description: <p>2 ammo. Salvo —. Enemies hit are Blinded until the end of their next turn.</p>
       value: 0
@@ -508,20 +508,44 @@ items:
         base: 0
         bonus: 0
         rank: none
-      category: ranged
+      category: grenade-missile
       range:
-        short: 8
+        short: 0
         medium: 8
         long: 8
         melee: 0
-        thrown: null
+        thrown: 4
       ammo: ""
-      salvo: null
+      salvo: 0
       traits:
         - name: blast
           rating: "6"
       upgrades: []
-    effects: []
+    effects:
+      - _id: i2zqctIJ38HowC1L
+        name: Photon Grenade
+        img: modules/wng-core/assets/icons/weapons/ranged-weapon.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: await this.actor.addCondition("blinded");
+              options: {}
+            - label: Until the End of the Next Turn
+              trigger: endTurn
+              script: "[Script.PhotonGrenade00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PhotonGrenade
+        _key: "!actors.items.effects!Tz1nKCKLyjtwDSAX.gIjJfRUYF9v5dmYn.i2zqctIJ38HowC1L"
     folder: null
     sort: 0
     ownership:

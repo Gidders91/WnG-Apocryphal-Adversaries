@@ -1,0 +1,30 @@
+// Umbral Entities (Drukhari PDF p.39), by the maintainer
+// Turns the "In Area of Shadow" effect on or off as its token moves or the lighting changes, which adds Tier to Resilience.
+// Works for any actor with that effect. Runs on the GM's client, for the scene the GM is viewing.
+Hooks.once("ready", () => {
+
+    let inShadow = token => {
+        let point = token.document.getCenterPoint(token.document._source); // Final position, not mid-animation
+        return canvas.effects.testInsideDarkness(point) || !canvas.effects.testInsideLight(point);
+    };
+
+    let checkShadows = foundry.utils.debounce(() => {
+        if (!canvas.ready || !game.users.activeGM?.isSelf) return;
+
+        // No darkness and no lights: the scene doesn't use lighting, so leave it to the button on the talent
+        if (!canvas.environment.darknessLevel && !canvas.scene.lights.size) return;
+
+        for (let token of canvas.tokens.placeables) {
+            let effects = token.actor?.items.contents.flatMap(item => item.effects.contents) || [];
+            let shadow = effects.find(effect => effect.name == "In Area of Shadow");
+            if (shadow && shadow.disabled == inShadow(token)) {
+                shadow.update({ disabled: !shadow.disabled });
+            }
+        }
+    }, 100);
+
+    for (let hook of ["canvasReady", "createToken", "updateToken", "lightingRefresh"]) {
+        Hooks.on(hook, checkShadows);
+    }
+    checkShadows();
+});

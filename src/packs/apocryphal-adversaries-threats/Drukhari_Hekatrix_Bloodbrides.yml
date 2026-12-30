@@ -248,6 +248,14 @@ system:
   corruption:
     current: 0
   notes: <p>Hekatrix Bloodbrides — an elite clique of the most skilled Hekatarii, anointing themselves in spilled blood; deadlier than common Wyches (Deadly Grace replaces Blade Artist).</p>
+  mob:
+    value: null
+    abilities:
+      list:
+        - uuid: ""
+          id: uTjwWwnB2lerfNv5
+          name: "Mob: Prey on the Weak"
+          requiredMob: 1
 prototypeToken:
   name: Hekatrix Bloodbrides
   displayName: 20
@@ -476,15 +484,15 @@ items:
         base: -1
         bonus: 0
         rank: none
-      category: ranged
+      category: grenade-missile
       range:
-        short: 12
+        short: 0
         medium: 12
         long: 12
         melee: 0
-        thrown: null
+        thrown: 4
       ammo: ""
-      salvo: null
+      salvo: 0
       traits:
         - name: blast
           rating: "6"
@@ -1071,6 +1079,45 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!2C6eHUkhgW2hkckZ.f0qBKHEdWt2MoSyX"
+  - name: "Mob: Prey on the Weak"
+    type: talent
+    _id: uTjwWwnB2lerfNv5
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    system:
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>When making an attack against an enemy under the effects of Fear, Terror, or Pinning, this mob may spend 1 Ruin to add +Tier bonus dice to the attack.</p>
+      display: true
+    effects:
+      - _id: HpF676uWmhP0oT6M
+        name: "Mob: Prey on the Weak"
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Target has Fear (1 Ruin)
+              trigger: dialog
+              script: "[Script.PreyOnTheWfqC00m]"
+              options:
+                hideScript: "[Script.PreyOnTheWfqC00h]"
+                submissionScript: "[Script.SpendRuin0000000]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PreyOnTheWeakMob
+        _key: "!actors.items.effects!2C6eHUkhgW2hkckZ.uTjwWwnB2lerfNv5.HpF676uWmhP0oT6M"
+    folder: null
+    sort: 0
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!2C6eHUkhgW2hkckZ.uTjwWwnB2lerfNv5"
   - name: "Battlecry: Combat Drugs"
     type: ability
     _id: krNrYThPkVTMBBe8

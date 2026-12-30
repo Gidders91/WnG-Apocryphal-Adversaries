@@ -776,7 +776,7 @@ items:
       effect: ""
       cost: 1
       requirements: ""
-      description: "<p>Spend 1 Ruin when a DRUKHARI Threat within 12m of a Cronos kills a creature: that Threat gains all the bonuses of Power Through Pain as if it were the fifth round.</p>"
+      description: <p>Spend 1 Ruin when a DRUKHARI Threat within 12m of a Cronos kills a creature to gain 1d3+Tier Pain Tokens instantly.</p>
       display: true
       abilityType: ruin
       traits: []
@@ -799,7 +799,28 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 0FheDKgZn4M7GZ4D
+        name: Pain Syphon [1d3 + Tier]
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            selfOnly: true
+          scriptData:
+            - label: Gain Pain Tokens
+              trigger: immediate
+              script: "[Script.GainPainFromName]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PainSyphon
+        _key: "!actors.items.effects!KptDARFdfGVgJgLU.4f5O6sQovdVztf3Z.0FheDKgZn4M7GZ4D"
     folder: null
     sort: 0
     ownership:

@@ -244,7 +244,7 @@ system:
       fourth: E
       fifth: E
   resources:
-    ruin: 0
+    ruin: 1
   corruption:
     current: 0
   notes: <p>Astra Militarum Officer — a regimental leader whose Voice of Command issues battlefield Orders. May take a Bolt Pistol/Boltgun/Plasma Pistol and a Chainsword/Power Sword/Power Fist.</p>
@@ -519,15 +519,15 @@ items:
         base: 0
         bonus: 0
         rank: none
-      category: ranged
+      category: grenade-missile
       range:
         short: 0
-        medium: 0
-        long: 0
+        medium: 12
+        long: 12
         melee: 0
-        thrown: 12
+        thrown: 4
       ammo: ""
-      salvo: null
+      salvo: 0
       traits:
         - name: blast
           rating: 6
@@ -898,7 +898,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>As an Action, the Threat issues a single Order (see the Regimental/Prefectus Orders in the items pack).</p>
+      description: <p>As an Action, the Threat issues a single Order. The Threat may give Regimental Orders.</p>
       display: true
       abilityType: action
       traits: []
@@ -1033,70 +1033,6 @@ items:
           wng-apocryphal-adversaries:
             automation: RegimentalOrders
         _key: "!actors.items.effects!5iF05DUsmQsSXuIP.wFlZpRuk4K4gQtAZ.DFEmIndiANwHjcLn"
-      - _id: TJfoeMZ2tLy3T5WL
-        name: At All Costs!
-        img: modules/wng-core/assets/icons/abilities/ability.webp
-        type: base
-        system:
-          transferData:
-            type: target
-            documentType: Actor
-            filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.sameSideAs(this.effect.sourceActor);
-          scriptData:
-            - label: Ends on the Source's Next Turn
-              trigger: updateCombat
-              script: "[Script.UntilSourceTurn0]"
-              options: {}
-          changes:
-            - key: system.combat.resilience.bonus
-              type: add
-              value: 2
-              phase: initial
-              priority: null
-            - key: system.combat.determination.bonus
-              type: add
-              value: 2
-              phase: initial
-              priority: null
-        disabled: false
-        transfer: true
-        statuses: []
-        flags:
-          wng-apocryphal-adversaries:
-            automation: PrefectusOrders
-        _key: "!actors.items.effects!5iF05DUsmQsSXuIP.wFlZpRuk4K4gQtAZ.TJfoeMZ2tLy3T5WL"
-      - _id: XyzGxDgHoYyq8fMU
-        name: Show Them Steel, Show Them Contempt!
-        img: modules/wng-core/assets/icons/abilities/ability.webp
-        type: base
-        system:
-          transferData:
-            type: target
-            documentType: Actor
-            filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.sameSideAs(this.effect.sourceActor);
-          scriptData:
-            - label: Ends on the Source's Next Turn
-              trigger: updateCombat
-              script: "[Script.UntilSourceTurn0]"
-              options: {}
-          changes:
-            - key: system.combat.resolve.bonus
-              type: add
-              value: 2
-              phase: initial
-              priority: null
-            - key: system.combat.conviction.bonus
-              type: add
-              value: 2
-              phase: initial
-              priority: null
-        disabled: false
-        transfer: true
-        statuses: []
-        flags:
-          wng-apocryphal-adversaries:
-            automation: PrefectusOrders
-        _key: "!actors.items.effects!5iF05DUsmQsSXuIP.wFlZpRuk4K4gQtAZ.XyzGxDgHoYyq8fMU"
     folder: null
     sort: 0
     ownership:

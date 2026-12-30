@@ -244,7 +244,7 @@ system:
       fourth: E
       fifth: E
   resources:
-    ruin: 0
+    ruin: 2
   corruption:
     current: 0
   notes: <p>Wurrboyz are unsavoury Beast Snagga Weirdboyz who channel WAAAGH! energy in its most primal, animalistic form, leaving their foes as shrivelled husks or mindless Squigs. Off the battlefield they receive visions from Gork and Mork, relaying them to their fellow Beast Snaggas as barely-coherent prophecies that spur the hunters towards the biggest prey. So vital is this role that Beast Snaggas treat Wurrboyz as divine oracles rather than the ticking time-bombs other Orks see in Weirdboyz.</p><p><em></em></p>
@@ -409,7 +409,27 @@ items:
       traits:
         - name: waaagh!
       upgrades: []
-    effects: []
+    effects:
+      - _id: vFQld3fozPvhStVh
+        name: Eyez of Mork
+        img: modules/wng-core/assets/icons/weapons/ranged-weapon.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Item
+          scriptData:
+            - label: Salvo for Orks within 20m
+              trigger: preRollWeaponTest
+              script: "[Script.EyezOfMork00000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: EyezOfMork
+        _key: "!actors.items.effects!ZDVQ4o3cOsiePiis.Sra4wOULDXmagWwP.vFQld3fozPvhStVh"
     folder: null
     sort: 0
     ownership:
@@ -823,7 +843,7 @@ items:
           property: ""
           initial: ""
           value: ""
-          single: true
+          single: false
       test:
         dn: null
         type: ""
@@ -910,7 +930,7 @@ items:
           property: ""
           initial: ""
           value: ""
-          single: true
+          single: false
       test:
         dn: null
         type: ""
@@ -963,7 +983,7 @@ items:
           property: ""
           initial: ""
           value: ""
-          single: true
+          single: false
       test:
         dn: null
         type: ""
@@ -1016,13 +1036,13 @@ items:
           property: ""
           initial: ""
           value: ""
-          single: true
+          single: false
         - description: The DN increase to Resolve tests increases by +1.
           cost: 1
           property: ""
           initial: ""
           value: ""
-          single: true
+          single: false
       test:
         dn: null
         type: ""
@@ -1100,13 +1120,13 @@ items:
           property: ""
           initial: ""
           value: ""
-          single: true
+          single: false
         - description: The power lasts one additional turn.
           cost: 2
           property: ""
           initial: ""
           value: ""
-          single: true
+          single: false
       test:
         dn: null
         type: ""
@@ -1152,7 +1172,7 @@ items:
     _id: hvusQJoKibvTnhW4
     img: modules/wng-core/assets/icons/powers/power.webp
     system:
-      dn: ""
+      dn: Target's Toughness
       type: ""
       specification: ""
       description: "<p>DN: the target's Toughness. The Wurrboy transforms the foe into a herd of squigs. The target suffers 1d3+Tier Mortal Wounds. If a creature suffers more than their Maximum Wounds from this, they are immediately transformed into an Attack Squig.</p>"
@@ -1194,7 +1214,7 @@ items:
           property: ""
           initial: ""
           value: ""
-          single: true
+          single: false
       test:
         dn: null
         type: ""

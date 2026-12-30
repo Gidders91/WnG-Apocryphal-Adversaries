@@ -5,7 +5,7 @@ the README explains the format. Last updated for W&G 8.3.0 and Foundry 14.
 
 ## State
 
-- All ten factions are scripted: 1,183 rules, 1,757 scripts, 3,519 effects, 130 Fear or Terror tests.
+- All ten factions are scripted: 1,219 rules, 1,802 scripts, 3,590 effects, 130 Fear or Terror tests.
 - About 420 distinct rules stay as text. Most are movement, extra attacks or turns, summoning, Ruin refunds,
   lists of known powers, or options for the GM.
 - The first live test (30 December 2026) confirmed that On Fire and Marked apply. The faults it found are
@@ -13,9 +13,12 @@ the README explains the format. Last updated for W&G 8.3.0 and Foundry 14.
 
 ## Open questions
 
-- **Skills that look copied in the book.** Tzaangor Enlightened print the Shaman's skill line (Psychic Mastery 8, though
-  they are no PSYKER), and the sheet has Psychic Mastery 6 and Weapon Skill 8. The Arbites Gunner prints the
-  Chirurgant's Medicae 8, and the sheet has 6. The maintainer has not ruled on them.
+- **Printed content that is not an item yet.** Tyranids p.41 to 46 (13 Adversary Traits, 17 Bio-Artefacts, 10 Adaptive
+  Physiologies), T'au p.61 and 62 (11 relics), Drukhari p.53 and 54 (Master Succubus, Alchemical Maestro, Soul Thirst,
+  Ancient Evil), the Mutation table of Heretic Astartes p.44, and the vehicle upgrades. The rituals of the Thousand Sons
+  (p.123) and the Blood Tithe (p.153) are text on their Threats.
+- **Stat blocks without a sheet.** Kabalite Agent (Drukhari p.13), Squigosaur and Big Chompa (Orks p.49 and 58), Warbike ov
+  da Aporkalypse (Orks p.61), the Spannerz of the Burna Boyz and Loota Boyz.
 - **Aspect Armour and Ghostplate without Power Field.** Crimson Hunter, Nuadhu, Shining Spears and their Exarch,
   Scourge and Solarite wear armour that has the trait in the *Apocrypha*, but their Determination does not
   mention Mortal Wounds. They do not have the trait. Nor does the MV84 Shielded Missile Drone.
@@ -60,7 +63,8 @@ the README explains the format. Last updated for W&G 8.3.0 and Foundry 14.
   the Armour of Vaul. Her Force Shield adds nothing to the printed Resilience and Defence, so it is not an item.
 - A Shadow Field is an armour item. When it fails, its script takes it off, and with it the 9d6. Equip it again for
   the next scene.
-- Mandrakes have Umbral Form (*3 AR) as armour, as printed. All but Kheradruakh still store +1 Resilience.
+- Mandrakes have Umbral Form (*3 AR) as armour, as printed. Their +2 Defence for full cover comes from
+  `scripts/umbral-entities.js`, the maintainer's own script. In an area of shadow, press the button on Umbral Entities.
 - The Arbites Subductor's 6 AR is read as 4 for the carapace, as on other Arbites, and 2 for the shield.
 - Options are included but switched off: Daemon Prince marks, Mortarion's Contagions, Angron's Wrathful
   Presence, Strain Leader, Dishonoured, Star-Buckler, Kustom Force Field and similar.
@@ -68,6 +72,11 @@ the README explains the format. Last updated for W&G 8.3.0 and Foundry 14.
 - Traits and relics of the Legions: auras look for the Legion's own keyword, so replace `[LEGION]` on the allies.
   Loyalty's Reward is a weapon upgrade, to drop on a weapon. Hydra's Teeth and Hyper-Growth Bolts are ammo, to
   choose on the weapon's sheet.
+- Ghostplate (4/*2 AR) and Da Krushin' Armour: AP cannot reduce the armour below 2 and 4. This is counted after Rending.
+- Potency is chosen on the chat card. A choice for damage counts by itself. Most others are applied by hand.
+- Full Auto adds the roll of a dice Salvo. Spray Shot does not.
+- "May replace X with Y" is mostly not on the sheets, but Y is, unequipped.
+- Lance, Mounted, Blessed, Steadfast, One Shot Only and Limited are text. None of the PDFs explains them.
 - Carve the Runes does not print by how much Strength rises. It uses +1, like its Ruin.
 - Twisted Regeneration leaves 1 Wound for each Icon, "the total rolled".
 - The Techno-Venomous Mechatendrils print damage 10, as on the Warpsmith's own, so they store Strength + 1.
@@ -182,6 +191,26 @@ causes are deduced from the printed numbers:
 | Gretchin, Kommando Grot | Resilience | 3 | 4 | |
 | Ur-Ghul, Mortarion | Conviction | 2, 9 | 1, 8 | |
 
+Found by comparing every sheet again. These also show what the system calculates:
+
+| Threat | Value | Calculated | Printed |
+| --- | --- | --- | --- |
+| Autarch, Knight-Centura | Conviction, Resolve | 6, 5 | 5, 4 |
+| Abyssal, Nightfiend, Dirgemaw, Chooser of the Flesh, Shadeweaver | Conviction, Resolve | 3, 2 | 4, 3 |
+| Technomancer, Chronomancer, Plasmancer, Psychomancer | Conviction, Resolve | 6, 5 | 7, 6 |
+| Fellgor Shaman | Conviction, Resolve | 4, 3 | 2, 1 |
+| Speedboss on Deffkilla Wartrike | Conviction, Resolve | 8, 7 | 6, 5 |
+| Wazdakka Gutzmek | Conviction, Resolve | 7, 6 | 5, 4 |
+| Snotling | Conviction | 1 | 0 |
+| Krootox | Defence | 3 | 4 |
+| Spore Mine | Defence | 2 | 1 |
+| Tzaangor Shaman and Enlightened | Defence, Passive Awareness | 4, 5 | 3, 6 |
+| Slaangor Fiendbloods | Passive Awareness | 6 | 12 |
+
+Passive Awareness is printed 1 lower, because half was rounded down, for the Commissar, Chenkov, Primaris Psyker, Ratling, Stumper
+Muckstart, Swooping Hawk and Exarch, Warp Spider, Dark Reaper, Shining Spears, Vashtorr and nine TZEENTCH Daemons (Flamer,
+Exalted Flamer, Screamer, Disc, Changecaster, Fateskimmer, Fluxmaster, Blue Scribes, Changeling).
+
 Left as printed:
 
 - Blightlord and Deathshroud Terminators roll 2 dice more for the Cataphractii Field Generator (*Apocrypha* p.406). The
@@ -196,9 +225,19 @@ Left as printed:
   Creed) use `$FullResolve`, which counts it. The source is Honour the Chapter, Core Rulebook p.29.
 - Towering Arrogance gives +2 Resolve, but Aurelia Malys' printed Resolve 7 only includes +1.
 - Traitor's Laurels raise "Personal Threat" by 1, which is not a statistic. It has no script.
-- Skills below their attribute: Mad Dok Grotsnik Awareness 4 (Intellect 5), Makari Weapon Skill 5
-  (Initiative 6).
-- Melee totals below the wielder's Strength: Mogul Kamir Combat Knife 5, The Chirurgeon 10, Kommando Rokkit
+- Skills printed below their attribute, which the system cannot show: Mad Dok Grotsnik Awareness 4 (Intellect 5), Makari Weapon
+  Skill 5 (Initiative 6), Athletics of Talos, Maulerfiend, Venomcrawler, Bloat-drone, Blight-hauler (8), Kroxigor (7) and
+  Lictor (12), Ballistic Skill 5 of Reaver and Hellion (Agility 6) and 4 of the T'au drones that shoot (Agility 5).
+- Two skill lines that look copied, left as they were on the maintainer's word (30 December 2026). Tzaangor Enlightened print
+  the Shaman's Psychic Mastery 8, though they are no PSYKER: the sheet has Psychic Mastery 6 and Weapon Skill 8. The Arbites
+  Gunner prints the Chirurgant's Medicae 8: the sheet has 6.
+- Keywords that look like slips: the Crimson Hunter Exarch prints no EXARCH, Kheradruakh no SHROUDED, and Ur-Ghul prints
+  SSLYTH. The sheets have the likely ones. CHIEFTAN, XVBB, BEASTS and T'AU EMPIRE EMPIRE are spelled right on the sheets.
+- Weapon traits that look forgotten, kept on the sheets: Pistol on the Inferno Bolt Pistol of four Sorcerers, Heavy (6) on the
+  Havoc Autocannon.
+- Four Kasrkin (Sergeant, Combat Medic, Recon Trooper, Vox-Trooper) print no grenades, so the sheets have none.
+- The Scourge and Solarite have wings and Flight on the sheet. The book prints Speed 8 without Flight.
+- Melee totals below the wielder's Strength: The Chirurgeon 10, Kommando Rokkit
   Boy Burly Fists 5, Saddlegit Weapons 7, Carnifex Thresher Scythe 10, Maleceptor Claws and Teeth 8, Mawloc
   and Trygon Toxinspike Tail 10. These do not add Strength.
 - Stat blocks that differ from the *Apocrypha* profile: Diresword (Dire Avenger Exarch), Ghostaxe, Plague

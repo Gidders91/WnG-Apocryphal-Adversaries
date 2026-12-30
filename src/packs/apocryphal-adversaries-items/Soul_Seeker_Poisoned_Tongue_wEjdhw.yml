@@ -37,14 +37,34 @@ system:
   ammo: ""
   salvo: 3
   traits:
-    - name: poisonous
-      custom: true
-      display: Poisonous
+    - name: fleshbane
     - name: pistol
     - name: sniper
       rating: 1
   upgrades: []
-effects: []
+effects:
+  - _id: mS1opuc0nRmY6rIq
+    name: Soul-Seeker [Poisoned Tongue]
+    img: modules/wng-core/assets/icons/weapons/ranged-weapon.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Item
+      scriptData:
+        - label: Ignore Cover
+          trigger: dialog
+          script: "[Script.IgnoreCover00000]"
+          options:
+            hideScript: "[Script.RangedNotInCover]"
+            activateScript: "[Script.InCover000000000]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: WeaponIgnoresCover
+    _key: "!items.effects!wEjdhwKGBAU91da6.mS1opuc0nRmY6rIq"
 ownership:
   default: 0
 flags: {}

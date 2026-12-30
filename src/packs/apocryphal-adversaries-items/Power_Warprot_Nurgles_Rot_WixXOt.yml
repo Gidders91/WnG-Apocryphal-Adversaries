@@ -7,7 +7,7 @@ system:
   dn: "6"
   type: ""
   specification: ""
-  description: <p>Each enemy within range must pass a DN 5 Toughness Test or suffer 1d3 Mortal Wounds and the Poisoned 3 condition. An enemy who rolls a Complication suffers 1d3+3 Mortal Wounds instead. <em>Potency:</em> [2] +1 Mortal Wound; *[3] enemies Poisoned by this effect suffer 1d3 Mortal Wounds at the start of each of their turns.</p>
+  description: <p>Each enemy within range must pass a DN 5 Toughness Test or suffer 1d3 Mortal Wounds and the Poisoned 3 condition. An enemy who rolls a Complication suffers 1d3+3 Mortal Wounds instead.</p>
   effect: ""
   cost: 0
   activation: action
@@ -40,7 +40,19 @@ system:
     mortalWounds: ""
     wounds: ""
     shock: ""
-  potency: []
+  potency:
+    - cost: 2
+      description: Increase the number of Mortal Wounds inflicted by +1.
+      initial: "0"
+      property: damage.bonus.mortal
+      single: false
+      value: "1"
+    - cost: 3
+      description: Enemies Poisoned by this effect suffer 1d3 Mortal Wounds at the start of each of their turns.
+      initial: ""
+      property: ""
+      single: false
+      value: ""
   test:
     dn: null
     type: ""

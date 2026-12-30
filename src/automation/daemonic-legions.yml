@@ -707,3 +707,24 @@ rules:
 
   # ---- Bonuses the stat block already includes
   HeavyCoverOrMesmerising: { rules: [Palanquin, Mesmerising Form], changes: [[system.combat.defence.bonus, add, 2]] }
+  TheBellTolls:
+    rules: [The Bell Tolls]
+    transfer: { target: true, filter: 'return !this.actor.hasKeyword("NURGLE") || !this.actor.hasKeyword("LESSER DAEMON")' }
+    scripts:
+      - trigger: immediate
+        label: A New Member for Each Icon on 7d6
+        script: |
+          let roll = await new Roll("7d6").evaluate();
+          let icons = roll.dice[0].results.reduce((total, die) => total + (die.result == 6 ? 2 : die.result > 3 ? 1 : 0), 0);
+          if (icons) await this.actor.update({ "system.mob.value": (this.actor.system.mob.value || 1) + icons });
+          this.script.message(`${icons} more join the Mob`);
+          return false;
+  VileOffering:
+    rules: [Vile Offering]
+    scripts:
+      - trigger: dialog
+        label: Vile Offering (1d3 Mortal Wounds)
+        script: $TierDice
+        hide: $NotPsychic
+        submission: |
+          new Roll("1d3").evaluate().then((roll) => args.actor.applyDamage(0, { mortal: roll.total }));

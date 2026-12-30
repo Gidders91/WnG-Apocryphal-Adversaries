@@ -1,0 +1,261 @@
+# Rules that the books print on a weapon or a suit of armour, for every faction. Weapon traits are not here: they work through
+# scripts/TGInitialisation.js. "transfer: item" keeps a script to attacks with the weapon that prints it.
+scripts:
+  SlainOnly: |
+    // Only when this damage kills the target, or one of a Mob
+    let slain = args.actor;
+    let suffered = args.modifiers.wounds.reduce((sum, mod) => sum + mod.value, args.wounds + args.mortal);
+    if (slain.type != "threat" || suffered <= 0 || (!slain.isMob && slain.system.combat.wounds.value + suffered <= slain.system.combat.wounds.max)) return;
+
+rules:
+  WeaponMultiAttackLess2:
+    types: [weapon]
+    match: .
+    text: Dual Pistols|On a Multi-Attack with Dissecting Claws|Multi-Attack with the Rokkit Launcha and Rokkit Rack
+    transfer: item
+    scripts: [{ add: { dn: -2 }, when: multi }]
+  WeaponMultiAttackLessTier:
+    types: [weapon]
+    match: .
+    text: Multi-Attack with Slaughter & Carnage reduces the DN penalty by the game's Tier
+    transfer: item
+    scripts: [{ trigger: dialog, label: Slaughter & Carnage, script: 'args.fields.difficulty -= game.settings.get("wrath-and-glory", "tier");', hide: $NotMulti, activate: $IsMulti }]
+  WeaponDoubleShiftedED:
+    types: [weapon]
+    match: .
+    text: adds \+2ED rather than \+1ED|adds two ED rather than only one
+    transfer: item
+    scripts: [{ trigger: preComputeDamage, label: Extra Damage, script: $DoubleShiftedED }]
+  WeaponExtraDie:
+    types: [weapon]
+    match: .
+    text: Each time an Exalted Icon is rolled on an attack with The Shining Blade
+    transfer: item
+    scripts: [{ note: Each Exalted Icon rolls one more d6, when: attack }]
+  WeaponNoDetermination:
+    types: [weapon]
+    match: .
+    text: Enemies (cannot|may not) roll Determination against|enemies struck may not roll Determination|Targets of attacks from this weapon may not roll Determination|may not roll Determination against the damage
+    skip: If any Exalted Icons|NIGHT LORDS
+    transfer: item
+    scripts: [{ trigger: preApplyDamage, label: No Determination, script: $NoDetermination }]
+  DancersEdge:
+    rules: [Dancer's Edge]
+    types: [weapon]
+    transfer: item
+    scripts: [{ trigger: preApplyDamage, label: No Determination after an Exalted Icon, script: "if (args.damageRoll?.result.dice.some((die) => die.result == 6)) args.allowDetermination = false;" }]
+  BladedHorn:
+    rules: [Bladed Horn]
+    types: [weapon]
+    transfer: item
+    scripts:
+      - trigger: dialog
+        label: Bladed Horn on the Charge
+        script: |
+          args.fields.ed.value += 2;
+          $BrutalAttack
+        activate: return args.fields.charging;
+  RodOfKhorne:
+    types: [weapon]
+    match: Rod of Khorne
+    text: Against PSYKERS
+    transfer: item
+    scripts:
+      - trigger: preApplyDamage
+        label: Mortal (1d3) against PSYKERS
+        script: |
+          let exalted = args.damageRoll?.result.dice.filter((die) => die.result == 6).length || 0;
+          if (!exalted || !args.actor.hasKeyword("PSYKER")) return;
+          let roll = await new Roll(Array(exalted).fill("1d3").join(" + ")).evaluate();
+          args.modifiers.mortal.push({ label: this.effect.name, value: roll.total });
+  SoulRendingFangs:
+    rules: [Soul-Rending Fangs]
+    types: [weapon]
+    transfer: item
+    scripts:
+      - { trigger: dialog, label: Against Karanak's Prey, script: args.context.flags.karanakPrey = true; }
+      - trigger: preApplyDamage
+        label: Mortal (2)
+        script: |
+          if (!args.test?.context.flags.karanakPrey) return;
+          let exalted = args.damageRoll?.result.dice.filter((die) => die.result == 6).length || 0;
+          if (exalted) args.modifiers.mortal.push({ label: this.effect.name, value: exalted * 2 });
+  WeaponHealsOnKill:
+    types: [weapon]
+    match: .
+    skip: AELDARI
+    text: slain by (?:the Sinistrous Hand|this weapon)[^.]*(?:regains|heals) (1d3\+2|1d3) Wounds
+    name: "Life Leech [{1}]"
+    transfer: item
+    scripts:
+      - trigger: applyDamage
+        label: Heal on a Kill
+        script: &healOnKill |
+          $SlainOnly
+          let wounds = this.actor.system.combat.wounds.value;
+          if (!wounds) return;
+          let roll = await new Roll(this.effect.specifier).evaluate();
+          await this.actor.applyHealing({ wounds: Math.min(roll.total, wounds) }, { messageData: this.script.getChatData() });
+  Soulstealer:
+    match: ^Relic:\ Soulstealer
+    types: [weapon]
+    name: "Soulstealer [1d3]"
+    transfer: item
+    scripts:
+      - { trigger: applyDamage, label: Heal on a Kill, script: *healOnKill }
+      - trigger: preApplyDamage
+        label: Mortal (1) against AELDARI and DRUKHARI
+        script: |
+          if (!args.actor.hasKeyword(["AELDARI", "DRUKHARI"])) return;
+          $ExaltedMortal
+  ParasitesKiss:
+    rules: [Parasite's Kiss]
+    types: [weapon]
+    name: "Parasite's Kiss [1]"
+    transfer: item
+    scripts: [{ trigger: applyDamage, label: Heal on a Kill, script: *healOnKill }]
+  EmpathicObliterator:
+    rules: [Empathic Obliterator]
+    types: [weapon]
+    transfer: item
+    scripts:
+      - trigger: applyDamage
+        label: 1d3 Mortal Wounds to Enemies within 6m of the Slain
+        script: |
+          $SlainOnly
+          let token = slain.getActiveTokens()[0];
+          if (!token) return;
+          let near = canvas.tokens.placeables.filter((t) => t != token && t.actor?.sameSideAs(slain) && !t.actor.hasCondition("dead") && canvas.grid.measurePath([token.center, t.center]).distance <= 6);
+          for (let enemy of near) {
+              let roll = await new Roll("1d3").evaluate();
+              await enemy.actor.applyDamage(0, { mortal: roll.total });
+              this.script.message(`<strong>${enemy.name}</strong> suffers ${roll.total} Mortal Wounds`);
+          }
+  RitualBlade:
+    rules: [Ritual Blade]
+    types: [weapon]
+    text: KROOT within 6m automatically succeed
+    transfer: item
+    scripts:
+      - trigger: applyDamage
+        label: Ritual Blade
+        script: |
+          $SlainOnly
+          this.script.message("All KROOT within 6m automatically succeed at Resolve tests until the end of their next turn");
+  PhantasmGrenadeLauncher:
+    rules: [Phantasm Grenade Launcher]
+    types: [weapon]
+    transfer: target
+    avoid: { value: custom, opposed: false, prevention: true, reversed: false, dn: "3", type: resolve }
+    inflicts: 1d3
+  PhotonGrenade:
+    rules: [Photon Grenade]
+    types: [weapon]
+    text: Enemies hit are Blinded
+    transfer: target
+    condition: blinded
+    scripts: [{ trigger: endTurn, label: Until the End of the Next Turn, script: this.effect.delete(); }]
+  FleshHooks:
+    rules: [Flesh Hooks]
+    types: [weapon]
+    scripts: [{ label: Climbing with Flesh Hooks, add: { pool: 2 }, when: skill athletics, ask: true }]
+  StaffOfPossession:
+    rules: [Staff of Possession]
+    types: [weapon]
+    transfer: item
+    scripts: [{ note: "A PSYKER struck suffers Perils of the Warp, +Tier to the tens die", when: attack }]
+  WeaponIgnoresCover:
+    types: [weapon]
+    match: ^The Emperor.s Benediction|^Soul-Seeker
+    text: ignore any Cover|benefits of cover
+    transfer: item
+    scripts: [{ trigger: dialog, label: Ignore Cover, script: $IgnoreCover, hide: $RangedNotInCover, activate: $InCover }]
+  Novalance:
+    match: ^The Novalance of Saim-Hann \(Melee\)
+    types: [weapon]
+    transfer: item
+    scripts:
+      - { trigger: dialog, label: Charging while Mounted, script: args.fields.damage = 16;, activate: return args.fields.charging; }
+      - { trigger: preComputeDamage, label: One More ED for Each Exalted Icon, script: $ExtraED }
+  KingOfBlades:
+    match: A.rgath, the King of Blades
+    types: [weapon]
+    transfer: item
+    scripts: [{ note: May re-roll ED that fail against an Adversary or Player Character, when: attack }]
+  Skullreaver:
+    match: ^Relic:\ Skullreaver
+    types: [weapon]
+    text: Against MONSTERS and Vehicles
+    transfer: item
+    scripts: [{ trigger: dialog, label: Against a MONSTER or Vehicle, script: $TierED, activate: 'return args.target?.type == "vehicle" || !!args.target?.hasKeyword("MONSTER");' }]
+  DjinBlade:
+    rules: [The Djin Blade]
+    types: [weapon]
+    name: "The Djin Blade [1d3]"
+    transfer: item
+    scripts:
+      - trigger: rollWeaponTest
+        label: 1 on the Wrath Die
+        script: |
+          if (!args.result.isWrathComplication) return;
+          let roll = await new Roll(this.effect.specifier).evaluate();
+          await this.actor.applyDamage(0, { mortal: roll.total });
+          this.script.message(`<strong>${this.actor.name}</strong> suffers ${roll.total} Mortal Wounds`);
+  FlensingBlade:
+    match: ^The Flensing Blade
+    types: [weapon]
+    transfer: item
+    scripts: [{ trigger: dialog, label: +1 ED for Each Wrath the Target Has, script: args.fields.ed.value += args.target?.system.resources?.wrath || 0;, activate: return args.target?.system.resources?.wrath > 0; }]
+  Effluvior:
+    # Damage (S)+4 on a ranged attack: the system adds Strength in melee only
+    match: ^Relic:\ Effluvior
+    types: [weapon]
+    transfer: item
+    scripts: [{ trigger: dialog, label: Add Strength to the Damage, script: args.fields.damage += args.actor.system.attributes.strength.total;, activate: return true; }]
+  PietrovsMk45:
+    match: ^Pietrov.s Mk 45
+    types: [weapon]
+    transfer: { aura: 6, ally: VALHALLAN }
+    scripts: [{ note: May re-roll failures, when: resolve }]
+  EyezOfMork:
+    # +1 Salvo for every five Orks within 20m. A Mob counts as its full number
+    rules: [Eyez of Mork]
+    types: [weapon]
+    transfer: item
+    scripts:
+      - trigger: preRollWeaponTest
+        label: Salvo for Orks within 20m
+        script: |
+          let times = Number(args.testData.salvo == "fullAuto") + Number(args.testData.range == "short" && !!this.actor.items.getName("Dakka! Dakka! Dakka!"));
+          let self = this.actor.getActiveTokens()[0];
+          if (!times || !self) return;
+          let orks = canvas.tokens.placeables
+              .filter((t) => t.actor?.hasKeyword("ORK") && t != self && canvas.grid.measurePath([self.center, t.center]).distance <= 20)
+              .reduce((total, t) => total + (t.actor.system.mob?.value || 1), 0);
+          args.testData.pool += Math.floor(orks / 5) * times;
+  Ghostplate:
+    # 4/*2 AR: AP cannot reduce the armour below 2
+    rules: [Ghostplate]
+    types: [armour]
+    name: "Ghostplate [2]"
+    transfer: { equip: true }
+    scripts:
+      - trigger: preTakeDamage
+        label: AR that AP Cannot Reduce
+        script: &armourFloor |
+          // The value is read after every other script, so that it also limits Rending and the like
+          let most = Math.max(0, this.actor.system.combat.resilience.armour - Number(this.effect.specifier));
+          let others = () => args.ap + args.modifiers.ap.reduce((sum, mod) => sum + (mod == limit ? 0 : mod.value), 0);
+          let limit = { label: this.effect.name, get value() { return Math.min(0, most - others()); } };
+          args.modifiers.ap.push(limit);
+  KrushinArmour:
+    rules: [Da Krushin' Armour]
+    types: [armour]
+    name: "Da Krushin' Armour [4]"
+    transfer: { equip: true }
+    scripts: [{ trigger: preTakeDamage, label: AR that AP Cannot Reduce, script: *armourFloor }]
+  AdvancedBurstCannon:
+    rules: [DW-02 Advanced Burst Cannon]
+    types: [weapon]
+    transfer: item
+    scripts: [{ trigger: preApplyDamage, label: No Determination, script: $NoDetermination }]

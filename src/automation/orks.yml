@@ -296,8 +296,20 @@ rules:
         scripts:
           - { trigger: dialog, label: Two Killsaws - Single Target, script: args.fields.ed.value += 6;, hide: $IsMulti }
           - { trigger: dialog, label: Two Killsaws - Multi-Attack, script: $MultiAttackLess2, hide: $NotMulti, activate: $IsMulti }
+  SnakebiteMozrog:
+    rules: [Snakebite]
+    text: Big Chompa
+    effects:
+      - scripts:
+          - { trigger: prepareBaseData, label: Determination, script: 'this.actor.system.combat.determination.bonus += game.settings.get("wrath-and-glory", "tier");' }
+      # Big Chompa has no sheet of his own. Any actor with his name gets it
+      - name: Snakebite (Big Chompa)
+        transfer: { aura: 6, filter: 'return !/chompa/i.test(this.actor.name)' }
+        scripts:
+          - { trigger: dialog, label: Charging Big Chompa, script: $TierED, hide: $NotMelee, activate: return args.fields.charging; }
   Snakebite:
     rules: [Snakebite]
+    text: SQUIGS within
     effects:
       - scripts:
           - { trigger: prepareBaseData, label: Determination, script: 'this.actor.system.combat.determination.bonus += game.settings.get("wrath-and-glory", "tier");' }

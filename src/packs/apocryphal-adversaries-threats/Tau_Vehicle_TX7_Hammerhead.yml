@@ -14,24 +14,9 @@ system:
   value: 0
   traits:
     list:
-      - name: gyrostabilised
-        rating: ""
-        type: ""
-        custom: "true"
-        display: Gyro-Stabilised
-        description: ""
+      - name: gyroStabilised
       - name: hover
-        rating: ""
-        type: ""
-        custom: "true"
-        display: Hover
-        description: ""
       - name: sealed
-        rating: ""
-        type: ""
-        custom: "true"
-        display: Sealed
-        description: ""
   combat:
     defence:
       bonus: 0
@@ -178,7 +163,7 @@ items:
     system:
       quantity: 1
       rarity: common
-      description: "<p>Option: replaces the Railgun. (Profile from the T’au weapons table.)</p>"
+      description: "<p>Option: replaces the Railgun.</p>"
       value: 0
       keywords: ""
       equipped: false
@@ -187,7 +172,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 16
+        base: 15
         bonus: 0
         rank: none
       ed:
@@ -195,21 +180,25 @@ items:
         bonus: 0
         rank: none
       ap:
-        base: -4
+        base: -2
         bonus: 0
         rank: none
       category: ranged
       range:
-        short: 9
-        medium: 18
-        long: 27
+        short: 30
+        medium: 60
+        long: 90
         melee: 0
         thrown: null
       ammo: ""
-      salvo: 1
+      salvo: 4
       traits:
-        - name: assault
-        - name: melta
+        - name: barrage
+        - name: blast
+          rating: 6
+        - name: mounted
+          custom: true
+          display: Mounted (Gargantuan)
       upgrades: []
     effects: []
     folder: null
@@ -289,11 +278,11 @@ items:
         bonus: 0
         rank: none
       ed:
-        base: 1
+        base: 2
         bonus: 0
         rank: none
       ap:
-        base: 0
+        base: -1
         bonus: 0
         rank: none
       category: ranged
@@ -304,10 +293,11 @@ items:
         melee: 0
         thrown: null
       ammo: ""
-      salvo: 6
+      salvo: 8
       traits:
+        - name: assault
         - name: rapidFire
-          rating: 3
+          rating: 4
         - name: mounted
           custom: true
           display: Mounted (Large)
@@ -326,7 +316,7 @@ items:
     system:
       quantity: 1
       rarity: common
-      description: <p>Guided one-shot missile (fired at a Marked target). Profile approximate — verify against the T’au weapons table.</p>
+      description: <p>Guided one-shot missile (fired at a Marked target).</p>
       value: 0
       keywords: ""
       equipped: false
@@ -335,11 +325,11 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 16
+        base: 18
         bonus: 0
         rank: none
       ed:
-        base: 3
+        base: 4
         bonus: 0
         rank: none
       ap:
@@ -357,6 +347,10 @@ items:
       salvo: 0
       traits:
         - name: guided
+        - name: indirect
+        - name: mounted
+          custom: true
+          display: Mounted (Large)
         - name: oneshot
           custom: true
           display: One Shot Only

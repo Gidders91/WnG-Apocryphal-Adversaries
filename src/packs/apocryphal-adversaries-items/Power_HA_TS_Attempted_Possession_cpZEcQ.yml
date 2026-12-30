@@ -8,10 +8,10 @@ system:
   dn: Target's Conviction
   type: ""
   specification: ""
-  description: <p>Select a single visible enemy. That enemy either takes a single combat action of your choice or suffers 1d3+Tier Shock. If the enemy is a PSYKER, they also suffer +2DN on their next attempt to activate a psychic power. <em>Potency:</em> [1] +1 Shock if they do not perform an action. *[2] If the enemy becomes Exhausted from the Shock, they must pass a DN 3 Corruption test.</p>
+  description: <p>Select a single visible enemy. That enemy either takes a single combat action of your choice or suffers 1d3+Tier Shock. If the enemy is a PSYKER, they also suffer +2DN on their next attempt to activate a psychic power.</p>
   effect: ""
   cost: 0
-  activation: Action
+  activation: action
   duration: Instant
   range: 18m
   multiTarget: false
@@ -36,7 +36,19 @@ system:
     mortalWounds: ""
     wounds: ""
     shock: ""
-  potency: []
+  potency:
+    - cost: 1
+      description: The affected enemy suffers an extra +1 Shock if they do not perform an action.
+      initial: ""
+      property: ""
+      single: false
+      value: ""
+    - cost: 2
+      description: If the enemy becomes Exhausted due to the Shock suffered, they must pass a DN 3 Corruption test.
+      initial: ""
+      property: ""
+      single: false
+      value: ""
   test:
     dn: null
     type: ""

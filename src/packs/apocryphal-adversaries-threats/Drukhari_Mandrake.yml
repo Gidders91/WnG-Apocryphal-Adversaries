@@ -244,7 +244,7 @@ system:
       fourth: T
       fifth: T
   resources:
-    ruin: 0
+    ruin: 1
   corruption:
     current: 0
   notes: <p>Mandrake — a living shadow that pulls itself through other beings’ shadows to sink frigid claws into flesh; secretly feared even by other Drukhari, dwelling in the shadow-realm of Aelindrach.</p>
@@ -308,6 +308,19 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!1aicsyqBKNet1sqG.TCyLKnw40LkwmQfj"
+  - name: SHROUDED
+    type: keyword
+    img: icons/svg/eye.svg
+    system:
+      description: <p>A Mandrake — a living-shadow horror of Aelindrach.</p>
+    _id: xOSghIgdiBUYEIQV
+    effects: []
+    folder: null
+    sort: 0
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!1aicsyqBKNet1sqG.xOSghIgdiBUYEIQV"
   - name: Umbral Form
     type: armour
     _id: shJcNrTysYsY6Kuy
@@ -396,7 +409,7 @@ items:
         bonus: 0
         rank: none
       ed:
-        base: 1
+        base: 3
         bonus: 0
         rank: none
       ap:
@@ -463,6 +476,23 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!1aicsyqBKNet1sqG.xsglzfgawwdzWEyB"
+  - name: Champion
+    type: talent
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    system:
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>This Threat may take Ruin actions and has 1 personal Ruin.</p>
+      display: true
+    _id: wjabZ6f7w3qG9SKN
+    effects: []
+    folder: null
+    sort: 0
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!1aicsyqBKNet1sqG.wjabZ6f7w3qG9SKN"
   - name: Power Through Pain
     type: talent
     _id: gFmmHXz0UDpoyEgH
@@ -554,7 +584,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Mandrakes can move at full Speed when Moving Stealthily. Whenever a Mandrake performs a Surprise Attack, any creature who sees it attack must pass a Fear test with a DN equal to the Mandrake’s Stealth score.</p>
+      description: <p>Mandrakes can move at full Speed when Moving Stealthily (p. 182).</p>
       display: true
     effects: []
     folder: null
@@ -563,7 +593,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!1aicsyqBKNet1sqG.8DrcDVPmmOiYH38m"
-  - name: Shrouded from Sight
+  - name: Umbral Entities
     type: talent
     _id: pNqDCviOUOCOfV29
     img: modules/wng-core/assets/icons/talents/talent.webp
@@ -571,18 +601,22 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Mandrakes always count as being in full cover, adding +2 to their Defence (included above).</p>
+      description: <p>Mandrakes always count as being in full cover, adding +2 to their Defence. This is included above. If they are in an area of shadow, their Resilience increases by +Tier.</p>
       display: true
     effects:
       - _id: TDYL9TbdmzFDtadk
-        name: Shrouded from Sight
+        name: Umbral Entities
         img: modules/wng-core/assets/icons/talents/talent.webp
         type: base
         system:
           transferData:
             type: document
             documentType: Actor
-          scriptData: []
+          scriptData:
+            - label: In or Out of the Shadows
+              trigger: manual
+              script: "[Script.UmbralEntiHPr00m]"
+              options: {}
           changes:
             - key: system.combat.defence.bonus
               type: add
@@ -596,13 +630,33 @@ items:
           wng-apocryphal-adversaries:
             automation: UmbralEntities
         _key: "!actors.items.effects!1aicsyqBKNet1sqG.pNqDCviOUOCOfV29.TDYL9TbdmzFDtadk"
+      - _id: J451mPMvCNnDUFyW
+        name: In Area of Shadow
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Resilience
+              trigger: prepareBaseData
+              script: "[Script.UmbralEntiHPr10m]"
+              options: {}
+        disabled: true
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: UmbralEntities
+        _key: "!actors.items.effects!1aicsyqBKNet1sqG.pNqDCviOUOCOfV29.J451mPMvCNnDUFyW"
     folder: null
     sort: 0
     ownership:
       default: 0
     flags: {}
     _key: "!actors.items!1aicsyqBKNet1sqG.pNqDCviOUOCOfV29"
-  - name: "Battlecry: Into Shadow"
+  - name: "Battlecry: Lurk"
     type: ability
     _id: vnqGodJhTjVlyeoJ
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -715,7 +769,7 @@ items:
       effect: ""
       cost: 1
       requirements: ""
-      description: <p>Spend 1 Ruin. The Mandrake may activate Vanish as though it had rolled a Wrath Critical on a Test.</p>
+      description: <p>Spend 1 Ruin to make a normal move as a Ruin Action. If this move ends within an area of shadow, the Threat may instantly move to any other area of shadow out of enemy line of sight. Only one SHROUDED Threat may use this per round.</p>
       display: true
       abilityType: ruin
       traits: []

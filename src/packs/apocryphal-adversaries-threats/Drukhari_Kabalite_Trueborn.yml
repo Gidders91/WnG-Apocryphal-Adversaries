@@ -248,6 +248,14 @@ system:
   corruption:
     current: 0
   notes: <p>Kabalite Trueborn — naturally-born Drukhari elites who escort their Archon into battle, arrogant toward the tube-grown “Halfborn” and armed with the finest weapons.</p>
+  mob:
+    value: null
+    abilities:
+      list:
+        - uuid: ""
+          id: Hluv9D2vgTiviehx
+          name: "Mob: Prey on the Weak"
+          requiredMob: 1
 prototypeToken:
   name: Kabalite Trueborn
   displayName: 20
@@ -824,6 +832,45 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!uMRgbGWwOzkQf3Ld.PwAiMNV1Y74vvHhS"
+  - name: "Mob: Prey on the Weak"
+    type: talent
+    _id: Hluv9D2vgTiviehx
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    system:
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>When making an attack against an enemy under the effects of Fear, Terror, or Pinning, this mob may spend 1 Ruin to add +Tier bonus dice to the attack.</p>
+      display: true
+    effects:
+      - _id: C33C2GFfrSVUUpMA
+        name: "Mob: Prey on the Weak"
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Target has Fear (1 Ruin)
+              trigger: dialog
+              script: "[Script.PreyOnTheWfqC00m]"
+              options:
+                hideScript: "[Script.PreyOnTheWfqC00h]"
+                submissionScript: "[Script.SpendRuin0000000]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PreyOnTheWeakMob
+        _key: "!actors.items.effects!uMRgbGWwOzkQf3Ld.Hluv9D2vgTiviehx.C33C2GFfrSVUUpMA"
+    folder: null
+    sort: 0
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!uMRgbGWwOzkQf3Ld.Hluv9D2vgTiviehx"
   - name: Determination
     type: ability
     _id: ztq6PeAr472EE9XS
@@ -865,6 +912,108 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!uMRgbGWwOzkQf3Ld.ztq6PeAr472EE9XS"
+  - name: "Wrath: Never Stationary"
+    type: ability
+    _id: 6jixMgQj1YSzqlHN
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>If a Kabalite Trueborn rolls a Wrath critical on any Test, it may move up to double its Speed after the Test resolves.</p>
+      display: true
+      abilityType: wrath
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects:
+      - _id: cM6lbOAYZd3dcQoZ
+        name: "Wrath: Never Stationary"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Never Stationary
+              trigger: rollTest
+              script: "[Script.NeverStatiGhR00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: NeverStationary
+        _key: "!actors.items.effects!uMRgbGWwOzkQf3Ld.6jixMgQj1YSzqlHN.cM6lbOAYZd3dcQoZ"
+    folder: null
+    sort: 0
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!uMRgbGWwOzkQf3Ld.6jixMgQj1YSzqlHN"
+  - name: "Ruin: Never Stationary"
+    type: ability
+    _id: z3nsNM0v7Ez13wS2
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 1
+      requirements: ""
+      description: <p>Spend 1 Ruin. The Kabalite Trueborn may activate Never Stationary as though it had rolled a Wrath Critical.</p>
+      display: true
+      abilityType: ruin
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 0
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!uMRgbGWwOzkQf3Ld.z3nsNM0v7Ez13wS2"
 effects: []
 sort: 0
 ownership:

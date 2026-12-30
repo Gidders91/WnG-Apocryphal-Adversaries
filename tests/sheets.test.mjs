@@ -29,7 +29,7 @@ test("melee damage shows the printed total", () => {
 
 test("melee weapons that do not add Strength say so", () => {
   const fixed = melee.filter(({ weapon }) => weapon.system.damage.attribute === "");
-  assert.equal(fixed.length, 26);
+  assert.equal(fixed.length, 25);
   for (const { actor, weapon } of fixed) assert.match(weapon.system.description, /Strength is not added/, `${actor.name}: ${weapon.name}`);
   for (const { actor, weapon } of melee) if (actor.type === "vehicle") assert.equal(weapon.system.damage.attribute, "", weapon.name);
   assert.equal(item("Repression Baton", "Arbites Vigilant").system.damage.base, 3);

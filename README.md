@@ -10,7 +10,7 @@ Drop ready-to-play enemies onto the map: infantry, walkers, grav-tanks, psykers,
 C'tan, daemon primarchs and named warlords, each with weapons, talents, abilities
 and threat-tier options.
 
-**Ten factions.** 594 actors and 702 items in two compendia. The only
+**Ten factions.** 594 actors and 704 items in two compendia. The only
 outstanding supplement is the work-in-progress Adeptus Astartes, which will be
 added once Nathan finalises it.
 
@@ -75,8 +75,8 @@ Install them for the full, linked experience.
 | Daemonic Legions | 52 | 86 | Four gods and Be'Lakor; four psychic disciplines |
 | Astra Militarum | 88 | 80 | Cadia, Catachan, Krieg; Tempestus; named heroes; Regimental Doctrines |
 | Malicious Miscellany | 63 | 27 | Slaugth, Hrud, Seraphon, Agents of the Imperium |
-| Heretic Astartes | 111 | 265 | Base legion plus Death Guard, Emperor's Children, Thousand Sons, World Eaters; traits and relics of every Legion |
-| **Total** | **594** | **702** | |
+| Heretic Astartes | 111 | 267 | Base legion plus Death Guard, Emperor's Children, Thousand Sons, World Eaters; traits and relics of every Legion |
+| **Total** | **594** | **704** | |
 
 Source PDF revisions and per-faction conversion notes live in
 [CONVERSION-STATUS.md](CONVERSION-STATUS.md).
@@ -137,8 +137,10 @@ rules, and checks that `packs/` matches the sources. It needs nothing beyond
 | `tools/automate.mjs` | Adds the effects to `src/packs/` and writes `scripts/library.js` |
 | `tests/` | The stand-in for Foundry, and the tests |
 | `docs/automation-notes.md` | Judgement calls, open questions, and faults in the system |
+| `src/automation/wargear.yml` | Rules that the books print on a single weapon or suit of armour |
 | `scripts/library.js` | Every script, loaded by the module. Generated, so do not edit it |
 | `scripts/TGInitialisation.js` | Weapon traits: *Abundance of Apocrypha* ones such as Fleshbane, faction ones such as Gauss and Markerlight, and Inflict, Flamer and dice Blast |
+| `scripts/umbral-entities.js` | Umbral Entities: +2 Defence in full cover, for Mandrakes |
 
 - `npm run automate` replaces only the effects it made. Effects added by hand are
   left alone.

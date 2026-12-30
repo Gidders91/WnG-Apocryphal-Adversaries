@@ -366,13 +366,33 @@ items:
         melee: 0
         thrown: null
       ammo: ""
-      salvo: null
+      salvo: 0
       traits:
         - name: heavy
           rating: 6
         - name: waaagh!
       upgrades: []
-    effects: []
+    effects:
+      - _id: cKNlzu8G6nSRwJxU
+        name: Salvo [1d3]
+        img: modules/wng-core/assets/icons/weapons/ranged-weapon.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Item
+          scriptData:
+            - label: Roll the Salvo Rating
+              trigger: preRollWeaponTest
+              script: "[Script.DiceSalvo000000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DiceSalvo
+        _key: "!actors.items.effects!NdJad7LrRfWlR5NY.dKB5pLZKJLFe6C81.cKNlzu8G6nSRwJxU"
     folder: null
     sort: 0
     ownership:
@@ -406,13 +426,13 @@ items:
         base: 0
         bonus: 0
         rank: none
-      category: ranged
+      category: grenade-missile
       range:
         short: 0
-        medium: 0
-        long: 0
+        medium: 24
+        long: 24
         melee: 0
-        thrown: 24
+        thrown: 4
       ammo: ""
       salvo: 0
       traits:

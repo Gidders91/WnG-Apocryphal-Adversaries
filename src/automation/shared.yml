@@ -478,3 +478,19 @@ rules:
         scripts:
           - { trigger: takeDamage, label: Maximum Wounds a Round, script: $MaxWoundsPerRound }
           - { trigger: takeDamage, label: No Shock, script: $NoShock }
+  # The system stores Salvo as a number, so a rolled one is added when the attack is made
+  DiceSalvo:
+    types: [weapon]
+    match: .
+    text: ^Salvo (\d*d\d+)\.$
+    name: "Salvo [{1}]"
+    transfer: item
+    scripts:
+      - trigger: preRollWeaponTest
+        label: Roll the Salvo Rating
+        script: |
+          let times = Number(args.testData.salvo == "fullAuto") + Number(args.testData.range == "short" && !!this.actor.items.getName("Dakka! Dakka! Dakka!"));
+          if (!times) return;
+          let roll = await new Roll(this.effect.specifier).evaluate();
+          args.testData.pool += roll.total * times;
+          this.script.message(`Salvo ${this.effect.specifier}: ${roll.total}. Added ${roll.total * times} dice`);
