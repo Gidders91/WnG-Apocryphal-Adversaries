@@ -149,11 +149,6 @@ rules:
               let roll = await new Roll("1d3").evaluate();
               let report = await this.actor.applyDamage(0, { mortal: roll.total });
               this.script.message(`Received ${report.wounds} Mortal Wounds`);
-  Deadshot:
-    rules: [Deadshot]
-    effects:
-      - scripts:
-          - { trigger: dialog, label: Called Shot while Aiming, script: "[Script.ime58RCjvZ2u1LNH]", hide: "[Script.QD4ZJ2Sd9iITaEib]", activate: "[Script.ff5frSeyo5vLemR4]" }
   StealthSuit:
     rules: [Stealth Suit]
     effects:

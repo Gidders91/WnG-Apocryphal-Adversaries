@@ -10,7 +10,33 @@ system:
   requirements: ""
   description: <p>Replace [CRAFTWORLD] with ULTHWE. This Threat may re-roll dice equal to the game’s Tier on its Determination rolls. In addition, if the Threat is a PSYKER, add +Tier dice to all Psychic Mastery skill tests.</p>
   display: true
-effects: []
+effects:
+  - _id: DrH4GyP3dLZt4CjE
+    name: "Craftworld: Ulthwe"
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Ulthwe
+          trigger: rollTest
+          script: "[Script.ForesightOA4Y00m]"
+          options: {}
+        - label: Ulthwe
+          trigger: dialog
+          script: "[Script.ForesightOA4Y01m]"
+          options:
+            hideScript: "[Script.ForesightOA4Y01h]"
+            activateScript: "[Script.ForesightOA4Y01a]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: ForesightOfTheDamned
+    _key: "!items.effects!BJH6pHEGJ9fuWQ66.DrH4GyP3dLZt4CjE"
 ownership:
   default: 0
 flags: {}

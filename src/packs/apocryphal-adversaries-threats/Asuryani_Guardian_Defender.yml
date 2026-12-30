@@ -785,7 +785,32 @@ items:
       requirements: ""
       description: <p>When making a melee attack against an enemy with the SLAANESH keyword, this Threat may re-roll any failures. However, the DN of all Resolve tests attempted within 6m of a SLAANESH enemy is increased by +1. See page 7.</p>
       display: true
-    effects: []
+    effects:
+      - _id: WdrZqNgNPC1FZCoX
+        name: Ancient Doom
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ancient Doom
+              trigger: rollTest
+              script: "[Script.AncientDoom0000m]"
+              options: {}
+            - label: Within 6m of a SLAANESH Enemy
+              trigger: dialog
+              script: "[Script.AncientDoom0001m]"
+              options:
+                hideScript: "[Script.AncientDoom0001h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AncientDoom
+        _key: "!actors.items.effects!DTNjvZqg9JdcH18s.i3CWtr0OB7mysjxs.WdrZqNgNPC1FZCoX"
     folder: null
     sort: 0
     ownership:
@@ -860,7 +885,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: SbAjnnJzRhinC0Bq
+        name: "Wrath: Fire and Fade"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Fire and Fade
+              trigger: rollTest
+              script: "[Script.FireAndFade0000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: FireAndFade
+        _key: "!actors.items.effects!DTNjvZqg9JdcH18s.ot5IIOBqlFXz5uPX.SbAjnnJzRhinC0Bq"
     folder: null
     sort: 0
     ownership:

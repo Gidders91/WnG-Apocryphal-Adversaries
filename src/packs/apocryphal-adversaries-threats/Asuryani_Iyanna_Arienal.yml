@@ -463,7 +463,32 @@ items:
       requirements: ""
       description: <p>When making a melee attack against a SLAANESH enemy, re-roll failures; but the DN of all Resolve tests within 6m of a SLAANESH enemy is +1. See page 7.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 5SK8q5hAxyBmwOlE
+        name: Ancient Doom
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ancient Doom
+              trigger: rollTest
+              script: "[Script.AncientDoom0000m]"
+              options: {}
+            - label: Within 6m of a SLAANESH Enemy
+              trigger: dialog
+              script: "[Script.AncientDoom0001m]"
+              options:
+                hideScript: "[Script.AncientDoom0001h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AncientDoom
+        _key: "!actors.items.effects!QVWiNbjemy9tKfYs.iDrSiFVl9DcTMsS5.5SK8q5hAxyBmwOlE"
     folder: null
     sort: 0
     ownership:
@@ -565,7 +590,27 @@ items:
       requirements: ""
       description: <p>This psyker may activate psychic powers. See page 7.</p>
       display: true
-    effects: []
+    effects:
+      - _id: kfC8BZdPMP5TF20s
+        name: The Witch Path
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: The Witch Path
+              trigger: rollTest
+              script: "[Script.TheWitchPath000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TheWitchPath
+        _key: "!actors.items.effects!QVWiNbjemy9tKfYs.MNDM09sKJrkpjyqK.kfC8BZdPMP5TF20s"
     folder: null
     sort: 0
     ownership:
@@ -647,7 +692,28 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: VVuoEezHEGiAe9Hj
+        name: Heal [1d3]
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("WRAITH CONSTRUCT") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Heal
+              trigger: immediate
+              script: "[Script.HealFromName0000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TearsOfIsha
+        _key: "!actors.items.effects!QVWiNbjemy9tKfYs.Yzg2dyBNzlXiBM2Q.VVuoEezHEGiAe9Hj"
     folder: null
     sort: 0
     ownership:

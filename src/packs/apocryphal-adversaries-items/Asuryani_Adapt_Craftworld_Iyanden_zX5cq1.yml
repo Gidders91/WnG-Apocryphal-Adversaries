@@ -10,7 +10,49 @@ system:
   requirements: ""
   description: <p>Replace [CRAFTWORLD] with IYANDEN. This Threat adds +1 to its Resolve. In addition, if an attack made against the Threat has an AP of -1 or -2, count the AP as one lower (-1 instead of -2, or 0 instead of -1).</p>
   display: true
-effects: []
+effects:
+  - _id: XlOoMJHC6lXG530d
+    name: "Craftworld: Iyanden"
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Count AP as One Lower
+          trigger: preTakeDamage
+          script: "[Script.StoicEndurHKN00m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: StoicEndurance
+    _key: "!items.effects!zX5cq185pPpGYFfy.XlOoMJHC6lXG530d"
+  - _id: 5rykNQc8fQeu8mVM
+    name: "Craftworld: Iyanden"
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData: []
+      changes:
+        - key: system.combat.resolve.bonus
+          type: add
+          value: 1
+          phase: initial
+          priority: null
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: IyandenResolve
+    _key: "!items.effects!zX5cq185pPpGYFfy.5rykNQc8fQeu8mVM"
 ownership:
   default: 0
 flags: {}

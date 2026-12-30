@@ -509,7 +509,32 @@ items:
       requirements: ""
       description: <p>When making a melee attack against a SLAANESH enemy, re-roll failures; but the DN of all Resolve tests within 6m of a SLAANESH enemy is +1. See page 7.</p>
       display: true
-    effects: []
+    effects:
+      - _id: BN0Lz3TgiiYF7Y32
+        name: Ancient Doom
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ancient Doom
+              trigger: rollTest
+              script: "[Script.AncientDoom0000m]"
+              options: {}
+            - label: Within 6m of a SLAANESH Enemy
+              trigger: dialog
+              script: "[Script.AncientDoom0001m]"
+              options:
+                hideScript: "[Script.AncientDoom0001h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AncientDoom
+        _key: "!actors.items.effects!Zm5jn7zUaZcDN6MV.rQs4O22PVZ88oChV.BN0Lz3TgiiYF7Y32"
     folder: null
     sort: 0
     ownership:
@@ -526,7 +551,27 @@ items:
       requirements: ""
       description: <p>When an attack is made against Eldrad, his Resilience is increased to equal the Base Damage of the attacking weapon.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 6NOLLTi9fQILC9z1
+        name: Armour of the Last Runes
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Resilience Equals Base Damage
+              trigger: preTakeDamage
+              script: "[Script.ArmourOfThz0Z00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ArmourOfTheLastRunes
+        _key: "!actors.items.effects!Zm5jn7zUaZcDN6MV.kgx9Ho3A3M0JjYb4.6NOLLTi9fQILC9z1"
     folder: null
     sort: 0
     ownership:
@@ -577,7 +622,27 @@ items:
       requirements: ""
       description: <p>Eldrad may re-roll any failures on Psychic Mastery tests.</p>
       display: true
-    effects: []
+    effects:
+      - _id: moUkYFe2CrzuhTkn
+        name: First of Ulthwe
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: First of Ulthwe
+              trigger: rollTest
+              script: "[Script.FirstOfUlthwe00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: FirstOfUlthwe
+        _key: "!actors.items.effects!Zm5jn7zUaZcDN6MV.pBa1Xj0Q1CxCMrjX.moUkYFe2CrzuhTkn"
     folder: null
     sort: 0
     ownership:
@@ -611,7 +676,27 @@ items:
       requirements: ""
       description: <p>The GM gains 1 Ruin at the start of each Turn while Eldrad remains on the field.</p>
       display: true
-    effects: []
+    effects:
+      - _id: MrxLGhoSAE1exBxa
+        name: The Skeins of Fate
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Gain Ruin
+              trigger: startTurn
+              script: "[Script.GainRuin00000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: GainsRuinEachTurn
+        _key: "!actors.items.effects!Zm5jn7zUaZcDN6MV.U1t5m0l3i7L17fri.MrxLGhoSAE1exBxa"
     folder: null
     sort: 0
     ownership:
@@ -645,7 +730,27 @@ items:
       requirements: ""
       description: <p>This psyker may activate psychic powers. See page 7.</p>
       display: true
-    effects: []
+    effects:
+      - _id: vf0kz0Z8ASXGnR6j
+        name: The Witch Path
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: The Witch Path
+              trigger: rollTest
+              script: "[Script.TheWitchPath000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TheWitchPath
+        _key: "!actors.items.effects!Zm5jn7zUaZcDN6MV.LFfY7sK6spX7XuZD.vf0kz0Z8ASXGnR6j"
     folder: null
     sort: 0
     ownership:
@@ -662,7 +767,33 @@ items:
       requirements: ""
       description: <p>Eldrad may re-roll dice equal to the game’s Tier on his Determination rolls, and adds +Tier to all Psychic Mastery skill tests.</p>
       display: true
-    effects: []
+    effects:
+      - _id: wHGleLycsbHlTHVO
+        name: Ulthwe — Foresight of the Damned
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ulthwe — Foresight of the Damned
+              trigger: rollTest
+              script: "[Script.ForesightOA4Y00m]"
+              options: {}
+            - label: Ulthwe — Foresight of the Damned
+              trigger: dialog
+              script: "[Script.ForesightOA4Y01m]"
+              options:
+                hideScript: "[Script.ForesightOA4Y01h]"
+                activateScript: "[Script.ForesightOA4Y01a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ForesightOfTheDamned
+        _key: "!actors.items.effects!Zm5jn7zUaZcDN6MV.1cXzeUxrHhNYd2Gq.wHGleLycsbHlTHVO"
     folder: null
     sort: 0
     ownership:
@@ -785,7 +916,31 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: azcAmQpUqvYKC89R
+        name: "Reaction: Runes of Warding"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "18"
+            filter: return !this.actor.hasKeyword("PSYKER") || this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Runes of Warding (Reaction)
+              trigger: dialog
+              script: "[Script.RunesOfWarWD200m]"
+              options:
+                hideScript: "[Script.RunesOfWarWD200h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: RunesOfWarding
+        _key: "!actors.items.effects!Zm5jn7zUaZcDN6MV.nPSlB2oUHkIT7xS5.azcAmQpUqvYKC89R"
     folder: null
     sort: 0
     ownership:
@@ -867,7 +1022,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: IDitVezW2dyMTJEk
+        name: "Wrath: Psychic Supremacy"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Psychic Supremacy
+              trigger: rollTest
+              script: "[Script.PsychicSupKTo00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PsychicSupremacy
+        _key: "!actors.items.effects!Zm5jn7zUaZcDN6MV.r8WYQvdaiyTZbELN.IDitVezW2dyMTJEk"
     folder: null
     sort: 0
     ownership:

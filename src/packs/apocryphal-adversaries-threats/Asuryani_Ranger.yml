@@ -494,7 +494,32 @@ items:
       requirements: ""
       description: <p>When making a melee attack against an enemy with the SLAANESH keyword, this Threat may re-roll any failures. However, the DN of all Resolve tests attempted within 6m of a SLAANESH enemy is increased by +1. See page 7.</p>
       display: true
-    effects: []
+    effects:
+      - _id: SJ8jtQgVOObqe2nF
+        name: Ancient Doom
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ancient Doom
+              trigger: rollTest
+              script: "[Script.AncientDoom0000m]"
+              options: {}
+            - label: Within 6m of a SLAANESH Enemy
+              trigger: dialog
+              script: "[Script.AncientDoom0001m]"
+              options:
+                hideScript: "[Script.AncientDoom0001h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AncientDoom
+        _key: "!actors.items.effects!azP21uZzEjCxmozi.XlZ6lo3tmG0wY8Vg.SJ8jtQgVOObqe2nF"
     folder: null
     sort: 0
     ownership:
@@ -528,7 +553,36 @@ items:
       requirements: ""
       description: <p>Add +1 die to Stealth tests, and +1 Defence when in cover or shadows.</p>
       display: true
-    effects: []
+    effects:
+      - _id: iHPYhxxkj3Mz37nd
+        name: Cameleoline Cloaks
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Cameleoline Cloaks
+              trigger: dialog
+              script: "[Script.Cameleolingm600m]"
+              options:
+                hideScript: "[Script.Cameleolingm600h]"
+                activateScript: "[Script.Cameleolingm600a]"
+            - label: Cameleoline in Cover or Shadows
+              trigger: dialog
+              script: "[Script.Cameleolingm601m]"
+              options:
+                hideScript: "[Script.Cameleolingm601h]"
+                activateScript: "[Script.Cameleolingm601a]"
+                targeter: true
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: CameleolineCloaks
+        _key: "!actors.items.effects!azP21uZzEjCxmozi.q1G8vHXvXS5rmfAB.iHPYhxxkj3Mz37nd"
     folder: null
     sort: 0
     ownership:
@@ -627,7 +681,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: Qa05V8KWLUUPVIoh
+        name: "Wrath: Sniper"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Wounds Are Mortal
+              trigger: preApplyDamage
+              script: "[Script.SniperMortal000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SniperMortal
+        _key: "!actors.items.effects!azP21uZzEjCxmozi.7n5J8P5JKRgT9O0h.Qa05V8KWLUUPVIoh"
     folder: null
     sort: 0
     ownership:

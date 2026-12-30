@@ -11,7 +11,34 @@ system:
   value: 0
   keywords: ""
   effect: ""
-effects: []
+effects:
+  - _id: ZTUCMWjYMSuiH5x6
+    name: Psytronome of Iyanden [Iyanden]
+    img: modules/wng-core/assets/icons/gear/gear.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return !this.actor.hasKeyword("WRAITH CONSTRUCT") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Psytronome of Iyanden [Iyanden]
+          trigger: dialog
+          script: "[Script.Psytronome00000m]"
+          options:
+            hideScript: "[Script.Psytronome00000h]"
+            activateScript: "[Script.Psytronome00000a]"
+        - label: Until the End of Its Turn
+          trigger: endTurn
+          script: "[Script.Psytronome00001m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: Psytronome
+    _key: "!items.effects!qBZYzBoR6JE8g1dX.ZTUCMWjYMSuiH5x6"
 ownership:
   default: 0
 flags: {}

@@ -10,7 +10,32 @@ system:
   requirements: ""
   description: <p>Each time an ASURYANI Threat within 6m of this Adversary scores a Wrath Critical on an attack, the AP of that attack is improved by 1 (AP -1 becomes AP -2, and so on).</p>
   display: true
-effects: []
+effects:
+  - _id: tCpPyKORwCeTYLrj
+    name: Ambush of Blades
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "6"
+          aura:
+            transferred: true
+        filter: return !this.actor.hasKeyword("ASURYANI") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Wrath Critical
+          trigger: preApplyDamage
+          script: "[Script.AmbushOfBl7xZ00m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: AmbushOfBlades
+    _key: "!items.effects!uPpL3IxjCJj1xgUv.tCpPyKORwCeTYLrj"
 ownership:
   default: 0
 flags: {}

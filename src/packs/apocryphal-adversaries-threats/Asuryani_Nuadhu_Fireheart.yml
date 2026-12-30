@@ -448,7 +448,32 @@ items:
       requirements: ""
       description: <p>When making a melee attack against a SLAANESH enemy, re-roll failures; but the DN of all Resolve tests within 6m of a SLAANESH enemy is +1. See page 7.</p>
       display: true
-    effects: []
+    effects:
+      - _id: DFbWkSPptVSUuCof
+        name: Ancient Doom
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ancient Doom
+              trigger: rollTest
+              script: "[Script.AncientDoom0000m]"
+              options: {}
+            - label: Within 6m of a SLAANESH Enemy
+              trigger: dialog
+              script: "[Script.AncientDoom0001m]"
+              options:
+                hideScript: "[Script.AncientDoom0001h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AncientDoom
+        _key: "!actors.items.effects!IxbHu8dv5AgzeHf8.zGBGGQew4FKraRNi.DFbWkSPptVSUuCof"
     folder: null
     sort: 0
     ownership:
@@ -499,7 +524,30 @@ items:
       requirements: ""
       description: <p>All SAIM-HANN allies within 12m may re-roll all 1s rolled on attacks and on Pilot tests. In addition, whenever a SAIM-HANN Threat spends Ruin, roll 1d6; on a 6 that point of Ruin is refunded.</p>
       display: true
-    effects: []
+    effects:
+      - _id: ilKhkNZOr2jhE6KT
+        name: Chief of the Wild Riders
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "12"
+            filter: return !this.actor.hasKeyword("SAIM-HANN") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Chief of the Wild Riders
+              trigger: rollTest
+              script: "[Script.ChiefOfThe6rv00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ChiefOfTheWildRiders
+        _key: "!actors.items.effects!IxbHu8dv5AgzeHf8.Tjb78kXJoVSG3Q5B.ilKhkNZOr2jhE6KT"
     folder: null
     sort: 0
     ownership:
@@ -516,7 +564,27 @@ items:
       requirements: ""
       description: <p>Nuadhu may re-roll any failures on Resolve tests; he does not increase the number of Wrath Dice rolled when flying at breakneck speed, and both he and his pilot ignore the Resolve test when their vehicle takes damage.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 80dlq6xOXEhlApGe
+        name: Reckless
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Reckless
+              trigger: rollTest
+              script: "[Script.Reckless0000000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Reckless
+        _key: "!actors.items.effects!IxbHu8dv5AgzeHf8.LTpLYU5Gk9Pe8XZA.80dlq6xOXEhlApGe"
     folder: null
     sort: 0
     ownership:

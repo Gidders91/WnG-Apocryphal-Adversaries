@@ -103,6 +103,12 @@ scripts:
         if (!left) await this.actor.addCondition("dead");
     }
     else await this.actor.applyDamage(0, { mortal });
+  HealFromName: |
+    // The Wounds healed are in this effect's name, e.g. Heal [1d3 + Tier]
+    let roll = await new Roll(this.effect.specifier.replace("Tier", game.settings.get("wrath-and-glory", "tier"))).evaluate();
+    let healed = Math.min(roll.total, this.actor.system.combat.wounds.value);
+    if (healed) await this.actor.applyHealing({ wounds: healed }, { messageData: this.script.getChatData() });
+    return false;
   HealTwiceTier: |
     let healed = Math.min(2 * game.settings.get("wrath-and-glory", "tier"), this.actor.system.combat.wounds.value);
     if (healed) this.actor.applyHealing({ wounds: healed }, { messageData: this.script.getChatData() });
@@ -336,3 +342,16 @@ rules:
     rules: [Prince of Chaos]
     transfer: { aura: 6, filter: 'return !this.actor.hasKeyword("DAEMON") || !this.actor.sameSideAs(this.effect.sourceActor);' }
     scripts: [{ note: May re-roll 1s, when: attack }]
+  Deadshot:
+    rules: [Deadshot, Mark of the Incomparable Hunter]
+    effects:
+      - scripts:
+          - { trigger: dialog, label: Called Shot while Aiming, script: "[Script.ime58RCjvZ2u1LNH]", hide: "[Script.QD4ZJ2Sd9iITaEib]", activate: "[Script.ff5frSeyo5vLemR4]" }
+  FavouredOfKhaine:
+    rules: [Favoured of Khaine, Ancient Warrior]
+    text: maximum of 5 Wounds in any single Round
+    effects:
+      - name: "Favoured of Khaine [5]"
+        scripts:
+          - { trigger: takeDamage, label: Maximum Wounds a Round, script: $MaxWoundsPerRound }
+          - { trigger: takeDamage, label: No Shock, script: $NoShock }

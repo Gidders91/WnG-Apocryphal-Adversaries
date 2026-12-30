@@ -1,0 +1,282 @@
+# Asuryani
+folders: "^Asuryani"
+rules:
+  # ---- Common rules
+  AncientDoom:
+    rules: [Ancient Doom]
+    scripts:
+      - { note: May re-roll failures, when: melee, if: target SLAANESH }
+      - { label: Within 6m of a SLAANESH Enemy, add: { dn: 1 }, when: resolve, ask: true }
+  TheWitchPath:
+    rules: [The Witch Path]
+    scripts: [{ note: May re-roll one Wrath Die that rolled a Complication, when: psychic }]
+  WraithConstruct:
+    rules: [Wraith Construct]
+    immune: [bleeding, exhausted, poisoned]
+  WraithsightIllusion:
+    rules: [Wraithsight Illusion]
+    scripts: [{ trigger: rollTest, label: Blinded on a Complication, script: 'if (args.result.isWrathComplication) await this.actor.addCondition("blinded");' }]
+  SecondStrikeArmed:
+    rules: [Second Strike]
+    text: "[Ii]f armed with two"
+    scripts: [{ label: Armed with Two Weapons, add: { dn: -2 }, when: multi, ask: true }]
+  StoicEndurance:
+    rules: ["Iyanden — Stoic Endurance", "Craftworld: Iyanden"]
+    text: has an AP of -1 or -2
+    scripts: [{ trigger: preTakeDamage, label: Count AP as One Lower, script: 'if (args.ap == 1 || args.ap == 2) args.modifiers.ap.push({ label: this.effect.name, value: -1 });' }]
+  Fieldcraft:
+    rules: ["Alaitoc — Fieldcraft", "Craftworld: Alaitoc"]
+    scripts: [{ label: Attacker Is 12m or More Away, add: { dn: 2 }, when: ranged, if: args.fields.distance >= 12, targeter: true }]
+  CameleolineCloaks:
+    rules: [Cameleoline Cloaks]
+    scripts:
+      - { add: { pool: 1 }, when: skill stealth }
+      - { label: Cameleoline in Cover or Shadows, add: { dn: 1 }, when: attack, if: 'this.actor.statuses.has("halfCover") || this.actor.statuses.has("fullCover")', targeter: true }
+  CrackShot:
+    rules: [Crack Shot]
+    scripts: [{ note: May re-roll 1s, when: ranged }]
+  FastShot:
+    rules: [Fast Shot]
+    scripts: [{ trigger: prepareOwnedItemBaseData, label: Double Salvo, script: 'if (args.item.type == "weapon" && args.item.system.isRanged && args.item.system.salvo >= 1) args.item.system.salvo *= 2;' }]
+  AssuredDestruction:
+    rules: [Assured Destruction]
+    scripts: [{ note: May re-roll ED that roll 1, when: attack, if: args.targetTokens.some(t => t.actor?.type == "vehicle") }]
+
+  # ---- Phoenix Lords and Exarchs
+  PhoenixLordPresence:
+    # Each Phoenix Lord steadies the followers of their own Aspect
+    rules: [Burning Lance, Cry of the Wind, Hand of Asuryan, Harvester of Souls, Shadow Hunter, Storm of Silence]
+    text: Friendly ([A-Z][a-z]+ [A-Z][a-z]+)s within 6m of .* add \+2 to Resolve and Conviction
+    transfer: { aura: 6, ally: ASURYANI, name: "^{1}" }
+    changes: [[system.combat.resolve.bonus, add, 2], [system.combat.conviction.bonus, add, 2]]
+  ThePhoenixReborn:
+    rules: [The Phoenix Reborn]
+    transfer: self
+    scripts:
+      - trigger: immediate
+        label: Roll 1d6
+        script: |
+          let roll = await new Roll("1d6").evaluate();
+          await roll.toMessage(this.script.getChatData({ flavor: this.effect.name }));
+          if (roll.total < 4) return false;
+          let left = await new Roll("1d3 + 2").evaluate();
+          for (let condition of ["dead", "dying"]) if (this.actor.hasCondition(condition)) await this.actor.removeCondition(condition);
+          await this.actor.update({ "system.combat.wounds.value": Math.max(0, this.actor.system.combat.wounds.max - left.total) });
+          return false;
+  BurningHeat:
+    rules: [Burning Heat]
+    transfer: { aura: 5, ally: ASURYANI, name: ^fire dragon, includeSelf: true }
+    scripts: [{ add: { dn: 2 }, when: melee, targeter: true }]
+  Shimmershield:
+    rules: [Shimmershield]
+    transfer: { aura: 5, ally: ASURYANI, name: ^dire avenger, includeSelf: true }
+    scripts: [{ trigger: preTakeDamage, label: Determination against Mortal Wounds, script: $MortalDetermination }]
+  IronResolve:
+    rules: [Iron Resolve]
+    transfer: { aura: 5, ally: ASURYANI, name: ^warp spider, includeSelf: true }
+    scripts:
+      - trigger: startTurn
+        label: Recover Shock
+        script: |
+          let shock = Math.min(game.settings.get("wrath-and-glory", "tier"), this.actor.system.combat.shock.value);
+          if (shock) this.actor.applyHealing({ shock }, { messageData: this.script.getChatData() });
+  ExpertLancers:
+    rules: [Expert Lancers]
+    transfer: { aura: 6, ally: ASURYANI, name: ^shining spear, includeSelf: true }
+    scripts: [{ label: At Breakneck Speed, add: { pool: tier }, when: melee, ask: true }]
+  Heartstrike:
+    rules: [Heartstrike]
+    scripts: [{ trigger: preApplyDamage, label: Mortal Wounds, script: $MeleeExaltedMortal }]
+  PiercingStrike:
+    rules: [Piercing Strike]
+    scripts: [{ add: { ed: tier }, when: melee, if: "!(args.context.multi > 1)" }]
+  WhirlingBlades:
+    rules: [Whirling Blades]
+    scripts: [{ add: { dn: "-Math.min(2 * tier, (args.context.multi - 1) * 2)" }, when: multi }]
+  BansheeMask: { rules: [Banshee Mask], conditions: [hindered 2, vulnerable 2], transfer: target }
+  WarShout: { rules: [War Shout], conditions: [hindered 4, vulnerable 2], transfer: target }
+  TerrorsLament: { rules: ["Terror's Lament"], conditions: [fear, hindered 4, vulnerable 2], transfer: target }
+  Intercept:
+    rules: [Intercept]
+    scripts: [{ note: May re-roll failures against a flying enemy, when: attack }]
+  Mandiblasters:
+    rules: [Mandiblasters]
+    transfer: target
+    inflicts: 1d3
+  ScorpionsBite:
+    rules: ["Scorpion's Bite"]
+    transfer: target
+    scripts:
+      - trigger: immediate
+        label: Roll 6d6
+        script: |
+          let roll = await new Roll("6dp").roll();
+          let icons = roll.dice[0].results.filter(die => die.value > 0).length;
+          await roll.toMessage(this.script.getChatData({ flavor: this.effect.name }));
+          if (!icons) return false;
+          let mortal = 3 * icons;
+          $DealMortal
+          return false;
+  UnquenchableResolve:
+    rules: [Unquenchable Resolve]
+    scripts:
+      - { trigger: dialog, label: Ignore Wounded Penalty, script: $IgnoreWounded, hide: $NotWounded, activate: $IsWounded }
+      - trigger: prepareBaseData
+        label: Strength and Weapon Skill
+        script: |
+          this.actor.system.attributes.strength.bonus += game.settings.get("wrath-and-glory", "tier");
+          this.actor.system.skills.weaponSkill.bonus += game.settings.get("wrath-and-glory", "tier");
+  FiresOfWrath:
+    rules: [Fires of Wrath]
+    scripts: [{ add: { pool: 2 }, when: melee, if: charging }]
+  SkyHunter:
+    rules: [Sky Hunter]
+    scripts: [{ add: { pool: 2 }, when: attack, if: target FLYER }]
+  StrafingAssault:
+    rules: [Strafing Assault]
+    scripts: [{ trigger: dialog, label: Ignore Cover, script: $IgnoreCover, hide: $RangedNotInCover, activate: $InCover }]
+
+  # ---- Leaders, seers and the Avatar
+  GainsRuinEachTurn:
+    rules: [Fragment of a God, The Skeins of Fate]
+    scripts: [{ trigger: startTurn, label: Gain Ruin, script: $GainRuin }]
+  KhaineAwakened:
+    rules: [Khaine Awakened]
+    transfer: { aura: 18, ally: ASURYANI }
+    scripts: [{ add: { dn: -99 }, when: resolve }, { add: { dn: -99 }, when: conviction }]
+  BurningAura:
+    rules: [Burning Aura]
+    transfer: { aura: 2, enemy: any }
+    scripts: [{ trigger: startTurn, label: On Fire on a 4+, script: 'if ((await new Roll("1d6").evaluate()).total >= 4) await this.actor.addCondition("onfire");' }]
+  ThePathOfCommand:
+    rules: [The Path of Command]
+    transfer: { aura: 12, ally: "[CRAFTWORLD], IYANDEN, ANHRATHE" }
+    scripts: [{ note: May re-roll 1s, when: attack }]
+  ChiefOfTheWildRiders:
+    rules: [Chief of the Wild Riders]
+    transfer: { aura: 12, ally: SAIM-HANN }
+    scripts: [{ note: May re-roll 1s, if: 'args.weapon || args.testData.skill == "pilot"' }]
+  Reckless:
+    rules: [Reckless]
+    scripts: [{ note: May re-roll failures, when: resolve }]
+  RunesOfWarding:
+    rules: [Runes of Warding]
+    transfer: { aura: 18, enemy: PSYKER }
+    scripts: [{ label: Runes of Warding (Reaction), add: { dn: tier }, when: psychic, ask: true }]
+  FirstOfUlthwe:
+    rules: [First of Ulthwe, "The Spirit Stone of Anath'lan [Biel-Tan]"]
+    scripts: [{ note: May re-roll failures, when: psychic }]
+  ForesightOfTheDamned:
+    rules: ["Ulthwe — Foresight of the Damned", "Craftworld: Ulthwe"]
+    scripts:
+      - { note: "May re-roll dice equal to the game's Tier", when: determination }
+      - { add: { pool: tier }, when: psychic, if: 'args.actor.hasKeyword("PSYKER")' }
+  ArmourOfTheLastRunes:
+    rules: [Armour of the Last Runes]
+    types: [talent]
+    scripts:
+      - trigger: preTakeDamage
+        label: Resilience Equals Base Damage
+        script: |
+          let base = args.damageRoll?.damageData.damage || 0;
+          if (base > args.resilience.total) args.modifiers.resilience.push({ label: this.effect.name, value: base - args.resilience.total });
+  PsychicSupremacy:
+    rules: [Psychic Supremacy]
+    scripts: [{ note: "Wrath Critical: gain Exalted Icons equal to Tier, activate another power, or recover 2d3 Shock", when: psychic, if: args.result.isWrathCritical }]
+  TearsOfIsha:
+    rules: [Tears of Isha]
+    transfer: { target: true, ally: WRAITH CONSTRUCT }
+    heals: 1d3
+  BringerOfTheTrueDeath:
+    rules: [Bringer of the True Death]
+    scripts: [{ add: { pool: tier, ed: tier }, when: attack, if: target NECRON }]
+  Flickerjump:
+    rules: [Flickerjump]
+    scripts:
+      - trigger: dialog
+        label: Flickerjump (1d3 Shock)
+        targeter: true
+        hide: $NotRanged
+        script: $TierDN
+        submission: |
+          let roll = await new Roll("1d3").evaluate();
+          await this.actor.applyDamage(0, { shock: roll.total });
+
+  # ---- Ruin and Wrath
+  DeathFromAfar:
+    rules: [Death from Afar]
+    scripts: [{ add: { dn: 3 - (args.target?.system.combat.defence.total ?? 3) }, when: ranged, ruin: 1 }]
+  ExpertHunter:
+    rules: [Expert Hunter]
+    scripts: [{ add: { ed: 3 }, when: attack, ruin: 1 }]
+  ShadowStrike:
+    rules: [Shadow Strike]
+    scripts: [{ add: { ed: tier }, when: melee, ruin: 1 }]
+  SwiftDemise:
+    rules: [Swift Demise]
+    scripts: [{ add: { ed: tier }, when: ranged, ruin: 1 }]
+  SniperMortal:
+    rules: [Sniper, Cast into the Void]
+    scripts: [{ trigger: preApplyDamage, label: Wounds Are Mortal, script: if (args.test?.weapon?.isRanged && args.test.result.isWrathCritical) args.allowDetermination = false; }]
+  Bladestorm:
+    rules: [Bladestorm]
+    scripts: [{ note: "Wrath Critical: may attack again instead of inflicting a Critical Hit", when: ranged, if: args.result.isWrathCritical }]
+  AgileOnslaught:
+    rules: [Agile Onslaught]
+    scripts: [{ note: "Wrath Critical: may move up to half Speed", when: melee, if: args.result.isWrathCritical }]
+  FireAndFade:
+    rules: [Fire and Fade]
+    match: ^Wrath
+    scripts: [{ note: "Wrath Critical: may move up to double its Speed", if: args.result.isWrathCritical }]
+
+  # ---- Adversary Traits, Craftworlds and Remnants of Glory
+  AmbushOfBlades:
+    rules: [Ambush of Blades]
+    transfer: { aura: 6, ally: ASURYANI, includeSelf: true }
+    scripts: [{ trigger: preApplyDamage, label: Wrath Critical, script: 'if (args.test?.weapon && args.test.result.isWrathCritical) args.modifiers.ap.push({ label: this.effect.name, value: 1 });' }]
+  EnduringResolveTrait:
+    rules: ["Enduring Resolve [Iyanden]"]
+    changes: [[system.attributes.willpower.bonus, add, 2], [system.combat.determination.attribute, override, willpower]]
+  FalconsSwiftness: { rules: ["Falcon's Swiftness"], changes: [[system.combat.speed, add, 2]] }
+  Shimmerplume: { rules: [Shimmerplume of Achillrial], changes: [[system.combat.defence.bonus, add, 2]] }
+  FateReader:
+    rules: ["Fate Reader [Ulthwe]"]
+    scripts:
+      - trigger: startTurn
+        label: Gain Ruin on a 6
+        script: |
+          if ((await new Roll("1d6").evaluate()).total < 6) return;
+          $GainRuin
+  FatesMessenger:
+    rules: ["Fate's Messenger"]
+    scripts:
+      - trigger: prepareDerivedData
+        label: Maximum Wounds and Shock
+        script: |
+          this.actor.system.combat.wounds.max += game.settings.get("wrath-and-glory", "tier");
+          this.actor.system.combat.shock.max += game.settings.get("wrath-and-glory", "tier");
+  NaturalLeader:
+    rules: ["Natural Leader [Biel-Tan]"]
+    transfer: target
+    until: true
+    scripts: [{ note: May re-roll failures, when: attack }]
+  PuritanicalLeader:
+    rules: ["Puritanical Leader [Alaitoc]"]
+    transfer: { aura: 12, ally: ALAITOC }
+    scripts: [{ add: { dn: -99 }, when: resolve }, { add: { dn: -99 }, when: conviction }]
+  WalkerOfManyPaths:
+    rules: [Walker of Many Paths]
+    scripts: [{ note: "Once a turn, may re-roll dice equal to the game's Tier", when: skill }]
+  BielTan:
+    rules: ["Craftworld: Biel-Tan"]
+    scripts: [{ note: "May re-roll dice equal to the game's Tier", when: attack }]
+  IyandenResolve: { rules: ["Craftworld: Iyanden"], changes: [[system.combat.resolve.bonus, add, 1]] }
+  Psytronome:
+    rules: ["Psytronome of Iyanden [Iyanden]"]
+    transfer: { target: true, ally: WRAITH CONSTRUCT }
+    scripts:
+      - { add: { pool: tier }, when: melee }
+      - { trigger: endTurn, label: Until the End of Its Turn, script: this.effect.delete(); }
+  TalismanOfTionchar:
+    rules: ["The Talisman of Tionchar [Saim-Hann]"]
+    scripts: [{ add: { damage: 2, ap: -1 }, when: attack, if: charging }]

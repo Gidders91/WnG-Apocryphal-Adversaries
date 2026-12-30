@@ -10,7 +10,30 @@ system:
   requirements: ""
   description: <p>Replace [CRAFTWORLD] with ALAITOC. This Threat counts as in Full Cover (+2 Defence) against any ranged attack made from 12 metres or more away.</p>
   display: true
-effects: []
+effects:
+  - _id: u3IHw6BTCpYJ3yVF
+    name: "Craftworld: Alaitoc"
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Attacker Is 12m or More Away
+          trigger: dialog
+          script: "[Script.Fieldcraft00000m]"
+          options:
+            hideScript: "[Script.Fieldcraft00000h]"
+            activateScript: "[Script.Fieldcraft00000a]"
+            targeter: true
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: Fieldcraft
+    _key: "!items.effects!FWCyrY7bWEM7UbOy.u3IHw6BTCpYJ3yVF"
 ownership:
   default: 0
 flags: {}

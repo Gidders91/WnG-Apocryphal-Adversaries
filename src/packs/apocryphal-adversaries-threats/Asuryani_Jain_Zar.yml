@@ -569,7 +569,32 @@ items:
       requirements: ""
       description: <p>When making a melee attack against a SLAANESH enemy, re-roll failures; but the DN of all Resolve tests within 6m of a SLAANESH enemy is +1. See page 7.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 2wxwjO5ClvSZzhp6
+        name: Ancient Doom
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ancient Doom
+              trigger: rollTest
+              script: "[Script.AncientDoom0000m]"
+              options: {}
+            - label: Within 6m of a SLAANESH Enemy
+              trigger: dialog
+              script: "[Script.AncientDoom0001m]"
+              options:
+                hideScript: "[Script.AncientDoom0001h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AncientDoom
+        _key: "!actors.items.effects!hH4x5LwUSStCvKGH.Z93zMrGZoX11SWTp.2wxwjO5ClvSZzhp6"
     folder: null
     sort: 0
     ownership:
@@ -620,7 +645,31 @@ items:
       requirements: ""
       description: <p>This Threat can suffer a maximum of 5 Wounds in any single Round of combat, and does not suffer Shock damage.</p>
       display: true
-    effects: []
+    effects:
+      - _id: SkyzAHdIzRUh0hb6
+        name: Favoured of Khaine [5]
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Maximum Wounds a Round
+              trigger: takeDamage
+              script: "[Script.MaxWoundsPerR9mB]"
+              options: {}
+            - label: No Shock
+              trigger: takeDamage
+              script: "[Script.NoShock000000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: FavouredOfKhaine
+        _key: "!actors.items.effects!hH4x5LwUSStCvKGH.g7EzeidaaH5vgtJl.SkyzAHdIzRUh0hb6"
     folder: null
     sort: 0
     ownership:
@@ -637,7 +686,29 @@ items:
       requirements: ""
       description: <p>If Jain Zar does not make a multi-attack, increase the damage inflicted by that attack by +Tier ED.</p>
       display: true
-    effects: []
+    effects:
+      - _id: jEQRKOTLZ6AbemKp
+        name: Piercing Strike
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Piercing Strike
+              trigger: dialog
+              script: "[Script.PiercingStut300m]"
+              options:
+                hideScript: "[Script.PiercingStut300h]"
+                activateScript: "[Script.PiercingStut300a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PiercingStrike
+        _key: "!actors.items.effects!hH4x5LwUSStCvKGH.cu6nKelRpANkHiX1.jEQRKOTLZ6AbemKp"
     folder: null
     sort: 0
     ownership:
@@ -654,7 +725,37 @@ items:
       requirements: ""
       description: <p>Friendly Howling Banshees within 6m of Jain Zar add +2 to Resolve and Conviction.</p>
       display: true
-    effects: []
+    effects:
+      - _id: JXWBFh0SOBtGEJz6
+        name: Storm of Silence
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "6"
+            filter: return !/^Howling Banshee/i.test(this.actor.name) || !this.actor.hasKeyword("ASURYANI") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData: []
+          changes:
+            - key: system.combat.resolve.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+            - key: system.combat.conviction.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PhoenixLordPresence
+        _key: "!actors.items.effects!hH4x5LwUSStCvKGH.W0INiRNdLaVGWKql.JXWBFh0SOBtGEJz6"
     folder: null
     sort: 0
     ownership:
@@ -671,7 +772,31 @@ items:
       requirements: ""
       description: <p>When Jain Zar Charges, the target and all enemies within 3m cannot take Reflexive Actions and suffer the Fear, Hindered (4), and Vulnerable (2) conditions until the end of their next turn.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 9JgJcpigfB9yGZdB
+        name: Fear and Hindered [4] and Vulnerable [2]
+        img: systems/wrath-and-glory/assets/icons/conditions/fear.svg
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("fear");
+                await this.actor.addCondition("hindered", {"wrath-and-glory": {value: 4}});
+                await this.actor.addCondition("vulnerable", {"wrath-and-glory": {value: 2}});
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TerrorsLament
+        _key: "!actors.items.effects!hH4x5LwUSStCvKGH.LrhGQTv9WhDJUhsc.9JgJcpigfB9yGZdB"
     folder: null
     sort: 0
     ownership:
@@ -794,7 +919,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: nrOYeFEnK4JakPKa
+        name: "Wrath: Agile Onslaught"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Agile Onslaught
+              trigger: rollTest
+              script: "[Script.AgileOnslagtF00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AgileOnslaught
+        _key: "!actors.items.effects!hH4x5LwUSStCvKGH.AQIZqNye29pip3Qv.nrOYeFEnK4JakPKa"
     folder: null
     sort: 0
     ownership:
@@ -835,7 +980,28 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: LfucaBBAPiPc1edK
+        name: "Annihilation: The Phoenix Reborn"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            selfOnly: true
+          scriptData:
+            - label: Roll 1d6
+              trigger: immediate
+              script: "[Script.ThePhoenixNl100m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ThePhoenixReborn
+        _key: "!actors.items.effects!hH4x5LwUSStCvKGH.9oQshkpjiwdpzk9B.LfucaBBAPiPc1edK"
     folder: null
     sort: 0
     ownership:

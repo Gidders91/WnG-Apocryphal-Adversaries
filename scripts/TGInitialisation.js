@@ -1119,3 +1119,68 @@ for (let die of roll.dice[0].results)
         "gauss": false
     })
 })
+
+Hooks.on("setup", () => {
+
+    game.wng.config.weaponTraits = foundry.utils.mergeObject(game.wng.config.weaponTraits, {
+        "markerlight": "Markerlight",
+        "guided": "Guided",
+    })
+
+    game.wng.config.traitDescriptions = foundry.utils.mergeObject(game.wng.config.traitDescriptions, {
+        "markerlight": "<p>A successful attack inflicts one instance of the Marked condition on the target. A ranged attack against a Marked character gains +2 bonus dice. One instance is removed when a T’AU EMPIRE weapon makes a ranged attack against the character, and all of them at the end of its turn.</p>",
+        "guided": "<p>When the Marked condition is placed on a target, you may spend 1 Ruin to fire a single weapon with this Trait as a Free Action, with a Ballistic Skill of 10 (which includes the +2 for the target being Marked).</p>",
+    })
+
+    game.wng.config.traitEffects.markerlight = {
+        name: "Markerlight",
+        type: "base",
+        system: {
+            transferData: {
+                documentType: "Item",
+            },
+            scriptData: [
+                {
+                    script: `
+if (!args.result.isSuccess) return;
+let marked = {
+    name: "Marked",
+    img: this.item.img,
+    system: {
+        transferData: {type: "document", documentType: "Actor"},
+        scriptData: [
+            {
+                // Runs in the attacker's dialog. Several instances still give only +2
+                label: "Marked",
+                trigger: "dialog",
+                script: "args.fields.pool += 2;",
+                options: {
+                    targeter: true,
+                    hideScript: "return !args.weapon?.isRanged || args.weapon.traitList.markerlight || this.actor.effects.find(e => e.name == 'Marked') != this.effect;",
+                    activateScript: "return true;",
+                    submissionScript: "if (args.actor.hasKeyword('T’AU EMPIRE')) this.effect.delete();"
+                }
+            },
+            {
+                label: "End of Turn",
+                trigger: "endTurn",
+                script: "this.effect.delete();"
+            }
+        ]
+    }
+};
+for (let token of args.targetTokens)
+{
+    await token.actor?.applyEffect({effectData: [marked]});
+}`,
+                    label: "Mark the Target",
+                    trigger: "rollWeaponTest",
+                }
+            ]
+        }
+    }
+    game.wng.config.traitHasRating = foundry.utils.mergeObject(game.wng.config.traitHasRating, {
+        "markerlight": false,
+        "guided": false
+    })
+})

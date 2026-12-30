@@ -714,7 +714,32 @@ items:
       requirements: ""
       description: <p>When making a melee attack against a SLAANESH enemy, re-roll failures; but the DN of all Resolve tests within 6m of a SLAANESH enemy is +1. See page 7.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 9Ngo9BshL4407qx7
+        name: Ancient Doom
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ancient Doom
+              trigger: rollTest
+              script: "[Script.AncientDoom0000m]"
+              options: {}
+            - label: Within 6m of a SLAANESH Enemy
+              trigger: dialog
+              script: "[Script.AncientDoom0001m]"
+              options:
+                hideScript: "[Script.AncientDoom0001h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AncientDoom
+        _key: "!actors.items.effects!ETzCcXjAlhFFd2h6.3LyfxQxrDmslrWxS.9Ngo9BshL4407qx7"
     folder: null
     sort: 0
     ownership:
@@ -765,7 +790,33 @@ items:
       requirements: ""
       description: <p>This Threat and all Shining Spears within 6m suffer no extra Wrath dice at Breakneck Speed, and add +Tier bonus dice to melee attacks at Breakneck Speed.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 6JsjkluW14nEbDpb
+        name: Expert Lancers
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "6"
+              aura:
+                transferred: true
+            filter: return !/^shining spear/i.test(this.actor.name) || !this.actor.hasKeyword("ASURYANI") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: At Breakneck Speed
+              trigger: dialog
+              script: "[Script.ExpertLancers00m]"
+              options:
+                hideScript: "[Script.ExpertLancers00h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ExpertLancers
+        _key: "!actors.items.effects!ETzCcXjAlhFFd2h6.7HLEVPe0EoGDdXX7.6JsjkluW14nEbDpb"
     folder: null
     sort: 0
     ownership:
@@ -782,7 +833,27 @@ items:
       requirements: ""
       description: <p>When this Threat makes a successful melee attack, each Exalted Icon rolled on the damage roll inflicts 1 Mortal Wound.</p>
       display: true
-    effects: []
+    effects:
+      - _id: z9SfkbbYNeS5S2kD
+        name: Heartstrike
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Mortal Wounds
+              trigger: preApplyDamage
+              script: "[Script.MeleeExaltedMJsz]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Heartstrike
+        _key: "!actors.items.effects!ETzCcXjAlhFFd2h6.aVUe4jLgUcmTBQal.z9SfkbbYNeS5S2kD"
     folder: null
     sort: 0
     ownership:
@@ -857,7 +928,29 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: vzhqNLSyuNZEi4Im
+        name: "Ruin: Expert Hunter"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Expert Hunter (1 Ruin)
+              trigger: dialog
+              script: "[Script.ExpertHunter000m]"
+              options:
+                hideScript: "[Script.ExpertHunter000h]"
+                submissionScript: "[Script.SpendRuin0000000]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ExpertHunter
+        _key: "!actors.items.effects!ETzCcXjAlhFFd2h6.TQBmn7vCb0LcwE2V.vzhqNLSyuNZEi4Im"
     folder: null
     sort: 0
     ownership:

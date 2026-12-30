@@ -10,7 +10,38 @@ system:
   requirements: ""
   description: <p>ALAITOC Threats within 12m of the Adversary automatically succeed at Resolve and Conviction Tests.</p>
   display: true
-effects: []
+effects:
+  - _id: I90avc5KAL6G0PWO
+    name: Puritanical Leader [Alaitoc]
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "12"
+        filter: return !this.actor.hasKeyword("ALAITOC") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Puritanical Leader [Alaitoc]
+          trigger: dialog
+          script: "[Script.Puritanicaiv900m]"
+          options:
+            hideScript: "[Script.Puritanicaiv900h]"
+            activateScript: "[Script.Puritanicaiv900a]"
+        - label: Puritanical Leader [Alaitoc]
+          trigger: dialog
+          script: "[Script.Puritanicaiv901m]"
+          options:
+            hideScript: "[Script.Puritanicaiv901h]"
+            activateScript: "[Script.Puritanicaiv901a]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: PuritanicalLeader
+    _key: "!items.effects!GwsQuZkkEuUltyyY.I90avc5KAL6G0PWO"
 ownership:
   default: 0
 flags: {}

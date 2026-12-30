@@ -465,7 +465,32 @@ items:
       requirements: ""
       description: <p>When making a melee attack against a SLAANESH enemy, re-roll failures; but the DN of all Resolve tests within 6m of a SLAANESH enemy is +1. See page 7.</p>
       display: true
-    effects: []
+    effects:
+      - _id: IYSrWLi6223RmaBn
+        name: Ancient Doom
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ancient Doom
+              trigger: rollTest
+              script: "[Script.AncientDoom0000m]"
+              options: {}
+            - label: Within 6m of a SLAANESH Enemy
+              trigger: dialog
+              script: "[Script.AncientDoom0001m]"
+              options:
+                hideScript: "[Script.AncientDoom0001h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AncientDoom
+        _key: "!actors.items.effects!pgFa4NwjTzz7PjOs.H666QtaB1lxNzqSx.IYSrWLi6223RmaBn"
     folder: null
     sort: 0
     ownership:
@@ -516,7 +541,27 @@ items:
       requirements: ""
       description: <p>This Threat may re-roll all rolls of 1 when making a ranged attack.</p>
       display: true
-    effects: []
+    effects:
+      - _id: eM8BrwnK5EHpxtf0
+        name: Crack Shot
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Crack Shot
+              trigger: rollTest
+              script: "[Script.CrackShot000000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: CrackShot
+        _key: "!actors.items.effects!pgFa4NwjTzz7PjOs.vcbZa3Nd4MwulghQ.eM8BrwnK5EHpxtf0"
     folder: null
     sort: 0
     ownership:
@@ -533,7 +578,27 @@ items:
       requirements: ""
       description: <p>When making a ranged attack, count the weapon’s Salvo as twice its value (if at least 1); also may spend 1 Ammo to make a second (Salvo) attack.</p>
       display: true
-    effects: []
+    effects:
+      - _id: B2B8RfxSWNuHbjQT
+        name: Fast Shot
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Double Salvo
+              trigger: prepareOwnedItemBaseData
+              script: "[Script.FastShot0000000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: FastShot
+        _key: "!actors.items.effects!pgFa4NwjTzz7PjOs.F4wOCmRlLux7TqYt.B2B8RfxSWNuHbjQT"
     folder: null
     sort: 0
     ownership:
@@ -550,7 +615,31 @@ items:
       requirements: ""
       description: <p>This Threat can suffer a maximum of 5 Wounds in any single Round of combat, and does not suffer Shock damage.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 44TtUDyMKEBQIv7d
+        name: Favoured of Khaine [5]
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Maximum Wounds a Round
+              trigger: takeDamage
+              script: "[Script.MaxWoundsPerR9mB]"
+              options: {}
+            - label: No Shock
+              trigger: takeDamage
+              script: "[Script.NoShock000000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: FavouredOfKhaine
+        _key: "!actors.items.effects!pgFa4NwjTzz7PjOs.5PBUbyGpE3DzrGjo.44TtUDyMKEBQIv7d"
     folder: null
     sort: 0
     ownership:
@@ -567,7 +656,37 @@ items:
       requirements: ""
       description: <p>Friendly Dark Reapers within 6m of Maugan Ra add +2 to Resolve and Conviction.</p>
       display: true
-    effects: []
+    effects:
+      - _id: Ts1Z5fb5ESN5QfW4
+        name: Harvester of Souls
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "6"
+            filter: return !/^Dark Reaper/i.test(this.actor.name) || !this.actor.hasKeyword("ASURYANI") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData: []
+          changes:
+            - key: system.combat.resolve.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+            - key: system.combat.conviction.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PhoenixLordPresence
+        _key: "!actors.items.effects!pgFa4NwjTzz7PjOs.h9ZdAAYcje2SyOXi.Ts1Z5fb5ESN5QfW4"
     folder: null
     sort: 0
     ownership:
@@ -668,7 +787,29 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: BcJlIf1HSiGUsv7I
+        name: "Ruin: Death from Afar"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Death from Afar (1 Ruin)
+              trigger: dialog
+              script: "[Script.DeathFromAfar00m]"
+              options:
+                hideScript: "[Script.DeathFromAfar00h]"
+                submissionScript: "[Script.SpendRuin0000000]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DeathFromAfar
+        _key: "!actors.items.effects!pgFa4NwjTzz7PjOs.JfvAwXRPBNoDLna8.BcJlIf1HSiGUsv7I"
     folder: null
     sort: 0
     ownership:
@@ -709,7 +850,28 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: YLIyGnHuJXJ2aDG5
+        name: "Annihilation: The Phoenix Reborn"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            selfOnly: true
+          scriptData:
+            - label: Roll 1d6
+              trigger: immediate
+              script: "[Script.ThePhoenixNl100m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ThePhoenixReborn
+        _key: "!actors.items.effects!pgFa4NwjTzz7PjOs.mX30ZMedbUsQ6V5E.YLIyGnHuJXJ2aDG5"
     folder: null
     sort: 0
     ownership:

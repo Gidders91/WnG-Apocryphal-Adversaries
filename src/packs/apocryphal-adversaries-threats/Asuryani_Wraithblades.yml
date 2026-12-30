@@ -473,7 +473,32 @@ items:
       requirements: ""
       description: <p>When making a melee attack against a SLAANESH enemy, re-roll failures; but the DN of all Resolve tests within 6m of a SLAANESH enemy is +1. See page 7.</p>
       display: true
-    effects: []
+    effects:
+      - _id: hznJNgeOoWlRH6aL
+        name: Ancient Doom
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ancient Doom
+              trigger: rollTest
+              script: "[Script.AncientDoom0000m]"
+              options: {}
+            - label: Within 6m of a SLAANESH Enemy
+              trigger: dialog
+              script: "[Script.AncientDoom0001m]"
+              options:
+                hideScript: "[Script.AncientDoom0001h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AncientDoom
+        _key: "!actors.items.effects!diB9F1djkrw9N7l0.ZQ4uIB75SqeotfIs.hznJNgeOoWlRH6aL"
     folder: null
     sort: 0
     ownership:
@@ -490,7 +515,29 @@ items:
       requirements: ""
       description: <p>This Threat adds +2 bonus dice to its melee attack when it Charges.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 9Q7bORl0HhAQlNZ5
+        name: Fires of Wrath
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Fires of Wrath
+              trigger: dialog
+              script: "[Script.FiresOfWrath000m]"
+              options:
+                hideScript: "[Script.FiresOfWrath000h]"
+                activateScript: "[Script.FiresOfWrath000a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: FiresOfWrath
+        _key: "!actors.items.effects!diB9F1djkrw9N7l0.2GXX7dCzNpp8b3Nb.9Q7bORl0HhAQlNZ5"
     folder: null
     sort: 0
     ownership:
@@ -524,7 +571,28 @@ items:
       requirements: ""
       description: <p>If armed with two appropriate weapons, reduce the Multi-Attack Penalty by 2 DN, as though it had the Dual Wield Talent.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 8MWxea2rC39cweXX
+        name: Second Strike
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Armed with Two Weapons
+              trigger: dialog
+              script: "[Script.SecondStriRjv00m]"
+              options:
+                hideScript: "[Script.SecondStriRjv00h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SecondStrikeArmed
+        _key: "!actors.items.effects!diB9F1djkrw9N7l0.HKP3wWvOlthvnEi4.8MWxea2rC39cweXX"
     folder: null
     sort: 0
     ownership:
@@ -541,7 +609,27 @@ items:
       requirements: ""
       description: <p>Immune to the Bleeding, Exhausted, and Poisoned conditions, and cannot Suffocate.</p>
       display: true
-    effects: []
+    effects:
+      - _id: W8KxOdjke6TUKuBZ
+        name: Wraith Construct
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Condition Immunity
+              trigger: updateDocument
+              script: "[Script.WraithConseuE00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: WraithConstruct
+        _key: "!actors.items.effects!diB9F1djkrw9N7l0.0x1J9ThFFffkWYdj.W8KxOdjke6TUKuBZ"
     folder: null
     sort: 0
     ownership:
@@ -599,7 +687,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: fCXUs4MleHN0HK6L
+        name: "Complication: Wraithsight Illusion"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Blinded on a Complication
+              trigger: rollTest
+              script: "[Script.WraithsighO0B00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: WraithsightIllusion
+        _key: "!actors.items.effects!diB9F1djkrw9N7l0.kDhgGXs2B7mRwbbV.fCXUs4MleHN0HK6L"
     folder: null
     sort: 0
     ownership:

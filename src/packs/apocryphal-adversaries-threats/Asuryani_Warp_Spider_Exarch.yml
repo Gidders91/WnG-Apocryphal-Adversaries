@@ -571,7 +571,32 @@ items:
       requirements: ""
       description: <p>When making a melee attack against a SLAANESH enemy, re-roll failures; but the DN of all Resolve tests within 6m of a SLAANESH enemy is +1. See page 7.</p>
       display: true
-    effects: []
+    effects:
+      - _id: EVaknELUfMTGKXSt
+        name: Ancient Doom
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ancient Doom
+              trigger: rollTest
+              script: "[Script.AncientDoom0000m]"
+              options: {}
+            - label: Within 6m of a SLAANESH Enemy
+              trigger: dialog
+              script: "[Script.AncientDoom0001m]"
+              options:
+                hideScript: "[Script.AncientDoom0001h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AncientDoom
+        _key: "!actors.items.effects!9PL5Z28JTsnAMb5Q.Rk0kJ4xdwfdKlQOn.EVaknELUfMTGKXSt"
     folder: null
     sort: 0
     ownership:
@@ -622,7 +647,32 @@ items:
       requirements: ""
       description: <p>At the start of the Threat’s turn, it and any Warp Spiders within 5m recover Shock equal to the game’s Tier.</p>
       display: true
-    effects: []
+    effects:
+      - _id: FCo7s9OgbrJQcLk4
+        name: Iron Resolve
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "5"
+              aura:
+                transferred: true
+            filter: return !/^warp spider/i.test(this.actor.name) || !this.actor.hasKeyword("ASURYANI") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Recover Shock
+              trigger: startTurn
+              script: "[Script.IronResolve0000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: IronResolve
+        _key: "!actors.items.effects!9PL5Z28JTsnAMb5Q.u1nBFI5JST2kjQ5H.FCo7s9OgbrJQcLk4"
     folder: null
     sort: 0
     ownership:
@@ -639,7 +689,28 @@ items:
       requirements: ""
       description: <p>If armed with two Death Spinners and/or two Power Blades, reduce the Multi-Attack penalty by 2 DN (as Dual Wield).</p>
       display: true
-    effects: []
+    effects:
+      - _id: 1a2hQ2358EZR9Lvb
+        name: Second Strike
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Armed with Two Weapons
+              trigger: dialog
+              script: "[Script.SecondStriRjv00m]"
+              options:
+                hideScript: "[Script.SecondStriRjv00h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SecondStrikeArmed
+        _key: "!actors.items.effects!9PL5Z28JTsnAMb5Q.kOYxL9vrIy9j1x1c.1a2hQ2358EZR9Lvb"
     folder: null
     sort: 0
     ownership:
@@ -796,7 +867,30 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: vwsGlkL9LVUmsBB4
+        name: "Reaction: Flickerjump"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Flickerjump (1d3 Shock)
+              trigger: dialog
+              script: "[Script.TierDN0000000000]"
+              options:
+                hideScript: "[Script.NotRanged0000000]"
+                submissionScript: "[Script.Flickerjump0000s]"
+                targeter: true
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Flickerjump
+        _key: "!actors.items.effects!9PL5Z28JTsnAMb5Q.R0ClpYR8Vq8rQBUz.vwsGlkL9LVUmsBB4"
     folder: null
     sort: 0
     ownership:

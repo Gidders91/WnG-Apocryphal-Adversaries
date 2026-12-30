@@ -573,7 +573,32 @@ items:
       requirements: ""
       description: <p>When making a melee attack against a SLAANESH enemy, re-roll failures; but the DN of all Resolve tests within 6m of a SLAANESH enemy is +1. See page 7.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 76zrT8h7Plb9ipGf
+        name: Ancient Doom
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ancient Doom
+              trigger: rollTest
+              script: "[Script.AncientDoom0000m]"
+              options: {}
+            - label: Within 6m of a SLAANESH Enemy
+              trigger: dialog
+              script: "[Script.AncientDoom0001m]"
+              options:
+                hideScript: "[Script.AncientDoom0001h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AncientDoom
+        _key: "!actors.items.effects!2Gb83RziRWFgEQ7V.ZIJOPRA4gD4BBaUJ.76zrT8h7Plb9ipGf"
     folder: null
     sort: 0
     ownership:
@@ -624,7 +649,29 @@ items:
       requirements: ""
       description: <p>This Threat and allied Crimson Hunters within 100m suffer no extra penalties on skill tests at Breakneck Speed, and enemies gain no Defence bonus from Cover against this Threat’s attacks.</p>
       display: true
-    effects: []
+    effects:
+      - _id: NL3IFhogke3Od3d0
+        name: Strafing Assault
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ignore Cover
+              trigger: dialog
+              script: "[Script.IgnoreCover00000]"
+              options:
+                hideScript: "[Script.RangedNotInCover]"
+                activateScript: "[Script.InCover000000000]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: StrafingAssault
+        _key: "!actors.items.effects!2Gb83RziRWFgEQ7V.oseb6hR5EBBfxrCw.NL3IFhogke3Od3d0"
     folder: null
     sort: 0
     ownership:
@@ -641,7 +688,29 @@ items:
       requirements: ""
       description: <p>+2 bonus dice on attacks against flying enemies or FLYER vehicles.</p>
       display: true
-    effects: []
+    effects:
+      - _id: dkQzD6cSsHWwMfGV
+        name: Sky Hunter
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Sky Hunter
+              trigger: dialog
+              script: "[Script.SkyHunter000000m]"
+              options:
+                hideScript: "[Script.SkyHunter000000h]"
+                activateScript: "[Script.SkyHunter000000a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SkyHunter
+        _key: "!actors.items.effects!2Gb83RziRWFgEQ7V.VbBdPGMpyEW90D3d.dkQzD6cSsHWwMfGV"
     folder: null
     sort: 0
     ownership:

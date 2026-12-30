@@ -465,7 +465,32 @@ items:
       requirements: ""
       description: <p>When making a melee attack against a SLAANESH enemy, re-roll failures; but the DN of all Resolve tests within 6m of a SLAANESH enemy is +1. See page 7.</p>
       display: true
-    effects: []
+    effects:
+      - _id: PRTI4pCe7Q0Wu71A
+        name: Ancient Doom
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ancient Doom
+              trigger: rollTest
+              script: "[Script.AncientDoom0000m]"
+              options: {}
+            - label: Within 6m of a SLAANESH Enemy
+              trigger: dialog
+              script: "[Script.AncientDoom0001m]"
+              options:
+                hideScript: "[Script.AncientDoom0001h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AncientDoom
+        _key: "!actors.items.effects!Fl4IjjGaKi8w9QZX.jHUWhWJnF67Ghtk3.PRTI4pCe7Q0Wu71A"
     folder: null
     sort: 0
     ownership:
@@ -622,7 +647,30 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: uc03jr2dcUD5w8nY
+        name: "Reaction: Flickerjump"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Flickerjump (1d3 Shock)
+              trigger: dialog
+              script: "[Script.TierDN0000000000]"
+              options:
+                hideScript: "[Script.NotRanged0000000]"
+                submissionScript: "[Script.Flickerjump0000s]"
+                targeter: true
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Flickerjump
+        _key: "!actors.items.effects!Fl4IjjGaKi8w9QZX.zncfnjmDkKvA3TM5.uc03jr2dcUD5w8nY"
     folder: null
     sort: 0
     ownership:

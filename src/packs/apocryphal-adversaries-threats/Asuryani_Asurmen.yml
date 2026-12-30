@@ -464,7 +464,32 @@ items:
       requirements: ""
       description: <p>When making a melee attack against a SLAANESH enemy, re-roll failures; but the DN of all Resolve tests within 6m of a SLAANESH enemy is +1. See page 7.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 2Bn1UCthqmidWJHf
+        name: Ancient Doom
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ancient Doom
+              trigger: rollTest
+              script: "[Script.AncientDoom0000m]"
+              options: {}
+            - label: Within 6m of a SLAANESH Enemy
+              trigger: dialog
+              script: "[Script.AncientDoom0001m]"
+              options:
+                hideScript: "[Script.AncientDoom0001h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AncientDoom
+        _key: "!actors.items.effects!HjeQzLF6alMGZlKh.L3IAUb1PelAVLlq8.2Bn1UCthqmidWJHf"
     folder: null
     sort: 0
     ownership:
@@ -515,7 +540,31 @@ items:
       requirements: ""
       description: <p>This Threat can suffer a maximum of 5 Wounds in any single Round of combat, and does not suffer Shock damage.</p>
       display: true
-    effects: []
+    effects:
+      - _id: mz6JBbyNMTyfQuKN
+        name: Favoured of Khaine [5]
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Maximum Wounds a Round
+              trigger: takeDamage
+              script: "[Script.MaxWoundsPerR9mB]"
+              options: {}
+            - label: No Shock
+              trigger: takeDamage
+              script: "[Script.NoShock000000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: FavouredOfKhaine
+        _key: "!actors.items.effects!HjeQzLF6alMGZlKh.xdzRKa8acghJeaR9.mz6JBbyNMTyfQuKN"
     folder: null
     sort: 0
     ownership:
@@ -532,7 +581,37 @@ items:
       requirements: ""
       description: <p>Friendly Dire Avengers within 6m of Asurmen add +2 to Resolve and Conviction.</p>
       display: true
-    effects: []
+    effects:
+      - _id: G9kaQw9xR8IgAzGc
+        name: Hand of Asuryan
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "6"
+            filter: return !/^Dire Avenger/i.test(this.actor.name) || !this.actor.hasKeyword("ASURYANI") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData: []
+          changes:
+            - key: system.combat.resolve.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+            - key: system.combat.conviction.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PhoenixLordPresence
+        _key: "!actors.items.effects!HjeQzLF6alMGZlKh.BnHTB2CRiXqMLmIC.G9kaQw9xR8IgAzGc"
     folder: null
     sort: 0
     ownership:
@@ -694,7 +773,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: Mcc7B21FSu1yrVob
+        name: "Wrath: Bladestorm"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Bladestorm
+              trigger: rollTest
+              script: "[Script.Bladestorm00000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Bladestorm
+        _key: "!actors.items.effects!HjeQzLF6alMGZlKh.B6CX5zaQ3ph0Rk3v.Mcc7B21FSu1yrVob"
     folder: null
     sort: 0
     ownership:
@@ -735,7 +834,28 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 4vVcMcIvq2Z4scca
+        name: "Annihilation: The Phoenix Reborn"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            selfOnly: true
+          scriptData:
+            - label: Roll 1d6
+              trigger: immediate
+              script: "[Script.ThePhoenixNl100m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ThePhoenixReborn
+        _key: "!actors.items.effects!HjeQzLF6alMGZlKh.8AS1GIaCmuV1yFU6.4vVcMcIvq2Z4scca"
     folder: null
     sort: 0
     ownership:

@@ -759,7 +759,32 @@ items:
       requirements: ""
       description: <p>When making a melee attack against a SLAANESH enemy, re-roll failures; but the DN of all Resolve tests within 6m of a SLAANESH enemy is +1. See page 7.</p>
       display: true
-    effects: []
+    effects:
+      - _id: YK6uQganK2xcIzDG
+        name: Ancient Doom
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ancient Doom
+              trigger: rollTest
+              script: "[Script.AncientDoom0000m]"
+              options: {}
+            - label: Within 6m of a SLAANESH Enemy
+              trigger: dialog
+              script: "[Script.AncientDoom0001m]"
+              options:
+                hideScript: "[Script.AncientDoom0001h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AncientDoom
+        _key: "!actors.items.effects!20kUP9sUM3Ov6sCN.Lhx1ugQYow7rzkwa.YK6uQganK2xcIzDG"
     folder: null
     sort: 0
     ownership:
@@ -830,7 +855,28 @@ items:
       requirements: ""
       description: <p>If armed with two appropriate weapons, reduce the Multi-Attack Penalty by 2 DN, as though it had the Dual Wield Talent.</p>
       display: true
-    effects: []
+    effects:
+      - _id: JLHzmFru6SCUzrzT
+        name: Second Strike
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Armed with Two Weapons
+              trigger: dialog
+              script: "[Script.SecondStriRjv00m]"
+              options:
+                hideScript: "[Script.SecondStriRjv00h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SecondStrikeArmed
+        _key: "!actors.items.effects!20kUP9sUM3Ov6sCN.i0rmCC92ZJ2f5CC3.JLHzmFru6SCUzrzT"
     folder: null
     sort: 0
     ownership:
@@ -847,7 +893,27 @@ items:
       requirements: ""
       description: <p>Immune to the Bleeding, Exhausted, and Poisoned conditions, and cannot Suffocate.</p>
       display: true
-    effects: []
+    effects:
+      - _id: bwww12yxdRvtF9WC
+        name: Wraith Construct
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Condition Immunity
+              trigger: updateDocument
+              script: "[Script.WraithConseuE00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: WraithConstruct
+        _key: "!actors.items.effects!20kUP9sUM3Ov6sCN.2AXWo66iR41tVCtk.bwww12yxdRvtF9WC"
     folder: null
     sort: 0
     ownership:

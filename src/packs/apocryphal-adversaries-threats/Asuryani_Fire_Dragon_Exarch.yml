@@ -619,7 +619,32 @@ items:
       requirements: ""
       description: <p>When making a melee attack against an enemy with the SLAANESH keyword, this Threat may re-roll any failures. However, the DN of all Resolve tests within 6m of a SLAANESH enemy is increased by +1. See page 7.</p>
       display: true
-    effects: []
+    effects:
+      - _id: vnrOcZMFhhHtmfRQ
+        name: Ancient Doom
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ancient Doom
+              trigger: rollTest
+              script: "[Script.AncientDoom0000m]"
+              options: {}
+            - label: Within 6m of a SLAANESH Enemy
+              trigger: dialog
+              script: "[Script.AncientDoom0001m]"
+              options:
+                hideScript: "[Script.AncientDoom0001h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AncientDoom
+        _key: "!actors.items.effects!QplpDNIWuXrdQi91.rTvXdnA89DNloIDX.vnrOcZMFhhHtmfRQ"
     folder: null
     sort: 0
     ownership:
@@ -636,7 +661,27 @@ items:
       requirements: ""
       description: <p>When making an attack against a Vehicle, this Threat may re-roll any ED which roll 1.</p>
       display: true
-    effects: []
+    effects:
+      - _id: EaJhOBWalDvPSguz
+        name: Assured Destruction
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Assured Destruction
+              trigger: rollTest
+              script: "[Script.AssuredDesqcb00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AssuredDestruction
+        _key: "!actors.items.effects!QplpDNIWuXrdQi91.pICysKmj1sJqXIU8.EaJhOBWalDvPSguz"
     folder: null
     sort: 0
     ownership:
@@ -670,7 +715,35 @@ items:
       requirements: ""
       description: <p>When an enemy makes a melee attack against this Threat or another Fire Dragon within 5m, the DN needed to hit is increased by +2.</p>
       display: true
-    effects: []
+    effects:
+      - _id: DVN8cU3blNQZ7ybr
+        name: Burning Heat
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "5"
+              aura:
+                transferred: true
+            filter: return !/^fire dragon/i.test(this.actor.name) || !this.actor.hasKeyword("ASURYANI") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Burning Heat
+              trigger: dialog
+              script: "[Script.BurningHeat0000m]"
+              options:
+                hideScript: "[Script.BurningHeat0000h]"
+                activateScript: "[Script.BurningHeat0000a]"
+                targeter: true
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: BurningHeat
+        _key: "!actors.items.effects!QplpDNIWuXrdQi91.fyDNnC3e5dSglQBG.DVN8cU3blNQZ7ybr"
     folder: null
     sort: 0
     ownership:
@@ -704,7 +777,27 @@ items:
       requirements: ""
       description: <p>This Threat may re-roll all rolls of 1 when it makes a ranged attack.</p>
       display: true
-    effects: []
+    effects:
+      - _id: dAlflHCAnHBeSM99
+        name: Crack Shot
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Crack Shot
+              trigger: rollTest
+              script: "[Script.CrackShot000000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: CrackShot
+        _key: "!actors.items.effects!QplpDNIWuXrdQi91.JCwHRgAOI0cV2Ahj.dAlflHCAnHBeSM99"
     folder: null
     sort: 0
     ownership:

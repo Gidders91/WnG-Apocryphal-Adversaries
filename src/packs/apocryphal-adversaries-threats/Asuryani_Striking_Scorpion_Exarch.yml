@@ -664,7 +664,32 @@ items:
       requirements: ""
       description: <p>When making a melee attack against an enemy with the SLAANESH keyword, this Threat may re-roll any failures. However, the DN of all Resolve tests within 6m of a SLAANESH enemy is increased by +1. See page 7.</p>
       display: true
-    effects: []
+    effects:
+      - _id: Hz8IPeQ9TAw5kQkY
+        name: Ancient Doom
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ancient Doom
+              trigger: rollTest
+              script: "[Script.AncientDoom0000m]"
+              options: {}
+            - label: Within 6m of a SLAANESH Enemy
+              trigger: dialog
+              script: "[Script.AncientDoom0001m]"
+              options:
+                hideScript: "[Script.AncientDoom0001h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AncientDoom
+        _key: "!actors.items.effects!pPW04jegmMMkVpes.LiHrnC5zuyp85SxB.Hz8IPeQ9TAw5kQkY"
     folder: null
     sort: 0
     ownership:
@@ -715,7 +740,27 @@ items:
       requirements: ""
       description: <p>When this Threat Charges, and at the start of each turn it is Engaged, roll 2d6. For each Icon, one enemy within 2m suffers 1d3 Mortal Wounds.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 2uF03yb6OL5RqzBK
+        name: Mortal Wounds [1d3]
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+          scriptData:
+            - label: Mortal Wounds
+              trigger: immediate
+              script: "[Script.MortalFromName00]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Mandiblasters
+        _key: "!actors.items.effects!pPW04jegmMMkVpes.vdTEpNHMPBmenYn4.2uF03yb6OL5RqzBK"
     folder: null
     sort: 0
     ownership:
@@ -829,7 +874,29 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: IyHZOjMg4NCg3Zgy
+        name: "Ruin: Shadow Strike"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Shadow Strike (1 Ruin)
+              trigger: dialog
+              script: "[Script.ShadowStrike000m]"
+              options:
+                hideScript: "[Script.ShadowStrike000h]"
+                submissionScript: "[Script.SpendRuin0000000]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ShadowStrike
+        _key: "!actors.items.effects!pPW04jegmMMkVpes.i4tfTs11D6AwrGHa.IyHZOjMg4NCg3Zgy"
     folder: null
     sort: 0
     ownership:

@@ -16,6 +16,7 @@
 //   skip        pattern the printed rule text must not contain
 //   types       item types
 //   only        actor names
+//   items       true for compendium items only, not the copies on actors
 //   skipActors  actor names
 // "set" changes the item's own data, and "mortal" gives a psychic power its Mortal Wounds.
 //
@@ -27,7 +28,8 @@
 //   { crit: bleeding, when: melee }                             a condition on a Wrath Critical
 //   { gain: mortal, when: melee, ruin: 1 }                      the ticked attack gains Mortal (1), "rending 3"
 //                                                               or, like Inflict, a condition
-// An effect with "inflicts: 1d3 + Tier" deals those Mortal Wounds to whoever it is applied to.
+// An effect with "inflicts: 1d3 + Tier" deals those Mortal Wounds to whoever it is applied to,
+// "heals" does the opposite, and "immune: [poisoned]" removes conditions as they arrive.
 // "when" hides it unless the test matches, "if" ticks it by itself, "ask: true"
 // leaves it for the GM to tick, "ruin: 1" spends Ruin, and "until: true" on the
 // effect ends it on its source's next turn. "transfer: { aura: 6, ally: NECRON }" or
@@ -64,7 +66,7 @@ for (const file of (await readdir(join(root, "src", "automation"))).filter((f) =
   }
   for (const [key, rule] of Object.entries(doc.rules ?? {})) {
     if (rules[key]) problems.push(`${file}: rule ${key} is defined twice`);
-    const single = ["scripts", "changes", "condition", "conditions", "inflicts"].some((field) => rule[field]);
+    const single = ["scripts", "changes", "condition", "conditions", "inflicts", "heals", "immune"].some((field) => rule[field]);
     rules[key] = { key, used: 0, folders: doc.folders && new RegExp(doc.folders), ...rule, effects: single ? rule : rule.effects, names: list(rule.rules).map(simple) };
   }
 }
@@ -236,6 +238,8 @@ function buildEffect(definition, item, key, index, groups) {
 
   const scripts = list(def.scripts).flatMap((s, i) => longForm(s, definition.name?.replace(/\s*\[.*\]/, "") ?? plain(item.name).replace(/^[^:]*:\s*(?=\S)/, ""), `${key}${index}${i}`));
   if (def.inflicts) scripts.push({ trigger: "immediate", label: "Mortal Wounds", script: "$MortalFromName" });
+  if (def.heals) scripts.push({ trigger: "immediate", label: "Heal", script: "$HealFromName" });
+  if (def.immune) scripts.push({ trigger: "updateDocument", label: "Condition Immunity", script: `for (let key of ${JSON.stringify(list(def.immune))}) {\n    let condition = this.actor.hasCondition(key);\n    if (!condition) continue;\n    await condition.delete();\n    this.script.notification(\`Removed \${condition.name}\`);\n}` });
   if (def.until) scripts.push({ trigger: "updateCombat", label: "Ends on the Source's Next Turn", script: "$UntilSourceTurn" });
   const scriptData = scripts.map((s, i) => {
     const at = `${index}${i}`;
@@ -260,7 +264,7 @@ function buildEffect(definition, item, key, index, groups) {
 
   const effect = {
     _id: hash(`${item._id}.${key}.${index}`),
-    name: def.name ?? (def.inflicts ? `Mortal Wounds [${def.inflicts}]` : conditions.length ? conditions.map((c) => c.name).join(" and ") : item.name),
+    name: def.name ?? (def.inflicts ? `Mortal Wounds [${def.inflicts}]` : def.heals ? `Heal [${def.heals}]` : conditions.length ? conditions.map((c) => c.name).join(" and ") : item.name),
     img: conditions.length ? `${ICONS}/${conditions[0].id}.svg` : item.img,
     type: "base",
     system: { transferData: transfer, scriptData },
@@ -288,6 +292,7 @@ function matches(rule, item, actor, folder, name, text) {
   if (rule.names.length && !rule.names.includes(name)) return false;
   if (rule.match && !new RegExp(rule.match, "i").test(plain(item.name))) return false;
   if (rule.types && !rule.types.includes(item.type)) return false;
+  if (rule.items && actor) return false;
   if (rule.only && !list(rule.only).includes(actor)) return false;
   if (rule.skipActors?.includes(actor)) return false;
   if (rule.text && !new RegExp(rule.text, "i").test(text)) return false;
