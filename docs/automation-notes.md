@@ -13,14 +13,21 @@ the README explains the format. Last updated for W&G 8.3.0 and Foundry 14.
 
 ## Open questions
 
-- **Hidden stat bonuses.** Of the 322 that the original sheets stored in `system.combat.*.bonus`, 82 are left
-  (`npm run stats` lists them). They make the sheet match the book, but nothing printed explains them, so
-  they stay until the maintainer decides. 64 follow no pattern. The other 18 are +1 Resolve:
-  - 13 DRUKHARI, from 7 stat blocks: Kabalite Warrior, Lhamaean, Wych, Reaver, Hellion, Beastmaster and Wrack.
-    Sybarite, Trueborn, Hekatrix, Bloodbrides, Acothyst and Haemoxyte reuse three of those. No Drukhari rule
-    gives Resolve, and the rest of the book prints Willpower − 1.
-  - 5 HERETIC ASTARTES whose stat blocks do not print Space Marine Implants: Daemon Prince, Helbrute, Possessed,
-    Magnus the Red and Angron.
+- **Hidden stat bonuses.** Of the 322 that the original sheets stored in `system.combat.*.bonus`, 64 are left on 57
+  Threats (`npm run stats` lists them). They make the sheet match the book. The causes below are deduced from the
+  printed numbers, and the maintainer has not decided yet:
+  - 5 have a real source that the stat block does not name. Wrack and Acothyst +2 Resilience is Gnarlskin
+    (*Apocrypha* p.96 and 454). The three C'tan Shards +4, +4 and +5 is their Necrodermis body (Necrons p.33).
+  - 22 are copied from another stat block: Pask from the Tank Commander, Vashtorr from the Daemon Prince, Zodgrod
+    from the Runtherd, Sslyth from the Kabalite Armour wearers with Toughness 3, Aun'Va from Aun'Shi, the Crisis and
+    Broadside suits from the Stealthsuits, the Plasmancer and Psychomancer from the Chronomancer, the Wurrboy from the
+    Weirdboy, and the Clawlord from the Verminkin.
+  - 11 are a Resilience without the +1: Catachan Devil, Kell, Kamir, Primaris Psyker, Clawed Fiend, Daemon Prince,
+    Traitor Enforcer, Trazyn, Ghazghkull, Nazdreg and the Warboss in Mega-Armour.
+  - 16 fit another AR than the one printed: Autarch, Yriel, the six Mandrakes, Crimson Hunter, Harker, Navis
+    Sergeant-at-Arms, Pale Seer, Angron and both Eightbound.
+  - 10 are out by 1 without a clear cause: Aquilon Tempestor, Al'rahem, Obyron, Ripper, Grotesque, Haemonculus,
+    Gretchin, Kommando Grot, Ur-Ghul and Mortarion.
   The others now come from the ability or armour that prints them, or were wrong and are removed.
 - **Aspect Armour and Ghostplate without Power Field.** Crimson Hunter, Nuadhu, Shining Spears and their Exarch,
   Scourge and Solarite wear armour that has the trait in the *Apocrypha*, but their Determination does not
@@ -126,6 +133,10 @@ number that is wrong instead, as with the Daemon Prince of Chaos:
 | Slaangor Fiendbloods | 5 / 4 | 2 / 1 |
 | Wyrdvane Psyker | 5 / 4 | 6 / 5 |
 | Zodgrod Wortsnagga | 5 / 4 | 4 / 3 |
+
+Resolve is printed equal to Willpower, and is now 1 less, for 13 DRUKHARI (Kabalite Warrior, Sybarite, Kabalite
+Trueborn, Lhamaean, Wych, Hekatrix, Hekatrix Bloodbrides, Reaver, Hellion, Beastmaster, Wrack, Acothyst, Haemoxyte)
+and for 5 HERETIC ASTARTES without Space Marine Implants (Daemon Prince, Helbrute, Possessed, Magnus, Angron).
 
 Passive Awareness was rounded down in print for Clawed Fiend (3, now 4), Mad Dok Grotsnik (2, now 3), Haruspex,
 Hive Guard, Ravener, Tyrannofex and Tyrant Guard (5, now 6).
