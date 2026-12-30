@@ -131,11 +131,13 @@ npm run pack
 | `src/automation/<faction>.yml` | One faction's rules |
 | `tools/automate.mjs` | Adds the effects to `src/packs/` and writes `scripts/library.js` |
 | `scripts/library.js` | Every script, loaded by the module. Generated, so do not edit it |
-| `scripts/TGInitialisation.js` | The *Abundance of Apocrypha* weapon traits, such as Fleshbane and Mortal |
+| `scripts/TGInitialisation.js` | Weapon traits: *Abundance of Apocrypha* ones such as Fleshbane, and Inflict, Flamer and dice Blast |
 
 - `npm run automate` replaces only the effects it made. Effects added by hand are
   left alone.
-- Every weapon with an Inflict or Flamer trait gets its condition automatically.
+- Weapon traits need no effect. `scripts/TGInitialisation.js` defines what each trait
+  does, including Inflict, Flamer and dice Blast ratings, for every weapon in the
+  world.
 - Bonuses the source calls "included" are already in the actor's bonus fields, so
   they must not be given an effect as well.
 

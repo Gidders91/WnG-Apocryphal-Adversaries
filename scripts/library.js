@@ -161,7 +161,6 @@ export default {
   "RerollOnes000000": "let ones = args.result.dice.filter(d => d.result == 1).length;\nif (ones) this.script.notification(`You may re-roll ${ones} dice that rolled 1.`);",
   "RoarOfMorkRes00m": "args.fields.difficulty += 2;",
   "RoarOfMorkSpe00m": "args.fields.difficulty += 1;",
-  "RollBlast0000000": "// Blast rating written as dice, e.g. Blast (2d3)\nlet rating = this.item.system.traits.has(\"blast\")?.rating;\nif (!rating || Number.isNumeric(rating)) return;\nlet roll = await new Roll(rating).evaluate();\nargs.result.blast = roll.total;\nif (args.testData.salvo == \"barrage\") args.result.blast += Number(this.item.system.salvo) || 0;",
   "Runtboss0000000a": "return true;",
   "RuthlessEffic00m": "let attack = args.test?.testData;\nlet shifted = attack?.shifted?.damage?.dice.length || 0;\nif (attack?.range == \"short\" && shifted && /shot(gun|pistol)/i.test(args.test.item?.name)) {\n    args.modifiers.ed.push({ label: this.effect.name, value: shifted });\n}",
   "SavageHedonis00a": "return true;",

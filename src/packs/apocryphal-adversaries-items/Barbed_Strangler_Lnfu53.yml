@@ -41,64 +41,9 @@ system:
     - name: blast
       rating: "10"
     - name: inflict
-      rating: Restrained
-    - name: inflictpinned
-      custom: true
-      display: Inflict (Pinned)
+      rating: Restrained, Pinned
   upgrades: []
-effects:
-  - _id: TDLB4alU8qIlnDUk
-    name: Restrained
-    img: systems/wrath-and-glory/assets/icons/conditions/restrained.svg
-    type: base
-    system:
-      transferData:
-        type: damage
-        documentType: Actor
-      scriptData:
-        - label: Add Condition
-          trigger: immediate
-          script: |-
-            await this.actor.addCondition("restrained");
-            return false;
-          options: {}
-    disabled: false
-    transfer: true
-    statuses: []
-    flags:
-      wng-apocryphal-adversaries:
-        automation: Inflict
-      world:
-        autoInflict:
-          id: restrained
-          value: null
-    _key: "!items.effects!Lnfu53uOtY2k9iAB.TDLB4alU8qIlnDUk"
-  - _id: 051uWkj6Q2oQIR9w
-    name: Pinned
-    img: systems/wrath-and-glory/assets/icons/conditions/pinned.svg
-    type: base
-    system:
-      transferData:
-        type: damage
-        documentType: Actor
-      scriptData:
-        - label: Add Condition
-          trigger: immediate
-          script: |-
-            await this.actor.addCondition("pinned");
-            return false;
-          options: {}
-    disabled: false
-    transfer: true
-    statuses: []
-    flags:
-      wng-apocryphal-adversaries:
-        automation: Inflict
-      world:
-        autoInflict:
-          id: pinned
-          value: null
-    _key: "!items.effects!Lnfu53uOtY2k9iAB.051uWkj6Q2oQIR9w"
+effects: []
 ownership:
   default: 0
 flags: {}

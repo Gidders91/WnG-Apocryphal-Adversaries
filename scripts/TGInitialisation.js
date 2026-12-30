@@ -986,3 +986,95 @@ args.result.text[this.effect.id] = {label: this.effect.name, description};`,
         }
     });
 })
+
+Hooks.on("setup", () => {
+
+    // Core p.209: the Condition is imposed "if it deals a Wound". X may list several, e.g. Inflict (Poisoned 5, Pinned).
+    // args.actor is the damaged actor
+    let inflict = `
+let addConditions = async (actor, rating) =>
+{
+    for (let [, name, value] of rating.matchAll(/([a-z ]*[a-z])\\s*(\\d+)?/gi))
+    {
+        await actor.addCondition(name.toLowerCase().replaceAll(" ", ""), value ? {"wrath-and-glory": {value: Number(value)}} : {});
+    }
+}`;
+    let onWound = rating => `${inflict}
+let wounds = args.modifiers.wounds.reduce((total, mod) => total + mod.value, args.wounds + args.mortal);
+if (wounds > 0) await addConditions(args.actor, ${rating});`;
+
+    // The system's own Inflict script is an empty placeholder
+    game.wng.config.traitEffects.inflict = {
+        name: "Inflict",
+        type: "base",
+        system: {
+            transferData: {
+                documentType: "Item",
+            },
+            scriptData: [
+                {
+                    script: onWound(`this.item.system.traits.has("inflict").rating`),
+                    label: "Inflict Condition",
+                    trigger: "applyDamage",
+                },
+                {
+                    // A weapon that does no damage, such as a Webber, never reaches Apply Damage. Its Condition lands on a hit
+                    script: `${inflict}
+let damage = this.item.system.damage;
+if (!args.result.isSuccess || damage.base || damage.dice || damage.ed.base || damage.ed.dice) return;
+for (let token of args.targetTokens)
+{
+    if (token.actor?.isOwner) await addConditions(token.actor, this.item.system.traits.has("inflict").rating);
+}`,
+                    label: "Inflict Condition (No Damage)",
+                    trigger: "rollWeaponTest",
+                }
+            ]
+        }
+    }
+
+    // Core p.209: a Flamer counts as Inflict (On Fire). The system's own script asks for "onFire", but the id is "onfire"
+    game.wng.config.traitEffects.flamer = {
+        name: "Flamer",
+        type: "base",
+        system: {
+            transferData: {
+                documentType: "Item",
+            },
+            scriptData: [
+                {
+                    script: onWound(`"On Fire"`),
+                    label: "On Fire",
+                    trigger: "applyDamage",
+                }
+            ]
+        }
+    }
+})
+
+Hooks.on("setup", () => {
+
+    // Rolls a Blast rating written as dice, e.g. Blast (2d6)
+    game.wng.config.traitEffects.blast = {
+        name: "Blast",
+        type: "base",
+        system: {
+            transferData: {
+                documentType: "Item",
+            },
+            scriptData: [
+                {
+                    script: `
+let rating = this.item.system.traits.has("blast").rating;
+if (Number.isNumeric(rating) || !Roll.validate(rating)) return;
+let roll = await new Roll(rating).roll();
+await roll.toMessage(this.script.getChatData({flavor: this.effect.name}));
+args.result.blast = roll.total;
+if (args.testData.salvo == "barrage") args.result.blast += Number(this.item.system.salvo) || 0;`,
+                    label: "Roll Blast",
+                    trigger: "rollWeaponTest",
+                }
+            ]
+        }
+    }
+})

@@ -146,33 +146,6 @@ function buildEffect(def, item, key, index) {
   return effect;
 }
 
-// ---------------------------------------------------------------- Weapons
-// Inflict and Flamer apply their condition, and dice Blast ratings are rolled
-
-function weaponRules(item) {
-  const traits = item.system.traits ?? [];
-  const damage = (item.system.damage?.base ?? 0) || (item.system.ed?.base ?? 0);
-  const made = [];
-  for (const trait of traits.filter((t) => /^inflict/.test(t.name))) {
-    const text = trait.rating ?? trait.display?.match(/\((.*)\)/)?.[1] ?? "";
-    if (!parseCondition(text)) problems.push(`${item.name}: Inflict "${text}" is not a condition`);
-    // A weapon that does no damage never reaches the "damage" step, so its condition is applied from the card
-    else made.push(["Inflict", { condition: text, transfer: damage ? "damage" : "target" }]);
-  }
-  const burning = made.some(([, def]) => parseCondition(def.condition).id === "onfire");
-  if (traits.some((t) => t.name === "flamer") && !burning) made.push(["Flamer", { condition: "on fire", transfer: "damage" }]);
-  if (/\dd\d/.test(traits.find((t) => t.name === "blast")?.rating ?? "")) {
-    made.push(["RollBlast", { name: "Roll Blast", transfer: "item", scripts: [{ trigger: "rollWeaponTest", label: "Roll Blast", script: "$RollBlast" }] }]);
-  }
-  return made.map(([key, def], index) => {
-    const effect = buildEffect(def, item, key, index);
-    // Tells the wngRules.js world script that this weapon already has its Inflict effect
-    const condition = key === "Inflict" && parseCondition(def.condition);
-    if (condition) effect.flags.world = { autoInflict: { id: condition.id, value: condition.value } };
-    return effect;
-  });
-}
-
 // ---------------------------------------------------------------- Apply
 
 function merge(target, source) {
@@ -198,7 +171,7 @@ function automate(item, actor, keyPrefix) {
   const kept = (item.effects ?? []).filter((e) => !e.flags?.[MODULE]?.automation);
   const text = plain(`${item.system?.description ?? ""} ${item.system?.effect ?? ""}`);
   const name = simple(item.name);
-  const made = item.type === "weapon" ? weaponRules(item) : [];
+  const made = [];
 
   for (const rule of Object.values(rules)) {
     if (!matches(rule, item, actor, name, text)) continue;
