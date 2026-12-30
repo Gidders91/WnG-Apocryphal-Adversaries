@@ -53,7 +53,7 @@ async function runOne(script, effect, item, kind) {
   const ticked = activateScript && (await runAsync(activateScript, context, args));
   const before = state();
   await runAsync(script.script, context, args);
-  await new Promise((resolve) => setTimeout(resolve)); // lets anything the script did not wait for finish
+  await new Promise((resolve) => setImmediate(resolve)); // lets anything the script did not wait for finish
   const done = changes(before, state());
   if (submissionScript) await runAsync(submissionScript, context, args);
   if (done.some((change) => /NaN|-> undefined/.test(change))) throw new Error(`bad value: ${done}`);

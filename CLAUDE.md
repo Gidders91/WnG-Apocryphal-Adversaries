@@ -68,5 +68,7 @@ After changing a rule or a source, in this order:
 
 - Use a test world, never the campaign world.
 - Close the world before `npm run pack` or `npm test`. Foundry locks the packs while a world is open.
+- Foundry changes files in `packs/` when it opens them. Never commit those. Before a pull, close Foundry and
+  run `git restore packs` and `git clean -fd packs`.
 - A Threat already in a world keeps its old data. Import it again after repacking.
 - Switch off the older tg-aoa modules. They can overwrite this module's weapon traits.

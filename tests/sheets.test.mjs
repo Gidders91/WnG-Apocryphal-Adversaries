@@ -49,3 +49,9 @@ test("Determination that is not simply Toughness comes from a visible effect", (
     assert.equal(threat(name).system.combat.determination.bonus, 0, name);
   }
 });
+
+test("Resolve, Conviction and Passive Awareness are not above the printed value", () => {
+  const { resolve, conviction } = calculate(threat("Zealot Veteran"));
+  assert.deepEqual({ resolve, conviction }, { resolve: 3, conviction: 4 });
+  for (const name of ["Darkstrider", "Longstrike"]) assert.equal(calculate(threat(name)).passiveAwareness, 4, name);
+});

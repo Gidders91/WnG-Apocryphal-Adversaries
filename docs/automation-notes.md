@@ -13,10 +13,10 @@ the README explains the format. Last updated for W&G 8.3.0 and Foundry 14.
 
 ## Open questions
 
-- **Hidden stat bonuses.** The original sheets store 322 bonuses on 231 Threats in `system.combat.*.bonus`
-  (`npm run stats` lists them). 318 make the sheet match the book, and a rule on the sheet explains 64.
-  Four make it wrong, each 1 too high: Zealot Veteran Resolve and Conviction, Darkstrider and Longstrike
-  Passive Awareness. Nothing is changed until the maintainer decides.
+- **Hidden stat bonuses.** The original sheets store 318 bonuses on 229 Threats in `system.combat.*.bonus`
+  (`npm run stats` lists them). All of them make the sheet match the book, and a rule on the sheet explains
+  64. They stay as they are until the maintainer decides. Four more made the sheet 1 too high and are
+  removed: Zealot Veteran Resolve and Conviction, Darkstrider and Longstrike Passive Awareness.
 - **Pull request to flippelt.** After live testing, and only when the maintainer says so.
 
 ## Sources
