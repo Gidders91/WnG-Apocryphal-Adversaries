@@ -50,8 +50,8 @@ the README explains the format. Last updated for W&G 8.3.0 and Foundry 14.
 - Ded Killy is read as 2 off the Multi-Attack penalty, plus 1 for each ranged weapon or Dread Klaw.
 - A Red Skull Kommando whose `[CLAN]` is not filled in counts as a Blood Axe.
 - The PDF prints how many Determination dice a Threat rolls, but seldom why. The difference from Toughness is
-  an option named after the rule beside the dice (Extensive Bionics, Lightning Reflexes), or "Printed Dice"
-  where no rule is named. Fated Survival is read as using Willpower.
+  an option named after the rule beside the dice (Extensive Bionics, Lightning Reflexes) or its other source.
+  Fated Survival is read as using Willpower.
 - The Dark Apostle prints two Resiliences: 13 (Power Armour) and 12 (Sigil of Corruption, *4 AR). He wears both.
   The higher AR counts, and the traits of both apply (Core Rulebook p.231), so AP is ignored at 13.
 - Stat blocks with a force field on top of other armour work the same way (Creed, Autarch, Necron Overlord and 12
