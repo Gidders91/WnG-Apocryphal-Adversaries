@@ -323,7 +323,7 @@ function printedDamage(item, name, text) {
   const printed = item.type === "psychicPower" ? plainText.match(new RegExp(`suffers? (?:a hit (?:of|dealing) )?${profile}`, "i"))
     : item.type === "ability" && /^annihilation|explosion|artillery/i.test(`${item.name} ${text}`) && plainText.match(new RegExp(profile, "i"));
   if (!printed || item.system.damage?.base) return;
-  merge(item.system, { damage: { enabled: true, base: Number(printed[1]), ed: { base: Number(printed[2]) }, ap: { base: -Number(printed[3] ?? 0) } } });
+  merge(item.system, { damage: { enabled: true, base: Number(printed[1]), ed: { base: Number(printed[2]) }, ap: { base: 0 - Number(printed[3] ?? 0) } } });
   const traits = (item.system.traits ??= []);
   for (const [, trait, rating] of plainText.matchAll(/\b(Mortal|Blast|Inflict) \(([^()]+)\)/gi)) {
     if (traits.some((t) => t.name === trait.toLowerCase())) continue;

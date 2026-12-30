@@ -1,0 +1,73 @@
+// Compares each Threat's statistics with what W&G calculates from its attributes and armour.
+//
+//   npm run stats
+//
+// Lists the bonuses hidden in the actor data, and the Threats whose calculated Determination
+// is not the number of dice their own text prints.
+import { realpathSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { threats } from "../tests/packs.mjs";
+
+export const STATISTICS = { defence: "Defence", resilience: "Resilience", determination: "Determination", resolve: "Resolve", conviction: "Conviction", passiveAwareness: "Passive Awareness" };
+const SIZES = { small: 1, tiny: 2 };
+const total = (part) => (part?.base ?? 0) + (part?.rating ?? 0) + (part?.bonus ?? 0);
+
+// As in the system's CombatModel, with the visible effects that change a statistic
+export function calculate(threat, { hidden = true, effects = true } = {}) {
+  const { attributes, skills, combat } = threat.system;
+  const attribute = Object.fromEntries(Object.entries(attributes).map(([key, part]) => [key, total(part)]));
+  const bonus = (key) => (hidden ? (combat[key]?.bonus ?? 0) : 0) + (added[`system.combat.${key}.bonus`] ?? 0);
+
+  const active = effects ? threat.items.flatMap((i) => i.effects ?? []).filter((e) => !e.disabled && e.system.transferData.type === "document") : [];
+  const added = {};
+  let from = combat.determination?.attribute || "toughness";
+  for (const change of active.flatMap((e) => e.system.changes ?? [])) {
+    if (change.key === "system.combat.determination.attribute") from = change.value;
+    else if (change.type === "add") added[change.key] = (added[change.key] ?? 0) + Number(change.value);
+  }
+
+  const armour = threat.items.filter((i) => i.type === "armour" && i.system.equipped);
+  const isShield = (i) => i.system.traits?.some((t) => t.name === "shield");
+  const shields = armour.filter(isShield).reduce((sum, i) => sum + i.system.rating, 0);
+  const rating = Math.max(0, ...armour.filter((i) => !isShield(i)).map((i) => i.system.rating)) + shields;
+
+  const result = {
+    defence: Math.max(attribute.initiative - 1 + bonus("defence") + shields, 1) + (SIZES[combat.size] ?? 0),
+    resilience: Math.max(attribute.toughness + 1 + bonus("resilience") + rating, 1),
+    determination: Math.max(attribute[from] + bonus("determination"), 1),
+    resolve: Math.max(attribute.willpower - 1, 1) + bonus("resolve"),
+    conviction: Math.max(attribute.willpower + bonus("conviction"), 1),
+    passiveAwareness: Math.max(Math.ceil((attribute.intellect + total(skills.awareness)) / 2) + bonus("passiveAwareness"), 1),
+  };
+  if (active.some((e) => e.name === "Armour of Vaul [Resolve]")) result.determination = result.resolve;
+  return result;
+}
+
+export const printedDetermination = (threat) =>
+  Number(threat.items.find((i) => /^determination/i.test(i.name))?.system.description.match(/roll (\d+)d6/i)?.[1]) || null;
+
+if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const row = (...cells) => console.log(cells.map((cell, i) => String(cell).padEnd([44, 20, 9, 8, 8][i])).join("").trimEnd());
+  const people = threats.filter((t) => t.type === "threat");
+  let count = 0;
+
+  console.log("HIDDEN BONUSES\n");
+  row("Threat", "Statistic", "Formula", "Hidden", "Sheet");
+  for (const threat of people) {
+    const formula = calculate(threat, { hidden: false, effects: false });
+    const sheet = calculate(threat, { effects: false });
+    for (const [key, name] of Object.entries(STATISTICS)) {
+      const bonus = threat.system.combat[key]?.bonus;
+      if (!bonus) continue;
+      row(threat.name, name, formula[key], bonus > 0 ? `+${bonus}` : bonus, sheet[key]);
+      count++;
+    }
+  }
+  console.log(`\n${count} hidden bonuses\n\nDETERMINATION THAT DOES NOT MATCH THE PRINTED DICE\n`);
+  row("Threat", "", "Sheet", "Printed");
+  for (const threat of people) {
+    const printed = printedDetermination(threat);
+    const { determination } = calculate(threat);
+    if (printed && printed !== determination) row(threat.name, "", determination, printed);
+  }
+}

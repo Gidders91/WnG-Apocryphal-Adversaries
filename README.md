@@ -123,13 +123,20 @@ they get. After changing it, or adding a threat, run:
 npm run automate
 npm run validate
 npm run pack
+npm test
 ```
+
+`npm test` runs every script against a stand-in for Foundry, checks a number of
+rules, and checks that `packs/` matches the sources. It needs nothing beyond
+`npm install`. Close the world first, because Foundry locks the packs.
 
 | File | Holds |
 | --- | --- |
 | `src/automation/shared.yml` | Scripts and rules used by every faction |
 | `src/automation/<faction>.yml` | One faction's rules |
 | `tools/automate.mjs` | Adds the effects to `src/packs/` and writes `scripts/library.js` |
+| `tests/` | The stand-in for Foundry, and the tests |
+| `docs/automation-notes.md` | Judgement calls, open questions, and faults in the system |
 | `scripts/library.js` | Every script, loaded by the module. Generated, so do not edit it |
 | `scripts/TGInitialisation.js` | Weapon traits: *Abundance of Apocrypha* ones such as Fleshbane, faction ones such as Gauss and Markerlight, and Inflict, Flamer and dice Blast |
 

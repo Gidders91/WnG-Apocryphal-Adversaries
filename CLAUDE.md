@@ -1,0 +1,72 @@
+# An Abundance of Apocryphal Adversaries, automated fork
+
+A Foundry VTT 14 module for the Wrath & Glory system: 594 Threats and 618 items from Nathan
+Dowdell's fan bestiary. This fork (Gidders91) adds scripts for their rules.
+Upstream is flippelt/WnG-Apocryphal-Adversaries.
+
+Read `docs/automation-notes.md` before changing a rule: it holds the judgement calls, printed
+numbers that do not add up, faults in the system, and open questions.
+
+## Ask first
+
+- Work on `automation-phase-1`. Leave `main` alone.
+- No pull request to flippelt, release, version bump or manifest URL change unless the maintainer says so.
+- If the book is unclear or a ruling is missing, ask. Do not change content on a guess.
+
+## Commands
+
+After changing a rule or a source, in this order:
+
+    npm run automate   # attaches the rules in src/automation to the sources, writes scripts/library.js
+    npm run validate   # YAML, ids and keys
+    npm run pack       # builds the packs Foundry loads
+    npm test           # runs every script against a stand-in for Foundry, and checks the rulings
+
+- `npm run report` writes what every script did to `tests/report.txt`. Compare it before and after a change.
+- `npm run stats` lists hidden stat bonuses, and Determination that does not match the printed dice.
+- The tests do not replace Foundry. When play shows a fault, add a test for it first, then fix it.
+
+## Where things are
+
+- `src/packs/`: the YAML sources. Edit these, never `packs/`.
+- `src/automation/`: every rule. `shared.yml` for all factions, then one file per faction. The short
+  forms are listed at the top of `tools/automate.mjs`.
+- `scripts/library.js`: generated. Do not edit it.
+- `scripts/TGInitialisation.js`: weapon traits. A weapon only needs the trait, never its own script.
+- Keep all automation in this one module.
+
+## Rulings
+
+- **Print wins.** Sheets show what the PDF prints. Report a number that does not add up, do not fix it quietly.
+- **No hidden bonuses.** Never store a bonus to make Defence, Resilience, Determination, Resolve or
+  Conviction match. If a rule explains the difference, use an effect named after that rule.
+- **Melee damage.** A stat block prints the total, a weapon profile prints (S) + X. Weapons on Threats
+  store X, so that the sheet shows the total. If Strength does not apply, set `damage.attribute: ""`
+  and say so in the description.
+- **Tokens.** Scale is always 1. Size shows in width, height and depth: Large 2, Huge 3, Gargantuan 4, others 1.
+- **Marked.** The +2 dice are ticked for T'au attackers only.
+- **Repression Baton.** Damage 3, as printed.
+- **Regimental Doctrines.** Talents, linked to the regiment keywords. The printed Threats do not have them.
+- **Text.** Copy the PDF's wording. Add no italics or other formatting that it does not have.
+- **Icons for new items.** In `modules/wng-core/assets/`: `icons/abilities/chaos.webp`, `aeldari.webp` or
+  `orks.webp`; `icons/weapons/ranged-weapon.webp` or `melee-weapon.webp`; keywords use `factions/`.
+
+## Writing scripts
+
+- Short and readable. Follow the style of the system's own scripts.
+- Read the system before using a field, trigger or function. The installed copy is the one that counts:
+  `Data/systems/wrath-and-glory` and `Data/modules/warhammer-lib`. The source is at
+  moo-man/WrathAndGlory-FoundryVTT and moo-man/WarhammerLibrary-FVTT.
+- No `await` in dialog or data preparation scripts.
+- `this.actor` and `args.actor` differ in a `targeter` script: `this.actor` is the target.
+- Tier is `game.settings.get("wrath-and-glory", "tier")`. The dialog's own `args.tier` fails against vehicles.
+- Ruin is `game.wng.RuinGloryCounter.changeCounter(1, "ruin")`. `game.counter.change` throws.
+- `applyHealing` needs a second argument.
+- `actor.hasKeyword` is not ready in `prepareBaseData`. Use `prePrepareDerivedData`.
+
+## Testing in Foundry
+
+- Use a test world, never the campaign world.
+- Close the world before `npm run pack` or `npm test`. Foundry locks the packs while a world is open.
+- A Threat already in a world keeps its old data. Import it again after repacking.
+- Switch off the older tg-aoa modules. They can overwrite this module's weapon traits.
