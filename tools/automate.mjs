@@ -266,6 +266,8 @@ function buildEffect(definition, item, key, index, groups) {
   if (oneOff && transfer.type === "area") transfer.area.duration = "instantaneous";
   if (oneOff && transfer.type === "aura") problems.push(`${key}: an aura needs a script other than "immediate", or it repeats`);
   if (def.avoid) transfer.avoidTest = def.avoid;
+  // Clicking a talent or ability shows its effects on a chat card. Gear has no card, so it gets a button on the sheet
+  if (item.type === "gear" && ["target", "area"].includes(transfer.type)) transfer.testIndependent = true;
 
   const effect = {
     _id: hash(`${item._id}.${key}.${index}`),

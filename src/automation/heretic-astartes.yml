@@ -42,6 +42,18 @@ scripts:
     if (args.result.isWrathComplication) await this.actor.applyDamage(0, { mortal: 1 });
     $SufferShock
 
+  DarkPactPrice: |
+    if (this.actor.uuid == this.effect.sourceActor?.uuid) {
+        $SpendRuin
+        let price = await new Roll("1d6").evaluate();
+        await price.toMessage(this.script.getChatData({ flavor: `${this.effect.name}: the price on a 1` }));
+        if (price.total == 1) {
+            let mortal = (await new Roll("1d3").evaluate()).total + game.settings.get("wrath-and-glory", "tier");
+            await this.actor.applyDamage(0, { mortal }, { allowDetermination: false });
+            this.script.message(`The Gods exact ${mortal} Mortal Wounds from <strong>${this.actor.name}</strong>`);
+        }
+    }
+
 rules:
   # ---- Common rules
   LordsOfChaos:
@@ -152,6 +164,66 @@ rules:
     # Attack options that spend Ruin
     rules: [Red Butcher]
     scripts: [{ gain: mortal, when: melee, ruin: 1 }]
+
+  # ---- Dark Pacts, on every Champion. Apply the chosen boon: the Threat that swears the Pact pays the Ruin and rolls
+  # for the price, while Legionaries who share in it (Command the Damned, Exalted Pact) get the boon alone
+  DarkPacts:
+    rules: [Champion]
+    text: see Dark Pacts
+    effects:
+      - name: "Dark Pact: Blood for the Blood God"
+        transfer: &pact { target: true, ally: HERETIC ASTARTES }
+        scripts:
+          - { trigger: immediate, label: The Price, script: $DarkPactPrice }
+          - { trigger: dialog, label: "Dark Pact (KHORNE)", script: $TierDice, hide: 'return !args.weapon?.isMelee || !args.actor.hasKeyword("KHORNE");', activate: return true; }
+          - { trigger: endTurn, label: Until the End of the Turn, script: this.effect.delete(); }
+      - name: "Dark Pact: Graceful Killer"
+        transfer: *pact
+        scripts:
+          - { trigger: immediate, label: The Price, script: $DarkPactPrice }
+          - trigger: prepareOwnedItemBaseData
+            label: Rending (2)
+            script: |
+              if (args.item.type != "weapon" || !args.item.system.isMelee) return;
+              let traits = args.item.system.traits;
+              let rending = traits.has("rending");
+              if (!rending) traits.list.push({ name: "rending", rating: "2" });
+              else if (Number(rending.rating) < 2) rending.rating = "2";
+          - trigger: preComputeDamage
+            label: Extra Damage (SLAANESH)
+            script: |
+              if (!args.test?.weapon?.isMelee || !this.actor.hasKeyword("SLAANESH")) return;
+              $DoubleShiftedED
+          - { trigger: endTurn, label: Until the End of the Turn, script: this.effect.delete(); }
+      - name: "Dark Pact: Implacable"
+        transfer: *pact
+        immune: [hindered, vulnerable]
+        scripts:
+          - trigger: immediate
+            label: The Price
+            script: |
+              $DarkPactPrice
+              if (!this.actor.hasKeyword("NURGLE")) return;
+              let healed = Math.min((await new Roll("1d3").evaluate()).total + game.settings.get("wrath-and-glory", "tier"), this.actor.system.combat.wounds.value);
+              if (healed) await this.actor.applyHealing({ wounds: healed }, { messageData: this.script.getChatData() });
+          - { trigger: dialog, label: Ignore Wounded Penalty, script: $IgnoreWounded, hide: $NotWounded, activate: $IsWounded }
+          - trigger: endTurn
+            label: Until the End of the Next Turn
+            script: |
+              if (this.effect.getFlag("world", "turnEnded")) return this.effect.delete();
+              await this.effect.setFlag("world", "turnEnded", true);
+      - name: "Dark Pact: Protected by Fate"
+        transfer: *pact
+        until: true
+        scripts:
+          - { trigger: immediate, label: The Price, script: $DarkPactPrice }
+          - { label: Protected by Fate, add: { dn: 1 }, when: ranged, targeter: true }
+          - trigger: targeted
+            label: Complication (TZEENTCH)
+            script: |
+              // Any failure on the attacker's Wrath Die is a Complication
+              if (!args.test.weapon?.isRanged || !this.actor.hasKeyword("TZEENTCH")) return;
+              if (args.test.result.dice.some(d => d.isWrath && d.result <= 3)) this.script.message(`<strong>${this.effect.name}</strong>: the attack against ${this.actor.name} suffers a Complication`);
 
   # ---- Marks of Chaos
   MarkOfKhorne:

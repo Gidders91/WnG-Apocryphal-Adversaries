@@ -663,7 +663,142 @@ items:
       requirements: ""
       description: <p>This Threat may use Ruin Actions and has 7 Personal Ruin. Also see Dark Pacts.</p>
       display: true
-    effects: []
+    effects:
+      - _id: vjteN6j8rYPsqV68
+        name: "Dark Pact: Blood for the Blood God"
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("HERETIC ASTARTES") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: The Price
+              trigger: immediate
+              script: "[Script.DarkPactPrice000]"
+              options: {}
+            - label: Dark Pact (KHORNE)
+              trigger: dialog
+              script: "[Script.TierDice00000000]"
+              options:
+                hideScript: "[Script.DarkPacts000001h]"
+                activateScript: "[Script.DarkPacts000001a]"
+            - label: Until the End of the Turn
+              trigger: endTurn
+              script: "[Script.DarkPacts000002m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DarkPacts
+        _key: "!actors.items.effects!bj4EWd7k5nCVUPWA.jyRvmXGpZXCPjlTz.vjteN6j8rYPsqV68"
+      - _id: dPSyZ39ozc2eqlt8
+        name: "Dark Pact: Graceful Killer"
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("HERETIC ASTARTES") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: The Price
+              trigger: immediate
+              script: "[Script.DarkPactPrice000]"
+              options: {}
+            - label: Rending (2)
+              trigger: prepareOwnedItemBaseData
+              script: "[Script.DarkPacts000011m]"
+              options: {}
+            - label: Extra Damage (SLAANESH)
+              trigger: preComputeDamage
+              script: "[Script.DarkPacts000012m]"
+              options: {}
+            - label: Until the End of the Turn
+              trigger: endTurn
+              script: "[Script.DarkPacts000013m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DarkPacts
+        _key: "!actors.items.effects!bj4EWd7k5nCVUPWA.jyRvmXGpZXCPjlTz.dPSyZ39ozc2eqlt8"
+      - _id: 5JmGYUuVhT5g1dDC
+        name: "Dark Pact: Implacable"
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("HERETIC ASTARTES") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: The Price
+              trigger: immediate
+              script: "[Script.DarkPacts000020m]"
+              options: {}
+            - label: Ignore Wounded Penalty
+              trigger: dialog
+              script: "[Script.IgnoreWounded000]"
+              options:
+                hideScript: "[Script.NotWounded000000]"
+                activateScript: "[Script.IsWounded0000000]"
+            - label: Until the End of the Next Turn
+              trigger: endTurn
+              script: "[Script.DarkPacts000022m]"
+              options: {}
+            - label: Condition Immunity
+              trigger: updateDocument
+              script: "[Script.DarkPacts000023m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DarkPacts
+        _key: "!actors.items.effects!bj4EWd7k5nCVUPWA.jyRvmXGpZXCPjlTz.5JmGYUuVhT5g1dDC"
+      - _id: ekkf4xmd1QcyVC6J
+        name: "Dark Pact: Protected by Fate"
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("HERETIC ASTARTES") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: The Price
+              trigger: immediate
+              script: "[Script.DarkPactPrice000]"
+              options: {}
+            - label: Protected by Fate
+              trigger: dialog
+              script: "[Script.DarkPacts000031m]"
+              options:
+                hideScript: "[Script.DarkPacts000031h]"
+                activateScript: "[Script.DarkPacts000031a]"
+                targeter: true
+            - label: Complication (TZEENTCH)
+              trigger: targeted
+              script: "[Script.DarkPacts000032m]"
+              options: {}
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DarkPacts
+        _key: "!actors.items.effects!bj4EWd7k5nCVUPWA.jyRvmXGpZXCPjlTz.ekkf4xmd1QcyVC6J"
     folder: null
     sort: 0
     ownership:
