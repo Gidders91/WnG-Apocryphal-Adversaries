@@ -137,6 +137,7 @@ rules, and checks that `packs/` matches the sources. It needs nothing beyond
 | `tools/automate.mjs` | Adds the effects to `src/packs/` and writes `scripts/library.js` |
 | `tests/` | The stand-in for Foundry, and the tests |
 | `docs/automation-notes.md` | Judgement calls, open questions, and faults in the system |
+| `docs/live-testing.md` | The plan for testing in Foundry, and its results. `tests/live.js` does the first round |
 | `src/automation/wargear.yml` | Rules that the books print on a single weapon or suit of armour |
 | `scripts/library.js` | Every script, loaded by the module. Generated, so do not edit it |
 | `scripts/TGInitialisation.js` | Weapon traits: *Abundance of Apocrypha* ones such as Fleshbane, faction ones such as Gauss and Markerlight, and Inflict, Flamer and dice Blast |

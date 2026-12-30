@@ -1,8 +1,10 @@
 // Runs every script in the packs in the stand-in world, and says what each one did.
 //
 //   npm run report     writes tests/report.txt. Compare it before and after a change
+//                      Also writes tests/expected.json, which tests/live.js compares with Foundry
 import { realpathSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { calculate } from "../tools/stats.mjs";
 import { MODULE, items, runAsync, threats } from "./packs.mjs";
 import { clearLog, createArgs, createContext, createTraits, createWorld, installFoundry, log } from "./world.mjs";
 
@@ -86,6 +88,12 @@ export async function runScripts() {
 if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const { report, errors } = await runScripts();
   writeFileSync(new URL("report.txt", import.meta.url), report.join("\n"));
+  const count = (pack) => pack.filter((entry) => !entry._key.startsWith("!folders")).length;
+  const expected = {
+    packs: { "apocryphal-adversaries-threats": count(threats), "apocryphal-adversaries-items": count(items) },
+    threats: Object.fromEntries(threats.filter((t) => t.type === "threat").map((t) => [t._id, calculate(t)])),
+  };
+  writeFileSync(new URL("expected.json", import.meta.url), JSON.stringify(expected));
   console.log(`${report.length} scripts run, ${errors.length} errors. See tests/report.txt`);
   for (const error of errors) console.error(`  - ${error}`);
 }

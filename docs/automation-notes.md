@@ -9,7 +9,7 @@ the README explains the format. Last updated for W&G 8.3.0 and Foundry 14.
 - About 430 distinct rules stay as text. Most are movement, extra attacks or turns, summoning, Ruin refunds,
   lists of known powers, or options for the GM.
 - The first live test (30 December 2026) confirmed that On Fire and Marked apply. The faults it found are
-  fixed, but those fixes and the Regimental Doctrines have not been tested in Foundry yet.
+  fixed, but nothing since then has been tested in Foundry. The plan is in `live-testing.md`.
 
 ## Open questions
 

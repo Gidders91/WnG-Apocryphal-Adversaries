@@ -1,0 +1,91 @@
+# Live testing
+
+The plan for testing this module in Foundry, and the record of what was found. `npm test` only runs the scripts
+against a stand-in. Foundry decides.
+
+**Confirmed in play so far:** On Fire and Marked apply. Nothing else has been tested live, including the fixes from that
+first session.
+
+## Set up
+
+1. Pull `automation-phase-1` with Foundry closed: `git restore packs`, `git clean -fd packs`, `git pull`.
+2. `npm install`, `npm test`, `npm run report`. The last one writes `tests/expected.json` for round 1.
+3. Open a **test world**, never the campaign world. Check `game.world.id` before changing anything.
+4. Switch on `wng-core`, `wng-apocrypha`, `wng-xenos`, `wng-cos` and this module. Switch off the older
+   `tg-aoa-*` modules, and everything that changes rolls, effects or tokens.
+5. Make a scene with a player character's token (an Agent, average size) and a vehicle's token.
+
+Import a Threat from the console, so that it is always the current version:
+
+```js
+let pack = game.packs.get("wng-apocryphal-adversaries.apocryphal-adversaries-threats");
+let actor = await game.actors.importFromCompendium(pack, pack.index.getName("Slugga Boy")._id);
+```
+
+## Round 1: every Threat, automatically
+
+`tests/live.js` loads all Threats and items, compares the statistics with the ones `npm test` uses, and prepares every
+weapon, power, Determination, Fear and Corruption test, with each option ticked in turn. It rolls and saves nothing.
+Target the player character's token, then run in the browser console:
+
+```js
+await (await import("/modules/wng-apocryphal-adversaries/tests/live.js")).default()
+```
+
+It returns the list of problems. Run it again with the vehicle targeted. Pass part of a name to check fewer Threats:
+`.default("Slugga")`. It was tried against the source of the system's dialogs (W&G 8.3.0), but not in Foundry yet. If it
+reports the same problem hundreds of times, doubt the check first.
+
+## Rounds 2 to 7: by hand
+
+One Threat stands for each mechanism. If it works there, it should work for all that use it. "T" is the game's Tier.
+
+| # | Threat | Do | Expect | Result |
+| --- | --- | --- | --- | --- |
+| **2** | **Sheets and tokens** | | | |
+| 2.1 | Slugga Boy | Open the sheet | Choppa: 8 damage, +3 ED, AP -1 | |
+| 2.2 | Slugga Boy, Squigosaur, Warbike ov da Aporkalypse | Drop on the scene | 1, 2 and 3 squares wide, scale 1 | |
+| 2.3 | Autarch | Unequip the Force Shield | Defence 8 becomes 5, Resilience 12 becomes 9 | |
+| **3** | **Options in the dialog** | | | |
+| 3.1 | Legionary | Roll Resolve, Fear | Space Marine Implants ticked, 4 dice. The sheet shows Resolve 3 | |
+| 3.2 | Neurothrope | Roll Determination | Warp Field ticked, 12 dice. The sheet shows 6 | |
+| 3.3 | Blightlord Terminator | Roll Determination | Cataphractii Field Generator ticked, 9 dice. The sheet shows 7 | |
+| 3.4 | Slugga Boy | Slugga at Short range | Dakka! Dakka! Dakka! ticked, 6 dice | |
+| 3.5 | Loota Boy | Deffgun, Full Auto, Medium range | A message "Salvo 1d3", and that many more dice | |
+| 3.6 | Vindicare Assassin | Exitus Longrifle with Hellfire ticked | The attack has Fleshbane and Mortal (1d3) | |
+| **4** | **Damage** | | | |
+| 4.1 | Plague Marine | Hit with the Plague Knife | Poisoned with its number (3), and Plague Weapons. 1d3 Mortal Wounds when the target's turn starts | |
+| 4.2 | Plague Marine | GM Ruin 5. Damage an enemy at 3m, then at 10m | Resilience -1 at 3m only. No "getActiveTokens" error at either | |
+| 4.3 | Archon | Damage him, and let some of it through Determination (9 dice) | The Shadow Field comes off, Resilience 12 becomes 8, the next Determination has 3 dice | |
+| 4.4 | Dark Apostle | Hit him with an AP -3 weapon | Resilience 13. AP is ignored, because the Sigil is invulnerable | |
+| **5** | **Effects on others** | | | |
+| 5.1 | Legionary Aspiring Champion | Target a Legionary, use "Swear a Dark Pact" | Four boons to choose from. Both get it, until the end of the turn | |
+| 5.2 | Castellan | Click the icon of Voice of Command, give Take Aim! to Cadian Shock Troops | They have the effect until the Castellan's next turn | |
+| 5.3 | Pathfinder Shas'la | Hit with the Markerlight, then open the attack dialog of a Legionary and of a Breacher Shas'la | Marked: +2 dice, offered to the Legionary, ticked for the Breacher. His attack uses it up | |
+| 5.4 | Archon with Ancient Evil (items compendium) | In combat, start an enemy's turn beside him | A DN 3 Fear test for the enemy | |
+| 5.5 | Veteran Guardsman | Add the CADIAN keyword, then remove it | Asks to add Born Soldiers. The talent goes with the keyword | |
+| 5.6 | Burna Boy as a Mob of 5 | Roll until a Complication | On Fire | |
+| 5.7 | Mandrake | Darken the scene, move him into a light and out | Resilience 7 in the light, 7 + T in the dark | |
+| **6** | **Psychic powers** | | | |
+| 6.1 | Any PSYKER with Doombolt (items compendium) | Activate it, spend Potency on the chat card | +1 ED on the damage for each | |
+| **7** | **Vehicles** | | | |
+| 7.1 | Hornet with a Farseer as pilot | Fire the Hornet Pulse Laser, add the Crystal Targeting Matrix, fire again | 3 dice more | |
+| 7.2 | Hornet | Add Star Engines, switch the effect on | Turbo-Boost (6) becomes (8) | |
+| 7.3 | Warbike ov da Aporkalypse with Wazdakka as pilot | Dakkakannons, Full Auto | A message "Salvo 3d3", and that many more dice | |
+
+## When something fails
+
+1. Write down the Threat, what was done, what was expected, and the console's error. Finish the round first, then
+   report all of its faults together.
+2. Find the cause: this module's script, the system, another module, or the stand-in. Read the installed system, not memory.
+3. Add a test that fails for the same reason, then fix the rule in `src/automation/`.
+4. `npm run automate`. If it says "0 sources changed", only a script's text changed: reload the page and try again.
+   Threats already in the world use the new script as well.
+5. If sources changed, close the world, run `npm run validate` and `npm run pack`, open it, and import the Threat again.
+6. Before a commit: close the world and run all four commands of `CLAUDE.md`. Commit no files that Foundry changed in `packs/`.
+
+If the same mechanism is used by other Threats, check the stand-in too: a fault that `npm test` missed means that
+`tests/world.mjs` differs from Foundry there.
+
+Faults of W&G 8.3.0 itself are listed at the end of `automation-notes.md`. Do not chase those: Determination paid with
+global Ruin gives an error, and Mortal Wounds outside an attack do nothing to a Mob.

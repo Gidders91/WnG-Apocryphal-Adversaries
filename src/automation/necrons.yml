@@ -112,7 +112,7 @@ rules:
         script: $IgnoreCover
   MultiThreatEliminator:
     rules: [Multi-Threat Eliminator]
-    scripts: [{ add: { dn: "-Math.min(6, (args.context.multi - 1) * 2)" }, when: ranged, if: args.context.multi > 1 }]
+    scripts: [{ trigger: dialog, label: Multi-Threat Eliminator, script: "args.fields.difficulty -= Math.min(6, (args.context.multi - 1) * 2);", hide: "return !args.weapon?.isRanged || !(args.context.multi > 1);", activate: return true; }]
   TwinAtomiserBeams:
     rules: [Twin Atomiser Beams]
     scripts: [{ add: { dn: -2 }, when: ranged, if: args.context.multi > 1 }]

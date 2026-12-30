@@ -22,7 +22,8 @@ After changing a rule or a source, in this order:
     npm run pack       # builds the packs Foundry loads
     npm test           # runs every script against a stand-in for Foundry, and checks the rulings
 
-- `npm run report` writes what every script did to `tests/report.txt`. Compare it before and after a change.
+- `npm run report` writes what every script did to `tests/report.txt`. Compare it before and after a change. It also
+  writes `tests/expected.json`, which `tests/live.js` compares with Foundry.
 - `npm run stats` lists hidden stat bonuses (there should be none), and Determination that does not match the
   printed dice.
 - The tests do not replace Foundry. When play shows a fault, add a test for it first, then fix it.
@@ -98,6 +99,10 @@ After changing a rule or a source, in this order:
 
 ## Testing in Foundry
 
+- `docs/live-testing.md` is the plan and the record: what to test, what to expect, and what to do when it fails. Fill in
+  its Result column.
+- One fault at a time wastes the maintainer's time. Finish a round, then report everything it found, once.
+- `npm run automate` that says "0 sources changed" needs no pack and no import: reload the page.
 - Use a test world, never the campaign world.
 - Close the world before `npm run pack` or `npm test`. Foundry locks the packs while a world is open.
 - Foundry changes files in `packs/` when it opens them. Never commit those. Before a pull, close Foundry and

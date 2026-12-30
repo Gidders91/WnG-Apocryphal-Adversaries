@@ -418,3 +418,10 @@ test("Mandrakes gain Resilience only while in an area of shadow", () => {
   assert.ok(effect && !more.length);
   assert.match(effect.name, /Shadow/);
 });
+
+test("Multi-Threat Eliminator is only offered for a Multi-Attack", () => {
+  const { hideScript } = script(item("Multi-Threat Eliminator", "Hexmark Destroyer")).options;
+  for (const [multi, hidden] of [[undefined, true], [1, true], [3, false]]) {
+    assert.equal(run(hideScript, {}, { weapon: { isRanged: true }, context: { multi } }), hidden);
+  }
+});
