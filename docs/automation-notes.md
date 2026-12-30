@@ -18,8 +18,14 @@ the README explains the format. Last updated for W&G 8.3.0 and Foundry 14.
   they stay until the maintainer decides. 61 are +1 Resolve on HERETIC ASTARTES. The likely source is Honour
   the Chapter in the Core Rulebook, which gives Astartes +1 Resolve, but no stat block mentions it.
   The other 124 now come from the ability or armour that prints them, or were wrong and are removed.
-- **Dark Apostle armour.** The book prints Resilience 13 (Power Armour: 5 AR) and 12 (Sigil of Corruption:
-  *4 AR). The sheet only has the Sigil.
+- **Force Shield and Voidsheen Cloak.** *An Abundance of Apocrypha* v9 (p.397) gives both the Shield and Power
+  Field traits, at *3 and *1 AR. As armour of their own they would replace both hidden bonuses of the
+  Knight-Centura, Yriel's Resilience bonus, and 3 of the +4 in Yriel's Defence and in both of the Autarch's.
+- **Field armour by name.** 37 more Threats wear armour such as a Refractor Field or Rune Armour, without the
+  words "Force Field" in their stat block. They can already roll Determination against Mortal Wounds, from
+  their text, so the Power Field trait would only show it on the armour.
+- **Missing Heretic Astartes items.** The Adversary Traits and relics of the Black Legion, Word Bearers, Night
+  Lords, Iron Warriors, Alpha Legion, Red Corsairs and Creations of Bile are not in the fork: about 70 items.
 - **Pull request to flippelt.** After live testing, and only when the maintainer says so.
 
 ## Sources
@@ -48,6 +54,8 @@ the README explains the format. Last updated for W&G 8.3.0 and Foundry 14.
 - The PDF prints how many Determination dice a Threat rolls, but seldom why. The difference from Toughness is
   an option named after the rule beside the dice (Extensive Bionics, Lightning Reflexes), or "Printed Dice"
   where no rule is named. Fated Survival is read as using Willpower.
+- The Dark Apostle prints two Resiliences: 13 (Power Armour) and 12 (Sigil of Corruption, *4 AR). He wears both.
+  The higher AR counts, and the traits of both apply (Core Rulebook p.231), so AP is ignored at 13.
 - Mandrakes have Umbral Form (*3 AR) as armour, as printed. All but Kheradruakh still store +1 Resilience.
 - The Arbites Subductor's 6 AR is read as 4 for the carapace, as on other Arbites, and 2 for the shield.
 - Options are included but switched off: Daemon Prince marks, Mortarion's Contagions, Angron's Wrathful

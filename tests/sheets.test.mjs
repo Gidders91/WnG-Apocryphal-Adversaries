@@ -78,9 +78,21 @@ test("no hidden bonus is added", () => {
 test("AR printed with a * is ticked as invulnerable", () => {
   const names = ["Eldrad Ulthran", "Farseer", "Iyanna Arienal, Angel of Iyanden", "Spiritseer", "Dark Apostle", "Traitor Enforcer", "Slann Starmaster", "MV-4 Shield Drone", "MV84 Shielded Missile Drone", "MV-52 Advanced Shield Drone", "Disc of Tzeentch"];
   for (const actor of threats.filter((t) => names.includes(t.name))) {
-    const armour = actor.items.filter((i) => i.type === "armour" && i.system.equipped).sort((a, b) => b.system.rating - a.system.rating)[0];
-    assert.ok(armour.system.invulnerable, `${actor.name}: ${armour.name}`);
+    assert.ok(actor.items.some((i) => i.type === "armour" && i.system.equipped && i.system.invulnerable), actor.name);
   }
+});
+
+test("armour printed with Force Field has the Power Field trait", () => {
+  const field = (i) => i.type === "armour" && /Force Field/.test(i.system.description);
+  const armour = threats.flatMap((t) => (t.items ?? []).filter(field));
+  assert.deepEqual(armour.map((i) => i.name).sort(), ["Shield of the Old Ones", "Sigil of Corruption"]);
+  for (const { name, system } of armour) assert.ok(system.traits.some((t) => t.name === "powerField"), name);
+});
+
+test("the Dark Apostle wears Power Armour and the Sigil of Corruption", () => {
+  const worn = threat("Dark Apostle").items.filter((i) => i.type === "armour" && i.system.equipped);
+  assert.deepEqual(worn.map((i) => [i.name, i.system.rating, i.system.invulnerable]), [["Power Armour", 5, false], ["Sigil of Corruption", 4, true]]);
+  assert.equal(calculate(threat("Dark Apostle")).resilience, 13);
 });
 
 test("what an ability does to one recipient is one effect", () => {
