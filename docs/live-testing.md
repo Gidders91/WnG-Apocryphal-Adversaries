@@ -39,8 +39,11 @@ await (await import("/modules/wng-apocryphal-adversaries/tests/live.js")).defaul
 It returns the list of problems. Run it again with the vehicle targeted. Pass part of a name to check fewer Threats:
 `.default("Slugga")`. If it reports the same problem hundreds of times, doubt the check first.
 
-**Result, 30 December 2026:** no problems, with an agent and with a vehicle targeted. The 27 vehicles in the pack are only
-loaded: the check does not cover their statistics and weapons.
+For the 27 vehicles, a printed Threat is pilot and gunner. The check compares their Defence, Resilience, Wounds, Speed and
+Manoeuvrability, and the dice, damage, ED, AP, Salvo and range of every weapon.
+
+**Result, 30 December 2026:** no problems, with an agent and with a vehicle targeted. The vehicles were added afterwards. One
+fault: the Skyray's Velocity Tracker was never offered to its crew. It is on the weapons now.
 
 ## Rounds 2 to 7: by hand
 

@@ -1,5 +1,6 @@
 // The same check as "npm run report", but in Foundry: loads every Threat and prepares each of its tests, first
-// as the dialog opens and then with each option ticked. It rolls nothing, saves nothing and opens no window.
+// as the dialog opens and then with each option ticked. A printed Threat fires the weapons of every vehicle.
+// It rolls nothing, saves nothing and opens no window.
 //
 //   1. npm run report      writes tests/expected.json, the numbers to compare with
 //   2. In a test world, target a token that is not a Threat's own, and run in the browser console:
@@ -37,6 +38,7 @@ export default async function check(only = "") {
           if (!game.wng.config.effectScripts[id]) report(`script ${id} does not exist`);
         }
         if (document.type === "threat") await checkThreat(document, expected.threats[document.id]);
+        if (document.type === "vehicle") await checkVehicle(document, expected.vehicles[document.id]);
       }
     }
   } finally {
@@ -46,36 +48,62 @@ export default async function check(only = "") {
   console.log(problems.size ? [...problems].join("\n") : "No problems found");
   return [...problems];
 
-  async function checkThreat(actor, numbers) {
-    for (const key of STATISTICS) {
-      const { total } = actor.system.combat[key];
-      if (total !== numbers[key]) report(`${key} is ${total}, expected ${numbers[key]}`);
-    }
+  function compare(found, numbers) {
+    for (const [key, value] of Object.entries(found)) if (value !== numbers[key]) report(`${key} is ${value}, expected ${numbers[key]}`);
+  }
 
+  async function checkThreat(actor, numbers) {
+    compare(Object.fromEntries(STATISTICS.map((key) => [key, actor.system.combat[key].total])), numbers);
+    const determination = numbers.determination + numbers.tierDice * game.settings.get("wrath-and-glory", "tier");
+    await checkTests(actor, actor.name, [
+      ["Determination", () => actor.setupGenericTest("determination"), ({ fields }) => compare({ dice: fields.pool }, { dice: determination })],
+      ["Fear", () => actor.setupGenericTest("fear")],
+      ["Corruption", () => actor.setupGenericTest("corruption")],
+      ...actor.itemTypes.weapon.map((i) => [i.name, () => actor.setupWeaponTest(i)]),
+      ...actor.itemTypes.psychicPower.map((i) => [i.name, () => actor.setupPowerTest(i)]),
+    ]);
+  }
+
+  async function checkVehicle(document, numbers) {
+    const crew = await document.collection.getDocument(expected.crew);
+    const vehicle = document.clone({}, { keepId: true });
+    vehicle.system.complement.list.push({ type: "pilot", document: crew });
+    vehicle.system.computeDerived(); // again, now that it has a pilot
+
+    const { combat, mnvr } = vehicle.system;
+    compare({ defence: combat.defence.total, resilience: combat.resilience.total, wounds: combat.wounds.max, speed: combat.speed, fly: combat.fly, mnvr }, numbers);
+    for (const s of vehicle.getScripts("dialog", (s) => !s.options?.targeter)) report(`"${s.Label}" is on the vehicle, so whoever fires is never offered it`);
+
+    if (vehicle.itemTypes.weapon.length !== Object.keys(numbers.weapons).length) report(`${vehicle.itemTypes.weapon.length} weapons`);
+    const printed = (weapon) => ({ fields }) => {
+      const { short, medium, long, melee } = weapon.system.range;
+      compare({ pool: fields.pool, damage: fields.damage, ed: fields.ed.value, ap: fields.ap.value, salvo: weapon.system.salvo ?? 0, short, medium, long, melee }, numbers.weapons[weapon.id]);
+    };
+    // The target's size, Toughness and the like change the profile, so compare it without one
+    await checkTests(crew, vehicle.name, vehicle.itemTypes.weapon.flatMap((weapon) => [
+      [`${weapon.name} without a target`, () => crew.setupWeaponTest(weapon, { skipTargets: true }), printed(weapon)],
+      [weapon.name, () => crew.setupWeaponTest(weapon)],
+    ]));
+  }
+
+  // Each test is its name, how to open it, and what to check in the dialog as it opens
+  async function checkTests(actor, title, tests) {
     // Stop where the system would open the dialog, and hand it over instead
     actor._setupTest = async (Dialog, Test, data, context, options) => {
       const setup = await Dialog.setupData(data, actor, context, options);
       return new Dialog(setup.data, setup.fields, setup.context);
     };
-    const determination = numbers.determination + numbers.tierDice * game.settings.get("wrath-and-glory", "tier");
-    const tests = [
-      ["Determination", () => actor.setupGenericTest("determination")],
-      ["Fear", () => actor.setupGenericTest("fear")],
-      ["Corruption", () => actor.setupGenericTest("corruption")],
-      ...actor.itemTypes.weapon.map((i) => [i.name, () => actor.setupWeaponTest(i)]),
-      ...actor.itemTypes.psychicPower.map((i) => [i.name, () => actor.setupPowerTest(i)]),
-    ];
-    for (const [name, open] of tests) {
-      where = `${actor.name}, ${name}`;
+    for (const [name, open, verify] of tests) {
+      where = `${title}, ${name}`;
       try {
         const dialog = await open();
         await dialog._prepareContext({});
         for (const field of broken(dialog.fields)) report(`${field} is not a number`);
-        if (name === "Determination" && dialog.fields.pool !== determination) report(`${dialog.fields.pool} dice, expected ${determination}`);
+        verify?.(dialog);
 
         const offered = dialog.data.scripts.flatMap((s, index) => (s.isHidden || s.isActive ? [] : [index]));
         for (const index of offered) {
-          where = `${actor.name}, ${name}, ${dialog.data.scripts[index].Label}`;
+          where = `${title}, ${name}, ${dialog.data.scripts[index].Label}`;
           dialog.selectedScripts = [index];
           await dialog._prepareContext({});
           for (const field of broken(dialog.fields)) report(`${field} is not a number`);

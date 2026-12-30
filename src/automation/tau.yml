@@ -447,7 +447,15 @@ rules:
   VelocityTracker:
     rules: [Velocity Tracker]
     text: bonus dice
-    scripts: [{ label: Flying or Hovering Target, add: { pool: 2 }, when: ranged, if: 'args.target?.hasKeyword("FLYER") || args.target?.statuses.has("flying")' }]
+    skipActors: [TX-78 Skyray Gunship]
+    scripts: &velocityTracker [{ label: Flying or Hovering Target, add: { pool: 2 }, when: ranged, if: 'args.target?.hasKeyword("FLYER") || args.target?.statuses.has("flying")' }]
+  SkyrayVelocityTracker:
+    # The crew fires a vehicle's weapons, and is only offered what is on those weapons
+    types: [weapon]
+    only: TX-78 Skyray Gunship
+    name: Velocity Tracker
+    transfer: item
+    scripts: *velocityTracker
   MultiTracker:
     rules: [Multi-Tracker]
     scripts: [{ note: Each Exalted Icon shifted may hit one more enemy, when: ranged, if: "args.context.multi > 1 || args.targetTokens.some(t => t.actor?.isMob)" }]

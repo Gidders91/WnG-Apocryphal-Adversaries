@@ -4,8 +4,8 @@
 //                      Also writes tests/expected.json, which tests/live.js compares with Foundry
 import { realpathSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { calculate, tierDice } from "../tools/stats.mjs";
-import { MODULE, items, runAsync, threats } from "./packs.mjs";
+import { calculate, calculateVehicle, tierDice } from "../tools/stats.mjs";
+import { MODULE, items, runAsync, threat, threats } from "./packs.mjs";
 import { clearLog, createArgs, createContext, createTraits, createWorld, installFoundry, log } from "./world.mjs";
 
 const DIALOGS = ["melee", "ranged", "vehicle", "power", "resolve", "conviction", "determination", "skill", "attribute", "strength", "intimidation", "awareness", "pilot"];
@@ -89,9 +89,12 @@ if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.me
   const { report, errors } = await runScripts();
   writeFileSync(new URL("report.txt", import.meta.url), report.join("\n"));
   const count = (pack) => pack.filter((entry) => !entry._key.startsWith("!folders")).length;
+  const crew = threat("Ethereal Guard"); // has no rules of its own that change a test
   const expected = {
     packs: { "apocryphal-adversaries-threats": count(threats), "apocryphal-adversaries-items": count(items) },
     threats: Object.fromEntries(threats.filter((t) => t.type === "threat").map((t) => [t._id, { ...calculate(t), tierDice: tierDice(t) }])),
+    crew: crew._id,
+    vehicles: Object.fromEntries(threats.filter((t) => t.type === "vehicle").map((t) => [t._id, calculateVehicle(t, crew)])),
   };
   writeFileSync(new URL("expected.json", import.meta.url), JSON.stringify(expected));
   console.log(`${report.length} scripts run, ${errors.length} errors. See tests/report.txt`);

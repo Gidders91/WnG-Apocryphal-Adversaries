@@ -170,3 +170,26 @@ Fix
         let actor = game.scenes.get(speaker.scene)?.tokens.get(speaker.token)?.actor ?? game.actors.get(speaker.actor);
         if (!actor) throw new Error("Could not find speaker");
         return actor;
+
+
+6. A PILOT FROM A COMPENDIUM BREAKS HIS VEHICLE
+-----------------------------------------------
+
+Found:    30 December 2026, while the live check was extended to vehicles
+Where:    systems/wrath-and-glory/wrath-and-glory.js, line 7091, VehicleModel.computeDerived, together with
+          modules/warhammer-lib/warhammer-lib.js, line 10479, DocumentReferenceModel.document
+Status:   seen with vehicles made in memory, with the data that the sheet stores for a dropped pilot. Not tried by hand
+          on a sheet. The fix has not been tried.
+
+What happens
+    A vehicle whose pilot is an actor in a compendium does not prepare its data. The console says "Failed data
+    preparation for ... Cannot read properties of undefined (reading 'attributes')". A pilot from the world is fine.
+
+Cause
+    For a compendium uuid, "document" first returns a Promise and only later the actor. computeDerived() takes the
+    Promise for the pilot and reads pilot.system.attributes. The vehicle's sheet accepts such an actor: _onDropActor
+    stores its uuid without checking where it comes from.
+
+Likely fix
+    In _onDropActor (line 12470), import an actor from a compendium into the world first, or refuse it. In computeDerived(),
+    read pilot?.system?.attributes?.initiative?.total, so that the vehicle still prepares.

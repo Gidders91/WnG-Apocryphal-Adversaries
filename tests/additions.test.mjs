@@ -167,6 +167,23 @@ test("a Crystal Targeting Matrix adds half the crew's Psychic Mastery, and at le
   }
 });
 
+test("what a vehicle adds to an attack is on its weapons, because only the crew and the weapon take part in the test", () => {
+  for (const vehicle of threats.filter((t) => t.type === "vehicle")) {
+    for (const { system } of vehicle.items.flatMap((i) => i.effects ?? [])) {
+      if (system.transferData.type !== "document" || system.transferData.documentType !== "Actor") continue;
+      for (const s of system.scriptData) assert.ok(s.options?.targeter || !/^dialog$|roll|compute|preApply|applyDamage/i.test(s.trigger), `${vehicle.name}: ${s.label}`);
+    }
+  }
+  for (const weapon of threat("TX-78 Skyray Gunship").items.filter((i) => i.type === "weapon")) {
+    const { transferData, scriptData } = weapon.effects.find((e) => e.name === "Velocity Tracker").system;
+    assert.equal(transferData.documentType, "Item", weapon.name);
+    for (const flies of [true, false]) {
+      const target = createActor("Target", { type: "vehicle", keywords: flies ? ["FLYER"] : [] });
+      assert.equal(Boolean(run(scriptData[0].options.activateScript, {}, { target, weapon: { isRanged: true } })), flies, weapon.name);
+    }
+  }
+});
+
 test("Star Engines and Vectored Engines change the vehicle's own traits", () => {
   const list = [{ name: "turboBoost", rating: 6 }];
   const actor = { system: { traits: { list, has: (name) => list.find((t) => t.name === name) } } };

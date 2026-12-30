@@ -62,6 +62,26 @@ export function calculate(threat, { hidden = true, effects = true } = {}) {
   return result;
 }
 
+// As in the system's VehicleCombatModel, with this Threat as pilot and gunner. The weapons are as printed: the
+// Strength of whoever fires them never counts
+export function calculateVehicle({ system, items }, crew) {
+  const { combat, mnvr } = system;
+  const added = (key) => items.flatMap((i) => (i.effects ?? []).filter((e) => works(e, i))).flatMap((e) => e.system.changes ?? [])
+    .filter((c) => c.key === key && c.type === "add").reduce((sum, c) => sum + Number(c.value), 0);
+  const trained = (skill, attribute) => total(crew.system.skills[skill]) + total(crew.system.attributes[attribute]);
+  const weapon = ({ system: { category, damage, ed, ap, attack, range, salvo } }) => ({
+    pool: (category === "melee" ? trained("weaponSkill", "initiative") : trained("ballisticSkill", "agility")) + attack.bonus,
+    damage: damage.base, ed: (ed ?? damage.ed).base, ap: (ap ?? damage.ap).base,
+    salvo: salvo ?? 0, short: range.short, medium: range.medium, long: range.long, melee: range.melee,
+  });
+  return {
+    defence: Math.min(total(crew.system.attributes.initiative), mnvr) + combat.defence.bonus + added("system.combat.defence.bonus"),
+    resilience: combat.resilience.total + combat.resilience.bonus + added("system.combat.resilience.bonus"),
+    wounds: combat.wounds.max + combat.wounds.bonus, speed: combat.speed, fly: combat.fly, mnvr,
+    weapons: Object.fromEntries(items.filter((i) => i.type === "weapon").map((i) => [i._id, weapon(i)])),
+  };
+}
+
 export const printedDetermination = (threat) =>
   Number(threat.items.find((i) => /^determination/i.test(i.name))?.system.description.match(/roll (\d+)d6/i)?.[1]) || null;
 

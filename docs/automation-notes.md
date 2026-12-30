@@ -81,7 +81,9 @@ the README explains the format. Last updated for W&G 8.3.0 and Foundry 14.
 - The Beast Boss on Squigosaur keeps the combined profile. The Squigosaur and Big Chompa have sheets of their own as well.
 - The Spanners and the Shroud Runner are variants of the Burna Boy, Loota Boy and Ranger, with the printed adjustments.
 - Alien Cunning (Tyranids) prints "gain 2 Threat". There is no such statistic, so it gives 2 Ruin.
-- Vehicle upgrades go on the vehicle, and reach the weapons that its crew fires. The Crystal Targeting Matrix uses the best
+- Vehicle upgrades go on the vehicle, and reach the weapons that its crew fires. A dialog option does not: the dialog only
+  knows whoever fires and the weapon. The Velocity Tracker of the Skyray is therefore on its weapons. The one in the
+  compendium is for battlesuits, and does nothing on a vehicle. The Crystal Targeting Matrix uses the best
   Psychic Mastery rating in the crew. Star Engines are switched on by hand. A Spectral Shield knows LAS weapons by keyword or
   name. Automated Armour Defences hit the targeted enemy, or else the nearest.
 - Dermic Symbiosis and the Solid-Image Projection Unit are armour items, worn beside the Threat's own armour.
