@@ -1,0 +1,42 @@
+name: Bastion [Iron Warriors]
+type: talent
+_id: BVqmJGpUYO61P9Nc
+img: modules/wng-core/assets/icons/talents/talent.webp
+folder: aMXykfG2Dm0ACzgf
+sort: 0
+system:
+  effect: ""
+  cost: 0
+  requirements: ""
+  description: "<p>IRON WARRIORS only.</p><p>All IRON WARRIORS allies within 6m of this Adversary add +2 to their Resolve. Further, if an IRON WARRIOR within 6m of the Adversary does not move during their turn, then they may make an attack as a Reflexive Action against any charging enemy: this may be a ranged attack or a melee attack, but either way it is resolved before the charging enemy’s attack.</p>"
+  display: true
+effects:
+  - _id: 2PytH6AyKnvDeMjb
+    name: Bastion [Iron Warriors]
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "6"
+        filter: return !this.actor.hasKeyword("IRON WARRIORS") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData: []
+      changes:
+        - key: system.combat.resolve.bonus
+          type: add
+          value: 2
+          phase: initial
+          priority: null
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: Bastion
+    _key: "!items.effects!BVqmJGpUYO61P9Nc.2PytH6AyKnvDeMjb"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!BVqmJGpUYO61P9Nc"

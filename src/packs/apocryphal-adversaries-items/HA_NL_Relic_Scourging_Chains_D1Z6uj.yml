@@ -1,0 +1,45 @@
+name: Scourging Chains [Night Lords]
+type: gear
+_id: D1Z6ujJJWk6ss8OV
+img: modules/wng-core/assets/icons/gear/gear.webp
+folder: J0aNsqPTGc1f82FI
+sort: 0
+system:
+  quantity: 1
+  rarity: unique
+  description: <p>NIGHT LORDS Adversary only.</p><p>The Adversary increases the range of all his melee attacks by +Tier metres. Further, the AP of all their melee attacks improves by 1 (i.e., from AP -2 to AP -3).</p>
+  value: 0
+  keywords: ""
+  equipped: false
+  traits: []
+effects:
+  - _id: 4NnW38I4hMcOBhJH
+    name: Scourging Chains [Night Lords]
+    img: modules/wng-core/assets/icons/gear/gear.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Range +Tier
+          trigger: prepareOwnedItemBaseData
+          script: "[Script.ScourgingCoB400m]"
+          options: {}
+        - label: Scourging Chains [Night Lords]
+          trigger: dialog
+          script: "[Script.ScourgingCoB401m]"
+          options:
+            hideScript: "[Script.ScourgingCoB401h]"
+            activateScript: "[Script.ScourgingCoB401a]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: ScourgingChains
+    _key: "!items.effects!D1Z6ujJJWk6ss8OV.4NnW38I4hMcOBhJH"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!D1Z6ujJJWk6ss8OV"

@@ -8,9 +8,33 @@ system:
   effect: ""
   cost: 0
   requirements: ""
-  description: <p>The Adversary has an additional AR of *4 (which does not stack with normal armour). In addition, the Adversary may use the Death to the False Emperor ability against any foe, not just IMPERIUM ones.</p><p><em>One of the general Adversary Traits applicable to a CHAOS / HERETIC ASTARTES Adversary. (Legion-specific traits from the source are summarised in their legion releases.)</em></p>
+  description: <p>The Adversary has an additional AR of *4 (which does not stack with normal armour). In addition, the Adversary may use the Death to the False Emperor ability against any foe, not just IMPERIUM ones.</p><p><em>One of the general Adversary Traits applicable to a CHAOS / HERETIC ASTARTES Adversary.</em></p>
   display: true
-effects: []
+effects:
+  - _id: AEzadu7uzzddDce4
+    name: Gaze of the Gods
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Additional *4 AR
+          trigger: prepareDerivedData
+          script: "[Script.ExtraInvulNH900m]"
+          options: {}
+        - label: Gaze of the Gods
+          trigger: rollTest
+          script: "[Script.GazeOfTheGods00m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: ExtraInvulnerableArmour, GazeOfTheGods
+    _key: "!items.effects!DxpNkSyOuo2QHH1P.AEzadu7uzzddDce4"
 ownership:
   default: 0
 flags: {}

@@ -51,7 +51,8 @@ export function createActor(name, { type = "threat", keywords = [], side = 1 } =
     },
     get mob() { return this.system.mob.value; },
     get isMob() { return this.system.mob.value > 0; },
-    hasKeyword: (wanted) => [wanted].flat().some((k) => keywords.includes(k)),
+    keywords: new Set(keywords),
+    hasKeyword: (wanted) => [wanted].flat().some((k) => actor.keywords.has(k)),
     sharesKeywordGroup: () => true,
     sameSideAs: (other) => other?.side === side,
     getActiveTokens: () => [token(actor)],
@@ -65,6 +66,7 @@ export function createActor(name, { type = "threat", keywords = [], side = 1 } =
     },
     async applyHealing(amounts, options) {
       if (!options) throw new Error("applyHealing needs a second argument");
+      if (type === "vehicle") throw new Error("applyHealing does not work on vehicles");
       say(`heals ${JSON.stringify(amounts)}`);
     },
     async applyEffect({ effects = [], effectData = [] }) {
@@ -111,7 +113,7 @@ export function createWeapon(kind, name = "Weapon", traitList = []) {
     system: {
       traits, isMelee: kind === "melee", isRanged: kind === "ranged", isEquipped: true, category: kind, salvo: 2,
       attack: { base: 0, bonus: 0 }, damage: { base: 8, bonus: 0, ed: profile(), ap: { base: -1, bonus: 0 } },
-      range: { short: 12, medium: 24, long: 36 },
+      range: kind === "melee" ? { melee: 1 } : { short: 12, medium: 24, long: 36 },
     },
     get traitList() { return Object.fromEntries(traits.list.map((t) => [t.name, t])); },
     hasKeyword: () => true,
@@ -120,8 +122,9 @@ export function createWeapon(kind, name = "Weapon", traitList = []) {
   return weapon;
 }
 
+// A dialog runs its scripts before it adds the weapon's damage, ED and AP, so those start at 0
 export const createFields = (changes = {}) => ({
-  pool: 8, difficulty: 3, wrath: 1, icons: 0, damage: 8, ed: { value: 3, dice: "" }, ap: { value: -1, dice: "" },
+  pool: 8, difficulty: 3, wrath: 1, icons: 0, damage: 0, ed: { value: 0, dice: "" }, ap: { value: 0, dice: "" },
   damageDice: { values: { ones: 0, twos: 0, threes: 0, fours: 1, fives: 1, sixes: 2 }, addValue: 0 },
   range: "medium", distance: 5, aim: false, charging: false, salvo: "", calledShot: { size: "" }, ignoreShock: false, ...changes,
 });
@@ -261,7 +264,8 @@ export function createContext(effect, item, actor, source) {
     name: effect.name, flags: effect.flags ?? {}, item, actor, sourceActor: source, sourceItem: item,
     specifier: effect.name.match(/[[(](.*?)[\])]/)?.[1] ?? "", system: { transferData: {}, condition: {} },
     sourceTest: { result: { EDBonus: 2, potency: {}, potencyValue: 1 }, actor: source },
-    async delete() { log.push("effect ends"); }, async update() {}, async setFlag() {}, getFlag() {}, updateSource() {},
+    toObject: () => structuredClone(effect),
+    async delete() { log.push("effect ends"); }, async update(changes) { log.push(`effect update ${JSON.stringify(changes)}`); }, async setFlag() {}, getFlag() {}, updateSource() {},
   };
   // A real actor carries other effects too. A script that forgets this once blocked all damage near a Death Guard Threat
   actor.allApplicableEffects = function* () {

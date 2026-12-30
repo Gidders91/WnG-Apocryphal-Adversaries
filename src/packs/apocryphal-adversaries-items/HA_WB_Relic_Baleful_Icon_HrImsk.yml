@@ -1,0 +1,44 @@
+name: Baleful Icon [Word Bearers]
+type: gear
+_id: HrImsklAa5lfVe8f
+img: modules/wng-core/assets/icons/gear/gear.webp
+folder: gIw7BFUm2Rcf2JvE
+sort: 0
+system:
+  quantity: 1
+  rarity: unique
+  description: <p>WORD BEARERS Adversary only.</p><p>While allied WORD BEARERS are within 6m of this icon, melee attacks made against them cannot re-roll any dice on the attack or the damage roll.</p>
+  value: 0
+  keywords: ""
+  equipped: false
+  traits: []
+effects:
+  - _id: SqhdB1bkrLNkfbz4
+    name: Baleful Icon [Word Bearers]
+    img: modules/wng-core/assets/icons/gear/gear.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "6"
+          aura:
+            transferred: true
+        filter: return !this.actor.hasKeyword("WORD BEARERS") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: No Re-Rolls in Melee
+          trigger: targeted
+          script: "[Script.BalefulIcon0000m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: BalefulIcon
+    _key: "!items.effects!HrImsklAa5lfVe8f.SqhdB1bkrLNkfbz4"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!HrImsklAa5lfVe8f"

@@ -1,0 +1,42 @@
+name: Armour of Badab [Red Corsairs]
+type: gear
+_id: xwf6d4ymVnLmFyZw
+img: modules/wng-core/assets/icons/gear/gear.webp
+folder: JvwB4HEMzTnVD4lV
+sort: 0
+system:
+  quantity: 1
+  rarity: unique
+  description: <p>RED CORSAIRS Adversary with the TERMINATOR keyword only.</p><p>Allied RED CORSAIRS within 3m of the Adversary add +1 to their Resilience. This increases to +2 if they also have the TERMINATOR keyword.</p>
+  value: 0
+  keywords: ""
+  equipped: false
+  traits: []
+effects:
+  - _id: GsP5oIRlQtn9NRxL
+    name: Armour of Badab [Red Corsairs]
+    img: modules/wng-core/assets/icons/gear/gear.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "3"
+        filter: return !this.actor.hasKeyword("RED CORSAIRS") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Resilience
+          trigger: prePrepareDerivedData
+          script: "[Script.ArmourOfBadab00m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: ArmourOfBadab
+    _key: "!items.effects!xwf6d4ymVnLmFyZw.GsP5oIRlQtn9NRxL"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!xwf6d4ymVnLmFyZw"

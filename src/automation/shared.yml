@@ -32,6 +32,13 @@ scripts:
 
   # ---- Determination
   MortalDetermination: args.mortalDetermination = true;
+  SurplusIconsHeal: |
+    let det = args.report.determination;
+    let surplus = det ? det.result.success - det.testData.wounds : 0;
+    let current = this.actor.system.combat.wounds.value;
+    if (surplus <= 0 || !current || args.mortal > 0) return;
+    args.updateObj["system.combat.wounds.value"] = Math.max(0, current - surplus);
+    args.report.breakdown.push(`<strong>${this.effect.name}</strong>: Healed ${Math.min(current, surplus)} Wounds`);
   IgnoreShock: args.fields.ignoreShock = true;
   IsDetermination: return args.context.determination;
   NotDetermination: return !args.context.determination;
@@ -68,6 +75,13 @@ scripts:
   BrutalAttack: args.fields.damageDice.values.threes += 1; args.fields.damageDice.values.fives += 1;
   StealthPool: args.fields.pool = args.actor.system.skills.stealth.total;
   AfterFirstRound: return game.combat?.round >= 2;
+  # A dialog runs its scripts first and adds the weapon's own numbers afterwards, so these two work out the total
+  TotalED: |
+    let { base, bonus } = args.weapon.system.damage.ed;
+    let ed = args.fields.ed.value + base + bonus;
+  TotalAP: |
+    let weaponAP = args.weapon.system.damage.ap;
+    let ap = args.fields.ap.value + weaponAP.base + weaponAP.bonus;
 
   # ---- Damage dice
   DoubleShiftedED: |
@@ -139,8 +153,13 @@ scripts:
   HealFromName: |
     // The Wounds healed are in this effect's name, e.g. Heal [1d3 + Tier]
     let roll = await new Roll(this.effect.specifier.replace("Tier", game.settings.get("wrath-and-glory", "tier"))).evaluate();
-    let healed = Math.min(roll.total, this.actor.system.combat.wounds.value);
-    if (healed) await this.actor.applyHealing({ wounds: healed }, { messageData: this.script.getChatData() });
+    let current = this.actor.system.combat.wounds.value;
+    let healed = Math.min(roll.total, current);
+    if (healed) {
+        // applyHealing fails on vehicles, because they have no Shock
+        await this.actor.update({ "system.combat.wounds.value": current - healed });
+        this.script.message(`<strong>${this.actor.name}</strong> heals ${healed} Wounds`);
+    }
     return false;
   HealAtTurnStart: |
     // The Wounds are in this effect's name, e.g. Daemon Engine [1d3]
@@ -179,7 +198,7 @@ scripts:
   PoisonRider: |
     // Lasts as long as the poison. The Mortal Wounds are the number or dice in this effect's name
     if (!this.actor.hasCondition("poisoned")) return this.effect.delete();
-    let roll = await new Roll(this.effect.specifier).evaluate();
+    let roll = await new Roll(this.effect.specifier.replace("Tier", game.settings.get("wrath-and-glory", "tier"))).evaluate();
     let report = await this.actor.applyDamage(0, { mortal: roll.total });
     this.script.message(`Received ${report.wounds} Mortal Wounds`);
 
@@ -244,7 +263,8 @@ rules:
   # ---- Determination abilities, matched on their printed wording
   DetMortalWounds:
     types: [ability]
-    # A Shadow Field stops doing this once it fails. See drukhari.yml
+    # Armour with the Power Field trait does this by itself. A Shadow Field stops doing it once it fails, see drukhari.yml
+    unlessArmour: powerField
     text: (may|can) roll Determination against Mortal Wounds|Determination may be rolled against Mortal Wounds|vs Mortal Wounds|may cancel Mortal Wounds
     skip: With a Slabshield|Shadow Field|^Warp Field
     match: ^determination

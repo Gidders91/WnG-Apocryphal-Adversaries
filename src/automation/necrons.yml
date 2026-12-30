@@ -13,13 +13,7 @@ rules:
     scripts:
       - trigger: takeDamage
         label: Surplus Icons Heal
-        script: |
-          let det = args.report.determination;
-          let surplus = det ? det.result.success - det.testData.wounds : 0;
-          let current = this.actor.system.combat.wounds.value;
-          if (surplus <= 0 || !current || args.mortal > 0) return;
-          args.updateObj["system.combat.wounds.value"] = Math.max(0, current - surplus);
-          args.report.breakdown.push(`<strong>${this.effect.name}</strong>: Healed ${Math.min(current, surplus)} Wounds`);
+        script: $SurplusIconsHeal
   LivingMetalVehicle:
     rules: [Living Metal]
     types: [gear]

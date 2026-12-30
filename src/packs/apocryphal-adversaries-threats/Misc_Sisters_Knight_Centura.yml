@@ -204,10 +204,10 @@ system:
       bonus: 1
       total: 0
     defence:
-      bonus: 1
+      bonus: 0
       total: 0
     resilience:
-      bonus: 1
+      bonus: 0
       total: 0
     wounds:
       value: 0
@@ -321,14 +321,14 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!qdGhfUApK3L60REw.quQwi7jEKjwo28WP"
-  - name: Vratine Armour & Voidsheen Cloak
+  - name: Vratine Armour
     type: armour
     _id: IYK2a2eWUoXfiTbH
     img: modules/wng-core/assets/icons/armour/armour.webp
     system:
       quantity: 1
       rarity: common
-      description: <p>Vratine Armour 5 AR; Voidsheen Cloak adds +2 Resilience vs Blast.</p>
+      description: <p>5 AR.</p>
       value: 0
       keywords: ""
       equipped: true
@@ -343,6 +343,50 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!qdGhfUApK3L60REw.IYK2a2eWUoXfiTbH"
+  - name: Voidsheen Cloak
+    type: armour
+    _id: zS8TivF2i6vUO1QZ
+    img: modules/wng-core/assets/icons/armour/armour.webp
+    system:
+      quantity: 1
+      rarity: common
+      description: <p>*1 AR. Adds +2 Resilience against Blast attacks.</p>
+      value: 0
+      keywords: ""
+      equipped: true
+      rating: 1
+      base: 0
+      traits:
+        - name: powerField
+        - name: shield
+      invulnerable: true
+    effects:
+      - _id: uAXO5soNB9dSWfgB
+        name: Voidsheen Cloak
+        img: modules/wng-core/assets/icons/armour/armour.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Voidsheen Cloak
+              trigger: preTakeDamage
+              script: "[Script.VoidsheenCy3X00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: VoidsheenCloak
+        _key: "!actors.items.effects!qdGhfUApK3L60REw.zS8TivF2i6vUO1QZ.uAXO5soNB9dSWfgB"
+    folder: null
+    sort: 0
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!qdGhfUApK3L60REw.zS8TivF2i6vUO1QZ"
   - name: Executioner Greatblade
     type: weapon
     _id: 0XZQqH5bRZGP5zTe
@@ -825,7 +869,7 @@ items:
         dn: null
         type: ""
     effects:
-      - _id: SbLaM6PYjUBBTfb1
+      - _id: x9yCTnuY27kQqwMx
         name: Determination
         img: modules/wng-core/assets/icons/abilities/ability.webp
         type: base
@@ -834,23 +878,19 @@ items:
             type: document
             documentType: Actor
           scriptData:
-            - label: Printed Dice
+            - label: Agile (Vratine Armour)
               trigger: dialog
-              script: "[Script.MiscellanyeS500m]"
+              script: "[Script.VratineArmour00m]"
               options:
                 hideScript: "[Script.NotDetermination]"
                 activateScript: "[Script.IsDetermination0]"
-            - label: Determination against Mortal Wounds
-              trigger: preTakeDamage
-              script: "[Script.MortalDetermi2jU]"
-              options: {}
         disabled: false
         transfer: true
         statuses: []
         flags:
           wng-apocryphal-adversaries:
-            automation: MiscellanyDice2, DetMortalWounds
-        _key: "!actors.items.effects!qdGhfUApK3L60REw.y86Dt3NDNUoUyBnK.SbLaM6PYjUBBTfb1"
+            automation: VratineArmour
+        _key: "!actors.items.effects!qdGhfUApK3L60REw.y86Dt3NDNUoUyBnK.x9yCTnuY27kQqwMx"
     folder: null
     sort: 0
     ownership:

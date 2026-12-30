@@ -40,7 +40,9 @@ async function runOne(script, effect, item, kind) {
   // Dialog and test scripts belong to the attacker, unless they are the target's ("targeter")
   const attacking = (script.trigger === "dialog" && !script.options?.targeter) || /roll|compute|preApply|applyDamage/i.test(script.trigger);
   const actor = attacking ? world.attacker : world.target;
-  const own = world.weapon ?? { name: item.name, type: item.type, actor, system: { ...item.system, traits: createTraits(item.system.traits ?? []) }, async update() {} };
+  const own = world.weapon ?? { name: item.name, type: item.type, actor, system: { ...item.system, traits: createTraits(item.system.traits ?? []) } };
+  own.id = item._id;
+  own.update = async (changes) => { log.push(`item update ${JSON.stringify(changes)}`); };
   own.effects = (item.effects ?? []).map((e) => ({ ...e, id: e._id, async update() {}, convertToApplied: () => e }));
 
   const context = createContext(effect, own, actor, world.source);

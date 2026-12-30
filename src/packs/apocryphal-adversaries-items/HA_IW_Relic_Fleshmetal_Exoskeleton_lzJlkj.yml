@@ -1,0 +1,51 @@
+name: Fleshmetal Exoskeleton [Iron Warriors]
+type: gear
+_id: lzJlkjB6us2aE9fZ
+img: modules/wng-core/assets/icons/gear/gear.webp
+folder: v8CJ3ptB9qx38864
+sort: 0
+system:
+  quantity: 1
+  rarity: unique
+  description: "<p>IRON WARRIORS Adversary only.</p><p>The Adversary’s Determination is increased by +Tier dice, and wounds cancelled by Determination are no longer converted to Shock: they’re just negated. In addition, whenever the Adversary rolls Determination, if more Icons are rolled than the total damage, then each excess Icon heals one Wound lost previously.</p>"
+  value: 0
+  keywords: ""
+  equipped: false
+  traits: []
+effects:
+  - _id: u5uYijsgePnktXJs
+    name: Fleshmetal Exoskeleton [Iron Warriors]
+    img: modules/wng-core/assets/icons/gear/gear.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Fleshmetal Exoskeleton [Iron Warriors]
+          trigger: dialog
+          script: "[Script.FleshmetalhSF00m]"
+          options:
+            hideScript: "[Script.NotDetermination]"
+            activateScript: "[Script.IsDetermination0]"
+        - label: Wounds Are Negated
+          trigger: dialog
+          script: "[Script.IgnoreShock00000]"
+          options:
+            hideScript: "[Script.NotDetermination]"
+            activateScript: "[Script.IsDetermination0]"
+        - label: Surplus Icons Heal
+          trigger: takeDamage
+          script: "[Script.SurplusIconsHeal]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: FleshmetalExoskeleton
+    _key: "!items.effects!lzJlkjB6us2aE9fZ.u5uYijsgePnktXJs"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!lzJlkjB6us2aE9fZ"

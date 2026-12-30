@@ -1,0 +1,44 @@
+name: One with the Shadows [Night Lords]
+type: talent
+_id: DWBmETezmHeqmqHr
+img: modules/wng-core/assets/icons/talents/talent.webp
+folder: ESQJOGfpmhvBgZGi
+sort: 0
+system:
+  effect: ""
+  cost: 0
+  requirements: ""
+  description: <p>NIGHT LORDS only.</p><p>The Adversary’s Defence is increased by +Tier against ranged attacks. In addition, whenever the Adversary would gain a Stealth Score, increase it by +Tier.</p>
+  display: true
+effects:
+  - _id: DTRq77FofK4RrC3U
+    name: One with the Shadows [Night Lords]
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: One with the Shadows [Night Lords]
+          trigger: dialog
+          script: "[Script.OneWithThetRl00m]"
+          options:
+            hideScript: "[Script.OneWithThetRl00h]"
+            activateScript: "[Script.OneWithThetRl00a]"
+            targeter: true
+        - label: Stealth Score +Tier
+          trigger: rollTest
+          script: "[Script.OneWithThetRl01m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: OneWithTheShadows
+    _key: "!items.effects!DWBmETezmHeqmqHr.DTRq77FofK4RrC3U"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!DWBmETezmHeqmqHr"

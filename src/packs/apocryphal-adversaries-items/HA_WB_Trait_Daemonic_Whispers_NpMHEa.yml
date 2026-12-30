@@ -1,0 +1,37 @@
+name: Daemonic Whispers [Word Bearers]
+type: talent
+_id: NpMHEaMxQvmSDcgT
+img: modules/wng-core/assets/icons/talents/talent.webp
+folder: k4PFHrDVkbUjHGOJ
+sort: 0
+system:
+  effect: ""
+  cost: 0
+  requirements: ""
+  description: <p>WORD BEARERS only.</p><p>Each time the Adversary successfully invokes a Chaos Prayer, activates a psychic power, or succeeds at a skill test which is not an attack, roll 1d6. If an Exalted Icon is rolled, gain 1 Ruin.</p>
+  display: true
+effects:
+  - _id: 1VkGWG0DNMUKzyId
+    name: Daemonic Whispers [Word Bearers]
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Gain Ruin on a 6
+          trigger: rollTest
+          script: "[Script.DaemonicWhtqu00m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: DaemonicWhispers
+    _key: "!items.effects!NpMHEaMxQvmSDcgT.1VkGWG0DNMUKzyId"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!NpMHEaMxQvmSDcgT"

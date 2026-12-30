@@ -334,6 +334,84 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!1wthDTHlAKCfZUJU.KZWy3CRgvKg4CFwn"
+  - name: Shadow Field
+    type: armour
+    _id: QWT2bfBdb8dnUxFy
+    img: modules/wng-core/assets/icons/armour/armour.webp
+    system:
+      quantity: 1
+      rarity: common
+      description: <p>*8 AR.</p>
+      value: 0
+      keywords: ""
+      equipped: true
+      rating: 8
+      base: 0
+      traits:
+        - name: powerField
+      invulnerable: true
+    effects:
+      - _id: gscZ2Ss4vWEoQY25
+        name: Shadow Field
+        img: modules/wng-core/assets/icons/armour/armour.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+            equipTransfer: true
+          scriptData:
+            - label: Shadow Field
+              trigger: dialog
+              script: "[Script.ShadowField0000m]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+            - label: Ignore Shock
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+            - label: Shadow Field Fails
+              trigger: takeDamage
+              script: "[Script.ShadowFieldFails]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ShadowField
+        _key: "!actors.items.effects!1wthDTHlAKCfZUJU.QWT2bfBdb8dnUxFy.gscZ2Ss4vWEoQY25"
+    folder: null
+    sort: 0
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!1wthDTHlAKCfZUJU.QWT2bfBdb8dnUxFy"
+  - name: Ghostplate
+    type: armour
+    _id: RWrOTz5SaYJ6vYUS
+    img: modules/wng-core/assets/icons/armour/armour.webp
+    system:
+      quantity: 1
+      rarity: common
+      description: <p>4/*2 AR.</p>
+      value: 0
+      keywords: ""
+      equipped: true
+      rating: 4
+      base: 0
+      traits: []
+      invulnerable: false
+    effects: []
+    folder: null
+    sort: 0
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!1wthDTHlAKCfZUJU.RWrOTz5SaYJ6vYUS"
   - name: Blast Pistol
     type: weapon
     _id: rmyI8s731DMPsRxz
@@ -656,71 +734,7 @@ items:
       requirements: ""
       description: <p>This Threat has two separate values for Resilience and Determination. At the start of a scene use the first (Shadow Field) value (shown). If, after rolling Determination, the Threat suffers any damage, the Shadow Field fails and the Threat uses the second value for the rest of the scene (see notes).</p>
       display: true
-    effects:
-      - _id: dhsrm2flYcq0LC9l
-        name: Shadow Field
-        img: modules/wng-core/assets/icons/talents/talent.webp
-        type: base
-        system:
-          transferData:
-            type: document
-            documentType: Actor
-          scriptData:
-            - label: Determination against Mortal Wounds
-              trigger: preTakeDamage
-              script: "[Script.MortalDetermi2jU]"
-              options: {}
-            - label: Ignore Shock
-              trigger: dialog
-              script: "[Script.IgnoreShock00000]"
-              options:
-                hideScript: "[Script.NotDetermination]"
-                activateScript: "[Script.IsDetermination0]"
-            - label: Shadow Field Fails
-              trigger: takeDamage
-              script: "[Script.ShadowFieldFails]"
-              options: {}
-            - label: Shadow Field
-              trigger: dialog
-              script: "[Script.ShadowFielxKt03m]"
-              options:
-                hideScript: "[Script.NotDetermination]"
-                activateScript: "[Script.IsDetermination0]"
-          changes:
-            - key: system.combat.resilience.bonus
-              type: add
-              value: 8
-              phase: initial
-              priority: null
-        disabled: false
-        transfer: true
-        statuses: []
-        flags:
-          wng-apocryphal-adversaries:
-            automation: ShadowFieldSliscus
-        _key: "!actors.items.effects!1wthDTHlAKCfZUJU.3SB92Z1gZWj9YIVw.dhsrm2flYcq0LC9l"
-      - _id: VV8qwFwpEBlMUnGn
-        name: Shadow Field Failed
-        img: modules/wng-core/assets/icons/talents/talent.webp
-        type: base
-        system:
-          transferData:
-            type: document
-            documentType: Actor
-          scriptData: []
-          changes:
-            - key: system.combat.resilience.bonus
-              type: add
-              value: 4
-              phase: initial
-              priority: null
-        disabled: true
-        transfer: true
-        statuses: []
-        flags:
-          wng-apocryphal-adversaries:
-            automation: ShadowFieldSliscus
-        _key: "!actors.items.effects!1wthDTHlAKCfZUJU.3SB92Z1gZWj9YIVw.VV8qwFwpEBlMUnGn"
+    effects: []
     folder: null
     sort: 0
     ownership:

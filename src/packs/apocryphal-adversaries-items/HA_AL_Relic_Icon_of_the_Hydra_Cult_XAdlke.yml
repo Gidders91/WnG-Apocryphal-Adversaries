@@ -1,0 +1,65 @@
+name: Icon of the Hydra Cult [Alpha Legion]
+type: gear
+_id: XAdlke9NErTa2CQZ
+img: modules/wng-core/assets/icons/gear/gear.webp
+folder: 5shxDPOT2OSmAePI
+sort: 0
+system:
+  quantity: 1
+  rarity: unique
+  description: <p>ALPHA LEGION, MILITARUM TRAITORIS, or CULTIST Adversary only.</p><p>A CULTIST or MILITARUM TRAITORIS Adversary gains the ALPHA LEGION keyword. While allied CULTIST or MILITARUM TRAITORIS Threats are within 6m of the Adversary, they gain +2 to their Defence against all ranged attacks from more than 12m away, as if in cover.</p>
+  value: 0
+  keywords: ""
+  equipped: false
+  traits: []
+effects:
+  - _id: YuQVu22vAaKssWvo
+    name: Icon of the Hydra Cult [Alpha Legion]
+    img: modules/wng-core/assets/icons/gear/gear.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Gains ALPHA LEGION
+          trigger: prePrepareDerivedData
+          script: "[Script.GainsAlphaIcG00m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: GainsAlphaLegion
+    _key: "!items.effects!XAdlke9NErTa2CQZ.YuQVu22vAaKssWvo"
+  - _id: OSsxwdJHHWrBa93F
+    name: Icon of the Hydra Cult [Alpha Legion]
+    img: modules/wng-core/assets/icons/gear/gear.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "6"
+        filter: return !this.actor.hasKeyword(["CULTIST","MILITARUM TRAITORIS"]) || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Icon of the Hydra Cult [Alpha Legion]
+          trigger: dialog
+          script: "[Script.IconOfTheHpy900m]"
+          options:
+            hideScript: "[Script.IconOfTheHpy900h]"
+            activateScript: "[Script.IconOfTheHpy900a]"
+            targeter: true
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: IconOfTheHydraCult
+    _key: "!items.effects!XAdlke9NErTa2CQZ.OSsxwdJHHWrBa93F"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!XAdlke9NErTa2CQZ"

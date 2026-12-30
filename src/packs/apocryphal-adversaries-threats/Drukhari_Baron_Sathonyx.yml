@@ -321,6 +321,84 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!Fk8e0jt2N5oogjTx.ddhCOKxBBGdz5XRb"
+  - name: Shadow Field
+    type: armour
+    _id: jJzAri0uwhNWM7wb
+    img: modules/wng-core/assets/icons/armour/armour.webp
+    system:
+      quantity: 1
+      rarity: common
+      description: <p>*8 AR.</p>
+      value: 0
+      keywords: ""
+      equipped: true
+      rating: 8
+      base: 0
+      traits:
+        - name: powerField
+      invulnerable: true
+    effects:
+      - _id: M7Gp2RqcQGSQF0o0
+        name: Shadow Field
+        img: modules/wng-core/assets/icons/armour/armour.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+            equipTransfer: true
+          scriptData:
+            - label: Shadow Field
+              trigger: dialog
+              script: "[Script.ShadowFielQdu00m]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+            - label: Ignore Shock
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+            - label: Shadow Field Fails
+              trigger: takeDamage
+              script: "[Script.ShadowFieldFails]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ShadowFieldSathonyx
+        _key: "!actors.items.effects!Fk8e0jt2N5oogjTx.jJzAri0uwhNWM7wb.M7Gp2RqcQGSQF0o0"
+    folder: null
+    sort: 0
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!Fk8e0jt2N5oogjTx.jJzAri0uwhNWM7wb"
+  - name: Skyboard
+    type: armour
+    _id: D6oZpon3NLLNvcM9
+    img: modules/wng-core/assets/icons/armour/armour.webp
+    system:
+      quantity: 1
+      rarity: common
+      description: <p>3 AR.</p>
+      value: 0
+      keywords: ""
+      equipped: true
+      rating: 3
+      base: 0
+      traits: []
+      invulnerable: false
+    effects: []
+    folder: null
+    sort: 0
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!Fk8e0jt2N5oogjTx.D6oZpon3NLLNvcM9"
   - name: Splinter Pods
     type: weapon
     _id: KCcUjuaoFfS3UZr8
@@ -635,71 +713,7 @@ items:
       requirements: ""
       description: <p>This Threat has two separate values for Resilience and Determination. At the start of a scene use the first (Shadow Field) value (shown). If, after rolling Determination, the Threat suffers any damage, the Shadow Field fails and the Threat uses the second value for the rest of the scene (see notes).</p>
       display: true
-    effects:
-      - _id: fx4oOlx2ycAnfRY0
-        name: Shadow Field
-        img: modules/wng-core/assets/icons/talents/talent.webp
-        type: base
-        system:
-          transferData:
-            type: document
-            documentType: Actor
-          scriptData:
-            - label: Determination against Mortal Wounds
-              trigger: preTakeDamage
-              script: "[Script.MortalDetermi2jU]"
-              options: {}
-            - label: Ignore Shock
-              trigger: dialog
-              script: "[Script.IgnoreShock00000]"
-              options:
-                hideScript: "[Script.NotDetermination]"
-                activateScript: "[Script.IsDetermination0]"
-            - label: Shadow Field Fails
-              trigger: takeDamage
-              script: "[Script.ShadowFieldFails]"
-              options: {}
-            - label: Shadow Field
-              trigger: dialog
-              script: "[Script.ShadowFielQdu03m]"
-              options:
-                hideScript: "[Script.NotDetermination]"
-                activateScript: "[Script.IsDetermination0]"
-          changes:
-            - key: system.combat.resilience.bonus
-              type: add
-              value: 8
-              phase: initial
-              priority: null
-        disabled: false
-        transfer: true
-        statuses: []
-        flags:
-          wng-apocryphal-adversaries:
-            automation: ShadowFieldSathonyx
-        _key: "!actors.items.effects!Fk8e0jt2N5oogjTx.mqsP38yiLCNSHOj6.fx4oOlx2ycAnfRY0"
-      - _id: dU7TN6rveM9ICO0L
-        name: Shadow Field Failed
-        img: modules/wng-core/assets/icons/talents/talent.webp
-        type: base
-        system:
-          transferData:
-            type: document
-            documentType: Actor
-          scriptData: []
-          changes:
-            - key: system.combat.resilience.bonus
-              type: add
-              value: 3
-              phase: initial
-              priority: null
-        disabled: true
-        transfer: true
-        statuses: []
-        flags:
-          wng-apocryphal-adversaries:
-            automation: ShadowFieldSathonyx
-        _key: "!actors.items.effects!Fk8e0jt2N5oogjTx.mqsP38yiLCNSHOj6.dU7TN6rveM9ICO0L"
+    effects: []
     folder: null
     sort: 0
     ownership:

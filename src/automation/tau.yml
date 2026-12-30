@@ -188,7 +188,7 @@ rules:
   ParadoxOfDuality:
     rules: [Paradox of Duality]
     scripts:
-      - { trigger: dialog, targeter: true, label: Paradox of Duality, hide: return !args.weapon;, activate: return true;, script: 'args.fields.ed.value = Math.max(1, args.fields.ed.value - game.settings.get("wrath-and-glory", "tier"));' }
+      - { trigger: dialog, targeter: true, label: Paradox of Duality, hide: return !args.weapon;, activate: return true;, script: "$TotalED\nargs.fields.ed.value -= Math.min(game.settings.get(\"wrath-and-glory\", \"tier\"), Math.max(0, ed - 1));" }
 
   # ---- Drones
   Aide:
@@ -207,10 +207,6 @@ rules:
     rules: [Shield Generator]
     text: on a 5 it has 1 Wound
     scripts: [{ trigger: takeDamage, label: Survives on a 5, script: $SurviveOnA5 }]
-  ShieldGenerator:
-    rules: [Shield Generator]
-    text: Determination against Mortal Wounds
-    scripts: [{ trigger: preTakeDamage, label: Determination against Mortal Wounds, script: $MortalDetermination }]
   ShieldDroneWounds:
     rules: [Shield Generator]
     text: its maximum Wounds are increased
@@ -441,7 +437,7 @@ rules:
   CounterfireDefenceSystem:
     rules: [Counterfire Defence System]
     scripts:
-      - { trigger: dialog, targeter: true, label: Counterfire Defence System (1 Ruin), hide: return !args.weapon;, script: "args.fields.ed.value = Math.min(1, args.fields.ed.value);", submission: $SpendRuin }
+      - { trigger: dialog, targeter: true, label: Counterfire Defence System (1 Ruin), hide: return !args.weapon;, script: "$TotalED\nargs.fields.ed.value -= Math.max(0, ed - 1);", submission: $SpendRuin }
   IridiumArmour:
     rules: [Iridium Battlesuit Armour]
     scripts: [{ trigger: prepareOwnedItemBaseData, label: 7 AR, script: 'if (args.item.type == "armour") args.item.system.rating = Math.max(7, args.item.system.rating);' }]

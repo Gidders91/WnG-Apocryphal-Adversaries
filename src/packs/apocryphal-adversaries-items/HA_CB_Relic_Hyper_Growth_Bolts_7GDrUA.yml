@@ -1,0 +1,70 @@
+name: Hyper-Growth Bolts [Creations of Bile]
+type: ammo
+_id: 7GDrUArmUWTBOxOJ
+img: modules/wng-core/assets/icons/gear/gear.webp
+folder: N9EsrtLqHX8iIwlw
+sort: 0
+system:
+  quantity: 1
+  rarity: unique
+  description: "<p>CREATIONS OF BILE Adversary only.</p><p>Choose one BOLT weapon the Adversary carries. The weapon can be loaded with Hyper-Growth ammunition. When the weapon is used to make a ranged attack, the Adversary may spend 1 Ruin to fire a Hyper-Growth bolt: The weapon gains the Careful, Fleshbane, and Inflict (Poisoned 7) qualities. While Poisoned by this attack, the target suffers 1d3+Tier Mortal Wounds at the start of each of their turns and gains the Staggered condition. The weapon gains +4ED. The weapon’s AP is -1.</p>"
+  value: 0
+  keywords: ""
+  effect: ""
+  traits:
+    - name: careful
+    - name: fleshbane
+    - name: inflict
+      rating: Poisoned 7
+effects:
+  - _id: LWfkFhpDic1G4zHW
+    name: Hyper-Growth Bolts [Creations of Bile]
+    img: modules/wng-core/assets/icons/gear/gear.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Item
+      scriptData:
+        - label: Hyper-Growth Bolts (1 Ruin)
+          trigger: dialog
+          script: "[Script.HyperGrowtD4h00m]"
+          options:
+            hideScript: "[Script.HyperGrowtD4h00h]"
+            activateScript: "[Script.HyperGrowtD4h00a]"
+            submissionScript: "[Script.SpendRuin0000000]"
+        - label: Hyper-Growth
+          trigger: applyDamage
+          script: "[Script.ApplyPoisonRider]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: HyperGrowthBolts
+    _key: "!items.effects!7GDrUArmUWTBOxOJ.LWfkFhpDic1G4zHW"
+  - _id: VUJaFRKFi00ujAMW
+    name: Hyper-Growth Bolts [1d3 + Tier]
+    img: modules/wng-core/assets/icons/gear/gear.webp
+    type: base
+    system:
+      transferData:
+        type: other
+        documentType: Actor
+      scriptData:
+        - label: Mortal Wounds and Staggered
+          trigger: startTurn
+          script: "[Script.HyperGrowtD4h10m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: HyperGrowthBolts
+    _key: "!items.effects!7GDrUArmUWTBOxOJ.VUJaFRKFi00ujAMW"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!7GDrUArmUWTBOxOJ"

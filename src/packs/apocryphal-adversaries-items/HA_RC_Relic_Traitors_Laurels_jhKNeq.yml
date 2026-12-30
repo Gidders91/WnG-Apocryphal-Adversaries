@@ -1,0 +1,69 @@
+name: Traitor’s Laurels [Red Corsairs]
+type: gear
+_id: jhKNeqDNs4zbYSIB
+img: modules/wng-core/assets/icons/gear/gear.webp
+folder: JvwB4HEMzTnVD4lV
+sort: 0
+system:
+  quantity: 1
+  rarity: unique
+  description: <p>RED CORSAIRS CHAMPION Adversary only.</p><p>The Adversary’s Weapon Skill and Leadership are increased by +2, and their Personal Threat is increased by +1. In addition, RED CORSAIRS allies within 6m of the Adversary may re-roll any failures on their Resolve tests.</p>
+  value: 0
+  keywords: ""
+  equipped: false
+  traits: []
+effects:
+  - _id: j5nmaknQE39lpPvQ
+    name: Traitor’s Laurels [Red Corsairs]
+    img: modules/wng-core/assets/icons/gear/gear.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData: []
+      changes:
+        - key: system.skills.weaponSkill.bonus
+          type: add
+          value: 2
+          phase: initial
+          priority: null
+        - key: system.skills.leadership.bonus
+          type: add
+          value: 2
+          phase: initial
+          priority: null
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: TraitorsLaurels
+    _key: "!items.effects!jhKNeqDNs4zbYSIB.j5nmaknQE39lpPvQ"
+  - _id: G9t3E8pTBDmPvjbL
+    name: Traitor’s Laurels [Red Corsairs]
+    img: modules/wng-core/assets/icons/gear/gear.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "6"
+        filter: return !this.actor.hasKeyword("RED CORSAIRS") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Traitor's Laurels [Red Corsairs]
+          trigger: rollTest
+          script: "[Script.TraitorsLaSPA10m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: TraitorsLaurels
+    _key: "!items.effects!jhKNeqDNs4zbYSIB.G9t3E8pTBDmPvjbL"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!jhKNeqDNs4zbYSIB"

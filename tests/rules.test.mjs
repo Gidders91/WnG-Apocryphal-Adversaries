@@ -82,6 +82,90 @@ test("a Dark Pact goes to the Threat that swears it, and to targeted Legionaries
   assert.deepEqual(log, []);
 });
 
+// ---------------------------------------------------------------- Legions
+
+const legion = (name) => items.find((i) => i.name.startsWith(name) && / \[.+\]$/.test(i.name));
+
+test("the traits and relics of the other Legions are here, as the types the system uses", () => {
+  const band = /\[(Black Legion|Word Bearers|Night Lords|Iron Warriors|Alpha Legion|Red Corsairs|Creations of Bile|Brazen Beasts|Crimson Slaughter|The Flawless Host|The Purge|The Scourged)\]$/;
+  const count = {};
+  for (const { type } of items.filter((i) => band.test(i.name))) count[type] = (count[type] ?? 0) + 1;
+  assert.deepEqual(count, { talent: 41, gear: 22, weapon: 15, armour: 3, ammo: 2, weaponUpgrade: 1 });
+  const traits = (name) => legion(name).system.traits.map((t) => [t.name, t.rating].filter(Boolean).join(" "));
+  assert.deepEqual(traits("Loyalty’s Reward"), ["bane IMPERIUM", "mortal 1"]);
+  assert.deepEqual(traits("Hydra’s Teeth"), ["careful", "rending 2", "warpWeapons"]);
+  assert.deepEqual(traits("Crown of the Blasphemer"), ["powerField"]);
+});
+
+test("special ammo changes the shot, whatever weapon fires it", () => {
+  const target = createActor("Target");
+  target.system.combat.defence.total = 5;
+  const weapon = createWeapon("ranged", "Boltgun");
+  weapon.system.damage.ap.base = -3;
+  // The dialog adds the weapon's own AP after the scripts
+  const shot = offer(script(legion("Hydra’s Teeth")), { weapon, target, fields: { difficulty: 7 } });
+  assert.deepEqual([shot.fields.difficulty, shot.fields.damage, shot.fields.ed.value], [3, 4, 2]); // Defence 1, and +2 for a Multi-Attack
+  const bolt = offer(script(legion("Hyper-Growth Bolts"), "Hyper-Growth Bolts (1 Ruin)"), { weapon, target });
+  assert.deepEqual([bolt.fields.ed.value, bolt.fields.ap.value - 3], [4, -1]);
+});
+
+test("an additional *4 AR does not stack with armour", () => {
+  for (const [worn, armour, total] of [[3, 4, 10], [5, 5, 11], [0, 4, 10]]) {
+    const actor = createActor("Champion");
+    Object.assign(actor.system.combat.resilience, { armour: worn, total: 6 + worn });
+    run(script(legion("Exalted Possession"), "Additional *4 AR").script, { actor });
+    const { resilience } = actor.system.combat;
+    assert.deepEqual([resilience.armour, resilience.total, resilience.invulnerable], [armour, total, true]);
+  }
+});
+
+test("The Voice of Lorgar widens auras that help allies, however often the sheet is prepared", () => {
+  const aura = (owner) => {
+    const effect = structuredClone(item(owner).effects[0]);
+    return { ...effect, _source: structuredClone(effect) };
+  };
+  const [ally, enemy] = [aura("Eternal Vendetta"), aura("Lord of Terror")];
+  const actor = { items: { contents: [{ effects: { contents: [ally, enemy] } }] } };
+  for (let i = 0; i < 2; i++) run(script(legion("The Voice of Lorgar"), "Auras +3m").script, { actor });
+  assert.deepEqual([ally, enemy].map((e) => e.system.transferData.area.radius), ["9", "6"]);
+});
+
+test("the Sightless Helm removes penalties and keeps a lower DN", () => {
+  const helm = script(legion("Sightless Helm"), "No DN Penalties");
+  const target = createActor("Target");
+  target.system.combat.defence.total = 4;
+  assert.equal(offer(helm, { weapon: ranged(), target, fields: { difficulty: 8 } }).fields.difficulty, 4);
+  assert.equal(offer(helm, { weapon: ranged(), target, fields: { difficulty: 2 } }).fields.difficulty, 2);
+  assert.equal(offer(helm, { weapon: ranged({ name: "blast", rating: 4 }), target, fields: { difficulty: 5 } }).fields.difficulty, 3);
+});
+
+test("rules that limit ED or AP count what the weapon itself has", () => {
+  const target = createActor("Target");
+  const attack = (ed, ap, kind = "ranged") => {
+    const weapon = createWeapon(kind, "Weapon");
+    weapon.system.damage.ed.base = ed;
+    weapon.system.damage.ap.base = ap;
+    return weapon;
+  };
+  // The rule, its label, the weapon, and the ED and AP that the finished dialog shows
+  const find = (name) => [...items, ...threats.flatMap((t) => t.items ?? [])].find((i) => i.name.endsWith(name) && i.effects?.length);
+  for (const [name, label, weapon, ed, ap] of [
+    ["Diaphanous Panoply", undefined, attack(5, -1), 3, -1],
+    ["Paradox of Duality", undefined, attack(5, 0), 2, 0], // Tier 3
+    ["Paradox of Duality", undefined, attack(2, 0), 1, 0],
+    ["Counterfire Defence System", undefined, attack(4, 0), 1, 0],
+    ["Void Armour", undefined, attack(1, -2), 1, -1],
+    ["Void Armour", undefined, attack(1, 0), 1, 0],
+    ["Mystical Unforging", "Mystical Unforging", attack(1, -4), 1, 0],
+    ["Penumbral Curse", "Penumbral Curse", attack(1, -2, "melee"), 1, -1],
+    ["Omen of Potency", "AP -4", attack(1, -1, "melee"), 1, -4],
+    ["Omen of Potency", "AP -4", attack(1, -5, "melee"), 1, -5],
+  ]) {
+    const { fields } = offer(script(find(name), label), { weapon, target });
+    assert.deepEqual([fields.ed.value + weapon.system.damage.ed.base, fields.ap.value + weapon.system.damage.ap.base], [ed, ap], name);
+  }
+});
+
 // ---------------------------------------------------------------- Tyranids
 
 test("Warp Field adds its dice and ignores Shock when rolling Determination, and at no other time", () => {
@@ -187,7 +271,7 @@ test("Rapid Fire doctrines add its rating at the ranges they allow", () => {
   assert.ok(offer(shooters, { weapon: rapid, fields: { range: "medium" } }).ticked);
   assert.ok(!offer(shooters, { weapon: rapid, fields: { range: "short" } }).ticked);
   assert.ok(offer(shooters, { weapon: ranged() }).hidden);
-  assert.equal(offer(shooters, { weapon: rapid, fields: { range: "medium" } }).fields.ed.value, 5);
+  assert.equal(offer(shooters, { weapon: rapid, fields: { range: "medium" } }).fields.ed.value, 2);
 
   const drill = script(item("Parade Drill"));
   assert.ok(offer(drill, { weapon: rapid, fields: { range: "long", aim: true } }).ticked);

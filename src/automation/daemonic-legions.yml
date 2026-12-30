@@ -275,8 +275,10 @@ rules:
             hide: $NotMelee
             activate: $IsMelee
             script: |
-              if (args.fields.ed.value > 1) args.fields.ed.value -= 1;
-              if (args.fields.ap.value < 0) args.fields.ap.value += 1;
+              $TotalED
+              $TotalAP
+              if (ed > 1) args.fields.ed.value -= 1;
+              if (ap < 0) args.fields.ap.value += 1;
   GazeOfFate:
     rules: [Gaze of Fate]
     effects:
@@ -617,7 +619,7 @@ rules:
     scripts: [{ note: Roll 1 bonus die for each Exalted Icon, when: melee }]
   DiaphanousPanoply:
     rules: [Diaphanous Panoply]
-    scripts: [{ trigger: dialog, label: Diaphanous Panoply, targeter: true, hide: $NotRanged, activate: $IsRanged, script: args.fields.ed.value = Math.ceil(args.fields.ed.value / 2); }]
+    scripts: [{ trigger: dialog, label: Diaphanous Panoply, targeter: true, hide: $NotRanged, activate: $IsRanged, script: "$TotalED\nargs.fields.ed.value -= Math.floor(ed / 2);" }]
   SlothfulClaws:
     rules: [Slothful Claws]
     scripts:

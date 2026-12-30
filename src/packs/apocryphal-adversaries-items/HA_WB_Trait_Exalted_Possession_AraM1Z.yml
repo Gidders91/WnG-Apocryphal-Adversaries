@@ -1,0 +1,60 @@
+name: Exalted Possession [Word Bearers]
+type: talent
+_id: AraM1ZZ8SVkscetD
+img: modules/wng-core/assets/icons/talents/talent.webp
+folder: k4PFHrDVkbUjHGOJ
+sort: 0
+system:
+  effect: ""
+  cost: 0
+  requirements: ""
+  description: <p>WORD BEARERS only.</p><p>The Adversary gains the DAEMON and DAEMONKIN keywords. The Adversary additionally has an additional AR of *4, which does not stack with their normal armour. Finally, the Adversary’s Strength and Speed are both increased by +2 (this will increase the damage of their melee weapons), and their Maximum Shock becomes “–“, meaning that they can no longer suffer Shock.</p>
+  display: true
+effects:
+  - _id: 7zH34QKergMhzchE
+    name: Exalted Possession [Word Bearers]
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Additional *4 AR
+          trigger: prepareDerivedData
+          script: "[Script.ExtraInvulNH900m]"
+          options: {}
+        - label: DAEMON and DAEMONKIN
+          trigger: prePrepareDerivedData
+          script: "[Script.GainsDaemogzk00m]"
+          options: {}
+        - label: No Maximum Shock
+          trigger: prepareDerivedData
+          script: "[Script.ExaltedPosyc600m]"
+          options: {}
+        - label: No Shock
+          trigger: takeDamage
+          script: "[Script.NoShock000000000]"
+          options: {}
+      changes:
+        - key: system.attributes.strength.bonus
+          type: add
+          value: 2
+          phase: initial
+          priority: null
+        - key: system.combat.speed
+          type: add
+          value: 2
+          phase: initial
+          priority: null
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: ExtraInvulnerableArmour, GainsDaemonKeywords, ExaltedPossession
+    _key: "!items.effects!AraM1ZZ8SVkscetD.7zH34QKergMhzchE"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!AraM1ZZ8SVkscetD"

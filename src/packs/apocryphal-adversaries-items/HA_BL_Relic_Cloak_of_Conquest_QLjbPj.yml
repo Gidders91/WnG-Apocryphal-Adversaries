@@ -1,0 +1,44 @@
+name: Cloak of Conquest [Black Legion]
+type: gear
+_id: QLjbPjRWqOyPEQqV
+img: modules/wng-core/assets/icons/gear/gear.webp
+folder: u8uUBIKhrLeTb7aa
+sort: 0
+system:
+  quantity: 1
+  rarity: unique
+  description: <p>BLACK LEGION Adversary only.</p><p>All BLACK LEGION allies within 6m add +2 to their Resolve.</p>
+  value: 0
+  keywords: ""
+  equipped: false
+  traits: []
+effects:
+  - _id: szjGr8W8VElBWTm1
+    name: Cloak of Conquest [Black Legion]
+    img: modules/wng-core/assets/icons/gear/gear.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "6"
+        filter: return !this.actor.hasKeyword("BLACK LEGION") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData: []
+      changes:
+        - key: system.combat.resolve.bonus
+          type: add
+          value: 2
+          phase: initial
+          priority: null
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: CloakOfConquest
+    _key: "!items.effects!QLjbPjRWqOyPEQqV.szjGr8W8VElBWTm1"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!QLjbPjRWqOyPEQqV"

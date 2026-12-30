@@ -68,8 +68,7 @@ scripts:
     if (args.test?.weapon?.isMelee && args.test.result.shifted.length > 0) args.modifiers.ap.push({ label: this.effect.name, value: parseInt(this.effect.specifier) });
   ShadowFieldFails: |
     if (!args.report.determination || args.wounds + args.mortal + args.shock <= 0) return;
-    await this.effect.update({ disabled: true });
-    await this.item.effects.find(e => e.name == "Shadow Field Failed").update({ disabled: false });
+    await this.item.update({ "system.equipped": false });
     this.script.message(`${this.actor.name}'s Shadow Field fails for the rest of the scene`);
 
 rules:
@@ -128,41 +127,26 @@ rules:
       - { name: 4. Painbringer, disabled: true, changes: [[system.combat.resilience.bonus, add, 2]] }
       - { name: 5. Serpentin, disabled: true, scripts: [{ label: Serpentin, add: { pool: 3 }, when: melee }] }
       - { name: 6. Splintermind, disabled: true, changes: [[system.combat.resolve.bonus, add, 2]], scripts: [{ label: Splintermind, add: { pool: 2 }, when: ranged }] }
-  ShadowFieldArchon:
-    # The second effect holds the values printed for when the field has failed. The Archon's *8 AR is an armour item
+  ShadowField:
+    # 9d6 in place of Toughness. The armour item holds the *8 AR and the Power Field trait, and all of it stops
+    # when the field fails, because the script takes it off. Equip it again for the next scene
     rules: [Shadow Field]
-    types: [talent]
-    only: [Archon]
-    effects:
-      - name: Shadow Field
-        scripts:
-          - &field
-            - { trigger: preTakeDamage, label: Determination against Mortal Wounds, script: $MortalDetermination }
-            - { trigger: dialog, label: Ignore Shock, script: $IgnoreShock, hide: $NotDetermination, activate: $IsDetermination }
-            - { trigger: takeDamage, label: Shadow Field Fails, script: $ShadowFieldFails }
-          - { add: { pool: 6 }, when: determination }
-      - { name: Shadow Field Failed, disabled: true, changes: [[system.combat.resilience.bonus, add, -4]] }
-  ShadowFieldSliscus:
-    rules: [Shadow Field]
-    types: [talent]
-    only: [Duke Sliscus]
-    effects:
-      - { name: Shadow Field, changes: [[system.combat.resilience.bonus, add, 8]], scripts: [*field, { add: { pool: 6 }, when: determination }] }
-      - { name: Shadow Field Failed, disabled: true, changes: [[system.combat.resilience.bonus, add, 4]] }
-  ShadowFieldVect:
-    rules: [Shadow Field]
-    types: [talent]
-    only: [Asdrubael Vect]
-    effects:
-      - { name: Shadow Field, changes: [[system.combat.resilience.bonus, add, 8]], scripts: [*field, { add: { pool: 5 }, when: determination }] }
-      - { name: Shadow Field Failed, disabled: true, changes: [[system.combat.resilience.bonus, add, 4]], scripts: [{ add: { pool: -1 }, when: determination }] }
+    types: [armour]
+    only: [Archon, Asdrubael Vect, Duke Sliscus]
+    transfer: { equip: true }
+    scripts:
+      - { add: { pool: 6 }, when: determination }
+      - { trigger: dialog, label: Ignore Shock, script: $IgnoreShock, hide: $NotDetermination, activate: $IsDetermination }
+      - { trigger: takeDamage, label: Shadow Field Fails, script: $ShadowFieldFails }
   ShadowFieldSathonyx:
     rules: [Shadow Field]
-    types: [talent]
+    types: [armour]
     only: [Baron Sathonyx]
-    effects:
-      - { name: Shadow Field, changes: [[system.combat.resilience.bonus, add, 8]], scripts: [*field, { add: { pool: 5 }, when: determination }] }
-      - { name: Shadow Field Failed, disabled: true, changes: [[system.combat.resilience.bonus, add, 3]] }
+    transfer: { equip: true }
+    scripts:
+      - { add: { pool: 5 }, when: determination }
+      - { trigger: dialog, label: Ignore Shock, script: $IgnoreShock, hide: $NotDetermination, activate: $IsDetermination }
+      - { trigger: takeDamage, label: Shadow Field Fails, script: $ShadowFieldFails }
   DualWieldDrukhari:
     rules: [Dual Wield]
     scripts: [{ add: { dn: -2 }, when: multi }]
@@ -622,5 +606,8 @@ rules:
   OneStepAhead: { rules: [Determination], only: [Aurelia Malys], scripts: [{ label: One Step Ahead, add: { pool: 6 }, when: determination }] }
   QuicksilverDodge: { rules: [Determination], only: [Lelith Hesperax], scripts: [{ label: Quicksilver Dodge, add: { pool: 8 }, when: determination }] }
   LightningDodge: { rules: [Determination], only: [Succubus], scripts: [{ label: Lightning Dodge, add: { pool: 4 }, when: determination }] }
-  DrukhariDice3: { rules: [Determination], only: [Hekatrix, Hekatrix Bloodbrides, Reaver, Wych], scripts: [{ label: Printed Dice, add: { pool: 3 }, when: determination }] }
+  # A Wychsuit has the Agile trait: Agility in place of Toughness (Apocrypha v9, p.397 and 398). Not so for the Reaver, whose Agility is 6
+  Wychsuit: { rules: [Determination], only: [Hekatrix, Hekatrix Bloodbrides, Wych], scripts: [{ label: Agile (Wychsuit), add: { pool: 3 }, when: determination }] }
+  ReaverDice: { rules: [Determination], only: [Reaver], scripts: [{ label: Printed Dice, add: { pool: 3 }, when: determination }] }
+  VectDice: { rules: [Determination], only: [Asdrubael Vect], scripts: [{ label: Printed Dice, add: { pool: -1 }, when: determination }] }
   ClawedFiendDice: { rules: [Determination], only: [Clawed Fiend], scripts: [{ label: Printed Dice, add: { pool: -4 }, when: determination }] }

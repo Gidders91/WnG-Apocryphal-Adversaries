@@ -10,7 +10,7 @@ Drop ready-to-play enemies onto the map: infantry, walkers, grav-tanks, psykers,
 C'tan, daemon primarchs and named warlords, each with weapons, talents, abilities
 and threat-tier options.
 
-**Ten factions.** 594 actors and 580 items in two compendia. The only
+**Ten factions.** 594 actors and 702 items in two compendia. The only
 outstanding supplement is the work-in-progress Adeptus Astartes, which will be
 added once Nathan finalises it.
 
@@ -75,8 +75,8 @@ Install them for the full, linked experience.
 | Daemonic Legions | 52 | 86 | Four gods and Be'Lakor; four psychic disciplines |
 | Astra Militarum | 88 | 80 | Cadia, Catachan, Krieg; Tempestus; named heroes; Regimental Doctrines |
 | Malicious Miscellany | 63 | 27 | Slaugth, Hrud, Seraphon, Agents of the Imperium |
-| Heretic Astartes | 111 | 181 | Base legion plus Death Guard, Emperor's Children, Thousand Sons, World Eaters |
-| **Total** | **594** | **618** | |
+| Heretic Astartes | 111 | 265 | Base legion plus Death Guard, Emperor's Children, Thousand Sons, World Eaters; traits and relics of every Legion |
+| **Total** | **594** | **702** | |
 
 Source PDF revisions and per-faction conversion notes live in
 [CONVERSION-STATUS.md](CONVERSION-STATUS.md).

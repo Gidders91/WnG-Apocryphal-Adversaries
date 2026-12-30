@@ -1,0 +1,42 @@
+name: Siege Lord [Iron Warriors]
+type: talent
+_id: YbkH8wix7rVW8zRR
+img: modules/wng-core/assets/icons/talents/talent.webp
+folder: aMXykfG2Dm0ACzgf
+sort: 0
+system:
+  effect: ""
+  cost: 0
+  requirements: ""
+  description: <p>IRON WARRIORS only.</p><p>All IRON WARRIORS allies within 6m of the Adversary add +Tier ED to the damage of all attacks made against vehicles or buildings, so long as the attacks have a base damage of 14 or higher.</p>
+  display: true
+effects:
+  - _id: hkhcjAk138JgtjWt
+    name: Siege Lord [Iron Warriors]
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "6"
+        filter: return !this.actor.hasKeyword("IRON WARRIORS") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Siege Lord (Vehicles and Buildings)
+          trigger: dialog
+          script: "[Script.SiegeLord000000m]"
+          options:
+            hideScript: "[Script.SiegeLord000000h]"
+            activateScript: "[Script.SiegeLord000000a]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: SiegeLord
+    _key: "!items.effects!YbkH8wix7rVW8zRR.hkhcjAk138JgtjWt"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!YbkH8wix7rVW8zRR"

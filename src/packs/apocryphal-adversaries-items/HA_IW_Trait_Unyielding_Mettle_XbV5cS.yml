@@ -1,0 +1,47 @@
+name: Unyielding Mettle [Iron Warriors]
+type: talent
+_id: XbV5cSKJOLL2HoMJ
+img: modules/wng-core/assets/icons/talents/talent.webp
+folder: aMXykfG2Dm0ACzgf
+sort: 0
+system:
+  effect: ""
+  cost: 0
+  requirements: ""
+  description: <p>IRON WARRIORS only.</p><p>The Adversary’s Toughness is increased by +2, which in turn will increase the Adversary's Resilience, Maximum Wounds, and Determination. Further, the Warlord may re-roll any dice which roll 1 on their Determination rolls.</p>
+  display: true
+effects:
+  - _id: DLOOqQGHUR8sqH9G
+    name: Unyielding Mettle [Iron Warriors]
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Unyielding Mettle [Iron Warriors]
+          trigger: rollTest
+          script: "[Script.RerollsDetFkY00m]"
+          options: {}
+        - label: Maximum Wounds
+          trigger: prepareDerivedData
+          script: "[Script.RaisesMaxiH1p00m]"
+          options: {}
+      changes:
+        - key: system.attributes.toughness.bonus
+          type: add
+          value: 2
+          phase: initial
+          priority: null
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: RerollsDeterminationOnes, RaisesMaximumWounds, UnyieldingMettle
+    _key: "!items.effects!XbV5cSKJOLL2HoMJ.DLOOqQGHUR8sqH9G"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!XbV5cSKJOLL2HoMJ"

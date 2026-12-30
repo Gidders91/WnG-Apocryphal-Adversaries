@@ -1,0 +1,52 @@
+name: Sightless Helm [Black Legion]
+type: gear
+_id: eNJ2IM8Yrcgv1Bbq
+img: modules/wng-core/assets/icons/gear/gear.webp
+folder: u8uUBIKhrLeTb7aa
+sort: 0
+system:
+  quantity: 1
+  rarity: unique
+  description: <p>BLACK LEGION or CULTIST Adversaries only.</p><p>A CULTIST with this item gains the BLACK LEGION keyword. The bearer’s attacks never suffer any DN modifiers. In addition, attacks the bearer makes improve their AP by 1 (i.e., from AP -1 to AP -2).</p>
+  value: 0
+  keywords: ""
+  equipped: false
+  traits: []
+effects:
+  - _id: amkAbpTGjZNfoPZb
+    name: Sightless Helm [Black Legion]
+    img: modules/wng-core/assets/icons/gear/gear.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: CULTIST Gains BLACK LEGION
+          trigger: prePrepareDerivedData
+          script: "[Script.GainsBlackH2q00m]"
+          options: {}
+        - label: Sightless Helm [Black Legion]
+          trigger: dialog
+          script: "[Script.SightlessHelm00m]"
+          options:
+            hideScript: "[Script.SightlessHelm00h]"
+            activateScript: "[Script.SightlessHelm00a]"
+        - label: No DN Penalties
+          trigger: dialog
+          script: "[Script.SightlessHelm01m]"
+          options:
+            hideScript: "[Script.SightlessHelm01h]"
+            activateScript: "[Script.SightlessHelm01a]"
+            submissionScript: "[Script.SightlessHelm01s]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: GainsBlackLegion, SightlessHelm
+    _key: "!items.effects!eNJ2IM8Yrcgv1Bbq.amkAbpTGjZNfoPZb"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!eNJ2IM8Yrcgv1Bbq"

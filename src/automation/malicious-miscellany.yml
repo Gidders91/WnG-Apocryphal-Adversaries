@@ -372,7 +372,7 @@ rules:
     rules: [Void Armour]
     effects:
       - scripts:
-          - { trigger: dialog, label: Void Armour, script: args.fields.ap.value += 1;, hide: return !args.weapon || args.fields.ap.value >= 0;, activate: return true;, targeter: true }
+          - { trigger: dialog, label: Void Armour, script: "$TotalAP\nif (ap < 0) args.fields.ap.value += 1;", hide: return !args.weapon;, activate: return true;, targeter: true }
   WadeIn:
     rules: [Wade In]
     effects:
@@ -558,7 +558,7 @@ rules:
     effects:
       - transfer: { area: 6 }
         scripts:
-          - { trigger: dialog, label: Mystical Unforging, script: args.fields.ap.value = 0;, hide: $NotAttack, activate: $IsAttack }
+          - { trigger: dialog, label: Mystical Unforging, script: "$TotalAP\nargs.fields.ap.value -= ap;", hide: $NotAttack, activate: $IsAttack }
   PsychicFortitude:
     rules: [Psychic Fortitude]
     potency: true
@@ -796,4 +796,6 @@ rules:
   LightningReflexes: { rules: [Determination], only: [Callidus Assassin, Culexus Assassin, Vindicare Assassin], scripts: [{ label: Lightning Reflexes, add: { pool: 2 }, when: determination }] }
   LightningReflexesEversor: { rules: [Determination], only: [Eversor Assassin], scripts: [{ label: Lightning Reflexes, add: { pool: 1 }, when: determination }] }
   MiscellanyDice1: { rules: [Determination], only: ["Arbites R-VR Cyber-Mastiff", Navis Gheistskull], scripts: [{ label: Printed Dice, add: { pool: 1 }, when: determination }] }
-  MiscellanyDice2: { rules: [Determination], only: ["Anathema Psykana Knight-Centura", Anathema Psykana Prosecutor, Anathema Psykana Vigilator, Anathema Psykana Witchseeker, Eshin Deathmaster, "Eshin Gloom-Runners"], scripts: [{ label: Printed Dice, add: { pool: 2 }, when: determination }] }
+  # Vratine Armour has the Agile trait: Agility in place of Toughness (Apocrypha v9, p.396 and 398)
+  VratineArmour: { rules: [Determination], only: ["Anathema Psykana Knight-Centura", Anathema Psykana Prosecutor, Anathema Psykana Vigilator, Anathema Psykana Witchseeker], scripts: [{ label: Agile (Vratine Armour), add: { pool: 2 }, when: determination }] }
+  MiscellanyDice2: { rules: [Determination], only: [Eshin Deathmaster, "Eshin Gloom-Runners"], scripts: [{ label: Printed Dice, add: { pool: 2 }, when: determination }] }

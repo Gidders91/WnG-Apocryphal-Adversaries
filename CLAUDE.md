@@ -1,6 +1,6 @@
 # An Abundance of Apocryphal Adversaries, automated fork
 
-A Foundry VTT 14 module for the Wrath & Glory system: 594 Threats and 618 items from Nathan
+A Foundry VTT 14 module for the Wrath & Glory system: 594 Threats and 702 items from Nathan
 Dowdell's fan bestiary. This fork (Gidders91) adds scripts for their rules.
 Upstream is flippelt/WnG-Apocryphal-Adversaries.
 
@@ -43,13 +43,18 @@ After changing a rule or a source, in this order:
     Guardian Field's +2 Resilience.
   - Determination: a dialog option that ticks itself, `{ add: { pool: 6 }, when: determination }`, on the
     named talent (Warp Field) or on the Threat's Determination ability. The sheet keeps showing Toughness.
-  - Armour and shields on the Resilience line: an armour item each. The Shield trait adds AR to Defence.
+  - Armour and shields on the Resilience line: an armour item each, all worn (Autarch Armour and Force Shield).
+    The Shield trait adds AR to Defence.
   - If nothing printed explains the difference, report it.
 - **One effect, several scripts.** Everything an ability does to the same recipient is one effect, named after
   the ability. The script labels say what each part does. Use a second effect only for another recipient (the
   owner and an aura), or for a choice (Dark Pacts, orders, Combat Drugs). `npm run automate` joins them.
 - **Invulnerable AR.** AR printed with a * is ticked on the armour itself, not set by a script.
+- **System features first.** If the system has a feature that does the job, use it instead of a script or effect:
+  an armour trait, an armour item, ammo, a weapon upgrade.
 - **Force Field.** On armour it means the Power Field trait (*An Abundance of Apocrypha* v9, chapter IV, p.397).
+  The trait allows Determination against Mortal Wounds, so the wearer gets no script for that. A Force Shield has
+  the Shield trait as well.
 - **Melee damage.** A stat block prints the total, a weapon profile prints (S) + X. Weapons on Threats
   store X, so that the sheet shows the total. If Strength does not apply, set `damage.attribute: ""`
   and say so in the description.

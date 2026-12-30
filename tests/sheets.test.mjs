@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { STATISTICS, calculate, printedDetermination } from "../tools/stats.mjs";
-import { item, items, threat, threats } from "./packs.mjs";
+import { code, item, items, threat, threats } from "./packs.mjs";
 
 const strength = (actor) => {
   const { base, rating, bonus } = actor.system.attributes.strength;
@@ -72,7 +72,7 @@ test("a bonus comes from the ability that prints it", () => {
 
 test("no hidden bonus is added", () => {
   const hidden = threats.flatMap((t) => (t.type === "threat" ? Object.keys(STATISTICS).filter((key) => t.system.combat[key]?.bonus) : []));
-  assert.ok(hidden.length <= 198, `${hidden.length} hidden bonuses. Lower the number here when some are removed`);
+  assert.ok(hidden.length <= 193, `${hidden.length} hidden bonuses. Lower the number here when some are removed`);
 });
 
 test("AR printed with a * is ticked as invulnerable", () => {
@@ -82,16 +82,40 @@ test("AR printed with a * is ticked as invulnerable", () => {
   }
 });
 
-test("armour printed with Force Field has the Power Field trait", () => {
-  const field = (i) => i.type === "armour" && /Force Field/.test(i.system.description);
-  const armour = threats.flatMap((t) => (t.items ?? []).filter(field));
-  assert.deepEqual(armour.map((i) => i.name).sort(), ["Shield of the Old Ones", "Sigil of Corruption"]);
-  for (const { name, system } of armour) assert.ok(system.traits.some((t) => t.name === "powerField"), name);
+const worn = (name) => threat(name).items.filter((i) => i.type === "armour" && i.system.equipped);
+const has = (armour, trait) => armour.system.traits.some((t) => t.name === trait);
+
+test("Threats with a force field have the Power Field trait, and no script that does the same", () => {
+  const fields = threats.filter((t) => t.items?.some((i) => i.type === "armour" && i.system.equipped && has(i, "powerField")));
+  assert.equal(fields.length, 50);
+  for (const actor of fields) {
+    // Thousand Sons may do it without armour, but none of them wears a field
+    const scripts = actor.items.flatMap((i) => i.effects ?? []).filter((e) => e.system.transferData.type === "document").flatMap((e) => e.system.scriptData);
+    assert.ok(!scripts.some((s) => s.script === "[Script.MortalDeterminat]" || /mortalDetermination = true/.test(code(s.script))), actor.name);
+  }
+  for (const armour of threats.flatMap((t) => t.items ?? []).filter((i) => i.type === "armour" && /^(Refractor Field|Force Shield|Rosarius|Rune Armour|Shadow Field|Aura of Dark Glory|Shield Generator|Voidsheen Cloak)$/.test(i.name))) {
+    assert.ok(has(armour, "powerField") && armour.system.invulnerable, armour.name);
+  }
+});
+
+test("each armour a stat block prints is an item of its own", () => {
+  const pairs = threats.flatMap((t) => (t.items ?? []).filter((i) => i.type === "armour" && i.name.includes("&")).map(() => t.name));
+  assert.deepEqual(pairs, ["Arbites Proctor"]); // prints one AR for "Arbites Carapace & Flak Greatcoat"
+  for (const [name, armour, shield, defence, resilience] of [
+    ["Autarch", "Autarch Armour", "Force Shield", 9, 13],
+    ["Prince Yriel of Iyanden", "Autarch Armour", "Force Shield", 9, 13],
+    ["Anathema Psykana Knight-Centura", "Vratine Armour", "Voidsheen Cloak", 6, 11],
+    ["Navis Endurant", "Navis Armoured Voidsuit", "Endurant Shield", 4, 11],
+  ]) {
+    assert.deepEqual(worn(name).map((i) => i.name), [armour, shield]);
+    assert.ok(has(worn(name)[1], "shield"), name);
+    const shown = calculate(threat(name));
+    assert.deepEqual([shown.defence, shown.resilience], [defence, resilience], name);
+  }
 });
 
 test("the Dark Apostle wears Power Armour and the Sigil of Corruption", () => {
-  const worn = threat("Dark Apostle").items.filter((i) => i.type === "armour" && i.system.equipped);
-  assert.deepEqual(worn.map((i) => [i.name, i.system.rating, i.system.invulnerable]), [["Power Armour", 5, false], ["Sigil of Corruption", 4, true]]);
+  assert.deepEqual(worn("Dark Apostle").map((i) => [i.name, i.system.rating, i.system.invulnerable]), [["Power Armour", 5, false], ["Sigil of Corruption", 4, true]]);
   assert.equal(calculate(threat("Dark Apostle")).resilience, 13);
 });
 
@@ -118,7 +142,7 @@ test("a Shadow Field that fails leaves the second values printed", () => {
     const actor = structuredClone(threat(name));
     const shown = () => [calculate(actor).resilience, calculate(actor).determination];
     assert.deepEqual(shown(), before, name);
-    for (const effect of actor.items.flatMap((i) => i.effects ?? []).filter((e) => e.name.startsWith("Shadow Field"))) effect.disabled = !effect.disabled;
+    actor.items.find((i) => i.type === "armour" && i.name === "Shadow Field").system.equipped = false;
     assert.deepEqual(shown(), after, name);
   }
 });

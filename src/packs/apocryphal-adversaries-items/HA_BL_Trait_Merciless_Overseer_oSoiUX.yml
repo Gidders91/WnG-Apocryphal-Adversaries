@@ -1,0 +1,42 @@
+name: Merciless Overseer [Black Legion]
+type: talent
+_id: oSoiUXUwsRjmCAH7
+img: modules/wng-core/assets/icons/talents/talent.webp
+folder: Efhaettq60cvQW5J
+sort: 0
+system:
+  effect: ""
+  cost: 0
+  requirements: ""
+  description: <p>BLACK LEGION only.</p><p>The Adversary, and all BLACK LEGION allies within 6m add +Tier to the Salvo ratings of any weapons with the Assault or Rapid Fire (X) qualities.</p>
+  display: true
+effects:
+  - _id: Q6j4tQB8ee5Ogjce
+    name: Merciless Overseer [Black Legion]
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "6"
+          aura:
+            transferred: true
+        filter: return !this.actor.hasKeyword("BLACK LEGION") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Salvo +Tier
+          trigger: prepareOwnedItemBaseData
+          script: "[Script.MercilessOKVb00m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: MercilessOverseer
+    _key: "!items.effects!oSoiUXUwsRjmCAH7.Q6j4tQB8ee5Ogjce"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!oSoiUXUwsRjmCAH7"

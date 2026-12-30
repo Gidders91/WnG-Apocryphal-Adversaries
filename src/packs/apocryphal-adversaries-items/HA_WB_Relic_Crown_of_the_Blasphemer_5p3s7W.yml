@@ -1,0 +1,70 @@
+name: Crown of the Blasphemer [Word Bearers]
+type: armour
+_id: 5p3s7WqdyGC4VfAn
+img: modules/wng-core/assets/icons/armour/armour.webp
+folder: gIw7BFUm2Rcf2JvE
+sort: 0
+system:
+  quantity: 1
+  rarity: unique
+  description: <p>WORD BEARERS or CULTIST Adversary only.</p><p>A CULTIST Adversary gains the WORD BEARERS keyword. The bearer has an Invulnerable Armour Rating of *4 AR with the Force Field trait. Once per scene, as a Free Action when targeted by an attack, the bearer may improve this to *6 AR until the start of the bearer’s next turn.</p>
+  value: 0
+  keywords: ""
+  equipped: false
+  rating: 4
+  base: 0
+  traits:
+    - name: powerField
+  invulnerable: true
+effects:
+  - _id: YGAwFFRJcHP7M0r4
+    name: Crown of the Blasphemer [Word Bearers]
+    img: modules/wng-core/assets/icons/armour/armour.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+        equipTransfer: true
+      scriptData:
+        - label: CULTIST Gains WORD BEARERS
+          trigger: prePrepareDerivedData
+          script: "[Script.GainsWordB31W00m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: GainsWordBearers
+    _key: "!items.effects!5p3s7WqdyGC4VfAn.YGAwFFRJcHP7M0r4"
+  - _id: Exg8QFqduhXWMb4E
+    name: Crown of the Blasphemer (*6 AR)
+    img: modules/wng-core/assets/icons/armour/armour.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        selfOnly: true
+        testIndependent: true
+      scriptData:
+        - label: "*6 AR"
+          trigger: prepareOwnedItemBaseData
+          script: "[Script.CrownOfTheRbc00m]"
+          options: {}
+        - label: Ends on the Source's Next Turn
+          trigger: updateCombat
+          script: "[Script.UntilSourceTurn0]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: CrownOfTheBlasphemer
+    _key: "!items.effects!5p3s7WqdyGC4VfAn.Exg8QFqduhXWMb4E"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!5p3s7WqdyGC4VfAn"

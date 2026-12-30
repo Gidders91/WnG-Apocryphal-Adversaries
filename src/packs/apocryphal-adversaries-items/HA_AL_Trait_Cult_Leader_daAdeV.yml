@@ -1,0 +1,53 @@
+name: Cult Leader [Alpha Legion]
+type: talent
+_id: daAdeVL6tue7H6nu
+img: modules/wng-core/assets/icons/talents/talent.webp
+folder: xYk0d9WgJWi3lm5w
+sort: 0
+system:
+  effect: ""
+  cost: 0
+  requirements: ""
+  description: <p>ALPHA LEGION only.</p><p>All MILITARUM TRAITORIS and CULTIST allies within 9m gain the ALPHA LEGION keyword and the associated special rule. Further, they add +Tier dice to any attacks they make, and improve the attacks’ AP by 1 (i.e., from AP – to AP -1).</p>
+  display: true
+effects:
+  - _id: 077tx7SECw0zkf5e
+    name: Cult Leader [Alpha Legion]
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "9"
+        filter: return !this.actor.hasKeyword(["MILITARUM TRAITORIS","CULTIST"]) || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Gains ALPHA LEGION
+          trigger: prePrepareDerivedData
+          script: "[Script.CultLeader00000m]"
+          options: {}
+        - label: Alpha Legion (More than 12m Away)
+          trigger: dialog
+          script: "[Script.CultLeader00001m]"
+          options:
+            hideScript: "[Script.CultLeader00001h]"
+            activateScript: "[Script.CultLeader00001a]"
+            targeter: true
+        - label: Cult Leader [Alpha Legion]
+          trigger: dialog
+          script: "[Script.CultLeader00002m]"
+          options:
+            hideScript: "[Script.CultLeader00002h]"
+            activateScript: "[Script.CultLeader00002a]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: CultLeader
+    _key: "!items.effects!daAdeVL6tue7H6nu.077tx7SECw0zkf5e"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!daAdeVL6tue7H6nu"

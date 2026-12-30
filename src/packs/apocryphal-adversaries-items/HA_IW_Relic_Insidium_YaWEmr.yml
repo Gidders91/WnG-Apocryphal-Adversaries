@@ -1,0 +1,59 @@
+name: Insidium [Iron Warriors]
+type: gear
+_id: YaWEmrvqPkrhf3Ua
+img: modules/wng-core/assets/icons/gear/gear.webp
+folder: v8CJ3ptB9qx38864
+sort: 0
+system:
+  quantity: 1
+  rarity: unique
+  description: <p>IRON WARRIORS Adversary only; they must lack the DAEMON keyword.</p><p>The Adversary gains the DAEMON and DAEMONKIN keyword, and their size becomes Large. In addition, the Adversary’s Strength and Toughness are increased by +2 (which will affect melee damage, Resilience, Maximum Wounds, and Determination).</p>
+  value: 0
+  keywords: ""
+  equipped: false
+  traits: []
+effects:
+  - _id: Me56gc49ZNYCqOlm
+    name: Insidium [Iron Warriors]
+    img: modules/wng-core/assets/icons/gear/gear.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Maximum Wounds
+          trigger: prepareDerivedData
+          script: "[Script.RaisesMaxiH1p00m]"
+          options: {}
+        - label: DAEMON and DAEMONKIN
+          trigger: prePrepareDerivedData
+          script: "[Script.GainsDaemogzk00m]"
+          options: {}
+      changes:
+        - key: system.attributes.strength.bonus
+          type: add
+          value: 2
+          phase: initial
+          priority: null
+        - key: system.attributes.toughness.bonus
+          type: add
+          value: 2
+          phase: initial
+          priority: null
+        - key: system.combat.size
+          type: override
+          value: large
+          phase: initial
+          priority: null
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: RaisesMaximumWounds, GainsDaemonKeywords, PrimeTestSubject, Insidium
+    _key: "!items.effects!YaWEmrvqPkrhf3Ua.Me56gc49ZNYCqOlm"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!YaWEmrvqPkrhf3Ua"

@@ -25,7 +25,8 @@ export function calculate(threat, { hidden = true, effects = true } = {}) {
   const attribute = Object.fromEntries(Object.entries(attributes).map(([key, part]) => [key, total(part)]));
   const bonus = (key) => (hidden ? (combat[key]?.bonus ?? 0) : 0) + (added[`system.combat.${key}.bonus`] ?? 0);
 
-  const active = effects ? threat.items.flatMap((i) => i.effects ?? []).filter((e) => !e.disabled && e.system.transferData.type === "document") : [];
+  const works = (e, item) => !e.disabled && e.system.transferData.type === "document" && (!e.system.transferData.equipTransfer || item.system.equipped);
+  const active = effects ? threat.items.flatMap((i) => (i.effects ?? []).filter((e) => works(e, i))) : [];
   const added = {};
   let from = combat.determination?.attribute || "toughness";
   for (const change of active.flatMap((e) => e.system.changes ?? [])) {

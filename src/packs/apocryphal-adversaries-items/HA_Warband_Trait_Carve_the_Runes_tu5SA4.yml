@@ -1,0 +1,43 @@
+name: Carve the Runes [Brazen Beasts]
+type: talent
+_id: tu5SA4z1AGjFwN5g
+img: modules/wng-core/assets/icons/talents/talent.webp
+folder: Q86Q8pPRAHw9BPNO
+sort: 0
+system:
+  effect: ""
+  cost: 0
+  requirements: ""
+  description: <p>BRAZEN BEASTS only.</p><p>Each time this Adversary slays a Player Character or an Adversary Threat, add +1 to Ruin, and increase the Adversary’s Strength score (this will increase their melee damage accordingly).</p>
+  display: true
+effects:
+  - _id: n2iTcCDo1oTuUK30
+    name: Carve the Runes [Brazen Beasts]
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Slew a Player Character or Adversary
+          trigger: manual
+          script: "[Script.CarveTheRunes00m]"
+          options: {}
+      changes:
+        - key: system.attributes.strength.bonus
+          type: add
+          value: 0
+          phase: initial
+          priority: null
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: CarveTheRunes
+    _key: "!items.effects!tu5SA4z1AGjFwN5g.n2iTcCDo1oTuUK30"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!tu5SA4z1AGjFwN5g"

@@ -1,0 +1,63 @@
+name: Hate-Fuelled Demagogue [Word Bearers]
+type: talent
+_id: 3SoKodv99Ke8AUpA
+img: modules/wng-core/assets/icons/talents/talent.webp
+folder: k4PFHrDVkbUjHGOJ
+sort: 0
+system:
+  effect: ""
+  cost: 0
+  requirements: ""
+  description: <p>WORD BEARERS only.</p><p>All CULTIST allies within 6m of the Adversary gain the Death to the False Emperor ability. All WORD BEARERS allies within 6m of the Adversary improve Death to the False Emperor, gaining two additional dice for each Exalted Icon rolled on melee attacks.</p>
+  display: true
+effects:
+  - _id: eM7N7KUuvnuRDm7w
+    name: Hate-Fuelled Demagogue (CULTIST)
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "6"
+        filter: return !this.actor.hasKeyword("CULTIST") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Hate-Fuelled Demagogue (CULTIST)
+          trigger: rollTest
+          script: "[Script.HateFuellefT900m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: HateFuelledDemagogue
+    _key: "!items.effects!3SoKodv99Ke8AUpA.eM7N7KUuvnuRDm7w"
+  - _id: I6PpRyt2a2hcWsJz
+    name: Hate-Fuelled Demagogue (WORD BEARERS)
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "6"
+        filter: return !this.actor.hasKeyword("WORD BEARERS") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Hate-Fuelled Demagogue (WORD BEARERS)
+          trigger: rollTest
+          script: "[Script.HateFuellefT910m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: HateFuelledDemagogue
+    _key: "!items.effects!3SoKodv99Ke8AUpA.I6PpRyt2a2hcWsJz"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!3SoKodv99Ke8AUpA"

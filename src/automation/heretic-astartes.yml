@@ -1,5 +1,5 @@
 # Heretic Astartes and their Legions
-folders: "^(Heretic|Death Guard|Thousand Sons|Emperor|World Eaters)"
+folders: "^(Heretic|Death Guard|Thousand Sons|Emperor|World Eaters|Black Legion|Word Bearers|Night Lords|Iron Warriors|Alpha Legion|Red Corsairs|Creations of Bile|Renegade Warbands)"
 
 scripts:
   # Contagion Range is the GM's current Ruin in metres. A victim near several carriers suffers each Contagion once
@@ -155,7 +155,7 @@ rules:
     name: Add 2 Ruin
     scripts: [{ trigger: manual, label: Slain, script: 'game.wng.RuinGloryCounter.changeCounter(2, "ruin");' }]
   GainsRuin:
-    rules: [Creature of Chaos, Reaver Lord]
+    rules: [Creature of Chaos, Reaver Lord, "Reaver Lord [Red Corsairs]"]
     scripts: [{ trigger: startTurn, label: Gain Ruin, script: $GainRuin }]
   GainsRuinForAKill:
     rules: [Trophy Taker, Ritual Kill, Methodical Observations, Headtaker]
@@ -730,7 +730,7 @@ rules:
     rules: [Savage Assault, Unrelenting Devastation, Blood Fury of Khorne]
     scripts: [{ note: "Wrath Critical: may attack again", when: attack, if: args.result.isWrathCritical }]
   LashingAppendages:
-    rules: [Lashing Appendages, Unrelenting Slaughter, Paragon of Hatred]
+    rules: [Lashing Appendages, Unrelenting Slaughter, Paragon of Hatred, "Paragon of Hatred [Black Legion]"]
     scripts: [{ trigger: dialog, label: Reduced Multi-Attack Penalty, script: $MultiAttackLessTier, hide: "return !args.weapon?.isMelee || !(args.context.multi > 1);", activate: return true; }]
   LashingAndFlailing:
     rules: [Lashing and Flailing]
@@ -813,7 +813,20 @@ rules:
     rules: [Master of Mechanisms]
     set: { test: { self: true, dn: 3, type: skill, specification: tech } }
     transfer: { target: true, ally: CHAOS }
-    heals: 1d3
+    name: Repair [1d3]
+    scripts:
+      - trigger: immediate
+        label: Repair
+        script: |
+          // Techno-Venomous Mechatendrils always repair 3
+          let venomous = this.effect.sourceActor?.items.some(i => i.name.startsWith("Techno-Venomous Mechatendrils"));
+          let roll = await new Roll(venomous ? "3" : this.effect.specifier).evaluate();
+          let current = this.actor.system.combat.wounds.value;
+          let healed = Math.min(roll.total, current);
+          if (!healed) return false;
+          await this.actor.update({ "system.combat.wounds.value": current - healed });
+          this.script.message(`<strong>${this.actor.name}</strong> heals ${healed} Wounds`);
+          return false;
   TraitorMedicae:
     rules: ["Medicae"]
     text: heal 1d3 Wounds
@@ -845,7 +858,7 @@ rules:
       - { name: "Enhanced (1): Strength", transfer: &enhanced { target: true, ally: HERETIC ASTARTES }, changes: [[system.attributes.strength.bonus, add, 2]] }
       - { name: "Enhanced (2): Toughness", transfer: *enhanced, changes: [[system.attributes.toughness.bonus, add, 2]] }
       - { name: "Enhanced (3): Weapon Skill", transfer: *enhanced, changes: [[system.skills.weaponSkill.bonus, add, 2]] }
-  SurgicalPrecision: { rules: [Surgical Precision], scripts: [{ note: "The Wrath Die rolled 4+: this is a Critical Hit", when: melee, if: args.result.isSuccess && args.result.dice.some(d => d.isWrath && d.result >= 4) }] }
+  SurgicalPrecision: { rules: [Surgical Precision, "Surgical Precision [Creations of Bile]"], scripts: [{ note: "The Wrath Die rolled 4+: this is a Critical Hit", when: melee, if: args.result.isSuccess && args.result.dice.some(d => d.isWrath && d.result >= 4) }] }
   RegularDosage:
     rules: [Regular Dosage]
     effects:
@@ -934,7 +947,7 @@ rules:
     rules: [Omen of Potency]
     transfer: self
     until: true
-    scripts: [{ add: { pool: tier }, when: melee }, { trigger: dialog, label: AP -4, script: "args.fields.ap.value = Math.min(args.fields.ap.value, -4);", hide: $NotMelee, activate: $IsMelee }]
+    scripts: [{ add: { pool: tier }, when: melee }, { trigger: dialog, label: AP -4, script: "$TotalAP\nargs.fields.ap.value -= Math.max(0, ap + 4);", hide: $NotMelee, activate: $IsMelee }]
   FeculentBeseechment: { rules: [Feculent Beseechment (Nurgle)], transfer: self, until: true, scripts: [{ trigger: prepareBaseData, label: Toughness, script: 'this.actor.system.attributes.toughness.bonus += game.settings.get("wrath-and-glory", "tier");' }] }
   WrathfulEntreaty: { rules: [Wrathful Entreaty (Khorne)], transfer: self, until: true, scripts: [{ trigger: prepareBaseData, label: Strength, script: 'this.actor.system.attributes.strength.bonus += game.settings.get("wrath-and-glory", "tier");' }] }
   MutatingInvocation: { rules: [Mutating Invocation (Tzeentch)], transfer: self, heals: Tier }
@@ -1159,7 +1172,7 @@ rules:
     scripts:
       - { trigger: dialog, label: Ignore Wounded Penalty, script: $IgnoreWounded, hide: $NotWounded, activate: $IsWounded }
       - { add: { pool: tier }, when: attack, if: wounded }
-  RerollsDeterminationOnes: { rules: [Revoltingly Resilient, True Berzerker, Unholy Fortitude], scripts: [{ note: May re-roll 1s, when: determination }] }
+  RerollsDeterminationOnes: { rules: [Revoltingly Resilient, True Berzerker, Unholy Fortitude, "Unyielding Mettle [Iron Warriors]"], scripts: [{ note: May re-roll 1s, when: determination }] }
   UndyingForm: { rules: [Undying Form], scripts: [{ note: "May re-roll dice equal to the game's Tier", when: determination }] }
   OtherworldlyPrescience: { rules: [Otherworldly Prescience], scripts: [{ trigger: dialog, label: Otherworldly Prescience (Once a Scene), script: $IgnoreShock, hide: $NotDetermination }] }
   SeekerAfterShadows: { rules: [Seeker after Shadows], scripts: [{ label: Seeker after Shadows (Multi-Action), add: { dn: -2 }, when: psychic, ask: true }] }
@@ -1269,6 +1282,392 @@ rules:
   Ghollax: { rules: ["G'holl'ax, the Decayed"], scripts: [{ trigger: preApplyDamage, label: No Determination, script: "if (args.test?.weapon?.isMelee) args.allowDetermination = false;" }] }
   Qoak: { rules: ["Q'o'ak, the Boundless"], scripts: [{ trigger: preApplyDamage, label: Ignore Armour, script: "if (args.test?.weapon?.isMelee && args.resilience.armour > 0) args.modifiers.resilience.push({ label: this.effect.name, value: -args.resilience.armour });" }] }
   Thaaris: { rules: ["Thaa'ris and Rhi'ol, the Rapacious"], scripts: [{ note: "Wrath Critical: attack again instead of a Critical Hit", when: melee, if: args.result.isWrathCritical }] }
+
+  # ---- Adversary Traits of the other Legions and warbands. Their auras look for the Legion's own keyword, so the GM
+  # has to replace [LEGION] on the allies first
+  ExtraInvulnerableArmour:
+    rules: ["Exalted Possession [Word Bearers]", Gaze of the Gods, Gorget of Eternal Hate]
+    scripts:
+      - trigger: prepareDerivedData
+        label: Additional *4 AR
+        script: |
+          // It does not stack: armour below 4 AR counts as 4
+          let { resilience } = this.actor.system.combat;
+          let extra = Math.max(0, 4 - resilience.armour);
+          resilience.armour += extra;
+          resilience.total += extra;
+          resilience.invulnerable = true;
+  GazeOfTheGods: { rules: [Gaze of the Gods], scripts: [{ note: "Death to the False Emperor, against any foe: roll one more die for each Exalted Icon", when: attack }] }
+  RaisesMaximumWounds:
+    # A Threat's Wounds are typed on its sheet, so +2 Toughness does not raise them by itself
+    rules: [Rotten Constitution, Exalted Mutation, "Unyielding Mettle [Iron Warriors]", "Prime Test Subject [Creations of Bile]", "Insidium [Iron Warriors]"]
+    scripts: [{ trigger: prepareDerivedData, label: Maximum Wounds, script: this.actor.system.combat.wounds.max += 2; }]
+  GainsDaemonKeywords:
+    rules: ["Exalted Possession [Word Bearers]", "Insidium [Iron Warriors]"]
+    scripts: [{ trigger: prePrepareDerivedData, label: DAEMON and DAEMONKIN, script: 'this.actor.keywords.add("DAEMON").add("DAEMONKIN");' }]
+  GainsBlackLegion: { rules: ["Sightless Helm [Black Legion]"], scripts: [{ trigger: prePrepareDerivedData, label: CULTIST Gains BLACK LEGION, script: 'if (this.actor.hasKeyword("CULTIST")) this.actor.keywords.add("BLACK LEGION");' }] }
+  GainsWordBearers: { rules: ["Crown of the Blasphemer [Word Bearers]"], transfer: { equip: true }, scripts: [{ trigger: prePrepareDerivedData, label: CULTIST Gains WORD BEARERS, script: 'if (this.actor.hasKeyword("CULTIST")) this.actor.keywords.add("WORD BEARERS");' }] }
+  GainsNightLords: { rules: ["Vox Daemonicus [Night Lords]"], scripts: [{ trigger: prePrepareDerivedData, label: CULTIST Gains NIGHT LORDS, script: 'if (this.actor.hasKeyword("CULTIST")) this.actor.keywords.add("NIGHT LORDS");' }] }
+  GainsIronWarriors: { rules: ["Cranium Malevolus [Iron Warriors]"], scripts: [{ trigger: prePrepareDerivedData, label: CULTIST Gains IRON WARRIORS, script: 'if (this.actor.hasKeyword("CULTIST")) this.actor.keywords.add("IRON WARRIORS");' }] }
+  GainsAlphaLegion: { rules: ["Icon of the Hydra Cult [Alpha Legion]"], scripts: [{ trigger: prePrepareDerivedData, label: Gains ALPHA LEGION, script: 'if (this.actor.hasKeyword(["CULTIST", "MILITARUM TRAITORIS"])) this.actor.keywords.add("ALPHA LEGION");' }] }
+
+  # Black Legion
+  Indomitable: { rules: ["Indomitable [Black Legion]"], scripts: [{ trigger: takeDamage, label: Recover Shock, script: $RecoverShock }] }
+  MercilessOverseer:
+    rules: ["Merciless Overseer [Black Legion]"]
+    transfer: { aura: 6, ally: BLACK LEGION, includeSelf: true }
+    scripts:
+      - trigger: prepareOwnedItemBaseData
+        label: Salvo +Tier
+        script: |
+          if (args.item.type != "weapon") return;
+          let traits = args.item.system.traits;
+          if (traits.has("assault") || traits.has("rapidFire")) args.item.system.salvo += game.settings.get("wrath-and-glory", "tier");
+  SoulEater:
+    rules: ["Soul-Eater [Black Legion]"]
+    scripts:
+      - { note: May re-roll ED that roll a failure, when: attack }
+      - trigger: rollWeaponTest
+        label: Heal on a Critical Hit
+        script: |
+          if (!args.result.isWrathCritical || !args.weapon.isMelee) return;
+          let { wounds, shock } = this.actor.system.combat;
+          let roll = await new Roll("1d3").evaluate();
+          let healing = { wounds: Math.min(roll.total, wounds.value), shock: Math.min(game.settings.get("wrath-and-glory", "tier"), shock.value) };
+          if (healing.wounds || healing.shock) await this.actor.applyHealing(healing, { messageData: this.script.getChatData() });
+  TrustedWarLeader:
+    rules: ["Trusted War Leader [Black Legion]"]
+    scripts:
+      - trigger: manual
+        label: Ruin Was Spent
+        script: |
+          let roll = await new Roll("1d6").evaluate();
+          await roll.toMessage(this.script.getChatData({ flavor: this.effect.name }));
+          if (roll.total < 6) return;
+          $GainRuin
+
+  WiderAuras:
+    # One-off areas such as Prayers keep the size they are placed with, so those only get a reminder
+    rules: ["Trophies of Slaughter [Black Legion]", "The Voice of Lorgar [Word Bearers]"]
+    scripts:
+      - trigger: prePrepareDerivedData
+        label: Auras +3m
+        script: |
+          // Those that help allies, which is what "!sameSideAs" in the filter means
+          for (let effect of this.actor.items.contents.flatMap(i => i.effects.contents)) {
+              let { type, area, filter } = effect.system.transferData;
+              if (type == "aura" && filter?.includes("!this.actor.sameSideAs")) area.radius = String(Number(effect._source.system.transferData.area.radius) + 3);
+          }
+  TheVoiceOfLorgar: { rules: ["The Voice of Lorgar [Word Bearers]"], scripts: [{ note: "Prayers: the range is 3m longer", when: skill persuasion }] }
+
+  # Word Bearers
+  ExaltedPossession:
+    rules: ["Exalted Possession [Word Bearers]"]
+    changes: [[system.attributes.strength.bonus, add, 2], [system.combat.speed, add, 2]]
+    scripts:
+      - { trigger: prepareDerivedData, label: No Maximum Shock, script: this.actor.system.combat.shock.max = 0; }
+      - { trigger: takeDamage, label: No Shock, script: $NoShock }
+  DaemonicWhispers:
+    rules: ["Daemonic Whispers [Word Bearers]"]
+    scripts:
+      - trigger: rollTest
+        label: Gain Ruin on a 6
+        script: |
+          if (args.weapon || !args.testData.skill || !args.result.isSuccess) return;
+          let roll = await new Roll("1d6").evaluate();
+          await roll.toMessage(this.script.getChatData({ flavor: this.effect.name }));
+          if (roll.total < 6) return;
+          $GainRuin
+  MasterOfTheUnion: { rules: ["Master of the Union [Word Bearers]"], transfer: { aura: 6, ally: WORD BEARERS & DAEMONKIN }, scripts: [{ add: { ed: tier, ap: -1 }, when: melee }] }
+  Diabolist: { rules: ["Diabolist [Word Bearers]"], scripts: [{ add: { pool: Math.ceil(args.actor.system.attributes.intellect.total / 2) }, when: determination }] }
+  HateFuelledDemagogue:
+    rules: ["Hate-Fuelled Demagogue [Word Bearers]"]
+    effects:
+      - { name: Hate-Fuelled Demagogue (CULTIST), transfer: { aura: 6, ally: CULTIST }, scripts: [{ note: "Death to the False Emperor: roll one more die for each Exalted Icon", when: attack, if: target IMPERIUM }] }
+      - { name: Hate-Fuelled Demagogue (WORD BEARERS), transfer: { aura: 6, ally: WORD BEARERS }, scripts: [{ note: "Death to the False Emperor: roll two more dice for each Exalted Icon, instead of one", when: melee, if: target IMPERIUM }] }
+
+  # Night Lords
+  NightHauntersCurse: { rules: ["Night Haunter's Curse [Night Lords]"], scripts: [{ note: "May spend 1 Ruin to turn one die into an Exalted Icon (not the Wrath Die)", if: args.testData.skill || args.determination }] }
+  OnePieceAtATime: { rules: ["One Piece at a Time [Night Lords]"], scripts: [{ note: "May move up to its Speed, without provoking Reflexive Attacks", when: melee, if: args.result.isSuccess }] }
+  MurderousReputation:
+    rules: ["Murderous Reputation [Night Lords]"]
+    transfer: { aura: 6, enemy: any }
+    scripts:
+      - trigger: startTurn
+        label: Fear Test
+        script: 'await this.actor.setupGenericTest("fear", { fields: { difficulty: 2 + game.settings.get("wrath-and-glory", "tier") }, appendTitle: ` - ${this.effect.name}` });'
+  KillingFury:
+    rules: ["Killing Fury [Night Lords]"]
+    scripts:
+      - { trigger: dialog, label: Killing Fury, script: $MultiAttackLessTier, hide: return !args.weapon || !(args.context.multi > 1);, activate: return args.fields.charging; }
+      - { note: "Death to the False Emperor: roll two more dice for each Exalted Icon, instead of one", when: melee, if: target IMPERIUM }
+  OneWithTheShadows:
+    rules: ["One with the Shadows [Night Lords]"]
+    scripts:
+      - { add: { dn: tier }, when: ranged, targeter: true }
+      - { trigger: rollTest, label: Stealth Score +Tier, script: 'if (args.stealth) args.result.stealth += game.settings.get("wrath-and-glory", "tier");' }
+
+  # Iron Warriors
+  SiegeLord:
+    rules: ["Siege Lord [Iron Warriors]"]
+    transfer: { aura: 6, ally: IRON WARRIORS }
+    scripts: [{ label: Siege Lord (Vehicles and Buildings), add: { ed: tier }, when: attack, if: 'args.target?.type == "vehicle" && args.weapon.system.damage.base + (args.weapon.isMelee ? args.actor.system.attributes.strength.total : 0) >= 14' }]
+  Daemonsmith:
+    rules: ["Daemonsmith [Iron Warriors]"]
+    transfer: { aura: 6, filter: 'return !this.actor.hasKeyword("IRON WARRIORS") || !(this.actor.type == "vehicle" || this.actor.hasKeyword(["DAEMON ENGINE", "CULT OF DESTRUCTION"])) || !this.actor.sameSideAs(this.effect.sourceActor);' }
+    scripts: [{ add: { pool: tier }, when: attack }]
+  UnyieldingMettle: { rules: ["Unyielding Mettle [Iron Warriors]"], changes: [[system.attributes.toughness.bonus, add, 2]] }
+  Bastion: { rules: ["Bastion [Iron Warriors]"], transfer: { aura: 6, ally: IRON WARRIORS }, changes: [[system.combat.resolve.bonus, add, 2]] }
+  ArchitectOfDestruction:
+    rules: ["Architect of Destruction [Iron Warriors]"]
+    transfer: { aura: 6, ally: IRON WARRIORS }
+    scripts: [{ note: "Death to the False Emperor: roll two more dice for each Exalted Icon, instead of one", when: ranged, if: '(args.weapon.traitList.rapidFire || args.weapon.traitList.heavy) && args.targetTokens.some(t => t.actor?.hasKeyword("IMPERIUM"))' }]
+  ImplacableTaskmaster:
+    rules: ["Implacable Taskmaster [Iron Warriors]"]
+    transfer: { aura: 6, ally: IRON WARRIORS }
+    scripts:
+      - { trigger: dialog, label: Counts as Aimed, script: args.fields.aim = true;, hide: $NotRanged, activate: $IsRanged }
+      - { trigger: prepareOwnedItemBaseData, label: Heavy Weapons Are Braced, script: $IgnoreHeavy }
+
+  # Alpha Legion
+  IAmAlpharius: { rules: ["I Am Alpharius [Alpha Legion]"], name: Add 2 Ruin, scripts: [{ trigger: manual, label: Slain, script: 'game.wng.RuinGloryCounter.changeCounter(2, "ruin");' }] }
+  Clandestine:
+    rules: ["Clandestine [Alpha Legion]"]
+    scripts:
+      - trigger: targeted
+        label: Misses on a Wrath Die of 1, 2 or 3
+        script: 'if (args.test.weapon && args.test.result.dice.some(d => d.isWrath && d.result <= 3)) this.script.message(`The attack misses <strong>${this.actor.name}</strong>`);'
+  Headhunter:
+    rules: ["Headhunter [Alpha Legion]"]
+    scripts:
+      - trigger: prepareOwnedItemBaseData
+        label: Sniper (2)
+        script: |
+          if (args.item.type != "weapon" || !args.item.system.isRanged) return;
+          let traits = args.item.system.traits;
+          if ((traits.has("pistol") || traits.has("rapidFire")) && !traits.has("sniper")) traits.list.push({ name: "sniper", rating: "2" });
+  StealthTests:
+    rules: ["Master of Diversion [Alpha Legion]", "Covert Control [Alpha Legion]"]
+    transfer: { target: true, ally: ALPHA LEGION }
+    scripts:
+      - trigger: immediate
+        label: Stealth Test
+        script: |
+          await this.actor.setupGenericTest("stealth", { appendTitle: ` - ${this.effect.name}` });
+          return false;
+  CultLeader:
+    rules: ["Cult Leader [Alpha Legion]"]
+    transfer: { aura: 9, ally: "MILITARUM TRAITORIS, CULTIST" }
+    scripts:
+      - { trigger: prePrepareDerivedData, label: Gains ALPHA LEGION, script: 'this.actor.keywords.add("ALPHA LEGION");' }
+      - { label: Alpha Legion (More than 12m Away), add: { dn: 1 }, when: attack, if: args.fields.distance > 12, targeter: true }
+      - { add: { pool: tier, ap: -1 }, when: attack }
+
+  # Red Corsairs, Creations of Bile and the smaller warbands
+  AngelOfHatred: { rules: ["Angel of Hatred [Red Corsairs]"], scripts: [{ add: { ed: tier }, when: attack, if: charging }] }
+  DarkRaider:
+    rules: ["Dark Raider [Red Corsairs]"]
+    transfer: { target: true, ally: RED CORSAIRS }
+    scripts:
+      - { note: After this ranged attack, may move up to its Speed as a Free Action, when: ranged }
+      - { trigger: endTurn, label: Until the End of the Turn, script: this.effect.delete(); }
+  PrimeTestSubject: { rules: ["Prime Test Subject [Creations of Bile]", "Insidium [Iron Warriors]"], changes: [[system.attributes.strength.bonus, add, 2], [system.attributes.toughness.bonus, add, 2]] }
+  TwistedRegeneration:
+    rules: ["Twisted Regeneration [Creations of Bile]"]
+    transfer: self
+    scripts:
+      - trigger: immediate
+        label: Roll Determination to Live
+        script: |
+          // Each Icon is 1 Wound left (an Exalted Icon is 2)
+          $SpendRuin
+          let { determination, wounds } = this.actor.system.combat;
+          let roll = await new Roll(`${determination.total}dp`).roll();
+          let icons = roll.dice[0].results.reduce((total, die) => total + die.value, 0);
+          await roll.toMessage(this.script.getChatData({ flavor: this.effect.name }));
+          if (!icons) return false;
+          for (let condition of ["dead", "dying"]) if (this.actor.hasCondition(condition)) await this.actor.removeCondition(condition);
+          await this.actor.update({ "system.combat.wounds.value": Math.max(0, wounds.max - icons) });
+          return false;
+  CarveTheRunes:
+    # The book does not say by how much Strength rises. This uses +1, as for the Ruin
+    rules: ["Carve the Runes [Brazen Beasts]"]
+    changes: [[system.attributes.strength.bonus, add, 0]]
+    scripts:
+      - trigger: manual
+        label: Slew a Player Character or Adversary
+        script: |
+          let [strength] = this.effect.toObject().system.changes;
+          strength.value = Number(strength.value) + 1;
+          await this.effect.update({ "system.changes": [strength] });
+          $GainRuin
+  MaelstromOfTorment:
+    rules: ["Maelstrom of Torment [Crimson Slaughter]"]
+    effects:
+      - { transfer: { aura: 6, enemy: any }, scripts: [{ add: { dn: 1 }, when: resolve }] }
+      - name: Maelstrom of Torment (Enemy Killed)
+        transfer: { area: 6, enemy: any }
+        scripts:
+          - trigger: immediate
+            label: Fear Test
+            script: |
+              await this.actor.setupGenericTest("fear", { fields: { difficulty: 2 + game.settings.get("wrath-and-glory", "tier") }, appendTitle: ` - ${this.effect.name}` });
+              return false;
+  UltimateConfidence: { rules: ["Ultimate Confidence [The Flawless Host]"], scripts: [{ note: "Death to the False Emperor: roll three more dice for each Exalted Icon, instead of one", when: attack }] }
+  BlessedMission: { rules: ["Blessed Mission [The Purge]"], scripts: [{ note: May re-roll ED that roll a 1, when: attack }, { trait: [mortal, 1], label: Mortal (1) }] }
+  ShatteringTruth: { rules: ["Shattering Truth [The Scourged]"], scripts: [{ note: "Interaction Attack: the Hindered or Vulnerable it inflicts is 2 higher", if: '["persuasion", "intimidation"].includes(args.testData.skill)' }] }
+
+  # ---- Relics of the other Legions. Loyalty's Reward is a weapon upgrade, so drop it on the weapon. Hydra's Teeth and
+  # Hyper-Growth Bolts are ammo, so choose them on the weapon's sheet: their traits then come from the system
+  VeilbreakerPlate: { rules: ["Veilbreaker Plate [Black Legion]"], scripts: [{ trigger: preTakeDamage, label: AP Reduced by 1, script: "if (args.ap > 0) args.modifiers.ap.push({ label: this.effect.name, value: -1 });" }] }
+  CloakOfConquest: { rules: ["Cloak of Conquest [Black Legion]"], transfer: { aura: 6, ally: BLACK LEGION }, changes: [[system.combat.resolve.bonus, add, 2]] }
+  SightlessHelm:
+    # Long range and called shots are added after a dialog's scripts, so this looks again when the dice are rolled
+    rules: ["Sightless Helm [Black Legion]"]
+    scripts:
+      - { add: { ap: -1 }, when: attack }
+      - { trigger: dialog, label: No DN Penalties, script: &noPenalties "args.fields.difficulty = Math.min(args.fields.difficulty, args.weapon.traitList.blast ? 3 : args.target.system.combat.defence.total);", submission: *noPenalties, hide: return !args.weapon || !args.target;, activate: return args.weapon && args.target; }
+  EightfoldCursedCrozius:
+    rules: ["Eightfold-Cursed Crozius [Word Bearers]"]
+    transfer: { equip: true }
+    scripts:
+      - trigger: prepareOwnedItemBaseData
+        label: Fleshbane for a PRIEST
+        script: |
+          if (args.item.id != this.item.id || !this.actor.hasKeyword("PRIEST")) return;
+          let traits = args.item.system.traits;
+          if (!traits.has("fleshbane")) traits.list.push({ name: "fleshbane" });
+  CrownOfTheBlasphemer:
+    rules: ["Crown of the Blasphemer [Word Bearers]"]
+    name: Crown of the Blasphemer (*6 AR)
+    transfer: self
+    until: true
+    scripts: [{ trigger: prepareOwnedItemBaseData, label: "*6 AR", script: 'if (args.item.type == "armour" && args.item.name.startsWith("Crown of the Blasphemer")) args.item.system.rating = 6;' }]
+  MaleficTome: { rules: ["Malefic Tome [Word Bearers]"], scripts: [{ note: May re-roll 1s, when: psychic }] }
+  TheArmourDiabolus:
+    rules: ["The Armour Diabolus [Word Bearers]"]
+    transfer: { equip: true }
+    scripts:
+      - trigger: takeDamage
+        label: Mortal Wounds to the Attacker
+        script: |
+          let attacker = args.test?.actor;
+          let mortal = args.report.determination?.result.dice.filter(d => d.result == 6).length;
+          if (!attacker?.isOwner || !mortal) return;
+          await attacker.applyDamage(0, { mortal });
+          this.script.message(`<strong>${attacker.name}</strong> suffers ${mortal} Mortal Wounds`);
+  BalefulIcon:
+    rules: ["Baleful Icon [Word Bearers]"]
+    transfer: { aura: 6, ally: WORD BEARERS, includeSelf: true }
+    scripts: [{ trigger: targeted, label: No Re-Rolls in Melee, script: 'if (args.test.weapon?.isMelee) this.script.message(`This melee attack on <strong>${this.actor.name}</strong> may not re-roll any dice, nor may its damage`);' }]
+  ClawOfTheStygianCount: { rules: ["Claw of the Stygian Count [Night Lords]"], transfer: item, scripts: [{ trigger: preApplyDamage, label: No Determination, script: $NoDetermination }] }
+  VoxDaemonicus: { rules: ["Vox Daemonicus [Night Lords]"], conditions: [hindered, vulnerable], transfer: target }
+  TalonsOfTheNightTerror:
+    rules: ["Talons of the Night Terror [Night Lords]"]
+    effects:
+      - name: Talons of the Night Terror (Moved Over)
+        transfer: target
+        scripts:
+          - trigger: immediate
+            label: Roll 1d6
+            script: |
+              let roll = await new Roll("1d6").evaluate();
+              await roll.toMessage(this.script.getChatData({ flavor: this.effect.name }));
+              if (roll.total < 4) return false;
+              let mortal = roll.total == 6 ? game.settings.get("wrath-and-glory", "tier") : (await new Roll("1d3").evaluate()).total;
+              $DealMortal
+              this.script.message(`<strong>${this.actor.name}</strong> suffers ${mortal} Mortal Wounds`);
+              return false;
+      - { name: "Talons of the Night Terror, Charge [Tierd6]", transfer: target, scripts: [{ trigger: immediate, label: Roll Tier d6, script: "$RollForMortal\nreturn false;" }] }
+  ScourgingChains:
+    rules: ["Scourging Chains [Night Lords]"]
+    scripts:
+      - { trigger: prepareOwnedItemBaseData, label: Range +Tier, script: 'if (args.item.type == "weapon" && args.item.system.isMelee) args.item.system.range.melee += game.settings.get("wrath-and-glory", "tier");' }
+      - { add: { ap: -1 }, when: melee }
+  MiseryOfTheMeek:
+    rules: ["Misery of the Meek [Night Lords]"]
+    transfer: self
+    scripts:
+      - trigger: immediate
+        label: Heal Half and Recover All Shock
+        script: |
+          let { wounds, shock } = this.actor.system.combat;
+          await this.actor.applyHealing({ wounds: Math.min(Math.ceil(wounds.max / 2), wounds.value), shock: shock.value }, { messageData: this.script.getChatData() });
+          return false;
+  StormboltPlate: { rules: ["Stormbolt Plate [Night Lords]"], changes: [[system.combat.defence.bonus, add, 2]] }
+  FleshmetalExoskeleton:
+    rules: ["Fleshmetal Exoskeleton [Iron Warriors]"]
+    scripts:
+      - { add: { pool: tier }, when: determination }
+      - { trigger: dialog, label: Wounds Are Negated, script: $IgnoreShock, hide: $NotDetermination, activate: $IsDetermination }
+      - { trigger: takeDamage, label: Surplus Icons Heal, script: $SurplusIconsHeal }
+  CraniumMalevolus:
+    rules: ["Cranium Malevolus [Iron Warriors]"]
+    transfer: { target: true, filter: 'return this.actor.type != "vehicle";' }
+    inflicts: 1d3 + Tier
+  Insidium: { rules: ["Insidium [Iron Warriors]"], changes: [[system.combat.size, override, large]] }
+  BladeOfTheHydra: { rules: ["Blade of the Hydra [Alpha Legion]"], transfer: item, scripts: [{ trigger: dialog, label: Blade of the Hydra, script: $MultiAttackLessTier, hide: return !(args.context.multi > 1);, activate: return true; }] }
+  DrakescalePlate: { rules: ["Drakescale Plate [Alpha Legion]"], transfer: { equip: true }, scripts: [{ trigger: takeDamage, label: Maximum Damage from One Attack, script: "if (args.damageRoll) args.wounds = Math.min(args.wounds, Number(args.damageRoll.result.rolledValue) || 0);" }] }
+  HydrasWail:
+    rules: ["Hydra's Wail [Alpha Legion]"]
+    transfer: target
+    scripts:
+      - { trigger: immediate, label: 1 Ruin, script: "// Paid by whoever uses the Wail\nlet source = this.effect.sourceActor;\nif (source) await source.spend(\"system.resources.ruin\", 1) || game.wng.RuinGloryCounter.changeCounter(-1, \"ruin\");" }
+      - { note: May not spend Wrath or Glory }
+      - { trigger: endTurn, label: Until the End of the Turn, script: this.effect.delete(); }
+  HydrasTeeth:
+    rules: ["Hydra's Teeth [Alpha Legion]"]
+    transfer: item
+    scripts:
+      - trigger: dialog
+        label: "Hydra's Teeth (1 Ruin)"
+        hide: return !args.weapon;
+        activate: return args.weapon;
+        submission: $SpendRuin
+        script: |
+          // The target's Defence counts as 1
+          if (args.target) args.fields.difficulty += 1 - args.target.system.combat.defence.total;
+          args.fields.damage += 4;
+          args.fields.ed.value += 2;
+  IconOfTheHydraCult: { rules: ["Icon of the Hydra Cult [Alpha Legion]"], transfer: { aura: 6, ally: "CULTIST, MILITARUM TRAITORIS" }, scripts: [{ add: { dn: 2 }, when: ranged, if: args.fields.distance > 12, targeter: true }] }
+  ArmourOfBadab:
+    rules: ["Armour of Badab [Red Corsairs]"]
+    transfer: { aura: 3, ally: RED CORSAIRS }
+    scripts: [{ trigger: prePrepareDerivedData, label: Resilience, script: 'this.actor.system.combat.resilience.bonus += this.actor.hasKeyword("TERMINATOR") ? 2 : 1;' }]
+  TraitorsLaurels:
+    rules: ["Traitor's Laurels [Red Corsairs]"]
+    effects:
+      - { changes: [[system.skills.weaponSkill.bonus, add, 2], [system.skills.leadership.bonus, add, 2]] }
+      - { transfer: { aura: 6, ally: RED CORSAIRS }, scripts: [{ note: May re-roll failures, when: resolve }] }
+  HelmOfAllSeeing:
+    rules: ["Helm of All-Seeing [Creations of Bile]"]
+    scripts:
+      - trigger: manual
+        label: Wrath Was Spent
+        script: |
+          let roll = await new Roll("1d6").evaluate();
+          await roll.toMessage(this.script.getChatData({ flavor: this.effect.name }));
+          if (roll.total < 4) return;
+          $GainRuin
+  LivingCarapace: { rules: ["Living Carapace [Creations of Bile]"], scripts: [{ note: "Once a scene: may reduce the damage to 1 instead of rolling", when: determination }] }
+  HyperGrowthBolts:
+    rules: ["Hyper-Growth Bolts [Creations of Bile]"]
+    effects:
+      - transfer: item
+        scripts:
+          - trigger: dialog
+            label: Hyper-Growth Bolts (1 Ruin)
+            hide: return !args.weapon;
+            activate: return args.weapon;
+            submission: $SpendRuin
+            script: |
+              $TotalAP
+              args.fields.ap.value -= ap + 1;
+              args.fields.ed.value += 4;
+          - { trigger: applyDamage, label: Hyper-Growth, script: $ApplyPoisonRider }
+      - name: "Hyper-Growth Bolts [1d3 + Tier]"
+        transfer: other
+        scripts: [{ trigger: startTurn, label: Mortal Wounds and Staggered, script: "$PoisonRider\nawait this.actor.addCondition(\"staggered\");" }]
 
   # ---- Second pass
   Bloodscent: { rules: [Bloodscent], scripts: [{ note: May re-roll if an enemy is Wounded or Bleeding, when: skill awareness }] }

@@ -328,21 +328,77 @@ items:
     system:
       quantity: 1
       rarity: common
-      description: <p>*8 AR — invulnerable; the Shadow Field. See the Shadow Field talent for the fail-state.</p>
+      description: <p>*8 AR.</p>
       value: 0
       keywords: ""
       equipped: true
       rating: 8
       base: 0
-      traits: []
+      traits:
+        - name: powerField
       invulnerable: true
-    effects: []
+    effects:
+      - _id: 2CglXu9CQ247a8sV
+        name: Shadow Field
+        img: modules/wng-core/assets/icons/armour/armour.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+            equipTransfer: true
+          scriptData:
+            - label: Shadow Field
+              trigger: dialog
+              script: "[Script.ShadowField0000m]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+            - label: Ignore Shock
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+            - label: Shadow Field Fails
+              trigger: takeDamage
+              script: "[Script.ShadowFieldFails]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ShadowField
+        _key: "!actors.items.effects!a695K8JYD3OyhHa2.dBOhtVjHpSWvnuFl.2CglXu9CQ247a8sV"
     folder: null
     sort: 0
     ownership:
       default: 0
     flags: {}
     _key: "!actors.items!a695K8JYD3OyhHa2.dBOhtVjHpSWvnuFl"
+  - name: Kabalite Armour
+    type: armour
+    _id: TPPOculQs4Pq6aBd
+    img: modules/wng-core/assets/icons/armour/armour.webp
+    system:
+      quantity: 1
+      rarity: common
+      description: <p>4 AR.</p>
+      value: 0
+      keywords: ""
+      equipped: true
+      rating: 4
+      base: 0
+      traits: []
+      invulnerable: false
+    effects: []
+    folder: null
+    sort: 0
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!a695K8JYD3OyhHa2.TPPOculQs4Pq6aBd"
   - name: Splinter Pistol
     type: weapon
     _id: kGCjnJp3AChGPP9c
@@ -812,65 +868,7 @@ items:
       requirements: ""
       description: "<p>The Archon has two Resilience/Determination values. While the Shadow Field holds, use Resilience 12 and roll 9d6 Determination (no Shock/Ruin cost, may cancel Mortal Wounds). The first time the Archon suffers any damage after rolling Determination, the Shadow Field fails: for the rest of the scene use Resilience 8 (Kabalite Armour 4 AR) and roll 3d6 Determination by spending 1 Ruin.</p>"
       display: true
-    effects:
-      - _id: RYjg2doqt16IM1Mg
-        name: Shadow Field
-        img: modules/wng-core/assets/icons/talents/talent.webp
-        type: base
-        system:
-          transferData:
-            type: document
-            documentType: Actor
-          scriptData:
-            - label: Determination against Mortal Wounds
-              trigger: preTakeDamage
-              script: "[Script.MortalDetermi2jU]"
-              options: {}
-            - label: Ignore Shock
-              trigger: dialog
-              script: "[Script.IgnoreShock00000]"
-              options:
-                hideScript: "[Script.NotDetermination]"
-                activateScript: "[Script.IsDetermination0]"
-            - label: Shadow Field Fails
-              trigger: takeDamage
-              script: "[Script.ShadowFieldFails]"
-              options: {}
-            - label: Shadow Field
-              trigger: dialog
-              script: "[Script.ShadowFiel0sD03m]"
-              options:
-                hideScript: "[Script.NotDetermination]"
-                activateScript: "[Script.IsDetermination0]"
-        disabled: false
-        transfer: true
-        statuses: []
-        flags:
-          wng-apocryphal-adversaries:
-            automation: ShadowFieldArchon
-        _key: "!actors.items.effects!a695K8JYD3OyhHa2.zqVCWAmb4yEcR7Mf.RYjg2doqt16IM1Mg"
-      - _id: VJ8bp2bmOVJun4fq
-        name: Shadow Field Failed
-        img: modules/wng-core/assets/icons/talents/talent.webp
-        type: base
-        system:
-          transferData:
-            type: document
-            documentType: Actor
-          scriptData: []
-          changes:
-            - key: system.combat.resilience.bonus
-              type: add
-              value: -4
-              phase: initial
-              priority: null
-        disabled: true
-        transfer: true
-        statuses: []
-        flags:
-          wng-apocryphal-adversaries:
-            automation: ShadowFieldArchon
-        _key: "!actors.items.effects!a695K8JYD3OyhHa2.zqVCWAmb4yEcR7Mf.VJ8bp2bmOVJun4fq"
+    effects: []
     folder: null
     sort: 0
     ownership:

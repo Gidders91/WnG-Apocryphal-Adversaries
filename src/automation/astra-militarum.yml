@@ -647,4 +647,10 @@ rules:
   HelmOfMacharius: { rules: [Determination], only: [Lord Commander Solar Macharius], scripts: [{ label: Helm of Macharius, add: { pool: 2 }, when: determination }] }
   CyberHorse: { rules: [Determination], only: ["Cyber-Horse", Konstantin], scripts: [{ label: Cyber-Horse, add: { pool: 1 }, when: determination }] }
   Lucky: { rules: [Determination], only: [Stumper Muckstart], scripts: [{ label: Lucky, add: { pool: 5 }, when: determination }] }
+  BullgrynSlabshield:
+    rules: [Slabshield]
+    types: [armour]
+    only: [Bullgryn]
+    transfer: { equip: true }
+    scripts: [{ trigger: preTakeDamage, label: Determination against Mortal Wounds, script: $MortalDetermination }]
   AstraDiceMinus1: { rules: [Determination], only: ["Knight-Commander Pask", Mogul Kamir, Tank Crew], scripts: [{ label: Printed Dice, add: { pool: -1 }, when: determination }] }

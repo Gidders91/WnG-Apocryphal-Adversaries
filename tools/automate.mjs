@@ -18,6 +18,7 @@
 //   only        actor names
 //   items       true for compendium items only, not the copies on actors
 //   skipActors  actor names
+//   unlessArmour  an armour trait. Skips actors who wear armour with it, because the system does the work
 // "set" changes the item's own data, and "mortal" gives a psychic power its Mortal Wounds.
 //
 // A rule holds "effects", or one effect's fields directly. Scripts can be written
@@ -270,8 +271,8 @@ function buildEffect(definition, item, key, index, groups) {
   if (!lasting && transfer.type === "area") transfer.area.duration = "instantaneous";
   if (!lasting && transfer.type === "aura") problems.push(`${key}: an aura needs a script other than "immediate", or it repeats`);
   if (def.avoid) transfer.avoidTest = def.avoid;
-  // Using an ability or power shows its effects on a chat card. Gear and talents get a button on the sheet as well
-  if (["gear", "talent"].includes(item.type) && ["target", "area"].includes(transfer.type) && def.transfer.button !== false) transfer.testIndependent = true;
+  // Using an ability or power shows its effects on a chat card. Armour, gear and talents get a button on the sheet as well
+  if (["armour", "gear", "talent"].includes(item.type) && ["target", "area"].includes(transfer.type) && def.transfer.button !== false) transfer.testIndependent = true;
 
   const effect = {
     _id: hash(`${item._id}.${key}.${index}`),
@@ -298,7 +299,8 @@ function merge(target, source) {
   return target;
 }
 
-function matches(rule, item, actor, folder, name, text) {
+function matches(rule, item, owner, folder, name, text) {
+  const actor = owner?.name;
   if (rule.folders && !rule.folders.test(folder)) return false;
   if (rule.names.length && !rule.names.includes(name)) return false;
   if (rule.match && !new RegExp(rule.match, "i").test(plain(item.name))) return false;
@@ -306,6 +308,8 @@ function matches(rule, item, actor, folder, name, text) {
   if (rule.items && actor) return false;
   if (rule.only && !list(rule.only).includes(actor)) return false;
   if (rule.skipActors?.includes(actor)) return false;
+  const worn = [item, ...(owner?.items.filter((i) => i.system.equipped) ?? [])].filter((i) => i.type === "armour");
+  if (rule.unlessArmour && worn.some((i) => i.system.traits?.some((t) => t.name === rule.unlessArmour))) return false;
   if (rule.text && !new RegExp(rule.text, "i").test(text)) return false;
   return !(rule.skip && new RegExp(rule.skip, "i").test(text));
 }
@@ -358,14 +362,14 @@ function mergeEffects(made, item) {
   return merged;
 }
 
-function automate(item, actor, folder, keyPrefix) {
+function automate(item, owner, folder, keyPrefix) {
   const kept = (item.effects ?? []).filter((e) => !e.flags?.[MODULE]?.automation);
   const text = plain(`${item.system?.description ?? ""} ${item.system?.effect ?? ""}`);
   const name = simple(item.name);
   const made = [];
 
   for (const rule of Object.values(rules)) {
-    if (!matches(rule, item, actor, folder, name, text)) continue;
+    if (!matches(rule, item, owner, folder, name, text)) continue;
     rule.used++;
     if (rule.set) merge(item.system, structuredClone(rule.set));
     if (rule.mortal) merge(item.system, { damage: { enabled: true, otherDamage: { mortal: rule.mortal, wounds: "0", shock: "0" } } });
@@ -406,7 +410,7 @@ for (const pack of module.packs) {
     const source = await readFile(path, "utf8");
     const doc = yaml.load(source);
     if (pack.type === "Item") effects += automate(doc, null, topFolder(doc.folder), `!items.effects!${doc._id}`);
-    else for (const item of doc.items ?? []) effects += automate(item, doc.name, topFolder(doc.folder), `!actors.items.effects!${doc._id}.${item._id}`);
+    else for (const item of doc.items ?? []) effects += automate(item, doc, topFolder(doc.folder), `!actors.items.effects!${doc._id}.${item._id}`);
     if (JSON.stringify(doc) === JSON.stringify(yaml.load(source))) continue;
     await writeFile(path, yaml.dump(doc, { lineWidth: -1, quotingType: '"', noRefs: true }));
     written++;
