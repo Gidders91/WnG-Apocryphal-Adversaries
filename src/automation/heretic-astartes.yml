@@ -948,14 +948,15 @@ rules:
   PlagueWind:
     rules: [Plague Wind]
     mortal: 1d3
-    effects:
-      - { condition: poisoned 4, transfer: target }
-      - { name: "Plague Wind [1d3]", transfer: target, scripts: [{ trigger: startTurn, label: Plague Wind, script: $PoisonRider }] }
+    name: "Plague Wind [1d3]"
+    transfer: target
+    condition: poisoned 4
+    scripts: [{ trigger: startTurn, label: Plague Wind, script: $PoisonRider }]
   GiftOfContagion:
     rules: [Gift of Contagion]
-    effects:
-      - { condition: poisoned 4, transfer: target }
-      - { name: Gift of Contagion, transfer: target, scripts: [{ add: { dn: 2 }, when: attribute strength }] }
+    transfer: target
+    condition: poisoned 4
+    scripts: [{ add: { dn: 2 }, when: attribute strength }]
   DarkBlessing: { rules: [Dark Blessing], transfer: target, inflicts: 1d3 + Tier }
   GiftOfChaos: { rules: [Gift of Chaos], transfer: target, inflicts: 1d3 + 3 }
   Doombolt:
@@ -1190,8 +1191,7 @@ rules:
     rules: [Gorget of Eternal Hate]
     effects:
       - { changes: [[system.combat.resilience.bonus, add, 2]] }
-      - { transfer: { area: 3, enemy: any }, inflicts: 1d3 }
-      - { condition: onfire, transfer: { area: 3, enemy: any } }
+      - { name: "Mortal Wounds and On Fire [1d3]", transfer: { area: 3, enemy: any }, inflicts: 1d3, condition: onfire }
   ExaltedMutation: { rules: [Exalted Mutation], changes: [[system.attributes.strength.bonus, add, 2], [system.attributes.toughness.bonus, add, 2]] }
   TheEndlessGrin: { rules: [The Endless Grin], scripts: [{ add: { pool: tier }, when: determination }] }
   EyeOfTzeentch: { rules: [Eye of Tzeentch], scripts: [{ note: "May re-roll up to 9 dice. Each 6 on a Wrath Die is one more Exalted Icon", when: psychic }] }
@@ -1279,9 +1279,9 @@ rules:
 
   # ---- Determination dice the text prints beyond Toughness, as an option that ticks itself
   # All is Dust gives 1 die, and THOUSAND SONS another 2
-  ThousandSonsDice: { rules: [Determination], only: [Rubric Marine, Scarab Occult Terminator], name: Thousand Sons, scripts: [{ add: { pool: 2 }, when: determination }] }
-  AllIsDustDice: { rules: [Determination], only: [Scarab Occult Terminator], name: All is Dust, scripts: [{ add: { pool: 1 }, when: determination }] }
-  UndyingFormDice: { rules: [Determination], only: [Magnus the Red], name: Undying Form, scripts: [{ add: { pool: 2 }, when: determination }] }
-  Augmetics: { rules: [Determination], only: [Fellgor Gnarlscar], name: Augmetics, scripts: [{ add: { pool: 2 }, when: determination }] }
-  BodyOfUnholyArtifice: { rules: [Determination], only: [Vashtorr the Arkifane], name: Body of Unholy Artifice, scripts: [{ add: { pool: -2 }, when: determination }] }
-  DeathGuardDice: { rules: [Determination], only: [Blightlord Terminator, Deathshroud Terminator], text: "roll (\\d+)d6", name: "Determination [{1}d6]", scripts: [{ add: { pool: 2 }, when: determination }] }
+  ThousandSonsDice: { rules: [Determination], only: [Rubric Marine, Scarab Occult Terminator], scripts: [{ label: Thousand Sons, add: { pool: 2 }, when: determination }] }
+  AllIsDustDice: { rules: [Determination], only: [Scarab Occult Terminator], scripts: [{ label: All is Dust, add: { pool: 1 }, when: determination }] }
+  UndyingFormDice: { rules: [Determination], only: [Magnus the Red], scripts: [{ label: Undying Form, add: { pool: 2 }, when: determination }] }
+  Augmetics: { rules: [Determination], only: [Fellgor Gnarlscar], scripts: [{ label: Augmetics, add: { pool: 2 }, when: determination }] }
+  BodyOfUnholyArtifice: { rules: [Determination], only: [Vashtorr the Arkifane], scripts: [{ label: Body of Unholy Artifice, add: { pool: -2 }, when: determination }] }
+  DeathGuardDice: { rules: [Determination], only: [Blightlord Terminator, Deathshroud Terminator], scripts: [{ label: Printed Dice, add: { pool: 2 }, when: determination }] }

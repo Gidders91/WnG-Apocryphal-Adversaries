@@ -47,28 +47,6 @@ system:
     type: ""
 effects:
   - _id: HxSDCYmYrvvHh9Ji
-    name: Poisoned [4]
-    img: systems/wrath-and-glory/assets/icons/conditions/poisoned.svg
-    type: base
-    system:
-      transferData:
-        type: target
-        documentType: Actor
-      scriptData:
-        - label: Add Condition
-          trigger: immediate
-          script: |-
-            await this.actor.addCondition("poisoned", {"wrath-and-glory": {value: 4}});
-            return false;
-          options: {}
-    disabled: false
-    transfer: true
-    statuses: []
-    flags:
-      wng-apocryphal-adversaries:
-        automation: PlagueWind
-    _key: "!items.effects!v1ZTyBahtSbqahSE.HxSDCYmYrvvHh9Ji"
-  - _id: jUYzZYMrmhGgJfut
     name: Plague Wind [1d3]
     img: modules/wng-core/assets/icons/powers/power.webp
     type: base
@@ -77,6 +55,10 @@ effects:
         type: target
         documentType: Actor
       scriptData:
+        - label: Add Condition
+          trigger: immediate
+          script: "await this.actor.addCondition(\"poisoned\", {\"wrath-and-glory\": {value: 4}});"
+          options: {}
         - label: Plague Wind
           trigger: startTurn
           script: "[Script.PoisonRider00000]"
@@ -87,7 +69,7 @@ effects:
     flags:
       wng-apocryphal-adversaries:
         automation: PlagueWind
-    _key: "!items.effects!v1ZTyBahtSbqahSE.jUYzZYMrmhGgJfut"
+    _key: "!items.effects!v1ZTyBahtSbqahSE.HxSDCYmYrvvHh9Ji"
 ownership:
   default: 0
 flags: {}

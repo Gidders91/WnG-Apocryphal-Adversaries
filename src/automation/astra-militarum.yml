@@ -511,7 +511,7 @@ rules:
           this.actor.system.combat.conviction.bonus += 1;
           // Double the range within which others may use this Officer's Resolve and Conviction
           for (let effect of this.actor.items.contents.flatMap(i => i.effects.contents)) {
-              if (effect.flags["wng-apocryphal-adversaries"]?.automation != "LeadersPresence") continue;
+              if (!effect.flags["wng-apocryphal-adversaries"]?.automation?.includes("LeadersPresence")) continue;
               effect.system.transferData.area.radius = String(2 * effect._source.system.transferData.area.radius);
           }
   BrutalStrength:
@@ -641,10 +641,10 @@ rules:
         hide: return !args.weapon?.isRanged || ["halfCover", "fullCover"].some(c => this.actor.statuses.has(c));
 
   # ---- Determination dice the text prints beyond Toughness, as an option that ticks itself
-  ExtensiveBionics: { rules: [Determination], only: ["Colonel 'Iron Hand' Straken"], name: Extensive Bionics, scripts: [{ add: { pool: 2 }, when: determination }] }
-  Bionics: { rules: [Determination], only: [Hardened Veteran], name: Bionics, scripts: [{ add: { pool: 1 }, when: determination }] }
-  EnhancedBionics: { rules: [Determination], only: ["Tech-Priest Enginseer"], name: Enhanced Bionics, scripts: [{ add: { pool: 2 }, when: determination }] }
-  HelmOfMacharius: { rules: [Determination], only: [Lord Commander Solar Macharius], name: Helm of Macharius, scripts: [{ add: { pool: 2 }, when: determination }] }
-  CyberHorse: { rules: [Determination], only: ["Cyber-Horse", Konstantin], name: Cyber-Horse, scripts: [{ add: { pool: 1 }, when: determination }] }
-  Lucky: { rules: [Determination], only: [Stumper Muckstart], name: Lucky, scripts: [{ add: { pool: 5 }, when: determination }] }
-  AstraDiceMinus1: { rules: [Determination], only: ["Knight-Commander Pask", Mogul Kamir, Tank Crew], text: "roll (\\d+)d6", name: "Determination [{1}d6]", scripts: [{ add: { pool: -1 }, when: determination }] }
+  ExtensiveBionics: { rules: [Determination], only: ["Colonel 'Iron Hand' Straken"], scripts: [{ label: Extensive Bionics, add: { pool: 2 }, when: determination }] }
+  Bionics: { rules: [Determination], only: [Hardened Veteran], scripts: [{ label: Bionics, add: { pool: 1 }, when: determination }] }
+  EnhancedBionics: { rules: [Determination], only: ["Tech-Priest Enginseer"], scripts: [{ label: Enhanced Bionics, add: { pool: 2 }, when: determination }] }
+  HelmOfMacharius: { rules: [Determination], only: [Lord Commander Solar Macharius], scripts: [{ label: Helm of Macharius, add: { pool: 2 }, when: determination }] }
+  CyberHorse: { rules: [Determination], only: ["Cyber-Horse", Konstantin], scripts: [{ label: Cyber-Horse, add: { pool: 1 }, when: determination }] }
+  Lucky: { rules: [Determination], only: [Stumper Muckstart], scripts: [{ label: Lucky, add: { pool: 5 }, when: determination }] }
+  AstraDiceMinus1: { rules: [Determination], only: ["Knight-Commander Pask", Mogul Kamir, Tank Crew], scripts: [{ label: Printed Dice, add: { pool: -1 }, when: determination }] }

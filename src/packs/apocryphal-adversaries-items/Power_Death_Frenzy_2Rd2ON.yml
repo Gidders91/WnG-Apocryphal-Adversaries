@@ -42,28 +42,6 @@ system:
     type: ""
 effects:
   - _id: OQfHdScTuZvKxWLq
-    name: Frenzied
-    img: systems/wrath-and-glory/assets/icons/conditions/frenzied.svg
-    type: base
-    system:
-      transferData:
-        type: target
-        documentType: Actor
-      scriptData:
-        - label: Add Condition
-          trigger: immediate
-          script: |-
-            await this.actor.addCondition("frenzied");
-            return false;
-          options: {}
-    disabled: false
-    transfer: true
-    statuses: []
-    flags:
-      wng-apocryphal-adversaries:
-        automation: DeathFrenzy
-    _key: "!items.effects!2Rd2ONawlbzfUIGr.OQfHdScTuZvKxWLq"
-  - _id: dCncPXUrVqFYRKRk
     name: Death Frenzy
     img: modules/wng-core/assets/icons/powers/power.webp
     type: base
@@ -72,12 +50,16 @@ effects:
         type: target
         documentType: Actor
       scriptData:
+        - label: Add Condition
+          trigger: immediate
+          script: await this.actor.addCondition("frenzied");
+          options: {}
         - label: Death Frenzy
           trigger: dialog
-          script: "[Script.DeathFrenzy0010m]"
+          script: "[Script.DeathFrenzy0000m]"
           options:
-            hideScript: "[Script.DeathFrenzy0010h]"
-            activateScript: "[Script.DeathFrenzy0010a]"
+            hideScript: "[Script.DeathFrenzy0000h]"
+            activateScript: "[Script.DeathFrenzy0000a]"
         - label: Ends on the Pale Seer's Next Turn
           trigger: updateCombat
           script: "[Script.UntilSourceTurn0]"
@@ -88,7 +70,7 @@ effects:
     flags:
       wng-apocryphal-adversaries:
         automation: DeathFrenzy
-    _key: "!items.effects!2Rd2ONawlbzfUIGr.dCncPXUrVqFYRKRk"
+    _key: "!items.effects!2Rd2ONawlbzfUIGr.OQfHdScTuZvKxWLq"
 ownership:
   default: 0
 flags: {}

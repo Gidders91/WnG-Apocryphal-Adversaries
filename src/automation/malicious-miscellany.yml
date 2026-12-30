@@ -387,11 +387,9 @@ rules:
   SoulBound:
     rules: [Soul-Bound]
     only: [Astropath]
-    effects:
-      - { changes: [[system.combat.conviction.bonus, add, 2]] }
-      - name: Blinded (Soul-Bound)
-        scripts:
-          - { trigger: dialog, label: Sight Related, script: args.fields.difficulty += 4;, activate: 'return ["weaponSkill", "ballisticSkill", "psychicMastery"].includes(args.skill)' }
+    changes: [[system.combat.conviction.bonus, add, 2]]
+    scripts:
+      - { trigger: dialog, label: Sight Related, script: args.fields.difficulty += 4;, activate: 'return ["weaponSkill", "ballisticSkill", "psychicMastery"].includes(args.skill)' }
 
   # ---- Seraphon
   ShieldOfTheOldOnes:
@@ -530,13 +528,11 @@ rules:
   DeathFrenzy:
     rules: [Death Frenzy]
     potency: true
-    effects:
-      - { condition: frenzied, transfer: target }
-      - name: Death Frenzy
-        transfer: target
-        scripts:
-          - { trigger: dialog, label: Death Frenzy, script: args.fields.ed.value += Number(this.effect.sourceTest?.result.EDBonus) || 0;, hide: return !args.weapon?.isMelee || !Number(this.effect.sourceTest?.result.EDBonus);, activate: return true; }
-          - { trigger: updateCombat, label: Ends on the Pale Seer's Next Turn, script: $UntilSourceTurn }
+    transfer: target
+    condition: frenzied
+    scripts:
+      - { trigger: dialog, label: Death Frenzy, script: args.fields.ed.value += Number(this.effect.sourceTest?.result.EDBonus) || 0;, hide: return !args.weapon?.isMelee || !Number(this.effect.sourceTest?.result.EDBonus);, activate: return true; }
+      - { trigger: updateCombat, label: Ends on the Pale Seer's Next Turn, script: $UntilSourceTurn }
   DrainMagic:
     rules: [Drain Magic]
     effects:
@@ -797,7 +793,7 @@ rules:
           return false;
 
   # ---- Determination dice the text prints beyond Toughness, as an option that ticks itself
-  LightningReflexes: { rules: [Determination], only: [Callidus Assassin, Culexus Assassin, Vindicare Assassin], name: Lightning Reflexes, scripts: [{ add: { pool: 2 }, when: determination }] }
-  LightningReflexesEversor: { rules: [Determination], only: [Eversor Assassin], name: Lightning Reflexes, scripts: [{ add: { pool: 1 }, when: determination }] }
-  MiscellanyDice1: { rules: [Determination], only: ["Arbites R-VR Cyber-Mastiff", Navis Gheistskull], text: "roll (\\d+)d6", name: "Determination [{1}d6]", scripts: [{ add: { pool: 1 }, when: determination }] }
-  MiscellanyDice2: { rules: [Determination], only: ["Anathema Psykana Knight-Centura", Anathema Psykana Prosecutor, Anathema Psykana Vigilator, Anathema Psykana Witchseeker, Eshin Deathmaster, "Eshin Gloom-Runners"], text: "roll (\\d+)d6", name: "Determination [{1}d6]", scripts: [{ add: { pool: 2 }, when: determination }] }
+  LightningReflexes: { rules: [Determination], only: [Callidus Assassin, Culexus Assassin, Vindicare Assassin], scripts: [{ label: Lightning Reflexes, add: { pool: 2 }, when: determination }] }
+  LightningReflexesEversor: { rules: [Determination], only: [Eversor Assassin], scripts: [{ label: Lightning Reflexes, add: { pool: 1 }, when: determination }] }
+  MiscellanyDice1: { rules: [Determination], only: ["Arbites R-VR Cyber-Mastiff", Navis Gheistskull], scripts: [{ label: Printed Dice, add: { pool: 1 }, when: determination }] }
+  MiscellanyDice2: { rules: [Determination], only: ["Anathema Psykana Knight-Centura", Anathema Psykana Prosecutor, Anathema Psykana Vigilator, Anathema Psykana Witchseeker, Eshin Deathmaster, "Eshin Gloom-Runners"], scripts: [{ label: Printed Dice, add: { pool: 2 }, when: determination }] }

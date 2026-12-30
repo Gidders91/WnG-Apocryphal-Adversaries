@@ -249,8 +249,7 @@ rules:
     skip: With a Slabshield|Shadow Field|^Warp Field
     match: ^determination
     effects:
-      - name: Mortal Wounds
-        scripts:
+      - scripts:
           - { trigger: preTakeDamage, label: Determination against Mortal Wounds, script: $MortalDetermination }
   DetIgnoreShock:
     types: [ability]
@@ -258,24 +257,21 @@ rules:
     text: (ignored|negated) (instead of|rather than)( being)? convert(ed)?|ignored, not converted to Shock|not suffer Shock (when rolling Determination|for wounds negated)|does not cost Shock|no Shock or Ruin cost
     match: ^determination
     effects:
-      - name: Ignore Shock
-        scripts:
+      - scripts:
           - { trigger: dialog, label: Ignore Shock, script: $IgnoreShock, hide: $NotDetermination, activate: $IsDetermination }
   DetRecoverShock:
     types: [ability]
     text: (regain(s|ing)?|recover(s|ing)?) 1 Shock for (every|each) Exalted Icon|Each Exalted Icon (rolled recovers|restores) 1 Shock
     match: ^determination
     effects:
-      - name: Recover Shock
-        scripts:
+      - scripts:
           - { trigger: takeDamage, label: Recover Shock, script: $RecoverShock }
   DetAddED:
     types: [ability]
     text: additional dice equal to the ED of the attack
     match: ^determination
     effects:
-      - name: Add Attack ED
-        scripts:
+      - scripts:
           - { trigger: dialog, label: Add the attack's ED, script: $AddAttackED, hide: $NotDetermination, activate: $IsDetermination }
 
   # ---- Ruin at the start of the turn
@@ -340,7 +336,7 @@ rules:
   DetRerollOnes:
     match: ^determination
     text: (re-?roll(ing)? any (rolls of 1|dice which rolls? 1|die which rolls 1))|dice which roll 1s? may be re-rolled|may re-roll (all |any )?(rolls of 1|1s)
-    effects: [{ name: Re-roll 1s, scripts: [{ note: May re-roll 1s, when: determination }] }]
+    scripts: [{ note: May re-roll 1s, when: determination }]
   GainRuinTest:
     # "Make a Tech test with a DN of 3. If successful, add 1 to Ruin"
     types: [ability]

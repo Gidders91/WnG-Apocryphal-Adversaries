@@ -695,25 +695,6 @@ items:
               trigger: rollTest
               script: "[Script.KhanasansFTmx01m]"
               options: {}
-        disabled: false
-        transfer: true
-        statuses: []
-        flags:
-          wng-apocryphal-adversaries:
-            automation: KhanasansFiercest
-        _key: "!actors.items.effects!qcLhx4MBJkM5dZ4F.8sl5Z8wFTFkNHuqg.bBQO4Yiwb0cd174P"
-      - _id: r7hDwTDmcbGFEB6F
-        name: Khanasan's Fiercest
-        img: modules/wng-core/assets/icons/talents/talent.webp
-        type: base
-        system:
-          transferData:
-            type: aura
-            documentType: Actor
-            area:
-              radius: "6"
-            filter: return !this.actor.hasKeyword("ATTILAN") || !this.actor.sameSideAs(this.effect.sourceActor);
-          scriptData:
             - label: Use the Leader's Resolve
               trigger: dialog
               script: "[Script.UseLeaderResolve]"
@@ -731,8 +712,8 @@ items:
         statuses: []
         flags:
           wng-apocryphal-adversaries:
-            automation: LeadersPresence
-        _key: "!actors.items.effects!qcLhx4MBJkM5dZ4F.8sl5Z8wFTFkNHuqg.r7hDwTDmcbGFEB6F"
+            automation: KhanasansFiercest, LeadersPresence
+        _key: "!actors.items.effects!qcLhx4MBJkM5dZ4F.8sl5Z8wFTFkNHuqg.bBQO4Yiwb0cd174P"
     folder: null
     sort: 0
     ownership:
@@ -1007,7 +988,7 @@ items:
         type: ""
     effects:
       - _id: MRsfyqS6QwWlsLdo
-        name: Determination [4d6]
+        name: Determination
         img: modules/wng-core/assets/icons/abilities/ability.webp
         type: base
         system:
@@ -1015,28 +996,12 @@ items:
             type: document
             documentType: Actor
           scriptData:
-            - label: Determination
+            - label: Printed Dice
               trigger: dialog
               script: "[Script.AstraDiceMriA00m]"
               options:
                 hideScript: "[Script.NotDetermination]"
                 activateScript: "[Script.IsDetermination0]"
-        disabled: false
-        transfer: true
-        statuses: []
-        flags:
-          wng-apocryphal-adversaries:
-            automation: AstraDiceMinus1
-        _key: "!actors.items.effects!qcLhx4MBJkM5dZ4F.t2x4dnA9ogUDFJBd.MRsfyqS6QwWlsLdo"
-      - _id: ehfj3c4NQuIa8XZo
-        name: Mortal Wounds
-        img: modules/wng-core/assets/icons/abilities/ability.webp
-        type: base
-        system:
-          transferData:
-            type: document
-            documentType: Actor
-          scriptData:
             - label: Determination against Mortal Wounds
               trigger: preTakeDamage
               script: "[Script.MortalDetermi2jU]"
@@ -1046,8 +1011,8 @@ items:
         statuses: []
         flags:
           wng-apocryphal-adversaries:
-            automation: DetMortalWounds
-        _key: "!actors.items.effects!qcLhx4MBJkM5dZ4F.t2x4dnA9ogUDFJBd.ehfj3c4NQuIa8XZo"
+            automation: AstraDiceMinus1, DetMortalWounds
+        _key: "!actors.items.effects!qcLhx4MBJkM5dZ4F.t2x4dnA9ogUDFJBd.MRsfyqS6QwWlsLdo"
     folder: null
     sort: 0
     ownership:

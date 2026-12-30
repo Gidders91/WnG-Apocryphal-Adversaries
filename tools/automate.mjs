@@ -35,6 +35,8 @@
 // effect ends it on its source's next turn. "transfer: { aura: 6, ally: NECRON }" or
 // "enemy: PSYKER" limits who it affects ("&" is and, "," is or), and "button: false" keeps it off the sheet.
 // {1} in a name is the first group in "text".
+// Everything an ability does to the same recipient becomes one effect with several scripts, so only write
+// a second effect for another recipient (its owner and an aura), or for a choice between effects.
 import { readFile, writeFile, readdir } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
@@ -255,25 +257,26 @@ function buildEffect(definition, item, key, index, groups) {
     return { label: s.label, trigger: s.trigger, script: script(s.script, key, `${at}m`), options };
   });
 
-  // The system drops a condition's number when an effect applies it, so add the condition directly
+  // The system drops a condition's number when an effect applies it, so add the condition directly.
+  // An effect that does nothing else is not created
+  const lasting = Boolean(def.changes) || scriptData.some((s) => s.trigger !== "immediate");
   if (conditions.length) {
     const lines = conditions.map((c) => `await this.actor.addCondition("${c.id}"${c.value ? `, {"${SYSTEM}": {value: ${c.value}}}` : ""});`);
-    scriptData.unshift({ label: "Add Condition", trigger: "immediate", script: [...lines, "return false;"].join("\n"), options: {} });
+    scriptData.unshift({ label: "Add Condition", trigger: "immediate", script: [...lines, ...(lasting ? [] : ["return false;"])].join("\n"), options: {} });
   }
 
   const transfer = transferData(def.transfer);
   // A one-off effect must not be applied again each time a token moves inside its area
-  const oneOff = !def.changes && scriptData.every((s) => s.trigger === "immediate");
-  if (oneOff && transfer.type === "area") transfer.area.duration = "instantaneous";
-  if (oneOff && transfer.type === "aura") problems.push(`${key}: an aura needs a script other than "immediate", or it repeats`);
+  if (!lasting && transfer.type === "area") transfer.area.duration = "instantaneous";
+  if (!lasting && transfer.type === "aura") problems.push(`${key}: an aura needs a script other than "immediate", or it repeats`);
   if (def.avoid) transfer.avoidTest = def.avoid;
   // Using an ability or power shows its effects on a chat card. Gear and talents get a button on the sheet as well
   if (["gear", "talent"].includes(item.type) && ["target", "area"].includes(transfer.type) && def.transfer.button !== false) transfer.testIndependent = true;
 
   const effect = {
     _id: hash(`${item._id}.${key}.${index}`),
-    name: def.name ?? (def.inflicts ? `Mortal Wounds [${def.inflicts}]` : def.heals ? `Heal [${def.heals}]` : conditions.length ? conditions.map((c) => c.name).join(" and ") : item.name),
-    img: conditions.length ? `${ICONS}/${conditions[0].id}.svg` : item.img,
+    name: def.name ?? (def.inflicts ? `Mortal Wounds [${def.inflicts}]` : def.heals ? `Heal [${def.heals}]` : conditions.length && !lasting ? conditions.map((c) => c.name).join(" and ") : item.name),
+    img: conditions.length && !lasting ? `${ICONS}/${conditions[0].id}.svg` : item.img,
     type: "base",
     system: { transferData: transfer, scriptData },
     disabled: def.disabled ?? false,
@@ -333,6 +336,28 @@ function printedDamage(item, name, text) {
 }
 const damagePowers = [];
 
+// What an ability does to the same recipient is one effect with several scripts, named after the ability.
+// Choices stay apart: effects applied to targets, and effects that start switched off
+function mergeEffects(made, item) {
+  const merged = [];
+  for (const effect of made) {
+    const { transferData, scriptData, changes = [] } = effect.system;
+    const into = !effect.disabled && ["document", "aura"].includes(transferData.type)
+      && merged.find((e) => !e.disabled && JSON.stringify(e.system.transferData) === JSON.stringify(transferData));
+    if (!into) {
+      merged.push(effect);
+      continue;
+    }
+    into.name = item.name;
+    into.img = item.img;
+    into.system.scriptData.push(...scriptData);
+    if (changes.length) into.system.changes = [...(into.system.changes ?? []), ...changes];
+    into.flags[MODULE].automation += `, ${effect.flags[MODULE].automation}`;
+    if (into.system.scriptData.some((s) => /effect\.specifier/.test(library[s.script.slice(8, 24)]))) problems.push(`${into.flags[MODULE].automation} on ${item.name}: a script reads the effect's name, so give these rules one effect`);
+  }
+  return merged;
+}
+
 function automate(item, actor, folder, keyPrefix) {
   const kept = (item.effects ?? []).filter((e) => !e.flags?.[MODULE]?.automation);
   const text = plain(`${item.system?.description ?? ""} ${item.system?.effect ?? ""}`);
@@ -358,9 +383,10 @@ function automate(item, actor, folder, keyPrefix) {
   }
 
   const before = item.effects ?? [];
-  item.effects = [...kept, ...made.map((e) => ({ ...e, _key: `${keyPrefix}.${e._id}` }))];
+  const merged = mergeEffects(made, item);
+  item.effects = [...kept, ...merged.map((e) => ({ ...e, _key: `${keyPrefix}.${e._id}` }))];
   if (!before.length && !item.effects.length) return 0;
-  return made.length;
+  return merged.length;
 }
 
 let fearTests = 0;

@@ -1121,7 +1121,7 @@ items:
         type: ""
     effects:
       - _id: VcYDED6jSfFnXZmV
-        name: Determination [5d6]
+        name: Determination
         img: modules/wng-core/assets/icons/abilities/ability.webp
         type: base
         system:
@@ -1129,28 +1129,12 @@ items:
             type: document
             documentType: Actor
           scriptData:
-            - label: Determination
+            - label: Printed Dice
               trigger: dialog
               script: "[Script.DrukhariDice300m]"
               options:
                 hideScript: "[Script.NotDetermination]"
                 activateScript: "[Script.IsDetermination0]"
-        disabled: false
-        transfer: true
-        statuses: []
-        flags:
-          wng-apocryphal-adversaries:
-            automation: DrukhariDice3
-        _key: "!actors.items.effects!qcEY4FWQi7HZVBnE.bYUdRGmAjgo3bYbe.VcYDED6jSfFnXZmV"
-      - _id: Q8EeWUfgfu6MnAHH
-        name: Mortal Wounds
-        img: modules/wng-core/assets/icons/abilities/ability.webp
-        type: base
-        system:
-          transferData:
-            type: document
-            documentType: Actor
-          scriptData:
             - label: Determination against Mortal Wounds
               trigger: preTakeDamage
               script: "[Script.MortalDetermi2jU]"
@@ -1160,8 +1144,8 @@ items:
         statuses: []
         flags:
           wng-apocryphal-adversaries:
-            automation: DetMortalWounds
-        _key: "!actors.items.effects!qcEY4FWQi7HZVBnE.bYUdRGmAjgo3bYbe.Q8EeWUfgfu6MnAHH"
+            automation: DrukhariDice3, DetMortalWounds
+        _key: "!actors.items.effects!qcEY4FWQi7HZVBnE.bYUdRGmAjgo3bYbe.VcYDED6jSfFnXZmV"
     folder: null
     sort: 0
     ownership:

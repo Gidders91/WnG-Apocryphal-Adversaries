@@ -36,32 +36,7 @@ effects:
         automation: GorgetOfEternalHate
     _key: "!items.effects!UwQtJeuMHctF4bhH.vfLupEPAJZAyChbj"
   - _id: 21Zsnw6urjhSLbmb
-    name: Mortal Wounds [1d3]
-    img: modules/wng-core/assets/icons/gear/gear.webp
-    type: base
-    system:
-      transferData:
-        type: area
-        documentType: Actor
-        area:
-          radius: "3"
-          duration: instantaneous
-        filter: return this.actor.sameSideAs(this.effect.sourceActor);
-        testIndependent: true
-      scriptData:
-        - label: Mortal Wounds
-          trigger: immediate
-          script: "[Script.MortalFromName00]"
-          options: {}
-    disabled: false
-    transfer: true
-    statuses: []
-    flags:
-      wng-apocryphal-adversaries:
-        automation: GorgetOfEternalHate
-    _key: "!items.effects!UwQtJeuMHctF4bhH.21Zsnw6urjhSLbmb"
-  - _id: LsRhXNBaQx3plrUk
-    name: On Fire
+    name: Mortal Wounds and On Fire [1d3]
     img: systems/wrath-and-glory/assets/icons/conditions/onfire.svg
     type: base
     system:
@@ -80,13 +55,17 @@ effects:
             await this.actor.addCondition("onfire");
             return false;
           options: {}
+        - label: Mortal Wounds
+          trigger: immediate
+          script: "[Script.MortalFromName00]"
+          options: {}
     disabled: false
     transfer: true
     statuses: []
     flags:
       wng-apocryphal-adversaries:
         automation: GorgetOfEternalHate
-    _key: "!items.effects!UwQtJeuMHctF4bhH.LsRhXNBaQx3plrUk"
+    _key: "!items.effects!UwQtJeuMHctF4bhH.21Zsnw6urjhSLbmb"
 ownership:
   default: 0
 flags: {}

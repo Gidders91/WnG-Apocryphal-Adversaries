@@ -350,16 +350,15 @@ rules:
       - { condition: poisoned 3, transfer: target }
   PavaneOfSlaanesh:
     rules: [Pavane of Slaanesh]
-    effects:
-      - { condition: restrained, transfer: target }
-      - transfer: target
-        scripts:
-          - trigger: startTurn
-            label: 1d3 Mortal Wounds
-            script: |
-              let roll = await new Roll("1d3").evaluate();
-              let report = await this.actor.applyDamage(0, { mortal: roll.total });
-              this.script.message(`Received ${report.wounds} Mortal Wounds`);
+    transfer: target
+    condition: restrained
+    scripts:
+      - trigger: startTurn
+        label: 1d3 Mortal Wounds
+        script: |
+          let roll = await new Roll("1d3").evaluate();
+          let report = await this.actor.applyDamage(0, { mortal: roll.total });
+          this.script.message(`Received ${report.wounds} Mortal Wounds`);
   SymphonyOfPain:
     rules: [Symphony of Pain]
     effects:
@@ -708,5 +707,5 @@ rules:
   HeavyCoverOrMesmerising: { rules: [Palanquin, Mesmerising Form], changes: [[system.combat.defence.bonus, add, 2]] }
 
   # ---- Determination dice the text prints beyond Toughness, as an option that ticks itself
-  ExaltedFlamerDice: { rules: [Determination], only: [Exalted Flamer of Tzeentch], text: "roll (\\d+)d6", name: "Determination [{1}d6]", scripts: [{ add: { pool: -1 }, when: determination }] }
-  KaranakDice: { rules: [Determination], only: ["Karanak, the Hound of Vengeance"], text: "roll (\\d+)d6", name: "Determination [{1}d6]", scripts: [{ add: { pool: -2 }, when: determination }] }
+  ExaltedFlamerDice: { rules: [Determination], only: [Exalted Flamer of Tzeentch], scripts: [{ label: Printed Dice, add: { pool: -1 }, when: determination }] }
+  KaranakDice: { rules: [Determination], only: ["Karanak, the Hound of Vengeance"], scripts: [{ label: Printed Dice, add: { pool: -2 }, when: determination }] }

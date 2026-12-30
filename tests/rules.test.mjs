@@ -96,6 +96,16 @@ test("Warp Field adds its dice and ignores Shock when rolling Determination, and
   assert.ok(damage.resilience.invulnerable && damage.mortalDetermination);
 });
 
+test("a power that adds a condition and does more leaves its effect on the target", async () => {
+  for (const [name, condition, lasts] of [["Gift of Contagion", "poisoned", true], ["Death Frenzy", "frenzied", true], ["Warp Reality", "staggered", false]]) {
+    const added = [];
+    const result = await runAsync(script(item(name), "Add Condition").script, { actor: { addCondition: async (key) => added.push(key) } });
+    assert.deepEqual(added, [condition], name);
+    // An effect whose script returns false is not created
+    assert.equal(result !== false, lasts, name);
+  }
+});
+
 // ---------------------------------------------------------------- Orks
 
 test("Mob Rule gives 1 Icon for every 10 Orks in the Mob", () => {

@@ -237,31 +237,26 @@ rules:
   FatedSurvival:
     rules: [Determination]
     text: ^Fated Survival
-    effects: [{ name: "Fated Survival [Willpower]", changes: [[system.combat.determination.attribute, override, willpower]] }]
+    changes: [[system.combat.determination.attribute, override, willpower]]
   EnduringResolve:
     rules: [Enduring Resolve]
-    effects: [{ name: "Enduring Resolve [Willpower]", changes: [[system.combat.determination.attribute, override, willpower]] }]
+    changes: [[system.combat.determination.attribute, override, willpower]]
   ArmourOfVaul:
     rules: [Armour of Vaul]
     types: [talent]
-    effects:
-      - name: Armour of Vaul [Resolve]
-        scripts: [{ trigger: prepareDerivedData, label: Determination, script: this.actor.system.combat.determination.total = this.actor.system.combat.resolve.total; }]
+    scripts: [{ trigger: prepareDerivedData, label: Uses Resolve, script: this.actor.system.combat.determination.total = this.actor.system.combat.resolve.total; }]
   GracefulAvoidance:
     rules: [Determination]
     only: Jain Zar, the Storm of Silence
-    name: Graceful Avoidance
-    scripts: [{ add: { pool: 3 }, when: determination }]
+    scripts: [{ label: Graceful Avoidance, add: { pool: 3 }, when: determination }]
   GracefulAvoidanceExarch:
     rules: [Determination]
     only: Howling Banshee Exarch
-    name: Graceful Avoidance
-    scripts: [{ add: { pool: 4 }, when: determination }]
+    scripts: [{ label: Graceful Avoidance, add: { pool: 4 }, when: determination }]
   WraithboneResilience:
     rules: [Determination]
     text: ^Wraithbone Resilience
-    name: Wraithbone Resilience
-    scripts: [{ add: { pool: 3 }, when: determination }]
+    scripts: [{ label: Wraithbone Resilience, add: { pool: 3 }, when: determination }]
 
   # ---- Adversary Traits, Craftworlds and Remnants of Glory
   AmbushOfBlades:
@@ -316,4 +311,4 @@ rules:
     scripts: [{ add: { damage: 2, ap: -1 }, when: attack, if: charging }]
 
   # ---- Determination dice the text prints beyond Toughness, as an option that ticks itself
-  WithstandTheInferno: { rules: [Determination], only: [Fire Dragon Exarch], name: Withstand the Inferno, scripts: [{ add: { pool: -1 }, when: determination }] }
+  WithstandTheInferno: { rules: [Determination], only: [Fire Dragon Exarch], scripts: [{ label: Withstand the Inferno, add: { pool: -1 }, when: determination }] }

@@ -202,9 +202,7 @@ rules:
   AdvancedShieldGenerator:
     rules: [Advanced Shield Generator]
     changes: [[system.combat.resilience.bonus, add, 2]]
-    scripts:
-      - { trigger: preTakeDamage, label: Ignore AP, script: args.resilience.invulnerable = true; }
-      - { trigger: takeDamage, label: Survives on a 5, script: $SurviveOnA5 }
+    scripts: [{ trigger: takeDamage, label: Survives on a 5, script: $SurviveOnA5 }]
   ShieldedMissileDrone:
     rules: [Shield Generator]
     text: on a 5 it has 1 Wound

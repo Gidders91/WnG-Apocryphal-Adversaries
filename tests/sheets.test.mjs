@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { STATISTICS, calculate, printedDetermination } from "../tools/stats.mjs";
-import { item, threat, threats } from "./packs.mjs";
+import { item, items, threat, threats } from "./packs.mjs";
 
 const strength = (actor) => {
   const { base, rating, bonus } = actor.system.attributes.strength;
@@ -73,6 +73,25 @@ test("a bonus comes from the ability that prints it", () => {
 test("no hidden bonus is added", () => {
   const hidden = threats.flatMap((t) => (t.type === "threat" ? Object.keys(STATISTICS).filter((key) => t.system.combat[key]?.bonus) : []));
   assert.ok(hidden.length <= 198, `${hidden.length} hidden bonuses. Lower the number here when some are removed`);
+});
+
+test("AR printed with a * is ticked as invulnerable", () => {
+  const names = ["Eldrad Ulthran", "Farseer", "Iyanna Arienal, Angel of Iyanden", "Spiritseer", "Dark Apostle", "Traitor Enforcer", "Slann Starmaster", "MV-4 Shield Drone", "MV84 Shielded Missile Drone", "MV-52 Advanced Shield Drone", "Disc of Tzeentch"];
+  for (const actor of threats.filter((t) => names.includes(t.name))) {
+    const armour = actor.items.filter((i) => i.type === "armour" && i.system.equipped).sort((a, b) => b.system.rating - a.system.rating)[0];
+    assert.ok(armour.system.invulnerable, `${actor.name}: ${armour.name}`);
+  }
+});
+
+test("what an ability does to one recipient is one effect", () => {
+  for (const owner of [...threats, ...items]) {
+    for (const from of owner.items ?? [owner]) {
+      // Effects applied to targets, and effects that start switched off, are choices
+      const always = (from.effects ?? []).filter((e) => !e.disabled && ["document", "aura"].includes(e.system.transferData.type));
+      const recipients = always.map((e) => JSON.stringify(e.system.transferData));
+      assert.equal(new Set(recipients).size, recipients.length, `${owner.name}: ${from.name}`);
+    }
+  }
 });
 
 test("a shield adds its AR to Defence as well", () => {

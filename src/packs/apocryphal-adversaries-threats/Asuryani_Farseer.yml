@@ -348,7 +348,7 @@ items:
       rating: 4
       base: 0
       traits: []
-      invulnerable: false
+      invulnerable: true
     effects: []
     folder: null
     sort: 0
@@ -999,29 +999,7 @@ items:
         type: ""
     effects:
       - _id: WzSTYUATW3RFvQNh
-        name: Fated Survival [Willpower]
-        img: modules/wng-core/assets/icons/abilities/ability.webp
-        type: base
-        system:
-          transferData:
-            type: document
-            documentType: Actor
-          scriptData: []
-          changes:
-            - key: system.combat.determination.attribute
-              type: override
-              value: willpower
-              phase: initial
-              priority: null
-        disabled: false
-        transfer: true
-        statuses: []
-        flags:
-          wng-apocryphal-adversaries:
-            automation: FatedSurvival
-        _key: "!actors.items.effects!YPVYX7TMskEY4XDe.p1o3MaS1y4Js8lpo.WzSTYUATW3RFvQNh"
-      - _id: DUg2jnAsEzneyAo2
-        name: Mortal Wounds
+        name: Determination
         img: modules/wng-core/assets/icons/abilities/ability.webp
         type: base
         system:
@@ -1033,35 +1011,25 @@ items:
               trigger: preTakeDamage
               script: "[Script.MortalDetermi2jU]"
               options: {}
-        disabled: false
-        transfer: true
-        statuses: []
-        flags:
-          wng-apocryphal-adversaries:
-            automation: DetMortalWounds
-        _key: "!actors.items.effects!YPVYX7TMskEY4XDe.p1o3MaS1y4Js8lpo.DUg2jnAsEzneyAo2"
-      - _id: bzYAjGwpWbN2OYh9
-        name: Ignore Shock
-        img: modules/wng-core/assets/icons/abilities/ability.webp
-        type: base
-        system:
-          transferData:
-            type: document
-            documentType: Actor
-          scriptData:
             - label: Ignore Shock
               trigger: dialog
               script: "[Script.IgnoreShock00000]"
               options:
                 hideScript: "[Script.NotDetermination]"
                 activateScript: "[Script.IsDetermination0]"
+          changes:
+            - key: system.combat.determination.attribute
+              type: override
+              value: willpower
+              phase: initial
+              priority: null
         disabled: false
         transfer: true
         statuses: []
         flags:
           wng-apocryphal-adversaries:
-            automation: DetIgnoreShock
-        _key: "!actors.items.effects!YPVYX7TMskEY4XDe.p1o3MaS1y4Js8lpo.bzYAjGwpWbN2OYh9"
+            automation: FatedSurvival, DetMortalWounds, DetIgnoreShock
+        _key: "!actors.items.effects!YPVYX7TMskEY4XDe.p1o3MaS1y4Js8lpo.WzSTYUATW3RFvQNh"
     folder: null
     sort: 0
     ownership:

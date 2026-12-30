@@ -46,8 +46,9 @@ export function calculate(threat, { hidden = true, effects = true } = {}) {
     conviction: Math.max(attribute.willpower + bonus("conviction"), 1),
     passiveAwareness: Math.max(Math.ceil((attribute.intellect + total(skills.awareness)) / 2) + bonus("passiveAwareness"), 1),
   };
-  if (active.some((e) => e.name === "Armour of Vaul [Resolve]")) result.determination = result.resolve;
-  if (active.some((e) => e.name === "Scarper [Stealth]")) result.determination = attribute.agility + total(skills.stealth);
+  const uses = (statistic) => active.some((e) => e.system.scriptData.some((s) => s.label === `Uses ${statistic}`));
+  if (uses("Resolve")) result.determination = result.resolve;
+  if (uses("Stealth")) result.determination = attribute.agility + total(skills.stealth);
   return result;
 }
 

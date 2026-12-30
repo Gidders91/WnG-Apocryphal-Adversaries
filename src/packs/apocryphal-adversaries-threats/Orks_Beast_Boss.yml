@@ -941,7 +941,7 @@ items:
         type: ""
     effects:
       - _id: M4vVJ6ScErmMOezz
-        name: Mortal Wounds
+        name: "Determination: Tough As Squig-Hide"
         img: modules/wng-core/assets/icons/abilities/ability.webp
         type: base
         system:
@@ -953,42 +953,10 @@ items:
               trigger: preTakeDamage
               script: "[Script.MortalDetermi2jU]"
               options: {}
-        disabled: false
-        transfer: true
-        statuses: []
-        flags:
-          wng-apocryphal-adversaries:
-            automation: DetMortalWounds
-        _key: "!actors.items.effects!ZSfrCbhX6E8U76MT.myrxXGxql8mZrSbQ.M4vVJ6ScErmMOezz"
-      - _id: O7Yqy8AImYQKqT4v
-        name: Recover Shock
-        img: modules/wng-core/assets/icons/abilities/ability.webp
-        type: base
-        system:
-          transferData:
-            type: document
-            documentType: Actor
-          scriptData:
             - label: Recover Shock
               trigger: takeDamage
               script: "[Script.RecoverShock0000]"
               options: {}
-        disabled: false
-        transfer: true
-        statuses: []
-        flags:
-          wng-apocryphal-adversaries:
-            automation: DetRecoverShock
-        _key: "!actors.items.effects!ZSfrCbhX6E8U76MT.myrxXGxql8mZrSbQ.O7Yqy8AImYQKqT4v"
-      - _id: ixOE0wnfCFkr0azZ
-        name: Add Attack ED
-        img: modules/wng-core/assets/icons/abilities/ability.webp
-        type: base
-        system:
-          transferData:
-            type: document
-            documentType: Actor
-          scriptData:
             - label: Add the attack's ED
               trigger: dialog
               script: "[Script.AddAttackED00000]"
@@ -1000,8 +968,8 @@ items:
         statuses: []
         flags:
           wng-apocryphal-adversaries:
-            automation: DetAddED
-        _key: "!actors.items.effects!ZSfrCbhX6E8U76MT.myrxXGxql8mZrSbQ.ixOE0wnfCFkr0azZ"
+            automation: DetMortalWounds, DetRecoverShock, DetAddED
+        _key: "!actors.items.effects!ZSfrCbhX6E8U76MT.myrxXGxql8mZrSbQ.M4vVJ6ScErmMOezz"
     folder: null
     sort: 0
     ownership:

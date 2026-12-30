@@ -776,16 +776,14 @@ rules:
   EasilyTerrified: { rules: [Easily Terrified], text: have a Resolve of 0, changes: [[system.combat.resolve.bonus, add, -1]] }
 
   # ---- Determination dice the text prints beyond Toughness, as an option that ticks itself
-  ArdBioniksDice: { match: ^determination, only: [Beast Snagga Boy], name: "'Ard Bioniks", scripts: [{ add: { pool: 1 }, when: determination }] }
-  DeadArd: { match: ^determination, only: [Kaptin Badrukk], name: "Dead 'Ard", scripts: [{ add: { pool: 1 }, when: determination }] }
-  SuspiciouslyLuckyDice: { match: ^determination, only: [Makari], name: Suspiciously Lucky, scripts: [{ add: { pool: -2 }, when: determination }] }
-  IrrepressiblePowerDice: { match: ^determination, only: [Old Zogwort], name: Irrepressible Power, scripts: [{ add: { pool: -1 }, when: determination }] }
-  StormboyDice: { rules: [Determination], only: [Stormboy], text: "roll (\\d+)d6", name: "Determination [{1}d6]", scripts: [{ add: { pool: -1 }, when: determination }] }
+  ArdBioniksDice: { match: ^determination, only: [Beast Snagga Boy], scripts: [{ label: "'Ard Bioniks", add: { pool: 1 }, when: determination }] }
+  DeadArd: { match: ^determination, only: [Kaptin Badrukk], scripts: [{ label: "Dead 'Ard", add: { pool: 1 }, when: determination }] }
+  SuspiciouslyLuckyDice: { match: ^determination, only: [Makari], scripts: [{ label: Suspiciously Lucky, add: { pool: -2 }, when: determination }] }
+  IrrepressiblePowerDice: { match: ^determination, only: [Old Zogwort], scripts: [{ label: Irrepressible Power, add: { pool: -1 }, when: determination }] }
+  StormboyDice: { rules: [Determination], only: [Stormboy], scripts: [{ label: Printed Dice, add: { pool: -1 }, when: determination }] }
   Scarper:
     rules: [Determination]
     only: Kommando Grot
-    effects:
-      - name: Scarper [Stealth]
-        scripts:
-          - { trigger: prepareDerivedData, label: Determination, script: this.actor.system.combat.determination.total = this.actor.system.skills.stealth.total; }
-          - { trigger: dialog, label: Ignore Shock, script: $IgnoreShock, hide: $NotDetermination, activate: $IsDetermination }
+    scripts:
+      - { trigger: prepareDerivedData, label: Uses Stealth, script: this.actor.system.combat.determination.total = this.actor.system.skills.stealth.total; }
+      - { trigger: dialog, label: Ignore Shock, script: $IgnoreShock, hide: $NotDetermination, activate: $IsDetermination }

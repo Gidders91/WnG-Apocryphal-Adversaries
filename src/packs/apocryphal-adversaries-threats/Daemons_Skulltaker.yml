@@ -844,7 +844,7 @@ items:
         type: ""
     effects:
       - _id: 99wkXdaqk1zYsWSg
-        name: Mortal Wounds
+        name: Determination
         img: modules/wng-core/assets/icons/abilities/ability.webp
         type: base
         system:
@@ -856,45 +856,13 @@ items:
               trigger: preTakeDamage
               script: "[Script.MortalDetermi2jU]"
               options: {}
-        disabled: false
-        transfer: true
-        statuses: []
-        flags:
-          wng-apocryphal-adversaries:
-            automation: DetMortalWounds
-        _key: "!actors.items.effects!o4jKEhJ6aQ9k1jKg.53vKRPR3WQ4HD3t4.99wkXdaqk1zYsWSg"
-      - _id: Rfqu6jDLfSCxWraZ
-        name: Ignore Shock
-        img: modules/wng-core/assets/icons/abilities/ability.webp
-        type: base
-        system:
-          transferData:
-            type: document
-            documentType: Actor
-          scriptData:
             - label: Ignore Shock
               trigger: dialog
               script: "[Script.IgnoreShock00000]"
               options:
                 hideScript: "[Script.NotDetermination]"
                 activateScript: "[Script.IsDetermination0]"
-        disabled: false
-        transfer: true
-        statuses: []
-        flags:
-          wng-apocryphal-adversaries:
-            automation: DetIgnoreShock
-        _key: "!actors.items.effects!o4jKEhJ6aQ9k1jKg.53vKRPR3WQ4HD3t4.Rfqu6jDLfSCxWraZ"
-      - _id: lddq479QxVgK1wwB
-        name: Re-roll 1s
-        img: modules/wng-core/assets/icons/abilities/ability.webp
-        type: base
-        system:
-          transferData:
-            type: document
-            documentType: Actor
-          scriptData:
-            - label: Re-roll 1s
+            - label: Determination
               trigger: rollTest
               script: "[Script.DetRerollOnes00m]"
               options: {}
@@ -903,8 +871,8 @@ items:
         statuses: []
         flags:
           wng-apocryphal-adversaries:
-            automation: DetRerollOnes
-        _key: "!actors.items.effects!o4jKEhJ6aQ9k1jKg.53vKRPR3WQ4HD3t4.lddq479QxVgK1wwB"
+            automation: DetMortalWounds, DetIgnoreShock, DetRerollOnes
+        _key: "!actors.items.effects!o4jKEhJ6aQ9k1jKg.53vKRPR3WQ4HD3t4.99wkXdaqk1zYsWSg"
     folder: null
     sort: 0
     ownership:

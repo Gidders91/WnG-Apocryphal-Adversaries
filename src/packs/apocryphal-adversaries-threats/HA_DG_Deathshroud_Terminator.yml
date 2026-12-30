@@ -1036,7 +1036,7 @@ items:
         type: ""
     effects:
       - _id: IuUgwStYFexP7nbR
-        name: Determination [9d6]
+        name: Determination
         img: modules/wng-core/assets/icons/abilities/ability.webp
         type: base
         system:
@@ -1044,48 +1044,16 @@ items:
             type: document
             documentType: Actor
           scriptData:
-            - label: Determination
+            - label: Printed Dice
               trigger: dialog
               script: "[Script.DeathGuardtoU00m]"
               options:
                 hideScript: "[Script.NotDetermination]"
                 activateScript: "[Script.IsDetermination0]"
-        disabled: false
-        transfer: true
-        statuses: []
-        flags:
-          wng-apocryphal-adversaries:
-            automation: DeathGuardDice
-        _key: "!actors.items.effects!EFsSOLwQuSpn462i.ydCevoHDUQ46zeHU.IuUgwStYFexP7nbR"
-      - _id: TqQy8RluIw4VP6vF
-        name: Mortal Wounds
-        img: modules/wng-core/assets/icons/abilities/ability.webp
-        type: base
-        system:
-          transferData:
-            type: document
-            documentType: Actor
-          scriptData:
             - label: Determination against Mortal Wounds
               trigger: preTakeDamage
               script: "[Script.MortalDetermi2jU]"
               options: {}
-        disabled: false
-        transfer: true
-        statuses: []
-        flags:
-          wng-apocryphal-adversaries:
-            automation: DetMortalWounds
-        _key: "!actors.items.effects!EFsSOLwQuSpn462i.ydCevoHDUQ46zeHU.TqQy8RluIw4VP6vF"
-      - _id: 9nHxtLFIGocJpa7L
-        name: Ignore Shock
-        img: modules/wng-core/assets/icons/abilities/ability.webp
-        type: base
-        system:
-          transferData:
-            type: document
-            documentType: Actor
-          scriptData:
             - label: Ignore Shock
               trigger: dialog
               script: "[Script.IgnoreShock00000]"
@@ -1097,8 +1065,8 @@ items:
         statuses: []
         flags:
           wng-apocryphal-adversaries:
-            automation: DetIgnoreShock
-        _key: "!actors.items.effects!EFsSOLwQuSpn462i.ydCevoHDUQ46zeHU.9nHxtLFIGocJpa7L"
+            automation: DeathGuardDice, DetMortalWounds, DetIgnoreShock
+        _key: "!actors.items.effects!EFsSOLwQuSpn462i.ydCevoHDUQ46zeHU.IuUgwStYFexP7nbR"
     folder: null
     sort: 0
     ownership:

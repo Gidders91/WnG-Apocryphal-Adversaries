@@ -1012,25 +1012,6 @@ items:
               options:
                 hideScript: "[Script.LordsOfChaos000h]"
                 activateScript: "[Script.LordsOfChaos000a]"
-        disabled: false
-        transfer: true
-        statuses: []
-        flags:
-          wng-apocryphal-adversaries:
-            automation: LordsOfChaos
-        _key: "!actors.items.effects!bj4EWd7k5nCVUPWA.0LAQqQ7uJjtPrWHk.nbynLVmHoDirxBdR"
-      - _id: YZ6WVt6zzxIgi4Sx
-        name: Primarch (Re-rolls)
-        img: modules/wng-core/assets/icons/talents/talent.webp
-        type: base
-        system:
-          transferData:
-            type: aura
-            documentType: Actor
-            area:
-              radius: "7"
-            filter: return !this.actor.hasKeyword("DEATH GUARD") || !this.actor.sameSideAs(this.effect.sourceActor);
-          scriptData:
             - label: Primarch (Re-rolls)
               trigger: rollTest
               script: "[Script.Primarchs000000m]"
@@ -1040,8 +1021,8 @@ items:
         statuses: []
         flags:
           wng-apocryphal-adversaries:
-            automation: Primarchs
-        _key: "!actors.items.effects!bj4EWd7k5nCVUPWA.0LAQqQ7uJjtPrWHk.YZ6WVt6zzxIgi4Sx"
+            automation: LordsOfChaos, Primarchs
+        _key: "!actors.items.effects!bj4EWd7k5nCVUPWA.0LAQqQ7uJjtPrWHk.nbynLVmHoDirxBdR"
     folder: null
     sort: 0
     ownership:
@@ -1533,7 +1514,7 @@ items:
         type: ""
     effects:
       - _id: EYz5gR3XALtnezPI
-        name: Mortal Wounds
+        name: Determination
         img: modules/wng-core/assets/icons/abilities/ability.webp
         type: base
         system:
@@ -1545,22 +1526,6 @@ items:
               trigger: preTakeDamage
               script: "[Script.MortalDetermi2jU]"
               options: {}
-        disabled: false
-        transfer: true
-        statuses: []
-        flags:
-          wng-apocryphal-adversaries:
-            automation: DetMortalWounds
-        _key: "!actors.items.effects!bj4EWd7k5nCVUPWA.kWi6JS7EItzdUPZg.EYz5gR3XALtnezPI"
-      - _id: t8sxqoWV18DpwTWD
-        name: Ignore Shock
-        img: modules/wng-core/assets/icons/abilities/ability.webp
-        type: base
-        system:
-          transferData:
-            type: document
-            documentType: Actor
-          scriptData:
             - label: Ignore Shock
               trigger: dialog
               script: "[Script.IgnoreShock00000]"
@@ -1572,8 +1537,8 @@ items:
         statuses: []
         flags:
           wng-apocryphal-adversaries:
-            automation: DetIgnoreShock
-        _key: "!actors.items.effects!bj4EWd7k5nCVUPWA.kWi6JS7EItzdUPZg.t8sxqoWV18DpwTWD"
+            automation: DetMortalWounds, DetIgnoreShock
+        _key: "!actors.items.effects!bj4EWd7k5nCVUPWA.kWi6JS7EItzdUPZg.EYz5gR3XALtnezPI"
     folder: null
     sort: 0
     ownership:
