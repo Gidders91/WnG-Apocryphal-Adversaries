@@ -352,7 +352,27 @@ items:
       requirements: ""
       description: "<p>Artificial Intelligence: a drone is immune to Fear, Terror, and all interaction-based skills. It can only perform Simple Actions in accordance with its programming or an operator’s instructions.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: meFBbIrZhUAzEyT8
+        name: Artificial Intelligence
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Condition Immunity
+              trigger: updateDocument
+              script: "[Script.ArtificialViY00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ArtificialIntelligence
+        _key: "!actors.items.effects!eoKjjrzIuoy9Vsfu.K3ALT5GEK5E5tMNu.meFBbIrZhUAzEyT8"
     folder: null
     sort: 0
     ownership:
@@ -386,7 +406,29 @@ items:
       requirements: ""
       description: <p>When assisting an Earth caste T’au, the assisted character receives +2d on Awareness and Tech tests.</p>
       display: true
-    effects: []
+    effects:
+      - _id: Uv7Duz7Z0S3bisaw
+        name: Technical Assistant
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+          scriptData:
+            - label: Assisted by a Drone
+              trigger: dialog
+              script: "[Script.TechnicalAnKE00m]"
+              options:
+                hideScript: "[Script.TechnicalAnKE00h]"
+                activateScript: "[Script.TechnicalAnKE00a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TechnicalAssistant
+        _key: "!actors.items.effects!eoKjjrzIuoy9Vsfu.Y38lZGKuHnMktwmH.Uv7Duz7Z0S3bisaw"
     folder: null
     sort: 0
     ownership:
@@ -425,8 +467,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        dn: 3
+        type: attribute
+        self: true
+        specification: agility
     effects: []
     folder: null
     sort: 0
@@ -466,9 +510,31 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
-    effects: []
+        dn: 3
+        type: skill
+        self: true
+        specification: tech
+    effects:
+      - _id: Z76lzY8IgioftCQl
+        name: Repair Protocol
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Restore Wounds
+              trigger: rollTest
+              script: "[Script.Repairs00000000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Repairs
+        _key: "!actors.items.effects!eoKjjrzIuoy9Vsfu.JkNrDaR337xTWGtX.Z76lzY8IgioftCQl"
     folder: null
     sort: 0
     ownership:

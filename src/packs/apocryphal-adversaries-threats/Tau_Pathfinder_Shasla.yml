@@ -636,7 +636,27 @@ items:
       requirements: ""
       description: "<p>Ta’lissera Bonding Ritual: when this Threat attempts a Resolve or Conviction test and rolls a 6 on its Wrath die, the test automatically succeeds regardless of how many icons were rolled. See page 6.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: xwqoS6pYQXnEf5rm
+        name: Ta’lissera Bonding Ritual
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Succeeds on a Wrath Critical
+              trigger: rollTest
+              script: "[Script.TalisseraBUPc00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TalisseraBondingRitual
+        _key: "!actors.items.effects!Tz1nKCKLyjtwDSAX.I7qenbqtsryZow4p.xwqoS6pYQXnEf5rm"
     folder: null
     sort: 0
     ownership:
@@ -718,7 +738,29 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: xaNW5oyw9o420hcr
+        name: "Ruin: Recon Sweep"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Recon Sweep (1 Ruin)
+              trigger: dialog
+              script: "[Script.TierDice00000000]"
+              options:
+                hideScript: "[Script.ReconSweep00000h]"
+                submissionScript: "[Script.SpendRuin0000000]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ReconSweep
+        _key: "!actors.items.effects!Tz1nKCKLyjtwDSAX.UnvUVAd7GBS8bZre.xaNW5oyw9o420hcr"
     folder: null
     sort: 0
     ownership:
@@ -759,7 +801,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: yDDusZiS3NzG2C6X
+        name: "Wrath: Pulse Onslaught"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Minimum 1 Wound
+              trigger: applyDamage
+              script: "[Script.PulseOnslao9B00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PulseOnslaught
+        _key: "!actors.items.effects!Tz1nKCKLyjtwDSAX.t5y7LpDZupc6WWTl.yDDusZiS3NzG2C6X"
     folder: null
     sort: 0
     ownership:

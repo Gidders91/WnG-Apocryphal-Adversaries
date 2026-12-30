@@ -682,7 +682,27 @@ items:
       requirements: ""
       description: "<p>Battlesuit: this Threat may make ranged attacks while in engagement range as if its weapons had the Pistol trait (Blast weapons may not be fired in engagement). See page 6.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: QBpiKVUWj3riJZUB
+        name: Battlesuit
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Fires in Engagement
+              trigger: prepareOwnedItemBaseData
+              script: "[Script.Battlesuit00000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Battlesuit
+        _key: "!actors.items.effects!rKSWtTjDDwLYudI4.Ptad42K1EHj0wgdZ.QBpiKVUWj3riJZUB"
     folder: null
     sort: 0
     ownership:
@@ -733,7 +753,30 @@ items:
       requirements: ""
       description: <p>Allied [SEPT] FIRE CASTE Troops and Elites within 6m of the Commander may re-roll any dice on an attack which roll 1.</p>
       display: true
-    effects: []
+    effects:
+      - _id: qdcc6LZ3wsifjlEa
+        name: Master of War
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "6"
+            filter: return !this.actor.hasKeyword("FIRE CASTE") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Master of War
+              trigger: rollTest
+              script: "[Script.MasterOfWar0000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MasterOfWar
+        _key: "!actors.items.effects!rKSWtTjDDwLYudI4.HMTl3Hwhgk7RtIvD.qdcc6LZ3wsifjlEa"
     folder: null
     sort: 0
     ownership:
@@ -750,7 +793,27 @@ items:
       requirements: ""
       description: "<p>Ta’lissera Bonding Ritual: when this Threat attempts a Resolve or Conviction test and rolls a 6 on its Wrath die, the test automatically succeeds regardless of icons. See page 6.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: b8Jjspo73lwH1keA
+        name: Ta’lissera Bonding Ritual
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Succeeds on a Wrath Critical
+              trigger: rollTest
+              script: "[Script.TalisseraBUPc00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TalisseraBondingRitual
+        _key: "!actors.items.effects!rKSWtTjDDwLYudI4.vuVfICLtfOTXHu3v.b8Jjspo73lwH1keA"
     folder: null
     sort: 0
     ownership:
@@ -808,7 +871,32 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: OGRn6tm3gg33BWZ4
+        name: "Ruin: Resolute Firebase"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("FIRE CASTE") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Resilience and Resolve
+              trigger: prepareBaseData
+              script: "[Script.ResoluteFiqRK00m]"
+              options: {}
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ResoluteFirebase
+        _key: "!actors.items.effects!rKSWtTjDDwLYudI4.2B3El1apgagQIfzC.OGRn6tm3gg33BWZ4"
     folder: null
     sort: 0
     ownership:

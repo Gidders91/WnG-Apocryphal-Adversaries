@@ -69,6 +69,10 @@ scripts:
   AfterFirstRound: return game.combat?.round >= 2;
 
   # ---- Damage dice
+  DoubleShiftedED: |
+    // Each Exalted Icon shifted for Extra Damage is worth +2 ED rather than +1
+    let shifted = args.test?.testData.shifted?.damage?.dice.length || 0;
+    if (shifted) args.modifiers.ed.push({ label: this.effect.name, value: shifted });
   ExtraED: |
     // One more ED for each Exalted Icon. The extra dice do not add more
     let dice = args.roll.damageData.dice;
@@ -88,6 +92,16 @@ scripts:
     args.wounds = Math.min(args.wounds, Math.max(0, limit - taken));
     args.updateObj["flags.world.woundRound"] = round;
     args.updateObj["flags.world.woundsTaken"] = taken + args.wounds;
+
+  SurviveOnA5: |
+    // Would this destroy it? On a 5, one Wound is left
+    let left = this.actor.system.combat.wounds.max - this.actor.system.combat.wounds.value;
+    if (args.wounds + args.mortal < left) return;
+    let roll = await new Roll("1d6").evaluate();
+    await roll.toMessage(this.script.getChatData({ flavor: this.effect.name }));
+    if (roll.total != 5) return;
+    args.mortal = 0;
+    args.wounds = left - 1;
 
   # ---- Cover
   IgnoreCover: 'args.fields.difficulty -= args.target.statuses.has("fullCover") ? 2 : 1;'

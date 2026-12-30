@@ -10,7 +10,39 @@ system:
   requirements: ""
   description: "<p>Replace [SEPT] with SA’CEA. All T’au: +1 Resolve. Air caste: re-roll any 1s (even on the Wrath die) for Pilot tests. Earth caste: +2d Awareness. Fire caste: may re-roll one die on any Ballistic Skill test.</p>"
   display: true
-effects: []
+effects:
+  - _id: Yc4CTUJQg4BaCy6p
+    name: "Sept: Sa’cea"
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Sa'cea Earth Caste
+          trigger: dialog
+          script: "[Script.SeptSacea000000m]"
+          options:
+            hideScript: "[Script.SeptSacea000000h]"
+            activateScript: "[Script.SeptSacea000000a]"
+        - label: Sa'cea
+          trigger: rollTest
+          script: "[Script.SeptSacea000001m]"
+          options: {}
+      changes:
+        - key: system.combat.resolve.bonus
+          type: add
+          value: 1
+          phase: initial
+          priority: null
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: SeptSacea
+    _key: "!items.effects!h7NY8EdOLHeCgXEn.Yc4CTUJQg4BaCy6p"
 ownership:
   default: 0
 flags: {}

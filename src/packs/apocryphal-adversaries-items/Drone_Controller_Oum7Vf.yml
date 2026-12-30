@@ -11,7 +11,32 @@ system:
   value: 0
   keywords: ""
   effect: ""
-effects: []
+effects:
+  - _id: KK0FQ448M0mgjuqN
+    name: Drone Controller
+    img: modules/wng-core/assets/icons/gear/gear.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "12"
+        filter: return !this.actor.hasKeyword("DRONE") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Drone Controller
+          trigger: dialog
+          script: "[Script.DroneContr6vm00m]"
+          options:
+            hideScript: "[Script.DroneContr6vm00h]"
+            activateScript: "[Script.DroneContr6vm00a]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: DroneController
+    _key: "!items.effects!Oum7VfXjVx7cmViY.KK0FQ448M0mgjuqN"
 ownership:
   default: 0
 flags: {}

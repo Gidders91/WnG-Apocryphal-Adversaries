@@ -393,7 +393,7 @@ rules:
     rules: [Bloodmaster, Poxbringer, Rendmaster, Skullmaster]
     transfer: target
     until: true
-    scripts: [{ note: "Each Exalted Icon shifted for damage adds +2 ED", when: melee }]
+    scripts: [{ trigger: preComputeDamage, label: Extra Damage, script: "if (args.test?.weapon?.isMelee) {\n    $DoubleShiftedED\n}" }]
   HorrorOrders:
     rules: [Changecaster, Fateskimmer]
     transfer: target

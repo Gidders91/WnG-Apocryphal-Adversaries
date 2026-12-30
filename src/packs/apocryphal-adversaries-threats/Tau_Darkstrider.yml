@@ -526,7 +526,27 @@ items:
       requirements: ""
       description: <p>Each time Darkstrider makes a ranged attack, he may re-roll a number of dice on his attack roll equal to the game’s Tier, and that number of ED on the damage roll as well.</p>
       display: true
-    effects: []
+    effects:
+      - _id: A6shONOEI2Y0vfaq
+        name: Drone Familiar Cluster
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Drone Familiar Cluster
+              trigger: rollTest
+              script: "[Script.DroneFamil2GR00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DroneFamiliarCluster
+        _key: "!actors.items.effects!XxnFCLSHvmDxu3nK.yROurbSwdBfyWZeC.A6shONOEI2Y0vfaq"
     folder: null
     sort: 0
     ownership:
@@ -543,7 +563,27 @@ items:
       requirements: ""
       description: "<p>Ta’lissera Bonding Ritual: when this Threat attempts a Resolve or Conviction test and rolls a 6 on its Wrath die, the test automatically succeeds regardless of icons. See page 6.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: Nrxu8KMzzMmzLXQO
+        name: Ta’lissera Bonding Ritual
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Succeeds on a Wrath Critical
+              trigger: rollTest
+              script: "[Script.TalisseraBUPc00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TalisseraBondingRitual
+        _key: "!actors.items.effects!XxnFCLSHvmDxu3nK.Y7MxvSFqur789LDo.Nrxu8KMzzMmzLXQO"
     folder: null
     sort: 0
     ownership:
@@ -642,7 +682,34 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: SgdaTaEYD53cGZWC
+        name: "Ruin: Structural Analyser"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+          scriptData:
+            - label: Structural Analyser (Brutal)
+              trigger: dialog
+              script: "[Script.BrutalAttack0000]"
+              options:
+                hideScript: "[Script.StructuralJKc00h]"
+                activateScript: "[Script.StructuralJKc00a]"
+                targeter: true
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: StructuralAnalyser
+        _key: "!actors.items.effects!XxnFCLSHvmDxu3nK.1yTZzUlBgWA6hx9u.SgdaTaEYD53cGZWC"
     folder: null
     sort: 0
     ownership:

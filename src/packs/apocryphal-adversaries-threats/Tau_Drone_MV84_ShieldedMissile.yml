@@ -400,7 +400,27 @@ items:
       requirements: ""
       description: "<p>Artificial Intelligence: a drone is immune to Fear, Terror, and all interaction-based skills. It can only perform Simple Actions in accordance with its programming or an operator’s instructions.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: R0WWrYU83ld8Z6I1
+        name: Artificial Intelligence
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Condition Immunity
+              trigger: updateDocument
+              script: "[Script.ArtificialViY00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ArtificialIntelligence
+        _key: "!actors.items.effects!EdVYPgLJaafaxZag.e6epM5077yIOB87l.R0WWrYU83ld8Z6I1"
     folder: null
     sort: 0
     ownership:
@@ -434,7 +454,27 @@ items:
       requirements: ""
       description: "<p>The Armour Rating is invulnerable (cannot be modified by AP). Whenever the drone would be destroyed, roll 1d6: on a 5 it has 1 Wound remaining.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: MadCpg5UaRsY2OJC
+        name: Shield Generator
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Survives on a 5
+              trigger: takeDamage
+              script: "[Script.SurviveOnA500000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ShieldedMissileDrone
+        _key: "!actors.items.effects!EdVYPgLJaafaxZag.2tRVZ9lHyOn08dPL.MadCpg5UaRsY2OJC"
     folder: null
     sort: 0
     ownership:
@@ -490,8 +530,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        dn: 3
+        type: attribute
+        self: true
+        specification: agility
     effects: []
     folder: null
     sort: 0

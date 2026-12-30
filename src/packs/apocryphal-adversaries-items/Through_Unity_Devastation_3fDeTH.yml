@@ -10,7 +10,30 @@ system:
   requirements: ""
   description: <p>While an allied [SEPT] FIRE CASTE threat is within 6m, if any of the ED roll an Exalted Icon, the AP of that attack improves by 1 (e.g. −1 to −2).</p>
   display: true
-effects: []
+effects:
+  - _id: 2H9bdcNjuieK9T1M
+    name: Through Unity, Devastation
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "6"
+        filter: return !this.actor.hasKeyword("FIRE CASTE") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Improve AP
+          trigger: preApplyDamage
+          script: "[Script.ThroughUni39s00m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: ThroughUnityDevastation
+    _key: "!items.effects!3fDeTHwzFAO90vLN.2H9bdcNjuieK9T1M"
 ownership:
   default: 0
 flags: {}

@@ -10,7 +10,32 @@ system:
   requirements: ""
   description: <p>Friendly DAL’YTH and T’AU AUXILIARY Threats within 6m add +1 to their Resolve. T’AU AUXILIARY Threats within 6m count as using T’AU EMPIRE weapons for the purposes of the Marked condition.</p>
   display: true
-effects: []
+effects:
+  - _id: x6nwNWlRQU2dgI9x
+    name: Unifying Influence (Dal’yth)
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "6"
+        filter: return !this.actor.hasKeyword(["DAL’YTH","T’AU AUXILIARIES"]) || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData: []
+      changes:
+        - key: system.combat.resolve.bonus
+          type: add
+          value: 1
+          phase: initial
+          priority: null
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: UnifyingInfluence
+    _key: "!items.effects!y0J8UO9f7saKnHyD.x6nwNWlRQU2dgI9x"
 ownership:
   default: 0
 flags: {}

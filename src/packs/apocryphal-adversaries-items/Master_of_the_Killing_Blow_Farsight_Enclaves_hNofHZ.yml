@@ -10,7 +10,27 @@ system:
   requirements: ""
   description: <p>Each time this Adversary makes an attack, the weapon’s AP is improved by 3 (e.g. −2 to −5) if one or more Exalted Icons are rolled, and the target cannot roll Determination against the damage inflicted.</p>
   display: true
-effects: []
+effects:
+  - _id: hWpZR4EnxTXSP1M0
+    name: Master of the Killing Blow (Farsight Enclaves)
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Exalted Icons
+          trigger: preApplyDamage
+          script: "[Script.MasterOfThIv700m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: MasterOfTheKillingBlow
+    _key: "!items.effects!hNofHZFHA14d7KxM.hWpZR4EnxTXSP1M0"
 ownership:
   default: 0
 flags: {}

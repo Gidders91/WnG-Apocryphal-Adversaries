@@ -352,7 +352,27 @@ items:
       requirements: ""
       description: "<p>Artificial Intelligence: a drone is immune to Fear, Terror, and all interaction-based skills. It can only perform Simple Actions in accordance with its programming or an operator’s instructions.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: jIieXTU2lyyxOhIO
+        name: Artificial Intelligence
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Condition Immunity
+              trigger: updateDocument
+              script: "[Script.ArtificialViY00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ArtificialIntelligence
+        _key: "!actors.items.effects!OIJgcYQU18PhZ8ts.ezSyxKGs9pvKaFLg.jIieXTU2lyyxOhIO"
     folder: null
     sort: 0
     ownership:
@@ -369,7 +389,27 @@ items:
       requirements: ""
       description: "<p>The Armour Rating is increased by +2 and is invulnerable (cannot be modified by AP). In addition, whenever the Shield Drone would be destroyed, roll 1d6: on a 5 it has 1 Wound remaining.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: UW7RZhEKEJsrst7p
+        name: Advanced Shield Generator
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Survives on a 5
+              trigger: takeDamage
+              script: "[Script.SurviveOnA500000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AdvancedShieldGenerator
+        _key: "!actors.items.effects!OIJgcYQU18PhZ8ts.cZN8rl7TL4MQY25Z.UW7RZhEKEJsrst7p"
     folder: null
     sort: 0
     ownership:
@@ -408,8 +448,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        dn: 3
+        type: attribute
+        self: true
+        specification: agility
     effects: []
     folder: null
     sort: 0

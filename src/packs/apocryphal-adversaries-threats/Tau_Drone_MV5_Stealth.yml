@@ -352,7 +352,27 @@ items:
       requirements: ""
       description: "<p>Artificial Intelligence: a drone is immune to Fear, Terror, and all interaction-based skills. It can only perform Simple Actions in accordance with its programming or an operator’s instructions.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: o0I82Pz8fDqOOx17
+        name: Artificial Intelligence
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Condition Immunity
+              trigger: updateDocument
+              script: "[Script.ArtificialViY00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ArtificialIntelligence
+        _key: "!actors.items.effects!qwMYILB2TrdQWtC6.P6DzXW5jAj441D5a.o0I82Pz8fDqOOx17"
     folder: null
     sort: 0
     ownership:
@@ -369,7 +389,29 @@ items:
       requirements: ""
       description: <p>The Stealth Drone’s Defence is increased by +2 (included). If the drone’s user is within 5m of one or more of their Stealth Drones, the user also adds +2 to their Defence.</p>
       display: true
-    effects: []
+    effects:
+      - _id: EaMzeNTq9k0YnZkN
+        name: Stealth Field Projector
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+          scriptData: []
+          changes:
+            - key: system.combat.defence.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: StealthFieldProjector
+        _key: "!actors.items.effects!qwMYILB2TrdQWtC6.58VnIjOnFHf6dRb7.EaMzeNTq9k0YnZkN"
     folder: null
     sort: 0
     ownership:
@@ -408,8 +450,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        dn: 3
+        type: attribute
+        self: true
+        specification: agility
     effects: []
     folder: null
     sort: 0

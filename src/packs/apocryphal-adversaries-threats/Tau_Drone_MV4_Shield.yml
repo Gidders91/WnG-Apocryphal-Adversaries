@@ -339,7 +339,27 @@ items:
       requirements: ""
       description: "<p>Artificial Intelligence: a drone is immune to Fear, Terror, and all interaction-based skills. It can only perform Simple Actions in accordance with its programming or an operator’s instructions.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: rEIZ6VR5J4QxEuSd
+        name: Artificial Intelligence
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Condition Immunity
+              trigger: updateDocument
+              script: "[Script.ArtificialViY00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ArtificialIntelligence
+        _key: "!actors.items.effects!UeTbVdCV4MEm0YXo.k5ys4c21RJ2W4MAA.rEIZ6VR5J4QxEuSd"
     folder: null
     sort: 0
     ownership:
@@ -356,7 +376,47 @@ items:
       requirements: ""
       description: <p>The Armour Rating of a Shield Generator is invulnerable and cannot be modified by an attack’s AP. The Shield Drone can roll Determination against Mortal Wounds, and its maximum Wounds are increased by an amount equal to the game’s Tier.</p>
       display: true
-    effects: []
+    effects:
+      - _id: eMBQScYw76Qt9Hb8
+        name: Shield Generator
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDetermi2jU]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ShieldGenerator
+        _key: "!actors.items.effects!UeTbVdCV4MEm0YXo.RWxEo8TqZI6XS8Qt.eMBQScYw76Qt9Hb8"
+      - _id: JPNizHueOF4z6wSg
+        name: Shield Generator
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Maximum Wounds
+              trigger: prepareDerivedData
+              script: "[Script.ShieldDronycP00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ShieldDroneWounds
+        _key: "!actors.items.effects!UeTbVdCV4MEm0YXo.RWxEo8TqZI6XS8Qt.JPNizHueOF4z6wSg"
     folder: null
     sort: 0
     ownership:
@@ -395,8 +455,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        dn: 3
+        type: attribute
+        self: true
+        specification: agility
     effects: []
     folder: null
     sort: 0

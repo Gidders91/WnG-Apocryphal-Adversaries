@@ -10,7 +10,35 @@ system:
   requirements: ""
   description: "<p>Replace [SEPT] with FARSIGHT ENCLAVES. All T’au: rebels free of the Ethereals — +2 Conviction. Fire caste: +2 to all attacks made against enemies within 9m.</p>"
   display: true
-effects: []
+effects:
+  - _id: mLkbKQYCxj5Bf4kF
+    name: "Sept: The Farsight Enclaves"
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Farsight Enclaves within 9m
+          trigger: dialog
+          script: "[Script.SeptFarsight000m]"
+          options:
+            hideScript: "[Script.SeptFarsight000h]"
+            activateScript: "[Script.SeptFarsight000a]"
+      changes:
+        - key: system.combat.conviction.bonus
+          type: add
+          value: 2
+          phase: initial
+          priority: null
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: SeptFarsight
+    _key: "!items.effects!zNQkcR1wLBsSkUQm.mLkbKQYCxj5Bf4kF"
 ownership:
   default: 0
 flags: {}

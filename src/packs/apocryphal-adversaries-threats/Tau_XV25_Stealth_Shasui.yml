@@ -476,7 +476,27 @@ items:
       requirements: ""
       description: "<p>Battlesuit: this Threat may make ranged attacks while in engagement range as if its weapons had the Pistol trait (Blast weapons may not be fired in engagement). See page 6.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: e4PXpKwKlOpX1maU
+        name: Battlesuit
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Fires in Engagement
+              trigger: prepareOwnedItemBaseData
+              script: "[Script.Battlesuit00000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Battlesuit
+        _key: "!actors.items.effects!jHkkbwI0jWRzalrK.cXz4TKqfT8sL30EE.e4PXpKwKlOpX1maU"
     folder: null
     sort: 0
     ownership:
@@ -510,7 +530,30 @@ items:
       requirements: ""
       description: "<p>Stealth Field: the Threat’s Defence is increased by +2 (included), and the DN to observe or detect the Threat increases by +2.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: 8gV9iait0NK7OsEj
+        name: Stealth Field
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Detecting a Stealth Field
+              trigger: dialog
+              script: "[Script.StealthField000m]"
+              options:
+                hideScript: "[Script.StealthField000h]"
+                activateScript: "[Script.StealthField000a]"
+                targeter: true
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: StealthField
+        _key: "!actors.items.effects!jHkkbwI0jWRzalrK.76yroZ9VCoKwqlEf.8gV9iait0NK7OsEj"
     folder: null
     sort: 0
     ownership:
@@ -527,7 +570,27 @@ items:
       requirements: ""
       description: "<p>Ta’lissera Bonding Ritual: when this Threat attempts a Resolve or Conviction test and rolls a 6 on its Wrath die, the test automatically succeeds regardless of icons. See page 6.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: OgtwYKiYfd5I5hvT
+        name: Ta’lissera Bonding Ritual
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Succeeds on a Wrath Critical
+              trigger: rollTest
+              script: "[Script.TalisseraBUPc00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TalisseraBondingRitual
+        _key: "!actors.items.effects!jHkkbwI0jWRzalrK.z8PgDGiIRwE3jT5B.OgtwYKiYfd5I5hvT"
     folder: null
     sort: 0
     ownership:
@@ -650,7 +713,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: NRUsUQVfXAXX7sf4
+        name: "Wrath: Sow Confusion"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Sow Confusion
+              trigger: rollTest
+              script: "[Script.SowConfusion000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SowConfusion
+        _key: "!actors.items.effects!jHkkbwI0jWRzalrK.FUG0wzOs2xVpTa7v.NRUsUQVfXAXX7sf4"
     folder: null
     sort: 0
     ownership:

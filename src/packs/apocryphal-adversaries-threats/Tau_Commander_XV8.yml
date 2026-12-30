@@ -732,7 +732,27 @@ items:
       requirements: ""
       description: "<p>Battlesuit: this Threat may make ranged attacks while in engagement range as if its weapons had the Pistol trait (Blast weapons may not be fired in engagement). See page 6.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: nQLspBwEAT3Lxdym
+        name: Battlesuit
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Fires in Engagement
+              trigger: prepareOwnedItemBaseData
+              script: "[Script.Battlesuit00000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Battlesuit
+        _key: "!actors.items.effects!Yj2Zmia9EeOVgBwg.10GggpCiQcPagrCQ.nQLspBwEAT3Lxdym"
     folder: null
     sort: 0
     ownership:
@@ -783,7 +803,30 @@ items:
       requirements: ""
       description: <p>Allied [SEPT] FIRE CASTE Troops and Elites within 6m of the Commander may re-roll any dice on an attack which roll 1.</p>
       display: true
-    effects: []
+    effects:
+      - _id: oOxmKCn9O8TuH88C
+        name: Master of War
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "6"
+            filter: return !this.actor.hasKeyword("FIRE CASTE") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Master of War
+              trigger: rollTest
+              script: "[Script.MasterOfWar0000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MasterOfWar
+        _key: "!actors.items.effects!Yj2Zmia9EeOVgBwg.fOlE9NhHB7eKpigU.oOxmKCn9O8TuH88C"
     folder: null
     sort: 0
     ownership:
@@ -800,7 +843,27 @@ items:
       requirements: ""
       description: "<p>Ta’lissera Bonding Ritual: when this Threat attempts a Resolve or Conviction test and rolls a 6 on its Wrath die, the test automatically succeeds regardless of icons. See page 6.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: XrjiQ7mbzaewFirL
+        name: Ta’lissera Bonding Ritual
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Succeeds on a Wrath Critical
+              trigger: rollTest
+              script: "[Script.TalisseraBUPc00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TalisseraBondingRitual
+        _key: "!actors.items.effects!Yj2Zmia9EeOVgBwg.4uYVDCqydJZ352Py.XrjiQ7mbzaewFirL"
     folder: null
     sort: 0
     ownership:
@@ -858,7 +921,33 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: anDyYs1BYrpG1kvg
+        name: "Ruin: Tactical Acumen"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("BATTLESUIT") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Ignore Penalties up to Tier
+              trigger: dialog
+              script: "[Script.TacticalAcm2I00m]"
+              options:
+                hideScript: "[Script.TacticalAcm2I00h]"
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TacticalAcumen
+        _key: "!actors.items.effects!Yj2Zmia9EeOVgBwg.p9h6S9RMTRlWsN3g.anDyYs1BYrpG1kvg"
     folder: null
     sort: 0
     ownership:

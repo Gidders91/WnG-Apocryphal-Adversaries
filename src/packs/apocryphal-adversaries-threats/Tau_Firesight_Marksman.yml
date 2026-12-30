@@ -444,7 +444,27 @@ items:
       requirements: ""
       description: "<p>Ta’lissera Bonding Ritual: when this Threat attempts a Resolve or Conviction test and rolls a 6 on its Wrath die, the test automatically succeeds regardless of how many icons were rolled. See page 6.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: bIB5Rcl5wHGzAvwj
+        name: Ta’lissera Bonding Ritual
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Succeeds on a Wrath Critical
+              trigger: rollTest
+              script: "[Script.TalisseraBUPc00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TalisseraBondingRitual
+        _key: "!actors.items.effects!3C8qE7kGHvsc1lEg.woNJwNq2ZlqVVuQB.bIB5Rcl5wHGzAvwj"
     folder: null
     sort: 0
     ownership:
@@ -461,7 +481,61 @@ items:
       requirements: ""
       description: <p>Allied DRONEs within 12m at the start of this Threat’s turn may add the game’s Tier to any of their own skill ranks, and are not affected by the Threat Identification Protocol rule. Sniper Drones under this Threat’s control add +2 Ballistic Skill and the Mortal (1) trait to their Longshot Pulse Rifles.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 8vSNoSF76QhqBaiY
+        name: Drone Uplink
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "12"
+            filter: return !this.actor.hasKeyword("DRONE") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Drone Uplink
+              trigger: dialog
+              script: "[Script.DroneContr6vm00m]"
+              options:
+                hideScript: "[Script.DroneContr6vm00h]"
+                activateScript: "[Script.DroneContr6vm00a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DroneController
+        _key: "!actors.items.effects!3C8qE7kGHvsc1lEg.D5BqIJGZT9Dnkr1i.8vSNoSF76QhqBaiY"
+      - _id: L1qs8NycP7wkiEA7
+        name: Sniper Drones
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "12"
+            filter: return !/sniper/i.test(this.actor.name) || !this.actor.hasKeyword("DRONE") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Sniper Drones
+              trigger: dialog
+              script: "[Script.SniperDrones000m]"
+              options:
+                hideScript: "[Script.SniperDrones000h]"
+                activateScript: "[Script.SniperDrones000a]"
+            - label: Mortal (1)
+              trigger: prepareOwnedItemBaseData
+              script: "[Script.SniperDrones001m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SniperDrones
+        _key: "!actors.items.effects!3C8qE7kGHvsc1lEg.D5BqIJGZT9Dnkr1i.L1qs8NycP7wkiEA7"
     folder: null
     sort: 0
     ownership:

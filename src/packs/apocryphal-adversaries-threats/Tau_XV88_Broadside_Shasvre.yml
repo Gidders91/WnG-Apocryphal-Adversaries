@@ -521,7 +521,27 @@ items:
       requirements: ""
       description: "<p>Battlesuit: this Threat may make ranged attacks while in engagement range as if its weapons had the Pistol trait (Blast weapons may not be fired in engagement). See page 6.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: TsWGUDE77nYohuQg
+        name: Battlesuit
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Fires in Engagement
+              trigger: prepareOwnedItemBaseData
+              script: "[Script.Battlesuit00000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Battlesuit
+        _key: "!actors.items.effects!uuOgnAd5odWKOXyD.ANim9vNLxHMcLfGy.TsWGUDE77nYohuQg"
     folder: null
     sort: 0
     ownership:
@@ -538,7 +558,28 @@ items:
       requirements: ""
       description: <p>The Broadside can carry weapons with the Mounted (Large) trait, but if it fires them in a turn in which it moved, the DN increases by +2.</p>
       display: true
-    effects: []
+    effects:
+      - _id: VoeinfWHn2EzTOZ9
+        name: Stabilisers
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Moved and Fires a Mounted Weapon
+              trigger: dialog
+              script: "[Script.Stabilisers0000m]"
+              options:
+                hideScript: "[Script.Stabilisers0000h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Stabilisers
+        _key: "!actors.items.effects!uuOgnAd5odWKOXyD.VRQlnljmF4ui457A.VoeinfWHn2EzTOZ9"
     folder: null
     sort: 0
     ownership:
@@ -555,7 +596,27 @@ items:
       requirements: ""
       description: "<p>Ta’lissera Bonding Ritual: when this Threat attempts a Resolve or Conviction test and rolls a 6 on its Wrath die, the test automatically succeeds regardless of icons. See page 6.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: qCD2AuxoKk17jaM2
+        name: Ta’lissera Bonding Ritual
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Succeeds on a Wrath Critical
+              trigger: rollTest
+              script: "[Script.TalisseraBUPc00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TalisseraBondingRitual
+        _key: "!actors.items.effects!uuOgnAd5odWKOXyD.3kIqKbx6WQRSXB3F.qCD2AuxoKk17jaM2"
     folder: null
     sort: 0
     ownership:

@@ -456,7 +456,33 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: Qy92Ir569Rvk8MKm
+        name: "Ruin: Three-Dimensional Awareness"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+          scriptData:
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+          changes:
+            - key: system.combat.defence.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ThreeDimensionalAwareness
+        _key: "!actors.items.effects!29tKsc9dy69SDcRe.pMVkU5SXnwGlB459.Qy92Ir569Rvk8MKm"
     folder: null
     sort: 0
     ownership:

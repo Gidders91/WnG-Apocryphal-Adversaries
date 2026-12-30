@@ -10,7 +10,33 @@ system:
   requirements: ""
   description: "<p>Replace [SEPT] with BORK’AN. Air caste: +1 to the Speed, Wounds and Resilience of their vehicle. Earth caste: +2 Medicae/Scholar/Tech. Fire caste: ranged weapon ranges +2 short / +4 medium / +6 long. Water caste: may re-roll a 1 on the Wrath die for Cunning/Deception/Insight/Persuasion tests.</p>"
   display: true
-effects: []
+effects:
+  - _id: FZhKPdBx2hZIbYam
+    name: "Sept: Bork’an"
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Bork'an Earth Caste
+          trigger: dialog
+          script: "[Script.SeptBorkan00000m]"
+          options:
+            hideScript: "[Script.SeptBorkan00000h]"
+            activateScript: "[Script.SeptBorkan00000a]"
+        - label: Fire Caste Ranges
+          trigger: prepareOwnedItemBaseData
+          script: "[Script.SeptBorkan00001m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: SeptBorkan
+    _key: "!items.effects!2HGjyu2euCSuzOTE.FZhKPdBx2hZIbYam"
 ownership:
   default: 0
 flags: {}

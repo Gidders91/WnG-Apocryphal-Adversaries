@@ -451,7 +451,27 @@ items:
       requirements: ""
       description: <p>Vespid may re-roll all failures on Awareness tests and ignore DN increases due to darkness.</p>
       display: true
-    effects: []
+    effects:
+      - _id: o8jdydEcUuDRhT8L
+        name: Multispectral Sight
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Multispectral Sight
+              trigger: rollTest
+              script: "[Script.MultispectxFU00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MultispectralSight
+        _key: "!actors.items.effects!GH4pn58VgMy1fkX4.93AkgPxaLHKTp13k.o8jdydEcUuDRhT8L"
     folder: null
     sort: 0
     ownership:
@@ -468,7 +488,39 @@ items:
       requirements: ""
       description: "<p>One Vespid in any group is a Strain Leader: COMMUNION HELM — the wearer understands and conveys T’au speech, and the wearer plus all Vespid within 12m add +3 to their Conviction and Resolve. TEAM LEADER — when the Strain Leader uses Rain of Fire, all other Vespid within 12m may benefit as if they had used it.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: f449rzmUjfsgQCnN
+        name: Strain Leader (variant)
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "12"
+              aura:
+                transferred: true
+            filter: return !this.actor.hasKeyword("VESPID") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData: []
+          changes:
+            - key: system.combat.resolve.bonus
+              type: add
+              value: 3
+              phase: initial
+              priority: null
+            - key: system.combat.conviction.bonus
+              type: add
+              value: 3
+              phase: initial
+              priority: null
+        disabled: true
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: StrainLeader
+        _key: "!actors.items.effects!GH4pn58VgMy1fkX4.j0KA2sFEun2B82Yl.f449rzmUjfsgQCnN"
     folder: null
     sort: 0
     ownership:
@@ -509,7 +561,33 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: ZzijiPYL3YyrIlR1
+        name: "Ruin: Rain of Fire"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Neutron Blaster while Sprinting (1 Ruin)
+              trigger: dialog
+              script: "[Script.RainOfFire00000m]"
+              options:
+                hideScript: "[Script.RainOfFire00000h]"
+                submissionScript: "[Script.SpendRuin0000000]"
+            - label: Rain of Fire
+              trigger: rollTest
+              script: "[Script.RainOfFire00001m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: RainOfFire
+        _key: "!actors.items.effects!GH4pn58VgMy1fkX4.tSkwKiby1w3GHIVm.ZzijiPYL3YyrIlR1"
     folder: null
     sort: 0
     ownership:

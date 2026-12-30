@@ -10,7 +10,35 @@ system:
   requirements: ""
   description: "<p>Replace [SEPT] with DAL’YTH. Air caste: +2 vehicle Defence when taking Evasive Action. Earth caste: double the range of Tech interaction attacks. Fire caste: if it does not move, +2 Defence (as if in cover) until the start of its next turn. Water caste: +2 Cunning/Deception/Insight/Persuasion.</p>"
   display: true
-effects: []
+effects:
+  - _id: lygZeXloKGpDpru9
+    name: "Sept: Dal’yth"
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Dal'yth Water Caste
+          trigger: dialog
+          script: "[Script.SeptDalyth00000m]"
+          options:
+            hideScript: "[Script.SeptDalyth00000h]"
+            activateScript: "[Script.SeptDalyth00000a]"
+        - label: Dal'yth Fire Caste (Did Not Move)
+          trigger: dialog
+          script: "[Script.SeptDalyth00001m]"
+          options:
+            hideScript: "[Script.SeptDalyth00001h]"
+            targeter: true
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: SeptDalyth
+    _key: "!items.effects!dP0caPhTIM26AfSI.lygZeXloKGpDpru9"
 ownership:
   default: 0
 flags: {}

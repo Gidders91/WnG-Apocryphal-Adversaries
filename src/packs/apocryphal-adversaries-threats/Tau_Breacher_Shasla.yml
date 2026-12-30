@@ -537,7 +537,27 @@ items:
       requirements: ""
       description: "<p>Ta’lissera Bonding Ritual: when this Threat attempts a Resolve or Conviction test and rolls a 6 on its Wrath die, the test automatically succeeds regardless of how many icons were rolled. See page 6.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: 9iAR1qm83ySrr6fv
+        name: Ta’lissera Bonding Ritual
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Succeeds on a Wrath Critical
+              trigger: rollTest
+              script: "[Script.TalisseraBUPc00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TalisseraBondingRitual
+        _key: "!actors.items.effects!vAJC5E0S0MtTGPRU.RmhMJHtCd0CSBV48.9iAR1qm83ySrr6fv"
     folder: null
     sort: 0
     ownership:
@@ -595,7 +615,33 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: u3L6EALnE085JzLt
+        name: "Ruin: Breach & Clear"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Breach & Clear (1 Ruin)
+              trigger: dialog
+              script: "[Script.BreachAndCgbq00m]"
+              options:
+                hideScript: "[Script.BreachAndCgbq00h]"
+                submissionScript: "[Script.SpendRuin0000000]"
+            - label: Breach & Clear
+              trigger: rollTest
+              script: "[Script.BreachAndCgbq01m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: BreachAndClear
+        _key: "!actors.items.effects!vAJC5E0S0MtTGPRU.KmUrgbl8QkTICtDK.u3L6EALnE085JzLt"
     folder: null
     sort: 0
     ownership:
@@ -636,7 +682,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: XqgZW9NH9xqoHyjs
+        name: "Wrath: Pulse Onslaught"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Minimum 1 Wound
+              trigger: applyDamage
+              script: "[Script.PulseOnslao9B00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PulseOnslaught
+        _key: "!actors.items.effects!vAJC5E0S0MtTGPRU.xABUhgncSiRKe3o1.XqgZW9NH9xqoHyjs"
     folder: null
     sort: 0
     ownership:

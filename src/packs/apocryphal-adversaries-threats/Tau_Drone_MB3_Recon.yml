@@ -402,7 +402,27 @@ items:
       requirements: ""
       description: "<p>Artificial Intelligence: a drone is immune to Fear, Terror, and all interaction-based skills. It can only perform Simple Actions in accordance with its programming or an operator’s instructions.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: YeDOjnbUGJxxx0SB
+        name: Artificial Intelligence
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Condition Immunity
+              trigger: updateDocument
+              script: "[Script.ArtificialViY00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ArtificialIntelligence
+        _key: "!actors.items.effects!zMgAo8U3QLq3eTjn.QjfP72URGKenVoYL.YeDOjnbUGJxxx0SB"
     folder: null
     sort: 0
     ownership:
@@ -419,7 +439,40 @@ items:
       requirements: ""
       description: <p>The user and their FIRE CASTE allies within 5m add +2 bonus dice to Awareness tests and may ignore any Defence increase from cover when shooting enemies within 18m.</p>
       display: true
-    effects: []
+    effects:
+      - _id: ZfI5ZrfNA1ukIBFn
+        name: Recon Suite
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "5"
+              aura:
+                transferred: true
+            filter: return !this.actor.hasKeyword("FIRE CASTE") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Recon Suite
+              trigger: dialog
+              script: "[Script.ReconSuite00000m]"
+              options:
+                hideScript: "[Script.ReconSuite00000h]"
+                activateScript: "[Script.ReconSuite00000a]"
+            - label: Ignore Cover within 18m
+              trigger: dialog
+              script: "[Script.IgnoreCover00000]"
+              options:
+                hideScript: "[Script.RangedNotInCover]"
+                activateScript: "[Script.ReconSuite00001a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ReconSuite
+        _key: "!actors.items.effects!zMgAo8U3QLq3eTjn.7ymezMpSoVOoKvTQ.ZfI5ZrfNA1ukIBFn"
     folder: null
     sort: 0
     ownership:
@@ -475,8 +528,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        dn: 3
+        type: attribute
+        self: true
+        specification: agility
     effects: []
     folder: null
     sort: 0

@@ -422,7 +422,7 @@ rules:
   # ---- Adversary Traits
   ConsummateWeaponmaster:
     rules: [Consummate Weaponmaster (Archon)]
-    scripts: [{ note: "Each Exalted Icon shifted for damage adds +2 ED", when: melee }]
+    scripts: [{ trigger: preComputeDamage, label: Extra Damage, script: "if (args.test?.weapon?.isMelee) {\n    $DoubleShiftedED\n}" }]
   DeathlyPerfectionist:
     rules: ["Deathly Perfectionist [Obsidian Rose] (Archon)"]
     scripts: [{ add: { damage: 1, ed: 1 }, when: attack }]
