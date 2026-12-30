@@ -617,7 +617,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>When a Squighog Boy makes an attack, it may spend 1 Ruin to make one attack from the Squighog, one attack from the Rider, and one from the Saddlegit.</p>
       display: true
@@ -683,7 +683,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: wKz2TsV2F91nSQyM
+        name: Re-roll 1s
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Re-roll 1s
+              trigger: rollTest
+              script: "[Script.DetRerollOnes00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetRerollOnes
+        _key: "!actors.items.effects!cZz51q0HVGLUy9t7.mdKV4XmYnH81S2c0.wKz2TsV2F91nSQyM"
     folder: null
     sort: 0
     ownership:

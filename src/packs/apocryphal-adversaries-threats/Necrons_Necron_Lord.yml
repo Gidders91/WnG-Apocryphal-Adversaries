@@ -582,7 +582,33 @@ items:
       requirements: ""
       description: "<p>Ancient Machines: Necrons cannot suffer Shock. When a Necron rolls Determination, negated Wounds are ignored rather than causing Shock.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: cKIARNmPAGHRV9EJ
+        name: Ancient Machines
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ancient Machines
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+            - label: Cannot Suffer Shock
+              trigger: takeDamage
+              script: "[Script.NoShock000000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AncientMachines
+        _key: "!actors.items.effects!G2Xo018tLLRGHlbs.tnTP7BqDVfsgIFYU.cKIARNmPAGHRV9EJ"
     folder: null
     sort: 0
     ownership:
@@ -599,7 +625,27 @@ items:
       requirements: ""
       description: "<p>Living Metal: when rolling Determination, if this Threat rolls more Icons than needed to negate the damage, it heals one previously lost Wound for each surplus Icon, up to its maximum Wounds.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: jLnIVLkka8iAWJKd
+        name: Living Metal
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Surplus Icons Heal
+              trigger: takeDamage
+              script: "[Script.LivingMetal0000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: LivingMetal
+        _key: "!actors.items.effects!G2Xo018tLLRGHlbs.nqIg6GGv0pR66YE3.jLnIVLkka8iAWJKd"
     folder: null
     sort: 0
     ownership:
@@ -633,7 +679,32 @@ items:
       requirements: ""
       description: <p>[DYNASTY] NECRON Troops and Elites which begin their turn within 12m of this Threat add +1 to their Speed for that turn.</p>
       display: true
-    effects: []
+    effects:
+      - _id: SFL4daQRkLZEXQDG
+        name: Relentless March
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "12"
+            filter: return !this.actor.hasKeyword("NECRON") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData: []
+          changes:
+            - key: system.combat.speed
+              type: add
+              value: 1
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: RelentlessMarch
+        _key: "!actors.items.effects!G2Xo018tLLRGHlbs.kycrInsPGK1vRDta.SFL4daQRkLZEXQDG"
     folder: null
     sort: 0
     ownership:
@@ -650,7 +721,31 @@ items:
       requirements: ""
       description: <p>At the start of each of the Threat's turns, select one mob of [DYNASTY] NECRON Troops within 18m. That mob adds +Tier bonus dice to all attacks it makes on its next turn.</p>
       display: true
-    effects: []
+    effects:
+      - _id: qJeAZgrzWg2vBKCs
+        name: The Lord's Will
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "18"
+            filter: return !this.actor.hasKeyword("NECRON") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Chosen Mob
+              trigger: dialog
+              script: "[Script.TheLordsWill000m]"
+              options:
+                hideScript: "[Script.TheLordsWill000h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TheLordsWill
+        _key: "!actors.items.effects!G2Xo018tLLRGHlbs.CnDapczd9V2ert6w.qJeAZgrzWg2vBKCs"
     folder: null
     sort: 0
     ownership:
@@ -748,7 +843,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>Resurrection Protocols. Spend 1 Ruin to roll 4d6 when this Threat dies; it heals 1 Wound for each Icon rolled. Once per scene.</p>
       display: true
@@ -773,7 +868,28 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: t1dzEhyLIAt4VBy2
+        name: Reanimation [4d6]
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            selfOnly: true
+          scriptData:
+            - label: Reanimate
+              trigger: immediate
+              script: "[Script.Reanimate0000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Reanimation
+        _key: "!actors.items.effects!G2Xo018tLLRGHlbs.94SxgfVe7vRRDZoQ.t1dzEhyLIAt4VBy2"
     folder: null
     sort: 0
     ownership:

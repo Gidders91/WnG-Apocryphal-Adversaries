@@ -626,7 +626,30 @@ items:
       requirements: ""
       description: <p>While friendly SLAANESH DAEMON Troops are within 6m, they may re-roll any die which rolls a 1 on any attack.</p>
       display: true
-    effects: []
+    effects:
+      - _id: sfjQeQS5OoRVtUPP
+        name: Lord of Slaanesh
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "6"
+            filter: return !this.actor.hasKeyword("SLAANESH") || !this.actor.hasKeyword("DAEMON") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Lord of Slaanesh
+              trigger: rollTest
+              script: "[Script.LordOfSlaanes00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: LordOfSlaanesh
+        _key: "!actors.items.effects!GLYXkeAYDvFZJy9o.19UvTc7t45DjyB2s.sfjQeQS5OoRVtUPP"
     folder: null
     sort: 0
     ownership:
@@ -697,7 +720,27 @@ items:
       requirements: ""
       description: <p>This Threat may re-roll any dice which roll Failures on attacks and ED against targets of the AELDARI or DRUKHARI species.</p>
       display: true
-    effects: []
+    effects:
+      - _id: TgWGHZfSf2Ld7VjM
+        name: She Who Thirsts
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: She Who Thirsts
+              trigger: rollTest
+              script: "[Script.SheWhoThirsts00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SheWhoThirsts
+        _key: "!actors.items.effects!GLYXkeAYDvFZJy9o.no1cEQp1YqGuYhtf.TgWGHZfSf2Ld7VjM"
     folder: null
     sort: 0
     ownership:
@@ -724,9 +767,9 @@ items:
             type: document
             documentType: Actor
           scriptData:
-            - label: Re-roll 1s
-              trigger: rollWeaponTest
-              script: "[Script.MeleeRerollOnes0]"
+            - label: Quicksilver Duellist
+              trigger: rollTest
+              script: "[Script.QuicksilverDu00m]"
               options: {}
         disabled: false
         transfer: true
@@ -878,7 +921,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>Shalaxi Helbane may spend 1 Ruin as a Simple Action to summon a mob of 10 Daemonettes or a mob of 3 Seekers. See page 7.</p>
       display: true
@@ -960,7 +1003,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>Spend 1 Ruin to make a Persuasion Interaction Attack as a Ruin Action. Any target affected must also pass a DN 6 Corruption Test.</p>
       display: true
@@ -1001,7 +1044,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>When an enemy Charges and ends within 6m of Shalaxi, it may spend 1 Ruin as a Reflexive Action to move up to its Speed to engage that enemy and make a melee attack before the enemy attacks (counting as charging).</p>
       display: true
@@ -1110,6 +1153,26 @@ items:
           wng-apocryphal-adversaries:
             automation: DetIgnoreShock
         _key: "!actors.items.effects!GLYXkeAYDvFZJy9o.PCwz4hvoB3DBEnBE.ihjfwJnIwsYWCeNf"
+      - _id: Ksz7bb4H9WgVtiM4
+        name: Re-roll 1s
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Re-roll 1s
+              trigger: rollTest
+              script: "[Script.DetRerollOnes00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetRerollOnes
+        _key: "!actors.items.effects!GLYXkeAYDvFZJy9o.PCwz4hvoB3DBEnBE.Ksz7bb4H9WgVtiM4"
     folder: null
     sort: 0
     ownership:

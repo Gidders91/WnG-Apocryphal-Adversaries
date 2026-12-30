@@ -457,7 +457,33 @@ items:
       requirements: ""
       description: "<p>Ancient Machines: Necrons cannot suffer Shock. When a Necron rolls Determination, negated Wounds are ignored rather than causing Shock.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: BziF78KKSU8zw42b
+        name: Ancient Machines
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ancient Machines
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+            - label: Cannot Suffer Shock
+              trigger: takeDamage
+              script: "[Script.NoShock000000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AncientMachines
+        _key: "!actors.items.effects!4ksnE7sEC8CFpw78.L9NGM5N1qPXFxxvi.BziF78KKSU8zw42b"
     folder: null
     sort: 0
     ownership:
@@ -474,7 +500,27 @@ items:
       requirements: ""
       description: "<p>Living Metal: when rolling Determination, if this Threat rolls more Icons than needed to negate the damage, it heals one previously lost Wound for each surplus Icon, up to its maximum Wounds.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: DsKlZXnxuMM47WJ2
+        name: Living Metal
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Surplus Icons Heal
+              trigger: takeDamage
+              script: "[Script.LivingMetal0000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: LivingMetal
+        _key: "!actors.items.effects!4ksnE7sEC8CFpw78.ddSolC15SHg84rt2.DsKlZXnxuMM47WJ2"
     folder: null
     sort: 0
     ownership:
@@ -587,7 +633,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>Spend 1 Ruin as a Simple Action to spawn a Mob of 5+Tier Canoptek Scarabs within 6m, or add that many Scarabs to an existing Mob within range.</p>
       display: true
@@ -694,7 +740,30 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: uGupZAwvRHAAXNVK
+        name: Mortal Wounds [1d3]
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: area
+            documentType: Actor
+            area:
+              radius: "6"
+              duration: instantaneous
+          scriptData:
+            - label: Mortal Wounds
+              trigger: immediate
+              script: "[Script.MortalFromName00]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Explodes
+        _key: "!actors.items.effects!4ksnE7sEC8CFpw78.oyACEh1twWZwOcWG.uGupZAwvRHAAXNVK"
     folder: null
     sort: 0
     ownership:

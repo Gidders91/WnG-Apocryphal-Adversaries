@@ -444,7 +444,33 @@ items:
       requirements: ""
       description: "<p>Ancient Machines: Necrons cannot suffer Shock. When a Necron rolls Determination, negated Wounds are ignored rather than causing Shock.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: 8nCca7AiBV2oTh4j
+        name: Ancient Machines
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ancient Machines
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+            - label: Cannot Suffer Shock
+              trigger: takeDamage
+              script: "[Script.NoShock000000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AncientMachines
+        _key: "!actors.items.effects!RbH7RJBNSWoz7CZk.6rG3ZYlH30PKuPGc.8nCca7AiBV2oTh4j"
     folder: null
     sort: 0
     ownership:
@@ -461,7 +487,27 @@ items:
       requirements: ""
       description: "<p>Living Metal: when rolling Determination, if this Threat rolls more Icons than needed to negate the damage, it heals one previously lost Wound for each surplus Icon, up to its maximum Wounds.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: AKhCeIFFxJrkqiMV
+        name: Living Metal
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Surplus Icons Heal
+              trigger: takeDamage
+              script: "[Script.LivingMetal0000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: LivingMetal
+        _key: "!actors.items.effects!RbH7RJBNSWoz7CZk.CHKkM8i9q9CEi5VD.AKhCeIFFxJrkqiMV"
     folder: null
     sort: 0
     ownership:
@@ -478,7 +524,28 @@ items:
       requirements: ""
       description: <p>While this Threat is within 6m of a friendly [DYNASTY] CRYPTEK, it adds +Tier bonus dice to all attacks.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 4nO1ZpXMk2STRkNH
+        name: Systematic Vigour
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Cryptek within 6m
+              trigger: dialog
+              script: "[Script.SystematicVig00m]"
+              options:
+                hideScript: "[Script.SystematicVig00h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SystematicVigour
+        _key: "!actors.items.effects!RbH7RJBNSWoz7CZk.bsmfUnJbA5bHlPcM.4nO1ZpXMk2STRkNH"
     folder: null
     sort: 0
     ownership:
@@ -574,7 +641,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>When an attack targets a [DYNASTY] CRYPTEK within 6m, this Threat may spend 1 Ruin and use its Reflexive Action to become the target instead, rolling Determination against that attack without spending additional Ruin.</p>
       display: true

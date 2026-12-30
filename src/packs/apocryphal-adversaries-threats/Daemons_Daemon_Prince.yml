@@ -690,7 +690,30 @@ items:
       requirements: ""
       description: <p>While friendly [MARK OF CHAOS] DAEMON Troops are within 6m, they may re-roll any die which rolls a 1 on any attack.</p>
       display: true
-    effects: []
+    effects:
+      - _id: IJqI2zdwerjdd858
+        name: Prince of Chaos
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "6"
+            filter: return !this.actor.hasKeyword("DAEMON") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Prince of Chaos
+              trigger: rollTest
+              script: "[Script.PrinceOfChaos00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PrinceOfChaos
+        _key: "!actors.items.effects!ei7lfdeaVP4OXDEx.mixwIcJgJWBf5MHt.IJqI2zdwerjdd858"
     folder: null
     sort: 0
     ownership:
@@ -786,7 +809,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>The Daemon Prince may spend 1 Ruin as a Simple Action to summon a mob of 10 [MARK OF CHAOS] LESSER DAEMONS. See page 7.</p>
       display: true

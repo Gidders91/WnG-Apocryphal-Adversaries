@@ -1,0 +1,317 @@
+# Necrons
+rules:
+  # ---- Common rules
+  AncientMachines:
+    rules: [Ancient Machines]
+    scripts:
+      - { trigger: dialog, label: Ancient Machines, script: $IgnoreShock, hide: $NotDetermination, activate: $IsDetermination }
+      - { trigger: takeDamage, label: Cannot Suffer Shock, script: $NoShock }
+  LivingMetal:
+    rules: [Living Metal]
+    types: [talent]
+    scripts:
+      - trigger: takeDamage
+        label: Surplus Icons Heal
+        script: |
+          let det = args.report.determination;
+          let surplus = det ? det.result.success - det.testData.wounds : 0;
+          let current = this.actor.system.combat.wounds.value;
+          if (surplus <= 0 || !current || args.mortal > 0) return;
+          args.updateObj["system.combat.wounds.value"] = Math.max(0, current - surplus);
+          args.report.breakdown.push(`<strong>${this.effect.name}</strong>: Healed ${Math.min(current, surplus)} Wounds`);
+  LivingMetalVehicle:
+    rules: [Living Metal]
+    types: [gear]
+    scripts:
+      - trigger: startTurn
+        label: Regain 1 Wound
+        script: |
+          let wounds = this.actor.system.combat.wounds.value;
+          if (wounds > 0) await this.actor.update({ "system.combat.wounds.value": wounds - 1 });
+  Reanimation:
+    rules: [Reanimation Protocols, Resurrection Protocols]
+    text: roll (\d)d6 (when|;)
+    effects: &reanimate
+      - { name: "Reanimation [{1}d6]", transfer: self, scripts: [{ trigger: immediate, label: Reanimate, script: $Reanimate }] }
+  ReanimationOnDeath:
+    rules: [Reanimation Protocols]
+    text: When this Threat dies, roll (\d)d6
+    effects: *reanimate
+  Explodes:
+    rules: [Explodes, Reality Unravels]
+    text: each creature within 6m suffers (1d3(?:\+3)?) Mortal Wounds
+    transfer: { area: 6 }
+    inflicts: "{1}"
+  HardwiredForDestruction:
+    rules: [Hardwired for Destruction]
+    scripts: [{ note: May re-roll 1s, when: attack }]
+  DisruptionField:
+    rules: [Disruption Field]
+    scripts: [{ add: { ed: 2 }, when: melee, ruin: 1 }]
+  DisintegrationCapacitors:
+    rules: [Disintegration Capacitors]
+    scripts: [{ gain: mortal, when: ranged, ruin: 1 }]
+  ExterminationProtocols:
+    rules: [Extermination Protocols]
+    transfer: self
+    scripts:
+      - { add: { ed: tier }, when: attack }
+      - { trigger: endRound, label: Until the End of the Round, script: this.effect.delete(); }
+
+  # ---- Troops and Elites
+  GaussFusillade:
+    rules: [Gauss Fusillade]
+    scripts: [{ add: { ed: Math.floor((args.actor.mob || 0) / 10) }, when: ranged, if: args.actor.mob >= 10 }]
+  HungeringSwarm:
+    rules: [Hungering Swarm]
+    scripts: [{ label: Hungering Swarm (Bonus Attack), add: { ed: 2 }, when: melee, ask: true }]
+  SelfDestruct:
+    rules: [Self-Destruct]
+    text: inflicts 1d3\+1 Mortal Wounds
+    transfer: target
+    inflicts: 1d3 + 1
+  HuntersMark:
+    rules: ["Hunter's Mark"]
+    transfer: target
+    scripts:
+      - { label: "Hunter's Mark", add: { ed: 3 }, when: attack, if: /^deathmark/i.test(args.actor.name), targeter: true }
+      - { label: "Hunter's Mark (Awareness)", add: { pool: 4 }, when: skill awareness, if: /^deathmark/i.test(args.actor.name), targeter: true }
+  DispersionShield:
+    # Switch on for a Lychguard who carries one
+    rules: [Dispersion Shield]
+    text: adds 2 to its Defence and Resilience
+    disabled: true
+    changes: [[system.combat.defence.bonus, add, 2], [system.combat.resilience.bonus, add, 2]]
+    scripts: [{ trigger: preTakeDamage, label: Determination against Mortal Wounds, script: $MortalDetermination }]
+  TimesplinterMantle:
+    # Its Defence and Speed are already included
+    rules: [Timesplinter Mantle, Wraith Form]
+    text: may roll Determination against Mortal Wounds|allows it to roll Determination against Mortal Wounds
+    scripts: [{ trigger: preTakeDamage, label: Determination against Mortal Wounds, script: $MortalDetermination }]
+  WhipcoilBody:
+    rules: [Whipcoil Body]
+    scripts: [{ add: { dn: 2 }, when: melee, targeter: true }]
+  EvasionProtocol:
+    rules: [Evasion Protocol]
+    scripts: [{ label: Within 6m of a Destroyer, add: { dn: 3 }, when: attack, ask: true, targeter: true }]
+  InfusedMadness:
+    rules: [Infused Madness]
+    transfer: target
+    scripts:
+      - trigger: immediate
+        label: 1d3 Mortal Wounds and Frenzied
+        script: |
+          let roll = await new Roll("1d3").evaluate();
+          await this.actor.applyDamage(0, { mortal: roll.total });
+          await this.actor.addCondition("frenzied");
+          return false;
+  InescapableDeath:
+    rules: [Inescapable Death]
+    scripts:
+      - trigger: dialog
+        label: Ignore Cover
+        hide: 'return !args.weapon?.isRanged || !["halfCover", "fullCover"].some(c => args.target?.statuses.has(c));'
+        activate: return true;
+        script: 'args.fields.difficulty -= args.target.statuses.has("fullCover") ? 2 : 1;'
+  MultiThreatEliminator:
+    rules: [Multi-Threat Eliminator]
+    scripts: [{ add: { dn: "-Math.min(6, (args.context.multi - 1) * 2)" }, when: ranged, if: args.context.multi > 1 }]
+  TwinAtomiserBeams:
+    rules: [Twin Atomiser Beams]
+    scripts: [{ add: { dn: -2 }, when: ranged, if: args.context.multi > 1 }]
+  SystematicVigour:
+    rules: [Systematic Vigour]
+    scripts: [{ label: Cryptek within 6m, add: { pool: tier }, when: attack, ask: true }]
+  APurposeUnshakeable:
+    rules: [A Purpose Unshakeable]
+    scripts: [{ add: { dn: -99 }, when: resolve }]
+  JudgementOfTheTriarch:
+    rules: [Judgement of the Triarch]
+    transfer: { area: 15, ally: TRIARCH }
+    scripts: [{ add: { pool: tier }, when: ranged }]
+
+  # ---- Crypteks
+  Chronometron:
+    rules: [Chronometron, Master Chronomancer]
+    transfer: { target: true, ally: NECRON }
+    until: true
+    changes: [[system.combat.defence.bonus, add, 1], [system.combat.speed, add, 2]]
+  NightmareShroud:
+    rules: [Nightmare Shroud]
+    transfer: { aura: 12, enemy: any }
+    scripts:
+      - { add: { dn: 2 }, when: resolve }
+      - trigger: rollTest
+        label: Complication
+        script: |
+          if (args.context.rollClass != "ResolveTest" || !args.result.isWrathComplication) return;
+          let roll = await new Roll("1d3").evaluate();
+          await this.actor.applyDamage(0, { shock: roll.total });
+          args.result.text[this.effect.id] = { label: this.effect.name, description: `Suffered ${roll.total} Shock` };
+  DreadWeapon:
+    rules: [Dread Weapon]
+    scripts:
+      - trigger: preApplyDamage
+        label: Resolve Instead of Resilience
+        script: |
+          if (/abyssal staff/i.test(args.test?.item?.name) && args.actor.type != "vehicle") args.modifiers.resilience.push({ label: this.effect.name, value: args.actor.system.combat.resolve.total - args.resilience.total });
+  TemporalDisplacement:
+    rules: [Temporal Displacement]
+    scripts: [{ trigger: preApplyDamage, label: No Determination, script: if (/aeonstave/i.test(args.test?.item?.name)) args.allowDetermination = false; }]
+  LivingLightning:
+    rules: [Living Lightning]
+    transfer: target
+    inflicts: 1d3
+  EnergyManipulation:
+    rules: [Energy Manipulation]
+    scripts:
+      - { trigger: dialog, label: Plasmic Lance - Rad (1), hide: $NotAttack, script: args.fields.damageDice.addValue = (args.fields.damageDice.addValue || 0) + 1; }
+      - { trigger: dialog, label: Plasmic Lance - Melta, hide: return args.fields.range != "short";, script: $BrutalAttack }
+      - { trigger: dialog, label: Plasmic Lance - Supercharge, hide: $NotAttack, script: args.fields.ed.value += 3; }
+  RitesOfReanimation:
+    rules: [Rites of Reanimation]
+    transfer: { target: true, ally: NECRON }
+    scripts:
+      - trigger: immediate
+        label: Return with 1d3 Wounds
+        script: |
+          let roll = await new Roll("1d3").evaluate();
+          if (this.actor.type == "threat" && this.actor.system.mob.value) await this.actor.update({ "system.mob.value": this.actor.system.mob.value + roll.total });
+          else {
+              for (let condition of ["dead", "dying"]) if (this.actor.hasCondition(condition)) await this.actor.removeCondition(condition);
+              await this.actor.update({ "system.combat.wounds.value": Math.max(0, this.actor.system.combat.wounds.max - roll.total) });
+          }
+          return false;
+  EmpyricOvercharger:
+    rules: [Empyric Overcharger]
+    transfer: { aura: 12, enemy: PSYKER }
+    scripts: [{ trigger: rollTest, label: Complications on 1 and 6, script: $ComplicationOnSix }]
+  MechanicalAugmentation:
+    rules: [Mechanical Augmentation]
+    effects:
+      - { name: Augmented Strength, transfer: { target: true, ally: NECRON }, changes: [[system.attributes.strength.bonus, add, 2]] }
+      - { name: Augmented Toughness, transfer: { target: true, ally: NECRON }, changes: [[system.attributes.toughness.bonus, add, 2]] }
+      - { name: Augmented Targeting, transfer: { target: true, ally: NECRON }, scripts: [{ add: { pool: 2 }, when: ranged }] }
+
+  # ---- Nobles
+  MyWillBeDone:
+    rules: [My Will Be Done]
+    transfer: { aura: 18, ally: NECRON }
+    scripts: [{ label: Chosen Mob, add: { pool: tier }, when: attack, ask: true }, { note: "If chosen by My Will Be Done, may re-roll 1s", when: attack }]
+  TheLordsWill:
+    rules: ["The Lord's Will"]
+    transfer: { aura: 18, ally: NECRON }
+    scripts: [{ label: Chosen Mob, add: { pool: tier }, when: attack, ask: true }]
+  RelentlessMarch:
+    rules: [Relentless March]
+    transfer: { aura: 12, ally: NECRON }
+    changes: [[system.combat.speed, add, 1]]
+  ImmortalPride:
+    rules: [Immortal Pride]
+    effects:
+      - scripts: [{ label: Targeted by a Psychic Power, add: { dn: tier }, when: psychic, targeter: true }]
+      - { name: Immortal Pride (Aura), transfer: { aura: 12, ally: NECRON }, scripts: [{ note: May re-roll the dice, when: resolve }] }
+  UnitedInDestruction:
+    rules: [United in Destruction]
+    transfer: { aura: 12, ally: DESTROYER }
+    scripts: [{ note: May re-roll ED that roll 1, when: attack }]
+  HonourableCombatant:
+    rules: [Honourable Combatant]
+    scripts: [{ label: Challenge Accepted, add: { pool: tier }, when: melee, ask: true }]
+  EternalMadness:
+    rules: [Eternal Madness]
+    scripts: [{ note: May re-roll any ED, when: melee }]
+  EnduringWill:
+    rules: [Enduring Will]
+    scripts: [{ note: "May re-roll dice equal to the game's Tier", when: determination }]
+  PyrrhianLegions:
+    rules: [Lord of the Pyrrhian Legions]
+    transfer: { aura: 12, ally: NECRON }
+    scripts: [{ add: { pool: tier }, when: melee }]
+  MediumAsShort:
+    rules: [Nemesor of Sautekh, Phaeron of Sautekh]
+    scripts: [{ label: Medium Range Counts as Short, add: { pool: 1 }, when: ranged, if: args.fields.range == "medium" }]
+  CounterTactics:
+    rules: [Counter Tactics]
+    scripts: [{ trigger: manual, label: A Player Spent Wrath, script: $GainRuin }]
+  MethodicalDestruction:
+    rules: [Methodical Destruction]
+    transfer: target
+    scripts:
+      - { label: Methodical Destruction, add: { pool: 2 }, when: attack, if: 'args.actor.hasKeyword("SAUTEKH")', targeter: true }
+      - { trigger: endRound, label: Until the End of the Round, script: this.effect.delete(); }
+  RoyalArmouries:
+    # Switch on when he carries the Phylactery
+    rules: [Royal Armouries]
+    effects: [{ name: Phylactery, disabled: true, scripts: [{ add: { pool: tier }, when: determination }] }]
+
+  # ---- C'Tan
+  BendingReality:
+    rules: [Bending Reality, Undying Aristocracy]
+    scripts: [{ trigger: startTurn, label: Gain Ruin, script: $GainRuin }]
+  CagedGod:
+    rules: [Caged God]
+    scripts: [{ trigger: preTakeDamage, label: Ignore AP, script: args.resilience.invulnerable = true; }]
+  DrainLife:
+    rules: [Drain Life]
+    scripts: [{ trigger: preApplyDamage, label: No Determination, script: $NoDetermination }]
+  GazeOfDeath:
+    rules: [Gaze of Death (unique power)]
+    transfer: target
+    inflicts: 1d3 + 2 * Tier
+  VoltaicStorm:
+    rules: [Voltaic Storm (unique power)]
+    transfer: target
+    scripts:
+      - trigger: immediate
+        label: 1d3 + 3 Mortal Wounds
+        script: |
+          let extra = this.actor.type == "vehicle" ? game.settings.get("wrath-and-glory", "tier") : 0;
+          let roll = await new Roll(`1d3 + ${3 + extra}`).evaluate();
+          await this.actor.applyDamage(0, { mortal: roll.total });
+          this.script.message(`<strong>${this.actor.name}</strong> suffers ${roll.total} Mortal Wounds`);
+          return false;
+
+  # ---- Adversary Traits, Cryptek Arcana and Relics
+  BloodFuelledFury:
+    rules: [Blood-Fuelled Fury (Novokh)]
+    scripts: [{ trait: [mortal, 1], when: melee, stack: true }]
+  MercilessTyrant:
+    rules: [Merciless Tyrant (Mephrit)]
+    changes: [[system.attributes.strength.bonus, add, 2], [system.skills.weaponSkill.bonus, add, 2]]
+  SkinOfLivingGold:
+    rules: [Skin of Living Gold (Nephrekh)]
+    changes: [[system.combat.defence.bonus, add, 2]]
+  SempiternalWeave:
+    rules: [Sempiternal Weave]
+    types: [gear]
+    changes: [[system.attributes.toughness.bonus, add, 2]]
+  InfinityMantle:
+    rules: [Infinity Mantle (Nihilakh)]
+    transfer: { equip: true }
+    changes: [[system.combat.resilience.bonus, add, 3]]
+    scripts: [{ note: "May re-roll dice equal to the game's Tier", when: determination }]
+  NanoscarabCasket:
+    rules: [Nanoscarab Casket]
+    scripts: [{ trigger: dialog, label: One Additional Icon, script: args.fields.icons += 1;, hide: $NotDetermination, activate: $IsDetermination }]
+  CryptogeometricAdjuster:
+    rules: [Cryptogeometric Adjuster]
+    condition: hindered
+    transfer: { area: 6, enemy: any }
+  CountertemporalNanomines:
+    rules: [Countertemporal Nanomines]
+    condition: staggered
+    transfer: { area: 6, enemy: any }
+  FailSafeOvercharger:
+    rules: [Fail-Safe Overcharger]
+    condition: frenzied
+    transfer: { target: true, ally: CANOPTEK }
+  HypermaterialAblator:
+    rules: [Hypermaterial Ablator]
+    transfer: { target: true, ally: NECRON }
+    until: true
+    changes: [[system.combat.defence.bonus, add, 2]]
+  MetalodermalTeslaWeave:
+    rules: [Metalodermal Tesla Weave]
+    transfer: target
+    inflicts: 1d3 + Tier

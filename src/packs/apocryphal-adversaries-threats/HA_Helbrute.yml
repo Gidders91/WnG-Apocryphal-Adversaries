@@ -977,7 +977,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>When the Helbrute is hit by a ranged attack, it may spend 1 Ruin to make a ranged attack as a Reflexive Action against either the closest enemy or the enemy who attacked it.</p>
       display: true
@@ -1084,7 +1084,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: gyl2t84PP7B7LGMI
+        name: Re-roll 1s
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Re-roll 1s
+              trigger: rollTest
+              script: "[Script.DetRerollOnes00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetRerollOnes
+        _key: "!actors.items.effects!bqikDpz56XjVVlvF.CSXJO9fo4f6OrT6J.gyl2t84PP7B7LGMI"
     folder: null
     sort: 0
     ownership:

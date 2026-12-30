@@ -11,7 +11,30 @@ system:
   value: 0
   keywords: ""
   effect: ""
-effects: []
+effects:
+  - _id: 3qHJYSluRw85v2px
+    name: Frenzied
+    img: systems/wrath-and-glory/assets/icons/conditions/frenzied.svg
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return !this.actor.hasKeyword("CANOPTEK") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Add Condition
+          trigger: immediate
+          script: |-
+            await this.actor.addCondition("frenzied");
+            return false;
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: FailSafeOvercharger
+    _key: "!items.effects!KZdYd8Q1dx9nvCrA.3qHJYSluRw85v2px"
 ownership:
   default: 0
 flags: {}

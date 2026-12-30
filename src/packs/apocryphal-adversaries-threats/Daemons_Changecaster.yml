@@ -536,7 +536,29 @@ items:
       requirements: ""
       description: <p>This Threat uses Psychic Mastery instead of Ballistic Skill when making ranged attacks.</p>
       display: true
-    effects: []
+    effects:
+      - _id: Cy32kp4Z9kT7GT2b
+        name: Flames of Tzeentch
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Use Psychic Mastery
+              trigger: dialog
+              script: "[Script.FlamesOfTzeen00m]"
+              options:
+                hideScript: "[Script.FlamesOfTzeen00h]"
+                activateScript: "[Script.FlamesOfTzeen00a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: FlamesOfTzeentch
+        _key: "!actors.items.effects!0w1WdgSzRSEfNKyA.18HXoOe8YdwYei2v.Cy32kp4Z9kT7GT2b"
     folder: null
     sort: 0
     ownership:
@@ -587,7 +609,27 @@ items:
       requirements: ""
       description: <p>While friendly TZEENTCH DAEMON Troops are within 6m, this Threat may re-roll any ED which roll a 1.</p>
       display: true
-    effects: []
+    effects:
+      - _id: BEzY5drEc8tkXt1P
+        name: Herald of Tzeentch
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Herald of Tzeentch
+              trigger: rollTest
+              script: "[Script.HeraldReroll000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: HeraldReroll
+        _key: "!actors.items.effects!0w1WdgSzRSEfNKyA.UJUL82bzLLrRIoo2.BEzY5drEc8tkXt1P"
     folder: null
     sort: 0
     ownership:
@@ -671,7 +713,31 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: N6qwd9BjaisYJrzy
+        name: Changecaster
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+          scriptData:
+            - label: Minimum Damage
+              trigger: applyDamage
+              script: "[Script.HorrorOrders000m]"
+              options: {}
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: HorrorOrders
+        _key: "!actors.items.effects!0w1WdgSzRSEfNKyA.CbuCzqkxLljeEUE3.N6qwd9BjaisYJrzy"
     folder: null
     sort: 0
     ownership:
@@ -687,7 +753,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>The Changecaster may spend 1 Ruin as a Simple Action to summon 1d3 Pink Horrors. See page 7.</p>
       display: true
@@ -769,7 +835,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>Spend 1 Ruin to use any Pandaemoniac Discipline psychic power, Smite, or Deny the Witch as a Ruin Action.</p>
       display: true

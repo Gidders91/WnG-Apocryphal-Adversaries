@@ -14,6 +14,21 @@
 //   types       item types
 //   only        actor names
 //   skipActors  actor names
+// "set" changes the item's own data, and "mortal" gives a psychic power its Mortal Wounds.
+//
+// A rule holds "effects", or one effect's fields directly. Scripts can be written
+// out (trigger, label, script, hide, activate), or in one of these short forms:
+//   { add: { pool: 2, ed: tier }, when: melee, if: charging }   a dialog modifier
+//   { note: May re-roll 1s, when: attack }                      a line on the test card
+//   { trait: [mortal, 1], when: melee }                         a trait for the actor's weapons
+//   { crit: bleeding, when: melee }                             a condition on a Wrath Critical
+//   { gain: mortal, when: melee, ruin: 1 }                      the ticked attack gains Mortal (1), "rending 3"
+//                                                               or, like Inflict, a condition
+// An effect with "inflicts: 1d3 + Tier" deals those Mortal Wounds to whoever it is applied to.
+// "when" hides it unless the test matches, "if" ticks it by itself, "ask: true"
+// leaves it for the GM to tick, "ruin: 1" spends Ruin, and "until: true" on the
+// effect ends it on its source's next turn. "transfer: { aura: 6, ally: NECRON }" or
+// "enemy: PSYKER" limits who it affects. {1} in a name is the first group in "text".
 import { readFile, writeFile, readdir } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
@@ -46,7 +61,8 @@ for (const file of (await readdir(join(root, "src", "automation"))).filter((f) =
   }
   for (const [key, rule] of Object.entries(doc.rules ?? {})) {
     if (rules[key]) problems.push(`${file}: rule ${key} is defined twice`);
-    rules[key] = { key, used: 0, ...rule, names: list(rule.rules).map(simple) };
+    const single = ["scripts", "changes", "condition", "conditions", "inflicts"].some((field) => rule[field]);
+    rules[key] = { key, used: 0, ...rule, effects: single ? rule : rule.effects, names: list(rule.rules).map(simple) };
   }
 }
 
@@ -71,10 +87,97 @@ const padded = (name, suffix = "") => name.slice(0, 16 - suffix.length).padEnd(1
 function script(code, where, suffix) {
   if (!code) return "";
   if (code.startsWith("[Script.")) return code; // one of the system's own scripts
-  if (!code.startsWith("$")) return addScript(padded(where, suffix), code, where);
-  const name = code.slice(1);
+  if (!/^\$\w+$/.test(code.trim())) return addScript(padded(where, suffix), code.replace(/^(\s*)\$(\w+)$/gm, (line, space, name) => (named[name] ? named[name].trim().replace(/^/gm, space) : line)), where);
+  const name = code.trim().slice(1);
   if (!named[name]) problems.push(`${where}: no script called ${name}`);
   return addScript(padded(name), named[name] ?? "", name);
+}
+
+// ---------------------------------------------------------------- Short forms
+
+const TIER = 'game.settings.get("wrath-and-glory", "tier")';
+const FIELDS = { pool: "pool", dn: "difficulty", ed: "ed.value", ap: "ap.value", damage: "damage", wrath: "wrath" };
+const keywords = (text) => JSON.stringify(text.split(",").map((k) => k.trim()));
+
+// Each returns [test in a dialog, the same test on a finished roll]
+function when(name = "any") {
+  const [kind, value] = [name.split(" ")[0], name.split(" ").slice(1).join(" ")];
+  const tests = {
+    any: ["true", "true"],
+    attack: ["args.weapon", "args.weapon"],
+    melee: ["args.weapon?.isMelee", "args.weapon?.isMelee"],
+    ranged: ["args.weapon?.isRanged", "args.weapon?.isRanged"],
+    psychic: ['args.skill == "psychicMastery"', 'args.testData.skill == "psychicMastery" || args.item?.type == "psychicPower"'],
+    resolve: ["args.context.resolve", 'args.context.rollClass == "ResolveTest"'],
+    conviction: ["args.context.conviction", '["CorruptionTest", "MutationTest"].includes(args.context.rollClass)'],
+    determination: ["args.context.determination", "args.determination"],
+    multi: ["args.context.multi > 1", "args.context.multi > 1"],
+    skill: value ? [`args.skill == "${value}"`, `args.testData.skill == "${value}"`] : ["args.skill", "args.testData.skill"],
+    attribute: [`args.attribute == "${value}" && !args.skill`, `args.testData.attribute == "${value}" && !args.testData.skill`],
+  };
+  if (!tests[kind]) problems.push(`unknown "when: ${name}"`);
+  return tests[kind] ?? tests.any;
+}
+
+function condition(name) {
+  const [kind, value] = [name.split(" ")[0], name.split(" ").slice(1).join(" ")];
+  const tests = {
+    charging: ["args.fields.charging", "args.result.charging"],
+    short: ['args.fields.range == "short"', 'args.result.range == "short"'],
+    wounded: ['args.actor.statuses.has("wounded")', 'args.actor.statuses.has("wounded")'],
+    target: [`args.target?.hasKeyword(${keywords(value)})`, `args.targetTokens.some(t => t.actor?.hasKeyword(${keywords(value)}))`],
+  };
+  return tests[kind] ?? [name, name];
+}
+
+const amount = (value) => String(value).replace(/\btier\b/g, TIER).replace(/\bsalvo\b/g, "(Number(args.weapon.system.salvo) || 0)");
+
+function longForm(s, name, key) {
+  const label = s.label ?? name;
+  if (s.add || s.gain) {
+    const flag = `args.context.flags.gain${key} = true;`;
+    const lines = Object.entries(s.add ?? {}).map(([field, value]) => {
+      if (!FIELDS[field]) problems.push(`${name}: cannot add to "${field}"`);
+      return Number(value) < 0 ? `args.fields.${FIELDS[field]} -= ${-value};` : `args.fields.${FIELDS[field]} += ${amount(value)};`;
+    });
+    const dialog = {
+      trigger: "dialog", label: s.ruin ? `${label} (${s.ruin} Ruin)` : label, targeter: s.targeter,
+      script: lines.join("\n"),
+      hide: s.when ? `return !(${when(s.when)[0]});` : "",
+      activate: s.ask || s.ruin ? "" : `return ${s.if ? condition(s.if)[0] : "true"};`,
+      submission: [s.gain && flag, s.ruin && (s.ruin === 1 && !s.gain ? "$SpendRuin" : named.SpendRuin.replaceAll("1", s.ruin))].filter(Boolean).join("\n"),
+    };
+    if (!s.gain) return dialog;
+    const gained = `if (!args.test?.context.flags.gain${key}) return;\n`;
+    const [, rending] = s.gain.match(/^rending (\d)$/) ?? [];
+    if (s.gain === "mortal") return [dialog, { trigger: "preApplyDamage", label: "Mortal (1)", script: `${gained}${named.ExaltedMortal}` }];
+    if (rending) return [dialog, { trigger: "preApplyDamage", label: `Rending (${rending})`, script: `${gained}if (args.test.result.shifted.length > 0) args.modifiers.ap.push({ label: this.effect.name, value: ${rending} });` }];
+    const c = parseCondition(s.gain);
+    return [dialog, { trigger: "applyDamage", label: c.name, script: `${gained}if (args.wounds + args.mortal > 0) await args.actor.addCondition("${c.id}"${c.value ? `, {"${SYSTEM}": {value: ${c.value}}}` : ""});` }];
+  }
+  if (s.note) {
+    const tests = [s.when && when(s.when)[1], s.if && condition(s.if)[1]].filter(Boolean);
+    const add = `args.result.text[this.effect.id] = { label: this.effect.name, description: ${JSON.stringify(s.note)} };`;
+    return { trigger: "rollTest", label, script: tests.length ? `if (${tests.map((t) => (tests.length > 1 && t.includes("||") ? `(${t})` : t)).join(" && ")}) ${add}` : add };
+  }
+  if (s.trait) {
+    const [trait, rating] = s.trait;
+    const kind = { melee: " || !args.item.system.isMelee", ranged: " || !args.item.system.isRanged" }[s.when] ?? "";
+    const named = s.weapon ? ` || !/${s.weapon}/i.test(args.item.name)` : "";
+    const data = JSON.stringify(rating === undefined ? { name: trait } : { name: trait, rating: String(rating) });
+    return {
+      trigger: "prepareOwnedItemBaseData", label,
+      script: `if (args.item.type != "weapon"${kind}${named}) return;\nlet traits = args.item.system.traits;\n${s.stack ? `traits.add([${data}]);` : `if (!traits.has("${trait}")) traits.list.push(${data});`}`,
+    };
+  }
+  if (s.crit) {
+    const lines = list(s.crit).map(parseCondition).map((c) => `    await token.actor?.addCondition("${c.id}"${c.value ? `, {"${SYSTEM}": {value: ${c.value}}}` : ""});`);
+    return {
+      trigger: "rollWeaponTest", label,
+      script: `if (!args.result.isWrathCritical${s.when ? ` || !(${when(s.when)[1]})` : ""}) return;\nfor (let token of args.targetTokens) {\n${lines.join("\n")}\n}`,
+    };
+  }
+  return s;
 }
 
 // ---------------------------------------------------------------- Effects
@@ -103,14 +206,25 @@ function transferData(transfer = "document") {
   if (transfer.target) data.type = "target";
   if (transfer.equip) data.equipTransfer = true;
   if (transfer.filter) data.filter = transfer.filter;
+  // "ally: NECRON & CANOPTEK" and "enemy: PSYKER": who it affects. "any" is everyone on that side
+  const side = transfer.ally ?? transfer.enemy;
+  if (side) {
+    const lacks = side === "any" ? [] : side.split("&").map((k) => `!this.actor.hasKeyword(${JSON.stringify(k.trim())})`);
+    data.filter = `return ${[...lacks, `${transfer.ally ? "!" : ""}this.actor.sameSideAs(this.effect.sourceActor)`].join(" || ")};`;
+  }
   return data;
 }
 
-function buildEffect(def, item, key, index) {
+function buildEffect(definition, item, key, index, groups) {
+  // {1} stands for what the first group in the rule's "text" matched
+  const def = groups?.length > 1 ? JSON.parse(JSON.stringify(definition, (k, v) => (k !== "scripts" && typeof v === "string" ? v.replace(/\{(\d)\}/g, (_, n) => groups[n]) : v))) : definition;
   const conditions = list(def.condition ?? def.conditions).map(parseCondition);
   if (conditions.includes(null)) problems.push(`${key}: unknown condition in ${JSON.stringify(def.condition ?? def.conditions)}`);
 
-  const scriptData = list(def.scripts).map((s, i) => {
+  const scripts = list(def.scripts).flatMap((s, i) => longForm(s, definition.name?.replace(/\s*\[.*\]/, "") ?? plain(item.name).replace(/^[^:]*:\s*(?=\S)/, ""), `${key}${index}${i}`));
+  if (def.inflicts) scripts.push({ trigger: "immediate", label: "Mortal Wounds", script: "$MortalFromName" });
+  if (def.until) scripts.push({ trigger: "updateCombat", label: "Ends on the Source's Next Turn", script: "$UntilSourceTurn" });
+  const scriptData = scripts.map((s, i) => {
     const at = `${index}${i}`;
     const options = { hideScript: script(s.hide, key, `${at}h`), activateScript: script(s.activate, key, `${at}a`), submissionScript: script(s.submission, key, `${at}s`) };
     if (s.targeter) options.targeter = true;
@@ -133,7 +247,7 @@ function buildEffect(def, item, key, index) {
 
   const effect = {
     _id: hash(`${item._id}.${key}.${index}`),
-    name: def.name ?? (conditions.length ? conditions.map((c) => c.name).join(" and ") : item.name),
+    name: def.name ?? (def.inflicts ? `Mortal Wounds [${def.inflicts}]` : conditions.length ? conditions.map((c) => c.name).join(" and ") : item.name),
     img: conditions.length ? `${ICONS}/${conditions[0].id}.svg` : item.img,
     type: "base",
     system: { transferData: transfer, scriptData },
@@ -166,6 +280,27 @@ function matches(rule, item, actor, name, text) {
   return !(rule.skip && new RegExp(rule.skip, "i").test(text));
 }
 
+// Using one of these costs the Ruin its text asks for, unless one of its scripts already spends it
+function ruinCost(item, name, text, made) {
+  if (item.type !== "ability" || /^determination/i.test(item.name) || item.system.cost) return;
+  if (made.some((e) => e.system.scriptData.some((s) => s.options.submissionScript))) return;
+  const cost = text.match(/spend(?:s|ing)? (\d) Ruin/i)?.[1];
+  if (cost) item.system.cost = Number(cost);
+}
+
+// "suffer 13 +3ED damage, AP -2, Mortal (1)" on a psychic power becomes its damage
+function printedDamage(item, text) {
+  const printed = text.replace(/[−–]/g, "-").match(/suffers? (?:a hit (?:of|dealing) )?(\d+) ?\+ ?(\d+) ?ED(?: damage)?(?:,? AP ?-?(\d+))?/i);
+  if (item.type !== "psychicPower" || !printed || item.system.damage?.base) return;
+  merge(item.system, { damage: { enabled: true, base: Number(printed[1]), ed: { base: Number(printed[2]) }, ap: { base: -Number(printed[3] ?? 0) } } });
+  const traits = (item.system.traits ??= []);
+  for (const [, name, rating] of text.matchAll(/\b(Mortal|Blast) \((\w+)\)/gi)) {
+    if (!traits.some((t) => t.name === name.toLowerCase())) traits.push({ name: name.toLowerCase(), rating: rating.replace(/^d/i, "1d") });
+  }
+  damagePowers.push(item.name);
+}
+const damagePowers = [];
+
 function automate(item, actor, keyPrefix) {
   if (item.type === "keyword") return 0;
   const kept = (item.effects ?? []).filter((e) => !e.flags?.[MODULE]?.automation);
@@ -177,8 +312,12 @@ function automate(item, actor, keyPrefix) {
     if (!matches(rule, item, actor, name, text)) continue;
     rule.used++;
     if (rule.set) merge(item.system, structuredClone(rule.set));
-    list(rule.effects).forEach((def, index) => made.push(buildEffect(def, item, rule.key, index)));
+    if (rule.mortal) merge(item.system, { damage: { enabled: true, otherDamage: { mortal: rule.mortal, wounds: "0", shock: "0" } } });
+    const groups = rule.text ? text.match(new RegExp(rule.text, "i")) : null;
+    list(rule.effects).forEach((def, index) => made.push(buildEffect(def, item, rule.key, index, groups)));
   }
+  ruinCost(item, name, text, made);
+  printedDamage(item, text);
 
   // Fear and Terror battlecries carry the Test their text asks for
   const fear = item.type === "ability" && text.match(/DN ?(\d+) (Fear|Terror) Test/i);
@@ -220,6 +359,7 @@ await writeFile(
   `// Made by "npm run automate" from src/automation. Edit the scripts there, not here.\nexport default ${JSON.stringify(Object.fromEntries(entries), null, 2)};\n`,
 );
 
+if (damagePowers.length) console.log("powers given damage:", [...new Set(damagePowers)].join(", "));
 console.log(`${effects} effects from ${Object.keys(rules).length} rules and ${entries.length} scripts, ${fearTests} Fear or Terror tests; ${written} sources changed`);
 if (process.argv.includes("--list")) for (const r of Object.values(rules)) console.log(`${String(r.used).padStart(4)}  ${r.key}`);
 if (problems.length) {

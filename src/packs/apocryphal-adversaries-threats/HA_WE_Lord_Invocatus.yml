@@ -566,7 +566,30 @@ items:
       requirements: ""
       description: <p>While allied WORLD EATERS Threats are within 8m of Lord Invocatus, they add +Tier dice when making an Attack.</p>
       display: true
-    effects: []
+    effects:
+      - _id: F9543zmqQyUToIwx
+        name: Lord of Khorne
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "6"
+            filter: return !this.actor.hasKeyword("KHORNE") || !this.actor.hasKeyword("DAEMON") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Lord of Khorne
+              trigger: rollTest
+              script: "[Script.LordOfKhorne000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: LordOfKhorne
+        _key: "!actors.items.effects!eZkENVgZr83JXwtv.5sQVtr51xTn97TIi.F9543zmqQyUToIwx"
     folder: null
     sort: 0
     ownership:

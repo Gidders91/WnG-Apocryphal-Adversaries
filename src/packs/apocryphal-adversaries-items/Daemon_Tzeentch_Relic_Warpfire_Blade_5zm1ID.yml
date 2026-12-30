@@ -11,7 +11,33 @@ system:
   value: 0
   keywords: ""
   effect: ""
-effects: []
+effects:
+  - _id: vtHTyarc91LvANNf
+    name: "Relic: Warpfire Blade"
+    img: modules/wng-core/assets/icons/gear/gear.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Warpfire Blade
+          trigger: dialog
+          script: "[Script.WarpfireBlade00m]"
+          options:
+            hideScript: "[Script.WarpfireBlade00h]"
+            submissionScript: "[Script.WarpfireBlade00s]"
+        - label: Mortal (1)
+          trigger: preApplyDamage
+          script: "[Script.WarpfireBlade01m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: WarpfireBlade
+    _key: "!items.effects!5zm1IDuOqfIqDyxX.vtHTyarc91LvANNf"
 ownership:
   default: 0
 flags: {}

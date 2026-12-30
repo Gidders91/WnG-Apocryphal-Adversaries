@@ -10,7 +10,34 @@ system:
   requirements: ""
   description: <p>This Threat may re-roll any failures on Resolve tests. In addition, each time a ranged attack is made against this Threat, if the attacker is 12m or more away, the Threat’s Defence is increased by +2.</p>
   display: true
-effects: []
+effects:
+  - _id: tMjo8iwTsBtqtge2
+    name: Disciples of Shadows
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Disciples of Shadows
+          trigger: rollTest
+          script: "[Script.DisciplesOfSh00m]"
+          options: {}
+        - label: Attacker is 12m or More Away
+          trigger: dialog
+          script: "[Script.DisciplesOfSh01m]"
+          options:
+            hideScript: "[Script.DisciplesOfSh01h]"
+            activateScript: "[Script.DisciplesOfSh01a]"
+            targeter: true
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: DisciplesOfShadows
+    _key: "!items.effects!bqz1LSPyGpFQ3jJr.tMjo8iwTsBtqtge2"
 ownership:
   default: 0
 flags: {}

@@ -452,7 +452,47 @@ items:
       requirements: ""
       description: <p>Any character Poisoned by a Daemon of NURGLE suffers 1 Mortal Wound at the start of each of their turns.</p>
       display: true
-    effects: []
+    effects:
+      - _id: CskDk7pQofQ99Ad7
+        name: Pestilential
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Poisoned Targets
+              trigger: applyDamage
+              script: "[Script.ApplyPoisonRider]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Pestilential
+        _key: "!actors.items.effects!9KmNn6xNliZv1qCb.742cPfUbYtwgIfvD.CskDk7pQofQ99Ad7"
+      - _id: ahaSaVNWIdqF0xsu
+        name: Pestilential [1]
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: other
+            documentType: Actor
+          scriptData:
+            - label: Pestilential
+              trigger: startTurn
+              script: "[Script.PoisonRider00000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Pestilential
+        _key: "!actors.items.effects!9KmNn6xNliZv1qCb.742cPfUbYtwgIfvD.ahaSaVNWIdqF0xsu"
     folder: null
     sort: 0
     ownership:

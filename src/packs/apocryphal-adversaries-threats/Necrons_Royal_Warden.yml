@@ -367,8 +367,6 @@ items:
       salvo: 2
       traits:
         - name: gauss
-          custom: true
-          display: Gauss
         - name: rapidFire
           rating: 2
       upgrades: []
@@ -436,7 +434,33 @@ items:
       requirements: ""
       description: "<p>Ancient Machines: Necrons cannot suffer Shock. When a Necron rolls Determination, negated Wounds are ignored rather than causing Shock.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: jH1ZKtcZqYtqYCo8
+        name: Ancient Machines
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ancient Machines
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+            - label: Cannot Suffer Shock
+              trigger: takeDamage
+              script: "[Script.NoShock000000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AncientMachines
+        _key: "!actors.items.effects!M5TiXWxHnk21hTaP.zl6tmLzekkrEzxzi.jH1ZKtcZqYtqYCo8"
     folder: null
     sort: 0
     ownership:
@@ -470,7 +494,27 @@ items:
       requirements: ""
       description: "<p>Living Metal: when rolling Determination, if this Threat rolls more Icons than needed to negate the damage, it heals one previously lost Wound for each surplus Icon, up to its maximum Wounds.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: zU37S1H89y3vmJii
+        name: Living Metal
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Surplus Icons Heal
+              trigger: takeDamage
+              script: "[Script.LivingMetal0000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: LivingMetal
+        _key: "!actors.items.effects!M5TiXWxHnk21hTaP.ExWfflhuH4gvJvBF.zU37S1H89y3vmJii"
     folder: null
     sort: 0
     ownership:
@@ -504,7 +548,32 @@ items:
       requirements: ""
       description: <p>[DYNASTY] NECRON Troops and Elites which begin their turn within 12m of this Threat add +1 to their Speed for that turn.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 2PAPHhWfvREFNr3l
+        name: Relentless March
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "12"
+            filter: return !this.actor.hasKeyword("NECRON") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData: []
+          changes:
+            - key: system.combat.speed
+              type: add
+              value: 1
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: RelentlessMarch
+        _key: "!actors.items.effects!M5TiXWxHnk21hTaP.b1mfCVOSh8GwK0Bd.2PAPHhWfvREFNr3l"
     folder: null
     sort: 0
     ownership:
@@ -537,7 +606,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>When this Threat attempts a melee attack, spend 1 Ruin to add +2ED to the attack's damage.</p>
       display: true
@@ -562,7 +631,29 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: gmSYonjjOFyVXtNi
+        name: "Ruin: Disruption Field"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Disruption Field (1 Ruin)
+              trigger: dialog
+              script: "[Script.DisruptionFie00m]"
+              options:
+                hideScript: "[Script.DisruptionFie00h]"
+                submissionScript: "[Script.SpendRuin0000000]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DisruptionField
+        _key: "!actors.items.effects!M5TiXWxHnk21hTaP.nXhPkBH3BCWn4bFv.gmSYonjjOFyVXtNi"
     folder: null
     sort: 0
     ownership:
@@ -578,7 +669,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>When this Threat makes a ranged attack, spend 1 Ruin to add the Mortal (1) trait to the weapon.</p>
       display: true
@@ -603,7 +694,33 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: oqbAYdW7Dlb1J5LB
+        name: "Ruin: Disintegration Capacitors"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Disintegration Capacitors (1 Ruin)
+              trigger: dialog
+              script: ""
+              options:
+                hideScript: "[Script.Disintegratio00h]"
+                submissionScript: "[Script.Disintegratio00s]"
+            - label: Mortal (1)
+              trigger: preApplyDamage
+              script: "[Script.Disintegratio01m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DisintegrationCapacitors
+        _key: "!actors.items.effects!M5TiXWxHnk21hTaP.63rw5RyyjtNs3Nzs.oqbAYdW7Dlb1J5LB"
     folder: null
     sort: 0
     ownership:

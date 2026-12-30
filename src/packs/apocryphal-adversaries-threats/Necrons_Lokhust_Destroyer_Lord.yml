@@ -595,7 +595,33 @@ items:
       requirements: ""
       description: "<p>Ancient Machines: Necrons cannot suffer Shock. When a Necron rolls Determination, negated Wounds are ignored rather than causing Shock.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: PYtkzDFvRgJ1yKvl
+        name: Ancient Machines
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ancient Machines
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+            - label: Cannot Suffer Shock
+              trigger: takeDamage
+              script: "[Script.NoShock000000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AncientMachines
+        _key: "!actors.items.effects!hoFwQlNlc24wji8Z.QijPrnnrl159xTJJ.PYtkzDFvRgJ1yKvl"
     folder: null
     sort: 0
     ownership:
@@ -612,7 +638,27 @@ items:
       requirements: ""
       description: "<p>Living Metal: when rolling Determination, if this Threat rolls more Icons than needed to negate the damage, it heals one previously lost Wound for each surplus Icon, up to its maximum Wounds.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: rTu1mBHgXyYMTWVk
+        name: Living Metal
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Surplus Icons Heal
+              trigger: takeDamage
+              script: "[Script.LivingMetal0000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: LivingMetal
+        _key: "!actors.items.effects!hoFwQlNlc24wji8Z.rCCybF5bDFYebvC3.rTu1mBHgXyYMTWVk"
     folder: null
     sort: 0
     ownership:
@@ -663,7 +709,30 @@ items:
       requirements: ""
       description: <p>[DYNASTY] DESTROYER Necrons within 12m may re-roll all 1s rolled on their ED.</p>
       display: true
-    effects: []
+    effects:
+      - _id: HD2O0bFBSwHhuFxV
+        name: United in Destruction
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "12"
+            filter: return !this.actor.hasKeyword("DESTROYER") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: United in Destruction
+              trigger: rollTest
+              script: "[Script.UnitedInDestr00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: UnitedInDestruction
+        _key: "!actors.items.effects!hoFwQlNlc24wji8Z.Wf9DmRiP66yiWUot.HD2O0bFBSwHhuFxV"
     folder: null
     sort: 0
     ownership:
@@ -680,7 +749,27 @@ items:
       requirements: ""
       description: <p>A DESTROYER may re-roll all rolls of 1 on any attack it makes.</p>
       display: true
-    effects: []
+    effects:
+      - _id: bgFob1OoCrmYCee3
+        name: Hardwired for Destruction
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Hardwired for Destruction
+              trigger: rollTest
+              script: "[Script.HardwiredForD00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: HardwiredForDestruction
+        _key: "!actors.items.effects!hoFwQlNlc24wji8Z.MDlSRFeYPmX4kvlJ.bgFob1OoCrmYCee3"
     folder: null
     sort: 0
     ownership:
@@ -714,7 +803,29 @@ items:
       requirements: ""
       description: <p>Equipped with a Phylactery (roll +Tier additional dice on Determination) or a Resurrection Orb (once per scene, all [DYNASTY] NECRONS within 12m may immediately make a Reanimation Protocols roll).</p>
       display: true
-    effects: []
+    effects:
+      - _id: Fh5LwbI9yyNk0rw8
+        name: Phylactery
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Phylactery
+              trigger: dialog
+              script: "[Script.RoyalArmourie00m]"
+              options:
+                hideScript: "[Script.RoyalArmourie00h]"
+                activateScript: "[Script.RoyalArmourie00a]"
+        disabled: true
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: RoyalArmouries
+        _key: "!actors.items.effects!hoFwQlNlc24wji8Z.F4ylRfC3R9rxCGx3.Fh5LwbI9yyNk0rw8"
     folder: null
     sort: 0
     ownership:
@@ -791,7 +902,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>Resurrection Protocols. Spend 1 Ruin to roll 6d6 when this Threat dies; it heals 1 Wound for each Icon rolled. Once per scene.</p>
       display: true
@@ -816,7 +927,28 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: QEHIViE22tJzfnl0
+        name: Reanimation [6d6]
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            selfOnly: true
+          scriptData:
+            - label: Reanimate
+              trigger: immediate
+              script: "[Script.Reanimate0000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Reanimation
+        _key: "!actors.items.effects!hoFwQlNlc24wji8Z.FbQl3GZL2wXepcVP.QEHIViE22tJzfnl0"
     folder: null
     sort: 0
     ownership:

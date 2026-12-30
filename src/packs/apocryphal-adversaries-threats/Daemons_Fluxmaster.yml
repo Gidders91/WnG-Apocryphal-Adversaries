@@ -536,7 +536,29 @@ items:
       requirements: ""
       description: <p>This Threat uses Psychic Mastery instead of Ballistic Skill when making ranged attacks.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 4Gek3yZ4WJHJfAt6
+        name: Flames of Tzeentch
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Use Psychic Mastery
+              trigger: dialog
+              script: "[Script.FlamesOfTzeen00m]"
+              options:
+                hideScript: "[Script.FlamesOfTzeen00h]"
+                activateScript: "[Script.FlamesOfTzeen00a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: FlamesOfTzeentch
+        _key: "!actors.items.effects!pD3N1g8OIB6aic0L.ZpwOiuwc4A64m41g.4Gek3yZ4WJHJfAt6"
     folder: null
     sort: 0
     ownership:
@@ -587,7 +609,27 @@ items:
       requirements: ""
       description: <p>While friendly TZEENTCH DAEMON Troops are within 6m, this Threat may re-roll any ED which roll a 1.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 1S09Q1BewIjYZvNb
+        name: Herald of Tzeentch
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Herald of Tzeentch
+              trigger: rollTest
+              script: "[Script.HeraldReroll000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: HeraldReroll
+        _key: "!actors.items.effects!pD3N1g8OIB6aic0L.4Zvr0kY1kACpov8w.1S09Q1BewIjYZvNb"
     folder: null
     sort: 0
     ownership:
@@ -688,7 +730,31 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: teV8IAaVYtBVGZJR
+        name: Fluxmaster
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+          scriptData:
+            - label: Minimum Damage
+              trigger: applyDamage
+              script: "[Script.FluxmasterOrd00m]"
+              options: {}
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: FluxmasterOrders
+        _key: "!actors.items.effects!pD3N1g8OIB6aic0L.5uWAXesFvQjvZ9Ds.teV8IAaVYtBVGZJR"
     folder: null
     sort: 0
     ownership:
@@ -704,7 +770,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>The Fluxmaster may spend 1 Ruin as a Simple Action to summon 1d3 Pink Horrors. See page 7.</p>
       display: true
@@ -786,7 +852,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>Spend 1 Ruin to use any Pandaemoniac Discipline psychic power, Smite, or Deny the Witch as a Ruin Action.</p>
       display: true

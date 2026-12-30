@@ -362,7 +362,27 @@ items:
       requirements: ""
       description: "<p>Bending Reality: A C’Tan Shard adds 1 to Ruin at the start of each of its turns.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: OJfRf2aVFxnPW9yY
+        name: Bending Reality
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Gain Ruin
+              trigger: startTurn
+              script: "[Script.GainRuin00000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: BendingReality
+        _key: "!actors.items.effects!TGPqTPvZFAs60Dav.2RcY81gUi8CUwKBm.OJfRf2aVFxnPW9yY"
     folder: null
     sort: 0
     ownership:
@@ -379,7 +399,27 @@ items:
       requirements: ""
       description: "<p>Caged God: This Threat's Resilience can never be reduced by an attack's AP.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: QwUDZJ5g46QF6t17
+        name: Caged God
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ignore AP
+              trigger: preTakeDamage
+              script: "[Script.CagedGod0000000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: CagedGod
+        _key: "!actors.items.effects!TGPqTPvZFAs60Dav.ijkr3HQFqByYSAhA.QwUDZJ5g46QF6t17"
     folder: null
     sort: 0
     ownership:
@@ -450,7 +490,27 @@ items:
       requirements: ""
       description: "<p>Living Metal: when rolling Determination, if this Threat rolls more Icons than needed to negate the damage, it heals one previously lost Wound for each surplus Icon, up to its maximum Wounds.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: NF1XD8W9NCBs5Lay
+        name: Living Metal
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Surplus Icons Heal
+              trigger: takeDamage
+              script: "[Script.LivingMetal0000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: LivingMetal
+        _key: "!actors.items.effects!TGPqTPvZFAs60Dav.E9qP87wHzzdAKrU8.NF1XD8W9NCBs5Lay"
     folder: null
     sort: 0
     ownership:
@@ -483,7 +543,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: "<p>Anyone able to see the C’Tan Shard must pass a DN5 Terror test. The C’Tan Shard then conjures illusions: select three NECRON Threats or Mobs on the battlefield; the first time a selected Threat or Mob is attacked, the C’Tan Shard may spend 1 Ruin to reveal that it was an illusion — that Threat or Mob is removed from the battle and reappears somewhere else.</p>"
       display: true
@@ -675,7 +735,30 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: s7IwLoVO9uiBZKHq
+        name: Mortal Wounds [1d3+3]
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: area
+            documentType: Actor
+            area:
+              radius: "6"
+              duration: instantaneous
+          scriptData:
+            - label: Mortal Wounds
+              trigger: immediate
+              script: "[Script.MortalFromName00]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Explodes
+        _key: "!actors.items.effects!TGPqTPvZFAs60Dav.TLPDxTzr3NNCsRTy.s7IwLoVO9uiBZKHq"
     folder: null
     sort: 0
     ownership:
@@ -691,7 +774,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: "<p>The C’Tan Shard of the Deceiver floods its victims’ minds with vast and terrible cosmic truths, driving them irrevocably insane. As an Action, spend 1 Ruin: make a Deception Interaction Attack against a single enemy. That enemy suffers 1 Mortal Wound, +1 for each Exalted Icon shifted on the attack.</p>"
       display: true
@@ -732,7 +815,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: "<p><p><strong>Cosmic Power.</strong> Each C’Tan Shard knows its own unique power (above) <em>and</em> one additional power, chosen or randomly selected from the six below. As an Action, spend 1 Ruin to use a power.</p><p><strong>1: Antimatter Meteor</strong> &mdash; affects the closest enemies within a Blast (20) within 24m. Each enemy in the blast suffers d3+Tier Mortal Wounds.</p><p><strong>2: Cosmic Fire</strong> &mdash; all enemies within 9m suffer 1d3+3 Mortal Wounds and are <em>burning</em>.</p><p><strong>3: Seismic Assault</strong> &mdash; Blast (10) within 18m. All within suffer 1d3+2 Mortal Wounds and are knocked prone and restrained until the end of their next turn.</p><p><strong>4: Sky of Falling Stars</strong> &mdash; place three Blast (6) within 18m. Each enemy within one of the blasts suffers 1d3+2 Mortal Wounds and is blinded until the end of their next turn.</p><p><strong>5: Time’s Arrow</strong> &mdash; select a single enemy within 18m and roll 1d6, adding twice the Tier. If the total exceeds the target’s maximum Wounds, the target ceases to exist (a PC may spend 1 Wrath to instead suffer 1d3+5 Mortal Wounds).</p><p><strong>6: Transdimensional Thunderbolt</strong> &mdash; a single enemy within 24m suffers 1d3+5 Mortal Wounds. Then roll 1d6 for every other target within 5m of it; on a 4+ they suffer 1 Mortal Wound.</p></p>"
       display: true

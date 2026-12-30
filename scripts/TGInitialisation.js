@@ -1078,3 +1078,44 @@ if (args.testData.salvo == "barrage") args.result.blast += Number(this.item.syst
         }
     }
 })
+
+Hooks.on("setup", () => {
+
+    game.wng.config.weaponTraits = foundry.utils.mergeObject(game.wng.config.weaponTraits, {
+        "gauss": "Gauss",
+    })
+
+    game.wng.config.traitDescriptions = foundry.utils.mergeObject(game.wng.config.traitDescriptions, {
+        "gauss": "<p>For each Exalted Icon rolled on an ED with a Gauss weapon, roll one additional ED. These additional ED may not themselves generate additional ED.</p>",
+    })
+
+    game.wng.config.traitEffects.gauss = {
+        name: "Gauss",
+        type: "base",
+        system: {
+            transferData: {
+                documentType: "Item",
+            },
+            scriptData: [
+                {
+                    // Runs after the ED are rolled and before they are added up
+                    script: `
+let dice = args.roll.damageData.dice;
+let exalted = dice.filter(d => d.result == 6).length;
+if (!exalted) return;
+let roll = await new Roll(exalted + "dp").roll();
+await roll.toMessage(this.script.getChatData({flavor: this.effect.name}));
+for (let die of roll.dice[0].results)
+{
+    dice.push({...die, index: dice.length});
+}`,
+                    label: "Extra ED",
+                    trigger: "computeDamage",
+                }
+            ]
+        }
+    }
+    game.wng.config.traitHasRating = foundry.utils.mergeObject(game.wng.config.traitHasRating, {
+        "gauss": false
+    })
+})

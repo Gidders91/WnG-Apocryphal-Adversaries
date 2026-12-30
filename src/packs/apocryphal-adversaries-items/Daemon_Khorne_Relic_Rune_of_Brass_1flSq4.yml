@@ -11,7 +11,30 @@ system:
   value: 0
   keywords: ""
   effect: ""
-effects: []
+effects:
+  - _id: 9dVJejjD2jsm5LXJ
+    name: "Relic: Rune of Brass"
+    img: modules/wng-core/assets/icons/gear/gear.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "12"
+        filter: return !this.actor.hasKeyword("PSYKER");
+      scriptData:
+        - label: Complications on 1 and 6
+          trigger: rollTest
+          script: "[Script.ComplicationOnSi]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: RuneOfBrass
+    _key: "!items.effects!1flSq4Z5O87lJZl7.9dVJejjD2jsm5LXJ"
 ownership:
   default: 0
 flags: {}

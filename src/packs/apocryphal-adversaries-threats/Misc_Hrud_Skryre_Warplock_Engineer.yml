@@ -474,7 +474,7 @@ items:
             type: document
             documentType: Actor
           scriptData:
-            - label: Stealth Reminder
+            - label: Gloomshroud
               trigger: rollTest
               script: "[Script.Gloomshroud0000m]"
               options: {}
@@ -518,7 +518,33 @@ items:
       requirements: ""
       description: <p>When the Warplock-Engineer makes an attack or attempts to activate a Psychic Power, they may add extra Wrath Dice equal to the game’s Tier.</p>
       display: true
-    effects: []
+    effects:
+      - _id: auOEvyFiJodZ1Cgx
+        name: Overcharge
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Overcharge
+              trigger: dialog
+              script: "[Script.Overcharge00000m]"
+              options:
+                hideScript: "[Script.Overcharge00000h]"
+            - label: Overcharge
+              trigger: dialog
+              script: "[Script.Overcharge00001m]"
+              options:
+                hideScript: "[Script.Overcharge00001h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Overcharge
+        _key: "!actors.items.effects!04cQGD9KPrgAsrWc.zsdF7pO4ywoAlNeQ.auOEvyFiJodZ1Cgx"
     folder: null
     sort: 0
     ownership:
@@ -575,7 +601,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>Spend 1 Ruin to activate the Smite psychic power as a Ruin Action.</p>
       display: true

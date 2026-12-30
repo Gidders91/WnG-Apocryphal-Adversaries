@@ -159,8 +159,7 @@ items:
       traits:
         - name: blast
           rating: "10"
-        - &ref_0
-          name: mounted
+        - name: mounted
           custom: true
           display: Mounted (Gargantuan)
         - name: reliable
@@ -210,11 +209,11 @@ items:
       salvo: 6
       traits:
         - name: gauss
-          custom: true
-          display: Gauss
         - name: rapidFire
           rating: 3
-        - *ref_0
+        - name: mounted
+          custom: true
+          display: Mounted (Gargantuan)
       upgrades: []
     effects: []
     folder: null
@@ -282,7 +281,27 @@ items:
       value: 0
       keywords: ""
       effect: ""
-    effects: []
+    effects:
+      - _id: BPqGrClnqBn0jA7n
+        name: Living Metal
+        img: modules/wng-core/assets/icons/gear/gear.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Regain 1 Wound
+              trigger: startTurn
+              script: "[Script.LivingMetalVe00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: LivingMetalVehicle
+        _key: "!actors.items.effects!9OJaaZWIai9ekm19.xkUkjZSC0fKpnlLZ.BPqGrClnqBn0jA7n"
     folder: null
     sort: 0
     ownership:

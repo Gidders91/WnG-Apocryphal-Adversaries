@@ -576,7 +576,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: "<p>When the Juggernaut makes a Charge action, it may spend 1 Ruin: its Bladed Horn gains the Mortal (1) quality, and the rider (if any) may make an attack as well.</p>"
       display: true
@@ -601,7 +601,33 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: LTeFsAu1sc8vUKhY
+        name: "Ruin: Brass Stampede"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Brass Stampede (1 Ruin)
+              trigger: dialog
+              script: ""
+              options:
+                hideScript: "[Script.BrassStampede00h]"
+                submissionScript: "[Script.BrassStampede00s]"
+            - label: Mortal (1)
+              trigger: preApplyDamage
+              script: "[Script.BrassStampede01m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: BrassStampede
+        _key: "!actors.items.effects!0fLMOTpAHxxx81WG.LShSfRl36jmxEocq.LTeFsAu1sc8vUKhY"
     folder: null
     sort: 0
     ownership:

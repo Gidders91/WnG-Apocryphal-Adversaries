@@ -630,7 +630,43 @@ items:
       requirements: ""
       description: "<p>When the Threat makes a shooting attack, they may choose one (each only once): Hellfire (add Fleshbane and Mortal (d3)); Turbo-Penetrator (add Brutal and Rending (4)); Shield-Breaker (add Careful and Warp Weapon).</p>"
       display: true
-    effects: []
+    effects:
+      - _id: 843zCfSkj3u4Py4t
+        name: Special Ammunition
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Hellfire (Fleshbane and Mortal (1d3))
+              trigger: dialog
+              script: "[Script.SpecialAmmuni00m]"
+              options:
+                hideScript: "[Script.NotRanged0000000]"
+                submissionScript: "[Script.SpecialAmmuni00s]"
+            - label: Hellfire
+              trigger: preApplyDamage
+              script: "[Script.SpecialAmmuni01m]"
+              options: {}
+            - label: Turbo-Penetrator (Brutal and Rending (4))
+              trigger: dialog
+              script: "[Script.BrutalAttack0000]"
+              options:
+                hideScript: "[Script.NotRanged0000000]"
+                submissionScript: "[Script.SpecialAmmuni02s]"
+            - label: Turbo-Penetrator
+              trigger: preApplyDamage
+              script: "[Script.SpecialAmmuni03m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SpecialAmmunition
+        _key: "!actors.items.effects!4cVox7O86alom55N.Hw7HXrtmPu0xfZAU.843zCfSkj3u4Py4t"
     folder: null
     sort: 0
     ownership:
@@ -685,7 +721,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>Spend 1 Ruin to make a Pistol or Grenade attack, then a normal move as a Ruin Action.</p>
       display: true

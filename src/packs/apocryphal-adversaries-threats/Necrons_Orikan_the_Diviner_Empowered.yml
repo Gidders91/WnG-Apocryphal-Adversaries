@@ -397,7 +397,33 @@ items:
       requirements: ""
       description: "<p>Ancient Machines: Necrons cannot suffer Shock. When a Necron rolls Determination, negated Wounds are ignored rather than causing Shock.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: G7LtDEd22eep4MGk
+        name: Ancient Machines
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ancient Machines
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+            - label: Cannot Suffer Shock
+              trigger: takeDamage
+              script: "[Script.NoShock000000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AncientMachines
+        _key: "!actors.items.effects!jfaRffbSPen5GhoC.jvoExrmrXPoPqf85.G7LtDEd22eep4MGk"
     folder: null
     sort: 0
     ownership:
@@ -414,7 +440,27 @@ items:
       requirements: ""
       description: "<p>Living Metal: when rolling Determination, if this Threat rolls more Icons than needed to negate the damage, it heals one previously lost Wound for each surplus Icon, up to its maximum Wounds.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: vF39iite7octOXTz
+        name: Living Metal
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Surplus Icons Heal
+              trigger: takeDamage
+              script: "[Script.LivingMetal0000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: LivingMetal
+        _key: "!actors.items.effects!jfaRffbSPen5GhoC.xb3WLmfcYgsShSCx.vF39iite7octOXTz"
     folder: null
     sort: 0
     ownership:
@@ -448,7 +494,27 @@ items:
       requirements: ""
       description: <p>The Chronomancer increases its Defence by 2 (included), its Speed by 3 (included), and may roll Determination against Mortal Wounds.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 2zbBz9CNmdSiXuaX
+        name: Timesplinter Mantle
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDeterminat]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TimesplinterMantle
+        _key: "!actors.items.effects!jfaRffbSPen5GhoC.2cN1Zc2MLSt4f3uw.2zbBz9CNmdSiXuaX"
     folder: null
     sort: 0
     ownership:
@@ -465,7 +531,53 @@ items:
       requirements: ""
       description: <p>Psychic powers which target this Adversary increase in Difficulty by +Tier. In addition, all NECRONS within 12m may re-roll their dice on Resolve tests.</p>
       display: true
-    effects: []
+    effects:
+      - _id: pJzzAnWQ5uHRpKYO
+        name: Immortal Pride
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Targeted by a Psychic Power
+              trigger: dialog
+              script: "[Script.ImmortalPride00m]"
+              options:
+                hideScript: "[Script.ImmortalPride00h]"
+                activateScript: "[Script.ImmortalPride00a]"
+                targeter: true
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ImmortalPride
+        _key: "!actors.items.effects!jfaRffbSPen5GhoC.FD1ZHzDHEugjJvPb.pJzzAnWQ5uHRpKYO"
+      - _id: NNMIZfaS1ONptlNG
+        name: Immortal Pride (Aura)
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "12"
+            filter: return !this.actor.hasKeyword("NECRON") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Immortal Pride (Aura)
+              trigger: rollTest
+              script: "[Script.ImmortalPride10m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ImmortalPride
+        _key: "!actors.items.effects!jfaRffbSPen5GhoC.FD1ZHzDHEugjJvPb.NNMIZfaS1ONptlNG"
     folder: null
     sort: 0
     ownership:
@@ -482,7 +594,39 @@ items:
       requirements: ""
       description: <p>At the start of the Threat’s turn, select one NECRON Mob, or a number of NECRON Troops or Elites equal to the Threat’s Intellect. The selected NECRONS add +1 to their Defence and +2 to their Speed.</p>
       display: true
-    effects: []
+    effects:
+      - _id: OickTIVcderLEk1h
+        name: Master Chronomancer
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("NECRON") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+          changes:
+            - key: system.combat.defence.bonus
+              type: add
+              value: 1
+              phase: initial
+              priority: null
+            - key: system.combat.speed
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Chronometron
+        _key: "!actors.items.effects!jfaRffbSPen5GhoC.2pX8xzuwWih8Rywd.OickTIVcderLEk1h"
     folder: null
     sort: 0
     ownership:
@@ -576,7 +720,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: "<p>Resurrection Protocols: Spend 1 Ruin to roll 4d6 when this Threat dies; it heals 1 Wound for each Icon rolled. Once per scene.</p>"
       display: true
@@ -601,7 +745,28 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 0VQsGHwitBAHS5Tq
+        name: Reanimation [4d6]
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            selfOnly: true
+          scriptData:
+            - label: Reanimate
+              trigger: immediate
+              script: "[Script.Reanimate0000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Reanimation
+        _key: "!actors.items.effects!jfaRffbSPen5GhoC.G4z2YB6h1GhJKEAT.0VQsGHwitBAHS5Tq"
     folder: null
     sort: 0
     ownership:

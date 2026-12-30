@@ -538,7 +538,33 @@ items:
       requirements: ""
       description: "<p>Ancient Machines: Necrons cannot suffer Shock. When a Necron rolls Determination, negated Wounds are ignored rather than causing Shock.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: SatT3EH11Q87lZBE
+        name: Ancient Machines
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ancient Machines
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+            - label: Cannot Suffer Shock
+              trigger: takeDamage
+              script: "[Script.NoShock000000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AncientMachines
+        _key: "!actors.items.effects!llTeNsiZ4XgcosoJ.kblHsvYVA31vnPSc.SatT3EH11Q87lZBE"
     folder: null
     sort: 0
     ownership:
@@ -555,7 +581,27 @@ items:
       requirements: ""
       description: "<p>Living Metal: when rolling Determination, if this Threat rolls more Icons than needed to negate the damage, it heals one previously lost Wound for each surplus Icon, up to its maximum Wounds.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: N2eyzBydm4Hh6LUP
+        name: Living Metal
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Surplus Icons Heal
+              trigger: takeDamage
+              script: "[Script.LivingMetal0000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: LivingMetal
+        _key: "!actors.items.effects!llTeNsiZ4XgcosoJ.DpMBM0j9wH9aKrr7.N2eyzBydm4Hh6LUP"
     folder: null
     sort: 0
     ownership:
@@ -572,7 +618,28 @@ items:
       requirements: ""
       description: <p>While this Threat is within 6m of a friendly Necron with the CRYPTEK keyword, it adds +Tier bonus dice to all attacks.</p>
       display: true
-    effects: []
+    effects:
+      - _id: rFVjzQgaTAA3K5ok
+        name: Systematic Vigour
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Cryptek within 6m
+              trigger: dialog
+              script: "[Script.SystematicVig00m]"
+              options:
+                hideScript: "[Script.SystematicVig00h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SystematicVigour
+        _key: "!actors.items.effects!llTeNsiZ4XgcosoJ.9loLQjDUiIhy056E.rFVjzQgaTAA3K5ok"
     folder: null
     sort: 0
     ownership:
@@ -589,7 +656,27 @@ items:
       requirements: ""
       description: <p>This Threat may move freely through all obstacles and terrain. In addition, it increases its Defence by +2 (included) and may roll Determination against Mortal Wounds.</p>
       display: true
-    effects: []
+    effects:
+      - _id: oLyHHNSViUknorRc
+        name: Wraith Form
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDeterminat]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TimesplinterMantle
+        _key: "!actors.items.effects!llTeNsiZ4XgcosoJ.KWnoiv2a1LCndykm.oLyHHNSViUknorRc"
     folder: null
     sort: 0
     ownership:
@@ -691,7 +778,28 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: madvJO3Y8dBJCT7x
+        name: Reanimation [3d6]
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            selfOnly: true
+          scriptData:
+            - label: Reanimate
+              trigger: immediate
+              script: "[Script.Reanimate0000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ReanimationOnDeath
+        _key: "!actors.items.effects!llTeNsiZ4XgcosoJ.boLSbChq8RMpawkF.madvJO3Y8dBJCT7x"
     folder: null
     sort: 0
     ownership:

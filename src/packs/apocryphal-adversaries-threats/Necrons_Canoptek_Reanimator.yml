@@ -457,7 +457,33 @@ items:
       requirements: ""
       description: "<p>Ancient Machines: Necrons cannot suffer Shock. When a Necron rolls Determination, negated Wounds are ignored rather than causing Shock.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: GvqtgJ4mdwaxU6TL
+        name: Ancient Machines
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ancient Machines
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+            - label: Cannot Suffer Shock
+              trigger: takeDamage
+              script: "[Script.NoShock000000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AncientMachines
+        _key: "!actors.items.effects!IvCL1HWkbvy6JtBb.eNwLloZmv2kNkLvV.GvqtgJ4mdwaxU6TL"
     folder: null
     sort: 0
     ownership:
@@ -474,7 +500,27 @@ items:
       requirements: ""
       description: "<p>Living Metal: when rolling Determination, if this Threat rolls more Icons than needed to negate the damage, it heals one previously lost Wound for each surplus Icon, up to its maximum Wounds.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: PcnqM9adZbOGGyAR
+        name: Living Metal
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Surplus Icons Heal
+              trigger: takeDamage
+              script: "[Script.LivingMetal0000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: LivingMetal
+        _key: "!actors.items.effects!IvCL1HWkbvy6JtBb.UJMU6QDaiFuaC2S5.PcnqM9adZbOGGyAR"
     folder: null
     sort: 0
     ownership:
@@ -528,7 +574,29 @@ items:
       requirements: ""
       description: <p>This Threat reduces the Multi-Attack penalty of ranged attacks by 2DN, as though it had the Dual Wield Talent.</p>
       display: true
-    effects: []
+    effects:
+      - _id: lFfG5VB9vJgdqJP2
+        name: Twin Atomiser Beams
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Twin Atomiser Beams
+              trigger: dialog
+              script: "[Script.TwinAtomiserB00m]"
+              options:
+                hideScript: "[Script.TwinAtomiserB00h]"
+                activateScript: "[Script.TwinAtomiserB00a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TwinAtomiserBeams
+        _key: "!actors.items.effects!IvCL1HWkbvy6JtBb.1rIDXhxCje2NjizP.lFfG5VB9vJgdqJP2"
     folder: null
     sort: 0
     ownership:
@@ -628,7 +696,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>When a [DYNASTY] NECRON Troop or Elite within 12m is targeted by an attack, this Threat may spend 1 Ruin and affect a [DYNASTY] NECRON Mob (or up to 6 Troops/Elites) with the Reanimation Beam action.</p>
       display: true
@@ -735,7 +803,30 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: VW3tzLt6i6tvPH3c
+        name: Mortal Wounds [1d3]
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: area
+            documentType: Actor
+            area:
+              radius: "6"
+              duration: instantaneous
+          scriptData:
+            - label: Mortal Wounds
+              trigger: immediate
+              script: "[Script.MortalFromName00]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Explodes
+        _key: "!actors.items.effects!IvCL1HWkbvy6JtBb.xrByfpTEfY1YeJh2.VW3tzLt6i6tvPH3c"
     folder: null
     sort: 0
     ownership:

@@ -491,7 +491,27 @@ items:
       requirements: ""
       description: <p>This Threat may re-roll any dice which roll Failures on attacks and ED against targets of the AELDARI or DRUKHARI species.</p>
       display: true
-    effects: []
+    effects:
+      - _id: FZTVjdnzB78kXG9g
+        name: She Who Thirsts
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: She Who Thirsts
+              trigger: rollTest
+              script: "[Script.SheWhoThirsts00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SheWhoThirsts
+        _key: "!actors.items.effects!A3xslqpBP3VYjmvR.HCP8syCX4AVNkKLp.FZTVjdnzB78kXG9g"
     folder: null
     sort: 0
     ownership:
@@ -542,7 +562,27 @@ items:
       requirements: ""
       description: <p>While friendly SLAANESH DAEMON Troops are within 6m, this Threat may re-roll any ED which roll a 1.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 0b4H63qxEyZArIpx
+        name: Herald of Slaanesh
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Herald of Slaanesh
+              trigger: rollTest
+              script: "[Script.HeraldReroll000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: HeraldReroll
+        _key: "!actors.items.effects!A3xslqpBP3VYjmvR.ymYBV40gkfAaudNm.0b4H63qxEyZArIpx"
     folder: null
     sort: 0
     ownership:
@@ -683,7 +723,29 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: Yvt5JMo6cfN6h0oV
+        name: Dance of Death
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Dance of Death
+              trigger: dialog
+              script: "[Script.DanceOfDeath400m]"
+              options:
+                hideScript: "[Script.DanceOfDeath400h]"
+                activateScript: "[Script.DanceOfDeath400a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DanceOfDeath4
+        _key: "!actors.items.effects!A3xslqpBP3VYjmvR.SSpriQw4SNFHgcXf.Yvt5JMo6cfN6h0oV"
     folder: null
     sort: 0
     ownership:
@@ -766,7 +828,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>The Tormentbringer may spend 1 Ruin as a Simple Action to summon 1d3 Daemonettes. See page 7.</p>
       display: true
@@ -848,7 +910,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>Spend 1 Ruin to use any Soulstain Discipline psychic power, Smite, or Deny the Witch as a Ruin Action.</p>
       display: true

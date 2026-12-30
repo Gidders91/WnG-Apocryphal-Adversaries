@@ -544,9 +544,31 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
-    effects: []
+        dn: 3
+        type: skill
+        self: true
+        specification: tech
+    effects:
+      - _id: V4IZfrr0swJYtJ2M
+        name: Vox-Link
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Item
+          scriptData:
+            - label: Gain Ruin on a Success
+              trigger: rollTest
+              script: "[Script.GainRuinTest000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: GainRuinTest
+        _key: "!actors.items.effects!US7Zl1jfNBJtVupP.L62LEUse8d5nDfl7.V4IZfrr0swJYtJ2M"
     folder: null
     sort: 0
     ownership:
@@ -562,7 +584,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: "<p>You may spend 1 Ruin when this Threat is slain to call in an artillery strike aimed at the Vox-Caster — a ranged attack at Ballistic Skill 6: Artillery 12 +4ED / AP -1 / Blast (3d3+1) / Inflict (Pinning).</p>"
       display: true

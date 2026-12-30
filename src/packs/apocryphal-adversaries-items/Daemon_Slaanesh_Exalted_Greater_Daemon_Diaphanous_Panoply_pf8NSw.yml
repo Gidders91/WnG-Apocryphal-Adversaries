@@ -10,7 +10,30 @@ system:
   requirements: ""
   description: <p>Each time a ranged attack is made against this Exalted Daemon, the number of ED rolled for that attack’s damage is halved (rounding up).</p>
   display: true
-effects: []
+effects:
+  - _id: u7r4Z90EzUuYHwTC
+    name: "Exalted Greater Daemon: Diaphanous Panoply"
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Diaphanous Panoply
+          trigger: dialog
+          script: "[Script.DiaphanousPan00m]"
+          options:
+            hideScript: "[Script.NotRanged0000000]"
+            activateScript: "[Script.IsRanged00000000]"
+            targeter: true
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: DiaphanousPanoply
+    _key: "!items.effects!pf8NSwpy5Bu5FBeC.u7r4Z90EzUuYHwTC"
 ownership:
   default: 0
 flags: {}

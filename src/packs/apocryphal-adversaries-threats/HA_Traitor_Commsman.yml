@@ -484,9 +484,31 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
-    effects: []
+        dn: 3
+        type: skill
+        self: true
+        specification: tech
+    effects:
+      - _id: SynIgs9G4f1Th0lw
+        name: Corrupted Vox
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Item
+          scriptData:
+            - label: Gain Ruin on a Success
+              trigger: rollTest
+              script: "[Script.GainRuinTest000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: GainRuinTest
+        _key: "!actors.items.effects!oqDiSwIkYFItt8SV.6oXfuTUmkdhmXxsr.SynIgs9G4f1Th0lw"
     folder: null
     sort: 0
     ownership:
@@ -502,7 +524,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: "<p>As a Ruin Action, spend 1 Ruin to call for reinforcements: a number of MILITARUM TRAITORIS Elites equal to the game’s Tier, or a MILITARUM TRAITORIS mob of 3× Tier Troops.</p>"
       display: true

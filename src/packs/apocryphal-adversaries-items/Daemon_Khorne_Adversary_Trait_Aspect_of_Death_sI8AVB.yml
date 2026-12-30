@@ -10,7 +10,30 @@ system:
   requirements: ""
   description: <p>While an enemy is within 6m of this Adversary, they suffer 1d3+Tier Shock when they fail a Resolve test.</p>
   display: true
-effects: []
+effects:
+  - _id: wEcVMMda0EKDeeYS
+    name: "Adversary Trait: Aspect of Death"
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "6"
+        filter: return this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Failed Resolve Test
+          trigger: rollTest
+          script: "[Script.AspectOfDeath00m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: AspectOfDeath
+    _key: "!items.effects!sI8AVBM4NDzaaMWC.wEcVMMda0EKDeeYS"
 ownership:
   default: 0
 flags: {}

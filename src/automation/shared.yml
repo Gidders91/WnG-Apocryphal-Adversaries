@@ -67,13 +67,41 @@ scripts:
   BrutalAttack: args.fields.damageDice.values.threes += 1; args.fields.damageDice.values.fives += 1;
   StealthPool: args.fields.pool = args.actor.system.skills.stealth.total;
   AfterFirstRound: return game.combat?.round >= 2;
-  RerollOnes: |
-    let ones = args.result.dice.filter(d => d.result == 1).length;
-    if (ones) this.script.notification(`You may re-roll ${ones} dice that rolled 1.`);
 
-  MeleeRerollOnes: |
-    let ones = args.result.dice.filter(d => d.result == 1).length;
-    if (args.weapon?.isMelee && ones) this.script.notification(`You may re-roll ${ones} dice that rolled 1.`);
+  # ---- Healing and Wounds
+  HealTwiceTier: |
+    let healed = Math.min(2 * game.settings.get("wrath-and-glory", "tier"), this.actor.system.combat.wounds.value);
+    if (healed) this.actor.applyHealing({ wounds: healed }, { messageData: this.script.getChatData() });
+  NoDetermination: args.allowDetermination = false;
+  NoShock: args.shock = 0;
+  Reanimate: |
+    // Roll the dice in this effect's name. Each Icon is 1 Wound left (an Exalted Icon is 2)
+    let roll = await new Roll(`${parseInt(this.effect.specifier)}dp`).roll();
+    let icons = roll.dice[0].results.reduce((total, die) => total + die.value, 0);
+    await roll.toMessage(this.script.getChatData({ flavor: this.effect.name }));
+    if (icons) {
+        for (let condition of ["dead", "dying"]) if (this.actor.hasCondition(condition)) await this.actor.removeCondition(condition);
+        await this.actor.update({ "system.combat.wounds.value": Math.max(0, this.actor.system.combat.wounds.max - icons) });
+    }
+    return false;
+  MortalFromName: |
+    // The Mortal Wounds are in this effect's name, e.g. Mortal Wounds [1d3 + Tier]
+    let roll = await new Roll(this.effect.specifier.replace("Tier", game.settings.get("wrath-and-glory", "tier"))).evaluate();
+    await this.actor.applyDamage(0, { mortal: roll.total });
+    this.script.message(`<strong>${this.actor.name}</strong> suffers ${roll.total} Mortal Wounds`);
+    return false;
+  ApplyPoisonRider: |
+    // When the attack's Inflict (Poisoned) takes hold, so does the other effect on this item
+    let poisons = args.test?.item?.system.traits?.list.some(t => t.name == "inflict" && /poisoned/i.test(t.rating));
+    if (!poisons || args.wounds + args.mortal <= 0) return;
+    let rider = this.item.effects.find(e => e.system.transferData.type == "other");
+    if (!args.actor.effects.find(e => e.name == rider.name)) await args.actor.applyEffect({ effects: [rider] });
+  PoisonRider: |
+    // Lasts as long as the poison. The Mortal Wounds are the number or dice in this effect's name
+    if (!this.actor.hasCondition("poisoned")) return this.effect.delete();
+    let roll = await new Roll(this.effect.specifier).evaluate();
+    let report = await this.actor.applyDamage(0, { mortal: roll.total });
+    this.script.message(`Received ${report.wounds} Mortal Wounds`);
 
   # ---- Auras that lend the leader's Resolve or Conviction
   UseLeaderResolve: args.fields.pool = Math.max(args.fields.pool, this.effect.sourceActor.system.combat.resolve.total);
@@ -93,6 +121,13 @@ scripts:
   MeleeExaltedMortal: |
     let exalted = args.damageRoll?.result.dice.filter(d => d.result == 6).length || 0;
     if (args.test?.weapon?.isMelee && exalted) args.modifiers.mortal.push({ label: this.effect.name, value: exalted });
+
+  # ---- Psychic Mastery tests
+  ComplicationOnSix: |
+    // Wrath Dice that roll 6 are Complications as well
+    if (args.testData.skill != "psychicMastery" || !args.result.dice.some(d => d.isWrath && d.result == 6)) return;
+    args.result.isWrathComplication = true;
+    args.result.text[this.effect.id] = { label: this.effect.name, description: "A Wrath Die rolled 6: Complication" };
 
 rules:
   # ---- Determination abilities, matched on their printed wording
@@ -189,3 +224,20 @@ rules:
     text: ^The Threat becomes Frenzied when within 8m of an enemy who is Bleeding
     effects:
       - { condition: frenzied, transfer: self }
+  DetRerollOnes:
+    match: ^determination
+    text: (re-roll any (rolls of 1|dice which rolls? 1|die which rolls 1))|dice which roll 1s? may be re-rolled|may re-roll (all |any )?(rolls of 1|1s)
+    effects: [{ name: Re-roll 1s, scripts: [{ note: May re-roll 1s, when: determination }] }]
+  GainRuinTest:
+    # "Make a Tech test with a DN of 3. If successful, add 1 to Ruin"
+    types: [ability]
+    text: Tech test with a DN of 3\. If successful, add 1 to Ruin
+    set: { test: { self: true, dn: 3, type: skill, specification: tech } }
+    effects:
+      - transfer: item
+        scripts:
+          - trigger: rollTest
+            label: Gain Ruin on a Success
+            script: |
+              if (!args.result.isSuccess) return;
+              $GainRuin

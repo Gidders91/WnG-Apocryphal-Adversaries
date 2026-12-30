@@ -4,7 +4,6 @@ scripts:
     let exalted = args.damageRoll?.result.dice.filter(d => d.result == 6).length || 0;
     if (exalted && args.actor.hasKeyword(["PSYKER", "DAEMON"])) args.modifiers.mortal.push({ label: this.effect.name, value: exalted });
   VersusAnathema: return args.target?.hasKeyword(["PSYKER", "DAEMON"]);
-  NoDetermination: args.allowDetermination = false;
 
 rules:
   # ---- Adeptus Arbites
@@ -213,7 +212,7 @@ rules:
     types: [talent]
     effects:
       - scripts:
-          - { trigger: rollTest, label: Stealth Reminder, script: 'if (args.testData.skill == "stealth") this.script.notification("You may re-roll 2 dice on this Stealth Test.");' }
+          - { note: May re-roll 2 dice, when: skill stealth }
   CorneredFury:
     rules: [Cornered Fury]
     effects:
@@ -627,3 +626,142 @@ rules:
       - { condition: exhausted, transfer: target }
       - { condition: hindered 1, transfer: target }
       - { condition: vulnerable 1, transfer: target }
+
+  # ---- More Imperial rules
+  Denounce:
+    rules: [Denounce]
+    transfer: target
+    until: true
+    scripts: [{ label: Denounced (Inquisition), add: { pool: 2 }, when: attack, if: 'args.actor.hasKeyword("INQUISITION")', targeter: true }]
+  Sanctify:
+    rules: [Sanctify]
+    transfer: target
+    until: true
+    changes: [[system.combat.defence.bonus, add, 2]]
+  Reaper:
+    rules: [Reaper]
+    scripts: [{ note: "Wrath Critical: each other enemy within range suffers 1d3 Mortal Wounds", when: ranged, if: args.result.isWrathCritical }]
+  Condemn:
+    rules: [Condemn]
+    scripts:
+      - trigger: rollTest
+        label: Wrath Critical
+        script: |
+          if (args.testData.skill != "intimidation" || !args.result.isWrathCritical) return;
+          let roll = await new Roll("1d3").evaluate();
+          for (let token of args.targetTokens) await token.actor?.applyDamage(0, { shock: roll.total });
+          args.result.text[this.effect.id] = { label: this.effect.name, description: `The target suffers ${roll.total} Shock` };
+  SpecialAmmunition:
+    # Vindicare Assassin
+    rules: [Special Ammunition]
+    text: Hellfire \(add Fleshbane and Mortal \(d3\)\); Turbo-Penetrator
+    scripts:
+      - trigger: dialog
+        label: Hellfire (Fleshbane and Mortal (1d3))
+        hide: $NotRanged
+        script: if (args.target && args.target.type != "vehicle") args.fields.damage += args.target.system.attributes.toughness.total;
+        submission: args.context.flags.hellfire = true;
+      - trigger: preApplyDamage
+        label: Hellfire
+        script: |
+          let exalted = args.damageRoll?.result.dice.filter(d => d.result == 6).length || 0;
+          if (!args.test?.context.flags.hellfire || !exalted) return;
+          let roll = await new Roll(`${exalted}d3`).evaluate();
+          args.modifiers.mortal.push({ label: "Hellfire", value: roll.total });
+      - { trigger: dialog, label: Turbo-Penetrator (Brutal and Rending (4)), hide: $NotRanged, script: $BrutalAttack, submission: args.context.flags.turboPenetrator = true; }
+      - trigger: preApplyDamage
+        label: Turbo-Penetrator
+        script: 'if (args.test?.context.flags.turboPenetrator && args.test.result.shifted.length > 0) args.modifiers.ap.push({ label: "Turbo-Penetrator", value: 4 });'
+  Emboldened:
+    match: ^determination
+    text: Emboldened
+    effects: [{ name: Emboldened, scripts: [{ note: "If it charged on its last turn, may re-roll failures", when: determination }] }]
+
+  # ---- More Hrud rules
+  GnawOnTheirBones:
+    rules: ["Gnaw on their Bones!"]
+    transfer: target
+    until: true
+    scripts: [{ add: { pool: tier }, when: attack }]
+  MoreMoreFire:
+    rules: ["More-More Fire!"]
+    scripts: [{ add: { wrath: tier }, when: ranged, ask: true }]
+  Overcharge:
+    rules: [Overcharge]
+    text: may add extra Wrath Dice equal to the game's Tier
+    scripts:
+      - { add: { wrath: tier }, when: attack, ask: true }
+      - { add: { wrath: tier }, when: psychic, ask: true }
+  RampageBehemoth:
+    rules: [Rampage]
+    text: Each Exalted Icon rolled on the attack grants the Behemoth
+    scripts: [{ note: "Rampage: roll 1 bonus die for each Exalted Icon", when: melee, if: args.actor.statuses.has("all-out-attack") }]
+  MasterMoulder:
+    rules: [Master Moulder]
+    set: { test: { self: true, dn: 3, type: skill, specification: medicae } }
+
+  # ---- More Seraphon rules
+  ColdBlooded:
+    rules: [Cold-Blooded]
+    scripts:
+      - { note: May re-roll failures, if: '["ResolveTest", "CorruptionTest", "MutationTest"].includes(args.context.rollClass)' }
+  HeavyScaledSkin:
+    match: ^determination
+    text: Heavy-scaled Skin
+    effects:
+      - name: Heavy-scaled Skin
+        scripts:
+          - trigger: dialog
+            label: Against a Ranged Attack
+            hide: $NotDetermination
+            activate: return game.messages.get(args.context.message)?.system.damage?.item?.system.isRanged;
+            script: $TierDice
+  MasterOfOrder:
+    rules: [Master of Order]
+    scripts: [{ note: "May re-roll dice equal to the game's Tier", when: psychic }]
+  PredatoryExemplar:
+    rules: [Predatory Exemplar]
+    transfer: { aura: 12, filter: 'return !this.actor.hasKeyword("SAURUS")' }
+    scripts: [{ note: "May re-roll dice equal to the game's Tier", when: attack }]
+  PredatoryAggression:
+    rules: [Predatory Aggression]
+    scripts: [{ note: "Critical Hit: improve it as if 1 Glory had been spent", when: melee, if: args.result.isWrathCritical }]
+  SkinkGuidance:
+    rules: [Skink Guidance]
+    scripts: [{ label: Skink within 6m, add: { pool: tier }, when: skill, ask: true }]
+
+  # ---- More Slaugth rules
+  NecroticDetermination:
+    match: ^determination
+    text: Necrotic\..*Each Exalted Icon inflicts 1 Mortal Wound
+    effects: [{ name: Necrotic, scripts: [{ note: Each Exalted Icon inflicts 1 Mortal Wound on an enemy within 2m, when: determination }] }]
+  ShroudCloak:
+    rules: [Shroud Cloak]
+    types: [talent]
+    scripts: [{ note: "May re-roll dice equal to the game's Tier", when: skill stealth }]
+
+  # ---- More powers
+  ChainWarpLightning:
+    rules: [Chain Warp Lightning]
+    mortal: "1"
+  WarpLightningTest:
+    rules: [Warp Lightning, Chain Warp Lightning]
+    transfer: item
+    scripts:
+      - trigger: rollTest
+        label: Criticals and Complications
+        script: |
+          if (args.result.isWrathCritical) args.result.text[this.effect.id] = { label: this.effect.name, description: "+1 Mortal Wound for each Wrath Critical" };
+          if (args.result.isWrathComplication) await this.actor.applyDamage(0, { mortal: 1 });
+  Dominate:
+    rules: [Dominate]
+    condition: exhausted
+    transfer: target
+  MentalInterrogation:
+    rules: [Mental Interrogation]
+    condition: hindered
+    transfer: target
+  Terrify:
+    rules: [Terrify]
+    condition: terror
+    transfer: target

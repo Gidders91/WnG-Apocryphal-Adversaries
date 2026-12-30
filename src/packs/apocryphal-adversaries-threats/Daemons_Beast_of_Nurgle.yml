@@ -451,7 +451,27 @@ items:
       requirements: ""
       description: <p>At the start of a Beast of Nurgle’s turn, it heals Wounds equal to twice the game’s Tier.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 5EuHmO0JjLH1sLRh
+        name: Grotesque Regeneration
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Heal Twice Tier
+              trigger: startTurn
+              script: "[Script.HealTwiceTier000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: GrotesqueRegeneration
+        _key: "!actors.items.effects!6NX7Q8EnqNtzmLfh.pVa4U3zbhee8sqc2.5EuHmO0JjLH1sLRh"
     folder: null
     sort: 0
     ownership:
@@ -468,7 +488,51 @@ items:
       requirements: ""
       description: <p>Any character Poisoned by a Beast of Nurgle is Staggered and suffers 1d3 Mortal Wounds at the start of each of their turns.</p>
       display: true
-    effects: []
+    effects:
+      - _id: KBbUwcYH6ZpxyeSO
+        name: Putrid Slime
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Poisoned Targets
+              trigger: applyDamage
+              script: "[Script.ApplyPoisonRider]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PutridSlime
+        _key: "!actors.items.effects!6NX7Q8EnqNtzmLfh.72J1sT0wWwII9OPT.KBbUwcYH6ZpxyeSO"
+      - _id: IftD1llPBToXXlAP
+        name: Putrid Slime [1d3]
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: other
+            documentType: Actor
+          scriptData:
+            - label: Staggered
+              trigger: immediate
+              script: "[Script.PutridSlime0010m]"
+              options: {}
+            - label: Putrid Slime
+              trigger: startTurn
+              script: "[Script.PoisonRider00000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PutridSlime
+        _key: "!actors.items.effects!6NX7Q8EnqNtzmLfh.72J1sT0wWwII9OPT.IftD1llPBToXXlAP"
     folder: null
     sort: 0
     ownership:
@@ -592,7 +656,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>When an enemy moves within 5m, the Beast may spend 1 Ruin to immediately Charge that enemy as a Reflexive Action.</p>
       display: true

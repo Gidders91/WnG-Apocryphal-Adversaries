@@ -397,7 +397,33 @@ items:
       requirements: ""
       description: "<p>Ancient Machines: Necrons cannot suffer Shock. When a Necron rolls Determination, negated Wounds are ignored rather than causing Shock.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: g3hICdDn6Mzkt4d1
+        name: Ancient Machines
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ancient Machines
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+            - label: Cannot Suffer Shock
+              trigger: takeDamage
+              script: "[Script.NoShock000000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AncientMachines
+        _key: "!actors.items.effects!AOBCHgqvuAjVrvDr.bRy1WLoVZQGucRqj.g3hICdDn6Mzkt4d1"
     folder: null
     sort: 0
     ownership:
@@ -431,7 +457,29 @@ items:
       requirements: ""
       description: <p>When within 6m of one or more [DYNASTY] DESTROYERS, this Threat adds +3 to its Defence.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 0dETsFAbaT4uIxcS
+        name: Evasion Protocol
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Within 6m of a Destroyer
+              trigger: dialog
+              script: "[Script.EvasionProtoc00m]"
+              options:
+                hideScript: "[Script.EvasionProtoc00h]"
+                targeter: true
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: EvasionProtocol
+        _key: "!actors.items.effects!AOBCHgqvuAjVrvDr.m6DvMpezOfzhtCje.0dETsFAbaT4uIxcS"
     folder: null
     sort: 0
     ownership:
@@ -472,7 +520,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 23e5nF4ueJVF7fyY
+        name: Infused Madness
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+          scriptData:
+            - label: 1d3 Mortal Wounds and Frenzied
+              trigger: immediate
+              script: "[Script.InfusedMadnes00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: InfusedMadness
+        _key: "!actors.items.effects!AOBCHgqvuAjVrvDr.OlpeYFCYyhcZACVT.23e5nF4ueJVF7fyY"
     folder: null
     sort: 0
     ownership:

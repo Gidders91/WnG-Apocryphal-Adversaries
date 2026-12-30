@@ -469,7 +469,27 @@ items:
       requirements: ""
       description: <p>While friendly NURGLE DAEMON Troops are within 6m, this Threat may re-roll any ED which roll a 1.</p>
       display: true
-    effects: []
+    effects:
+      - _id: mnwnkkjbsteabONz
+        name: Herald of Nurgle
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Herald of Nurgle
+              trigger: rollTest
+              script: "[Script.HeraldReroll000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: HeraldReroll
+        _key: "!actors.items.effects!03ozioIjy75vw4Se.OOGpRYuMcwNI3qlP.mnwnkkjbsteabONz"
     folder: null
     sort: 0
     ownership:
@@ -503,7 +523,47 @@ items:
       requirements: ""
       description: <p>Any character Poisoned by a Daemon of NURGLE suffers 1 Mortal Wound at the start of each of their turns.</p>
       display: true
-    effects: []
+    effects:
+      - _id: wSVaIyCSAXe8lspr
+        name: Pestilential
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Poisoned Targets
+              trigger: applyDamage
+              script: "[Script.ApplyPoisonRider]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Pestilential
+        _key: "!actors.items.effects!03ozioIjy75vw4Se.ok6Dhy8FUwwuksbZ.wSVaIyCSAXe8lspr"
+      - _id: FBDCLFNsfPbRNFqD
+        name: Pestilential [1]
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: other
+            documentType: Actor
+          scriptData:
+            - label: Pestilential
+              trigger: startTurn
+              script: "[Script.PoisonRider00000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Pestilential
+        _key: "!actors.items.effects!03ozioIjy75vw4Se.ok6Dhy8FUwwuksbZ.FBDCLFNsfPbRNFqD"
     folder: null
     sort: 0
     ownership:
@@ -537,7 +597,27 @@ items:
       requirements: ""
       description: <p>Each time this Threat makes a melee attack that hits, the target suffers a minimum number of Wounds equal to the game’s Tier, regardless of the attack’s damage or the target’s Resilience.</p>
       display: true
-    effects: []
+    effects:
+      - _id: jSsvlekB2IaZzUO4
+        name: Virulent Touch
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Minimum Wounds
+              trigger: applyDamage
+              script: "[Script.VirulentTouch00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: VirulentTouch
+        _key: "!actors.items.effects!03ozioIjy75vw4Se.f19MZ2s45tjiwF5R.jSsvlekB2IaZzUO4"
     folder: null
     sort: 0
     ownership:
@@ -596,7 +676,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>Epidemius may spend 1 Ruin as a Simple Action to summon 1d3 Plaguebearers. See page 7.</p>
       display: true
@@ -637,7 +717,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>Spend 1 Ruin when you roll Determination; you gain bonus dice equal to the attack’s ED.</p>
       display: true
@@ -662,7 +742,29 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 7iwu2uzDnrAF48GX
+        name: "Ruin: Revolting Constitution"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Add the Attack's ED (1 Ruin)
+              trigger: dialog
+              script: "[Script.AddAttackED00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                submissionScript: "[Script.SpendRuin0000000]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: RevoltingConstitution
+        _key: "!actors.items.effects!03ozioIjy75vw4Se.vdliFBTRLjk6DN9Z.7iwu2uzDnrAF48GX"
     folder: null
     sort: 0
     ownership:

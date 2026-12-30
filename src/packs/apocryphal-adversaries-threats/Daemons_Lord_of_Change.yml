@@ -674,7 +674,30 @@ items:
       requirements: ""
       description: <p>While friendly TZEENTCH DAEMON Troops are within 6m, they may re-roll any die which rolls a 1 on any attack.</p>
       display: true
-    effects: []
+    effects:
+      - _id: FWpVPVgJDVxFHGzM
+        name: Lord of Tzeentch
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "6"
+            filter: return !this.actor.hasKeyword("TZEENTCH") || !this.actor.hasKeyword("DAEMON") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Lord of Tzeentch
+              trigger: rollTest
+              script: "[Script.LordOfTzeentc00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: LordOfTzeentch
+        _key: "!actors.items.effects!SXdxzHEW7JAhoDaR.oCMFrWTgayTylqIF.FWpVPVgJDVxFHGzM"
     folder: null
     sort: 0
     ownership:
@@ -728,7 +751,27 @@ items:
       requirements: ""
       description: <p>This Threat may re-roll any dice which roll a 1 on Psychic Mastery tests.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 4bwJfQb8LM0ty4Iz
+        name: Mastery of Magic
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Mastery of Magic
+              trigger: rollTest
+              script: "[Script.MasteryOfMagi00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MasteryOfMagic
+        _key: "!actors.items.effects!SXdxzHEW7JAhoDaR.A8dm9z3fGrNvgHF3.4bwJfQb8LM0ty4Iz"
     folder: null
     sort: 0
     ownership:
@@ -745,7 +788,29 @@ items:
       requirements: ""
       description: <p>This Threat uses Psychic Mastery instead of Ballistic Skill when making ranged attacks.</p>
       display: true
-    effects: []
+    effects:
+      - _id: zIN1S1d7mxvOJE2Z
+        name: Flames of Tzeentch
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Use Psychic Mastery
+              trigger: dialog
+              script: "[Script.FlamesOfTzeen00m]"
+              options:
+                hideScript: "[Script.FlamesOfTzeen00h]"
+                activateScript: "[Script.FlamesOfTzeen00a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: FlamesOfTzeentch
+        _key: "!actors.items.effects!SXdxzHEW7JAhoDaR.ljAPRciBSk40fsUG.zIN1S1d7mxvOJE2Z"
     folder: null
     sort: 0
     ownership:
@@ -804,7 +869,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>The Lord of Change may spend 1 Ruin as a Simple Action to summon a mob of 10 Pink Horrors, a mob of 3 Flamers, or a mob of 3 Screamers. See page 7.</p>
       display: true
@@ -886,7 +951,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>Spend 1 Ruin to use any Pandaemoniac Discipline psychic power, Smite, or Deny the Witch as a Ruin Action.</p>
       display: true

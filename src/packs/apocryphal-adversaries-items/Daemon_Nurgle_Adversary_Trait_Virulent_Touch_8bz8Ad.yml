@@ -10,7 +10,27 @@ system:
   requirements: ""
   description: <p>Each time this Adversary makes a melee attack that hits, the target suffers a minimum number of Wounds equal to the game’s Tier, regardless of the attack’s damage or the target’s Resilience.</p>
   display: true
-effects: []
+effects:
+  - _id: LWlmWkTi4MAfylxA
+    name: "Adversary Trait: Virulent Touch"
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Minimum Wounds
+          trigger: applyDamage
+          script: "[Script.VirulentTouch00m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: VirulentTouch
+    _key: "!items.effects!8bz8AdFuAs7jxp2R.LWlmWkTi4MAfylxA"
 ownership:
   default: 0
 flags: {}

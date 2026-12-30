@@ -398,7 +398,33 @@ items:
       requirements: ""
       description: "<p>Ancient Machines: Necrons cannot suffer Shock. When a Necron rolls Determination, negated Wounds are ignored rather than causing Shock.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: zK8O5xDmkCNv1zHx
+        name: Ancient Machines
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ancient Machines
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+            - label: Cannot Suffer Shock
+              trigger: takeDamage
+              script: "[Script.NoShock000000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AncientMachines
+        _key: "!actors.items.effects!DCAyCZW574vnmo2i.nqPl7jvJb17PJfm1.zK8O5xDmkCNv1zHx"
     folder: null
     sort: 0
     ownership:
@@ -415,7 +441,27 @@ items:
       requirements: ""
       description: "<p>Living Metal: when rolling Determination, if this Threat rolls more Icons than needed to negate the damage, it heals one previously lost Wound for each surplus Icon, up to its maximum Wounds.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: mONYljzhMZHk8OsO
+        name: Living Metal
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Surplus Icons Heal
+              trigger: takeDamage
+              script: "[Script.LivingMetal0000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: LivingMetal
+        _key: "!actors.items.effects!DCAyCZW574vnmo2i.KtKSh4DhycOi8V9U.mONYljzhMZHk8OsO"
     folder: null
     sort: 0
     ownership:
@@ -432,7 +478,27 @@ items:
       requirements: ""
       description: <p>A DESTROYER may re-roll all rolls of 1 on any attack it makes.</p>
       display: true
-    effects: []
+    effects:
+      - _id: SPYHpxgmhZfkazx4
+        name: Hardwired for Destruction
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Hardwired for Destruction
+              trigger: rollTest
+              script: "[Script.HardwiredForD00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: HardwiredForDestruction
+        _key: "!actors.items.effects!DCAyCZW574vnmo2i.VMCM5Nr9wjFQHm0g.SPYHpxgmhZfkazx4"
     folder: null
     sort: 0
     ownership:
@@ -449,7 +515,29 @@ items:
       requirements: ""
       description: <p>When this Threat makes a ranged attack, it ignores all modifiers to a target's Defence from cover or other environmental factors.</p>
       display: true
-    effects: []
+    effects:
+      - _id: ZhEw6HVG8PvBq0hM
+        name: Inescapable Death
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ignore Cover
+              trigger: dialog
+              script: "[Script.InescapableDe00m]"
+              options:
+                hideScript: "[Script.InescapableDe00h]"
+                activateScript: "[Script.InescapableDe00a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: InescapableDeath
+        _key: "!actors.items.effects!DCAyCZW574vnmo2i.dOAWReauOWzoxQuN.ZhEw6HVG8PvBq0hM"
     folder: null
     sort: 0
     ownership:
@@ -466,7 +554,29 @@ items:
       requirements: ""
       description: <p>When performing a ranged attack, this Threat reduces the multi-attack penalty by up to 6DN.</p>
       display: true
-    effects: []
+    effects:
+      - _id: rmlyLkkpfOizk6po
+        name: Multi-Threat Eliminator
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Multi-Threat Eliminator
+              trigger: dialog
+              script: "[Script.MultiThreatEl00m]"
+              options:
+                hideScript: "[Script.MultiThreatEl00h]"
+                activateScript: "[Script.MultiThreatEl00a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MultiThreatEliminator
+        _key: "!actors.items.effects!DCAyCZW574vnmo2i.0mfl61S9JOiK0AHc.rmlyLkkpfOizk6po"
     folder: null
     sort: 0
     ownership:
@@ -499,7 +609,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>Spend 1 Ruin to add the game's Tier as ED to all the attacks the Destroyer makes this round.</p>
       display: true
@@ -524,7 +634,34 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: glSyPf4uIsKihb8g
+        name: "Ruin: Extermination Protocols"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            selfOnly: true
+          scriptData:
+            - label: Extermination Protocols
+              trigger: dialog
+              script: "[Script.Extermination00m]"
+              options:
+                hideScript: "[Script.Extermination00h]"
+                activateScript: "[Script.Extermination00a]"
+            - label: Until the End of the Round
+              trigger: endRound
+              script: "[Script.Extermination01m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ExterminationProtocols
+        _key: "!actors.items.effects!DCAyCZW574vnmo2i.S25VKeiXJknN0Bvl.glSyPf4uIsKihb8g"
     folder: null
     sort: 0
     ownership:
@@ -581,7 +718,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>When an enemy attempts to charge this Threat, it may spend 1 Ruin and use its Reflexive Action to make a ranged attack against the charging enemy before the charge move begins.</p>
       display: true

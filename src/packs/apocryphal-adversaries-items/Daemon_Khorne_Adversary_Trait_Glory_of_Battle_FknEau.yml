@@ -10,7 +10,29 @@ system:
   requirements: ""
   description: <p>(GREATER DAEMON / DAEMON PRINCE only.) This Adversary reduces the DN for a multi-attack by an amount equal to the number of enemies within 3m.</p>
   display: true
-effects: []
+effects:
+  - _id: m6PyNfGnJQQAY5Fw
+    name: "Adversary Trait: Glory of Battle"
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Enemies within 3m
+          trigger: dialog
+          script: "[Script.GloryOfBattle00m]"
+          options:
+            hideScript: "[Script.NotMulti00000000]"
+            activateScript: "[Script.IsMulti000000000]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: GloryOfBattle
+    _key: "!items.effects!FknEauJHQ665w7yg.m6PyNfGnJQQAY5Fw"
 ownership:
   default: 0
 flags: {}

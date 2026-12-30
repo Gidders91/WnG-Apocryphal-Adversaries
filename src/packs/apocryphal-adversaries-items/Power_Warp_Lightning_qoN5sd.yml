@@ -21,6 +21,11 @@ system:
     base: 0
     bonus: 0
     rank: none
+    enabled: true
+    otherDamage:
+      mortal: 1d3
+      wounds: "0"
+      shock: "0"
   ed:
     base: 0
     bonus: 0
@@ -40,7 +45,27 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: sCCpYhodEeeDFJYa
+    name: Warp Lightning
+    img: modules/wng-core/assets/icons/powers/power.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Item
+      scriptData:
+        - label: Criticals and Complications
+          trigger: rollTest
+          script: "[Script.WarpLightning00m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: WarpLightningTest
+    _key: "!items.effects!qoN5sd6CHC6nbGtP.sCCpYhodEeeDFJYa"
 ownership:
   default: 0
 flags: {}

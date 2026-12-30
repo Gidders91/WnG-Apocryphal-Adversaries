@@ -479,7 +479,27 @@ items:
       requirements: ""
       description: <p>This Threat may re-roll any dice which roll Failures on attacks and ED against targets of the AELDARI or DRUKHARI species.</p>
       display: true
-    effects: []
+    effects:
+      - _id: b6t29cdNR2BDjpJU
+        name: She Who Thirsts
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: She Who Thirsts
+              trigger: rollTest
+              script: "[Script.SheWhoThirsts00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SheWhoThirsts
+        _key: "!actors.items.effects!deVjNOhZw9lkvbSd.VHoVmafZT7utJbe6.b6t29cdNR2BDjpJU"
     folder: null
     sort: 0
     ownership:
@@ -595,7 +615,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>When an enemy PSYKER within 12m attempts to activate a psychic power, spend 1 Ruin as a Reflexive Action; the DN of the PSYKER’s Psychic Mastery test increases by an amount equal to the game’s Tier.</p>
       display: true
@@ -620,7 +640,32 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: yejJJpQpzb8yABZ7
+        name: "Reaction: Melodic Delirium"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "12"
+            filter: return !this.actor.hasKeyword("PSYKER") || this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Melodic Delirium (1 Ruin)
+              trigger: dialog
+              script: "[Script.MelodicDeliri00m]"
+              options:
+                hideScript: "[Script.MelodicDeliri00h]"
+                submissionScript: "[Script.SpendRuin0000000]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MelodicDelirium
+        _key: "!actors.items.effects!deVjNOhZw9lkvbSd.EZLuW503InCu7SmI.yejJJpQpzb8yABZ7"
     folder: null
     sort: 0
     ownership:

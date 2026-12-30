@@ -391,7 +391,33 @@ items:
       requirements: ""
       description: "<p>Ancient Machines: Necrons cannot suffer Shock. When a Necron rolls Determination, negated Wounds are ignored rather than causing Shock.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: gtcjU32Bdx8d13q3
+        name: Ancient Machines
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ancient Machines
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+            - label: Cannot Suffer Shock
+              trigger: takeDamage
+              script: "[Script.NoShock000000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AncientMachines
+        _key: "!actors.items.effects!zLR3RgITc2Wc7LrZ.coL6PG4OPjCkjMFC.gtcjU32Bdx8d13q3"
     folder: null
     sort: 0
     ownership:
@@ -432,7 +458,37 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: uJSO1Ht9TqaUJ8fJ
+        name: "Battlecry: Hunter's Mark"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+          scriptData:
+            - label: Hunter's Mark
+              trigger: dialog
+              script: "[Script.HuntersMark0000m]"
+              options:
+                hideScript: "[Script.HuntersMark0000h]"
+                activateScript: "[Script.HuntersMark0000a]"
+                targeter: true
+            - label: Hunter's Mark (Awareness)
+              trigger: dialog
+              script: "[Script.HuntersMark0001m]"
+              options:
+                hideScript: "[Script.HuntersMark0001h]"
+                activateScript: "[Script.HuntersMark0001a]"
+                targeter: true
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: HuntersMark
+        _key: "!actors.items.effects!zLR3RgITc2Wc7LrZ.44EmxGVQScvfPsXG.uJSO1Ht9TqaUJ8fJ"
     folder: null
     sort: 0
     ownership:
@@ -555,7 +611,28 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: CQQZvy5WJ689G5r3
+        name: Reanimation [1d6]
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            selfOnly: true
+          scriptData:
+            - label: Reanimate
+              trigger: immediate
+              script: "[Script.Reanimate0000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ReanimationOnDeath
+        _key: "!actors.items.effects!zLR3RgITc2Wc7LrZ.WwWNzxyImoSG2swp.CQQZvy5WJ689G5r3"
     folder: null
     sort: 0
     ownership:

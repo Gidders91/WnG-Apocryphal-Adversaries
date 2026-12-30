@@ -471,7 +471,27 @@ items:
       requirements: ""
       description: <p>A Rendmaster may re-roll any ED which roll failures on a melee attack against a Player Character, Adversary, or Monster.</p>
       display: true
-    effects: []
+    effects:
+      - _id: BWQglnCTsOv2lSG8
+        name: Champion Slayer
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Champion Slayer
+              trigger: rollTest
+              script: "[Script.ChampionSlaye00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ChampionSlayer
+        _key: "!actors.items.effects!tEQTYk0rm8gQtr7E.WqV4bKhLvvzxWPUv.BWQglnCTsOv2lSG8"
     folder: null
     sort: 0
     ownership:
@@ -505,7 +525,27 @@ items:
       requirements: ""
       description: <p>While friendly KHORNE DAEMON Troops are within 6m, this Threat may re-roll any ED which roll a 1.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 6b49Y6dwfNgnKg7C
+        name: Herald of Khorne
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Herald of Khorne
+              trigger: rollTest
+              script: "[Script.HeraldReroll000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: HeraldReroll
+        _key: "!actors.items.effects!tEQTYk0rm8gQtr7E.mmdsJlvHxJS5tTsJ.6b49Y6dwfNgnKg7C"
     folder: null
     sort: 0
     ownership:
@@ -606,7 +646,31 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: NlAhZUlAjrbGxCKJ
+        name: Rendmaster
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+          scriptData:
+            - label: Rendmaster
+              trigger: rollTest
+              script: "[Script.ChampionOrder00m]"
+              options: {}
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ChampionOrders
+        _key: "!actors.items.effects!tEQTYk0rm8gQtr7E.Zg5aML4XJiP2uGff.NlAhZUlAjrbGxCKJ"
     folder: null
     sort: 0
     ownership:
@@ -622,7 +686,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>The Rendmaster may spend 1 Ruin as a Simple Action to summon 1d3 Bloodletters. See page 7.</p>
       display: true
@@ -688,7 +752,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: rLMxOHYvpDrkODYY
+        name: "Wrath: Skulls for the Skull Throne"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Skulls for the Skull Throne
+              trigger: rollTest
+              script: "[Script.SkullsForTheS00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SkullsForTheSkullThrone
+        _key: "!actors.items.effects!tEQTYk0rm8gQtr7E.gBtYyycpS55uWS9U.rLMxOHYvpDrkODYY"
     folder: null
     sort: 0
     ownership:
@@ -704,7 +788,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: "<p>After killing an enemy Player Character or Adversary, spend 1 Ruin: for the rest of the scene all KHORNE LESSER DAEMONS within 6m gain Mortal (1) on melee attacks.</p>"
       display: true
@@ -729,7 +813,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 45kiZl2tIDJA39uz
+        name: "Ruin: Glorious Decapitation"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+          scriptData:
+            - label: Glorious Decapitation
+              trigger: prepareOwnedItemBaseData
+              script: "[Script.GloriousDecap00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: GloriousDecapitation
+        _key: "!actors.items.effects!tEQTYk0rm8gQtr7E.RODz0asTx7EFIk9a.45kiZl2tIDJA39uz"
     folder: null
     sort: 0
     ownership:

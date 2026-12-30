@@ -705,9 +705,31 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
-    effects: []
+        dn: 3
+        type: skill
+        self: true
+        specification: tech
+    effects:
+      - _id: PB3hgypinuutmXrg
+        name: Listen, Ya Gitz
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Item
+          scriptData:
+            - label: Gain Ruin on a Success
+              trigger: rollTest
+              script: "[Script.GainRuinTest000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: GainRuinTest
+        _key: "!actors.items.effects!kXB10FlFIgk0UVOW.xYqOedwPoxwNCUH5.PB3hgypinuutmXrg"
     folder: null
     sort: 0
     ownership:
@@ -723,7 +745,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>Spend 1 Ruin to take any non-attack Skill Test as a Ruin Action.</p>
       display: true

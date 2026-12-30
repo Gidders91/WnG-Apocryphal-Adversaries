@@ -432,7 +432,27 @@ items:
       requirements: ""
       description: <p>This Threat may re-roll any dice which roll Failures on attacks and ED against targets of the AELDARI or DRUKHARI species.</p>
       display: true
-    effects: []
+    effects:
+      - _id: UoDLibF1EjaztbpI
+        name: She Who Thirsts
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: She Who Thirsts
+              trigger: rollTest
+              script: "[Script.SheWhoThirsts00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SheWhoThirsts
+        _key: "!actors.items.effects!TjD8MNEaYHEmfyVP.cBpTZLK6IcUfhCav.UoDLibF1EjaztbpI"
     folder: null
     sort: 0
     ownership:
@@ -533,7 +553,29 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: CdjwItMJPyEnYRLj
+        name: Dance of Death
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Dance of Death
+              trigger: dialog
+              script: "[Script.DanceOfDeath200m]"
+              options:
+                hideScript: "[Script.DanceOfDeath200h]"
+                activateScript: "[Script.DanceOfDeath200a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DanceOfDeath2
+        _key: "!actors.items.effects!TjD8MNEaYHEmfyVP.oB9bijhVDHqURjEs.CdjwItMJPyEnYRLj"
     folder: null
     sort: 0
     ownership:
@@ -549,7 +591,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>When the Threat makes a Multi-Attack, it may spend 1 Ruin to reduce the DN penalty by 4, increase its Speed by +3, and Fall Back as a free action so long as it is moving to engage another enemy.</p>
       display: true
@@ -574,7 +616,29 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: KQucHUQfbd3Y65yM
+        name: "Ruin: The Endless Dance"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: The Endless Dance (1 Ruin)
+              trigger: dialog
+              script: "[Script.EndlessDance000m]"
+              options:
+                hideScript: "[Script.EndlessDance000h]"
+                submissionScript: "[Script.SpendRuin0000000]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: EndlessDance
+        _key: "!actors.items.effects!TjD8MNEaYHEmfyVP.C1EdO58s8YrOtUev.KQucHUQfbd3Y65yM"
     folder: null
     sort: 0
     ownership:

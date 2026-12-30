@@ -563,7 +563,27 @@ items:
       requirements: ""
       description: <p>While friendly NURGLE DAEMON Troops are within 6m, this Threat may re-roll any ED which roll a 1.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 3KHDGOgeSwFuNUo1
+        name: Herald of Nurgle
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Herald of Nurgle
+              trigger: rollTest
+              script: "[Script.HeraldReroll000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: HeraldReroll
+        _key: "!actors.items.effects!T9SgbJvTd7nPRCy1.KYLvhKJfTan9aMi8.3KHDGOgeSwFuNUo1"
     folder: null
     sort: 0
     ownership:
@@ -580,7 +600,47 @@ items:
       requirements: ""
       description: <p>Any character Poisoned by a Daemon of NURGLE suffers 1 Mortal Wound at the start of each of their turns.</p>
       display: true
-    effects: []
+    effects:
+      - _id: rtGzN7IAeqEbiT9l
+        name: Pestilential
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Poisoned Targets
+              trigger: applyDamage
+              script: "[Script.ApplyPoisonRider]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Pestilential
+        _key: "!actors.items.effects!T9SgbJvTd7nPRCy1.8P1MOTmNtPyQoq2p.rtGzN7IAeqEbiT9l"
+      - _id: x1KRTO9EcI8SOzkw
+        name: Pestilential [1]
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: other
+            documentType: Actor
+          scriptData:
+            - label: Pestilential
+              trigger: startTurn
+              script: "[Script.PoisonRider00000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Pestilential
+        _key: "!actors.items.effects!T9SgbJvTd7nPRCy1.8P1MOTmNtPyQoq2p.x1KRTO9EcI8SOzkw"
     folder: null
     sort: 0
     ownership:
@@ -712,7 +772,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>The Spoilpox Scrivener may spend 1 Ruin as a Simple Action to summon 1d3 Plaguebearers. See page 7.</p>
       display: true
@@ -753,7 +813,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>Spend 1 Ruin to use any Warprot Discipline psychic power, Smite, or Deny the Witch as a Ruin Action.</p>
       display: true

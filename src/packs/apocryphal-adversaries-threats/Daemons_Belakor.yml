@@ -556,7 +556,30 @@ items:
       requirements: ""
       description: <p>While friendly DAEMON or DISCIPLES OF BE’LAKOR Troops are within 6m, they may re-roll any die which rolls a 1 on any attack. Be’Lakor counts as having the DISCIPLES OF BE’LAKOR keyword (though he is not his own disciple).</p>
       display: true
-    effects: []
+    effects:
+      - _id: QkYWJiq50XCnBRVt
+        name: The Dark Master
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "6"
+            filter: return !this.actor.hasKeyword(["DAEMON", "DISCIPLES OF BE'LAKOR", "DISCIPLE OF BE'LAKOR"]) || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: The Dark Master
+              trigger: rollTest
+              script: "[Script.TheDarkMaster00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TheDarkMaster
+        _key: "!actors.items.effects!c7Au1aFUUaBRYgbk.W6wD1rD2PCk4PdJW.QkYWJiq50XCnBRVt"
     folder: null
     sort: 0
     ownership:

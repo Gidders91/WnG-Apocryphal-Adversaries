@@ -768,7 +768,30 @@ items:
       requirements: ""
       description: <p>While friendly NURGLE DAEMON Troops are within 6m, they may re-roll any die which rolls a 1 on any attack.</p>
       display: true
-    effects: []
+    effects:
+      - _id: sQMDBGoQQL3PBPKw
+        name: Lord of Nurgle
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "6"
+            filter: return !this.actor.hasKeyword("NURGLE") || !this.actor.hasKeyword("DAEMON") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Lord of Nurgle
+              trigger: rollTest
+              script: "[Script.LordOfNurgle000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: LordOfNurgle
+        _key: "!actors.items.effects!AeV6wS7qGvY57o2U.J8KhkHN87GEGGXg1.sQMDBGoQQL3PBPKw"
     folder: null
     sort: 0
     ownership:
@@ -839,7 +862,47 @@ items:
       requirements: ""
       description: <p>A character Poisoned by a GREATER DAEMON of NURGLE suffers 1d3 Mortal Wounds at the start of each of their turns.</p>
       display: true
-    effects: []
+    effects:
+      - _id: ok9sHpIMiZm3sivc
+        name: Embodiment of Pestilence
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Poisoned Targets
+              trigger: applyDamage
+              script: "[Script.ApplyPoisonRider]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: EmbodimentOfPestilence
+        _key: "!actors.items.effects!AeV6wS7qGvY57o2U.vt5mCQ9iJjVtgElR.ok9sHpIMiZm3sivc"
+      - _id: fa35TKV2S0XF2Sop
+        name: Pestilential [1d3]
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: other
+            documentType: Actor
+          scriptData:
+            - label: Pestilential
+              trigger: startTurn
+              script: "[Script.PoisonRider00000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: EmbodimentOfPestilence
+        _key: "!actors.items.effects!AeV6wS7qGvY57o2U.vt5mCQ9iJjVtgElR.fa35TKV2S0XF2Sop"
     folder: null
     sort: 0
     ownership:
@@ -898,7 +961,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>The Great Unclean One may spend 1 Ruin as a Simple Action to summon a mob of 10 Plaguebearers or a mob of 3 Plague Drones. See page 7.</p>
       display: true
@@ -980,7 +1043,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>Spend 1 Ruin to use any Warprot Discipline psychic power, Smite, or Deny the Witch as a Ruin Action.</p>
       display: true

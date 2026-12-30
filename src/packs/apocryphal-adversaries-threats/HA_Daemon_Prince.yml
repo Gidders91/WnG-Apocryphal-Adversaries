@@ -699,7 +699,30 @@ items:
       requirements: ""
       description: <p>While [LEGION] allies are within 6m, they may re-roll any die which rolls a 1 on any attack they attempt.</p>
       display: true
-    effects: []
+    effects:
+      - _id: bMsGjDjzEiFKSCQW
+        name: Prince of Chaos
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "6"
+            filter: return !this.actor.hasKeyword("DAEMON") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Prince of Chaos
+              trigger: rollTest
+              script: "[Script.PrinceOfChaos00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PrinceOfChaos
+        _key: "!actors.items.effects!X4ko4E5asiO9INrT.l2LI5QxlRHuUCVYB.bMsGjDjzEiFKSCQW"
     folder: null
     sort: 0
     ownership:

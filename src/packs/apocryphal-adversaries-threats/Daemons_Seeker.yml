@@ -478,7 +478,27 @@ items:
       requirements: ""
       description: <p>This Threat may re-roll any dice which roll Failures on attacks and ED against targets of the AELDARI or DRUKHARI species.</p>
       display: true
-    effects: []
+    effects:
+      - _id: JEdIGRqlu8U0tiLO
+        name: She Who Thirsts
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: She Who Thirsts
+              trigger: rollTest
+              script: "[Script.SheWhoThirsts00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SheWhoThirsts
+        _key: "!actors.items.effects!IS1hUeo1niwnhIno.FdAMjcTvba9hYgeB.JEdIGRqlu8U0tiLO"
     folder: null
     sort: 0
     ownership:
@@ -588,7 +608,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>When the Threat makes a Multi-Attack, it may spend 1 Ruin to reduce the DN penalty by 4, increase its Speed by +3, and Fall Back as a free action so long as it is moving to engage another enemy.</p>
       display: true
@@ -613,7 +633,29 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 31JunVAAWPSujy40
+        name: "Ruin: The Endless Dance"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: The Endless Dance (1 Ruin)
+              trigger: dialog
+              script: "[Script.EndlessDance000m]"
+              options:
+                hideScript: "[Script.EndlessDance000h]"
+                submissionScript: "[Script.SpendRuin0000000]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: EndlessDance
+        _key: "!actors.items.effects!IS1hUeo1niwnhIno.6C1JMMIIAdXbrdBX.31JunVAAWPSujy40"
     folder: null
     sort: 0
     ownership:

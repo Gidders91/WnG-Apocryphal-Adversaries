@@ -445,7 +445,27 @@ items:
       requirements: ""
       description: <p>This Threat may re-roll any dice which roll Failures on attacks and ED against targets of the AELDARI or DRUKHARI species.</p>
       display: true
-    effects: []
+    effects:
+      - _id: pJHB5IF5nEdpCbRK
+        name: She Who Thirsts
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: She Who Thirsts
+              trigger: rollTest
+              script: "[Script.SheWhoThirsts00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SheWhoThirsts
+        _key: "!actors.items.effects!TWG9cKAFlVLuQn9h.gbOzvTuoEiEV3Zl3.pJHB5IF5nEdpCbRK"
     folder: null
     sort: 0
     ownership:
@@ -496,7 +516,27 @@ items:
       requirements: ""
       description: <p>While friendly SLAANESH DAEMON Troops are within 6m, this Threat may re-roll any ED which roll a 1.</p>
       display: true
-    effects: []
+    effects:
+      - _id: E46E39Ey9O6fhu1F
+        name: Herald of Slaanesh
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Herald of Slaanesh
+              trigger: rollTest
+              script: "[Script.HeraldReroll000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: HeraldReroll
+        _key: "!actors.items.effects!TWG9cKAFlVLuQn9h.G20KrPUysJQ97Kdh.E46E39Ey9O6fhu1F"
     folder: null
     sort: 0
     ownership:
@@ -580,7 +620,29 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 6iMqNdqJuYzHsIyx
+        name: Dance of Death
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Dance of Death
+              trigger: dialog
+              script: "[Script.DanceOfDeath400m]"
+              options:
+                hideScript: "[Script.DanceOfDeath400h]"
+                activateScript: "[Script.DanceOfDeath400a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DanceOfDeath4
+        _key: "!actors.items.effects!TWG9cKAFlVLuQn9h.358PRGWc27IbQfUN.6iMqNdqJuYzHsIyx"
     folder: null
     sort: 0
     ownership:
@@ -663,7 +725,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>The Tranceweaver may spend 1 Ruin as a Simple Action to summon 1d3 Daemonettes. See page 7.</p>
       display: true
@@ -745,7 +807,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>Spend 1 Ruin to use any Soulstain Discipline psychic power, Smite, or Deny the Witch as a Ruin Action.</p>
       display: true
@@ -786,7 +848,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: "<p>When targeted by an enemy melee attack, spend 1 Ruin as a Reflexive Action: the Threat’s Defence increases to a score equal to half (rounding up) the attacker’s total Weapon Skill dice pool, unless it would normally be higher.</p>"
       display: true
@@ -811,7 +873,30 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: wlYF8hYxbGz4mGCS
+        name: "Reaction: Impossible Elegance"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Impossible Elegance (1 Ruin)
+              trigger: dialog
+              script: "[Script.ImpossibleEle00m]"
+              options:
+                hideScript: "[Script.NotMelee00000000]"
+                submissionScript: "[Script.SpendRuin0000000]"
+                targeter: true
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ImpossibleElegance
+        _key: "!actors.items.effects!TWG9cKAFlVLuQn9h.NxTLntZQjSUQzrMX.wlYF8hYxbGz4mGCS"
     folder: null
     sort: 0
     ownership:

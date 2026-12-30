@@ -201,22 +201,14 @@ rules:
       - disabled: true
         transfer: { aura: 2, filter: 'return !this.actor.hasKeyword("DOK")' }
         scripts:
-          - trigger: rollTest
-            label: Re-roll 1s on Medicae Tests
-            script: |
-              let ones = args.result.dice.filter(d => d.result == 1).length;
-              if (args.testData.skill == "medicae" && ones) this.script.notification(`You may re-roll ${ones} dice that rolled 1.`);
+          - { note: May re-roll 1s, when: skill medicae }
   GrotOiler:
     rules: [Grot Oiler]
     effects:
       - disabled: true
         transfer: { aura: 2, filter: 'return !this.actor.hasKeyword("MEK")' }
         scripts:
-          - trigger: rollTest
-            label: Re-roll 1s on Tech Tests
-            script: |
-              let ones = args.result.dice.filter(d => d.result == 1).length;
-              if (args.testData.skill == "tech" && ones) this.script.notification(`You may re-roll ${ones} dice that rolled 1.`);
+          - { note: May re-roll 1s, when: skill tech }
   GrotShields:
     rules: [Grot Shields]
     effects:
@@ -228,7 +220,7 @@ rules:
     effects:
       - transfer: { aura: 6, filter: 'return !this.actor.hasKeyword(["FREEBOOTER", "FREEBOOTERZ"])' }
         scripts:
-          - { trigger: rollWeaponTest, label: Re-roll 1s, script: $RerollOnes }
+          - { note: May re-roll 1s, when: attack }
   Freebooter:
     rules: [Freebooter]
     effects:
@@ -566,7 +558,7 @@ rules:
     effects:
       - scripts:
           - { trigger: prepareBaseData, label: Weapon Skill, script: 'this.actor.system.skills.weaponSkill.bonus += game.settings.get("wrath-and-glory", "tier");' }
-          - { trigger: rollTest, label: Determination Reminder, script: 'if (args.determination) this.script.notification("You may re-roll failures on this Determination roll.");' }
+          - { note: May re-roll failures, when: determination }
   Bigkilla:
     rules: [Bigkilla]
     effects:
@@ -625,3 +617,131 @@ scripts:
     let attacker = args.actor?.getActiveTokens()[0];
     if (!mek || !attacker) return false;
     return canvas.grid.measurePath([{ x: mek.document.x, y: mek.document.y }, { x: attacker.document.x, y: attacker.document.y }], { gridSpaces: true }).distance > 6;
+
+  # ---- More Ork rules
+  Eadbang:
+    rules: ["'Eadbang!"]
+    transfer: { area: 6, filter: 'return !this.actor.hasKeyword("ORK")' }
+    scripts:
+      - trigger: immediate
+        label: 1d3 + Tier Mortal Wounds
+        script: |
+          let roll = await new Roll(`1d3 + ${game.settings.get("wrath-and-glory", "tier")}`).evaluate();
+          await this.actor.applyDamage(0, { mortal: roll.total });
+          this.script.message(`<strong>${this.actor.name}</strong> suffers ${roll.total} Mortal Wounds`);
+          return false;
+  Animosity:
+    rules: [Animosity]
+    scripts:
+      - trigger: rollTest
+        label: Infighting
+        script: |
+          if (!this.actor.isMob || !args.result.isWrathComplication) return;
+          let roll = await new Roll(`${1 + Math.floor(this.actor.mob / 10)}d3`).evaluate();
+          await this.actor.applyDamage(0, { shock: roll.total });
+          args.result.text[this.effect.id] = { label: this.effect.name, description: `The Mob suffers ${roll.total} Shock` };
+  Cowardly:
+    rules: [Cowardly]
+    text: if the Wrath die rolls a failure
+    scripts:
+      - trigger: rollTest
+        label: Wrath Die Failure
+        script: |
+          if (args.context.rollClass != "ResolveTest" || !args.result.dice.some(d => d.isWrath && d.result <= 3)) return;
+          args.result.isWrathComplication = true;
+          args.result.text[this.effect.id] = { label: this.effect.name, description: "The Wrath Die failed: Complication" };
+  CowardlyKan:
+    rules: [Cowardly]
+    text: for each other Killa Kan
+    scripts:
+      - trigger: dialog
+        label: Other Killa Kans within 12m
+        hide: $NotResolve
+        activate: return true;
+        script: |
+          let self = args.actor.getActiveTokens()[0]?.document;
+          if (!self) return;
+          let near = t => canvas.grid.measurePath([{ x: self.x, y: self.y }, { x: t.document.x, y: t.document.y }], { gridSpaces: true }).distance <= 12;
+          args.fields.pool += canvas.tokens.placeables.filter(t => t.document.id != self.id && t.actor?.name == args.actor.name && near(t)).length;
+      - { note: "The Wrath Die rolled 3 or less: this Test fails", when: resolve, if: args.result.dice.some(d => d.isWrath && d.result <= 3) }
+  DaBurnyDance:
+    rules: [Da Burny Dance]
+    scripts:
+      - trigger: dialog
+        label: Creatures On Fire
+        hide: $NotResolve
+        activate: return true;
+        script: args.fields.pool += canvas.tokens.placeables.filter(t => t.actor?.statuses.has("onfire")).length;
+  DedKilly:
+    rules: [Ded Killy]
+    scripts:
+      - trigger: dialog
+        label: Ded Killy
+        hide: $NotMulti
+        activate: $IsMulti
+        script: |
+          let ranged = args.weapon.isRanged;
+          let weapons = args.actor.itemTypes.weapon.filter(w => w.system.isEquipped && (ranged ? w.isRanged : /dread klaw/i.test(w.name)));
+          args.fields.difficulty -= Math.min(weapons.length, (args.context.multi - 1) * 2);
+  DrillBoss:
+    rules: [Drill Boss]
+    transfer: { aura: 9, filter: 'return !/^stormboy/i.test(this.actor.name);' }
+    scripts: [{ note: May re-roll failures, when: resolve }]
+  GoffsIzDaBest:
+    rules: [Goffs Iz Da Best]
+    transfer: { aura: 6, filter: 'return !this.actor.hasKeyword("GOFF") || !this.actor.hasKeyword("ORK")' }
+    scripts: [{ note: May re-roll failures, when: melee }]
+  TankHunters:
+    rules: [Tank Hunters]
+    scripts: [{ note: May re-roll failures, when: attack, if: args.targetTokens.some(t => t.actor?.type == "vehicle") }]
+  BouncingCharge:
+    rules: [Bouncing Charge]
+    scripts: [{ gain: prone, when: melee, if: args.fields.charging && args.actor.isMob }]
+  BrutalButKunnin:
+    rules: ["Brutal But Kunnin'"]
+    scripts:
+      - trigger: rollWeaponTest
+        label: Missed a Single Enemy
+        script: |
+          if (!args.weapon?.isMelee || args.result.isSuccess || args.context.multi > 1) return;
+          $GainRuin
+  BurnItAll:
+    rules: ["Burn It All!"]
+    scripts: [{ add: { ed: 2 }, when: attack, if: /burna|cuttin/i.test(args.weapon.name), ask: true }]
+  Sawbones:
+    rules: [Sawbones]
+    set: { test: { self: true, dn: 3, type: skill, specification: medicae } }
+    transfer: item
+    scripts:
+      - trigger: rollTest
+        label: Heal the Patient
+        script: |
+          let patient = args.targetTokens?.[0]?.actor || Array.from(game.user.targets)[0]?.actor;
+          if (!patient) return this.script.notification("No target selected.", "warning");
+          let exalted = args.result.dice.filter(d => d.result == 6).length;
+          let roll = await new Roll(args.result.isSuccess ? `1d3 + ${game.settings.get("wrath-and-glory", "tier")} + ${exalted}` : "1d3").evaluate();
+          if (args.result.isSuccess) await patient.applyHealing({ wounds: Math.min(roll.total, patient.system.combat.wounds.value) }, { messageData: this.script.getChatData() });
+          else await patient.applyDamage(0, { mortal: roll.total });
+          args.result.text[this.effect.id] = { label: this.effect.name, description: `${patient.name} ${args.result.isSuccess ? "heals" : "suffers"} ${roll.total} ${args.result.isSuccess ? "Wounds" : "Mortal Wounds"}` };
+  SurlyAsASquiggoth:
+    rules: [Surly as a Squiggoth]
+    transfer: self
+    scripts:
+      - trigger: immediate
+        label: Roll 1d6
+        script: |
+          let roll = await new Roll("1d6").evaluate();
+          await roll.toMessage(this.script.getChatData({ flavor: this.effect.name }));
+          if (roll.total < 4) return false;
+          let healed = await new Roll(`1d3 + ${game.settings.get("wrath-and-glory", "tier")}`).evaluate();
+          for (let condition of ["dead", "dying"]) if (this.actor.hasCondition(condition)) await this.actor.removeCondition(condition);
+          await this.actor.applyHealing({ wounds: healed.total }, { messageData: this.script.getChatData() });
+          return false;
+  WreckaRampage:
+    rules: [Wrecka Rampage]
+    scripts:
+      - trigger: applyDamage
+        label: Exalted Icon on ED
+        script: |
+          if (!args.damageRoll?.result.dice.some(d => d.result == 6)) return;
+          $GainRuin

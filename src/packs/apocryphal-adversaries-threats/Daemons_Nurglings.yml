@@ -436,7 +436,47 @@ items:
       requirements: ""
       description: <p>Any character Poisoned by a Daemon of NURGLE suffers 1 Mortal Wound at the start of each of their turns.</p>
       display: true
-    effects: []
+    effects:
+      - _id: emFhH5yuIvA198r3
+        name: Pestilential
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Poisoned Targets
+              trigger: applyDamage
+              script: "[Script.ApplyPoisonRider]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Pestilential
+        _key: "!actors.items.effects!Nvdx7L82tSx8bsez.jvXqEDwS3aai6epl.emFhH5yuIvA198r3"
+      - _id: GUD1CnxqC0NwUOJD
+        name: Pestilential [1]
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: other
+            documentType: Actor
+          scriptData:
+            - label: Pestilential
+              trigger: startTurn
+              script: "[Script.PoisonRider00000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Pestilential
+        _key: "!actors.items.effects!Nvdx7L82tSx8bsez.jvXqEDwS3aai6epl.GUD1CnxqC0NwUOJD"
     folder: null
     sort: 0
     ownership:
@@ -495,7 +535,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>When a Nurgling attacks, spend 1 Ruin to give the attack the Inflict (Hindered) trait.</p>
       display: true
@@ -520,7 +560,33 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: ep1LD1kIqUZwoCox
+        name: "Ruin: Mischievous"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Mischievous (1 Ruin)
+              trigger: dialog
+              script: ""
+              options:
+                hideScript: "[Script.Mischievous0000h]"
+                submissionScript: "[Script.Mischievous0000s]"
+            - label: Hindered
+              trigger: applyDamage
+              script: "[Script.Mischievous0001m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Mischievous
+        _key: "!actors.items.effects!Nvdx7L82tSx8bsez.e8GWxmS6aHa1kySF.ep1LD1kIqUZwoCox"
     folder: null
     sort: 0
     ownership:
@@ -602,7 +668,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: qmltoY34pTqhTwIK
+        name: "Mob: Innumerable"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: 1d3 More
+              trigger: startTurn
+              script: "[Script.Innumerable0000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Innumerable
+        _key: "!actors.items.effects!Nvdx7L82tSx8bsez.QALclYGhkKDKiUqK.qmltoY34pTqhTwIK"
     folder: null
     sort: 0
     ownership:

@@ -515,7 +515,27 @@ items:
       requirements: ""
       description: <p>Doombreed hates Slaanesh; on any attack against a creature with the SLAANESH keyword, he may re-roll any dice which result in failures.</p>
       display: true
-    effects: []
+    effects:
+      - _id: VQUpSlqN7x99QPyl
+        name: Ancient Enmity
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ancient Enmity
+              trigger: rollTest
+              script: "[Script.AncientEnmity00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AncientEnmity
+        _key: "!actors.items.effects!wNtJjf5zTfGzck0E.3u0wDYhGsAEtfckM.VQUpSlqN7x99QPyl"
     folder: null
     sort: 0
     ownership:
@@ -643,7 +663,30 @@ items:
       requirements: ""
       description: <p>While friendly KHORNE DAEMON Troops are within 12m, they may re-roll any die which rolls a failure on any attack.</p>
       display: true
-    effects: []
+    effects:
+      - _id: rx9eqEDmK6sGsFZH
+        name: First Lord of Khorne
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "12"
+            filter: return !this.actor.hasKeyword("KHORNE") || !this.actor.hasKeyword("DAEMON") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: First Lord of Khorne
+              trigger: rollTest
+              script: "[Script.FirstLordOfKh00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: FirstLordOfKhorne
+        _key: "!actors.items.effects!wNtJjf5zTfGzck0E.21b7i0sVX7Cz2B5S.rx9eqEDmK6sGsFZH"
     folder: null
     sort: 0
     ownership:
@@ -660,7 +703,29 @@ items:
       requirements: ""
       description: <p>Doombreed reduces the DN for a multi-attack by an amount equal to the number of enemies within 3m.</p>
       display: true
-    effects: []
+    effects:
+      - _id: mMZDC3L71HVSntDR
+        name: Glory of Battle
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Enemies within 3m
+              trigger: dialog
+              script: "[Script.GloryOfBattle00m]"
+              options:
+                hideScript: "[Script.NotMulti00000000]"
+                activateScript: "[Script.IsMulti000000000]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: GloryOfBattle
+        _key: "!actors.items.effects!wNtJjf5zTfGzck0E.9R41Nuntqjk40iYu.mMZDC3L71HVSntDR"
     folder: null
     sort: 0
     ownership:
@@ -714,7 +779,27 @@ items:
       requirements: ""
       description: <p>Doombreed cannot suffer more than 8 Wounds in a single turn.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 6MXcsUpXnGq2yaea
+        name: Praise of Khorne
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Maximum 8 Wounds a Turn
+              trigger: takeDamage
+              script: "[Script.IndomitableOn00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: IndomitableOnslaught
+        _key: "!actors.items.effects!wNtJjf5zTfGzck0E.DUzsxrFnFIHHaOC4.6MXcsUpXnGq2yaea"
     folder: null
     sort: 0
     ownership:
@@ -790,7 +875,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>Doombreed may spend 1 Ruin as a Simple Action to summon a mob of 10 Bloodletters, a mob of 5 Flesh Hounds, or 3 Bloodcrushers. See page 7.</p>
       display: true

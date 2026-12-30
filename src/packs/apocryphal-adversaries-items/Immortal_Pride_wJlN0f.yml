@@ -10,7 +10,53 @@ system:
   requirements: ""
   description: <p>Psychic powers which target this Adversary increase in Difficulty by +Tier. In addition, all [DYNASTY] NECRONS within 12m may re-roll their dice on Resolve tests.</p>
   display: true
-effects: []
+effects:
+  - _id: 4g4cVtDeEC9VGsa8
+    name: Immortal Pride
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Targeted by a Psychic Power
+          trigger: dialog
+          script: "[Script.ImmortalPride00m]"
+          options:
+            hideScript: "[Script.ImmortalPride00h]"
+            activateScript: "[Script.ImmortalPride00a]"
+            targeter: true
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: ImmortalPride
+    _key: "!items.effects!wJlN0fQkrDwrrRwm.4g4cVtDeEC9VGsa8"
+  - _id: 9CjSofd3tjUxTnd4
+    name: Immortal Pride (Aura)
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "12"
+        filter: return !this.actor.hasKeyword("NECRON") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Immortal Pride (Aura)
+          trigger: rollTest
+          script: "[Script.ImmortalPride10m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: ImmortalPride
+    _key: "!items.effects!wJlN0fQkrDwrrRwm.9CjSofd3tjUxTnd4"
 ownership:
   default: 0
 flags: {}

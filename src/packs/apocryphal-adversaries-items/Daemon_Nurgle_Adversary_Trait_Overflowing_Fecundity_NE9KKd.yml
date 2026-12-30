@@ -10,7 +10,27 @@ system:
   requirements: ""
   description: <p>(GREATER DAEMON / DAEMON PRINCE only.) Each time an attack is made against this Adversary, the maximum number of Wounds inflicted is equal to the total rolled on the attack’s ED.</p>
   display: true
-effects: []
+effects:
+  - _id: yGZFvkVgU2lCZIcJ
+    name: "Adversary Trait: Overflowing Fecundity"
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Maximum Wounds
+          trigger: takeDamage
+          script: "[Script.OverflowingFe00m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: OverflowingFecundity
+    _key: "!items.effects!NE9KKdeEXp2gvdSx.yGZFvkVgU2lCZIcJ"
 ownership:
   default: 0
 flags: {}

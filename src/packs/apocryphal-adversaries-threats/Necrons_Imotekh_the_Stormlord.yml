@@ -502,7 +502,33 @@ items:
       requirements: ""
       description: "<p>Ancient Machines: Necrons cannot suffer Shock. When a Necron rolls Determination, negated Wounds are ignored rather than causing Shock.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: G52QdUyMc67K6SFC
+        name: Ancient Machines
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ancient Machines
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+            - label: Cannot Suffer Shock
+              trigger: takeDamage
+              script: "[Script.NoShock000000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AncientMachines
+        _key: "!actors.items.effects!VZfUEKdqdI3RDWCW.oyFtrnLHMq7WysGA.G52QdUyMc67K6SFC"
     folder: null
     sort: 0
     ownership:
@@ -519,7 +545,27 @@ items:
       requirements: ""
       description: "<p>Living Metal: when rolling Determination, if this Threat rolls more Icons than needed to negate the damage, it heals one previously lost Wound for each surplus Icon, up to its maximum Wounds.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: AIJXxZbvmPQ9Fc71
+        name: Living Metal
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Surplus Icons Heal
+              trigger: takeDamage
+              script: "[Script.LivingMetal0000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: LivingMetal
+        _key: "!actors.items.effects!VZfUEKdqdI3RDWCW.VF7T627WpDnNM9u5.AIJXxZbvmPQ9Fc71"
     folder: null
     sort: 0
     ownership:
@@ -570,7 +616,32 @@ items:
       requirements: ""
       description: "<p>Relentless March: SAUTEKH NECRON Troops and Elites which begin their turn within 12m of this Threat add +1 to their Speed for that turn.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: uiSbYbF2M0YBpyln
+        name: Relentless March
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "12"
+            filter: return !this.actor.hasKeyword("NECRON") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData: []
+          changes:
+            - key: system.combat.speed
+              type: add
+              value: 1
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: RelentlessMarch
+        _key: "!actors.items.effects!VZfUEKdqdI3RDWCW.FlIIBEa3z8OoaZRj.uiSbYbF2M0YBpyln"
     folder: null
     sort: 0
     ownership:
@@ -587,7 +658,35 @@ items:
       requirements: ""
       description: "<p>My Will Be Done: At the start of each of the Threat’s turns, select one mob of SAUTEKH NECRON Troops within 18m. That mob adds +Tier bonus dice to all attacks it makes on its next turn and may re-roll any 1s rolled. As a PHAERON, this Threat may select two mobs rather than one.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: nYLbnZ1sfcMdZkkN
+        name: My Will Be Done
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "18"
+            filter: return !this.actor.hasKeyword("NECRON") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Chosen Mob
+              trigger: dialog
+              script: "[Script.MyWillBeDone000m]"
+              options:
+                hideScript: "[Script.MyWillBeDone000h]"
+            - label: My Will Be Done
+              trigger: rollTest
+              script: "[Script.MyWillBeDone001m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MyWillBeDone
+        _key: "!actors.items.effects!VZfUEKdqdI3RDWCW.cBtuwtgJfeys42Sr.nYLbnZ1sfcMdZkkN"
     folder: null
     sort: 0
     ownership:
@@ -621,7 +720,29 @@ items:
       requirements: ""
       description: <p>As a SAUTEKH NECRON, Imotekh adds +1 to his Resolve (included) and treats any ranged attack he makes at Medium range as if it were at Short range.</p>
       display: true
-    effects: []
+    effects:
+      - _id: KdFWIkWsvUG1tO1Q
+        name: Phaeron of Sautekh
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Medium Range Counts as Short
+              trigger: dialog
+              script: "[Script.MediumAsShort00m]"
+              options:
+                hideScript: "[Script.MediumAsShort00h]"
+                activateScript: "[Script.MediumAsShort00a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MediumAsShort
+        _key: "!actors.items.effects!VZfUEKdqdI3RDWCW.8WbkEaqdi6Uj090H.KdFWIkWsvUG1tO1Q"
     folder: null
     sort: 0
     ownership:
@@ -638,7 +759,27 @@ items:
       requirements: ""
       description: "<p>Undying Aristocracy: The GM gains 1 point of Ruin at the start of each of this Threat’s turns.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: 5P2jPmGMrs3esmIL
+        name: Undying Aristocracy
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Gain Ruin
+              trigger: startTurn
+              script: "[Script.GainRuin00000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: BendingReality
+        _key: "!actors.items.effects!VZfUEKdqdI3RDWCW.eIT5mUC1xFOQHFAH.5P2jPmGMrs3esmIL"
     folder: null
     sort: 0
     ownership:
@@ -756,7 +897,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: "<p>Resurrection Protocols: Spend 1 Ruin to roll 1d6 when this Threat dies; it heals 1 Wound for each Icon rolled. Once per scene.</p>"
       display: true
@@ -781,7 +922,28 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: rGqst4CEztIQVKOM
+        name: Reanimation [1d6]
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            selfOnly: true
+          scriptData:
+            - label: Reanimate
+              trigger: immediate
+              script: "[Script.Reanimate0000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Reanimation
+        _key: "!actors.items.effects!VZfUEKdqdI3RDWCW.LMsZQuJhm9UinL4R.rGqst4CEztIQVKOM"
     folder: null
     sort: 0
     ownership:

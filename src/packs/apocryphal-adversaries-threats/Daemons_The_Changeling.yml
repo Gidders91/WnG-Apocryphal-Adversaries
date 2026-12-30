@@ -494,7 +494,27 @@ items:
       requirements: ""
       description: <p>While friendly TZEENTCH DAEMON Troops are within 6m, this Threat may re-roll any ED which roll a 1.</p>
       display: true
-    effects: []
+    effects:
+      - _id: WCdBxWQKDbcXsM2w
+        name: Herald of Tzeentch
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Herald of Tzeentch
+              trigger: rollTest
+              script: "[Script.HeraldReroll000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: HeraldReroll
+        _key: "!actors.items.effects!WMd1nWI32TltjwAD.qu7B4pmUDcca59yr.WCdBxWQKDbcXsM2w"
     folder: null
     sort: 0
     ownership:
@@ -595,7 +615,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>The Changeling may spend 1 Ruin as a Simple Action to summon 1d3 Pink Horrors. See page 7.</p>
       display: true
@@ -718,7 +738,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>Spend 1 Ruin as a Ruin Action for The Changeling to vanish and reappear anywhere on the battlefield within 100m but more than 9m from an enemy.</p>
       display: true
