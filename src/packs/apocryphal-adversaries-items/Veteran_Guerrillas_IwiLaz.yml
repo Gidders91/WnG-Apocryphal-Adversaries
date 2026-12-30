@@ -1,0 +1,39 @@
+name: Veteran Guerrillas
+type: talent
+_id: IwiLaz3jbwABD29E
+img: modules/wng-core/assets/icons/talents/talent.webp
+folder: 5g8q7IPYrZpklRUa
+sort: 0
+system:
+  effect: ""
+  cost: 0
+  requirements: ""
+  description: <p>Each time [REGIMENT] Infantry, or a [REGIMENT] RAIDER, makes a ranged attack at short range, the target may not benefit from being in cover.</p>
+  display: true
+effects:
+  - _id: UZc7YGh9esRFxmeX
+    name: Veteran Guerrillas
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Ignore Cover at Short Range
+          trigger: dialog
+          script: "[Script.IgnoreCover00000]"
+          options:
+            hideScript: "[Script.RangedNotInCover]"
+            activateScript: "[Script.VeteranGue9KL00a]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: VeteranGuerrillas
+    _key: "!items.effects!IwiLaz3jbwABD29E.UZc7YGh9esRFxmeX"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!IwiLaz3jbwABD29E"

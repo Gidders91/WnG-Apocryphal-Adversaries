@@ -313,8 +313,33 @@ items:
     _id: eMn5PZL3F2v7ordw
     img: icons/svg/eye.svg
     system:
-      description: <p>Of a Valhallan Ice-Warrior regiment.</p>
-    effects: []
+      description: <p>Of a Valhallan Ice-Warrior regiment.</p><p>VALHALLAN regiments tend to have the @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.wgexMMA6o5KUYpUe]{Grim Demeanour} Regimental Doctrine.</p>
+      group: REGIMENT
+    effects:
+      - _id: Bpj2ua9V5WMjlBiv
+        name: Regimental Doctrine [Grim Demeanour]
+        img: icons/svg/eye.svg
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Offer Its Doctrine
+              trigger: onCreate
+              script: "[Script.OfferDoctrine000]"
+              options: {}
+            - label: Add Its Doctrine
+              trigger: manual
+              script: "[Script.AddDoctrine00000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: RegimentValhallan
+        _key: "!actors.items.effects!H95WoQVQb8tZIIv3.eMn5PZL3F2v7ordw.Bpj2ua9V5WMjlBiv"
     folder: null
     sort: 0
     ownership:

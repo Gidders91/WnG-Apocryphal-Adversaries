@@ -1,0 +1,38 @@
+name: MORDIAN
+type: keyword
+_id: W26whZeDckbrmhz4
+img: modules/wng-core/assets/ui/aquila-white.webp
+folder: 5g8q7IPYrZpklRUa
+sort: 0
+system:
+  description: <p>Mordian Iron Guard.</p><p>MORDIAN regiments tend to have the @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.itXQSigxGr0hDDfC]{Parade Drill} Regimental Doctrine.</p>
+  group: REGIMENT
+effects:
+  - _id: aZsiLPZCYxtTCWcw
+    name: Regimental Doctrine [Parade Drill]
+    img: modules/wng-core/assets/ui/aquila-white.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Offer Its Doctrine
+          trigger: onCreate
+          script: "[Script.OfferDoctrine000]"
+          options: {}
+        - label: Add Its Doctrine
+          trigger: manual
+          script: "[Script.AddDoctrine00000]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: RegimentMordian
+    _key: "!items.effects!W26whZeDckbrmhz4.aZsiLPZCYxtTCWcw"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!W26whZeDckbrmhz4"

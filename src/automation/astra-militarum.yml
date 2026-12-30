@@ -1,5 +1,23 @@
 # Astra Militarum
 folders: "^Astra"
+scripts:
+  # ---- Regiments. The doctrine is in the effect's name, e.g. Regimental Doctrine [Born Soldiers]
+  AddDoctrine: |
+    let doctrine = this.effect.specifier;
+    if (this.actor.items.getName(doctrine)) return this.script.notification(`${this.actor.name} already has ${doctrine}`);
+    let items = game.packs.get("wng-apocryphal-adversaries.apocryphal-adversaries-items").index;
+    await this.actor.addEffectItems(items.getName(doctrine).uuid, this.effect);
+  OfferDoctrine: |
+    if (this.actor.items.getName(this.effect.specifier)) return;
+    if (!await this.script.dialog(`<p>${this.item.name} regiments tend to have <strong>${this.effect.specifier}</strong>. Add it to ${this.actor.name}?</p>`)) return;
+    $AddDoctrine
+  ChooseRegiment: |
+    // The system replaces [REGIMENT] when another keyword of its group is added
+    let regiments = await game.packs.get("wng-apocryphal-adversaries.apocryphal-adversaries-items").getDocuments({ type: "keyword" });
+    let [regiment] = await ItemDialog.create(regiments, 1, { title: this.actor.name, text: "Choose a Regiment" });
+    if (regiment) await Item.implementation.create(regiment.toObject(), { parent: this.actor });
+  IsMonster: |
+    return !!args.target && (args.target.hasKeyword(["MONSTER", "MONSTROUS CREATURE"]) || args.target.items.some(i => i.name == "Monstrous Creature"));
 rules:
   # ---- Orders. Each is an effect to apply to the Threat or Mob that receives it.
   # Those that only grant a move or a test have nothing to apply
@@ -180,7 +198,9 @@ rules:
     rules: [Entrench]
     scripts: [{ add: { dn: '["halfCover", "fullCover"].some(c => this.actor.statuses.has(c)) ? 2 : 1' }, when: attack, if: game.combat?.round <= 1, targeter: true }]
   GrimDemeanour:
+    # The Death Korps of Krieg's own. The Regimental Doctrine of the same name is further down
     rules: [Grim Demeanour]
+    text: Wounded
     scripts:
       - { trigger: dialog, label: Ignore Wounded Penalty, script: $IgnoreWounded, hide: $NotWounded, activate: $IsWounded }
       - { trigger: rollTest, label: Succeeds on a Wrath Critical, script: $SucceedOnCritical }
@@ -423,3 +443,186 @@ rules:
     rules: ["Skull Mask of Acheron [Armageddon]"]
     transfer: { aura: 3, enemy: any }
     scripts: [{ add: { dn: 'args.actor.hasKeyword("ORK") ? 4 : 2' }, when: resolve }]
+
+  # ---- Regiments. The keyword offers its doctrine when it is added, and has a button for it on the Effects tab
+  ChooseRegiment:
+    types: [keyword]
+    match: ^\[REGIMENT\]$
+    name: Regiment
+    scripts: [{ trigger: manual, label: Choose a Regiment, script: $ChooseRegiment }]
+  RegimentArmageddon: { types: [keyword], match: ^ARMAGEDDON$, name: "Regimental Doctrine [Industrial Efficiency]", scripts: &regiment [{ trigger: onCreate, label: Offer Its Doctrine, script: $OfferDoctrine }, { trigger: manual, label: Add Its Doctrine, script: $AddDoctrine }] }
+  RegimentCadian: { types: [keyword], match: ^CADIAN$, name: "Regimental Doctrine [Born Soldiers]", scripts: *regiment }
+  RegimentCatachan: { types: [keyword], match: ^CATACHAN$, name: "Regimental Doctrine [Brutal Strength]", scripts: *regiment }
+  RegimentKrieg: { types: [keyword], match: ^KRIEG$, name: "Regimental Doctrine [Cult of Sacrifice]", scripts: *regiment }
+  RegimentElysian: { types: [keyword], match: ^ELYSIAN$, name: "Regimental Doctrine [Drop Troops]", scripts: *regiment }
+  RegimentMordian: { types: [keyword], match: ^MORDIAN$, name: "Regimental Doctrine [Parade Drill]", scripts: *regiment }
+  RegimentTallarn: { types: [keyword], match: ^TALLARN$, name: "Regimental Doctrine [Swift as the Wind]", scripts: *regiment }
+  RegimentValhallan: { types: [keyword], match: ^VALHALLAN$, name: "Regimental Doctrine [Grim Demeanour]", scripts: *regiment }
+  RegimentVostroyan: { types: [keyword], match: ^VOSTROYAN$, name: "Regimental Doctrine [Heirloom Weapons]", scripts: *regiment }
+
+  # ---- Regimental Doctrines. Drop Troops, Combined Auspex and Recon Operators have nothing to roll
+  AgileWarriors:
+    rules: [Agile Warriors]
+    name: Agile Warriors (Advancing or Running)
+    disabled: true
+    changes: [[system.combat.speed, add, 2]]
+  ArmouredSuperiority:
+    rules: [Armoured Superiority]
+    scripts:
+      - trigger: manual
+        label: Enemies within 6m Test Fear
+        script: |
+          let self = this.actor.getActiveTokens()[0]?.document;
+          if (!self) return;
+          let difficulty = { large: 3, huge: 4, gargantuan: 5 }[this.actor.system.combat.size] || 3;
+          let enemies = canvas.tokens.placeables.filter(t => t.actor && t.actor.type != "vehicle" && !t.actor.sameSideAs(this.actor) && canvas.grid.measurePath([self, t.document]).distance <= 6);
+          for (let enemy of enemies) await enemy.actor.setupGenericTest("fear", { fields: { difficulty } });
+  BlitzDivision:
+    rules: [Blitz Division]
+    name: Blitz Division (Breakneck Speed)
+    disabled: true
+    scripts: [{ trigger: prepareBaseData, label: Speed, script: 'this.actor.system.combat.speed += 2 * game.settings.get("wrath-and-glory", "tier");' }]
+  BornSoldiers:
+    rules: [Born Soldiers]
+    scripts:
+      - trigger: applyDamage
+        label: Minimum Damage
+        script: |
+          if (!args.test?.weapon?.isRanged || !args.test.result.dice.some(d => d.result == 6)) return;
+          if (args.wounds + args.shock + args.mortal < 1) args.wounds = 1;
+      - trigger: prePrepareDerivedData
+        label: Officers
+        script: |
+          if (!this.actor.hasKeyword("OFFICER")) return;
+          this.actor.system.combat.resolve.bonus += 1;
+          this.actor.system.combat.conviction.bonus += 1;
+          // Double the range within which others may use this Officer's Resolve and Conviction
+          for (let effect of this.actor.items.contents.flatMap(i => i.effects.contents)) {
+              if (effect.flags["wng-apocryphal-adversaries"]?.automation != "LeadersPresence") continue;
+              effect.system.transferData.area.radius = String(2 * effect._source.system.transferData.area.radius);
+          }
+  BrutalStrength:
+    rules: [Brutal Strength]
+    changes: [[system.attributes.strength.bonus, add, 2]]
+    scripts: [{ add: { ed: 2 }, when: melee, if: charging }]
+  CultOfSacrifice:
+    rules: [Cult of Sacrifice]
+    scripts:
+      - { trigger: dialog, label: Ignore Wounded Penalty, script: $IgnoreWounded, hide: $NotWounded, activate: $IsWounded }
+      - { note: May re-roll 1s, when: determination }
+  DisciplinedShooters:
+    rules: [Disciplined Shooters]
+    scripts: [{ trigger: dialog, label: Rapid Fire at Medium Range, script: args.fields.ed.value += Number(args.weapon.traitList.rapidFire.rating) || 0;, hide: return !args.weapon?.traitList.rapidFire;, activate: return args.fields.range == "medium"; }]
+  EliteSharpshooters:
+    rules: [Elite Sharpshooters]
+    scripts: [{ note: May re-roll 1s, when: ranged, if: args.result.aim }]
+  ExpertBombardiers:
+    rules: [Expert Bombardiers]
+    scripts: [{ trigger: dialog, label: Vox-Caster or Sentinel within 12m of the Target, script: args.fields.pool += 2;, hide: return !args.weapon?.traitList.indirect; }]
+  FireFromTheHip:
+    rules: [Fire From the Hip]
+    scripts:
+      - trigger: prepareOwnedItemBaseData
+        label: Assault
+        script: |
+          let traits = args.item.system.traits;
+          if (args.item.type == "weapon" && traits.has("rapidFire") && !traits.has("heavy") && !traits.has("assault")) traits.list.push({ name: "assault" });
+  GrimDemeanourDoctrine:
+    rules: [Grim Demeanour]
+    text: may re-roll any failures
+    scripts: [{ note: May re-roll failures, when: resolve }]
+  GunneryExperts:
+    # On the vehicle, so that it counts whoever fires the weapon
+    rules: [Gunnery Experts]
+    scripts:
+      - trigger: prepareOwnedItemBaseData
+        label: Blast and Flamer Weapons
+        script: |
+          let traits = args.item.system.traits;
+          if (args.item.type == "weapon" && (traits.has("blast") || traits.has("flamer"))) args.item.system.attack.bonus += 2;
+  HeirloomWeapons:
+    rules: [Heirloom Weapons]
+    scripts:
+      - trigger: prepareOwnedItemBaseData
+        label: Longer Ranges
+        script: |
+          if (args.item.type != "weapon" || !args.item.system.isRanged) return;
+          for (let [band, extra] of Object.entries({ short: 2, medium: 4, long: 6 })) if (Number(args.item.system.range[band])) args.item.system.range[band] = Number(args.item.system.range[band]) + extra;
+  IndustrialEfficiency:
+    rules: [Industrial Efficiency]
+    scripts: [{ trigger: preTakeDamage, label: Count AP -1 as 0, script: 'if (args.ap == 1) args.modifiers.ap.push({ label: this.effect.name, value: -1 });' }]
+  JuryRiggedRepairs:
+    rules: [Jury-Rigged Repairs]
+    scripts:
+      - trigger: manual
+        label: Repair the Vehicle
+        script: |
+          if (this.actor.type != "vehicle") return this.script.notification("Add Jury-Rigged Repairs to the vehicle itself", "warning");
+          let crew = await this.actor.system.complement.choose();
+          if (!crew) return;
+          let test = await crew.setupSkillTest("tech", { fields: { difficulty: 3 }, appendTitle: ` - ${this.effect.name}` });
+          if (!test?.result.isSuccess) return;
+          await this.actor.applyHealing({ wounds: Math.min(1, this.actor.system.combat.wounds.value) }, { messageData: this.script.getChatData() });
+          this.script.message("Repairs 1 Wound, +1 for each Exalted Icon shifted");
+  LordsApproval:
+    rules: ["Lords' Approval"]
+    scripts:
+      - trigger: dialog
+        label: Officer within 9m
+        script: args.fields.ap.value -= 1;
+        hide: $NotMelee
+        activate: |
+          let self = args.actor.getActiveTokens()[0]?.document;
+          let near = t => canvas.grid.measurePath([self, t.document]).distance <= 9;
+          return !!self && canvas.tokens.placeables.some(t => t.actor?.hasKeyword("OFFICER") && t.actor.sameSideAs(args.actor) && t.actor.sharesKeywordGroup(args.actor, "REGIMENT") && near(t));
+  MechanisedInfantry:
+    rules: [Mechanised Infantry]
+    name: Mechanised Infantry (Disembarked)
+    disabled: true
+    changes: [[system.combat.speed, add, 2]]
+  MonsterHunters:
+    rules: [Monster Hunters]
+    scripts:
+      - { trigger: dialog, label: Monster Hunters (Mortal), script: args.context.flags.monsterHunters = true;, hide: return !args.weapon?.traitList.heavy;, activate: $IsMonster }
+      - { trigger: preApplyDamage, label: Mortal (1), script: "if (!args.test?.context.flags.monsterHunters) return;\n$ExaltedMortal" }
+  ParadeDrill:
+    rules: [Parade Drill]
+    scripts: [{ trigger: dialog, label: Rapid Fire at Any Range, script: args.fields.ed.value += Number(args.weapon.traitList.rapidFire.rating) || 0;, hide: 'return !/lasgun/i.test(args.weapon?.name) || !args.weapon.traitList.rapidFire;', activate: return args.fields.aim && args.fields.range != "short"; }]
+  Pyromaniacs:
+    rules: [Pyromaniacs]
+    scripts: [{ trigger: dialog, label: Pyromaniacs, script: args.fields.ed.value += 2;, hide: return !args.weapon?.traitList.flamer;, activate: return true; }]
+  SlumFighters:
+    rules: [Slum Fighters]
+    scripts: [{ trait: [sustained], when: melee, label: Sustained }]
+  SpotterDetails:
+    rules: [Spotter Details]
+    scripts:
+      - trigger: prepareOwnedItemBaseData
+        label: Longer Ranges for Heavy Weapons
+        script: |
+          if (args.item.type != "weapon" || !args.item.system.isRanged || !args.item.system.traits.has("heavy")) return;
+          for (let [band, extra] of Object.entries({ short: 3, medium: 6, long: 9 })) if (Number(args.item.system.range[band])) args.item.system.range[band] = Number(args.item.system.range[band]) + extra;
+  SwiftAsTheWind:
+    rules: [Swift as the Wind]
+    scripts: [{ trigger: prepareBaseData, label: Speed, script: 'this.actor.system.combat.speed += this.actor.type == "vehicle" ? 2 : 1;' }]
+  TrophyHuntersDoctrine:
+    rules: [Trophy Hunters]
+    scripts:
+      - trigger: dialog
+        label: Attacking a Vehicle or Monster
+        script: args.fields.ed.value += 2;
+        hide: $NotAttack
+        activate: |
+          if (args.target?.type == "vehicle") return true;
+          $IsMonster
+  VeteranGuerrillas:
+    rules: [Veteran Guerrillas]
+    scripts: [{ trigger: dialog, label: Ignore Cover at Short Range, script: $IgnoreCover, hide: $RangedNotInCover, activate: return args.fields.range == "short"; }]
+  WildernessSurvivors:
+    rules: [Wilderness Survivors]
+    scripts:
+      - trigger: dialog
+        targeter: true
+        label: Moved Its Speed or Less
+        script: args.fields.difficulty += 1;
+        hide: return !args.weapon?.isRanged || ["halfCover", "fullCover"].some(c => this.actor.statuses.has(c));

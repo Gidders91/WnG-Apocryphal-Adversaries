@@ -14,7 +14,7 @@
 //   match       pattern for the full item name, instead of "rules"
 //   text        pattern the printed rule text must contain
 //   skip        pattern the printed rule text must not contain
-//   types       item types
+//   types       item types. Keywords only match a rule that names them here
 //   only        actor names
 //   items       true for compendium items only, not the copies on actors
 //   skipActors  actor names
@@ -299,7 +299,7 @@ function matches(rule, item, actor, folder, name, text) {
   if (rule.folders && !rule.folders.test(folder)) return false;
   if (rule.names.length && !rule.names.includes(name)) return false;
   if (rule.match && !new RegExp(rule.match, "i").test(plain(item.name))) return false;
-  if (rule.types && !rule.types.includes(item.type)) return false;
+  if (rule.types ? !rule.types.includes(item.type) : item.type === "keyword") return false;
   if (rule.items && actor) return false;
   if (rule.only && !list(rule.only).includes(actor)) return false;
   if (rule.skipActors?.includes(actor)) return false;
@@ -334,7 +334,6 @@ function printedDamage(item, name, text) {
 const damagePowers = [];
 
 function automate(item, actor, folder, keyPrefix) {
-  if (item.type === "keyword") return 0;
   const kept = (item.effects ?? []).filter((e) => !e.flags?.[MODULE]?.automation);
   const text = plain(`${item.system?.description ?? ""} ${item.system?.effect ?? ""}`);
   const name = simple(item.name);

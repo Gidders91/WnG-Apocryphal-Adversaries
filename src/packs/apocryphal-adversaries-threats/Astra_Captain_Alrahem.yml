@@ -313,8 +313,33 @@ items:
     _id: aFupxERiYyVMdu89
     img: icons/svg/eye.svg
     system:
-      description: <p>Of a Tallarn desert-raider regiment.</p>
-    effects: []
+      description: <p>Of a Tallarn desert-raider regiment.</p><p>TALLARN regiments tend to have the @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.eUs23sycwa1AucDY]{Swift as the Wind} Regimental Doctrine.</p>
+      group: REGIMENT
+    effects:
+      - _id: RVWKWgBWT5bEs0qW
+        name: Regimental Doctrine [Swift as the Wind]
+        img: icons/svg/eye.svg
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Offer Its Doctrine
+              trigger: onCreate
+              script: "[Script.OfferDoctrine000]"
+              options: {}
+            - label: Add Its Doctrine
+              trigger: manual
+              script: "[Script.AddDoctrine00000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: RegimentTallarn
+        _key: "!actors.items.effects!YvyiPAKoC0w5vaBr.aFupxERiYyVMdu89.RVWKWgBWT5bEs0qW"
     folder: null
     sort: 0
     ownership:

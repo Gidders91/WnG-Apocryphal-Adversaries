@@ -1,0 +1,43 @@
+name: Cult of Sacrifice
+type: talent
+_id: ZPYJD1Iv1JHeLGjp
+img: modules/wng-core/assets/icons/talents/talent.webp
+folder: 5g8q7IPYrZpklRUa
+sort: 0
+system:
+  effect: ""
+  cost: 0
+  requirements: ""
+  description: <p>[REGIMENT] Threats do not suffer the penalties for being Wounded and may re-roll any dice which roll 1 when rolling Determination.</p><p>@UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.PcvYVSubsj29Dyd3]{KRIEG} regiments tend to have this Regimental Doctrine.</p>
+  display: true
+effects:
+  - _id: VEK7RBTt3MDeOoF5
+    name: Cult of Sacrifice
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Ignore Wounded Penalty
+          trigger: dialog
+          script: "[Script.IgnoreWounded000]"
+          options:
+            hideScript: "[Script.NotWounded000000]"
+            activateScript: "[Script.IsWounded0000000]"
+        - label: Cult of Sacrifice
+          trigger: rollTest
+          script: "[Script.CultOfSacrVON01m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: CultOfSacrifice
+    _key: "!items.effects!ZPYJD1Iv1JHeLGjp.VEK7RBTt3MDeOoF5"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!ZPYJD1Iv1JHeLGjp"

@@ -1,0 +1,37 @@
+name: Industrial Efficiency
+type: talent
+_id: IWhfAEqyezLuBYh2
+img: modules/wng-core/assets/icons/talents/talent.webp
+folder: 5g8q7IPYrZpklRUa
+sort: 0
+system:
+  effect: ""
+  cost: 0
+  requirements: ""
+  description: <p>Each time an attack with an AP of -1 is made against a [REGIMENT] Threat, count the AP as 0 instead.</p><p>@UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.Pg22A2E2ss00QjcK]{ARMAGEDDON} regiments tend to have this Regimental Doctrine.</p>
+  display: true
+effects:
+  - _id: tcfs77SLag2FlCI4
+    name: Industrial Efficiency
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Count AP -1 as 0
+          trigger: preTakeDamage
+          script: "[Script.IndustrialkSe00m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: IndustrialEfficiency
+    _key: "!items.effects!IWhfAEqyezLuBYh2.tcfs77SLag2FlCI4"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!IWhfAEqyezLuBYh2"

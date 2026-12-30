@@ -313,8 +313,33 @@ items:
     _id: YgHyXsiEksDpm4Ui
     img: icons/svg/eye.svg
     system:
-      description: <p>Of a Catachan jungle-fighter regiment.</p>
-    effects: []
+      description: <p>Of a Catachan jungle-fighter regiment.</p><p>CATACHAN regiments tend to have the @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.IdlOwxeeIpOq9AXs]{Brutal Strength} Regimental Doctrine.</p>
+      group: REGIMENT
+    effects:
+      - _id: cpEGbmQRkPFxgTN8
+        name: Regimental Doctrine [Brutal Strength]
+        img: icons/svg/eye.svg
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Offer Its Doctrine
+              trigger: onCreate
+              script: "[Script.OfferDoctrine000]"
+              options: {}
+            - label: Add Its Doctrine
+              trigger: manual
+              script: "[Script.AddDoctrine00000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: RegimentCatachan
+        _key: "!actors.items.effects!Y55rUK8g1NBdtOi6.YgHyXsiEksDpm4Ui.cpEGbmQRkPFxgTN8"
     folder: null
     sort: 0
     ownership:

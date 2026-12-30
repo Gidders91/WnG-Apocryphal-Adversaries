@@ -1,0 +1,39 @@
+name: Lords’ Approval
+type: talent
+_id: lT8xzgvA84L8CKKq
+img: modules/wng-core/assets/icons/talents/talent.webp
+folder: 5g8q7IPYrZpklRUa
+sort: 0
+system:
+  effect: ""
+  cost: 0
+  requirements: ""
+  description: <p>[REGIMENT] Infantry within 9m of a [REGIMENT] OFFICER improve the AP of their melee attacks by 1 (i.e., from AP -1 to AP -2).</p>
+  display: true
+effects:
+  - _id: Ytclu50XxjhR9nKC
+    name: Lords’ Approval
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Officer within 9m
+          trigger: dialog
+          script: "[Script.LordsApproval00m]"
+          options:
+            hideScript: "[Script.NotMelee00000000]"
+            activateScript: "[Script.LordsApproval00a]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: LordsApproval
+    _key: "!items.effects!lT8xzgvA84L8CKKq.Ytclu50XxjhR9nKC"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!lT8xzgvA84L8CKKq"

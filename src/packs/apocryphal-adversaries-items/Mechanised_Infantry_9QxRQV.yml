@@ -1,0 +1,39 @@
+name: Mechanised Infantry
+type: talent
+_id: 9QxRQVgGMk0pvEeF
+img: modules/wng-core/assets/icons/talents/talent.webp
+folder: 5g8q7IPYrZpklRUa
+sort: 0
+system:
+  effect: ""
+  cost: 0
+  requirements: ""
+  description: <p>When a [REGIMENT] Threat disembarks from a TRANSPORT vehicle, they may add +2 to their Speed.</p>
+  display: true
+effects:
+  - _id: 0oyKrbJt8nzDxNJK
+    name: Mechanised Infantry (Disembarked)
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData: []
+      changes:
+        - key: system.combat.speed
+          type: add
+          value: 2
+          phase: initial
+          priority: null
+    disabled: true
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: MechanisedInfantry
+    _key: "!items.effects!9QxRQVgGMk0pvEeF.0oyKrbJt8nzDxNJK"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!9QxRQVgGMk0pvEeF"

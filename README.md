@@ -73,10 +73,10 @@ Install them for the full, linked experience.
 | T'au Empire | 59 | 50 | Battlesuits, drones, Kroot and Vespid; grav-tanks |
 | Asuryani | 45 | 33 | Aspect shrines, Phoenix Lords, Engines of Vaul |
 | Daemonic Legions | 52 | 86 | Four gods and Be'Lakor; four psychic disciplines |
-| Astra Militarum | 88 | 42 | Cadia, Catachan, Krieg; Tempestus; named heroes |
+| Astra Militarum | 88 | 80 | Cadia, Catachan, Krieg; Tempestus; named heroes; Regimental Doctrines |
 | Malicious Miscellany | 63 | 27 | Slaugth, Hrud, Seraphon, Agents of the Imperium |
 | Heretic Astartes | 111 | 181 | Base legion plus Death Guard, Emperor's Children, Thousand Sons, World Eaters |
-| **Total** | **594** | **580** | |
+| **Total** | **594** | **618** | |
 
 Source PDF revisions and per-faction conversion notes live in
 [CONVERSION-STATUS.md](CONVERSION-STATUS.md).

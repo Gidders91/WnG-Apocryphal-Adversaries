@@ -313,8 +313,33 @@ items:
     _id: bkBvGXwmnKNGjF2q
     img: icons/svg/eye.svg
     system:
-      description: <p>Of a Cadian regiment.</p>
-    effects: []
+      description: <p>Of a Cadian regiment.</p><p>CADIAN regiments tend to have the @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.sfggtkDpqhocxZaW]{Born Soldiers} Regimental Doctrine.</p>
+      group: REGIMENT
+    effects:
+      - _id: Ll8Dka2u09HzWwiY
+        name: Regimental Doctrine [Born Soldiers]
+        img: icons/svg/eye.svg
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Offer Its Doctrine
+              trigger: onCreate
+              script: "[Script.OfferDoctrine000]"
+              options: {}
+            - label: Add Its Doctrine
+              trigger: manual
+              script: "[Script.AddDoctrine00000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: RegimentCadian
+        _key: "!actors.items.effects!KWq6tnhVGUYzx0TB.bkBvGXwmnKNGjF2q.Ll8Dka2u09HzWwiY"
     folder: null
     sort: 0
     ownership:
