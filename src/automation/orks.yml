@@ -29,9 +29,7 @@ rules:
           - { trigger: dialog, label: Attacking Monster or Vehicle, script: $TierDice, hide: $NotAttack }
   MobRule:
     rules: [Mob Rule]
-    effects:
-      - scripts:
-          - { trigger: dialog, label: Bonus Icons for Resolve Tests, script: "[Script.h1WkW797i4p2I1fo]", hide: "[Script.sPGM5PQudnBtx7f3]", activate: "[Script.RVndp78fwAn8MGAw]" }
+    scripts: [{ trigger: dialog, label: Mob Rule, script: args.fields.icons += Math.floor(args.actor.system.mob.value / 10);, hide: return !args.context.resolve || !(args.actor.system.mob?.value >= 10);, activate: return true; }]
   EreWeGo:
     rules: ["'Ere We Go"]
     effects:
@@ -139,6 +137,14 @@ rules:
     effects:
       - scripts:
           - { trigger: dialog, label: Melee Surprise Attack, script: $BrutalAttack, hide: $NotMelee }
+  RedSkullKommandos:
+    # A Kommando whose [CLAN] is not filled in yet counts as a Blood Axe
+    rules: [Red Skull Kommandos]
+    transfer: { aura: 6, ally: "KOMMANDO & BLOOD AXE, BLOOD AXES, [CLAN]", includeSelf: true }
+    scripts: [{ trigger: prepareDerivedData, label: Speed, script: if (this.actor.system.combat.stealth > 0) this.actor.system.combat.speed += 2; }]
+  TraktorBlasta:
+    rules: [Traktor Blasta]
+    scripts: [{ label: Flying Target, add: { ed: 2 }, when: ranged, if: 'args.weapon.name == "Traktor Blasta" && (args.target?.hasKeyword("FLYER") || args.target?.statuses.has("flying") || args.target?.system.combat.fly > 0)' }]
   KunninInfiltrator:
     rules: ["Kunnin' Infiltrator", Sneaky Gitz]
     effects:
@@ -674,7 +680,7 @@ rules:
         script: |
           let ranged = args.weapon.isRanged;
           let weapons = args.actor.itemTypes.weapon.filter(w => w.system.isEquipped && (ranged ? w.isRanged : /dread klaw/i.test(w.name)));
-          args.fields.difficulty -= Math.min(weapons.length, (args.context.multi - 1) * 2);
+          args.fields.difficulty -= Math.min(2 + weapons.length, (args.context.multi - 1) * 2);
   DrillBoss:
     rules: [Drill Boss]
     transfer: { aura: 9, filter: 'return !/^stormboy/i.test(this.actor.name);' }

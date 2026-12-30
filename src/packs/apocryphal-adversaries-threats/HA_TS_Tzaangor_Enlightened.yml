@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -384,7 +385,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 11
+        base: 6
         bonus: 0
         rank: none
       ed:
@@ -525,7 +526,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 9
+        base: 4
         bonus: 0
         rank: none
       ed:
@@ -585,6 +586,26 @@ items:
       display: true
     effects:
       - _id: XhaMJgJlNfdJ5AVC
+        name: Dark Pacts
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Swear a Dark Pact
+              trigger: manual
+              script: "[Script.DarkPacts000000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DarkPacts
+        _key: "!actors.items.effects!63xwag4amYiY2Ta6.tEaJjLgM9W07nwwG.XhaMJgJlNfdJ5AVC"
+      - _id: Kow8SDr1HA8TByoO
         name: "Dark Pact: Blood for the Blood God"
         img: modules/wng-core/assets/icons/talents/talent.webp
         type: base
@@ -602,11 +623,11 @@ items:
               trigger: dialog
               script: "[Script.TierDice00000000]"
               options:
-                hideScript: "[Script.DarkPacts000001h]"
-                activateScript: "[Script.DarkPacts000001a]"
+                hideScript: "[Script.DarkPacts000011h]"
+                activateScript: "[Script.DarkPacts000011a]"
             - label: Until the End of the Turn
               trigger: endTurn
-              script: "[Script.DarkPacts000002m]"
+              script: "[Script.DarkPacts000012m]"
               options: {}
         disabled: false
         transfer: true
@@ -614,8 +635,8 @@ items:
         flags:
           wng-apocryphal-adversaries:
             automation: DarkPacts
-        _key: "!actors.items.effects!63xwag4amYiY2Ta6.tEaJjLgM9W07nwwG.XhaMJgJlNfdJ5AVC"
-      - _id: Kow8SDr1HA8TByoO
+        _key: "!actors.items.effects!63xwag4amYiY2Ta6.tEaJjLgM9W07nwwG.Kow8SDr1HA8TByoO"
+      - _id: VRzB5ExnNJuUlDOr
         name: "Dark Pact: Graceful Killer"
         img: modules/wng-core/assets/icons/talents/talent.webp
         type: base
@@ -631,15 +652,15 @@ items:
               options: {}
             - label: Rending (2)
               trigger: prepareOwnedItemBaseData
-              script: "[Script.DarkPacts000011m]"
+              script: "[Script.DarkPacts000021m]"
               options: {}
             - label: Extra Damage (SLAANESH)
               trigger: preComputeDamage
-              script: "[Script.DarkPacts000012m]"
+              script: "[Script.DarkPacts000022m]"
               options: {}
             - label: Until the End of the Turn
               trigger: endTurn
-              script: "[Script.DarkPacts000013m]"
+              script: "[Script.DarkPacts000023m]"
               options: {}
         disabled: false
         transfer: true
@@ -647,8 +668,8 @@ items:
         flags:
           wng-apocryphal-adversaries:
             automation: DarkPacts
-        _key: "!actors.items.effects!63xwag4amYiY2Ta6.tEaJjLgM9W07nwwG.Kow8SDr1HA8TByoO"
-      - _id: VRzB5ExnNJuUlDOr
+        _key: "!actors.items.effects!63xwag4amYiY2Ta6.tEaJjLgM9W07nwwG.VRzB5ExnNJuUlDOr"
+      - _id: Suf26Ylyvc3TyN9b
         name: "Dark Pact: Implacable"
         img: modules/wng-core/assets/icons/talents/talent.webp
         type: base
@@ -660,7 +681,7 @@ items:
           scriptData:
             - label: The Price
               trigger: immediate
-              script: "[Script.DarkPacts000020m]"
+              script: "[Script.DarkPacts000030m]"
               options: {}
             - label: Ignore Wounded Penalty
               trigger: dialog
@@ -670,11 +691,11 @@ items:
                 activateScript: "[Script.IsWounded0000000]"
             - label: Until the End of the Next Turn
               trigger: endTurn
-              script: "[Script.DarkPacts000022m]"
+              script: "[Script.DarkPacts000032m]"
               options: {}
             - label: Condition Immunity
               trigger: updateDocument
-              script: "[Script.DarkPacts000023m]"
+              script: "[Script.DarkPacts000033m]"
               options: {}
         disabled: false
         transfer: true
@@ -682,8 +703,8 @@ items:
         flags:
           wng-apocryphal-adversaries:
             automation: DarkPacts
-        _key: "!actors.items.effects!63xwag4amYiY2Ta6.tEaJjLgM9W07nwwG.VRzB5ExnNJuUlDOr"
-      - _id: Suf26Ylyvc3TyN9b
+        _key: "!actors.items.effects!63xwag4amYiY2Ta6.tEaJjLgM9W07nwwG.Suf26Ylyvc3TyN9b"
+      - _id: XLMy0H5MHjT3tCB7
         name: "Dark Pact: Protected by Fate"
         img: modules/wng-core/assets/icons/talents/talent.webp
         type: base
@@ -699,14 +720,14 @@ items:
               options: {}
             - label: Protected by Fate
               trigger: dialog
-              script: "[Script.DarkPacts000031m]"
+              script: "[Script.DarkPacts000041m]"
               options:
-                hideScript: "[Script.DarkPacts000031h]"
-                activateScript: "[Script.DarkPacts000031a]"
+                hideScript: "[Script.DarkPacts000041h]"
+                activateScript: "[Script.DarkPacts000041a]"
                 targeter: true
             - label: Complication (TZEENTCH)
               trigger: targeted
-              script: "[Script.DarkPacts000032m]"
+              script: "[Script.DarkPacts000042m]"
               options: {}
             - label: Ends on the Source's Next Turn
               trigger: updateCombat
@@ -718,7 +739,7 @@ items:
         flags:
           wng-apocryphal-adversaries:
             automation: DarkPacts
-        _key: "!actors.items.effects!63xwag4amYiY2Ta6.tEaJjLgM9W07nwwG.Suf26Ylyvc3TyN9b"
+        _key: "!actors.items.effects!63xwag4amYiY2Ta6.tEaJjLgM9W07nwwG.XLMy0H5MHjT3tCB7"
     folder: null
     sort: 0
     ownership:

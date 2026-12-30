@@ -214,7 +214,7 @@ system:
       bonus: 0
       max: 10
     determination:
-      bonus: 4
+      bonus: 0
       total: 0
     shock:
       value: 0
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -384,7 +385,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 12
+        base: 8
         bonus: 0
         rank: none
       ed:
@@ -547,7 +548,29 @@ items:
       requirements: ""
       description: <p>Yriel’s Determination is based on his Willpower rather than Toughness.</p>
       display: true
-    effects: []
+    effects:
+      - _id: qOJm0Gy6BMu09hfx
+        name: Enduring Resolve [Willpower]
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData: []
+          changes:
+            - key: system.combat.determination.attribute
+              type: override
+              value: willpower
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: EnduringResolve
+        _key: "!actors.items.effects!9P46eQ09jEsIhc0s.jdZxQ8qWhO5secD2.qOJm0Gy6BMu09hfx"
     folder: null
     sort: 0
     ownership:

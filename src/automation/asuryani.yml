@@ -233,6 +233,29 @@ rules:
     match: ^Wrath
     scripts: [{ note: "Wrath Critical: may move up to double its Speed", if: args.result.isWrathCritical }]
 
+  # ---- Determination that is not simply Toughness. Each effect's name says what it adds
+  FatedSurvival:
+    rules: [Determination]
+    text: ^Fated Survival
+    effects: [{ name: "Fated Survival [Willpower]", changes: [[system.combat.determination.attribute, override, willpower]] }]
+  EnduringResolve:
+    rules: [Enduring Resolve]
+    effects: [{ name: "Enduring Resolve [Willpower]", changes: [[system.combat.determination.attribute, override, willpower]] }]
+  ArmourOfVaul:
+    rules: [Armour of Vaul]
+    types: [talent]
+    effects:
+      - name: Armour of Vaul [Resolve]
+        scripts: [{ trigger: prepareDerivedData, label: Determination, script: this.actor.system.combat.determination.total = this.actor.system.combat.resolve.total; }]
+  GracefulAvoidance:
+    rules: [Determination]
+    only: Jain Zar, the Storm of Silence
+    effects: [{ name: "Graceful Avoidance [+3 dice]", changes: [[system.combat.determination.bonus, add, 3]] }]
+  WraithboneResilience:
+    rules: [Determination]
+    text: ^Wraithbone Resilience
+    effects: [{ name: "Wraithbone Resilience [+3 dice]", changes: [[system.combat.determination.bonus, add, 3]] }]
+
   # ---- Adversary Traits, Craftworlds and Remnants of Glory
   AmbushOfBlades:
     rules: [Ambush of Blades]

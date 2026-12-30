@@ -5,7 +5,8 @@ scripts:
   # Contagion Range is the GM's current Ruin in metres. A victim near several carriers suffers each Contagion once
   Contagion: |
     let near = [...this.actor.allApplicableEffects()].find(effect => {
-        let source = effect.name == this.effect.name && effect.sourceActor;
+        if (effect.name != this.effect.name) return false;
+        let source = effect.sourceActor;
         let [from, to] = [source, this.actor].map(a => a?.getActiveTokens()[0]?.document);
         if (!from || !to) return false;
         let tier = game.settings.get("wrath-and-glory", "tier");
@@ -165,14 +166,30 @@ rules:
     rules: [Red Butcher]
     scripts: [{ gain: mortal, when: melee, ruin: 1 }]
 
-  # ---- Dark Pacts, on every Champion. Apply the chosen boon: the Threat that swears the Pact pays the Ruin and rolls
-  # for the price, while Legionaries who share in it (Command the Damned, Exalted Pact) get the boon alone
+  # ---- Dark Pacts, on every Champion. The button on the sheet offers the four boons. The Threat that swears the Pact
+  # pays the Ruin and rolls for the price, while targeted allies (Command the Damned, Exalted Pact) get the boon alone
   DarkPacts:
     rules: [Champion]
     text: see Dark Pacts
     effects:
+      - name: Dark Pacts
+        scripts:
+          - trigger: manual
+            label: Swear a Dark Pact
+            script: |
+              let pacts = this.effect.item.effects.filter(e => e.name.startsWith("Dark Pact: "));
+              let choice = await foundry.applications.api.Dialog.wait({
+                  window: { title: "Dark Pact (1 Ruin)" },
+                  content: `<p>Which boon does <strong>${this.actor.name}</strong> ask for? Targeted allies share it.</p>`,
+                  buttons: pacts.map(e => ({ action: e.id, label: e.name.replace("Dark Pact: ", "") })),
+                  rejectClose: false
+              });
+              let pact = pacts.find(e => e.id == choice);
+              if (!pact) return;
+              let allies = [...game.user.targets].map(t => t.actor).filter(a => a && a.uuid != this.actor.uuid && a.sameSideAs(this.actor) && a.hasKeyword("HERETIC ASTARTES"));
+              for (let actor of [this.actor, ...allies]) await actor.applyEffect({ effects: [pact] });
       - name: "Dark Pact: Blood for the Blood God"
-        transfer: &pact { target: true, ally: HERETIC ASTARTES }
+        transfer: &pact { target: true, ally: HERETIC ASTARTES, button: false }
         scripts:
           - { trigger: immediate, label: The Price, script: $DarkPactPrice }
           - { trigger: dialog, label: "Dark Pact (KHORNE)", script: $TierDice, hide: 'return !args.weapon?.isMelee || !args.actor.hasKeyword("KHORNE");', activate: return true; }

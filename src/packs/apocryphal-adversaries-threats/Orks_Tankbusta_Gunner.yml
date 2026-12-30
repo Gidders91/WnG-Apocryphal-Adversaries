@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -366,6 +367,7 @@ items:
         base: 0
         bonus: 0
         rank: none
+        dice: 1d3
       ap:
         base: -2
         bonus: 0
@@ -444,7 +446,7 @@ items:
     system:
       quantity: 1
       rarity: common
-      description: <p>Demolition charge (1). Brutal, Blast (2), Waaagh!</p>
+      description: "<p>Demolition charge (1). Brutal, Blast (2), Waaagh!</p><p>Fixed damage: Strength is not added.</p>"
       value: 0
       keywords: ""
       equipped: true
@@ -453,6 +455,7 @@ items:
         bonus: 0
         rank: none
       damage:
+        attribute: ""
         base: 16
         bonus: 0
         rank: none
@@ -509,6 +512,7 @@ items:
         base: 0
         bonus: 0
         rank: none
+        dice: 2d3
       ap:
         base: -2
         bonus: 0
@@ -674,7 +678,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Orks gain 1 Icon on all Resolve tests for every 10 Ork Threats present on the battlefield.</p>
+      description: <p>Ork Mobs gain 1 Icon on all Resolve tests for every 10 Orks in the Mob.</p>
       display: true
     effects:
       - _id: tdrgcrAWFsN74SlM
@@ -686,12 +690,12 @@ items:
             type: document
             documentType: Actor
           scriptData:
-            - label: Bonus Icons for Resolve Tests
+            - label: Mob Rule
               trigger: dialog
-              script: "[Script.h1WkW797i4p2I1fo]"
+              script: "[Script.MobRule00000000m]"
               options:
-                hideScript: "[Script.sPGM5PQudnBtx7f3]"
-                activateScript: "[Script.RVndp78fwAn8MGAw]"
+                hideScript: "[Script.MobRule00000000h]"
+                activateScript: "[Script.MobRule00000000a]"
         disabled: false
         transfer: true
         statuses: []

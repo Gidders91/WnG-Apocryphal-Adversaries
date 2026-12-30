@@ -1151,15 +1151,16 @@ let marked = {
         transferData: {type: "document", documentType: "Actor"},
         scriptData: [
             {
-                // Runs in the attacker's dialog. Several instances still give only +2
+                // Runs in the attacker's dialog. Several instances still give only +2. It is ticked for T'au
+                // attackers, and left for the GM to tick for anyone else
                 label: "Marked",
                 trigger: "dialog",
                 script: "args.fields.pool += 2;",
                 options: {
                     targeter: true,
                     hideScript: "return !args.weapon?.isRanged || args.weapon.traitList.markerlight || this.actor.effects.find(e => e.name == 'Marked') != this.effect;",
-                    activateScript: "return true;",
-                    submissionScript: "if (args.actor.hasKeyword('T’AU EMPIRE')) this.effect.delete();"
+                    activateScript: "return args.actor.itemTypes.keyword.some(k => /^t.au\\\\b/i.test(k.name));",
+                    submissionScript: "if (args.actor.itemTypes.keyword.some(k => /^t.au empire/i.test(k.name)) || [...args.actor.allApplicableEffects()].some(e => e.name.startsWith('Unifying Influence'))) this.effect.delete();"
                 }
             },
             {

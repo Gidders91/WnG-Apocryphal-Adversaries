@@ -214,7 +214,7 @@ system:
       bonus: 0
       max: 14
     determination:
-      bonus: 3
+      bonus: 0
       total: 0
     shock:
       value: 0
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -371,7 +372,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 12
+        base: 5
         bonus: 0
         rank: none
       ed:
@@ -464,7 +465,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 14
+        base: 7
         bonus: 0
         rank: none
       ed:
@@ -511,7 +512,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 11
+        base: 4
         bonus: 0
         rank: none
       ed:
@@ -781,6 +782,7 @@ items:
           transferData:
             type: target
             documentType: Actor
+            testIndependent: true
           scriptData:
             - label: Add Condition
               trigger: immediate
@@ -1043,6 +1045,28 @@ items:
         dn: null
         type: ""
     effects:
+      - _id: u84jm9im6AShVOf0
+        name: Graceful Avoidance [+3 dice]
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData: []
+          changes:
+            - key: system.combat.determination.bonus
+              type: add
+              value: 3
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: GracefulAvoidance
+        _key: "!actors.items.effects!hH4x5LwUSStCvKGH.7qQhYNrvPfDNlmKE.u84jm9im6AShVOf0"
       - _id: H1IBuodsyj5xHMuf
         name: Mortal Wounds
         img: modules/wng-core/assets/icons/abilities/ability.webp

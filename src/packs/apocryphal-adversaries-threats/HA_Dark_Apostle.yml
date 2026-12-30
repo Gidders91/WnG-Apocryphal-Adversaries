@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -444,7 +445,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 13
+        base: 5
         bonus: 0
         rank: none
       ed:
@@ -623,6 +624,26 @@ items:
       display: true
     effects:
       - _id: ZWcvr3i0SN4u2eMn
+        name: Dark Pacts
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Swear a Dark Pact
+              trigger: manual
+              script: "[Script.DarkPacts000000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DarkPacts
+        _key: "!actors.items.effects!qdoKIkzivjZ5bdbg.jrtXDRNsRXguit5H.ZWcvr3i0SN4u2eMn"
+      - _id: 3fgAXBJJYQBmW6tK
         name: "Dark Pact: Blood for the Blood God"
         img: modules/wng-core/assets/icons/talents/talent.webp
         type: base
@@ -640,11 +661,11 @@ items:
               trigger: dialog
               script: "[Script.TierDice00000000]"
               options:
-                hideScript: "[Script.DarkPacts000001h]"
-                activateScript: "[Script.DarkPacts000001a]"
+                hideScript: "[Script.DarkPacts000011h]"
+                activateScript: "[Script.DarkPacts000011a]"
             - label: Until the End of the Turn
               trigger: endTurn
-              script: "[Script.DarkPacts000002m]"
+              script: "[Script.DarkPacts000012m]"
               options: {}
         disabled: false
         transfer: true
@@ -652,8 +673,8 @@ items:
         flags:
           wng-apocryphal-adversaries:
             automation: DarkPacts
-        _key: "!actors.items.effects!qdoKIkzivjZ5bdbg.jrtXDRNsRXguit5H.ZWcvr3i0SN4u2eMn"
-      - _id: 3fgAXBJJYQBmW6tK
+        _key: "!actors.items.effects!qdoKIkzivjZ5bdbg.jrtXDRNsRXguit5H.3fgAXBJJYQBmW6tK"
+      - _id: s3vbDeTNOCj1On9G
         name: "Dark Pact: Graceful Killer"
         img: modules/wng-core/assets/icons/talents/talent.webp
         type: base
@@ -669,15 +690,15 @@ items:
               options: {}
             - label: Rending (2)
               trigger: prepareOwnedItemBaseData
-              script: "[Script.DarkPacts000011m]"
+              script: "[Script.DarkPacts000021m]"
               options: {}
             - label: Extra Damage (SLAANESH)
               trigger: preComputeDamage
-              script: "[Script.DarkPacts000012m]"
+              script: "[Script.DarkPacts000022m]"
               options: {}
             - label: Until the End of the Turn
               trigger: endTurn
-              script: "[Script.DarkPacts000013m]"
+              script: "[Script.DarkPacts000023m]"
               options: {}
         disabled: false
         transfer: true
@@ -685,8 +706,8 @@ items:
         flags:
           wng-apocryphal-adversaries:
             automation: DarkPacts
-        _key: "!actors.items.effects!qdoKIkzivjZ5bdbg.jrtXDRNsRXguit5H.3fgAXBJJYQBmW6tK"
-      - _id: s3vbDeTNOCj1On9G
+        _key: "!actors.items.effects!qdoKIkzivjZ5bdbg.jrtXDRNsRXguit5H.s3vbDeTNOCj1On9G"
+      - _id: sMTvR5mG33A354pB
         name: "Dark Pact: Implacable"
         img: modules/wng-core/assets/icons/talents/talent.webp
         type: base
@@ -698,7 +719,7 @@ items:
           scriptData:
             - label: The Price
               trigger: immediate
-              script: "[Script.DarkPacts000020m]"
+              script: "[Script.DarkPacts000030m]"
               options: {}
             - label: Ignore Wounded Penalty
               trigger: dialog
@@ -708,11 +729,11 @@ items:
                 activateScript: "[Script.IsWounded0000000]"
             - label: Until the End of the Next Turn
               trigger: endTurn
-              script: "[Script.DarkPacts000022m]"
+              script: "[Script.DarkPacts000032m]"
               options: {}
             - label: Condition Immunity
               trigger: updateDocument
-              script: "[Script.DarkPacts000023m]"
+              script: "[Script.DarkPacts000033m]"
               options: {}
         disabled: false
         transfer: true
@@ -720,8 +741,8 @@ items:
         flags:
           wng-apocryphal-adversaries:
             automation: DarkPacts
-        _key: "!actors.items.effects!qdoKIkzivjZ5bdbg.jrtXDRNsRXguit5H.s3vbDeTNOCj1On9G"
-      - _id: sMTvR5mG33A354pB
+        _key: "!actors.items.effects!qdoKIkzivjZ5bdbg.jrtXDRNsRXguit5H.sMTvR5mG33A354pB"
+      - _id: 15reIaE37wXlN95F
         name: "Dark Pact: Protected by Fate"
         img: modules/wng-core/assets/icons/talents/talent.webp
         type: base
@@ -737,14 +758,14 @@ items:
               options: {}
             - label: Protected by Fate
               trigger: dialog
-              script: "[Script.DarkPacts000031m]"
+              script: "[Script.DarkPacts000041m]"
               options:
-                hideScript: "[Script.DarkPacts000031h]"
-                activateScript: "[Script.DarkPacts000031a]"
+                hideScript: "[Script.DarkPacts000041h]"
+                activateScript: "[Script.DarkPacts000041a]"
                 targeter: true
             - label: Complication (TZEENTCH)
               trigger: targeted
-              script: "[Script.DarkPacts000032m]"
+              script: "[Script.DarkPacts000042m]"
               options: {}
             - label: Ends on the Source's Next Turn
               trigger: updateCombat
@@ -756,7 +777,7 @@ items:
         flags:
           wng-apocryphal-adversaries:
             automation: DarkPacts
-        _key: "!actors.items.effects!qdoKIkzivjZ5bdbg.jrtXDRNsRXguit5H.sMTvR5mG33A354pB"
+        _key: "!actors.items.effects!qdoKIkzivjZ5bdbg.jrtXDRNsRXguit5H.15reIaE37wXlN95F"
     folder: null
     sort: 0
     ownership:

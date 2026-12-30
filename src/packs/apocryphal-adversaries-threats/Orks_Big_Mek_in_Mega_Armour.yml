@@ -256,13 +256,14 @@ prototypeToken:
   prependAdjective: false
   texture:
     src: modules/wng-core/assets/tokens/orks.webp
-    scaleX: 2
-    scaleY: 2
+    scaleX: 1
+    scaleY: 1
     offsetX: 0
     offsetY: 0
     rotation: 0
   width: 2
   height: 2
+  depth: 2
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -410,15 +411,15 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 18
+        base: 6
         bonus: 0
         rank: none
       ed:
-        base: 3
+        base: 5
         bonus: 0
         rank: none
       ap:
-        base: -1
+        base: -3
         bonus: 0
         rank: none
       category: melee
@@ -431,7 +432,9 @@ items:
       ammo: ""
       salvo: 0
       traits:
-        - name: reliable
+        - name: brutal
+        - name: unwieldy
+          rating: 3
         - name: waaagh!
       upgrades: []
     effects: []
@@ -457,7 +460,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 19
+        base: 7
         bonus: 0
         rank: none
       ed:
@@ -587,6 +590,144 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!iAQ5YeE1WH5344xQ.nE3nJSe39eYQsoR4"
+  - name: Shokk Attack Gun
+    type: weapon
+    _id: iFOihOT5qDbLFRDx
+    img: modules/wng-core/assets/icons/weapons/ranged-weapon.webp
+    system:
+      quantity: 1
+      rarity: rare
+      description: "<p>Kontrapshunz option (one only). Damage Special / Salvo Special / Blast (Special). Attacking is a Full-Round Action: nominate a point in range and line of sight and make a Ballistic Skill test at DN 3 (a failed attack scatters). Roll 3d3 &mdash; that many Snotlings are fired and it is also the Blast size. For each Snotling in the Blast roll 1d6: 1 = no effect; 2-3 = forms a frenzied mob with survivors; 4-5 = lands on an enemy and inflicts 1d3 Mortal Wounds; 6 = materialises inside an enemy for 1d3+3 Mortal Wounds (vs a Vehicle, hits a crew/passenger as 4-5). On a Complication roll 1d6: on 1-2 the gun is destroyed, Snotlings lost, MEK suffers 3d3 Mortal Wounds; on 3+ the Snotlings are lost and the MEK suffers 1d3 Mortal Wounds.</p>"
+      value: 0
+      keywords: ""
+      equipped: false
+      attack:
+        base: 0
+        bonus: 0
+        rank: none
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      category: ranged
+      range:
+        short: 30
+        medium: 60
+        long: 90
+        melee: 0
+        thrown: null
+      ammo: ""
+      salvo: null
+      traits:
+        - name: blast
+          rating: Special
+      upgrades: []
+    effects:
+      - _id: MXBeV84OnqUum3VG
+        name: Shokk Attack Gun
+        img: modules/wng-core/assets/icons/weapons/ranged-weapon.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Item
+          scriptData:
+            - label: Shokk Attack Gun
+              trigger: rollWeaponTest
+              script: "[Script.ShokkAttacMLA00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ShokkAttackGun
+        _key: "!actors.items.effects!iAQ5YeE1WH5344xQ.iFOihOT5qDbLFRDx.MXBeV84OnqUum3VG"
+    folder: null
+    sort: 0
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!iAQ5YeE1WH5344xQ.iFOihOT5qDbLFRDx"
+  - name: Traktor Blasta
+    type: weapon
+    _id: O0dY6QJXXb8XoOJU
+    img: modules/wng-core/assets/icons/weapons/ranged-weapon.webp
+    system:
+      quantity: 1
+      rarity: rare
+      description: <p>Kontrapshunz option (one only). Replaces the Big Mek's other ranged weapons. Against a target which is currently Flying (moving with a Fly speed, or a vehicle with the Flyer trait), the weapon inflicts +2 ED.</p>
+      value: 0
+      keywords: ""
+      equipped: false
+      attack:
+        base: 0
+        bonus: 0
+        rank: none
+      damage:
+        base: 18
+        bonus: 0
+        rank: none
+      ed:
+        base: 4
+        bonus: 0
+        rank: none
+      ap:
+        base: -3
+        bonus: 0
+        rank: none
+      category: ranged
+      range:
+        short: 18
+        medium: 36
+        long: 54
+        melee: 0
+        thrown: null
+      ammo: ""
+      salvo: 1
+      traits:
+        - name: mortal
+          rating: 1d3
+        - name: inflict
+          rating: Restrained, Prone
+      upgrades: []
+    effects:
+      - _id: AC9TcighsUwF2dLW
+        name: Traktor Blasta
+        img: modules/wng-core/assets/icons/weapons/ranged-weapon.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Flying Target
+              trigger: dialog
+              script: "[Script.TraktorBlasta00m]"
+              options:
+                hideScript: "[Script.TraktorBlasta00h]"
+                activateScript: "[Script.TraktorBlasta00a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TraktorBlasta
+        _key: "!actors.items.effects!iAQ5YeE1WH5344xQ.O0dY6QJXXb8XoOJU.AC9TcighsUwF2dLW"
+    folder: null
+    sort: 0
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!iAQ5YeE1WH5344xQ.O0dY6QJXXb8XoOJU"
   - name: Kustom Force Field
     type: gear
     _id: rBQ6iXs0VQkBgPou
@@ -782,7 +923,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>A Big Mek is equipped with exactly one of the following: a Kustom Force Field, a Tellyport Blasta, or a Tellyporta (each included unequipped &mdash; equip the one you want). They are too big and bulky to carry more than one.</p>"
+      description: "<p>A Big Mek is equipped with exactly one of the following: a Kustom Force Field, a Shokk Attack Gun, a Tellyport Blasta, a Tellyporta, or a Traktor Blasta (each included unequipped &mdash; equip the one you want). They are too big and bulky to carry more than one.</p>"
       display: true
     effects: []
     folder: null
@@ -799,7 +940,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Orks gain 1 Icon on all Resolve tests for every 10 Ork Threats present on the battlefield.</p>
+      description: <p>Ork Mobs gain 1 Icon on all Resolve tests for every 10 Orks in the Mob.</p>
       display: true
     effects:
       - _id: kshxyrOwBcPbiSvK
@@ -811,12 +952,12 @@ items:
             type: document
             documentType: Actor
           scriptData:
-            - label: Bonus Icons for Resolve Tests
+            - label: Mob Rule
               trigger: dialog
-              script: "[Script.h1WkW797i4p2I1fo]"
+              script: "[Script.MobRule00000000m]"
               options:
-                hideScript: "[Script.sPGM5PQudnBtx7f3]"
-                activateScript: "[Script.RVndp78fwAn8MGAw]"
+                hideScript: "[Script.MobRule00000000h]"
+                activateScript: "[Script.MobRule00000000a]"
         disabled: false
         transfer: true
         statuses: []

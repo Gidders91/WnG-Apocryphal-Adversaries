@@ -214,7 +214,7 @@ system:
       bonus: 0
       max: 9
     determination:
-      bonus: 5
+      bonus: 0
       total: 0
     shock:
       value: 0
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -419,7 +420,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 13
+        base: 10
         bonus: 0
         rank: none
       ed:
@@ -505,7 +506,27 @@ items:
       requirements: ""
       description: <p>This ancient Rune Armour provides Invulnerable AR equal to the wearer’s Resolve and allows them to roll Resolve rather than Toughness for Determination (included).</p>
       display: true
-    effects: []
+    effects:
+      - _id: TUQq7EmFkn43fQvz
+        name: Armour of Vaul [Resolve]
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination
+              trigger: prepareDerivedData
+              script: "[Script.ArmourOfVaul000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ArmourOfVaul
+        _key: "!actors.items.effects!QVWiNbjemy9tKfYs.CXPvWphcOOXpU8YH.TUQq7EmFkn43fQvz"
     folder: null
     sort: 0
     ownership:

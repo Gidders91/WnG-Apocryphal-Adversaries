@@ -33,7 +33,8 @@
 // "when" hides it unless the test matches, "if" ticks it by itself, "ask: true"
 // leaves it for the GM to tick, "ruin: 1" spends Ruin, and "until: true" on the
 // effect ends it on its source's next turn. "transfer: { aura: 6, ally: NECRON }" or
-// "enemy: PSYKER" limits who it affects ("&" is and, "," is or). {1} in a name is the first group in "text".
+// "enemy: PSYKER" limits who it affects ("&" is and, "," is or), and "button: false" keeps it off the sheet.
+// {1} in a name is the first group in "text".
 import { readFile, writeFile, readdir } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
@@ -266,8 +267,8 @@ function buildEffect(definition, item, key, index, groups) {
   if (oneOff && transfer.type === "area") transfer.area.duration = "instantaneous";
   if (oneOff && transfer.type === "aura") problems.push(`${key}: an aura needs a script other than "immediate", or it repeats`);
   if (def.avoid) transfer.avoidTest = def.avoid;
-  // Clicking a talent or ability shows its effects on a chat card. Gear has no card, so it gets a button on the sheet
-  if (item.type === "gear" && ["target", "area"].includes(transfer.type)) transfer.testIndependent = true;
+  // Using an ability or power shows its effects on a chat card. Gear and talents get a button on the sheet as well
+  if (["gear", "talent"].includes(item.type) && ["target", "area"].includes(transfer.type) && def.transfer.button !== false) transfer.testIndependent = true;
 
   const effect = {
     _id: hash(`${item._id}.${key}.${index}`),
