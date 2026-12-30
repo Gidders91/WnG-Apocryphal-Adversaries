@@ -1,0 +1,45 @@
+name: The Norn Crown
+type: gear
+_id: io25U1U86JSFcyri
+img: modules/wng-core/assets/icons/gear/gear.webp
+folder: wtBsoBwbQT4zUuqB
+sort: 0
+system:
+  quantity: 1
+  rarity: unique
+  description: <p>Allied Tyranids do not have to attempt Resolve tests for Instinctive Behaviour if they are within 60 metres of the Threat.</p>
+  value: 0
+  keywords: ""
+  equipped: false
+  traits: []
+effects:
+  - _id: fd0sgIhnZCOZUAJ7
+    name: The Norn Crown
+    img: modules/wng-core/assets/icons/gear/gear.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "60"
+          aura:
+            transferred: true
+        filter: return !this.actor.hasKeyword("TYRANID") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Instinctive Behaviour
+          trigger: dialog
+          script: "[Script.NornCrown000000m]"
+          options:
+            hideScript: "[Script.NornCrown000000h]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: NornCrown
+    _key: "!items.effects!io25U1U86JSFcyri.fd0sgIhnZCOZUAJ7"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!io25U1U86JSFcyri"

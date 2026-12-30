@@ -16,12 +16,6 @@ system:
     list:
       - name: reliable
       - name: sealed
-      - name: armouredtracks
-        rating: ""
-        type: ""
-        custom: "true"
-        display: Armoured Tracks
-        description: ""
       - name: smokelaunchers
         rating: ""
         type: ""
@@ -41,7 +35,7 @@ system:
     size: gargantuan
     speed: 14
     fly: 0
-  notes: "<p>Rogal Dorn Battle Tank — an Astra Militarum heavy battle tank. Armoured Tracks: Resilience is increased by +2 against any attack which rolls only 1 ED, and it inflicts +2ED when ramming. Options: the Twin Battle Cannon may be replaced by an Oppressor Cannon (with co-axial Autocannon); the Castigator Gatling Cannon by a Pulveriser Cannon; pintle Twin Meltagun or Twin Heavy Stubber; two Heavy Bolters or two Multi-Meltas as sponsons.</p>"
+  notes: "<p>Rogal Dorn Battle Tank — an Astra Militarum heavy battle tank. Options: the Twin Battle Cannon may be replaced by an Oppressor Cannon (with co-axial Autocannon); the Castigator Gatling Cannon by a Pulveriser Cannon; pintle Twin Meltagun or Twin Heavy Stubber; two Heavy Bolters or two Multi-Meltas as sponsons.</p>"
   settings:
     hidePassengers: false
 prototypeToken:
@@ -573,6 +567,45 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!lJseoS8yBbMxWYdG.4ZN0x9urCNT6rbKO"
+  - name: Armoured Tracks
+    type: gear
+    img: modules/wng-core/assets/icons/gear/gear.webp
+    system:
+      quantity: 1
+      rarity: common
+      description: <p>A Rogal Dorn battle tank has heavily-armoured track guards. The vehicle’s Resilience is increased by +2 against any attack which rolls only 1ED. Further, it inflicts +2ED when ramming.</p>
+      value: 0
+      keywords: ""
+      equipped: false
+      traits: []
+    _id: If7yrEh0ZMSKAUVD
+    _key: "!actors.items!lJseoS8yBbMxWYdG.If7yrEh0ZMSKAUVD"
+    effects:
+      - _id: Oqacm8IJYihk3dgB
+        name: Armoured Tracks
+        img: modules/wng-core/assets/icons/gear/gear.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Against 1 ED
+              trigger: preTakeDamage
+              script: "[Script.ArmouredTrKiw00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ArmouredTracks
+        _key: "!actors.items.effects!lJseoS8yBbMxWYdG.If7yrEh0ZMSKAUVD.Oqacm8IJYihk3dgB"
+    folder: null
+    sort: 0
+    ownership:
+      default: 0
+    flags: {}
 effects: []
 sort: 0
 ownership:

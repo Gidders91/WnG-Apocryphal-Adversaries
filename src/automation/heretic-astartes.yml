@@ -1698,3 +1698,20 @@ rules:
     transfer: { aura: 6, ally: TZEENTCH }
     disabled: true
     scripts: [{ trait: [inflict, On Fire], when: attack }]
+
+  # ---- Chaos Cults (p.44)
+  Mutation:
+    rules: [Mutation]
+    text: ^During battle, CULTIST Threats
+    effects:
+      - scripts: [{ trigger: manual, label: Mutate at the End of a Round, script: $SpendRuin }]
+      - name: "Mutation [1d3 + Tier]"
+        transfer: { target: true, ally: CULTIST }
+        scripts:
+          - trigger: immediate
+            label: Heal Wounds and All Shock
+            script: |
+              let roll = await new Roll(this.effect.specifier.replace("Tier", game.settings.get("wrath-and-glory", "tier"))).evaluate();
+              let { wounds, shock } = this.actor.system.combat;
+              await this.actor.applyHealing({ wounds: Math.min(roll.total, wounds.value), shock: shock.value }, { messageData: this.script.getChatData() });
+              return false;

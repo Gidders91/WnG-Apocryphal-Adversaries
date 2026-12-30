@@ -360,6 +360,53 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!rSLELjlkqqrBRJU7.ouyxEkXa7GcNjoxx"
+  - name: Pulse Bomb Generator
+    type: weapon
+    img: modules/wng-core/assets/icons/weapons/ranged-weapon.webp
+    system:
+      quantity: 1
+      rarity: common
+      description: <p>After completing its Movement, as a Combat Action, a flying vehicle equipped with a Pulse Bomb Generator may drop a single bomb at any point beneath the vehicle’s flight path. This inflicts 12 +4ED damage with AP -1, and affects a Blast (12).</p>
+      value: 0
+      keywords: ""
+      equipped: true
+      attack:
+        base: 0
+        bonus: 0
+        rank: none
+      damage:
+        base: 12
+        bonus: 0
+        rank: none
+      ed:
+        base: 4
+        bonus: 0
+        rank: none
+      ap:
+        base: -1
+        bonus: 0
+        rank: none
+      category: ranged
+      range:
+        short: 0
+        medium: 0
+        long: 0
+        melee: 0
+        thrown: null
+      ammo: ""
+      salvo: 0
+      traits:
+        - name: blast
+          rating: "12"
+      upgrades: []
+    _id: ti3PZkk3v5y96r5E
+    _key: "!actors.items!rSLELjlkqqrBRJU7.ti3PZkk3v5y96r5E"
+    effects: []
+    folder: null
+    sort: 0
+    ownership:
+      default: 0
+    flags: {}
   - name: Drone Dock
     type: gear
     _id: 7xHWxwrGwMF4Hh4D
@@ -367,35 +414,41 @@ items:
     system:
       quantity: 1
       rarity: common
-      description: <p>Carries Interceptor Drones (Air Caste drone dock).</p>
+      description: <p>The vehicle has spaces to allow up to two DRONE threats to mount themselves on the vehicle. For FIRE CASTE vehicles, these may only be MV-1 Tactical Drones. For AIR CASTE vehicles, these are Interceptor Drones.</p><p>These drones are mounted in the drone dock by default. The Drones are considered to be passengers, and they can take their own actions and be targeted as if the vehicle was Open-Topped. They increase their skill ratings by the game’s Tier and ignore the Threat Identification Protocol rule while docked. If the vehicle is destroyed, all docked drones are destroyed too.</p>
       value: 0
       keywords: ""
       effect: ""
-    effects: []
+    effects:
+      - _id: A6CRpfCOx540ATec
+        name: Docked
+        img: modules/wng-core/assets/icons/gear/gear.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("DRONE") || !this.actor.sameSideAs(this.effect.sourceActor);
+            testIndependent: true
+          scriptData:
+            - label: Docked
+              trigger: dialog
+              script: "[Script.DroneDock000000m]"
+              options:
+                hideScript: "[Script.DroneDock000000h]"
+                activateScript: "[Script.DroneDock000000a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DroneDock
+        _key: "!actors.items.effects!rSLELjlkqqrBRJU7.7xHWxwrGwMF4Hh4D.A6CRpfCOx540ATec"
     folder: null
     sort: 0
     ownership:
       default: 0
     flags: {}
     _key: "!actors.items!rSLELjlkqqrBRJU7.7xHWxwrGwMF4Hh4D"
-  - name: Pulse Bomb Generator
-    type: gear
-    _id: iugj0F8GEfgpDMEv
-    img: modules/wng-core/assets/icons/gear/gear.webp
-    system:
-      quantity: 1
-      rarity: common
-      description: "<p>After completing its Movement, as a Combat Action, the flying vehicle may drop a single bomb at any point beneath its flight path: 12 +4ED damage, AP -1, Blast (12).</p>"
-      value: 0
-      keywords: ""
-      effect: ""
-    effects: []
-    folder: null
-    sort: 0
-    ownership:
-      default: 0
-    flags: {}
-    _key: "!actors.items!rSLELjlkqqrBRJU7.iugj0F8GEfgpDMEv"
 effects: []
 sort: 0
 ownership:

@@ -1,0 +1,39 @@
+name: Spectral Shield
+type: gear
+_id: qhQNUHZdmBisSM8z
+img: modules/wng-core/assets/icons/gear/gear.webp
+folder: EcwgcBvylLAhcLdE
+sort: 0
+system:
+  quantity: 1
+  rarity: very-rare
+  description: <p>This vehicle counts the AP value of any LAS weapon which attacks it as 0.</p>
+  value: 7
+  keywords: AELDARI, ASURYANI
+  equipped: false
+  traits: []
+effects:
+  - _id: lMR7LML0itTsZEFJ
+    name: Spectral Shield
+    img: modules/wng-core/assets/icons/gear/gear.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: LAS Weapons Have No AP
+          trigger: preTakeDamage
+          script: "[Script.SpectralShLAt00m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: SpectralShield
+    _key: "!items.effects!qhQNUHZdmBisSM8z.lMR7LML0itTsZEFJ"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!qhQNUHZdmBisSM8z"

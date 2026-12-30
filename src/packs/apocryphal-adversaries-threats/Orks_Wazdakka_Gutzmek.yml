@@ -247,7 +247,7 @@ system:
     ruin: 5
   corruption:
     current: 0
-  notes: "<p>The greatest Ork Bikeboy ever known, Wazdakka Gutzmek sits astride a turbo-powered monstrosity that was once an Ork Warbike. Kept awake continuously by the concoctions of outlaw Mad Doks, he is rarely out of his bike's seat except to upgrade his machine. His sense of drama is second to none among the Greenskins, and his intervention has turned many close-fought battles in the Orks' favour.</p><p><em>Mounted on his unique vehicle, the <strong>Warbike ov da Aporkalypse</strong> (Huge; ORK, EVIL SUNZ, RAIDER; Traits: Bike, Open-Topped, Turbo-Boost (3); weapon: Dakkakannons; wargear: Grot Riggers).</em></p>"
+  notes: <p>The greatest Ork Bikeboy ever known, Wazdakka Gutzmek sits astride a turbo-powered monstrosity that was once an Ork Warbike. Kept awake continuously by the concoctions of outlaw Mad Doks, he is rarely out of his bike's seat except to upgrade his machine. His sense of drama is second to none among the Greenskins, and his intervention has turned many close-fought battles in the Orks' favour.</p><p>He rides the Warbike ov da Aporkalypse, which has a sheet of its own.</p>
 prototypeToken:
   name: Wazdakka Gutzmek
   displayName: 20
@@ -512,7 +512,27 @@ items:
           custom: true
           display: Mounted (Large)
       upgrades: []
-    effects: []
+    effects:
+      - _id: l6vgsL93rwOoK2dE
+        name: Salvo [3d3]
+        img: modules/wng-core/assets/icons/weapons/ranged-weapon.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Item
+          scriptData:
+            - label: Roll the Salvo Rating
+              trigger: preRollWeaponTest
+              script: "[Script.DiceSalvo000000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DiceSalvo
+        _key: "!actors.items.effects!CjFP7FX3wzY3FyMs.meRgjJSjIVoT1EWx.l6vgsL93rwOoK2dE"
     folder: null
     sort: 0
     ownership:

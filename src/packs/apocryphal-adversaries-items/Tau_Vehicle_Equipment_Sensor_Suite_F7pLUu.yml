@@ -1,0 +1,47 @@
+name: Sensor Suite
+type: gear
+_id: F7pLUudHeXNSvW8p
+img: modules/wng-core/assets/icons/gear/gear.webp
+folder: tKpgyrvEvnFJItgn
+sort: 0
+system:
+  quantity: 1
+  rarity: common
+  description: <p>As a Simple Action, a PILOT or CREW of the vehicle may spend 1 Ruin and target all the enemies in a Blast (6) it can see within 24m. Any allied [SEPT] FIRE CASTE Threats within 6m of the vehicle may re-roll rolls of 1 on attacks against the targeted enemies until the end of their next turn.</p>
+  value: 0
+  keywords: ""
+  equipped: false
+  traits: []
+effects:
+  - _id: 2xu5CLCMaEYFeNfB
+    name: Sensor Suite
+    img: modules/wng-core/assets/icons/gear/gear.webp
+    type: base
+    system:
+      transferData:
+        type: area
+        documentType: Actor
+        area:
+          radius: "6"
+        filter: return !this.actor.hasKeyword("FIRE CASTE") || !this.actor.sameSideAs(this.effect.sourceActor);
+        testIndependent: true
+      scriptData:
+        - label: Sensor Suite
+          trigger: rollTest
+          script: "[Script.SensorSuite0000m]"
+          options: {}
+        - label: Until the End of the Next Turn
+          trigger: endTurn
+          script: "[Script.SensorSuite0001m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: SensorSuite
+    _key: "!items.effects!F7pLUudHeXNSvW8p.2xu5CLCMaEYFeNfB"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!F7pLUudHeXNSvW8p"

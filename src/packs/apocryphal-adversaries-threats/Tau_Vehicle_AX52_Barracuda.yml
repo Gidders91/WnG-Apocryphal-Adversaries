@@ -568,11 +568,33 @@ items:
     system:
       quantity: 1
       rarity: common
-      description: "<p>The vehicle is fitted with holographic/electromagnetic decoy projectors: it adds +2 to its Defence.</p>"
+      description: <p>The vehicle is fitted with a system of projectors that cast holographic and electromagnetic decoys over an area around the vehicle, interfering with enemy attacks. The vehicle adds +2 to its Defence.</p>
       value: 0
       keywords: ""
       effect: ""
-    effects: []
+    effects:
+      - _id: W0NbdEAeTeGUXekr
+        name: Dispersion Field
+        img: modules/wng-core/assets/icons/gear/gear.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData: []
+          changes:
+            - key: system.combat.defence.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DispersionField
+        _key: "!actors.items.effects!YAzlThvjZiI7PaeV.1xD1n9eR6zcJHBFa.W0NbdEAeTeGUXekr"
     folder: null
     sort: 0
     ownership:

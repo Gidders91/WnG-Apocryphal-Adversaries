@@ -2,9 +2,20 @@
 folders: "^(Tyranid|Powers of the Hive Mind)"
 scripts:
   FailedResolve: |
-    // Prompts for the Test unless a Synapse Creature is in range
-    if (this.actor.effects.find(e => e.name == "Synapse Creature") || this.actor.items.find(i => i.name == "Synapse Creature")) return;
+    // Prompts for the Test unless a Synapse Creature or the Norn Crown is in range
+    if (this.actor.effects.find(e => ["Synapse Creature", "The Norn Crown"].includes(e.name)) || this.actor.items.find(i => i.name == "Synapse Creature")) return;
     let test = await this.actor.setupGenericTest("resolve", { fields: { difficulty: 3 }, appendTitle: ` - ${this.effect.name}` });
+  DefaultPlus4: |
+    // "If it does not already have a score in the skill, it gains a rating equal to its Default +4".
+    // The lowest skill is the Default. One that is no higher than that or its Attribute has no score of its own
+    let { attributes, skills } = this.actor.system;
+    let attribute = s => attributes[s.attribute].base + attributes[s.attribute].rating;
+    let score = s => attribute(s) + s.base + s.rating;
+    let lowest = Math.min(...Object.keys(skills).map(key => score(skills[key])));
+    if (score(skill) <= Math.max(lowest, attribute(skill))) skill.bonus += Math.max(0, lowest + 4 - score(skill));
+  Regenerate: |
+    let healed = Math.min(exalted, this.actor.system.combat.wounds.value);
+    if (healed) await this.actor.applyHealing({ wounds: healed }, { messageData: this.script.getChatData() });
 
 rules:
   # ---- Common rules
@@ -29,8 +40,8 @@ rules:
   ShadowInTheWarp:
     # The maintainer's version: the dice themselves are changed, so Icons, Glory and Perils all follow
     rules: [Shadow in the Warp]
-    transfer: { aura: 35, filter: 'return !this.actor.hasKeyword("PSYKER") || this.actor.hasKeyword("TYRANID");' }
-    scripts:
+    transfer: &shadow { aura: 35, filter: 'return !this.actor.hasKeyword("PSYKER") || this.actor.hasKeyword("TYRANID");' }
+    scripts: &shadowScripts
       - { trigger: preRollPowerTest, label: No Glory or Ruin, script: args.context.counterChanged = true; }
       - trigger: rollPowerTest
         label: Wrath 6s Count as 1s
@@ -325,3 +336,199 @@ rules:
   SwiftAndDeadly: { rules: [Swift and Deadly], scripts: [{ label: Swift and Deadly (First Charge), add: { pool: 1 }, when: attack, ask: true }] }
   BlindRampage: { rules: [Blind Rampage], condition: frenzied, transfer: self }
   SpiritLeech: { rules: [Spirit Leech], transfer: { target: true, ally: TYRANID }, heals: 1d3 }
+
+  # ---- Adversary Traits (p.41)
+  AlienCunning: { rules: [Alien Cunning], scripts: [{ trigger: startCombat, label: Gain 2 Ruin, script: 'game.wng.RuinGloryCounter.changeCounter(2, "ruin");' }] }
+  HeightenedSenses: { rules: [Heightened Senses], changes: [[system.skills.awareness.bonus, add, 4], [system.skills.ballisticSkill.bonus, add, 4]] }
+  SynapticLynchpin:
+    rules: [Synaptic Lynchpin]
+    scripts:
+      - trigger: prePrepareDerivedData
+        label: Synapse +10m
+        script: |
+          for (let effect of this.actor.items.contents.flatMap(i => i.effects.contents)) {
+              if (effect.name == "Synapse Creature") effect.system.transferData.area.radius = String(Number(effect._source.system.transferData.area.radius) + 10);
+          }
+  MindEater: { rules: [Mind Eater], scripts: [{ trigger: manual, label: Killed a Player Character or an Adversary, script: $GainRuin }] }
+  InstinctiveKiller: { rules: [Instinctive Killer], scripts: [{ note: May re-roll failures against the chosen Keyword, when: attack }] }
+  AdaptiveBiology: { rules: [Adaptive Biology], scripts: [{ trigger: prepareBaseData, label: Resilience once Wounded, script: if (this.actor.system.combat.wounds.value > 0) this.actor.system.combat.resilience.bonus += 2; }] }
+  MonstrousHunger: { rules: ["Monstrous Hunger [Behemoth]"], scripts: [{ trigger: preComputeDamage, label: Extra ED, script: $ExtraED }] }
+  PerfectlyAdapted: { rules: ["Perfectly Adapted [Leviathan]"], scripts: [{ note: "Once a round: may re-roll dice equal to the game's Tier", when: skill }] }
+  LethalMiasma:
+    rules: ["Lethal Miasma [Gorgon]"]
+    scripts:
+      - trigger: endTurn
+        label: Roll 1d6 for Each Engaged Enemy
+        script: |
+          let self = this.actor.getActiveTokens()[0]?.document;
+          if (!self) return;
+          let near = canvas.tokens.placeables.filter(t => t.actor && !t.actor.sameSideAs(this.actor) && !t.actor.hasCondition("dead") && canvas.grid.measurePath([self, t.document]).distance <= 2);
+          for (let enemy of near) {
+              if ((await new Roll("1d6").evaluate()).total < 4) continue;
+              await enemy.actor.applyDamage(0, { mortal: 1 });
+              this.script.message(`<strong>${enemy.name}</strong> suffers 1 Mortal Wound`);
+          }
+  InsidiousThreat:
+    rules: ["Insidious Threat [Jormungandr]"]
+    transfer: { aura: 6, ally: TYRANID, includeSelf: true }
+    scripts: [{ trigger: dialog, label: Ignore Cover, script: $IgnoreCover, hide: $RangedNotInCover, activate: $InCover }]
+  EndlessRegeneration:
+    rules: ["Endless Regeneration [Hydra]"]
+    scripts:
+      - trigger: startTurn
+        label: Roll the Determination Dice
+        script: |
+          if (!this.actor.system.combat.wounds.value || this.actor.hasCondition("dead")) return;
+          let roll = await new Roll(`${this.actor.system.combat.determination.total}d6`).evaluate();
+          await roll.toMessage(this.script.getChatData({ flavor: this.effect.name }));
+          let exalted = roll.dice[0].results.filter(die => die.result == 6).length;
+          $Regenerate
+  SoulHunger:
+    rules: ["Soul Hunger [Kronos]"]
+    transfer: { aura: 18, enemy: PSYKER }
+    scripts:
+      - trigger: rollPowerTest
+        label: 1d3 Mortal Wounds on a Failure
+        script: |
+          if (args.result.isSuccess) return;
+          let mortal = (await new Roll("1d3").evaluate()).total;
+          $DealMortal
+          this.script.message(`<strong>${this.actor.name}</strong> suffers ${mortal} Mortal Wounds`);
+
+  # ---- Bio-Artefacts (p.42)
+  ChameleonicMutation:
+    rules: ["Chameleonic Mutation [Kraken]"]
+    changes: [[system.combat.defence.bonus, add, 2]]
+    scripts:
+      - trigger: prepareBaseData
+        label: Stealth
+        script: |
+          let skill = this.actor.system.skills.stealth;
+          $DefaultPlus4
+  HyperAdaptiveBiology: { rules: ["Hyper-Adaptive Biology [Gorgon]"], scripts: [{ trigger: prepareBaseData, label: Toughness once Wounded, script: if (this.actor.system.combat.wounds.value > 0) this.actor.system.attributes.toughness.bonus += 2; }] }
+  InfrasonicRoar:
+    rules: ["Infrasonic Roar [Jormungandr]"]
+    effects:
+      - scripts:
+          - trigger: prepareBaseData
+            label: Intimidation
+            script: |
+              let skill = this.actor.system.skills.intimidation;
+              $DefaultPlus4
+          - { note: "Interaction attack: no Multi-Attack penalty for enemies up to twice the game's Tier. They are Staggered as well", when: skill intimidation }
+      - { condition: staggered, transfer: target }
+  ScythesOfTyran:
+    rules: ["Scythes of Tyran [Behemoth]"]
+    transfer: item
+    scripts: [{ note: "May forego the Critical Hit to make another melee attack immediately", when: melee, if: args.result.isWrathCritical }]
+  SlayerSabres:
+    rules: ["Slayer Sabres [Leviathan]"]
+    effects:
+      - transfer: item
+        scripts:
+          - trigger: applyDamage
+            label: Wounded but Not Slain
+            script: |
+              let wounds = args.modifiers.wounds.reduce((sum, mod) => sum + mod.value, args.wounds + args.mortal);
+              let victim = args.actor.system.combat.wounds;
+              let rider = this.item.effects.find(e => e.system.transferData.type == "other");
+              if (wounds <= 0 || args.actor.isMob || victim.value + wounds > victim.max || args.actor.effects.find(e => e.name == rider.name)) return;
+              await args.actor.applyEffect({ effects: [rider] });
+      - name: "Slayer Sabres [1d3]"
+        transfer: other
+        scripts:
+          - trigger: updateCombat
+            label: At the End of the Tyranid's Turn
+            script: |
+              if (args.combat.combatant?.actor?.uuid == this.effect.sourceActor?.uuid) return;
+              let mortal = (await new Roll(this.effect.specifier).evaluate()).total;
+              await this.effect.delete();
+              $DealMortal
+              this.script.message(`<strong>${this.actor.name}</strong> suffers ${mortal} Mortal Wounds`);
+  MawClawsOfThyrax:
+    rules: [The Maw-Claws of Thyrax]
+    transfer: item
+    scripts: [{ note: "May re-roll failures, once it has killed in this scene", when: melee }]
+  NornCrown:
+    # FailedResolve looks for this effect
+    rules: [The Norn Crown]
+    transfer: { aura: 60, ally: TYRANID, includeSelf: true }
+    scripts: [{ label: Instinctive Behaviour, add: { dn: -99 }, when: resolve, ask: true }]
+  ReaperOfObliterax: { rules: [The Reaper of Obliterax], transfer: item, scripts: [{ trigger: preComputeDamage, label: Extra ED, script: $ExtraED }] }
+  YmgarlFactor:
+    rules: [The Ymgarl Factor]
+    scripts:
+      - trigger: startTurn
+        label: Roll 1d3
+        script: |
+          let roll = await new Roll("1d3").evaluate();
+          await this.effect.setFlag("world", "ymgarl", roll.total);
+          this.script.message(["+2 Strength", "+2 Agility", "+2 Toughness"][roll.total - 1]);
+      - trigger: prepareBaseData
+        label: The Attribute That Was Rolled
+        script: |
+          let { attributes, skills } = this.actor.system;
+          let rolled = this.effect.getFlag("world", "ymgarl");
+          if (rolled == 1) attributes.strength.bonus += 2;
+          if (rolled == 2) {
+              attributes.agility.bonus += 2;
+              skills.weaponSkill.bonus += 2;
+          }
+          if (rolled == 3) attributes.toughness.bonus += 2;
+      - { trigger: endTurn, label: Until the End of the Turn, script: 'await this.effect.unsetFlag("world", "ymgarl");' }
+  ArachnacyteGland: { rules: [The Arachnacyte Gland], scripts: [{ trigger: prepareBaseData, label: Speed, script: 'this.actor.system.combat.speed += game.settings.get("wrath-and-glory", "tier");' }] }
+  Pathogenesis:
+    rules: [Pathogenesis]
+    scripts:
+      - trigger: prepareOwnedItemBaseData
+        label: Longer Ranges
+        script: |
+          if (args.item.type != "weapon" || !args.item.system.isRanged) return;
+          for (let [band, extra] of Object.entries({ short: 4, medium: 8, long: 12 })) if (Number(args.item.system.range[band])) args.item.system.range[band] = Number(args.item.system.range[band]) + extra;
+      - { note: "May re-roll dice equal to the game's Tier", when: ranged, if: args.result.aim }
+  ResonanceBarb: { rules: [Resonance Barb], scripts: [{ label: Already Uses Powers as a Ruin Action, add: { pool: 4 }, when: psychic, ask: true }] }
+  VenomthronParasite:
+    rules: [The Venomthron Parasite]
+    scripts:
+      - trigger: prepareOwnedItemBaseData
+        label: Larger Blast
+        script: |
+          if (!/stranglethorn cannon|heavy venom cannon/i.test(args.item.name)) return;
+          let blast = args.item.system.traits.has("blast");
+          if (blast) blast.rating = Number(blast.rating) + game.settings.get("wrath-and-glory", "tier");
+  XenogenicAcid:
+    rules: [Xenogenic Acid]
+    scripts:
+      - { add: { ed: 1 }, when: melee }
+      - { trait: [mortal, 1], when: melee, label: Mortal (1) }
+
+  # ---- Adaptive Physiologies (p.45)
+  AbhorrentPheromones: { rules: ["Abhorrent Pheromones [Swarm]"], transfer: { aura: 2, enemy: any }, scripts: [{ add: { dn: 2 }, when: resolve }] }
+  DynamicCamouflage: { rules: ["Dynamic Camouflage [Swarm]"], changes: [[system.combat.defence.bonus, add, 2]] }
+  EnhancedResistance: { rules: ["Enhanced Resistance [Swarm]"], scripts: [{ trigger: preTakeDamage, label: Count AP -1 and -2 as 0, script: 'if (args.ap == 1 || args.ap == 2) args.modifiers.ap.push({ label: this.effect.name, value: -args.ap });' }] }
+  AcceleratedDigestion:
+    rules: ["Accelerated Digestion [Monster]"]
+    scripts:
+      - trigger: applyDamage
+        label: Heal on a Kill in Melee
+        script: |
+          if (!args.test?.weapon?.isMelee) return;
+          $SlainOnly
+          let healed = Math.min(game.settings.get("wrath-and-glory", "tier"), this.actor.system.combat.wounds.value);
+          if (healed) await this.actor.applyHealing({ wounds: healed }, { messageData: this.script.getChatData() });
+  DermicSymbiosis:
+    rules: ["Dermic Symbiosis [Monster]"]
+    types: [armour]
+    transfer: { equip: true }
+    scripts: [{ trigger: dialog, label: Ignore Wounded Penalty, script: $IgnoreWounded, hide: $NotWounded, activate: $IsWounded }]
+  MurderousSize: { rules: ["Murderous Size [Monster]"], scripts: [{ label: The Chosen Weapon, add: { ed: tier, ap: -1 }, when: melee, ask: true }] }
+  SynapticEnhancement:
+    # The effects have the names of the abilities it gains, so that other rules find them
+    rules: ["Synaptic Enhancement [Monster]"]
+    effects:
+      - scripts:
+          - { trigger: prePrepareDerivedData, label: Gains SYNAPSE, script: this.actor.keywords.add("SYNAPSE"); }
+          - { trigger: prepareDerivedData, label: No Maximum Shock, script: this.actor.system.combat.shock.max = 0; }
+      - { name: Synapse Creature, transfer: { aura: 25, ally: TYRANID, includeSelf: true }, scripts: *synapse }
+      - { name: Shadow in the Warp, transfer: *shadow, scripts: *shadowScripts }
+  VoraciousAmmunition: { rules: ["Voracious Ammunition [Monster]"], transfer: target, inflicts: 1d3 }

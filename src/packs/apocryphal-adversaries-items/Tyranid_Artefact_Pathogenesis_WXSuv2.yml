@@ -1,0 +1,43 @@
+name: Pathogenesis
+type: gear
+_id: WXSuv2Iqv3tdVQjF
+img: modules/wng-core/assets/icons/gear/gear.webp
+folder: wtBsoBwbQT4zUuqB
+sort: 0
+system:
+  quantity: 1
+  rarity: unique
+  description: <p>The Threat increases the short range of its ranged attacks by +4, the medium range by +8, and the long range by +12. In addition, it may re-roll up to Tier dice on any ranged attack when it aims.</p>
+  value: 0
+  keywords: ""
+  equipped: false
+  traits: []
+effects:
+  - _id: hq67bCMbWUSjhdEe
+    name: Pathogenesis
+    img: modules/wng-core/assets/icons/gear/gear.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Longer Ranges
+          trigger: prepareOwnedItemBaseData
+          script: "[Script.Pathogenesis000m]"
+          options: {}
+        - label: Pathogenesis
+          trigger: rollTest
+          script: "[Script.Pathogenesis001m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: Pathogenesis
+    _key: "!items.effects!WXSuv2Iqv3tdVQjF.hq67bCMbWUSjhdEe"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!WXSuv2Iqv3tdVQjF"

@@ -1,0 +1,37 @@
+name: Monstrous Hunger [Behemoth]
+type: talent
+_id: KHjUpWIEa2mzzFqf
+img: modules/wng-core/assets/icons/talents/talent.webp
+folder: L2UIqWePvJDgMLK8
+sort: 0
+system:
+  effect: ""
+  cost: 0
+  requirements: ""
+  description: <p>Each time the Tyranid rolls an Exalted Icon on a damage roll, roll one additional ED. These additional ED may not themselves generate additional ED.</p>
+  display: true
+effects:
+  - _id: 984Xr2hP1OOwRJf4
+    name: Monstrous Hunger [Behemoth]
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Extra ED
+          trigger: preComputeDamage
+          script: "[Script.ExtraED000000000]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: MonstrousHunger
+    _key: "!items.effects!KHjUpWIEa2mzzFqf.984Xr2hP1OOwRJf4"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!KHjUpWIEa2mzzFqf"

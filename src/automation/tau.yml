@@ -486,3 +486,84 @@ rules:
   VoidDweller:
     rules: [Void-Dweller]
     scripts: [{ trigger: rollTest, label: Mortal Wound on a Complication, script: 'if (args.testData.skill == "athletics" && args.result.isWrathComplication) await this.actor.applyDamage(0, { mortal: 1 });' }]
+
+  # ---- Signature systems (p.61)
+  PuretideNeurochip: { rules: [Puretide Engram Neurochip], scripts: [{ trigger: startTurn, label: Gain Ruin, script: $GainRuin }] }
+  SolidImage:
+    rules: [Solid-Image Projection Unit]
+    transfer: { equip: true }
+    scripts:
+      - trigger: takeDamage
+        label: First Determination Each Turn
+        script: |
+          let turn = game.combat && `${game.combat.id}.${game.combat.round}.${game.combat.turn}`;
+          if (!args.report.determination || !turn || this.actor.getFlag("world", "solidImage") == turn) return;
+          args.wounds = args.shock = args.mortal = 0;
+          args.updateObj["flags.world.solidImage"] = turn;
+          args.report.breakdown.push("<strong>Solid-Image Projection Unit</strong>: an illusory double is struck instead");
+  BegelHuntersPlate:
+    rules: ["The Be'gel Hunter's Plate"]
+    scripts:
+      - { trigger: prepareOwnedItemBaseData, label: +2 AR, script: 'if (args.item.type == "armour" && !args.item.system.traits.has("shield")) args.item.system.rating += 2;' }
+      - { add: { pool: tier }, when: determination }
+  HumbleStave: { rules: [The Humble Stave], changes: [[system.skills.persuasion.bonus, add, 2]] }
+  KindledBlade:
+    rules: [The Kindled Blade]
+    effects:
+      - scripts:
+          - trigger: manual
+            label: Raise the Blade
+            script: |
+              let bond = this.item.effects.find(e => e.system.transferData.type == "other");
+              for (let { actor } of canvas.tokens.placeables) {
+                  if (actor?.sameSideAs(this.actor) && actor.items.some(i => /lissera Bonding Ritual/.test(i.name))) await actor.applyEffect({ effects: [bond] });
+              }
+      - { name: The Kindled Blade (Raised), transfer: other, until: true, scripts: [{ add: { dn: -99 }, when: resolve }] }
+  VectoredThrusters: { rules: ["Vectored Manoeuvring Thrusters (T'au Sept)"], changes: [[system.combat.speed, add, 2]] }
+  AutomatedArmourDefences:
+    rules: ["Automated Armour Defences (Vior'la)"]
+    scripts:
+      - trigger: manual
+        label: Roll Dice Equal to the Tier
+        script: |
+          let self = this.actor.getActiveTokens()[0]?.document;
+          if (!self) return;
+          let distance = t => canvas.grid.measurePath([self, t.document]).distance;
+          let enemies = canvas.tokens.placeables.filter(t => t.actor && !t.actor.sameSideAs(this.actor) && !t.actor.hasCondition("dead")).sort((a, b) => distance(a) - distance(b));
+          let roll = await new Roll(`${game.settings.get("wrath-and-glory", "tier")}d6`).evaluate();
+          await roll.toMessage(this.script.getChatData({ flavor: this.effect.name }));
+          let dice = roll.dice[0].results.map(die => die.result);
+          // An Icon hits the targeted enemy, or else the closest. An Exalted Icon hits the closest
+          let chosen = [...game.user.targets].find(t => distance(t) <= 18) || enemies.find(t => distance(t) <= 18);
+          let closest = enemies.find(t => distance(t) <= 12);
+          let icons = dice.filter(die => die >= 4).length;
+          let exalted = dice.filter(die => die == 6).length;
+          let hits = [[chosen, icons], [closest, exalted && (await new Roll(`${exalted}d3`).evaluate()).total]];
+          for (let [enemy, mortal] of hits) {
+              if (!enemy || !mortal) continue;
+              await enemy.actor.applyDamage(0, { mortal });
+              this.script.message(`<strong>${enemy.name}</strong> suffers ${mortal} Mortal Wounds`);
+          }
+  GravInhibitorField: { rules: ["Grav-Inhibitor Field (Sa'cea)"], scripts: [{ add: { dn: 2 }, when: melee, targeter: true }] }
+  OverdrivePowerSystems:
+    rules: ["Overdrive Power Systems (Bork'an)"]
+    scripts: [{ trigger: dialog, label: Overdrive (One of Two Chosen Weapons), script: $BrutalAttack, hide: 'return !args.weapon?.isRanged || args.fields.range != "short" || !!args.weapon.traitList.brutal;' }]
+  TalismanOfArthasMoloch:
+    rules: [Talisman of Arthas Moloch (Farsight Enclaves)]
+    scripts:
+      - { trigger: manual, label: Deny the Witch, script: 'await this.actor.setupAttributeTest("willpower", { appendTitle: " - Deny the Witch" });' }
+      - { label: Deny the Witch, add: { pool: tier }, when: attribute willpower, ask: true }
+
+  # ---- Vehicle equipment (p.55)
+  DispersionField: { rules: [Dispersion Field], changes: [[system.combat.defence.bonus, add, 2]] }
+  DroneDock:
+    rules: [Drone Dock]
+    name: Docked
+    transfer: { target: true, ally: DRONE }
+    scripts: [{ add: { pool: tier }, when: skill }]
+  SensorSuite:
+    rules: [Sensor Suite]
+    transfer: { area: 6, ally: FIRE CASTE }
+    scripts:
+      - { note: May re-roll 1s against the enemies in the Blast, when: attack }
+      - { trigger: endTurn, label: Until the End of the Next Turn, script: this.effect.delete(); }

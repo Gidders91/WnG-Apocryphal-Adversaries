@@ -371,7 +371,7 @@ test("rules on a weapon stay with that weapon", () => {
     if (i.type !== "weapon") continue;
     for (const effect of i.effects ?? []) {
       const { type, documentType } = effect.system.transferData;
-      assert.ok(documentType === "Item" || ["target", "damage", "area"].includes(type) || others.includes(effect.name), `${owner.name}: ${i.name}, ${effect.name}`);
+      assert.ok(documentType === "Item" || ["target", "damage", "area", "other"].includes(type) || others.includes(effect.name), `${owner.name}: ${i.name}, ${effect.name}`);
     }
   }
 });

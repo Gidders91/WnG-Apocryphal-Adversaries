@@ -1,0 +1,37 @@
+name: Enhanced Resistance [Swarm]
+type: talent
+_id: 8LpI77QSnMpTPgr1
+img: modules/wng-core/assets/icons/talents/talent.webp
+folder: 9Q8lgPg70zJSTBMt
+sort: 0
+system:
+  effect: ""
+  cost: 0
+  requirements: ""
+  description: <p>When resolving an attack made against a Tyranid with this ability, treat an AP of -1 or -2 as if it were 0.</p>
+  display: true
+effects:
+  - _id: AlpQMoTIm4pfITrw
+    name: Enhanced Resistance [Swarm]
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Count AP -1 and -2 as 0
+          trigger: preTakeDamage
+          script: "[Script.EnhancedReV9b00m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: EnhancedResistance
+    _key: "!items.effects!8LpI77QSnMpTPgr1.AlpQMoTIm4pfITrw"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!8LpI77QSnMpTPgr1"

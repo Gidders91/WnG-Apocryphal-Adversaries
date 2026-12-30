@@ -304,7 +304,7 @@ rules:
           if (!args.test?.weapon?.isMelee) return;
           $ExtraED
   HatredEternal:
-    rules: [Hatred Eternal]
+    rules: [Hatred Eternal, Hatred Eternal (Archon)]
     scripts: [{ note: May re-roll failures on the attack and its ED, when: attack }]
   MasterOfBlades:
     rules: [Master of Blades]
@@ -425,6 +425,34 @@ rules:
           this.script.message(`Gained ${exalted} Pain Token${exalted > 1 ? "s" : ""}. Pool: ${pool}`);
 
   # ---- Adversary Traits
+  AncientEvil:
+    rules: [Ancient Evil (Archon)]
+    transfer: { aura: 2, enemy: any }
+    scripts: [{ trigger: startTurn, label: Fear Test, script: 'await this.actor.setupGenericTest("fear", { fields: { difficulty: 3 }, appendTitle: ` - ${this.effect.name}` });' }]
+  SoulThirst:
+    rules: [Soul Thirst (Archon)]
+    scripts:
+      - { add: { pool: 2 }, when: melee }
+      - trigger: manual
+        label: Enemy Slain within 6m
+        script: |
+          let healed = Math.min((await new Roll("1d3").evaluate()).total, this.actor.system.combat.wounds.value);
+          if (healed) await this.actor.applyHealing({ wounds: healed }, { messageData: this.script.getChatData() });
+  AlchemicalMaestro:
+    rules: [Alchemical Maestro (Haemonculus)]
+    scripts:
+      - trigger: manual
+        label: Slain (Once a Battle)
+        script: |
+          let death = await new Roll("1d6").evaluate();
+          await death.toMessage(this.script.getChatData({ flavor: this.effect.name }));
+          if (death.total == 1) return this.script.message("Dies");
+          let roll = await new Roll(`${this.actor.system.combat.determination.total}dp`).roll();
+          await roll.toMessage(this.script.getChatData({ flavor: this.effect.name }));
+          let icons = roll.dice[0].results.reduce((total, die) => total + die.value, 0);
+          for (let condition of ["dead", "dying"]) if (this.actor.hasCondition(condition)) await this.actor.removeCondition(condition);
+          await this.actor.update({ "system.combat.wounds.value": Math.max(0, this.actor.system.combat.wounds.max - icons) });
+          this.script.message(`Heals ${icons} Wounds at the start of the next turn`);
   ConsummateWeaponmaster:
     rules: [Consummate Weaponmaster (Archon)]
     scripts: [{ trigger: preComputeDamage, label: Extra Damage, script: "if (args.test?.weapon?.isMelee) {\n    $DoubleShiftedED\n}" }]

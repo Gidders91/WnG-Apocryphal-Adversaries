@@ -311,3 +311,48 @@ rules:
     scripts: [{ add: { damage: 2, ap: -1 }, when: attack, if: charging }]
 
   # ---- Determination dice the text prints beyond Toughness, as an option that ticks itself
+
+  # ---- Vehicle upgrades (p.52)
+  CrystalTargetingMatrix:
+    # On the vehicle's weapons, so it uses the best of its crew
+    rules: [Crystal Targeting Matrix]
+    scripts:
+      - trigger: prepareOwnedItemBaseData
+        label: Half the Crew's Psychic Mastery
+        script: |
+          if (args.item.type != "weapon" || !args.item.system.isRanged) return;
+          let crew = this.actor.system.complement?.documents || [];
+          let ratings = crew.map(actor => actor?.system.skills?.psychicMastery.rating || 0);
+          args.item.system.attack.bonus += Math.max(1, Math.ceil(Math.max(0, ...ratings) / 2));
+  PsychoSonicScreamers:
+    rules: [Psycho-Sonic Screamers]
+    scripts:
+      - trigger: manual
+        label: Enemies within 8m Test Terror
+        script: |
+          let self = this.actor.getActiveTokens()[0]?.document;
+          if (!self) return;
+          let enemies = canvas.tokens.placeables.filter(t => t.actor && t.actor.type != "vehicle" && !t.actor.sameSideAs(this.actor) && canvas.grid.measurePath([self, t.document]).distance <= 8);
+          for (let enemy of enemies) await enemy.actor.setupGenericTest("terror", { fields: { difficulty: 5 }, appendTitle: ` - ${this.effect.name}` });
+  SpectralShield:
+    # Weapons on Threats rarely have keywords, so the name counts as well
+    rules: [Spectral Shield]
+    scripts:
+      - trigger: preTakeDamage
+        label: LAS Weapons Have No AP
+        script: |
+          let weapon = args.test?.weapon;
+          if (args.ap && weapon && (/\blas\b/i.test(weapon.system.keywords) || /\blas|laser/i.test(weapon.name))) args.modifiers.ap.push({ label: this.effect.name, value: -args.ap });
+  StarEngines:
+    rules: [Star Engines]
+    name: Star Engines (No Attacks This Turn)
+    disabled: true
+    scripts:
+      - trigger: prePrepareDerivedData
+        label: Turbo-Boost +2
+        script: |
+          let boost = this.actor.system.traits?.has("turboBoost");
+          if (boost) boost.rating = Number(boost.rating) + 2;
+  VectoredEngines:
+    rules: [Vectored Engines]
+    scripts: [{ trigger: prePrepareDerivedData, label: All-Terrain, script: 'let traits = this.actor.system.traits; if (traits && !traits.has("allTerrain")) traits.list.push({ name: "allTerrain" });' }]

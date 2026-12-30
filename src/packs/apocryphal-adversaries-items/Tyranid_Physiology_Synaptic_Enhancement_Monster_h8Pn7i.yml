@@ -1,0 +1,105 @@
+name: Synaptic Enhancement [Monster]
+type: talent
+_id: h8Pn7icLeQAuGTMd
+img: modules/wng-core/assets/icons/talents/talent.webp
+folder: 9Q8lgPg70zJSTBMt
+sort: 0
+system:
+  effect: ""
+  cost: 0
+  requirements: ""
+  description: <p>The Tyranid gains the Shadow in the Warp and Synapse Creature abilities, and the SYNAPSE keyword. As a result, it also loses the Instinctive Behaviour ability, and has a maximum Shock of –.</p>
+  display: true
+effects:
+  - _id: 6kNBc1meLLWwupGN
+    name: Synaptic Enhancement [Monster]
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Gains SYNAPSE
+          trigger: prePrepareDerivedData
+          script: "[Script.SynapticEnDy600m]"
+          options: {}
+        - label: No Maximum Shock
+          trigger: prepareDerivedData
+          script: "[Script.SynapticEnDy601m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: SynapticEnhancement
+    _key: "!items.effects!h8Pn7icLeQAuGTMd.6kNBc1meLLWwupGN"
+  - _id: 5HhkMtAdgnc9gtUT
+    name: Synapse Creature
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "25"
+          aura:
+            transferred: true
+        filter: return !this.actor.hasKeyword("TYRANID") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Pass Resolve Tests
+          trigger: dialog
+          script: "[Script.SynapticEnDy610m]"
+          options:
+            hideScript: "[Script.NotResolve000000]"
+            activateScript: "[Script.SynapticEnDy610a]"
+        - label: Ignore Shock
+          trigger: dialog
+          script: "[Script.IgnoreShock00000]"
+          options:
+            hideScript: "[Script.NotDetermination]"
+            activateScript: "[Script.IsDetermination0]"
+        - label: Cannot Suffer Shock
+          trigger: takeDamage
+          script: "[Script.NoShock000000000]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: SynapticEnhancement
+    _key: "!items.effects!h8Pn7icLeQAuGTMd.5HhkMtAdgnc9gtUT"
+  - _id: v4jSAYBEQqHWIa3g
+    name: Shadow in the Warp
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "35"
+        filter: return !this.actor.hasKeyword("PSYKER") || this.actor.hasKeyword("TYRANID");
+      scriptData:
+        - label: No Glory or Ruin
+          trigger: preRollPowerTest
+          script: "[Script.SynapticEnDy620m]"
+          options: {}
+        - label: Wrath 6s Count as 1s
+          trigger: rollPowerTest
+          script: "[Script.SynapticEnDy621m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: SynapticEnhancement
+    _key: "!items.effects!h8Pn7icLeQAuGTMd.v4jSAYBEQqHWIa3g"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!h8Pn7icLeQAuGTMd"

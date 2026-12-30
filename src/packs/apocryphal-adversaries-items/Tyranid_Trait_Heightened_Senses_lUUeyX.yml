@@ -1,0 +1,44 @@
+name: Heightened Senses
+type: talent
+_id: lUUeyXsxCN09OxHP
+img: modules/wng-core/assets/icons/talents/talent.webp
+folder: L2UIqWePvJDgMLK8
+sort: 0
+system:
+  effect: ""
+  cost: 0
+  requirements: ""
+  description: <p>Increase the Awareness and Ballistic Skill of the Tyranid by +4, and its Passive Awareness by +2. If the Tyranid does not have distinct Ballistic Skill, it gains a rating in Ballistic Skill equal to its Default +4.</p>
+  display: true
+effects:
+  - _id: kRxFBiq0zfy6MUhO
+    name: Heightened Senses
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData: []
+      changes:
+        - key: system.skills.awareness.bonus
+          type: add
+          value: 4
+          phase: initial
+          priority: null
+        - key: system.skills.ballisticSkill.bonus
+          type: add
+          value: 4
+          phase: initial
+          priority: null
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: HeightenedSenses
+    _key: "!items.effects!lUUeyXsxCN09OxHP.kRxFBiq0zfy6MUhO"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!lUUeyXsxCN09OxHP"

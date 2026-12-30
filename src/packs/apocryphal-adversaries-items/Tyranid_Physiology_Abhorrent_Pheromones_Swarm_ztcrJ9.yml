@@ -1,0 +1,42 @@
+name: Abhorrent Pheromones [Swarm]
+type: talent
+_id: ztcrJ98mDlkwiNVN
+img: modules/wng-core/assets/icons/talents/talent.webp
+folder: 9Q8lgPg70zJSTBMt
+sort: 0
+system:
+  effect: ""
+  cost: 0
+  requirements: ""
+  description: <p>Enemies engaged with one or more Tyranids with this ability add +2 DN to all Resolve tests.</p>
+  display: true
+effects:
+  - _id: iE2DOwJrE6Y5f2vV
+    name: Abhorrent Pheromones [Swarm]
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "2"
+        filter: return this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Abhorrent Pheromones [Swarm]
+          trigger: dialog
+          script: "[Script.AbhorrentPwzN00m]"
+          options:
+            hideScript: "[Script.AbhorrentPwzN00h]"
+            activateScript: "[Script.AbhorrentPwzN00a]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: AbhorrentPheromones
+    _key: "!items.effects!ztcrJ98mDlkwiNVN.iE2DOwJrE6Y5f2vV"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!ztcrJ98mDlkwiNVN"

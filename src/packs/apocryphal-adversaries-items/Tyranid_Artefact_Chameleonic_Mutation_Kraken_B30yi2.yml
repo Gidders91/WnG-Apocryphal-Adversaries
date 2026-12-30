@@ -1,0 +1,45 @@
+name: Chameleonic Mutation [Kraken]
+type: gear
+_id: B30yi2G5JOf5pPCd
+img: modules/wng-core/assets/icons/gear/gear.webp
+folder: wtBsoBwbQT4zUuqB
+sort: 0
+system:
+  quantity: 1
+  rarity: unique
+  description: <p>The Tyranid is considered to be in Full Cover at all times, adding +2 to its Defence. In addition, if it does not already have a score in the Stealth skill, it gains a Stealth rating equal to its Default skill +4.</p>
+  value: 0
+  keywords: ""
+  equipped: false
+  traits: []
+effects:
+  - _id: Ut9OUx5Bcuf8qSVj
+    name: Chameleonic Mutation [Kraken]
+    img: modules/wng-core/assets/icons/gear/gear.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Stealth
+          trigger: prepareBaseData
+          script: "[Script.ChameleonitNI00m]"
+          options: {}
+      changes:
+        - key: system.combat.defence.bonus
+          type: add
+          value: 2
+          phase: initial
+          priority: null
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: ChameleonicMutation
+    _key: "!items.effects!B30yi2G5JOf5pPCd.Ut9OUx5Bcuf8qSVj"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!B30yi2G5JOf5pPCd"

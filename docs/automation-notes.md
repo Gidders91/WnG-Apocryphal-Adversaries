@@ -5,20 +5,18 @@ the README explains the format. Last updated for W&G 8.3.0 and Foundry 14.
 
 ## State
 
-- All ten factions are scripted: 1,219 rules, 1,802 scripts, 3,590 effects, 130 Fear or Terror tests.
-- About 420 distinct rules stay as text. Most are movement, extra attacks or turns, summoning, Ruin refunds,
+- All ten factions are scripted: 1,276 rules, 1,879 scripts, 3,687 effects, 130 Fear or Terror tests.
+- About 430 distinct rules stay as text. Most are movement, extra attacks or turns, summoning, Ruin refunds,
   lists of known powers, or options for the GM.
 - The first live test (30 December 2026) confirmed that On Fire and Marked apply. The faults it found are
   fixed, but those fixes and the Regimental Doctrines have not been tested in Foundry yet.
 
 ## Open questions
 
-- **Printed content that is not an item yet.** Tyranids p.41 to 46 (13 Adversary Traits, 17 Bio-Artefacts, 10 Adaptive
-  Physiologies), T'au p.61 and 62 (11 relics), Drukhari p.53 and 54 (Master Succubus, Alchemical Maestro, Soul Thirst,
-  Ancient Evil), the Mutation table of Heretic Astartes p.44, and the vehicle upgrades. The rituals of the Thousand Sons
-  (p.123) and the Blood Tithe (p.153) are text on their Threats.
-- **Stat blocks without a sheet.** Kabalite Agent (Drukhari p.13), Squigosaur and Big Chompa (Orks p.49 and 58), Warbike ov
-  da Aporkalypse (Orks p.61), the Spannerz of the Burna Boyz and Loota Boyz.
+- **Printed content that is not an item.** The rituals of the Thousand Sons (p.123), the Blood Tithe of the World Eaters
+  (p.153), and Mont'ka and Kauyon of the T'au are text on their Threats. The Vehicle AI (T'au p.52, a crew member with
+  Default 3, Awareness 4, Ballistic Skill 4 and Pilot 4) is in the notes of the vehicles.
+- **Warbike ov da Aporkalypse.** The book prints its Wounds as "17 (12)" and does not explain the bracket. The sheet has 17.
 - **Aspect Armour and Ghostplate without Power Field.** Crimson Hunter, Nuadhu, Shining Spears and their Exarch,
   Scourge and Solarite wear armour that has the trait in the *Apocrypha*, but their Determination does not
   mention Mortal Wounds. They do not have the trait. Nor does the MV84 Shielded Missile Drone.
@@ -77,6 +75,14 @@ the README explains the format. Last updated for W&G 8.3.0 and Foundry 14.
 - Potency is chosen on the chat card. A choice for damage counts by itself. Most others are applied by hand.
 - Full Auto adds the roll of a dice Salvo. Spray Shot does not.
 - "May replace X with Y" is mostly not on the sheets, but Y is, unequipped.
+- The Beast Boss on Squigosaur keeps the combined profile. The Squigosaur and Big Chompa have sheets of their own as well.
+- The Spanners and the Shroud Runner are variants of the Burna Boy, Loota Boy and Ranger, with the printed adjustments.
+- Alien Cunning (Tyranids) prints "gain 2 Threat". There is no such statistic, so it gives 2 Ruin.
+- Vehicle upgrades go on the vehicle, and reach the weapons that its crew fires. The Crystal Targeting Matrix uses the best
+  Psychic Mastery rating in the crew. Star Engines are switched on by hand. A Spectral Shield knows LAS weapons by keyword or
+  name. Automated Armour Defences hit the targeted enemy, or else the nearest.
+- Dermic Symbiosis and the Solid-Image Projection Unit are armour items, worn beside the Threat's own armour.
+- The Miasma Cannon is two items, one for each printed profile.
 - Lance, Mounted, Blessed, Steadfast, One Shot Only and Limited are text. None of the PDFs explains them.
 - Carve the Runes does not print by how much Strength rises. It uses +1, like its Ruin.
 - Twisted Regeneration leaves 1 Wound for each Icon, "the total rolled".
@@ -202,6 +208,7 @@ Found by comparing every sheet again. These also show what the system calculates
 | Fellgor Shaman | Conviction, Resolve | 4, 3 | 2, 1 |
 | Speedboss on Deffkilla Wartrike | Conviction, Resolve | 8, 7 | 6, 5 |
 | Wazdakka Gutzmek | Conviction, Resolve | 7, 6 | 5, 4 |
+| Squigosaur, Big Chompa | Conviction, Resolve | 6, 5 | 5, 4 |
 | Snotling | Conviction | 1 | 0 |
 | Krootox | Defence | 3 | 4 |
 | Spore Mine | Defence | 2 | 1 |
@@ -209,7 +216,7 @@ Found by comparing every sheet again. These also show what the system calculates
 | Slaangor Fiendbloods | Passive Awareness | 6 | 12 |
 
 Passive Awareness is printed 1 lower, because half was rounded down, for the Commissar, Chenkov, Primaris Psyker, Ratling, Stumper
-Muckstart, Swooping Hawk and Exarch, Warp Spider, Dark Reaper, Shining Spears, Vashtorr and nine TZEENTCH Daemons (Flamer,
+Muckstart, Squigosaur, Swooping Hawk and Exarch, Warp Spider, Dark Reaper, Shining Spears, Vashtorr and nine TZEENTCH Daemons (Flamer,
 Exalted Flamer, Screamer, Disc, Changecaster, Fateskimmer, Fluxmaster, Blue Scribes, Changeling).
 
 Left as printed:
@@ -227,11 +234,14 @@ Left as printed:
 - Towering Arrogance gives +2 Resolve, but Aurelia Malys' printed Resolve 7 only includes +1.
 - Traitor's Laurels raise "Personal Threat" by 1, which is not a statistic. It has no script.
 - Skills printed below their attribute, which the system cannot show: Mad Dok Grotsnik Awareness 4 (Intellect 5), Makari Weapon
-  Skill 5 (Initiative 6), Athletics of Talos, Maulerfiend, Venomcrawler, Bloat-drone, Blight-hauler (8), Kroxigor (7) and
+  Skill 5 (Initiative 6), Athletics of Squigosaur (10), Talos, Maulerfiend, Venomcrawler, Bloat-drone, Blight-hauler (8), Kroxigor (7) and
   Lictor (12), Ballistic Skill 5 of Reaver and Hellion (Agility 6) and 4 of the T'au drones that shoot (Agility 5).
 - Two skill lines that look copied, left as they were on the maintainer's word (30 December 2026). Tzaangor Enlightened print
   the Shaman's Psychic Mastery 8, though they are no PSYKER: the sheet has Psychic Mastery 6 and Weapon Skill 8. The Arbites
   Gunner prints the Chirurgant's Medicae 8: the sheet has 6.
+- Wording that looks copied from another entry, kept as printed: Star Engines says "fitted with Vectored Engines", the
+  Maw-Claws' profile is headed "Scythes of Tyran", the Squigosaur's Onslaught names a Squighog Boy, and the Kabalite
+  Agent's Never Stationary names a Kabalite Warrior.
 - Keywords that look like slips: the Crimson Hunter Exarch prints no EXARCH, Kheradruakh no SHROUDED, and Ur-Ghul prints
   SSLYTH. The sheets have the likely ones. CHIEFTAN, XVBB, BEASTS and T'AU EMPIRE EMPIRE are spelled right on the sheets.
 - Weapon traits that look forgotten, kept on the sheets: Pistol on the Inferno Bolt Pistol of four Sorcerers, Heavy (6) on the

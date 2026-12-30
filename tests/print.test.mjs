@@ -50,7 +50,7 @@ test("weapon traits are ones that the system or this module knows, or are marked
 test("vehicles use the system's own traits, and their weapons the T'au table", () => {
   const known = "allTerrain amphibious bike flyer gunPorts gyroStabilised hover openTopped reliable sealed turboBoost walker".split(" ");
   const vehicles = threats.filter((t) => t.type === "vehicle");
-  assert.equal(vehicles.length, 26);
+  assert.equal(vehicles.length, 27);
   for (const { name, system } of vehicles) for (const t of system.traits.list) assert.ok(t.custom || known.includes(t.name), `${name}: ${t.name}`);
   const { damage, ed, ap } = item("Swiftstrike Railgun", "AX-5-2 Barracuda Superiority Fighter").system;
   assert.deepEqual([damage.base, ed.base, ap.base], [20, 5, -4]);

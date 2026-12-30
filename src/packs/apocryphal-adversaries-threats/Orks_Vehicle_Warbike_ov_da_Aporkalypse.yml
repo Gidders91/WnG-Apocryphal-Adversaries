@@ -1,0 +1,205 @@
+folder: fIRfbMfP3ahjbc6n
+name: Warbike ov da Aporkalypse
+type: vehicle
+_id: hhOrkMEWRbQGVBiP
+img: modules/wng-core/assets/tokens/orks.webp
+system:
+  complement:
+    pilot: 1
+    crew: 1
+    passenger: 0
+    list: []
+  mnvr: 5
+  rarity: rare
+  value: 0
+  traits:
+    list:
+      - name: bike
+      - name: openTopped
+      - name: turboBoost
+        rating: 3
+  combat:
+    defence:
+      bonus: 0
+    resilience:
+      bonus: 0
+      total: 12
+    wounds:
+      value: 0
+      bonus: 0
+      max: 17
+    size: huge
+    speed: 67
+    fly: 0
+  notes: <p>Warbike ov da Aporkalypse — the bike of Wazdakka Gutzmek, whose Evil Sunz rule is included in its Speed.</p>
+  settings:
+    hidePassengers: false
+prototypeToken:
+  name: Warbike ov da Aporkalypse
+  displayName: 20
+  actorLink: false
+  appendNumber: false
+  prependAdjective: false
+  texture:
+    src: modules/wng-core/assets/tokens/orks.webp
+    scaleX: 1
+    scaleY: 1
+    offsetX: 0
+    offsetY: 0
+    rotation: 0
+  width: 3
+  height: 3
+  depth: 3
+  lockRotation: false
+  rotation: 0
+  alpha: 1
+  disposition: -1
+  displayBars: 20
+  bar1:
+    attribute: combat.wounds
+  bar2:
+    attribute: ""
+  sight:
+    enabled: false
+    range: 0
+    angle: 360
+    visionMode: basic
+  detectionModes: []
+  flags: {}
+  randomImg: false
+items:
+  - name: ORK
+    type: keyword
+    _id: uNC5jomKLKcaBvoc
+    img: modules/wng-core/assets/factions/orks.svg
+    system:
+      description: <p>A brutal xenos Species that crave violence and live only for war.</p>
+    effects: []
+    folder: null
+    sort: 0
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!hhOrkMEWRbQGVBiP.uNC5jomKLKcaBvoc"
+  - name: EVIL SUNZ
+    type: keyword
+    _id: AHQOYMNOwF6EWfRl
+    img: modules/wng-core/assets/factions/orks.svg
+    system:
+      description: <p>The fastest Ork clan, who believe red vehicles go faster and live for the Kult of Speed.</p>
+      group: CLAN
+    effects: []
+    folder: null
+    sort: 0
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!hhOrkMEWRbQGVBiP.AHQOYMNOwF6EWfRl"
+  - name: RAIDER
+    type: keyword
+    _id: fw1mrZPt3nMbz1oM
+    img: modules/wng-core/assets/factions/orks.svg
+    system:
+      description: <p>A fast raiding vehicle.</p>
+    effects: []
+    folder: null
+    sort: 0
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!hhOrkMEWRbQGVBiP.fw1mrZPt3nMbz1oM"
+  - name: Dakkakannons
+    type: weapon
+    _id: VpZtgXqFpXpYDvZ1
+    img: modules/wng-core/assets/icons/weapons/ranged-weapon.webp
+    system:
+      quantity: 1
+      rarity: common
+      description: <p>Salvo 3d3.</p>
+      value: 0
+      keywords: ""
+      equipped: true
+      attack:
+        base: 0
+        bonus: 0
+        rank: none
+      damage:
+        base: 15
+        bonus: 0
+        rank: none
+      ed:
+        base: 6
+        bonus: 0
+        rank: none
+      ap:
+        base: -2
+        bonus: 0
+        rank: none
+      category: ranged
+      range:
+        short: 12
+        medium: 24
+        long: 36
+        melee: 0
+        thrown: null
+      ammo: ""
+      salvo: 0
+      traits:
+        - name: barrage
+        - name: blast
+          rating: 4
+        - name: mounted
+          custom: true
+          display: Mounted (Large)
+      upgrades: []
+    effects:
+      - _id: Y74PttgrTXMnead0
+        name: Salvo [3d3]
+        img: modules/wng-core/assets/icons/weapons/ranged-weapon.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Item
+          scriptData:
+            - label: Roll the Salvo Rating
+              trigger: preRollWeaponTest
+              script: "[Script.DiceSalvo000000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DiceSalvo
+        _key: "!actors.items.effects!hhOrkMEWRbQGVBiP.VpZtgXqFpXpYDvZ1.Y74PttgrTXMnead0"
+    folder: null
+    sort: 0
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!hhOrkMEWRbQGVBiP.VpZtgXqFpXpYDvZ1"
+  - name: Grot Riggers
+    type: gear
+    img: modules/wng-core/assets/icons/gear/gear.webp
+    system:
+      quantity: 1
+      rarity: common
+      description: ""
+      value: 0
+      keywords: ""
+      effect: ""
+    _id: Db93qRqrYKJLMvLZ
+    _key: "!actors.items!hhOrkMEWRbQGVBiP.Db93qRqrYKJLMvLZ"
+    effects: []
+    folder: null
+    sort: 0
+    ownership:
+      default: 0
+    flags: {}
+effects: []
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: "!actors!hhOrkMEWRbQGVBiP"

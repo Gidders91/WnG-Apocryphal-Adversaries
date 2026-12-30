@@ -1,0 +1,65 @@
+name: The Kindled Blade
+type: gear
+_id: RTndtDZqkggiYsUp
+img: modules/wng-core/assets/icons/gear/gear.webp
+folder: jOyozM4BVnnWLqqn
+sort: 0
+system:
+  quantity: 1
+  rarity: unique
+  description: <p>Cadre Fireblade only.</p><p>Once per battle, as a simple action, the bearer may use this item. Until the start of the bearer’s next turn, all Threats with the Ta’lissera Bonding Ritual special rule automatically succeed at all Resolve tests and cannot be affected by Intimidation Interaction Attacks.</p>
+  value: 0
+  keywords: ""
+  equipped: false
+  traits: []
+effects:
+  - _id: KQgDXk0OpfHJVBxa
+    name: The Kindled Blade
+    img: modules/wng-core/assets/icons/gear/gear.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Raise the Blade
+          trigger: manual
+          script: "[Script.KindledBlade000m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: KindledBlade
+    _key: "!items.effects!RTndtDZqkggiYsUp.KQgDXk0OpfHJVBxa"
+  - _id: 886BpoOj7JJxQve8
+    name: The Kindled Blade (Raised)
+    img: modules/wng-core/assets/icons/gear/gear.webp
+    type: base
+    system:
+      transferData:
+        type: other
+        documentType: Actor
+      scriptData:
+        - label: The Kindled Blade (Raised)
+          trigger: dialog
+          script: "[Script.KindledBlade010m]"
+          options:
+            hideScript: "[Script.KindledBlade010h]"
+            activateScript: "[Script.KindledBlade010a]"
+        - label: Ends on the Source's Next Turn
+          trigger: updateCombat
+          script: "[Script.UntilSourceTurn0]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: KindledBlade
+    _key: "!items.effects!RTndtDZqkggiYsUp.886BpoOj7JJxQve8"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!RTndtDZqkggiYsUp"

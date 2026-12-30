@@ -653,3 +653,8 @@ rules:
     only: [Bullgryn]
     transfer: { equip: true }
     scripts: [{ trigger: preTakeDamage, label: Determination against Mortal Wounds, script: $MortalDetermination }]
+
+  # ---- Vehicle wargear (p.83)
+  ArmouredTracks:
+    rules: [Armoured Tracks]
+    scripts: [{ trigger: preTakeDamage, label: Against 1 ED, script: 'if (args.damageRoll?.result.ed == 1) args.modifiers.resilience.push({ label: this.effect.name, value: 2 });' }]

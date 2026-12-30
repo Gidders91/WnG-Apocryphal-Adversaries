@@ -1,0 +1,66 @@
+name: Infrasonic Roar [Jormungandr]
+type: gear
+_id: lAvoxmI3ubqn5JiG
+img: modules/wng-core/assets/icons/gear/gear.webp
+folder: wtBsoBwbQT4zUuqB
+sort: 0
+system:
+  quantity: 1
+  rarity: unique
+  description: <p>When the Tyranid attempts an Intimidation interaction attack, it may be a multi-attack, ignoring the DN penalty for up to Double Tier enemies. Enemies affected suffer the Staggered condition in addition to other effects.</p><p>In addition, if it does not already have a score in the Intimidation skill, it gains an Intimidation rating equal to its Default skill +4.</p>
+  value: 0
+  keywords: ""
+  equipped: false
+  traits: []
+effects:
+  - _id: DDkaPkDAlwBcpCRt
+    name: Infrasonic Roar [Jormungandr]
+    img: modules/wng-core/assets/icons/gear/gear.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Intimidation
+          trigger: prepareBaseData
+          script: "[Script.InfrasonicNSg00m]"
+          options: {}
+        - label: Infrasonic Roar [Jormungandr]
+          trigger: rollTest
+          script: "[Script.InfrasonicNSg01m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: InfrasonicRoar
+    _key: "!items.effects!lAvoxmI3ubqn5JiG.DDkaPkDAlwBcpCRt"
+  - _id: sl8zVVHDu0yifzH3
+    name: Staggered
+    img: systems/wrath-and-glory/assets/icons/conditions/staggered.svg
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        testIndependent: true
+      scriptData:
+        - label: Add Condition
+          trigger: immediate
+          script: |-
+            await this.actor.addCondition("staggered");
+            return false;
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: InfrasonicRoar
+    _key: "!items.effects!lAvoxmI3ubqn5JiG.sl8zVVHDu0yifzH3"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!lAvoxmI3ubqn5JiG"

@@ -1,0 +1,39 @@
+name: Star Engines
+type: gear
+_id: IhyQLIeJH6uywwr4
+img: modules/wng-core/assets/icons/gear/gear.webp
+folder: EcwgcBvylLAhcLdE
+sort: 0
+system:
+  quantity: 1
+  rarity: rare
+  description: <p>A Hover vehicle fitted with Vectored Engines may increase the rating of the Turbo-Boost trait by +2. However, if it uses its Star Engines, it cannot make attacks during that turn.</p>
+  value: 6
+  keywords: AELDARI, ASURYANI, FLYER
+  equipped: false
+  traits: []
+effects:
+  - _id: Px4zVsE3gk4U4raq
+    name: Star Engines (No Attacks This Turn)
+    img: modules/wng-core/assets/icons/gear/gear.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Turbo-Boost +2
+          trigger: prePrepareDerivedData
+          script: "[Script.StarEngines0000m]"
+          options: {}
+    disabled: true
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: StarEngines
+    _key: "!items.effects!IhyQLIeJH6uywwr4.Px4zVsE3gk4U4raq"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!IhyQLIeJH6uywwr4"

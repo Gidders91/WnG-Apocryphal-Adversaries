@@ -1,0 +1,45 @@
+name: The Be’gel Hunter’s Plate
+type: gear
+_id: VxPTBNjsdGphp2Og
+img: modules/wng-core/assets/icons/gear/gear.webp
+folder: jOyozM4BVnnWLqqn
+sort: 0
+system:
+  quantity: 1
+  rarity: unique
+  description: <p>The AR of the wearer’s armour is increased by +2. In addition, when the wearer rolls Determination, they may add bonus dice equal to the game’s Tier.</p>
+  value: 0
+  keywords: ""
+  equipped: false
+  traits: []
+effects:
+  - _id: CvW5Xz2BqTQqN9Wj
+    name: The Be’gel Hunter’s Plate
+    img: modules/wng-core/assets/icons/gear/gear.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: +2 AR
+          trigger: prepareOwnedItemBaseData
+          script: "[Script.BegelHunte7M300m]"
+          options: {}
+        - label: The Be'gel Hunter's Plate
+          trigger: dialog
+          script: "[Script.BegelHunte7M301m]"
+          options:
+            hideScript: "[Script.NotDetermination]"
+            activateScript: "[Script.IsDetermination0]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: BegelHuntersPlate
+    _key: "!items.effects!VxPTBNjsdGphp2Og.CvW5Xz2BqTQqN9Wj"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!VxPTBNjsdGphp2Og"

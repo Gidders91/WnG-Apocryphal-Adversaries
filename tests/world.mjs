@@ -6,7 +6,11 @@ export let log = [];
 export const clearLog = () => (log = []);
 
 const ATTRIBUTES = ["strength", "toughness", "agility", "initiative", "willpower", "intellect", "fellowship"];
-const SKILLS = ["athletics", "awareness", "ballisticSkill", "cunning", "deception", "insight", "intimidation", "investigation", "leadership", "medicae", "persuasion", "pilot", "psychicMastery", "scholar", "stealth", "survival", "tech", "weaponSkill"];
+const SKILLS = {
+  athletics: "strength", awareness: "intellect", ballisticSkill: "agility", cunning: "fellowship", deception: "fellowship", insight: "fellowship",
+  intimidation: "willpower", investigation: "intellect", leadership: "willpower", medicae: "intellect", persuasion: "fellowship", pilot: "agility",
+  psychicMastery: "willpower", scholar: "intellect", stealth: "agility", survival: "willpower", tech: "intellect", weaponSkill: "initiative",
+};
 const DICE = [1, 3, 5, 6, 6].map((result, index) => ({ result, isWrath: index === 0, value: 0, img: "wrath-6" }));
 
 const value = (total) => ({ total, bonus: 0, rating: total, base: 0 });
@@ -41,7 +45,7 @@ export function createActor(name, { type = "threat", keywords = [], side = 1 } =
     itemTypes: { weapon: [], armour: [], talent: [], ability: [], keyword: keywords.map((k) => ({ name: k, system: { group: "" } })) },
     system: {
       attributes: fill(ATTRIBUTES, () => value(5)),
-      skills: fill(SKILLS, () => value(6)),
+      skills: Object.fromEntries(Object.entries(SKILLS).map(([skill, attribute]) => [skill, { ...value(6), rating: 1, attribute }])),
       combat: {
         wounds: { value: 4, max: 10, bonus: 0 }, shock: { value: 2, max: 5, bonus: 0 },
         resolve: value(4), conviction: value(5), defence: value(3), determination: value(5), passiveAwareness: value(3),
@@ -265,7 +269,7 @@ export function createContext(effect, item, actor, source) {
     specifier: effect.name.match(/[[(](.*?)[\])]/)?.[1] ?? "", system: { transferData: {}, condition: {} },
     sourceTest: { result: { EDBonus: 2, potency: {}, potencyValue: 1 }, actor: source },
     toObject: () => structuredClone(effect),
-    async delete() { log.push("effect ends"); }, async update(changes) { log.push(`effect update ${JSON.stringify(changes)}`); }, async setFlag() {}, getFlag() {}, updateSource() {},
+    async delete() { log.push("effect ends"); }, async update(changes) { log.push(`effect update ${JSON.stringify(changes)}`); }, async setFlag() {}, async unsetFlag() {}, getFlag() {}, updateSource() {},
   };
   // A real actor carries other effects too. A script that forgets this once blocked all damage near a Death Guard Threat
   actor.allApplicableEffects = function* () {
