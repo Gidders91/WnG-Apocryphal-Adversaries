@@ -38,6 +38,7 @@ After changing a rule or a source, in this order:
 ## Rulings
 
 - **Print wins.** Sheets show what the PDF prints. Report a number that does not add up, do not fix it quietly.
+  The maintainer has ruled some to be slips: those show what the system calculates, and the notes list them.
 - **No hidden bonuses.** Never store one in `system.combat.*.bonus`. Build it into the ability that prints it:
   - Defence, Resilience, Resolve, Conviction and Passive Awareness: `changes` on that ability, such as
     Guardian Field's +2 Resilience.
@@ -45,6 +46,8 @@ After changing a rule or a source, in this order:
     named talent (Warp Field) or on the Threat's Determination ability. The sheet keeps showing Toughness.
   - Armour and shields on the Resilience line: an armour item each, all worn (Autarch Armour and Force Shield).
     The Shield trait adds AR to Defence.
+  - Astartes' +1 Resolve: Space Marine Implants, a dialog option that ticks itself on Resolve tests. The sheet
+    shows Willpower − 1. A script that reads Resolve as a number uses `$FullResolve`.
   - If nothing printed explains the difference, report it.
 - **One effect, several scripts.** Everything an ability does to the same recipient is one effect, named after
   the ability. The script labels say what each part does. Use a second effect only for another recipient (the

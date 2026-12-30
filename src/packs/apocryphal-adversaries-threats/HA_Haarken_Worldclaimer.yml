@@ -221,7 +221,7 @@ system:
       bonus: 0
       max: 12
     resolve:
-      bonus: 1
+      bonus: 0
       total: 0
     conviction:
       bonus: 0
@@ -888,7 +888,29 @@ items:
       requirements: ""
       description: <p>This Threat has the bio-engineered implants of a Space Marine (W&G core rulebook), allowing unusual actions or a bonus die on certain actions.</p>
       display: true
-    effects: []
+    effects:
+      - _id: wSJrwuzJiW5UPxQR
+        name: Space Marine Implants
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Space Marine Implants
+              trigger: dialog
+              script: "[Script.SpaceMarinYje00m]"
+              options:
+                hideScript: "[Script.NotResolve000000]"
+                activateScript: "[Script.IsResolve0000000]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SpaceMarineImplants
+        _key: "!actors.items.effects!UBBzZWtyioM9IbFS.MXs1nv0fj38PucNn.wSJrwuzJiW5UPxQR"
     folder: null
     sort: 0
     ownership:

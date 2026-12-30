@@ -99,6 +99,10 @@ rules:
     rules: [Eternal Vendetta]
     transfer: { aura: 6, ally: "[LEGION]" }
     scripts: [{ note: Against the chosen enemy, may re-roll ED that roll a failure, when: attack }]
+  SpaceMarineImplants:
+    # The +1 Resolve that every Astartes prints. It is a die on the test, so the sheet shows Willpower - 1
+    rules: [Space Marine Implants]
+    scripts: [{ trigger: dialog, label: Space Marine Implants, script: args.fields.pool += 1;, hide: $NotResolve, activate: $IsResolve }]
   DeathToTheFalseEmperor:
     rules: [Death to the False Emperor]
     scripts: [{ note: "Roll one more die for each Exalted Icon", when: attack, if: target IMPERIUM }]

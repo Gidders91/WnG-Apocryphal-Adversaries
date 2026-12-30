@@ -493,7 +493,14 @@ rules:
   DarkCreed:
     rules: ["Haemonculi Coven: The Dark Creed"]
     effects:
-      - scripts: [{ label: Target Has Lower Resolve, add: { pool: tier }, when: attack, if: args.target?.system.combat.resolve?.total < args.actor.system.combat.resolve.total }]
+      - scripts:
+          - trigger: dialog
+            label: Target Has Lower Resolve
+            script: args.fields.pool += game.settings.get("wrath-and-glory", "tier");
+            hide: $NotAttack
+            activate: |
+              $FullResolve
+              return args.target?.system.combat.resolve && resolve(args.target) < resolve(args.actor);
       - { name: The Dark Creed (Aura), transfer: { aura: 6, enemy: any }, scripts: [{ add: { dn: 2 }, when: resolve }] }
   ProphetsOfFlesh:
     rules: ["Haemonculi Coven: The Prophets of Flesh"]

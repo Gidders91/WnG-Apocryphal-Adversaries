@@ -72,7 +72,7 @@ test("a bonus comes from the ability that prints it", () => {
 
 test("no hidden bonus is added", () => {
   const hidden = threats.flatMap((t) => (t.type === "threat" ? Object.keys(STATISTICS).filter((key) => t.system.combat[key]?.bonus) : []));
-  assert.ok(hidden.length <= 193, `${hidden.length} hidden bonuses. Lower the number here when some are removed`);
+  assert.ok(hidden.length <= 82, `${hidden.length} hidden bonuses. Lower the number here when some are removed`);
 });
 
 test("AR printed with a * is ticked as invulnerable", () => {
@@ -151,4 +151,10 @@ test("Resolve, Conviction and Passive Awareness are not above the printed value"
   const { resolve, conviction } = calculate(threat("Zealot Veteran"));
   assert.deepEqual({ resolve, conviction }, { resolve: 3, conviction: 4 });
   for (const name of ["Darkstrider", "Longstrike"]) assert.equal(calculate(threat(name)).passiveAwareness, 4, name);
+  // Slips in the book, put right: see "Printed numbers that do not add up" in docs/automation-notes.md
+  for (const [name, conviction, resolve] of [["Avatar of Kaela Mensha Khaine", 9, 8], ["Mandrake", 3, 2], ["Mawloc", 7, 6]]) {
+    const shown = calculate(threat(name));
+    assert.deepEqual([shown.conviction, shown.resolve], [conviction, resolve], name);
+  }
+  assert.equal(calculate(threat("Tyrant Guard")).passiveAwareness, 6);
 });

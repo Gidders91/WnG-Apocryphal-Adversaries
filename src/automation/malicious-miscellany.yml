@@ -67,7 +67,8 @@ rules:
           - trigger: preApplyDamage
             label: Resolve Instead of Resilience
             script: |
-              args.modifiers.resilience.push({ label: this.effect.name, value: args.actor.system.combat.resolve.total - args.resilience.total });
+              $FullResolve
+              args.modifiers.resilience.push({ label: this.effect.name, value: resolve(args.actor) - args.resilience.total });
               args.allowDetermination = false;
           - trigger: applyDamage
             label: Mortal Wounds

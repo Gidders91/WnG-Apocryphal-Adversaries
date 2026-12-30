@@ -5,7 +5,7 @@ the README explains the format. Last updated for W&G 8.3.0 and Foundry 14.
 
 ## State
 
-- All ten factions are scripted: 1,193 rules, 1,769 scripts, 3,471 effects, 130 Fear or Terror tests.
+- All ten factions are scripted: 1,194 rules, 1,769 scripts, 3,527 effects, 130 Fear or Terror tests.
 - About 420 distinct rules stay as text. Most are movement, extra attacks or turns, summoning, Ruin refunds,
   lists of known powers, or options for the GM.
 - The first live test (30 December 2026) confirmed that On Fire and Marked apply. The faults it found are
@@ -13,13 +13,14 @@ the README explains the format. Last updated for W&G 8.3.0 and Foundry 14.
 
 ## Open questions
 
-- **Hidden stat bonuses.** Of the 322 that the original sheets stored in `system.combat.*.bonus`, 193 are left
+- **Hidden stat bonuses.** Of the 322 that the original sheets stored in `system.combat.*.bonus`, 82 are left
   (`npm run stats` lists them). They make the sheet match the book, but nothing printed explains them, so
-  they stay until the maintainer decides. 61 are +1 Resolve on HERETIC ASTARTES. The likely source is Honour
-  the Chapter in the Core Rulebook, which gives Astartes +1 Resolve, but no stat block mentions it.
-  Others look like slips in the book: 44 are a Resolve and Conviction wrong by the same amount, 7 are Passive
-  Awareness rounded down, and 4 are Resolve and Conviction swapped (Mawloc, Trygon). 13 DRUKHARI have +1 Resolve.
-  64 follow no pattern.
+  they stay until the maintainer decides. 64 follow no pattern. The other 18 are +1 Resolve:
+  - 13 DRUKHARI, from 7 stat blocks: Kabalite Warrior, Lhamaean, Wych, Reaver, Hellion, Beastmaster and Wrack.
+    Sybarite, Trueborn, Hekatrix, Bloodbrides, Acothyst and Haemoxyte reuse three of those. No Drukhari rule
+    gives Resolve, and the rest of the book prints Willpower − 1.
+  - 5 HERETIC ASTARTES whose stat blocks do not print Space Marine Implants: Daemon Prince, Helbrute, Possessed,
+    Magnus the Red and Angron.
   The others now come from the ability or armour that prints them, or were wrong and are removed.
 - **Aspect Armour and Ghostplate without Power Field.** Crimson Hunter, Nuadhu, Shining Spears and their Exarch,
   Scourge and Solarite wear armour that has the trait in the *Apocrypha*, but their Determination does not
@@ -104,8 +105,36 @@ Left as the system calculates them:
 | Infernal Enrapturess, Tormentbringer, Tranceweaver | Resilience | 9 | 8 |
 | Knight-Centura | Voidsheen Cloak | *1 AR (and in the *Apocrypha*) | *2 AR |
 
+Conviction and Resolve, treated as slips on the maintainer's word (30 December 2026). Willpower could be the
+number that is wrong instead, as with the Daemon Prince of Chaos:
+
+| Threat | Calculated | Printed |
+| --- | --- | --- |
+| Aun'Shi | 7 / 6 | 5 / 4 |
+| Avatar of Kaela Mensha Khaine | 9 / 8 | 6 / 5 |
+| Daemon Prince of Chaos | 8 / 7 | 9 / 8 |
+| Eldrad Ulthran | 9 / 8 | 8 / 7 |
+| Illic Nightspear | 6 / 5 | 4 / 3 |
+| Lelith Hesperax, Urien Rakarth | 8 / 7 | 6 / 5 |
+| Lictor, U'zuhl the Skulltaker | 6 / 5 | 5 / 4 |
+| Lord Castellans Ursarkar and Ursula Creed | 7 / 6 | 6 / 5 |
+| Mandrake, Scourge, Solarite | 3 / 2 | 4 / 3 |
+| Mawloc, Trygon | 7 / 6 | 6 / 7 |
+| Ogryn Bodyguard | 4 / 3 | 3 / 2 |
+| Orikan the Diviner, both forms | 6 / 5 | 7 / 6 |
+| Sergeant Lukas Bastonne, Tempestor Prime | 5 / 4 | 3 / 2 |
+| Slaangor Fiendbloods | 5 / 4 | 2 / 1 |
+| Wyrdvane Psyker | 5 / 4 | 6 / 5 |
+| Zodgrod Wortsnagga | 5 / 4 | 4 / 3 |
+
+Passive Awareness was rounded down in print for Clawed Fiend (3, now 4), Mad Dok Grotsnik (2, now 3), Haruspex,
+Hive Guard, Ravener, Tyrannofex and Tyrant Guard (5, now 6).
+
 Left as printed:
 
+- 56 HERETIC ASTARTES print Resolve equal to Willpower. The sheet shows 1 less, and Space Marine Implants add the die
+  to Resolve tests. Rules that read Resolve as a number (a leader's Resolve, Neural Shredder, Abyssal Staff, The Dark
+  Creed) use `$FullResolve`, which counts it. The source is Honour the Chapter, Core Rulebook p.29.
 - Towering Arrogance gives +2 Resolve, but Aurelia Malys' printed Resolve 7 only includes +1.
 - Aun'Va's Hover Throne prints *5 AR but Resilience 6, which is Toughness 3 + 1 + 2. The sheet has 2 AR.
 - The Autarch prints Resilience 13 and Defence 9, and Yriel Defence 9. Their armour and Force Shield make 1 less.

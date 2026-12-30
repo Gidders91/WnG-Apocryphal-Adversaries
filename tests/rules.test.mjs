@@ -168,6 +168,28 @@ test("rules that limit ED or AP count what the weapon itself has", () => {
 
 // ---------------------------------------------------------------- Tyranids
 
+test("Space Marine Implants add a die to Resolve tests by themselves, and to no other test", () => {
+  const astartes = threats.filter((t) => t.items.some((i) => i.type === "talent" && i.name === "Space Marine Implants"));
+  assert.equal(astartes.length, 56);
+  for (const { name, items: owned, system } of astartes) {
+    const implants = script(owned.find((i) => i.name === "Space Marine Implants"), "Space Marine Implants");
+    const fear = offer(implants, { fields: { pool: 4 }, context: { resolve: true, fear: true, flags: {} } });
+    assert.ok(fear.ticked, name);
+    assert.equal(fear.fields.pool, 5, name);
+    for (const context of [{ conviction: true }, { determination: true }, {}]) assert.ok(offer(implants, { context: { ...context, flags: {} } }).hidden, name);
+    assert.equal(system.combat.resolve.bonus, 0, `${name}: a hidden bonus`);
+  }
+});
+
+test("an ally may use a leader's Resolve, with the +1 that implants give", () => {
+  const lent = item("Demagogue", "Dark Apostle").effects.flatMap((e) => e.system.scriptData).find((s) => /Resolve/.test(s.label));
+  const someone = (resolve, implants) => ({ system: { combat: { resolve: { total: resolve } } }, itemTypes: { talent: implants ? [{ name: "Space Marine Implants" }] : [] } });
+  const pool = (ally) => offer(lent, { actor: ally, fields: { pool: ally.system.combat.resolve.total }, context: { resolve: true, flags: {} } }, { effect: { sourceActor: someone(6, true) } }).fields.pool;
+  assert.equal(pool(someone(3, false)), 7);
+  assert.equal(pool(someone(3, true)), 6); // and 1 more from the ally's own implants
+  assert.equal(pool(someone(9, false)), 9);
+});
+
 test("Warp Field adds its dice and ignores Shock when rolling Determination, and at no other time", () => {
   const field = threat("Neurothrope").items.find((i) => i.name === "Warp Field" && i.type === "talent");
   assert.ok(offer(script(field, "Warp Field"), { context: { flags: {} } }).hidden);

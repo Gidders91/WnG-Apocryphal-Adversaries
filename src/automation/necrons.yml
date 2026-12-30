@@ -151,7 +151,8 @@ rules:
       - trigger: preApplyDamage
         label: Resolve Instead of Resilience
         script: |
-          if (/abyssal staff/i.test(args.test?.item?.name) && args.actor.type != "vehicle") args.modifiers.resilience.push({ label: this.effect.name, value: args.actor.system.combat.resolve.total - args.resilience.total });
+          $FullResolve
+          if (/abyssal staff/i.test(args.test?.item?.name) && args.actor.type != "vehicle") args.modifiers.resilience.push({ label: this.effect.name, value: resolve(args.actor) - args.resilience.total });
   TemporalDisplacement:
     rules: [Temporal Displacement]
     scripts: [{ trigger: preApplyDamage, label: No Determination, script: if (/aeonstave/i.test(args.test?.item?.name)) args.allowDetermination = false; }]

@@ -203,7 +203,12 @@ scripts:
     this.script.message(`Received ${report.wounds} Mortal Wounds`);
 
   # ---- Auras that lend the leader's Resolve or Conviction
-  UseLeaderResolve: args.fields.pool = Math.max(args.fields.pool, this.effect.sourceActor.system.combat.resolve.total);
+  FullResolve: |
+    // Space Marine Implants give +1 Resolve in the dialog, not on the sheet
+    let resolve = actor => actor.system.combat.resolve.total + (actor.itemTypes.talent.some(t => t.name == "Space Marine Implants") ? 1 : 0);
+  UseLeaderResolve: |
+    $FullResolve
+    args.fields.pool += Math.max(0, resolve(this.effect.sourceActor) - resolve(args.actor));
   HideLeaderResolve: return !args.context.resolve || !this.effect.sourceActor;
   UseLeaderConviction: args.fields.pool = Math.max(args.fields.pool, this.effect.sourceActor.system.combat.conviction.total);
   HideLeaderConviction: return !args.context.conviction || !this.effect.sourceActor;
