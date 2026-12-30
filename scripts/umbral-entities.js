@@ -3,6 +3,8 @@
 // Works for any actor with that effect. Runs on the GM's client, for the scene the GM is viewing.
 Hooks.once("ready", () => {
 
+    let litScenes = new Set(); // Scenes that used lighting at the last check
+
     let inShadow = token => {
         let point = token.document.getCenterPoint(token.document._source); // Final position, not mid-animation
         return canvas.effects.testInsideDarkness(point) || !canvas.effects.testInsideLight(point);
@@ -11,13 +13,16 @@ Hooks.once("ready", () => {
     let checkShadows = foundry.utils.debounce(() => {
         if (!canvas.ready || !game.users.activeGM?.isSelf) return;
 
-        // No darkness and no lights: the scene doesn't use lighting, so leave it to the button on the talent
-        if (!canvas.environment.darknessLevel && !canvas.scene.lights.size) return;
+        // No darkness and no lights: the scene doesn't use lighting, so leave it to the button on the talent.
+        // If it did use lighting until now, day has come: end the effect first
+        let usesLighting = canvas.environment.darknessLevel || canvas.scene.lights.size;
+        if (usesLighting) litScenes.add(canvas.scene.id);
+        else if (!litScenes.delete(canvas.scene.id)) return;
 
         for (let token of canvas.tokens.placeables) {
             let effects = token.actor?.items.contents.flatMap(item => item.effects.contents) || [];
             let shadow = effects.find(effect => effect.name == "In Area of Shadow");
-            if (shadow && shadow.disabled == inShadow(token)) {
+            if (shadow && shadow.disabled == Boolean(usesLighting && inShadow(token))) {
                 shadow.update({ disabled: !shadow.disabled });
             }
         }

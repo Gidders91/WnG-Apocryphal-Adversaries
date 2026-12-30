@@ -574,6 +574,7 @@ items:
         flags:
           wng-apocryphal-adversaries:
             automation: DarkPacts
+        description: "<p>Beseeching the Chaos Gods with fanatical fervour, the vile Heretic Astartes pray for diabolic boons, promising the vilest of offerings in return for their power.</p><p>HERETIC ASTARTES Threats may invoke a Dark Pact as a Ruin Action. Choose one of the Pact Boons listed below, and roll 1d6: if the roll is a 1, the Threat suffers 1d3+Tier Mortal Wounds, as the Gods’ favours exact a deadly price. Determination may not be rolled against Mortal Wounds suffered in this way, even if the Threat could normally roll Determination against Mortal Wounds.</p><p>Some of the Boons below grant additional benefits if the Threat possesses a particular [MARK OF CHAOS].</p>"
         _key: "!actors.items.effects!w1VuuuFmxyezd7p9.slPVtPjV12LNInZx.SqNV4A6XuNPcAD5k"
       - _id: VefVgTQvabaMbMCk
         name: "Dark Pact: Blood for the Blood God"
@@ -595,9 +596,9 @@ items:
               options:
                 hideScript: "[Script.DarkPacts000011h]"
                 activateScript: "[Script.DarkPacts000011a]"
-            - label: Until the End of the Turn
-              trigger: endTurn
-              script: "[Script.DarkPacts000012m]"
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
               options: {}
         disabled: false
         transfer: true
@@ -605,6 +606,7 @@ items:
         flags:
           wng-apocryphal-adversaries:
             automation: DarkPacts
+        description: <p>The Threat makes a Charge action. KHORNE Threats also add +Tier dice to the attack.</p>
         _key: "!actors.items.effects!w1VuuuFmxyezd7p9.slPVtPjV12LNInZx.VefVgTQvabaMbMCk"
       - _id: udNlkYye2qeuXi2n
         name: "Dark Pact: Graceful Killer"
@@ -628,9 +630,9 @@ items:
               trigger: preComputeDamage
               script: "[Script.DarkPacts000022m]"
               options: {}
-            - label: Until the End of the Turn
-              trigger: endTurn
-              script: "[Script.DarkPacts000023m]"
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
               options: {}
         disabled: false
         transfer: true
@@ -638,6 +640,7 @@ items:
         flags:
           wng-apocryphal-adversaries:
             automation: DarkPacts
+        description: <p>The Threat makes a melee attack, and the weapon used gains the Rending (2) trait for this attack. SLAANESH Threats add +2ED to the attack’s damage for each Exalted Icon shifted to increase damage.</p>
         _key: "!actors.items.effects!w1VuuuFmxyezd7p9.slPVtPjV12LNInZx.udNlkYye2qeuXi2n"
       - _id: qgLGBwg33SLUw8oP
         name: "Dark Pact: Implacable"
@@ -659,8 +662,8 @@ items:
               options:
                 hideScript: "[Script.NotWounded000000]"
                 activateScript: "[Script.IsWounded0000000]"
-            - label: Until the End of the Next Turn
-              trigger: endTurn
+            - label: Until the End of the Source's Next Turn
+              trigger: updateCombat
               script: "[Script.DarkPacts000032m]"
               options: {}
             - label: Condition Immunity
@@ -673,6 +676,7 @@ items:
         flags:
           wng-apocryphal-adversaries:
             automation: DarkPacts
+        description: <p>The Threat makes a normal move. Until the end of the Threat’s next turn, they ignore the effects of being Wounded, and cannot suffer the Hindered or Vulnerable conditions. NURGLE Threats also recover 1d3+Tier Wounds.</p>
         _key: "!actors.items.effects!w1VuuuFmxyezd7p9.slPVtPjV12LNInZx.qgLGBwg33SLUw8oP"
       - _id: 6VEaxwmt2Mk76zkP
         name: "Dark Pact: Protected by Fate"
@@ -709,6 +713,7 @@ items:
         flags:
           wng-apocryphal-adversaries:
             automation: DarkPacts
+        description: <p>The Threat makes a normal move. Their Defence is increased by +1 against ranged attacks until the start of their next turn. Ranged attacks against TZEENTCH Threats suffer a Complication if the Wrath Die rolls any Failure.</p>
         _key: "!actors.items.effects!w1VuuuFmxyezd7p9.slPVtPjV12LNInZx.6VEaxwmt2Mk76zkP"
     folder: null
     sort: 0

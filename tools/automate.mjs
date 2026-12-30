@@ -35,7 +35,7 @@
 // leaves it for the GM to tick, "ruin: 1" spends Ruin, and "until: true" on the
 // effect ends it on its source's next turn. "transfer: { aura: 6, ally: NECRON }" or
 // "enemy: PSYKER" limits who it affects ("&" is and, "," is or), and "button: false" keeps it off the sheet.
-// {1} in a name is the first group in "text".
+// {1} in a name is the first group in "text". "description" is the text the effect shows on its own sheet.
 // Everything an ability does to the same recipient becomes one effect with several scripts, so only write
 // a second effect for another recipient (its owner and an aura), or for a choice between effects.
 import { readFile, writeFile, readdir } from "node:fs/promises";
@@ -285,6 +285,7 @@ function buildEffect(definition, item, key, index, groups) {
     statuses: [],
     flags: { [MODULE]: { automation: key } },
   };
+  if (def.description) effect.description = def.description;
   if (def.changes) effect.system.changes = def.changes.map(([path, type, value]) => ({ key: path, type, value, phase: "initial", priority: null }));
   return effect;
 }

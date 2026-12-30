@@ -18,6 +18,16 @@ const dice = (effect) => effect.system.scriptData
   .map((s) => code(s.script).match(/^args\.fields\.pool (\+|-)= (\d+);$/))
   .reduce((sum, match) => sum + (match ? Number(match[1] + match[2]) : 0), 0);
 
+const works = (e, item) => !e.disabled && e.system.transferData.type === "document" && (!e.system.transferData.equipTransfer || item.system.equipped);
+
+// How many times a Threat adds the game's Tier to its Determination, such as Snakebite. "calculate" leaves
+// it out, because the Tier is a setting of the world
+export const tierDice = (threat) => threat.items
+  .flatMap((i) => (i.effects ?? []).filter((e) => works(e, i)))
+  .flatMap((e) => e.system.scriptData)
+  .filter((s) => s.trigger === "prepareBaseData" && code(s.script) === 'this.actor.system.combat.determination.bonus += game.settings.get("wrath-and-glory", "tier");')
+  .length;
+
 // As in the system's CombatModel, with the visible effects that change a statistic. "determination" is
 // the number of dice rolled, so it includes those options
 export function calculate(threat, { hidden = true, effects = true } = {}) {
@@ -25,7 +35,6 @@ export function calculate(threat, { hidden = true, effects = true } = {}) {
   const attribute = Object.fromEntries(Object.entries(attributes).map(([key, part]) => [key, total(part)]));
   const bonus = (key) => (hidden ? (combat[key]?.bonus ?? 0) : 0) + (added[`system.combat.${key}.bonus`] ?? 0);
 
-  const works = (e, item) => !e.disabled && e.system.transferData.type === "document" && (!e.system.transferData.equipTransfer || item.system.equipped);
   const active = effects ? threat.items.flatMap((i) => (i.effects ?? []).filter((e) => works(e, i))) : [];
   const added = {};
   let from = combat.determination?.attribute || "toughness";

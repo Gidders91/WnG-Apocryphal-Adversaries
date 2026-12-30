@@ -489,7 +489,7 @@ rules:
       - trigger: preRollWeaponTest
         label: Roll the Salvo Rating
         script: |
-          let times = Number(args.testData.salvo == "fullAuto") + Number(args.testData.range == "short" && !!this.actor.items.getName("Dakka! Dakka! Dakka!"));
+          let times = Number(args.testData.salvo == "fullAuto") + Number(args.testData.range == "short" && !!args.actor.items.getName("Dakka! Dakka! Dakka!"));
           if (!times) return;
           let roll = await new Roll(this.effect.specifier).evaluate();
           args.testData.pool += roll.total * times;

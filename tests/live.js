@@ -57,6 +57,7 @@ export default async function check(only = "") {
       const setup = await Dialog.setupData(data, actor, context, options);
       return new Dialog(setup.data, setup.fields, setup.context);
     };
+    const determination = numbers.determination + numbers.tierDice * game.settings.get("wrath-and-glory", "tier");
     const tests = [
       ["Determination", () => actor.setupGenericTest("determination")],
       ["Fear", () => actor.setupGenericTest("fear")],
@@ -70,7 +71,7 @@ export default async function check(only = "") {
         const dialog = await open();
         await dialog._prepareContext({});
         for (const field of broken(dialog.fields)) report(`${field} is not a number`);
-        if (name === "Determination" && dialog.fields.pool !== numbers.determination) report(`${dialog.fields.pool} dice, expected ${numbers.determination}`);
+        if (name === "Determination" && dialog.fields.pool !== determination) report(`${dialog.fields.pool} dice, expected ${determination}`);
 
         const offered = dialog.data.scripts.flatMap((s, index) => (s.isHidden || s.isActive ? [] : [index]));
         for (const index of offered) {

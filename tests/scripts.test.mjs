@@ -1,7 +1,9 @@
 // Every script in the packs compiles, exists, and runs without an error.
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { test } from "node:test";
-import { code, items, library, threats } from "./packs.mjs";
+import { code, items, library, root, threats } from "./packs.mjs";
 import { runScripts } from "./run-scripts.mjs";
 
 // The system runs these without waiting for them, so they cannot use "await"
@@ -28,6 +30,16 @@ test("every script compiles", () => {
 test("the library holds the scripts the effects use, and no others", () => {
   const used = new Set(parts.map((part) => part.body.match(/^\[Script\.(\w{16})\]$/)?.[1]).filter(Boolean));
   assert.deepEqual(Object.keys(library).filter((id) => !used.has(id)), []);
+});
+
+test("the library is ready before Foundry prepares the world's actors, which happens before the setup hook", () => {
+  const config = { effectScripts: { existing: "" } };
+  const hooks = {};
+  const module = readFileSync(join(root, "scripts", "module.js"), "utf8").replace(/^import .*$/m, "");
+  new Function("Hooks", "foundry", "game", "library", module)(
+    { once: (hook, callback) => (hooks[hook] = callback) }, { utils: { mergeObject: Object.assign } }, { wng: { config } }, { added: "" });
+  hooks.init?.();
+  assert.deepEqual(Object.keys(config.effectScripts), ["existing", "added"]);
 });
 
 test("every script runs in the stand-in world", async () => {

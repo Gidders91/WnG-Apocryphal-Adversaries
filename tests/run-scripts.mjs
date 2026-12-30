@@ -4,7 +4,7 @@
 //                      Also writes tests/expected.json, which tests/live.js compares with Foundry
 import { realpathSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { calculate } from "../tools/stats.mjs";
+import { calculate, tierDice } from "../tools/stats.mjs";
 import { MODULE, items, runAsync, threats } from "./packs.mjs";
 import { clearLog, createArgs, createContext, createTraits, createWorld, installFoundry, log } from "./world.mjs";
 
@@ -91,7 +91,7 @@ if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.me
   const count = (pack) => pack.filter((entry) => !entry._key.startsWith("!folders")).length;
   const expected = {
     packs: { "apocryphal-adversaries-threats": count(threats), "apocryphal-adversaries-items": count(items) },
-    threats: Object.fromEntries(threats.filter((t) => t.type === "threat").map((t) => [t._id, calculate(t)])),
+    threats: Object.fromEntries(threats.filter((t) => t.type === "threat").map((t) => [t._id, { ...calculate(t), tierDice: tierDice(t) }])),
   };
   writeFileSync(new URL("expected.json", import.meta.url), JSON.stringify(expected));
   console.log(`${report.length} scripts run, ${errors.length} errors. See tests/report.txt`);

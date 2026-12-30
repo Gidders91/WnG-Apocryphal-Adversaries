@@ -171,35 +171,42 @@ rules:
     scripts: [{ gain: mortal, when: melee, ruin: 1 }]
 
   # ---- Dark Pacts, on every Champion. The button on the sheet offers the four boons. The Threat that swears the Pact
-  # pays the Ruin and rolls for the price, while targeted allies (Command the Damned, Exalted Pact) get the boon alone
+  # pays the Ruin and rolls for the price. Only Command the Damned and Exalted Pact share the boon, with targeted allies.
+  # Every boon lasts until the next turn of the Threat that swore it, as the maintainer ruled, and Implacable until that
+  # turn ends, as printed
   DarkPacts:
     rules: [Champion]
     text: see Dark Pacts
     effects:
       - name: Dark Pacts
+        description: "<p>Beseeching the Chaos Gods with fanatical fervour, the vile Heretic Astartes pray for diabolic boons, promising the vilest of offerings in return for their power.</p><p>HERETIC ASTARTES Threats may invoke a Dark Pact as a Ruin Action. Choose one of the Pact Boons listed below, and roll 1d6: if the roll is a 1, the Threat suffers 1d3+Tier Mortal Wounds, as the Gods’ favours exact a deadly price. Determination may not be rolled against Mortal Wounds suffered in this way, even if the Threat could normally roll Determination against Mortal Wounds.</p><p>Some of the Boons below grant additional benefits if the Threat possesses a particular [MARK OF CHAOS].</p>"
         scripts:
           - trigger: manual
             label: Swear a Dark Pact
             script: |
               let pacts = this.effect.item.effects.filter(e => e.name.startsWith("Dark Pact: "));
+              let shares = this.actor.items.find(i => /Command the Damned|Exalted Pact/.test(i.name));
               let choice = await foundry.applications.api.Dialog.wait({
                   window: { title: "Dark Pact (1 Ruin)" },
-                  content: `<p>Which boon does <strong>${this.actor.name}</strong> ask for? Targeted allies share it.</p>`,
+                  content: `<p>Which boon does <strong>${this.actor.name}</strong> ask for?${shares ? " Targeted allies share it." : ""}</p>`,
                   buttons: pacts.map(e => ({ action: e.id, label: e.name.replace("Dark Pact: ", "") })),
                   rejectClose: false
               });
               let pact = pacts.find(e => e.id == choice);
               if (!pact) return;
-              let allies = [...game.user.targets].map(t => t.actor).filter(a => a && a.uuid != this.actor.uuid && a.sameSideAs(this.actor) && a.hasKeyword("HERETIC ASTARTES"));
+              let allies = !shares ? [] : [...game.user.targets].map(t => t.actor).filter(a => a && a.uuid != this.actor.uuid && a.sameSideAs(this.actor) && a.hasKeyword("HERETIC ASTARTES"));
               for (let actor of [this.actor, ...allies]) await actor.applyEffect({ effects: [pact] });
       - name: "Dark Pact: Blood for the Blood God"
+        description: "<p>The Threat makes a Charge action. KHORNE Threats also add +Tier dice to the attack.</p>"
         transfer: &pact { target: true, ally: HERETIC ASTARTES, button: false }
+        until: true
         scripts:
           - { trigger: immediate, label: The Price, script: $DarkPactPrice }
           - { trigger: dialog, label: "Dark Pact (KHORNE)", script: $TierDice, hide: 'return !args.weapon?.isMelee || !args.actor.hasKeyword("KHORNE");', activate: return true; }
-          - { trigger: endTurn, label: Until the End of the Turn, script: this.effect.delete(); }
       - name: "Dark Pact: Graceful Killer"
+        description: "<p>The Threat makes a melee attack, and the weapon used gains the Rending (2) trait for this attack. SLAANESH Threats add +2ED to the attack’s damage for each Exalted Icon shifted to increase damage.</p>"
         transfer: *pact
+        until: true
         scripts:
           - { trigger: immediate, label: The Price, script: $DarkPactPrice }
           - trigger: prepareOwnedItemBaseData
@@ -215,8 +222,8 @@ rules:
             script: |
               if (!args.test?.weapon?.isMelee || !this.actor.hasKeyword("SLAANESH")) return;
               $DoubleShiftedED
-          - { trigger: endTurn, label: Until the End of the Turn, script: this.effect.delete(); }
       - name: "Dark Pact: Implacable"
+        description: "<p>The Threat makes a normal move. Until the end of the Threat’s next turn, they ignore the effects of being Wounded, and cannot suffer the Hindered or Vulnerable conditions. NURGLE Threats also recover 1d3+Tier Wounds.</p>"
         transfer: *pact
         immune: [hindered, vulnerable]
         scripts:
@@ -228,12 +235,14 @@ rules:
               let healed = Math.min((await new Roll("1d3").evaluate()).total + game.settings.get("wrath-and-glory", "tier"), this.actor.system.combat.wounds.value);
               if (healed) await this.actor.applyHealing({ wounds: healed }, { messageData: this.script.getChatData() });
           - { trigger: dialog, label: Ignore Wounded Penalty, script: $IgnoreWounded, hide: $NotWounded, activate: $IsWounded }
-          - trigger: endTurn
-            label: Until the End of the Next Turn
+          - trigger: updateCombat
+            label: Until the End of the Source's Next Turn
             script: |
-              if (this.effect.getFlag("world", "turnEnded")) return this.effect.delete();
-              await this.effect.setFlag("world", "turnEnded", true);
+              let source = this.effect.sourceActor;
+              if (source && args.combat.combatant?.actor?.uuid == source.uuid) await this.effect.setFlag("world", "nextTurn", true);
+              else if (this.effect.getFlag("world", "nextTurn")) await this.effect.delete();
       - name: "Dark Pact: Protected by Fate"
+        description: "<p>The Threat makes a normal move. Their Defence is increased by +1 against ranged attacks until the start of their next turn. Ranged attacks against TZEENTCH Threats suffer a Complication if the Wrath Die rolls any Failure.</p>"
         transfer: *pact
         until: true
         scripts:

@@ -61,7 +61,30 @@ test("Marked is ticked for T'au attackers only, and T'AU EMPIRE uses one up", as
 
 // ---------------------------------------------------------------- Heretic Astartes
 
-test("a Dark Pact goes to the Threat that swears it, and to targeted Legionaries on its side", async () => {
+test("a Dark Pact lasts until the next turn of the Threat that swore it, and Implacable until that turn ends", async () => {
+  const champion = threats.flatMap((t) => t.items).find((i) => i.name === "Champion" && i.effects.some((e) => e.name === "Dark Pacts"));
+  const pacts = champion.effects.filter((e) => e.name.startsWith("Dark Pact: "));
+  assert.equal(pacts.length, 4);
+  for (const effect of champion.effects.filter((e) => /^Dark Pact/.test(e.name))) assert.match(effect.description ?? "", /Threat/, `${effect.name} prints its text`);
+  for (const pact of pacts) {
+    assert.ok(!pact.system.scriptData.some((s) => s.trigger === "endTurn"), pact.name);
+    const end = pact.system.scriptData.find((s) => s.trigger === "updateCombat");
+    const implacable = pact.name === "Dark Pact: Implacable";
+    const flags = {};
+    let deleted = false;
+    const effect = {
+      sourceActor: { uuid: "Actor.Champion" }, delete: async () => (deleted = true),
+      getFlag: (scope, key) => flags[key], setFlag: async (scope, key, value) => (flags[key] = value),
+    };
+    // Sworn in the Champion's turn. Then an ally acts, a new round starts, the Champion acts, and the ally again
+    for (const [uuid, ended] of [["Actor.Ally", false], [undefined, false], ["Actor.Champion", !implacable], ["Actor.Ally", true]]) {
+      await runAsync(end.script, { effect }, { combat: { combatant: uuid && { actor: { uuid } } } });
+      assert.equal(deleted, ended, `${pact.name}: ${uuid}`);
+    }
+  }
+});
+
+test("a Dark Pact goes to the Threat that swears it, and to targeted Legionaries only with Command the Damned or Exalted Pact", async () => {
   const champion = threats.flatMap((t) => t.items).find((i) => i.name === "Champion" && i.effects.some((e) => e.name === "Dark Pacts"));
   const swear = script(champion, "Swear a Dark Pact");
   const legion = { keywords: ["HERETIC ASTARTES"] };
@@ -73,8 +96,14 @@ test("a Dark Pact goes to the Threat that swears it, and to targeted Legionaries
     assert.deepEqual(buttons.map((b) => b.label), ["Blood for the Blood God", "Graceful Killer", "Implacable", "Protected by Fate"]);
     return buttons[2].action;
   };
-  await runAsync(swear.script, { actor, effect });
-  assert.deepEqual(log, ["Champion gets Dark Pact: Implacable", "Ally gets Dark Pact: Implacable"]);
+  for (const [ability, shared] of [["Champion", false], ["Ruin: Command the Damned", true], ["Ruin: Exalted Pact", true]]) {
+    clearLog();
+    actor.items = { find: (wanted) => [{ name: ability }].find(wanted) };
+    await runAsync(swear.script, { actor, effect });
+    assert.deepEqual(log, ["Champion gets Dark Pact: Implacable", ...(shared ? ["Ally gets Dark Pact: Implacable"] : [])], ability);
+  }
+  const sharing = threats.filter((t) => t.items?.some((i) => /Command the Damned|Exalted Pact/.test(i.name))).map((t) => t.name);
+  assert.deepEqual(sharing.sort(), ["Exalted Champion", "Legionary Aspiring Champion"]);
 
   clearLog();
   foundry.applications.api.Dialog.wait = async () => null;
@@ -401,10 +430,14 @@ test("AP cannot reduce Ghostplate below 2, whatever adds AP later", () => {
 
 test("a dice Salvo adds its roll for Full Auto, and again for Dakka! at Short range", async () => {
   for (const [salvo, range, dakka, dice] of [["", "medium", true, 0], ["fullAuto", "medium", true, 3], ["", "short", true, 3], ["fullAuto", "short", true, 6], ["fullAuto", "short", false, 3]]) {
-    const args = { testData: { salvo, range, pool: 8 } };
+    // The attacker has the talent. The weapon can belong to the vehicle he drives
     const actor = { items: { getName: () => (dakka ? {} : undefined) } };
-    await runAsync(script(item("Deffgun", "Loota Boy")).script, { actor, effect: { specifier: "1d3" }, script: { message() {} } }, args);
-    assert.equal(args.testData.pool, 8 + dice, `${salvo} ${range} ${dakka}`);
+    const vehicle = { items: { getName: () => undefined } };
+    for (const owner of [actor, vehicle]) {
+      const args = { actor, testData: { salvo, range, pool: 8 } };
+      await runAsync(script(item("Deffgun", "Loota Boy")).script, { actor: owner, effect: { specifier: "1d3" }, script: { message() {} } }, args);
+      assert.equal(args.testData.pool, 8 + dice, `${salvo} ${range} ${dakka} ${owner === vehicle ? "on a vehicle" : ""}`);
+    }
   }
 });
 
@@ -417,6 +450,41 @@ test("Mandrakes gain Resilience only while in an area of shadow", () => {
   const [effect, ...more] = item("Umbral Entities", "Mandrake").effects.filter((e) => e.disabled);
   assert.ok(effect && !more.length);
   assert.match(effect.name, /Shadow/);
+});
+
+test("Umbral Entities follows the light, and ends when a scene without lights turns to day", () => {
+  const shadow = { name: "In Area of Shadow", disabled: true, update: ({ disabled }) => (shadow.disabled = disabled) };
+  const mandrake = { document: { getCenterPoint: () => ({}), _source: {} }, actor: { items: { contents: [{ effects: { contents: [shadow] } }] } } };
+  const lamps = new Set();
+  let lit = false;
+  globalThis.canvas = {
+    ready: true,
+    environment: { darknessLevel: 0 },
+    scene: { id: "scene", lights: lamps },
+    tokens: { placeables: [mandrake] },
+    effects: { testInsideDarkness: () => false, testInsideLight: () => lit },
+  };
+  game.users = { activeGM: { isSelf: true } };
+  foundry.utils = { ...foundry.utils, debounce: (callback) => callback };
+  const hooks = {};
+  globalThis.Hooks = { on: (hook, callback) => (hooks[hook] = callback), once: (hook, callback) => callback() };
+  new Function(readFileSync(join(root, "scripts", "umbral-entities.js"), "utf8"))();
+
+  const check = (label, darkness, inLight, expected) => {
+    canvas.environment.darknessLevel = darkness;
+    lit = inLight;
+    hooks.lightingRefresh();
+    assert.equal(!shadow.disabled, expected, label);
+  };
+  check("day", 0, false, false);
+  check("night", 1, false, true);
+  check("into a light", 1, true, false);
+  check("out of it", 1, false, true);
+  check("dawn", 0, false, false);
+  shadow.disabled = false;
+  check("the button, in a scene that does not use lighting", 0, false, true);
+  lamps.add("lamp");
+  check("beside a lamp by day", 0, true, false);
 });
 
 test("Multi-Threat Eliminator is only offered for a Multi-Attack", () => {

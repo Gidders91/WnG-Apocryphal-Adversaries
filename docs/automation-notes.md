@@ -47,7 +47,9 @@ the README explains the format. Last updated for W&G 8.3.0 and Foundry 14.
   of Disease and Toxic Presence.
 - Marked prints +2 dice for any ranged attack. It is ticked for T'au attackers only, and others can tick it.
   A T'AU EMPIRE attacker, or an ally under Unifying Influence, uses up one instance.
-- Dark Pacts: targeted allied HERETIC ASTARTES share the boon that the Champion chooses.
+- Dark Pacts: the boon is for the Threat that swears the Pact. Only Command the Damned (Legionary Aspiring Champion) and
+  Exalted Pact (Exalted Champion) share it, with targeted allies. The boons last until the Champion's next turn, as
+  the maintainer ruled, and Implacable until that turn ends, as printed. The effects show the printed text (Heretic Astartes PDF p.13).
 - Ded Killy is read as 2 off the Multi-Attack penalty, plus 1 for each ranged weapon or Dread Klaw.
 - A Red Skull Kommando whose `[CLAN]` is not filled in counts as a Blood Axe.
 - The PDF prints how many Determination dice a Threat rolls, but seldom why. The difference from Toughness is
@@ -63,7 +65,8 @@ the README explains the format. Last updated for W&G 8.3.0 and Foundry 14.
   the next scene.
 - Mandrakes have Umbral Form (*3 AR) as armour, as printed. Their +2 Defence is an effect on Umbral
   Entities. In an area of shadow they gain +Tier Resilience: `scripts/umbral-entities.js`, the maintainer's own script,
-  switches it from the scene's lighting. In a scene without lighting, use the button on Umbral Entities.
+  switches it from the scene's lighting. In a scene without lighting, use the button on Umbral Entities. By day, a lamp
+  on the scene makes everything outside its light count as shadow, unless Global Illumination is on.
 - The Arbites Subductor's 6 AR is read as 4 for the carapace, as on other Arbites, and 2 for the shield.
 - Options are included but switched off: Daemon Prince marks, Mortarion's Contagions, Angron's Wrathful
   Presence, Strain Leader, Dishonoured, Star-Buckler, Kustom Force Field and similar.
@@ -287,3 +290,5 @@ Faults in W&G 8.3.0 itself:
   Flamer does.
 - Rolling Determination with global Ruin gives an error, and the Ruin is not deducted.
 - Mortal Wounds dealt to a Mob outside an attack are ignored. The scripts remove members directly.
+
+Faults that this module does not work around, such as Heavy never ticking itself, are in `system-faults.txt`, with a fix.

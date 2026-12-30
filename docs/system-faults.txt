@@ -1,0 +1,172 @@
+FAULTS OUTSIDE THIS MODULE
+==========================
+
+Faults in the Wrath & Glory system, the premium modules (wng-core and the like) or the Warhammer Library,
+found while testing this module. They are to be picked up separately. This module does not work around the
+faults in this file.
+
+Older ones, which this module's scripts already allow for, are at the end of automation-notes.md.
+
+Versions tested: Foundry 14.370, wrath-and-glory 8.3.0, warhammer-lib 3.5.3, wng-core 7.0.2.
+
+
+1. HEAVY NEVER TICKS ITSELF
+---------------------------
+
+Found:    30 December 2026, live test 3.5 (Loota Boy, Deffgun)
+Where:    systems/wrath-and-glory/wrath-and-glory.js, lines 3052 and 3053, traitEffects.heavy
+Status:   the fix below was tried in the browser's memory, and works. It is not applied anywhere.
+
+What happens
+    The +2 DN of a Heavy weapon is offered in every attack dialog, and never ticked. A wielder who is too weak
+    gets no penalty unless somebody ticks it. A wielder who is strong enough is offered it all the same.
+
+What should happen
+    "You must have a Strength equal to the Heavy weapon's rating to fire it normally. All attacks with a Heavy
+    weapon are made with a +2 DN penalty if you do not meet the minimum Strength" (the trait's own description
+    in the game). So: ticked when Strength is below the rating, and hidden otherwise.
+
+Cause
+    The scripts read traitList.heavy.value. A trait keeps its number in "rating" (TraitsModel, get obj), so
+    "value" is undefined, and a comparison with undefined is always false.
+
+Fix
+    Replace
+
+        hideScript : "return args.actor.system.attributes.strength.total >= this.item.traitList.heavy.value",
+        activateScript : "return args.actor.system.attributes.strength.total < this.item.traitList.heavy.value"
+
+    with
+
+        hideScript : "return args.actor.system.attributes.strength.total >= Number(this.item.traitList.heavy.rating)",
+        activateScript : "return args.actor.system.attributes.strength.total < Number(this.item.traitList.heavy.rating)"
+
+    Number() is needed, because the rating is stored as text.
+
+The same fix from a module or a world script, without changing the system
+
+    Hooks.once("setup", () => {
+        let options = game.wng.config.traitEffects.heavy.system.scriptData[0].options;
+        options.hideScript = "return args.actor.system.attributes.strength.total >= Number(this.item.traitList.heavy.rating)";
+        options.activateScript = "return args.actor.system.attributes.strength.total < Number(this.item.traitList.heavy.rating)";
+    });
+
+    This wrapper has not been run as a file. The two lines inside it are what was tried.
+
+Tried with
+    Threat                Strength   Weapon                 Before                 After
+    Heavy Weapons Team    3          Heavy Bolter, Heavy 4  offered, DN 3          ticked, DN 5
+    Loota Boy             6          Deffgun, Heavy 6       offered, DN 3          hidden, DN 3
+
+Reach
+    Every Heavy weapon in a world. Of this module's Threats, 171 weapons are Heavy, and 47 of those have a wielder
+    who is too weak.
+
+Not covered by the fix
+    The Brace action and a tripod negate Heavy, and a Complication knocks the wielder Prone. The system does
+    neither. Untick the option by hand for the first.
+
+
+2. DETERMINATION SHOWS "NaN WOUNDS"
+-----------------------------------
+
+Found:    30 December 2026, live tests 3.2 and 3.3
+Where:    systems/wrath-and-glory/wrath-and-glory.js, class DeterminationRoll
+Status:   the fix below has not been tried.
+
+What happens
+    Roll Determination from the sheet and leave the Wounds field empty. The card says "Ignored NaN Wounds" or
+    "Converted NaN Wounds to Shock". The dice and Icons are right. Player characters have it too. With a number in
+    the field, and when damage is applied from a card, it is right.
+
+Cause
+    The empty field reaches Math.min() in _computeResult as undefined.
+
+Likely fix
+    In the constructor, replace
+
+        this.testData.wounds = data.wounds;
+
+    with
+
+        this.testData.wounds = Number(data.wounds) || 0;
+
+
+3. IMPORTED THREATS BECOME NEUTRAL
+----------------------------------
+
+Found:    30 December 2026, live test 4.2 (Plague Marine)
+Where:    systems/wrath-and-glory/wrath-and-glory.js, line 5148, StandardWNGActorModel._preCreate
+Status:   the fix below has not been tried.
+
+What happens
+    A Threat that is stored as Hostile in a compendium becomes Neutral when it is imported. The packs of this module
+    store all 601 entries as Hostile. Threats arrive as Neutral, vehicles stay Hostile.
+
+Why it matters
+    The library's sameSideAs() compares the tokens' dispositions, unless a player owns one of the two. So auras
+    and rules that ask for allies or enemies go wrong between
+      - a Threat and a vehicle of its own side: they count as enemies
+      - a Threat and an Agent whom no player owns, if both are Neutral: they count as allies, and Nurgle's Gift, for
+        example, does not reach him
+    An Agent whom a player owns is treated as an enemy of a Neutral Threat, which is right.
+
+Until it is fixed
+    Set the disposition of the Threats' tokens to Hostile by hand.
+
+Cause
+    _preCreate sets prototypeToken.disposition to NEUTRAL for every new actor, whatever its data says.
+
+Likely fix
+    Replace
+
+        "prototypeToken.disposition": CONST.TOKEN_DISPOSITIONS.NEUTRAL,
+
+    with
+
+        "prototypeToken.disposition": data.prototypeToken?.disposition ?? CONST.TOKEN_DISPOSITIONS.NEUTRAL,
+
+
+4. NUMBERS TYPED INTO THE ATTACK DIALOG ARE ADDED TO, NOT USED
+--------------------------------------------------------------
+
+Found:    30 December 2026, live test 4.3 (Vindicare Assassin, Exitus Longrifle)
+Where:    modules/warhammer-lib/warhammer-lib.js, WarhammerRollDialogV2._prepareContext
+Status:   no fix tried. It may be meant this way: ask the author first.
+
+What happens
+    Type 12 into Damage of a weapon that does 12, and the field jumps to 24. Type 20 into Dice Pool at Short range,
+    and it becomes 21. The typed number replaces the starting value only, and the weapon, the range and the ticked options
+    are added to it afterwards.
+
+Why it looks like a fault
+    The comment above the function lists "Apply any user-entered values to the fields, as they should override
+    calculations" as its last step. The code applies them before computeScripts() and computeFields().
+
+Likely fix
+    Move the loop over this.userEntry below "await this.computeFields();". But scripts and computeFields() read some
+    typed values, such as range, aim and salvo, so those must still be applied before. Only the calculated numbers
+    (pool, difficulty, wrath, damage, ed, ap) should be applied last.
+
+
+5. ROLL CARDS FAIL ONCE THE THREAT'S TOKEN IS DELETED
+-----------------------------------------------------
+
+Found:    30 December 2026, live test round 7 (a Slugga Boy whose token had been replaced)
+Where:    systems/wrath-and-glory/wrath-and-glory.js, line 4053, WNGUtility.getSpeaker
+Status:   the fix below was tried in browser memory. The card rendered again.
+
+What happens
+    A Threat rolls, and its token is deleted later. When the world is loaded again, its card in the chat log does not
+    render. The console says "Chat message ... failed to render. TypeError: Cannot read properties of undefined
+    (reading 'actor')".
+
+Cause
+    getSpeaker() looks up the token and reads its actor without checking that the token still exists.
+
+Fix
+    Replace the body of getSpeaker() with
+
+        let actor = game.scenes.get(speaker.scene)?.tokens.get(speaker.token)?.actor ?? game.actors.get(speaker.actor);
+        if (!actor) throw new Error("Could not find speaker");
+        return actor;
