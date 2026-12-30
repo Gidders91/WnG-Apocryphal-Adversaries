@@ -817,7 +817,61 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: ItpqaqBIaKh7LvFI
+        name: Avenge the Fallen
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("SAUTEKH") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Avenge the Fallen
+              trigger: dialog
+              script: "[Script.TransientMFto00m]"
+              options:
+                hideScript: "[Script.TransientMFto00h]"
+                activateScript: "[Script.TransientMFto00a]"
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TransientMadness
+        _key: "!actors.items.effects!BfXeLXNXmU0iULHl.TiHMazfzzTLoA8mq.ItpqaqBIaKh7LvFI"
+      - _id: AxAsRVsDXqbRHcMb
+        name: Quell the Rebellion
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("SAUTEKH") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Quell the Rebellion
+              trigger: dialog
+              script: "[Script.TransientMFto10m]"
+              options:
+                hideScript: "[Script.TransientMFto10h]"
+                activateScript: "[Script.TransientMFto10a]"
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TransientMadness
+        _key: "!actors.items.effects!BfXeLXNXmU0iULHl.TiHMazfzzTLoA8mq.AxAsRVsDXqbRHcMb"
     folder: null
     sort: 0
     ownership:

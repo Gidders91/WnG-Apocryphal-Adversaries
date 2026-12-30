@@ -752,7 +752,34 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: HnMRSL0z4tFKuQbt
+        name: "Battlecry: Herald of Victory"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            selfOnly: true
+          scriptData:
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+          changes:
+            - key: system.combat.defence.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: IntoTheAir
+        _key: "!actors.items.effects!OOlTCvPZ2hz4Mb1S.JWEdQHlt1bt19lxs.HnMRSL0z4tFKuQbt"
     folder: null
     sort: 0
     ownership:
@@ -877,7 +904,7 @@ items:
         type: ""
     effects:
       - _id: pVNLd0J2tsfNQN7l
-        name: "Annihilation: The Phoenix Reborn"
+        name: "The Phoenix Reborn [4+: 1d3 + 2]"
         img: modules/wng-core/assets/icons/abilities/ability.webp
         type: base
         system:
@@ -888,7 +915,7 @@ items:
           scriptData:
             - label: Roll 1d6
               trigger: immediate
-              script: "[Script.ThePhoenixNl100m]"
+              script: "[Script.RestoredToLife00]"
               options: {}
         disabled: false
         transfer: true

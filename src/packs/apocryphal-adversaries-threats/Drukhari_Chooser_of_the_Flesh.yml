@@ -582,7 +582,28 @@ items:
       requirements: ""
       description: <p>Each time an enemy is slain by this Threat’s melee attacks or Part Collector ability, collect its Soul. Each Soul collected can be traded in to gain 1 Ruin or heal 1d3+Tier Wounds.</p>
       display: true
-    effects: []
+    effects:
+      - _id: iKfCWvic0f2zmMkp
+        name: Trade a Soul [1d3 + Tier]
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            selfOnly: true
+          scriptData:
+            - label: Heal
+              trigger: immediate
+              script: "[Script.HealFromName0000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SoulHarvest
+        _key: "!actors.items.effects!WW1Yi7lYVfHWlbrb.jasl2LKSrw0ekOmG.iKfCWvic0f2zmMkp"
     folder: null
     sort: 0
     ownership:

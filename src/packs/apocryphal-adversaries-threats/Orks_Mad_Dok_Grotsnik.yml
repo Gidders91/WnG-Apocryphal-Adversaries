@@ -498,7 +498,30 @@ items:
       requirements: ""
       description: <p>ORKS within 6m of Grotsnik may become Frenzied as a Simple Action.</p>
       display: true
-    effects: []
+    effects:
+      - _id: A3alhCqt5qb7XliP
+        name: Frenzied
+        img: systems/wrath-and-glory/assets/icons/conditions/frenzied.svg
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("ORK") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("frenzied");
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: BadInfluence
+        _key: "!actors.items.effects!well3ozbjt4VRwwB.aBEgKUlnuWNbqtvF.A3alhCqt5qb7XliP"
     folder: null
     sort: 0
     ownership:
@@ -571,7 +594,27 @@ items:
       requirements: ""
       description: <p>Grotsnik's Resilience is increased by +1, and he rolls +1 die for Determination (both included). Further, the Threat may re-roll a single die on any attack, skill test, or damage roll.</p>
       display: true
-    effects: []
+    effects:
+      - _id: uW8Sn3swAYwzsZA5
+        name: Deathskullz
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Deathskullz
+              trigger: rollTest
+              script: "[Script.Deathskull6NH00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DeathskullzReroll
+        _key: "!actors.items.effects!well3ozbjt4VRwwB.9rQz2NUvPiLc1OmM.uW8Sn3swAYwzsZA5"
     folder: null
     sort: 0
     ownership:
@@ -727,9 +770,31 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
-    effects: []
+        dn: 3
+        type: skill
+        self: true
+        specification: medicae
+    effects:
+      - _id: 1vOfF7gM01CTVwPL
+        name: Sawbones
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Item
+          scriptData:
+            - label: Heal the Patient
+              trigger: rollTest
+              script: "[Script.Sawbones0000000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Sawbones
+        _key: "!actors.items.effects!well3ozbjt4VRwwB.2mfLeOfx5thPsciQ.1vOfF7gM01CTVwPL"
     folder: null
     sort: 0
     ownership:

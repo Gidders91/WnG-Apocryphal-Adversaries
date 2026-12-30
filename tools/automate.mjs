@@ -62,6 +62,7 @@ for (const file of (await readdir(join(root, "src", "automation"))).filter((f) =
   const doc = yaml.load(await readFile(join(root, "src", "automation", file), "utf8"));
   for (const [name, code] of Object.entries(doc.scripts ?? {})) {
     if (named[name]) problems.push(`${file}: script ${name} is defined twice`);
+    if (typeof code !== "string") problems.push(`${file}: ${name} is under "scripts", but it is not a script`);
     named[name] = code;
   }
   for (const [key, rule] of Object.entries(doc.rules ?? {})) {
@@ -311,14 +312,19 @@ function ruinCost(item, name, text, made) {
   if (cost) item.system.cost = Number(cost);
 }
 
-// "suffer 13 +3ED damage, AP -2, Mortal (1)" on a psychic power becomes its damage
-function printedDamage(item, text) {
-  const printed = text.replace(/[−–]/g, "-").match(/suffers? (?:a hit (?:of|dealing) )?(\d+) ?\+ ?(\d+) ?ED(?: damage)?(?:,? AP ?-?(\d+))?/i);
-  if (item.type !== "psychicPower" || !printed || item.system.damage?.base) return;
+// "suffer 13 +3ED damage, AP -2, Mortal (1)" on a psychic power becomes its damage, and so does
+// "Riptide explosion 14 +6ED / AP -3 / Blast (12)" on an ability
+function printedDamage(item, name, text) {
+  const plainText = text.replace(/[−–]/g, "-");
+  const profile = "(\\d+) ?\\+ ?(\\d+) ?ED(?: damage)?(?:,? ?/? ?AP ?-?(\\d+))?";
+  const printed = item.type === "psychicPower" ? plainText.match(new RegExp(`suffers? (?:a hit (?:of|dealing) )?${profile}`, "i"))
+    : item.type === "ability" && /^annihilation|explosion|artillery/i.test(`${item.name} ${text}`) && plainText.match(new RegExp(profile, "i"));
+  if (!printed || item.system.damage?.base) return;
   merge(item.system, { damage: { enabled: true, base: Number(printed[1]), ed: { base: Number(printed[2]) }, ap: { base: -Number(printed[3] ?? 0) } } });
   const traits = (item.system.traits ??= []);
-  for (const [, name, rating] of text.matchAll(/\b(Mortal|Blast) \((\w+)\)/gi)) {
-    if (!traits.some((t) => t.name === name.toLowerCase())) traits.push({ name: name.toLowerCase(), rating: rating.replace(/^d/i, "1d") });
+  for (const [, trait, rating] of plainText.matchAll(/\b(Mortal|Blast|Inflict) \(([^()]+)\)/gi)) {
+    if (traits.some((t) => t.name === trait.toLowerCase())) continue;
+    traits.push({ name: trait.toLowerCase(), rating: rating.replace(/^d/i, "1d").replace("Pinning", "Pinned").replace(/(\d)-\d$/, "$1") });
   }
   damagePowers.push(item.name);
 }
@@ -340,10 +346,10 @@ function automate(item, actor, folder, keyPrefix) {
     list(rule.effects).forEach((def, index) => made.push(buildEffect(def, item, rule.key, index, groups)));
   }
   ruinCost(item, name, text, made);
-  printedDamage(item, text);
+  printedDamage(item, name, text);
 
   // Fear and Terror battlecries carry the Test their text asks for
-  const fear = item.type === "ability" && text.match(/DN ?(\d+) (Fear|Terror) Test/i);
+  const fear = (item.type === "ability" || /^Fearsome|^Horrifying/.test(item.name)) && text.match(/DN ?(\d+) (Fear|Terror) Test/i);
   if (fear) {
     item.system.test = { self: false, dn: Number(fear[1]), type: "resolve", specification: fear[2].toLowerCase() };
     fearTests++;

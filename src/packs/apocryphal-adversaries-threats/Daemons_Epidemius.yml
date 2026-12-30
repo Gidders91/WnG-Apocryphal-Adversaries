@@ -580,7 +580,27 @@ items:
       requirements: ""
       description: <p>While this Threat is on the battlefield, keep a tally of enemies slain by NURGLE DAEMONS. Each time the total reaches 7, add +1 to Ruin.</p>
       display: true
-    effects: []
+    effects:
+      - _id: qeQqj6Y16WGfbwh1
+        name: Tally of Pestilence
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Seven Enemies Slain
+              trigger: manual
+              script: "[Script.GainRuin00000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TallyOfPestilence
+        _key: "!actors.items.effects!03ozioIjy75vw4Se.tX318VmWLbrocJeO.qeQqj6Y16WGfbwh1"
     folder: null
     sort: 0
     ownership:

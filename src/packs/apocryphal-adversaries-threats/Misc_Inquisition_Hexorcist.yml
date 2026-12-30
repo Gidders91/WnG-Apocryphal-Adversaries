@@ -487,7 +487,30 @@ items:
       requirements: ""
       description: <p>Enemies within 6m of the Hexorcist cannot re-roll any dice on attacks.</p>
       display: true
-    effects: []
+    effects:
+      - _id: UbDQAyVt8HJmLoXX
+        name: Hexorcism
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "6"
+            filter: return this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Hexorcism
+              trigger: rollTest
+              script: "[Script.Hexorcism000000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Hexorcism
+        _key: "!actors.items.effects!dRgGdPwXZVJq9hDm.jTB3vqys5YGOAfFV.UbDQAyVt8HJmLoXX"
     folder: null
     sort: 0
     ownership:

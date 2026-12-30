@@ -639,7 +639,27 @@ items:
       requirements: ""
       description: <p>When this Threat makes an attack which includes an enemy who has already been attacked by another WRECKA this round, gain 1 Personal Ruin.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 5BzjclNMKktdn90b
+        name: Kompetitive
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Hit Another Wrecka's Target
+              trigger: manual
+              script: "[Script.GainRuin00000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Kompetitive
+        _key: "!actors.items.effects!nYRTM9SQPGnmuX3u.dXaQv2FPe2Ll4pIy.5BzjclNMKktdn90b"
     folder: null
     sort: 0
     ownership:
@@ -695,7 +715,27 @@ items:
       requirements: ""
       description: <p>This Threat may re-roll failed dice on attacks against Vehicles.</p>
       display: true
-    effects: []
+    effects:
+      - _id: WaeUUNnUJMGolH7q
+        name: Tank Hunters
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Tank Hunters
+              trigger: rollTest
+              script: "[Script.TankHunters0000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TankHunters
+        _key: "!actors.items.effects!nYRTM9SQPGnmuX3u.qwddowA5t9Weh7VF.WaeUUNnUJMGolH7q"
     folder: null
     sort: 0
     ownership:
@@ -736,7 +776,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: TTDzvXKFHskZAngn
+        name: "Wrath: Wrecka Rampage"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Exalted Icon on ED
+              trigger: applyDamage
+              script: "[Script.WreckaRampage00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: WreckaRampage
+        _key: "!actors.items.effects!nYRTM9SQPGnmuX3u.LsVSyKnXS2BPpwfU.TTDzvXKFHskZAngn"
     folder: null
     sort: 0
     ownership:

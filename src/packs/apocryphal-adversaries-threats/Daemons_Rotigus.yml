@@ -863,7 +863,30 @@ items:
       requirements: ""
       description: <p>Any creature engaged with Rotigus at the start of its turn must roll 7d6; for each Effect rolled, it suffers 1 Mortal Wound.</p>
       display: true
-    effects: []
+    effects:
+      - _id: x4ZDpZtGbFHmXGtN
+        name: Pestilent Miasma
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "2"
+            filter: return this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Roll 7d6
+              trigger: startTurn
+              script: "[Script.PestilentMnym00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PestilentMiasma
+        _key: "!actors.items.effects!3oZXv8ACG55R8Go9.MA7FQ9lq99MDHzTt.x4ZDpZtGbFHmXGtN"
     folder: null
     sort: 0
     ownership:

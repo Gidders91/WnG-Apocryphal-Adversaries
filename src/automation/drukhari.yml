@@ -522,3 +522,79 @@ rules:
         script: |
           let exalted = args.report.determination?.result.dice.filter(d => d.result == 6).length || 0;
           if (exalted && args.test?.weapon?.isMelee) await args.test.actor.applyDamage(0, { mortal: exalted });
+
+  # ---- Second pass
+  DeathlessVendetta: { rules: [Deathless Vendetta], scripts: [{ trigger: manual, label: Slain (2 Ruin), script: 'game.wng.RuinGloryCounter.changeCounter(2, "ruin");' }] }
+  SoulHarvest:
+    rules: [Soul Harvest]
+    name: "Trade a Soul [1d3 + Tier]"
+    transfer: self
+    scripts: [{ trigger: immediate, label: Heal, script: $HealFromName }]
+  CriticalShockRecovery:
+    rules: [In Style, Invigorating Slaughter]
+    text: "(?:shock equal to the game's |regains )(Tier|1d3\\+2)"
+    name: "Recover Shock [{1}]"
+    scripts:
+      - trigger: rollWeaponTest
+        label: Recover Shock on a Wrath Critical
+        script: |
+          if (!args.result.isWrathCritical || (/slaughter/i.test(this.item.name) && !args.weapon.isMelee)) return;
+          let roll = await new Roll(this.effect.specifier.replace("Tier", game.settings.get("wrath-and-glory", "tier"))).evaluate();
+          let shock = Math.min(roll.total, this.actor.system.combat.shock.value);
+          if (shock) await this.actor.applyHealing({ shock }, { messageData: this.script.getChatData() });
+  CriticalMortalWounds:
+    rules: [Deadly Venom, Deadly Strike]
+    text: (1d3(?:\+2)?) Mortal Wounds
+    name: "Mortal Wounds [{1}]"
+    scripts:
+      - trigger: preApplyDamage
+        label: Mortal Wounds on a Wrath Critical
+        script: |
+          if (!args.test?.weapon?.isMelee || !args.test.result.isWrathCritical) return;
+          if (/venom/i.test(this.item.name) && args.actor.type == "vehicle") return;
+          $MortalFromNameOnHit
+  Disdain: { rules: [Transgenic Disdain, Trueborn Disdain], scripts: [{ note: May re-roll any dice, when: resolve }] }
+  DreadSlayer: { rules: [Dread Slayer], scripts: [{ note: "Wrath Critical: may make an Intimidation Interaction Attack", when: attack, if: args.result.isWrathCritical }] }
+  BloodDancer: { rules: [Blood Dancer], scripts: [{ note: "Wrath Critical: may attack again instead of a Critical Hit", when: melee, if: args.result.isWrathCritical }] }
+  ReservoirOfPain:
+    rules: [Reservoir of Pain]
+    transfer: { target: true, ally: DRUKHARI }
+    scripts:
+      - trigger: immediate
+        label: Heal 1d3 Wounds and All Shock
+        script: |
+          let roll = await new Roll("1d3").evaluate();
+          let { wounds, shock } = this.actor.system.combat;
+          await this.actor.applyHealing({ wounds: Math.min(roll.total, wounds.value), shock: shock.value }, { messageData: this.script.getChatData() });
+          return false;
+  CloneField:
+    rules: [Clone Field]
+    scripts:
+      - trigger: takeDamage
+        label: The Attack Misses on an Icon
+        script: |
+          if (!args.test?.weapon || args.test.weapon.system.traits.has("blast")) return;
+          let roll = await new Roll("1d6").evaluate();
+          await roll.toMessage(this.script.getChatData({ flavor: this.effect.name }));
+          if (roll.total < 4) return;
+          args.wounds = args.shock = args.mortal = 0;
+          args.report.breakdown.push("<strong>Clone Field</strong>: the attack misses");
+  Haemovores:
+    rules: [Haemovores]
+    scripts:
+      - trigger: startTurn
+        label: Roll 1d6 for Each Engaged Enemy
+        script: |
+          let self = this.actor.getActiveTokens()[0]?.document;
+          if (!self) return;
+          let near = canvas.tokens.placeables.filter(t => t.actor && !t.actor.sameSideAs(this.actor) && canvas.grid.measurePath([self, t.document]).distance <= 2);
+          for (let enemy of near) {
+              if ((await new Roll("1d6").evaluate()).total < 6) continue;
+              await enemy.actor.applyDamage(0, { mortal: 1 });
+              this.script.message(`<strong>${enemy.name}</strong> suffers 1 Mortal Wound`);
+          }
+  SustainedByDarkScience:
+    rules: [Sustained by Dark Science]
+    name: "Sustained by Dark Science [2+: 1d3 + Tier]"
+    transfer: self
+    scripts: [{ trigger: immediate, label: Roll 1d6, script: $RestoredToLife }]

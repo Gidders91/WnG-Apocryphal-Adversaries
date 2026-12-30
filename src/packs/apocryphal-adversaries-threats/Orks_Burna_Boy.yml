@@ -661,7 +661,29 @@ items:
       requirements: ""
       description: <p>This Threat adds +1 to Resolve for every creature it can see which is currently On Fire.</p>
       display: true
-    effects: []
+    effects:
+      - _id: r9KJMtjgMvS5iuCi
+        name: Da Burny Dance
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Creatures On Fire
+              trigger: dialog
+              script: "[Script.DaBurnyDance000m]"
+              options:
+                hideScript: "[Script.NotResolve000000]"
+                activateScript: "[Script.DaBurnyDance000a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DaBurnyDance
+        _key: "!actors.items.effects!QWVKd7HY5Kl2OLhE.xPeHrECJ6rXu1Lsf.r9KJMtjgMvS5iuCi"
     folder: null
     sort: 0
     ownership:
@@ -821,7 +843,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: sQV8RrGo3SGDjT90
+        name: "Complication: Backdraft"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: On Fire on a Complication
+              trigger: rollTest
+              script: "[Script.Backdraft000000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Backdraft
+        _key: "!actors.items.effects!QWVKd7HY5Kl2OLhE.s6KaE6YoKUPLaAkj.sQV8RrGo3SGDjT90"
     folder: null
     sort: 0
     ownership:

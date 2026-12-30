@@ -211,6 +211,21 @@ scripts:
     let source = this.effect.sourceActor;
     if (source && args.combat.combatant?.actor?.uuid == source.uuid) await this.effect.delete();
 
+  RestoredToLife: |
+    // This effect's name holds the roll needed and the Wounds left, e.g. The Phoenix Reborn [4+: 1d3 + 2]
+    let [needed, left] = this.effect.specifier.split("+: ");
+    let roll = await new Roll("1d6").evaluate();
+    await roll.toMessage(this.script.getChatData({ flavor: this.effect.name }));
+    if (roll.total < Number(needed)) return false;
+    left = await new Roll(left.replace("Tier", game.settings.get("wrath-and-glory", "tier"))).evaluate();
+    for (let condition of ["dead", "dying"]) if (this.actor.hasCondition(condition)) await this.actor.removeCondition(condition);
+    await this.actor.update({ "system.combat.wounds.value": Math.max(0, this.actor.system.combat.wounds.max - left.total) });
+    return false;
+  MortalFromNameOnHit: |
+    // Mortal Wounds on top of the attack's damage. The dice are in this effect's name
+    let dice = this.effect.specifier.replace("Tier", game.settings.get("wrath-and-glory", "tier"));
+    args.modifiers.mortal.push({ label: this.effect.name, value: (await new Roll(dice).evaluate()).total });
+
   ExaltedMortal: |
     let exalted = args.damageRoll?.result.dice.filter(d => d.result == 6).length || 0;
     if (exalted) args.modifiers.mortal.push({ label: this.effect.name, value: exalted });
@@ -351,6 +366,11 @@ rules:
     text: Medicae Test \(DN 3\) .*1 Wound,? \+1 per
     set: { test: { self: true, dn: 3, type: skill, specification: medicae } }
     effects: [{ transfer: item, scripts: [{ trigger: rollTest, label: Heal a Wound, script: $HealOneWound }] }]
+  MedicReaction:
+    types: [ability]
+    text: attempt a DN 5 Medicae test; on success, the patient recovers 1 Wound
+    set: { test: { self: true, dn: 5, type: skill, specification: medicae } }
+    effects: [{ transfer: item, scripts: [{ trigger: rollTest, label: Recover 1 Wound, script: $HealOneWound }] }]
   LeadersPresence:
     # "CADIAN allies within 6m may use the Officer's Conviction and Resolve scores instead of their own"
     text: "^(\\S+(?: MILITARUM)?) allies within (\\d+)m may use (?:\\S+ ){1,4}(?:Conviction and Resolve|Resolve and Conviction) scores"

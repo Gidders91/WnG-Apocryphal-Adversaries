@@ -478,7 +478,27 @@ items:
       requirements: ""
       description: <p>Whenever Urien Rakarth is attacked, roll a d6; on an Icon, the attack is considered to have missed. No effect against Blasts or area attacks.</p>
       display: true
-    effects: []
+    effects:
+      - _id: zNdRUX4PPnpYdRmO
+        name: Clone Field
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: The Attack Misses on an Icon
+              trigger: takeDamage
+              script: "[Script.CloneField00000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: CloneField
+        _key: "!actors.items.effects!mc6BbIK5Q6pi398A.lkDDgAA2wJ3WppSR.zNdRUX4PPnpYdRmO"
     folder: null
     sort: 0
     ownership:
@@ -598,7 +618,27 @@ items:
       requirements: ""
       description: <p>At the start of Urien’s turn, roll 1d6 for each enemy in engagement range; for each Exalted Icon, that enemy suffers 1 Mortal Wound.</p>
       display: true
-    effects: []
+    effects:
+      - _id: VXeIbfoGkr4p1a29
+        name: Haemovores
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Roll 1d6 for Each Engaged Enemy
+              trigger: startTurn
+              script: "[Script.Haemovores00000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Haemovores
+        _key: "!actors.items.effects!mc6BbIK5Q6pi398A.Rp2j8yBeYC0KHcq6.VXeIbfoGkr4p1a29"
     folder: null
     sort: 0
     ownership:
@@ -948,7 +988,28 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: mX8EaB6C1BZkRy9K
+        name: "Sustained by Dark Science [2+: 1d3 + Tier]"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            selfOnly: true
+          scriptData:
+            - label: Roll 1d6
+              trigger: immediate
+              script: "[Script.RestoredToLife00]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SustainedByDarkScience
+        _key: "!actors.items.effects!mc6BbIK5Q6pi398A.9GQVhps1OkrLD0qS.mX8EaB6C1BZkRy9K"
     folder: null
     sort: 0
     ownership:

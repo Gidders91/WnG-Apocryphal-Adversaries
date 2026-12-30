@@ -672,3 +672,34 @@ rules:
     rules: [Stream of Corruption]
     types: [psychicPower]
     mortal: 3d3
+
+  # ---- Second pass
+  TallyOfPestilence: { rules: [Tally of Pestilence], scripts: [{ trigger: manual, label: Seven Enemies Slain, script: $GainRuin }] }
+  RelentlessCarnage:
+    rules: [Relentless Carnage]
+    text: dealing (\d+) \+3ED
+    name: "Relentless Carnage [{1}]"
+    transfer: { area: 3 }
+    scripts:
+      - trigger: immediate
+        label: Damage +3 ED
+        script: |
+          let roll = await new Roll("3dp").roll();
+          await roll.toMessage(this.script.getChatData({ flavor: this.effect.name }));
+          let extra = roll.dice[0].results.reduce((total, die) => total + die.value, 0);
+          let report = await this.actor.applyDamage(Number(this.effect.specifier) + extra);
+          this.script.message(`<strong>${this.actor.name}</strong> is hit for ${Number(this.effect.specifier) + extra} damage`);
+          return false;
+  PestilentMiasma:
+    rules: [Pestilent Miasma]
+    transfer: { aura: 2, enemy: any }
+    scripts:
+      - trigger: startTurn
+        label: Roll 7d6
+        script: |
+          let roll = await new Roll("7dp").roll();
+          let mortal = roll.dice[0].results.filter(die => die.value).length;
+          await roll.toMessage(this.script.getChatData({ flavor: this.effect.name }));
+          if (!mortal) return;
+          $DealMortal
+  WarpfireAgain: { rules: [Burning Warpfire], scripts: [{ note: May make a second Pink Fire attack, when: ranged, if: "/pink fire/i.test(args.item.name)" }] }

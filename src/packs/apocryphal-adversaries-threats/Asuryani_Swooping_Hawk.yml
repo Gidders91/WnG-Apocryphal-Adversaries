@@ -606,7 +606,34 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: NdX8PvgasaQSB51w
+        name: "Battlecry: Children of Baharroth"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            selfOnly: true
+          scriptData:
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+          changes:
+            - key: system.combat.defence.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: IntoTheAir
+        _key: "!actors.items.effects!427JZjtrxHxrFQ3B.4mnsBDrITu2QfVIR.NdX8PvgasaQSB51w"
     folder: null
     sort: 0
     ownership:

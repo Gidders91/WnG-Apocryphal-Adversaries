@@ -761,3 +761,29 @@ rules:
     rules: [Warp Lightning]
     types: [psychicPower]
     mortal: 1d3
+
+  # ---- Second pass
+  IronSoul: { rules: [Iron Soul], scripts: [{ add: { dn: -99 }, when: resolve }] }
+  Hexorcism: { rules: [Hexorcism], transfer: { aura: 6, enemy: any }, scripts: [{ note: May not re-roll dice, when: attack }] }
+  Scrivener: { rules: [Scrivener], scripts: [{ trigger: manual, label: A Player Spent Wrath, script: $GainRuin }] }
+  ReignOfConfusion:
+    rules: [Reign of Confusion]
+    scripts:
+      - trigger: manual
+        label: The Players Spent Wrath or Glory
+        script: |
+          if ((await new Roll("1d6").evaluate()).total < 4) return;
+          $GainRuin
+  SoulguiltScanner: { rules: [Soulguilt Scanner], set: { test: { self: true, dn: 3, type: skill, specification: tech } } }
+  WeldShut: { rules: [Weld Shut], set: { test: { self: true, dn: 3, type: skill, specification: tech } } }
+  SustainedFire: { rules: [Sustained Fire], scripts: [{ note: "Wrath Critical: may attack again with this weapon", when: ranged, if: args.result.isWrathCritical }] }
+  Enunciator:
+    rules: [Enunciator]
+    transfer: target
+    scripts:
+      - trigger: immediate
+        label: 1d3 Shock
+        script: |
+          let roll = await new Roll("1d3").evaluate();
+          await this.actor.applyDamage(0, { shock: roll.total });
+          return false;

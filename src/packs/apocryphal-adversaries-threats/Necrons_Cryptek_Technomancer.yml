@@ -539,7 +539,58 @@ items:
       requirements: ""
       description: <p>Armed with either a Canoptek Cloak (gain Speed 10 Flight; as a Simple Action, attempt a Tech test to heal 1d3 Wounds, +1 per Shift, to a [DYNASTY] NECRON within 3m) or a Canoptek Control Node (while a friendly [DYNASTY] CANOPTEK unit is within 12m, it adds +2 bonus dice to all attacks).</p>
       display: true
-    effects: []
+      test:
+        self: true
+        dn: 3
+        type: skill
+        specification: tech
+    effects:
+      - _id: FgQumLBvAeejXjSr
+        name: Heal [1d3]
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("NECRON") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Heal
+              trigger: immediate
+              script: "[Script.HealFromName0000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TechnomancersRegalia
+        _key: "!actors.items.effects!nyW9vOpYMv4YO8bl.okz9a11yaOwfvE2y.FgQumLBvAeejXjSr"
+      - _id: y0iAZuMNEjbit0BH
+        name: Canoptek Control Node
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "12"
+            filter: return !this.actor.hasKeyword("CANOPTEK") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Canoptek Control Node
+              trigger: dialog
+              script: "[Script.TechnomancBq210m]"
+              options:
+                hideScript: "[Script.TechnomancBq210h]"
+                activateScript: "[Script.TechnomancBq210a]"
+        disabled: true
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TechnomancersRegalia
+        _key: "!actors.items.effects!nyW9vOpYMv4YO8bl.okz9a11yaOwfvE2y.y0iAZuMNEjbit0BH"
     folder: null
     sort: 0
     ownership:

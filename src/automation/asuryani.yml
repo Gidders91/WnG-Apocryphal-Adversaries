@@ -51,17 +51,23 @@ rules:
     changes: [[system.combat.resolve.bonus, add, 2], [system.combat.conviction.bonus, add, 2]]
   ThePhoenixReborn:
     rules: [The Phoenix Reborn]
+    name: "The Phoenix Reborn [4+: 1d3 + 2]"
+    transfer: self
+    scripts: [{ trigger: immediate, label: Roll 1d6, script: $RestoredToLife }]
+  IntoTheAir:
+    rules: [Herald of Victory, Children of Baharroth]
+    transfer: self
+    until: true
+    changes: [[system.combat.defence.bonus, add, 2]]
+  WarpJumpGenerator:
+    rules: [Warp Jump Generator]
     transfer: self
     scripts:
       - trigger: immediate
-        label: Roll 1d6
+        label: 1d3 Shock
         script: |
-          let roll = await new Roll("1d6").evaluate();
-          await roll.toMessage(this.script.getChatData({ flavor: this.effect.name }));
-          if (roll.total < 4) return false;
-          let left = await new Roll("1d3 + 2").evaluate();
-          for (let condition of ["dead", "dying"]) if (this.actor.hasCondition(condition)) await this.actor.removeCondition(condition);
-          await this.actor.update({ "system.combat.wounds.value": Math.max(0, this.actor.system.combat.wounds.max - left.total) });
+          let roll = await new Roll("1d3").evaluate();
+          await this.actor.applyDamage(0, { shock: roll.total });
           return false;
   BurningHeat:
     rules: [Burning Heat]

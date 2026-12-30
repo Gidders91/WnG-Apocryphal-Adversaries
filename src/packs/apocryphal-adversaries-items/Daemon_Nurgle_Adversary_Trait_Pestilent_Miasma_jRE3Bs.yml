@@ -10,7 +10,30 @@ system:
   requirements: ""
   description: <p>(GREATER DAEMON / DAEMON PRINCE only.) Any creature engaged with the Adversary at the start of its turn must roll 7d6; for each Effect rolled, it suffers 1 Mortal Wound.</p>
   display: true
-effects: []
+effects:
+  - _id: qnMFmS847rfqAumh
+    name: "Adversary Trait: Pestilent Miasma"
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "2"
+        filter: return this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Roll 7d6
+          trigger: startTurn
+          script: "[Script.PestilentMnym00m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: PestilentMiasma
+    _key: "!items.effects!jRE3Bs7hAb3Utf06.qnMFmS847rfqAumh"
 ownership:
   default: 0
 flags: {}

@@ -606,7 +606,27 @@ items:
       requirements: ""
       description: "<p>A creature restrained by one of a Haruspex’s attacks is dragged into its mouth: it suffers 1d3 Mortal Wounds at the start of each of the Haruspex’s turns until it removes the Restrained effect or the Haruspex dies. The Haruspex regains 1d3 Wounds whenever it kills a creature it is devouring.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: D5PCuBPJT37kFvb5
+        name: Devoured [1d3]
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+          scriptData:
+            - label: 1d3 Mortal Wounds while Restrained
+              trigger: startTurn
+              script: "[Script.RapaciousHyVH00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: RapaciousHunger
+        _key: "!actors.items.effects!3WFXFxjBrUulKMEi.jQZaBv1gS2ke6wGq.D5PCuBPJT37kFvb5"
     folder: null
     sort: 0
     ownership:

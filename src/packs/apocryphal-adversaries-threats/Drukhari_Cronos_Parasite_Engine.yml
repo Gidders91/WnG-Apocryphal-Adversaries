@@ -652,7 +652,28 @@ items:
       requirements: ""
       description: <p>Each time a Cronos kills an enemy with its Spirit-Leech Tentacles, one DRUKHARI Threat within 12m heals 1d3 Wounds and recovers all lost Shock; or one Mob within 12m regains 1 Threat who had previously been slain.</p>
       display: true
-    effects: []
+    effects:
+      - _id: Ax3bZ2FsBPkHKWlm
+        name: Reservoir of Pain
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("DRUKHARI") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Heal 1d3 Wounds and All Shock
+              trigger: immediate
+              script: "[Script.ReservoirOExw00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ReservoirOfPain
+        _key: "!actors.items.effects!KptDARFdfGVgJgLU.ByMdV6CKA83HCN4R.Ax3bZ2FsBPkHKWlm"
     folder: null
     sort: 0
     ownership:

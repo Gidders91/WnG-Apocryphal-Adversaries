@@ -474,3 +474,9 @@ rules:
     rules: [Starflare Ignition System]
     transfer: { area: 3 }
     inflicts: 1d3
+
+  # ---- Second pass
+  TurretDetermination: { rules: [No Determination], scripts: [{ trigger: preTakeDamage, label: No Determination, script: $NoDetermination }] }
+  VoidDweller:
+    rules: [Void-Dweller]
+    scripts: [{ trigger: rollTest, label: Mortal Wound on a Complication, script: 'if (args.testData.skill == "athletics" && args.result.isWrathComplication) await this.actor.applyDamage(0, { mortal: 1 });' }]

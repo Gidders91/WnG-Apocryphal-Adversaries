@@ -628,7 +628,30 @@ items:
       requirements: ""
       description: <p>While an allied GOFF ORK is within 6m of Ghazghkull, they may re-roll any failures when making melee attacks.</p>
       display: true
-    effects: []
+    effects:
+      - _id: xQ0EqOimRpvygpGG
+        name: Goffs Iz Da Best
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "6"
+            filter: return !this.actor.hasKeyword("GOFF") || !this.actor.hasKeyword("ORK")
+          scriptData:
+            - label: Goffs Iz Da Best
+              trigger: rollTest
+              script: "[Script.GoffsIzDaBest00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: GoffsIzDaBest
+        _key: "!actors.items.effects!FtStK4S0ejZC5X5j.9xqUt6R8Kjc3pNrL.xQ0EqOimRpvygpGG"
     folder: null
     sort: 0
     ownership:

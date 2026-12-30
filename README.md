@@ -131,13 +131,32 @@ npm run pack
 | `src/automation/<faction>.yml` | One faction's rules |
 | `tools/automate.mjs` | Adds the effects to `src/packs/` and writes `scripts/library.js` |
 | `scripts/library.js` | Every script, loaded by the module. Generated, so do not edit it |
-| `scripts/TGInitialisation.js` | Weapon traits: *Abundance of Apocrypha* ones such as Fleshbane, and Inflict, Flamer and dice Blast |
+| `scripts/TGInitialisation.js` | Weapon traits: *Abundance of Apocrypha* ones such as Fleshbane, faction ones such as Gauss and Markerlight, and Inflict, Flamer and dice Blast |
 
 - `npm run automate` replaces only the effects it made. Effects added by hand are
   left alone.
 - Weapon traits need no effect. `scripts/TGInitialisation.js` defines what each trait
   does, including Inflict, Flamer and dice Blast ratings, for every weapon in the
   world.
+- A file's `folders` line limits its rules to that faction's compendium folders, so
+  two factions can have different rules with the same name. `shared.yml` covers all.
+- Most rules need one line. These short forms, and the rest, are listed at the top of
+  `tools/automate.mjs`:
+
+  ```yaml
+  FiresOfWrath:
+    rules: [Fires of Wrath]
+    scripts: [{ add: { pool: 2 }, when: melee, if: charging }]
+  AspireToGlory:
+    rules: [Aspire to Glory]
+    transfer: { aura: 6, ally: "[LEGION]" }
+    scripts: [{ add: { ed: 2 }, when: attack }]
+  ```
+
+- Placeholder keywords such as `[LEGION]` or `[REGIMENT]` match any ally of that
+  faction, because the GM replaces them with a real name.
+- Dialog options that are not ticked by themselves need something only the GM knows,
+  such as whether the target was surprised.
 - Bonuses the source calls "included" are already in the actor's bonus fields, so
   they must not be given an effect as well.
 

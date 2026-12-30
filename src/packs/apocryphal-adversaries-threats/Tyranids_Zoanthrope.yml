@@ -525,7 +525,27 @@ items:
       requirements: ""
       description: "<p>Warp Field: this Threat’s Resilience is not modified by an attack’s AP (an invulnerable defence).</p>"
       display: true
-    effects: []
+    effects:
+      - _id: cOS2R8E05PTdzVvQ
+        name: Warp Field
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ignore AP
+              trigger: preTakeDamage
+              script: "[Script.WarpField000000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: WarpField
+        _key: "!actors.items.effects!0S40Xls4MDG4woz4.rlNcCVSiper6VIZW.cOS2R8E05PTdzVvQ"
     folder: null
     sort: 0
     ownership:

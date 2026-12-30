@@ -797,7 +797,33 @@ items:
       requirements: ""
       description: <p>If the Threat is armed with two Killsaws, reduce the DN penalty of a Multi-Attack by 2. Against a single target, add +6ED.</p>
       display: true
-    effects: []
+    effects:
+      - _id: bW5fGE7guprbROi9
+        name: Killsaw Rampage
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Two Killsaws
+              trigger: dialog
+              script: "[Script.KillsawRamoDE00m]"
+              options:
+                hideScript: "[Script.KillsawRamoDE00h]"
+            - label: Two Killsaws (Single Target)
+              trigger: dialog
+              script: "[Script.KillsawRamoDE01m]"
+              options:
+                hideScript: "[Script.KillsawRamoDE01h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: KillsawRampage
+        _key: "!actors.items.effects!n0jHJNErTyupZCTX.nQcDcjtKN5eSoryW.bW5fGE7guprbROi9"
     folder: null
     sort: 0
     ownership:

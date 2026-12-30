@@ -1,4 +1,17 @@
 # Orks. Ported from the tg-aoa-orks module.
+folders: "^(Orks|Adversary Traits|Shiny Gubbinz)$"
+scripts:
+  NearGhazghkull: |
+    let self = this.actor.getActiveTokens()[0]?.document;
+    if (!self) return false;
+    let near = t => canvas.grid.measurePath([{ x: self.x, y: self.y }, { x: t.document.x, y: t.document.y }], { gridSpaces: true }).distance <= 3;
+    return canvas.tokens.placeables.some(t => t.document.name.includes("Ghazghkull") && near(t));
+  OutsideForceField: |
+    let mek = (this.effect.sourceActor || this.actor).getActiveTokens()[0];
+    let attacker = args.actor?.getActiveTokens()[0];
+    if (!mek || !attacker) return false;
+    return canvas.grid.measurePath([{ x: mek.document.x, y: mek.document.y }, { x: attacker.document.x, y: attacker.document.y }], { gridSpaces: true }).distance > 6;
+
 rules:
   SquigHound:
     rules: [Squig Hound]
@@ -596,19 +609,6 @@ rules:
       - scripts:
           - { trigger: manual, label: Enemy Killed, script: $GainRuin }
 
-folders: "^(Orks|Adversary Traits|Shiny Gubbinz)$"
-scripts:
-  NearGhazghkull: |
-    let self = this.actor.getActiveTokens()[0]?.document;
-    if (!self) return false;
-    let near = t => canvas.grid.measurePath([{ x: self.x, y: self.y }, { x: t.document.x, y: t.document.y }], { gridSpaces: true }).distance <= 3;
-    return canvas.tokens.placeables.some(t => t.document.name.includes("Ghazghkull") && near(t));
-  OutsideForceField: |
-    let mek = (this.effect.sourceActor || this.actor).getActiveTokens()[0];
-    let attacker = args.actor?.getActiveTokens()[0];
-    if (!mek || !attacker) return false;
-    return canvas.grid.measurePath([{ x: mek.document.x, y: mek.document.y }, { x: attacker.document.x, y: attacker.document.y }], { gridSpaces: true }).distance > 6;
-
   # ---- More Ork rules
   Eadbang:
     rules: ["'Eadbang!"]
@@ -737,3 +737,25 @@ scripts:
         script: |
           if (!args.damageRoll?.result.dice.some(d => d.result == 6)) return;
           $GainRuin
+
+  # ---- Second pass
+  Backdraft:
+    rules: [Backdraft]
+    scripts: [{ trigger: rollTest, label: On Fire on a Complication, script: 'if (this.actor.isMob && args.result.isWrathComplication) await this.actor.addCondition("onfire");' }]
+  KannedRage:
+    rules: [Kanned Rage]
+    scripts:
+      - trigger: rollTest
+        label: Frenzied on an Icon
+        script: |
+          if (args.context.rollClass != "ResolveTest" || args.result.isSuccess) return;
+          if ((await new Roll("1d6").evaluate()).total >= 4) await this.actor.addCondition("frenzied");
+  BadInfluence: { rules: [Bad Influence], condition: frenzied, transfer: { target: true, ally: ORK } }
+  DeathskullzReroll: { rules: [Deathskullz], text: may re-roll a single die, scripts: [{ note: May re-roll one die, when: skill }] }
+  KillsawRampage:
+    rules: [Killsaw Rampage]
+    scripts:
+      - { label: Two Killsaws, add: { dn: -2 }, when: multi, ask: true }
+      - { label: Two Killsaws (Single Target), add: { ed: 6 }, when: melee, ask: true }
+  Kompetitive: { rules: [Kompetitive], scripts: [{ trigger: manual, label: Hit Another Wrecka's Target, script: $GainRuin }] }
+  RampageAgain: { rules: [Rampage], scripts: [{ note: "Wrath Critical: move up to 2d3m and attack again with a different weapon", when: attack, if: args.result.isWrathCritical }] }

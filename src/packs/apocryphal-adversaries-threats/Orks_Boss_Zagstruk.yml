@@ -634,7 +634,30 @@ items:
       requirements: ""
       description: <p>Allied GOFF Stormboyz within 9m of Zagstruk may re-roll all failures on Resolve tests.</p>
       display: true
-    effects: []
+    effects:
+      - _id: xdkrGFol4mGwfdiO
+        name: Drill Boss
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "9"
+            filter: return !/^stormboy/i.test(this.actor.name);
+          scriptData:
+            - label: Drill Boss
+              trigger: rollTest
+              script: "[Script.DrillBoss000000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DrillBoss
+        _key: "!actors.items.effects!G0OonDojZ48F6F5O.x9WRTXX4S7pBEOzD.xdkrGFol4mGwfdiO"
     folder: null
     sort: 0
     ownership:

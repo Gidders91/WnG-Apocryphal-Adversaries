@@ -828,7 +828,29 @@ items:
       requirements: ""
       description: <p>This Threat reduces the Multi-Attack penalty, and may alternate weapons as though it had the Dual Wield talent. If the attack is a ranged attack, the DN penalty is reduced by 1DN for every ranged weapon the Threat has; if a melee attack, it is reduced by 1DN for every Dread Klaw it has.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 3oujmqOR249IPJEr
+        name: Ded Killy
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ded Killy
+              trigger: dialog
+              script: "[Script.DedKilly0000000m]"
+              options:
+                hideScript: "[Script.NotMulti00000000]"
+                activateScript: "[Script.IsMulti000000000]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DedKilly
+        _key: "!actors.items.effects!PKfgHobGq54z0L26.4R9xXb520ETOeikI.3oujmqOR249IPJEr"
     folder: null
     sort: 0
     ownership:
@@ -912,7 +934,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: WmQlEZIviIkt76MV
+        name: "Wrath: Rampage"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Rampage
+              trigger: rollTest
+              script: "[Script.RampageAgain000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: RampageAgain
+        _key: "!actors.items.effects!PKfgHobGq54z0L26.SrFPXeorACJy4ZO1.WmQlEZIviIkt76MV"
     folder: null
     sort: 0
     ownership:

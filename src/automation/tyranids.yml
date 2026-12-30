@@ -291,3 +291,22 @@ rules:
       - trigger: preTakeDamage
         label: Mortal Wounds near a Synapse Creature
         script: if (this.actor.effects.find(e => e.name == "Synapse Creature")) args.mortalDetermination = true;
+
+  # ---- Second pass
+  WarpField: { rules: [Warp Field], types: [talent], scripts: [{ trigger: preTakeDamage, label: Ignore AP, script: args.resilience.invulnerable = true; }] }
+  RapaciousHunger:
+    rules: [Rapacious Hunger]
+    name: "Devoured [1d3]"
+    transfer: target
+    scripts:
+      - trigger: startTurn
+        label: 1d3 Mortal Wounds while Restrained
+        script: |
+          if (!this.actor.hasCondition("restrained")) return this.effect.delete();
+          let roll = await new Roll(this.effect.specifier).evaluate();
+          let mortal = roll.total;
+          $DealMortal
+          this.script.message(`<strong>${this.actor.name}</strong> suffers ${roll.total} Mortal Wounds`);
+  SwiftAndDeadly: { rules: [Swift and Deadly], scripts: [{ label: Swift and Deadly (First Charge), add: { pool: 1 }, when: attack, ask: true }] }
+  BlindRampage: { rules: [Blind Rampage], condition: frenzied, transfer: self }
+  SpiritLeech: { rules: [Spirit Leech], transfer: { target: true, ally: TYRANID }, heals: 1d3 }

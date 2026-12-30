@@ -471,7 +471,28 @@ items:
       requirements: ""
       description: <p>Each time the Neurothrope kills using Smite, it heals 1d3 Wounds on itself or another Zoanthrope within 6m.</p>
       display: true
-    effects: []
+    effects:
+      - _id: NkQ8pyNIbycp6rJ0
+        name: Heal [1d3]
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("TYRANID") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Heal
+              trigger: immediate
+              script: "[Script.HealFromName0000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SpiritLeech
+        _key: "!actors.items.effects!DvBnziOskIzmp3CB.Pn5mCiMQZsNFWcFS.NkQ8pyNIbycp6rJ0"
     folder: null
     sort: 0
     ownership:
@@ -542,7 +563,27 @@ items:
       requirements: ""
       description: "<p>Warp Field: this Threat’s Resilience is not modified by an attack’s AP (an invulnerable defence).</p>"
       display: true
-    effects: []
+    effects:
+      - _id: 1roatCLD682SOgH0
+        name: Warp Field
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ignore AP
+              trigger: preTakeDamage
+              script: "[Script.WarpField000000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: WarpField
+        _key: "!actors.items.effects!DvBnziOskIzmp3CB.c7Xfw48ZSkMQ4auo.1roatCLD682SOgH0"
     folder: null
     sort: 0
     ownership:

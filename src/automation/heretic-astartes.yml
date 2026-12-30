@@ -1176,3 +1176,10 @@ rules:
   Ghollax: { rules: ["G'holl'ax, the Decayed"], scripts: [{ trigger: preApplyDamage, label: No Determination, script: "if (args.test?.weapon?.isMelee) args.allowDetermination = false;" }] }
   Qoak: { rules: ["Q'o'ak, the Boundless"], scripts: [{ trigger: preApplyDamage, label: Ignore Armour, script: "if (args.test?.weapon?.isMelee && args.resilience.armour > 0) args.modifiers.resilience.push({ label: this.effect.name, value: -args.resilience.armour });" }] }
   Thaaris: { rules: ["Thaa'ris and Rhi'ol, the Rapacious"], scripts: [{ note: "Wrath Critical: attack again instead of a Critical Hit", when: melee, if: args.result.isWrathCritical }] }
+
+  # ---- Second pass
+  Bloodscent: { rules: [Bloodscent], scripts: [{ note: May re-roll if an enemy is Wounded or Bleeding, when: skill awareness }] }
+  Betrayer: { rules: ["Complication: Betrayer"], scripts: [{ note: "Complication: strikes an ally within 2m instead", when: melee, if: args.result.isWrathComplication }] }
+  Pounce:
+    rules: [Pounce]
+    scripts: [{ label: Pounce (Prone), gain: prone, when: melee, ask: true }]
