@@ -68,7 +68,20 @@ scripts:
   StealthPool: args.fields.pool = args.actor.system.skills.stealth.total;
   AfterFirstRound: return game.combat?.round >= 2;
 
+  # ---- Cover
+  IgnoreCover: 'args.fields.difficulty -= args.target.statuses.has("fullCover") ? 2 : 1;'
+  InCover: 'return ["halfCover", "fullCover"].some(c => args.target?.statuses.has(c));'
+  RangedNotInCover: 'return !args.weapon?.isRanged || !["halfCover", "fullCover"].some(c => args.target?.statuses.has(c));'
+
   # ---- Healing and Wounds
+  DealMortal: |
+    // The system ignores Mortal Wounds to a Mob outside an attack. Each member has 1 Wound (Core p.324)
+    if (this.actor.isMob) {
+        let left = Math.max(0, this.actor.mob - mortal);
+        await this.actor.update({ "system.mob.value": left });
+        if (!left) await this.actor.addCondition("dead");
+    }
+    else await this.actor.applyDamage(0, { mortal });
   HealTwiceTier: |
     let healed = Math.min(2 * game.settings.get("wrath-and-glory", "tier"), this.actor.system.combat.wounds.value);
     if (healed) this.actor.applyHealing({ wounds: healed }, { messageData: this.script.getChatData() });
@@ -87,7 +100,8 @@ scripts:
   MortalFromName: |
     // The Mortal Wounds are in this effect's name, e.g. Mortal Wounds [1d3 + Tier]
     let roll = await new Roll(this.effect.specifier.replace("Tier", game.settings.get("wrath-and-glory", "tier"))).evaluate();
-    await this.actor.applyDamage(0, { mortal: roll.total });
+    let mortal = roll.total;
+    $DealMortal
     this.script.message(`<strong>${this.actor.name}</strong> suffers ${roll.total} Mortal Wounds`);
     return false;
   ApplyPoisonRider: |
@@ -241,3 +255,61 @@ rules:
             script: |
               if (!args.result.isSuccess) return;
               $GainRuin
+
+  # ---- Printed in more than one book
+  AvalancheOfMuscle:
+    rules: [Avalanche of Muscle]
+    effects:
+      - scripts:
+          - { trigger: dialog, label: Avalanche of Muscle, script: $TierDice, hide: $NotMelee, activate: return args.fields.charging; }
+  SkullsForTheSkullThrone:
+    rules: [Skulls for the Skull Throne]
+    scripts: [{ note: "Critical Hit: improve it as if 3 Glory had been spent", when: attack, if: args.result.isWrathCritical }]
+  BrassStampede:
+    rules: [Brass Stampede]
+    scripts: [{ gain: mortal, when: melee, ruin: 1 }]
+  BrazenHide:
+    rules: [Brazen Hide, Revoltingly Resilient]
+    scripts: [{ note: "May re-roll dice equal to the game's Tier", when: determination }]
+  FromWhenceTheBloodFlows:
+    rules: [From Whence the Blood Flows]
+    scripts: [{ crit: bleeding }]
+  GloryOfBattle:
+    rules: [Glory of Battle]
+    scripts:
+      - trigger: dialog
+        label: Enemies within 3m
+        hide: $NotMulti
+        activate: $IsMulti
+        script: |
+          let self = args.actor.getActiveTokens()[0]?.document;
+          if (!self) return;
+          let near = t => canvas.grid.measurePath([{ x: self.x, y: self.y }, { x: t.document.x, y: t.document.y }], { gridSpaces: true }).distance <= 3;
+          let enemies = canvas.tokens.placeables.filter(t => t.actor && !t.actor.sameSideAs(args.actor) && near(t)).length;
+          args.fields.difficulty -= Math.min(enemies, (args.context.multi - 1) * 2);
+  VirulentTouch:
+    rules: [Virulent Touch]
+    scripts:
+      - trigger: applyDamage
+        label: Minimum Wounds
+        script: if (args.test?.weapon?.isMelee && !args.report.determination) args.wounds = Math.max(args.wounds, game.settings.get("wrath-and-glory", "tier"));
+  LordOfKhorne:
+    rules: [Lord of Khorne]
+    transfer: { aura: 6, filter: 'return !this.actor.hasKeyword("KHORNE") || !this.actor.hasKeyword("DAEMON") || !this.actor.sameSideAs(this.effect.sourceActor);' }
+    scripts: [{ note: May re-roll 1s, when: attack }]
+  LordOfNurgle:
+    rules: [Lord of Nurgle]
+    transfer: { aura: 6, filter: 'return !this.actor.hasKeyword("NURGLE") || !this.actor.hasKeyword("DAEMON") || !this.actor.sameSideAs(this.effect.sourceActor);' }
+    scripts: [{ note: May re-roll 1s, when: attack }]
+  LordOfSlaanesh:
+    rules: [Lord of Slaanesh]
+    transfer: { aura: 6, filter: 'return !this.actor.hasKeyword("SLAANESH") || !this.actor.hasKeyword("DAEMON") || !this.actor.sameSideAs(this.effect.sourceActor);' }
+    scripts: [{ note: May re-roll 1s, when: attack }]
+  LordOfTzeentch:
+    rules: [Lord of Tzeentch]
+    transfer: { aura: 6, filter: 'return !this.actor.hasKeyword("TZEENTCH") || !this.actor.hasKeyword("DAEMON") || !this.actor.sameSideAs(this.effect.sourceActor);' }
+    scripts: [{ note: May re-roll 1s, when: attack }]
+  PrinceOfChaos:
+    rules: [Prince of Chaos]
+    transfer: { aura: 6, filter: 'return !this.actor.hasKeyword("DAEMON") || !this.actor.sameSideAs(this.effect.sourceActor);' }
+    scripts: [{ note: May re-roll 1s, when: attack }]

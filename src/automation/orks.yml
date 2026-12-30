@@ -313,7 +313,8 @@ rules:
           - trigger: immediate
             label: 1 Mortal Wound and Poisoned
             script: |
-              await this.actor.applyDamage(0, { mortal: 1 });
+              let mortal = 1;
+              $DealMortal
               await this.actor.addCondition("poisoned", { "wrath-and-glory": { value: 4 } });
               return false;
   WaaaghEnergy:
@@ -586,7 +587,8 @@ rules:
             label: Headbutt
             script: |
               let roll = await new Roll("1d3").evaluate();
-              await this.actor.applyDamage(0, { mortal: roll.total });
+              let mortal = roll.total;
+              $DealMortal
               await this.actor.addCondition("staggered");
               this.script.message(`<strong>${this.actor.name}</strong> suffers ${roll.total} Mortal Wounds and is Staggered`);
               return false;
@@ -606,6 +608,7 @@ rules:
       - scripts:
           - { trigger: manual, label: Enemy Killed, script: $GainRuin }
 
+folders: "^(Orks|Adversary Traits|Shiny Gubbinz)$"
 scripts:
   NearGhazghkull: |
     let self = this.actor.getActiveTokens()[0]?.document;
@@ -627,7 +630,8 @@ scripts:
         label: 1d3 + Tier Mortal Wounds
         script: |
           let roll = await new Roll(`1d3 + ${game.settings.get("wrath-and-glory", "tier")}`).evaluate();
-          await this.actor.applyDamage(0, { mortal: roll.total });
+          let mortal = roll.total;
+          $DealMortal
           this.script.message(`<strong>${this.actor.name}</strong> suffers ${roll.total} Mortal Wounds`);
           return false;
   Animosity:

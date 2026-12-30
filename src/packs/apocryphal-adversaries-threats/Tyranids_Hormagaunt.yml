@@ -398,7 +398,27 @@ items:
       requirements: ""
       description: "<p>Instinctive Behaviour (Feed): unless within range of a Synapse Creature, at the start of its turn the creature must pass a DN3 Resolve test or become Frenzied and rampage toward the nearest prey (a mob makes a single test). See page 5.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: Zh9pibUOIqpwloLc
+        name: Instinctive Behaviour (Feed)
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Feed
+              trigger: startTurn
+              script: "[Script.InstinctivZ7R00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: InstinctiveFeed
+        _key: "!actors.items.effects!WbtqPtOFl7BxTOUD.MX0D5EBwGwz6iiPC.Zh9pibUOIqpwloLc"
     folder: null
     sort: 0
     ownership:
@@ -432,7 +452,29 @@ items:
       requirements: ""
       description: "<p>Optional biomorph: +1 Speed.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: JDOLA3HB2wf0VvTO
+        name: "Biomorph: Adrenal Glands"
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData: []
+          changes:
+            - key: system.combat.speed
+              type: add
+              value: 1
+              phase: initial
+              priority: null
+        disabled: true
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AdrenalGlands
+        _key: "!actors.items.effects!WbtqPtOFl7BxTOUD.Lx4FYrsfc0Gy4Ljc.JDOLA3HB2wf0VvTO"
     folder: null
     sort: 0
     ownership:
@@ -449,7 +491,33 @@ items:
       requirements: ""
       description: "<p>Optional biomorph: add +1ED and Inflict (Poisoned 3) to melee attacks.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: FSMpHzzXaP89SHU0
+        name: "Biomorph: Toxin Sacs"
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Toxin Sacs
+              trigger: dialog
+              script: "[Script.ToxinSacs000000m]"
+              options:
+                hideScript: "[Script.ToxinSacs000000h]"
+                activateScript: "[Script.ToxinSacs000000a]"
+            - label: Toxin Sacs
+              trigger: prepareOwnedItemBaseData
+              script: "[Script.ToxinSacs000001m]"
+              options: {}
+        disabled: true
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ToxinSacs
+        _key: "!actors.items.effects!WbtqPtOFl7BxTOUD.QPIR8QhhBOcFruLm.FSMpHzzXaP89SHU0"
     folder: null
     sort: 0
     ownership:
@@ -466,7 +534,27 @@ items:
       requirements: ""
       description: <p>If this mob is destroyed, the GM gains 1 Ruin.</p>
       display: true
-    effects: []
+    effects:
+      - _id: i2TpucEaHMemlQ3b
+        name: "Mob: Endless Tide"
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Mob Destroyed
+              trigger: manual
+              script: "[Script.GainRuin00000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: EndlessTide
+        _key: "!actors.items.effects!WbtqPtOFl7BxTOUD.SIXDvTX88eaa1mOZ.i2TpucEaHMemlQ3b"
     folder: null
     sort: 0
     ownership:
@@ -484,7 +572,7 @@ items:
       description: <p>This mob gains +2 bonus dice to melee attacks.</p>
       display: true
     effects:
-      - _id: fhpn4Sm1a6rK66Mt
+      - _id: qvP07gzjCWFxlyXN
         name: "Mob: Hungering Swarm"
         img: modules/wng-core/assets/icons/talents/talent.webp
         type: base
@@ -493,18 +581,19 @@ items:
             type: document
             documentType: Actor
           scriptData:
-            - label: Hungering Swarm (Bonus Attack)
+            - label: Hungering Swarm
               trigger: dialog
-              script: "[Script.HungeringSwar00m]"
+              script: "[Script.HungeringSaXA00m]"
               options:
-                hideScript: "[Script.HungeringSwar00h]"
+                hideScript: "[Script.HungeringSaXA00h]"
+                activateScript: "[Script.HungeringSaXA00a]"
         disabled: false
         transfer: true
         statuses: []
         flags:
           wng-apocryphal-adversaries:
-            automation: HungeringSwarm
-        _key: "!actors.items.effects!WbtqPtOFl7BxTOUD.JLAzyKSqjCn44D75.fhpn4Sm1a6rK66Mt"
+            automation: HungeringSwarmGaunts
+        _key: "!actors.items.effects!WbtqPtOFl7BxTOUD.JLAzyKSqjCn44D75.qvP07gzjCWFxlyXN"
     folder: null
     sort: 0
     ownership:

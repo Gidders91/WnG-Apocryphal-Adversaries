@@ -1,0 +1,293 @@
+# Tyranids
+folders: "^(Tyranid|Powers of the Hive Mind)"
+scripts:
+  FailedResolve: |
+    // Prompts for the Test unless a Synapse Creature is in range
+    if (this.actor.effects.find(e => e.name == "Synapse Creature") || this.actor.items.find(i => i.name == "Synapse Creature")) return;
+    let test = await this.actor.setupGenericTest("resolve", { fields: { difficulty: 3 }, appendTitle: ` - ${this.effect.name}` });
+
+rules:
+  # ---- Common rules
+  SynapseCreature:
+    rules: [Synapse Creature]
+    skipActors: [Hive Tyrant]
+    effects:
+      - transfer: { aura: 25, ally: TYRANID, includeSelf: true }
+        scripts: &synapse
+          - { trigger: dialog, label: Pass Resolve Tests, script: args.fields.difficulty -= 99;, hide: $NotResolve, activate: return true; }
+          - { trigger: dialog, label: Ignore Shock, script: $IgnoreShock, hide: $NotDetermination, activate: $IsDetermination }
+          - { trigger: takeDamage, label: Cannot Suffer Shock, script: $NoShock }
+  SynapseCreatureHiveTyrant:
+    # The Will of the Hive Mind widens it to 35m
+    rules: [Synapse Creature]
+    only: [Hive Tyrant]
+    effects:
+      - { transfer: { aura: 35, ally: TYRANID, includeSelf: true }, scripts: *synapse }
+  WillOfTheHiveMind:
+    rules: [The Will of the Hive Mind]
+    scripts: [{ trigger: startTurn, label: Gain Ruin, script: $GainRuin }]
+  ShadowInTheWarp:
+    # Tom's version: the dice themselves are changed, so Icons, Glory and Perils all follow
+    rules: [Shadow in the Warp]
+    transfer: { aura: 35, filter: 'return !this.actor.hasKeyword("PSYKER") || this.actor.hasKeyword("TYRANID");' }
+    scripts:
+      - { trigger: preRollPowerTest, label: No Glory or Ruin, script: args.context.counterChanged = true; }
+      - trigger: rollPowerTest
+        label: Wrath 6s Count as 1s
+        script: |
+          const sixes = args.result.dice.filter(d => d.isWrath && d.result === 6);
+          if (!sixes.length) return;
+
+          for (const die of sixes) {
+              die.result = 1;
+              die.value = 0;
+              die.name = "wrath-complication";
+              die.canShift = false;
+              die.img = die.img.replace("wrath-6", "wrath-1");
+          }
+
+          const text = args.result.text; // Recomputing clears the card text, so keep it
+          args._computeResult();
+          text[this.effect.id] = { label: this.effect.name, description: "6s on Wrath Dice count as 1s" };
+          args.result.text = text;
+  InstinctiveFeed:
+    rules: [Instinctive Behaviour (Feed)]
+    scripts:
+      - trigger: startTurn
+        label: Feed
+        script: |
+          $FailedResolve
+          if (test && !test.result.isSuccess) await this.actor.addCondition("frenzied");
+  InstinctiveLurk:
+    rules: [Instinctive Behaviour (Lurk)]
+    scripts:
+      - trigger: startTurn
+        label: Lurk
+        script: |
+          $FailedResolve
+          if (test && !test.result.isSuccess) await this.actor.addCondition("pinned");
+
+  # ---- Biomorphs: options, so switch on the ones a creature has
+  AdrenalGlands: { rules: ["Biomorph: Adrenal Glands"], disabled: true, changes: [[system.combat.speed, add, 1]] }
+  ExtendedCarapace: { rules: ["Biomorph: Extended Carapace"], disabled: true, changes: [[system.combat.resilience.bonus, add, 2]] }
+  ToxinSacs:
+    rules: ["Biomorph: Toxin Sacs"]
+    disabled: true
+    scripts:
+      - { add: { ed: 1 }, when: melee }
+      - { trait: [inflict, Poisoned 3], when: melee }
+  SporeCysts:
+    rules: ["Biomorph: Spore Cysts"]
+    disabled: true
+    scripts: [{ add: { dn: 2 }, when: ranged, targeter: true }]
+  ChitinThorns:
+    rules: ["Biomorph: Chitin Thorns"]
+    disabled: true
+    scripts: [{ trigger: targeted, label: Complication in Melee, script: 'if (args.test.weapon?.isMelee && args.test.result.isWrathComplication) await args.test.actor.applyDamage(0, { mortal: 1 });' }]
+
+  # ---- Mobs
+  EndlessTide:
+    rules: [Endless Tide]
+    scripts: [{ trigger: manual, label: Mob Destroyed, script: $GainRuin }]
+  FlurryOfClaws:
+    rules: [Flurry of Claws]
+    scripts: [{ label: All Target the Same Opponent, add: { pool: 2 }, when: melee, if: args.actor.isMob }]
+  HailOfLivingAmmunition:
+    rules: [Hail of Living Ammunition]
+    scripts: [{ label: All Attack the Same Target, add: { ed: 2 }, when: ranged, if: args.actor.isMob }]
+  HungeringSwarmGaunts:
+    rules: [Hungering Swarm]
+    scripts: [{ add: { pool: 2 }, when: melee, if: args.actor.isMob }]
+  SwarmAndConsume:
+    rules: [Swarm and Consume]
+    scripts:
+      - { add: { ed: 2 }, when: melee, if: args.actor.isMob }
+      - { trigger: dialog, label: Swarm and Consume (Brutal), hide: 'return !args.weapon?.isMelee || args.weapon.traitList.brutal;', activate: return args.actor.isMob;, script: $BrutalAttack }
+
+  # ---- Creatures
+  AcidBlood:
+    rules: [Acid Blood]
+    scripts:
+      - trigger: takeDamage
+        label: Mortal Wound to the Attacker
+        script: |
+          if (!args.test?.weapon?.isMelee || args.wounds <= 0) return;
+          let roll = await new Roll("1d6").evaluate();
+          await roll.toMessage(this.script.getChatData({ flavor: this.effect.name }));
+          if (roll.total <= args.wounds) await args.test.actor.applyDamage(0, { mortal: 1 });
+  AlphaWarrior:
+    rules: [Alpha Warrior]
+    transfer: { aura: 6, ally: TYRANID, name: ^tyranid warrior }
+    scripts: [{ add: { pool: 2 }, when: attack }]
+  BroodTelepathy:
+    rules: [Brood Telepathy]
+    transfer: { aura: 6, ally: TYRANID, name: ^genestealer }
+    scripts: [{ add: { pool: 2 } }]
+  BroodProgenitor:
+    rules: [Brood Progenitor]
+    transfer: { aura: 15, ally: TYRANID, name: ^termagant }
+    scripts: [{ note: May re-roll 1s, when: ranged }]
+  WarpSiphon:
+    rules: [Warp Siphon]
+    transfer: { aura: 6, ally: TYRANID, name: ^zoanthrope }
+    scripts: [{ note: May re-roll 1s, when: psychic }]
+  ClairsentientLink:
+    rules: [Clairsentient Link]
+    only: [Hive Guard]
+    scripts: [{ trigger: dialog, label: Ignore Cover, script: $IgnoreCover, hide: $RangedNotInCover, activate: $InCover }]
+  DeadlyToxin:
+    rules: [Deadly Toxin, Predatory Toxin]
+    text: suffers (1|1d3) Mortal Wounds? at the start
+    effects:
+      - scripts: [{ trigger: applyDamage, label: Poisoned Targets, script: $ApplyPoisonRider }]
+      - { name: "Toxin [{1}]", transfer: other, scripts: [{ trigger: startTurn, label: Toxin, script: $PoisonRider }] }
+  Miasma:
+    rules: [Toxic Miasma, Hypertoxic Miasma]
+    text: within (\d)m
+    transfer: { aura: "{1}", filter: 'return this.actor.hasKeyword("TYRANID");' }
+    scripts:
+      - trigger: startTurn
+        label: DN 5 Toughness Test
+        script: |
+          let test = await this.actor.setupAttributeTest("toughness", { fields: { difficulty: 5 }, appendTitle: ` - ${this.effect.name}` });
+          if (test && !test.result.isSuccess) await this.actor.addCondition("poisoned");
+  ShroudingSpores:
+    rules: [Shrouding Spores]
+    transfer: { aura: 15, ally: TYRANID, includeSelf: true }
+    scripts:
+      - trigger: prePrepareDerivedData
+        label: As if in Cover
+        script: |
+          // +2 however many Venomthropes are nearby
+          if (this.actor.effects.find(e => e.name == this.effect.name) == this.effect) this.actor.system.combat.defence.bonus += 2;
+  LivingBatteringRam:
+    rules: [Living Battering Ram]
+    transfer: target
+    scripts:
+      - trigger: immediate
+        label: Roll 1d6
+        script: |
+          let roll = await new Roll("1dp").roll();
+          let mortal = roll.dice[0].results[0].value;
+          await roll.toMessage(this.script.getChatData({ flavor: `${this.effect.name}: ${this.actor.name}` }));
+          if (!mortal) return false;
+          mortal = 1;
+          $DealMortal
+          await this.actor.addCondition("prone");
+          return false;
+  SymbioticTargeting:
+    rules: [Symbiotic Targeting]
+    scripts: [{ add: { pool: tier }, when: ranged, if: args.fields.aim }]
+  SentryBeasts:
+    rules: [Sentry Beasts]
+    scripts: [{ label: Within 50m of What It Guards, add: { dn: -99 }, when: resolve, ask: true }]
+  TerrorFromTheDeep:
+    rules: [Terror from the Deep]
+    scripts: [{ add: { pool: 2 }, when: melee, ruin: 1 }]
+  PheromoneTrail:
+    rules: [Pheromone Trail]
+    transfer: self
+    scripts:
+      - trigger: immediate
+        label: Gain 2 Ruin
+        script: |
+          $GainRuin
+          $GainRuin
+          return false;
+  FeederTendrils:
+    rules: [Feeder Tendrils, "Biomorph: Feeder Tendrils"]
+    scripts: [{ trigger: manual, label: Drain Knowledge, script: $GainRuin }]
+  SynapticBacklash:
+    rules: [Synaptic Backlash]
+    transfer: { area: 15, ally: TYRANID, name: ^termagant }
+    scripts:
+      - trigger: immediate
+        label: Casualties or Mortal Wounds
+        script: |
+          let roll = await new Roll(this.actor.isMob ? "1d6" : "1d3").evaluate();
+          let mortal = roll.total;
+          $DealMortal
+          return false;
+  VolatileIchors:
+    rules: [Volatile Ichors]
+    transfer: { area: 5 }
+    scripts:
+      - trigger: immediate
+        label: Roll 1d6
+        script: |
+          let roll = await new Roll("1d6").evaluate();
+          if (roll.total < 4) return false;
+          let mortal = 1;
+          $DealMortal
+          await this.actor.addCondition("onfire");
+          return false;
+  PsychicOverload:
+    rules: [Psychic Overload]
+    transfer: { area: 15, enemy: any }
+    inflicts: 1d3 + 2
+
+  # ---- Powers of the Hive Mind
+  Catalyst:
+    rules: [Catalyst]
+    transfer: { target: true, ally: TYRANID }
+    until: true
+    scripts: [{ trigger: preTakeDamage, label: Determination against Mortal Wounds, script: $MortalDetermination }]
+  Dominion:
+    rules: [Dominion]
+    transfer: { target: true, ally: TYRANID }
+    until: true
+    scripts: [{ add: { dn: -99 }, when: resolve }]
+  Onslaught:
+    rules: [Onslaught]
+    transfer: { target: true, ally: TYRANID }
+    until: true
+    scripts: [{ trait: [assault], when: ranged }]
+  Paroxysm:
+    rules: [Paroxysm]
+    set: { damage: { enabled: true, otherDamage: { mortal: "0", wounds: "0", shock: 1d3+2 } } }
+  PsychicScream:
+    rules: [Psychic Scream]
+    set: { damage: { enabled: true, otherDamage: { mortal: "0", wounds: 1d3, shock: "0" } } }
+  TheHorror:
+    rules: [The Horror]
+    transfer: { area: 10, enemy: any }
+    scripts: [{ add: { dn: 2 }, when: resolve }]
+  PoisonousInfluence:
+    rules: [Poisonous Influence]
+    transfer: { target: true, ally: TYRANID }
+    until: true
+    scripts: [{ add: { ap: -1 }, when: attack }]
+  UnstoppableHunger:
+    rules: [Unstoppable Hunger]
+    transfer: { target: true, ally: TYRANID }
+    until: true
+    scripts: [{ add: { ed: 2 }, when: melee }]
+
+  # ---- Hive Fleets
+  Gorgon:
+    rules: ["Hive Fleet: Gorgon"]
+    scripts:
+      - trigger: prepareOwnedItemBaseData
+        label: Inflict (Poisoned Tier)
+        script: |
+          if (args.item.type != "weapon" || !args.item.system.isMelee) return;
+          let tier = game.settings.get("wrath-and-glory", "tier");
+          let inflict = args.item.system.traits.has("inflict");
+          if (!inflict) args.item.system.traits.list.push({ name: "inflict", rating: `Poisoned ${tier}` });
+          else inflict.rating = /poisoned/i.test(inflict.rating) ? inflict.rating.replace(/poisoned (\d+)/i, (_, x) => `Poisoned ${Number(x) + tier}`) : `${inflict.rating}, Poisoned ${tier}`;
+  Hydra:
+    rules: ["Hive Fleet: Hydra"]
+    scripts: [{ add: { pool: tier }, when: melee, if: args.actor.isMob }]
+  Jormungandr:
+    rules: ["Hive Fleet: Jormungandr"]
+    scripts: [{ trigger: prepareBaseData, label: Defence, script: 'this.actor.system.combat.defence.bonus += game.settings.get("wrath-and-glory", "tier");' }]
+  Kronos:
+    rules: ["Hive Fleet: Kronos"]
+    scripts: [{ add: { pool: tier }, when: ranged, if: args.fields.aim }]
+  Leviathan:
+    rules: ["Hive Fleet: Leviathan"]
+    scripts:
+      - { add: { pool: tier }, when: determination }
+      - trigger: preTakeDamage
+        label: Mortal Wounds near a Synapse Creature
+        script: if (this.actor.effects.find(e => e.name == "Synapse Creature")) args.mortalDetermination = true;

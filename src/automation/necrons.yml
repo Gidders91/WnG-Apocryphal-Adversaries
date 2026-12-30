@@ -1,4 +1,5 @@
 # Necrons
+folders: "^Necron"
 rules:
   # ---- Common rules
   AncientMachines:
@@ -102,7 +103,8 @@ rules:
         label: 1d3 Mortal Wounds and Frenzied
         script: |
           let roll = await new Roll("1d3").evaluate();
-          await this.actor.applyDamage(0, { mortal: roll.total });
+          let mortal = roll.total;
+          $DealMortal
           await this.actor.addCondition("frenzied");
           return false;
   InescapableDeath:
@@ -110,9 +112,9 @@ rules:
     scripts:
       - trigger: dialog
         label: Ignore Cover
-        hide: 'return !args.weapon?.isRanged || !["halfCover", "fullCover"].some(c => args.target?.statuses.has(c));'
-        activate: return true;
-        script: 'args.fields.difficulty -= args.target.statuses.has("fullCover") ? 2 : 1;'
+        hide: $RangedNotInCover
+        activate: $InCover
+        script: $IgnoreCover
   MultiThreatEliminator:
     rules: [Multi-Threat Eliminator]
     scripts: [{ add: { dn: "-Math.min(6, (args.context.multi - 1) * 2)" }, when: ranged, if: args.context.multi > 1 }]
@@ -268,7 +270,8 @@ rules:
         script: |
           let extra = this.actor.type == "vehicle" ? game.settings.get("wrath-and-glory", "tier") : 0;
           let roll = await new Roll(`1d3 + ${3 + extra}`).evaluate();
-          await this.actor.applyDamage(0, { mortal: roll.total });
+          let mortal = roll.total;
+          $DealMortal
           this.script.message(`<strong>${this.actor.name}</strong> suffers ${roll.total} Mortal Wounds`);
           return false;
 

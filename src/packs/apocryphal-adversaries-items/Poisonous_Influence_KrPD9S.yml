@@ -39,7 +39,34 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: aXkya6rSDOCUPO6m
+    name: Poisonous Influence
+    img: modules/wng-core/assets/icons/powers/power.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return !this.actor.hasKeyword("TYRANID") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Poisonous Influence
+          trigger: dialog
+          script: "[Script.PoisonousIF0o00m]"
+          options:
+            hideScript: "[Script.PoisonousIF0o00h]"
+            activateScript: "[Script.PoisonousIF0o00a]"
+        - label: Ends on the Source's Next Turn
+          trigger: updateCombat
+          script: "[Script.UntilSourceTurn0]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: PoisonousInfluence
+    _key: "!items.effects!KrPD9S8XvEeCVrW6.aXkya6rSDOCUPO6m"
 ownership:
   default: 0
 flags: {}

@@ -519,7 +519,30 @@ items:
       requirements: ""
       description: <p>Termagants within 15m of a Tervigon may re-roll 1s on their shooting attacks.</p>
       display: true
-    effects: []
+    effects:
+      - _id: OjspLDFBqB4WeE4l
+        name: Brood Progenitor
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "15"
+            filter: return !/^termagant/i.test(this.actor.name) || !this.actor.hasKeyword("TYRANID") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Brood Progenitor
+              trigger: rollTest
+              script: "[Script.BroodProgerPi00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: BroodProgenitor
+        _key: "!actors.items.effects!mNaBnd3U7epE0Lp8.5E69DuksSwwk7cci.OjspLDFBqB4WeE4l"
     folder: null
     sort: 0
     ownership:
@@ -553,7 +576,34 @@ items:
       requirements: ""
       description: "<p>Shadow in the Warp: whenever a Psyker uses a psychic power within 35m of this Threat, they must count all 6s on their Wrath dice as 1s. Psykers with the TYRANID keyword are unaffected. See page 5.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: u89oPBnSC9pcy8AZ
+        name: Shadow in the Warp
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "35"
+            filter: return !this.actor.hasKeyword("PSYKER") || this.actor.hasKeyword("TYRANID");
+          scriptData:
+            - label: No Glory or Ruin
+              trigger: preRollPowerTest
+              script: "[Script.ShadowInThyHV00m]"
+              options: {}
+            - label: Wrath 6s Count as 1s
+              trigger: rollPowerTest
+              script: "[Script.ShadowInThyHV01m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ShadowInTheWarp
+        _key: "!actors.items.effects!mNaBnd3U7epE0Lp8.kr73rxptYnYlma73.u89oPBnSC9pcy8AZ"
     folder: null
     sort: 0
     ownership:
@@ -570,7 +620,44 @@ items:
       requirements: ""
       description: "<p>Synapse Creature: Tyranids within 25m auto-pass Resolve tests and cannot suffer Shock; when they roll Determination, negated Wounds are ignored rather than converted to Shock. The Synapse Creature itself counts as in range. See page 5.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: 4T7z04DLzuZh0B6s
+        name: Synapse Creature
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "25"
+              aura:
+                transferred: true
+            filter: return !this.actor.hasKeyword("TYRANID") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Pass Resolve Tests
+              trigger: dialog
+              script: "[Script.SynapseCreUWY00m]"
+              options:
+                hideScript: "[Script.NotResolve000000]"
+                activateScript: "[Script.SynapseCreUWY00a]"
+            - label: Ignore Shock
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+            - label: Cannot Suffer Shock
+              trigger: takeDamage
+              script: "[Script.NoShock000000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SynapseCreature
+        _key: "!actors.items.effects!mNaBnd3U7epE0Lp8.uenohb5Dund8RQrJ.4T7z04DLzuZh0B6s"
     folder: null
     sort: 0
     ownership:
@@ -599,7 +686,7 @@ items:
           scriptData:
             - label: Condition Immunity
               trigger: updateDocument
-              script: "[Script.MonstrousTerr00m]"
+              script: "[Script.MonstrousTAZC00m]"
               options: {}
         disabled: false
         transfer: true
@@ -663,7 +750,29 @@ items:
       requirements: ""
       description: "<p>Optional biomorph: +1 Speed.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: Bo77rELHfCYNeycd
+        name: "Biomorph: Adrenal Glands"
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData: []
+          changes:
+            - key: system.combat.speed
+              type: add
+              value: 1
+              phase: initial
+              priority: null
+        disabled: true
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AdrenalGlands
+        _key: "!actors.items.effects!mNaBnd3U7epE0Lp8.fY4YfCf2OlNxyxLU.Bo77rELHfCYNeycd"
     folder: null
     sort: 0
     ownership:
@@ -680,7 +789,33 @@ items:
       requirements: ""
       description: "<p>Optional biomorph: add +1ED and Inflict (Poisoned 3) to melee attacks.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: XXo421EhXUE6bdzt
+        name: "Biomorph: Toxin Sacs"
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Toxin Sacs
+              trigger: dialog
+              script: "[Script.ToxinSacs000000m]"
+              options:
+                hideScript: "[Script.ToxinSacs000000h]"
+                activateScript: "[Script.ToxinSacs000000a]"
+            - label: Toxin Sacs
+              trigger: prepareOwnedItemBaseData
+              script: "[Script.ToxinSacs000001m]"
+              options: {}
+        disabled: true
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ToxinSacs
+        _key: "!actors.items.effects!mNaBnd3U7epE0Lp8.ug6gh8qZZR7IoVbK.XXo421EhXUE6bdzt"
     folder: null
     sort: 0
     ownership:
@@ -909,7 +1044,31 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: ua5C9UYBGNQvCjtK
+        name: "Annihilation: Synaptic Backlash"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: area
+            documentType: Actor
+            area:
+              radius: "15"
+              duration: instantaneous
+            filter: return !/^termagant/i.test(this.actor.name) || !this.actor.hasKeyword("TYRANID") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Casualties or Mortal Wounds
+              trigger: immediate
+              script: "[Script.SynapticBazpq00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SynapticBacklash
+        _key: "!actors.items.effects!mNaBnd3U7epE0Lp8.Zl1d2o1QNzJEmUw7.ua5C9UYBGNQvCjtK"
     folder: null
     sort: 0
     ownership:
@@ -955,7 +1114,34 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: ugntDewZxh6wMRj2
+        name: Dominion
+        img: modules/wng-core/assets/icons/powers/power.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("TYRANID") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Dominion
+              trigger: dialog
+              script: "[Script.Dominion0000000m]"
+              options:
+                hideScript: "[Script.Dominion0000000h]"
+                activateScript: "[Script.Dominion0000000a]"
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Dominion
+        _key: "!actors.items.effects!mNaBnd3U7epE0Lp8.BEAg1K975SUGLref.ugntDewZxh6wMRj2"
     folder: null
     sort: 0
     ownership:
@@ -1004,7 +1190,32 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: mPtGuclEoMBBjQ8n
+        name: Catalyst
+        img: modules/wng-core/assets/icons/powers/power.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("TYRANID") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDetermi2jU]"
+              options: {}
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Catalyst
+        _key: "!actors.items.effects!mNaBnd3U7epE0Lp8.49GOjHflasGNN35f.mPtGuclEoMBBjQ8n"
     folder: null
     sort: 0
     ownership:
@@ -1053,7 +1264,32 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 5YVbAJPvd7guNPdV
+        name: The Horror
+        img: modules/wng-core/assets/icons/powers/power.webp
+        type: base
+        system:
+          transferData:
+            type: area
+            documentType: Actor
+            area:
+              radius: "10"
+            filter: return this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: The Horror
+              trigger: dialog
+              script: "[Script.TheHorror000000m]"
+              options:
+                hideScript: "[Script.TheHorror000000h]"
+                activateScript: "[Script.TheHorror000000a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TheHorror
+        _key: "!actors.items.effects!mNaBnd3U7epE0Lp8.knWESK4hsFcZWkgD.5YVbAJPvd7guNPdV"
     folder: null
     sort: 0
     ownership:
@@ -1102,7 +1338,32 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 3nvFEc1keoyIUZI2
+        name: Onslaught
+        img: modules/wng-core/assets/icons/powers/power.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("TYRANID") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Onslaught
+              trigger: prepareOwnedItemBaseData
+              script: "[Script.Onslaught000000m]"
+              options: {}
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Onslaught
+        _key: "!actors.items.effects!mNaBnd3U7epE0Lp8.9mYgd8NORifejORG.3nvFEc1keoyIUZI2"
     folder: null
     sort: 0
     ownership:
@@ -1132,6 +1393,11 @@ items:
         base: 0
         bonus: 0
         rank: none
+        enabled: true
+        otherDamage:
+          mortal: "0"
+          wounds: "0"
+          shock: 1d3+2
       ed:
         base: 0
         bonus: 0
@@ -1181,6 +1447,11 @@ items:
         base: 0
         bonus: 0
         rank: none
+        enabled: true
+        otherDamage:
+          mortal: "0"
+          wounds: 1d3
+          shock: "0"
       ed:
         base: 0
         bonus: 0

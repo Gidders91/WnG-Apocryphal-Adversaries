@@ -495,7 +495,27 @@ items:
       requirements: ""
       description: "<p>Instinctive Behaviour (Feed): unless within range of a Synapse Creature, at the start of its turn the creature must pass a DN3 Resolve test or become Frenzied and rampage toward the nearest prey. See page 5.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: wTfX48xl4293rLF0
+        name: Instinctive Behaviour (Feed)
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Feed
+              trigger: startTurn
+              script: "[Script.InstinctivZ7R00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: InstinctiveFeed
+        _key: "!actors.items.effects!3WFXFxjBrUulKMEi.0PsnSvHDROoGLnje.wTfX48xl4293rLF0"
     folder: null
     sort: 0
     ownership:
@@ -524,7 +544,7 @@ items:
           scriptData:
             - label: Condition Immunity
               trigger: updateDocument
-              script: "[Script.MonstrousTerr00m]"
+              script: "[Script.MonstrousTAZC00m]"
               options: {}
         disabled: false
         transfer: true
@@ -549,7 +569,27 @@ items:
       requirements: ""
       description: "<p>Acid Blood: whenever a Haruspex suffers 1 or more Wounds in melee, roll a d6: if the roll is equal to or less than the Wounds inflicted by that melee attack, the attacker suffers a Mortal Wound.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: lV0yazoOKImdNCn1
+        name: Acid Blood
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Mortal Wound to the Attacker
+              trigger: takeDamage
+              script: "[Script.AcidBlood000000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AcidBlood
+        _key: "!actors.items.effects!3WFXFxjBrUulKMEi.roI4nWfcXg6BQn4R.lV0yazoOKImdNCn1"
     folder: null
     sort: 0
     ownership:

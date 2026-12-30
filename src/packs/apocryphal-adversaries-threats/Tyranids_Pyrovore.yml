@@ -433,7 +433,27 @@ items:
       requirements: ""
       description: "<p>Instinctive Behaviour (Feed): unless within range of a Synapse Creature, at the start of its turn the creature must pass a DN3 Resolve test or become Frenzied and rampage toward the nearest prey (a mob makes a single test). See page 5.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: oLJ3DpQX9WdYfMK8
+        name: Instinctive Behaviour (Feed)
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Feed
+              trigger: startTurn
+              script: "[Script.InstinctivZ7R00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: InstinctiveFeed
+        _key: "!actors.items.effects!v6gYiR0cyKqd0RgA.ttcEpIXp5Myk99aB.oLJ3DpQX9WdYfMK8"
     folder: null
     sort: 0
     ownership:
@@ -450,7 +470,27 @@ items:
       requirements: ""
       description: "<p>Whenever a Pyrovore suffers 1 or more Wounds in melee, roll a d6: if the roll is equal to or less than the Wounds inflicted by that melee attack, the attacker suffers a Mortal Wound.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: f90fOQGfPDPAQBQ6
+        name: Acid Blood
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Mortal Wound to the Attacker
+              trigger: takeDamage
+              script: "[Script.AcidBlood000000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AcidBlood
+        _key: "!actors.items.effects!v6gYiR0cyKqd0RgA.KP2b0dWdThoFZHTw.f90fOQGfPDPAQBQ6"
     folder: null
     sort: 0
     ownership:
@@ -549,7 +589,30 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: r1OEQp4612jdyqlG
+        name: "Annihilation: Volatile Ichors"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: area
+            documentType: Actor
+            area:
+              radius: "5"
+              duration: instantaneous
+          scriptData:
+            - label: Roll 1d6
+              trigger: immediate
+              script: "[Script.VolatileIcVjT00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: VolatileIchors
+        _key: "!actors.items.effects!v6gYiR0cyKqd0RgA.YjbpXvsZnFkZF033.r1OEQp4612jdyqlG"
     folder: null
     sort: 0
     ownership:

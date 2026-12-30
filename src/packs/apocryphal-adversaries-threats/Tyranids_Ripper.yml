@@ -443,7 +443,27 @@ items:
       requirements: ""
       description: "<p>Instinctive Behaviour (Feed): unless within range of a Synapse Creature, at the start of its turn the creature must pass a DN3 Resolve test or become Frenzied and rampage toward the nearest prey (a mob makes a single test). See page 5.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: 3yeN6Twwii47LJji
+        name: Instinctive Behaviour (Feed)
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Feed
+              trigger: startTurn
+              script: "[Script.InstinctivZ7R00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: InstinctiveFeed
+        _key: "!actors.items.effects!rHJNgideXi6JIpPi.2LgBa7FM3BJLah5F.3yeN6Twwii47LJji"
     folder: null
     sort: 0
     ownership:
@@ -460,7 +480,35 @@ items:
       requirements: ""
       description: <p>This mob gains +2 ED and the Brutal trait when making melee attacks. Characters who see an enemy slain by this mob must pass a DN3 Fear test.</p>
       display: true
-    effects: []
+    effects:
+      - _id: x4fFsIIdnNdta4gH
+        name: "Mob: Swarm and Consume"
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Swarm and Consume
+              trigger: dialog
+              script: "[Script.SwarmAndCowFr00m]"
+              options:
+                hideScript: "[Script.SwarmAndCowFr00h]"
+                activateScript: "[Script.SwarmAndCowFr00a]"
+            - label: Swarm and Consume (Brutal)
+              trigger: dialog
+              script: "[Script.BrutalAttack0000]"
+              options:
+                hideScript: "[Script.SwarmAndCowFr01h]"
+                activateScript: "[Script.SwarmAndCowFr01a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SwarmAndConsume
+        _key: "!actors.items.effects!rHJNgideXi6JIpPi.lwIeQtn4pTYfjXzL.x4fFsIIdnNdta4gH"
     folder: null
     sort: 0
     ownership:

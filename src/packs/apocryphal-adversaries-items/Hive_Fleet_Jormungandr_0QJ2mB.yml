@@ -10,7 +10,27 @@ system:
   requirements: ""
   description: <p>Replace the [HIVE FLEET] keyword with JORMUNGANDR. Tyranids of JORMUNGANDR, other than those able to fly, receive a bonus to their Defence equal to the game’s Tier. They lose this bonus until the start of their next turn if they run, sprint, or charge.</p>
   display: true
-effects: []
+effects:
+  - _id: EoA64AWIvx6DbhA6
+    name: "Hive Fleet: Jormungandr"
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Defence
+          trigger: prepareBaseData
+          script: "[Script.Jormungandr0000m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: Jormungandr
+    _key: "!items.effects!0QJ2mBK1w5JMiut2.EoA64AWIvx6DbhA6"
 ownership:
   default: 0
 flags: {}

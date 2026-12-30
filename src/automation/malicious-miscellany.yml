@@ -1,4 +1,5 @@
 # Malicious Miscellany. Ported from the tg-aoa-maliciousmiscellany module.
+folders: "^(Agents of the Imperium|Hrud|The Seraphon|The Slaugth|Malicious)"
 scripts:
   AnathemaMortal: |
     let exalted = args.damageRoll?.result.dice.filter(d => d.result == 6).length || 0;
@@ -243,11 +244,6 @@ rules:
         scripts:
           - { trigger: dialog, label: Obey!, script: args.fields.ed.value += 2;, hide: $NotMelee, activate: $IsMelee }
           - { trigger: updateCombat, label: Ends on the Beastmaster's Next Turn, script: $UntilSourceTurn }
-  AvalancheOfMuscle:
-    rules: [Avalanche of Muscle]
-    effects:
-      - scripts:
-          - { trigger: dialog, label: Avalanche of Muscle, script: $TierDice, hide: $NotMelee, activate: return args.fields.charging; }
   BecomesFrenzied:
     rules: [Rabid Fury, Spawn of Sotek, "Loathe the Uninfected!"]
     effects:
@@ -312,7 +308,8 @@ rules:
                   await this.actor.applyHealing({ wounds: healed }, {});
               }
               else {
-                  await this.actor.applyDamage(0, { mortal: roll.total });
+                  let mortal = roll.total;
+                  $DealMortal
                   await this.actor.addCondition("poisoned", { "wrath-and-glory": { value: 3 } });
                   this.script.message(`<strong>${this.actor.name}</strong> suffers ${roll.total} Mortal Wounds and is Poisoned`);
               }

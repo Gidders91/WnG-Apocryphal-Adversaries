@@ -1,4 +1,5 @@
 # Daemonic Legions. Ported from the tg-aoa-daemoniclegions module, with its scripts brought up to date for W&G 8.3.
+folders: "^(Daemonic|Noctic|Pandaemoniac|Soulstain|Warprot)"
 scripts:
   RangedResilience: |
     // The bonus is the number in this effect's name
@@ -105,7 +106,8 @@ rules:
             label: 1d3 Mortal Wounds and Poisoned
             script: |
               let roll = await new Roll("1d3").evaluate();
-              await this.actor.applyDamage(0, { mortal: roll.total });
+              let mortal = roll.total;
+              $DealMortal
               await this.actor.addCondition("poisoned", { "wrath-and-glory": { value: 5 } });
               this.script.message(`<strong>${this.actor.name}</strong> suffers ${roll.total} Mortal Wounds and is Poisoned`);
               return false;
@@ -379,30 +381,10 @@ rules:
   HeraldReroll:
     rules: [Herald of Khorne, Herald of Nurgle, Herald of Slaanesh, Herald of Tzeentch]
     scripts: [{ note: May re-roll ED that roll 1 while a friendly mob of its god is within 6m, when: attack }]
-  LordOfKhorne:
-    rules: [Lord of Khorne]
-    transfer: { aura: 6, filter: 'return !this.actor.hasKeyword("KHORNE") || !this.actor.hasKeyword("DAEMON") || !this.actor.sameSideAs(this.effect.sourceActor);' }
-    scripts: &rerollOnes [{ note: May re-roll 1s, when: attack }]
-  LordOfNurgle:
-    rules: [Lord of Nurgle]
-    transfer: { aura: 6, filter: 'return !this.actor.hasKeyword("NURGLE") || !this.actor.hasKeyword("DAEMON") || !this.actor.sameSideAs(this.effect.sourceActor);' }
-    scripts: *rerollOnes
-  LordOfSlaanesh:
-    rules: [Lord of Slaanesh]
-    transfer: { aura: 6, filter: 'return !this.actor.hasKeyword("SLAANESH") || !this.actor.hasKeyword("DAEMON") || !this.actor.sameSideAs(this.effect.sourceActor);' }
-    scripts: *rerollOnes
-  LordOfTzeentch:
-    rules: [Lord of Tzeentch]
-    transfer: { aura: 6, filter: 'return !this.actor.hasKeyword("TZEENTCH") || !this.actor.hasKeyword("DAEMON") || !this.actor.sameSideAs(this.effect.sourceActor);' }
-    scripts: *rerollOnes
-  PrinceOfChaos:
-    rules: [Prince of Chaos]
-    transfer: { aura: 6, filter: 'return !this.actor.hasKeyword("DAEMON") || !this.actor.sameSideAs(this.effect.sourceActor);' }
-    scripts: *rerollOnes
   TheDarkMaster:
     rules: [The Dark Master]
     transfer: { aura: 6, filter: 'return !this.actor.hasKeyword(["DAEMON", "DISCIPLES OF BE''LAKOR", "DISCIPLE OF BE''LAKOR"]) || !this.actor.sameSideAs(this.effect.sourceActor);' }
-    scripts: *rerollOnes
+    scripts: [{ note: May re-roll 1s, when: attack }]
   FirstLordOfKhorne:
     rules: [First Lord of Khorne]
     transfer: { aura: 12, filter: 'return !this.actor.hasKeyword("KHORNE") || !this.actor.hasKeyword("DAEMON") || !this.actor.sameSideAs(this.effect.sourceActor);' }
@@ -464,43 +446,18 @@ rules:
           let roll = await new Roll(`1d3 + ${game.settings.get("wrath-and-glory", "tier")}`).evaluate();
           await this.actor.applyDamage(0, { shock: roll.total });
           args.result.text[this.effect.id] = { label: this.effect.name, description: `Suffered ${roll.total} Shock` };
-  BrassStampede:
-    rules: [Brass Stampede]
-    scripts: [{ gain: mortal, when: melee, ruin: 1 }]
   SavagePounce:
     rules: [Savage Pounce]
     scripts: [{ add: { ed: tier }, gain: prone, when: melee, ruin: 1 }]
   FreneticBloodlust:
     rules: [Frenetic Bloodlust]
     scripts: [{ add: { dn: -2 }, when: multi, ruin: 1 }]
-  FromWhenceTheBloodFlows:
-    rules: [From Whence the Blood Flows]
-    scripts: [{ crit: bleeding }]
-  SkullsForTheSkullThrone:
-    rules: [Skulls for the Skull Throne]
-    scripts: [{ note: "Critical Hit: improve it as if 3 Glory had been spent", when: attack, if: args.result.isWrathCritical }]
   AncientEnmity:
     rules: [Ancient Enmity]
     scripts: [{ note: May re-roll failures, when: attack, if: target SLAANESH }]
-  GloryOfBattle:
-    rules: [Glory of Battle]
-    scripts:
-      - trigger: dialog
-        label: Enemies within 3m
-        hide: $NotMulti
-        activate: $IsMulti
-        script: |
-          let self = args.actor.getActiveTokens()[0]?.document;
-          if (!self) return;
-          let near = t => canvas.grid.measurePath([{ x: self.x, y: self.y }, { x: t.document.x, y: t.document.y }], { gridSpaces: true }).distance <= 3;
-          let enemies = canvas.tokens.placeables.filter(t => t.actor && !t.actor.sameSideAs(args.actor) && near(t)).length;
-          args.fields.difficulty -= Math.min(enemies, (args.context.multi - 1) * 2);
   MasterOfTheBloodTide:
     rules: [Master of the Blood Tide]
     scripts: [{ add: { pool: tier }, when: melee, if: charging }]
-  BrazenHide:
-    rules: [Brazen Hide, Revoltingly Resilient]
-    scripts: [{ note: "May re-roll dice equal to the game's Tier", when: determination }]
   DevastatingBlow:
     rules: [Devastating Blow]
     scripts: [{ trigger: preApplyDamage, label: No Determination, script: if (args.test?.weapon?.isMelee) args.allowDetermination = false; }]
@@ -556,12 +513,6 @@ rules:
   RevoltingConstitution:
     rules: [Revolting Constitution]
     scripts: [{ trigger: dialog, label: "Add the Attack's ED (1 Ruin)", script: $AddAttackED, hide: $NotDetermination, submission: $SpendRuin }]
-  VirulentTouch:
-    rules: [Virulent Touch]
-    scripts:
-      - trigger: applyDamage
-        label: Minimum Wounds
-        script: if (args.test?.weapon?.isMelee && !args.report.determination) args.wounds = Math.max(args.wounds, game.settings.get("wrath-and-glory", "tier"));
   DelugeOfNurgle:
     rules: [Deluge of Nurgle]
     scripts:

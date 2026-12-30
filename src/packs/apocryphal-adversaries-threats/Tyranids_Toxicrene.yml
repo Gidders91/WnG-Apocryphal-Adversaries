@@ -449,7 +449,27 @@ items:
       requirements: ""
       description: "<p>Instinctive Behaviour (Feed): unless within range of a Synapse Creature, at the start of its turn the creature must pass a DN3 Resolve test or become Frenzied and rampage toward the nearest prey. See page 5.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: LTUl2G2uQ0Eoo3Rc
+        name: Instinctive Behaviour (Feed)
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Feed
+              trigger: startTurn
+              script: "[Script.InstinctivZ7R00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: InstinctiveFeed
+        _key: "!actors.items.effects!wU0Nt5hHvLUhMDbK.MEyboQ4DwwD5AZUW.LTUl2G2uQ0Eoo3Rc"
     folder: null
     sort: 0
     ownership:
@@ -478,7 +498,7 @@ items:
           scriptData:
             - label: Condition Immunity
               trigger: updateDocument
-              script: "[Script.MonstrousTerr00m]"
+              script: "[Script.MonstrousTAZC00m]"
               options: {}
         disabled: false
         transfer: true
@@ -503,7 +523,27 @@ items:
       requirements: ""
       description: "<p>Acid Blood: whenever a Toxicrene suffers 1 or more Wounds in melee, roll a d6: if the roll is equal to or less than the Wounds inflicted by that melee attack, the attacker suffers a Mortal Wound.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: morkAmE9kpRJoVpH
+        name: Acid Blood
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Mortal Wound to the Attacker
+              trigger: takeDamage
+              script: "[Script.AcidBlood000000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AcidBlood
+        _key: "!actors.items.effects!wU0Nt5hHvLUhMDbK.3epXqzAI48obXV7a.morkAmE9kpRJoVpH"
     folder: null
     sort: 0
     ownership:
@@ -520,7 +560,30 @@ items:
       requirements: ""
       description: <p>Every creature lacking the TYRANID keyword within 5m of a Toxicrene must, at the start of its turn, pass a Toughness Test (TN 5) or suffer the Poisoned condition. Objects/abilities that resist poisons and gases help this test.</p>
       display: true
-    effects: []
+    effects:
+      - _id: lQS3alW32OGCrwow
+        name: Hypertoxic Miasma
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "5"
+            filter: return this.actor.hasKeyword("TYRANID");
+          scriptData:
+            - label: DN 5 Toughness Test
+              trigger: startTurn
+              script: "[Script.Miasma000000000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Miasma
+        _key: "!actors.items.effects!wU0Nt5hHvLUhMDbK.3u0ZqQvnkUnAHNUP.lQS3alW32OGCrwow"
     folder: null
     sort: 0
     ownership:
@@ -537,7 +600,47 @@ items:
       requirements: ""
       description: <p>Any creature that gains the Poisoned condition from a Toxicrene suffers 1d3 Mortal Wounds at the start of each of its turns while so Poisoned.</p>
       display: true
-    effects: []
+    effects:
+      - _id: yk4ovLoBiRGCqSx2
+        name: Predatory Toxin
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Poisoned Targets
+              trigger: applyDamage
+              script: "[Script.ApplyPoisonRider]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DeadlyToxin
+        _key: "!actors.items.effects!wU0Nt5hHvLUhMDbK.EKZVu76JrPgZAp2I.yk4ovLoBiRGCqSx2"
+      - _id: 0IRZOK8x2qEWVfLE
+        name: Toxin [1d3]
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: other
+            documentType: Actor
+          scriptData:
+            - label: Toxin
+              trigger: startTurn
+              script: "[Script.PoisonRider00000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DeadlyToxin
+        _key: "!actors.items.effects!wU0Nt5hHvLUhMDbK.EKZVu76JrPgZAp2I.0IRZOK8x2qEWVfLE"
     folder: null
     sort: 0
     ownership:

@@ -489,7 +489,27 @@ items:
       requirements: ""
       description: "<p>Instinctive Behaviour (Lurk): unless within range of a Synapse Creature, at the start of its turn the creature must pass a DN3 Resolve test or become Pinned as it seeks cover. See page 5.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: koR5g3LHoJPLrz3a
+        name: Instinctive Behaviour (Lurk)
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Lurk
+              trigger: startTurn
+              script: "[Script.InstinctivpKh00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: InstinctiveLurk
+        _key: "!actors.items.effects!eWxJKAkeN8FNDBU1.T2rQdFDo2KAVSn27.koR5g3LHoJPLrz3a"
     folder: null
     sort: 0
     ownership:
@@ -518,7 +538,7 @@ items:
           scriptData:
             - label: Condition Immunity
               trigger: updateDocument
-              script: "[Script.MonstrousTerr00m]"
+              script: "[Script.MonstrousTAZC00m]"
               options: {}
         disabled: false
         transfer: true
@@ -543,7 +563,29 @@ items:
       requirements: ""
       description: <p>If the Exocrine gives up its movement to Aim, it adds bonus dice equal to the game’s Tier to all its ranged attacks that turn.</p>
       display: true
-    effects: []
+    effects:
+      - _id: PnrpVxFjgiHyEvSz
+        name: Symbiotic Targeting
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Symbiotic Targeting
+              trigger: dialog
+              script: "[Script.SymbioticTFPG00m]"
+              options:
+                hideScript: "[Script.SymbioticTFPG00h]"
+                activateScript: "[Script.SymbioticTFPG00a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SymbioticTargeting
+        _key: "!actors.items.effects!eWxJKAkeN8FNDBU1.X6Qa117TuYxCMIz7.PnrpVxFjgiHyEvSz"
     folder: null
     sort: 0
     ownership:

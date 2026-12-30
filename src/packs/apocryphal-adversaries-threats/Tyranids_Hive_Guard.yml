@@ -483,7 +483,27 @@ items:
       requirements: ""
       description: "<p>Instinctive Behaviour (Lurk): unless within range of a Synapse Creature, at the start of its turn the creature must pass a DN3 Resolve test or become Pinned as it seeks cover. See page 5.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: nQH0pFnA6gzghovI
+        name: Instinctive Behaviour (Lurk)
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Lurk
+              trigger: startTurn
+              script: "[Script.InstinctivpKh00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: InstinctiveLurk
+        _key: "!actors.items.effects!NxSsE9A79RLkAs5W.UTJuHPGQlVPo4Av6.nQH0pFnA6gzghovI"
     folder: null
     sort: 0
     ownership:
@@ -500,7 +520,29 @@ items:
       requirements: ""
       description: <p>A Hive Guard can see any creature seen by any other Tyranid within 100m. Enemies do not gain the benefits of cover against shooting attacks from Hive Guard.</p>
       display: true
-    effects: []
+    effects:
+      - _id: Dntd8w4GPZQXYmDP
+        name: Clairsentient Link
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ignore Cover
+              trigger: dialog
+              script: "[Script.IgnoreCover00000]"
+              options:
+                hideScript: "[Script.RangedNotInCover]"
+                activateScript: "[Script.InCover000000000]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ClairsentientLink
+        _key: "!actors.items.effects!NxSsE9A79RLkAs5W.a0SypMSUalDM2pjT.Dntd8w4GPZQXYmDP"
     folder: null
     sort: 0
     ownership:
@@ -517,7 +559,28 @@ items:
       requirements: ""
       description: <p>A Hive Guard automatically passes Resolve tests while within 50m of whatever it has been ordered to guard, and will not leave that area unless ordered otherwise.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 0s2Y55YEOKesE31K
+        name: Sentry Beasts
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Within 50m of What It Guards
+              trigger: dialog
+              script: "[Script.SentryBeasts000m]"
+              options:
+                hideScript: "[Script.SentryBeasts000h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SentryBeasts
+        _key: "!actors.items.effects!NxSsE9A79RLkAs5W.56z9eYUXKMm7kZX5.0s2Y55YEOKesE31K"
     folder: null
     sort: 0
     ownership:
@@ -534,7 +597,29 @@ items:
       requirements: ""
       description: "<p>Optional biomorph: +1 Speed.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: dG3uFKGFrZ8hDbnP
+        name: "Biomorph: Adrenal Glands"
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData: []
+          changes:
+            - key: system.combat.speed
+              type: add
+              value: 1
+              phase: initial
+              priority: null
+        disabled: true
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AdrenalGlands
+        _key: "!actors.items.effects!NxSsE9A79RLkAs5W.scBcGamLlX5VNFuN.dG3uFKGFrZ8hDbnP"
     folder: null
     sort: 0
     ownership:
@@ -551,7 +636,33 @@ items:
       requirements: ""
       description: "<p>Optional biomorph: add +1ED and Inflict (Poisoned 3) to melee attacks.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: qOQ4yIHkJjdGD6W2
+        name: "Biomorph: Toxin Sacs"
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Toxin Sacs
+              trigger: dialog
+              script: "[Script.ToxinSacs000000m]"
+              options:
+                hideScript: "[Script.ToxinSacs000000h]"
+                activateScript: "[Script.ToxinSacs000000a]"
+            - label: Toxin Sacs
+              trigger: prepareOwnedItemBaseData
+              script: "[Script.ToxinSacs000001m]"
+              options: {}
+        disabled: true
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ToxinSacs
+        _key: "!actors.items.effects!NxSsE9A79RLkAs5W.uZXHf9vi8uFVyQ9w.qOQ4yIHkJjdGD6W2"
     folder: null
     sort: 0
     ownership:

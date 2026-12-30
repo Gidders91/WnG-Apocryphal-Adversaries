@@ -6,6 +6,9 @@
 // Safe to run again at any time: effects made by this tool carry a flag, and are
 // replaced on each run. Effects added by hand in Foundry are never touched.
 //
+// A file's "folders" is a pattern for the compendium folders its rules cover.
+// Without it, as in shared.yml, they cover every faction.
+//
 // A rule matches items by name ("Battlecry: ", "Ruin: " and similar prefixes are
 // ignored). It can be narrowed with:
 //   match       pattern for the full item name, instead of "rules"
@@ -28,7 +31,7 @@
 // "when" hides it unless the test matches, "if" ticks it by itself, "ask: true"
 // leaves it for the GM to tick, "ruin: 1" spends Ruin, and "until: true" on the
 // effect ends it on its source's next turn. "transfer: { aura: 6, ally: NECRON }" or
-// "enemy: PSYKER" limits who it affects. {1} in a name is the first group in "text".
+// "enemy: PSYKER" limits who it affects ("&" is and, "," is or). {1} in a name is the first group in "text".
 import { readFile, writeFile, readdir } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
@@ -62,7 +65,7 @@ for (const file of (await readdir(join(root, "src", "automation"))).filter((f) =
   for (const [key, rule] of Object.entries(doc.rules ?? {})) {
     if (rules[key]) problems.push(`${file}: rule ${key} is defined twice`);
     const single = ["scripts", "changes", "condition", "conditions", "inflicts"].some((field) => rule[field]);
-    rules[key] = { key, used: 0, ...rule, effects: single ? rule : rule.effects, names: list(rule.rules).map(simple) };
+    rules[key] = { key, used: 0, folders: doc.folders && new RegExp(doc.folders), ...rule, effects: single ? rule : rule.effects, names: list(rule.rules).map(simple) };
   }
 }
 
@@ -82,22 +85,29 @@ function addScript(id, code, where) {
   return `[Script.${id}]`;
 }
 
-const padded = (name, suffix = "") => name.slice(0, 16 - suffix.length).padEnd(16 - suffix.length, "0") + suffix;
+// Long names keep a few hashed letters, so that two with the same start stay apart
+const padded = (name, suffix = "") => {
+  const room = 16 - suffix.length;
+  return (name.length > room ? name.slice(0, room - 3) + hash(name).slice(0, 3) : name.padEnd(room, "0")) + suffix;
+};
+
+// "$Name" on a line of its own stands for that named script
+const spelledOut = (code) => code.replace(/^([ \t]*)\$(\w+)$/gm, (line, space, name) => (named[name] ? spelledOut(named[name].trim()).replace(/^/gm, space) : line));
 
 function script(code, where, suffix) {
   if (!code) return "";
   if (code.startsWith("[Script.")) return code; // one of the system's own scripts
-  if (!/^\$\w+$/.test(code.trim())) return addScript(padded(where, suffix), code.replace(/^(\s*)\$(\w+)$/gm, (line, space, name) => (named[name] ? named[name].trim().replace(/^/gm, space) : line)), where);
+  if (!/^\$\w+$/.test(code.trim())) return addScript(padded(where, suffix), spelledOut(code), where);
   const name = code.trim().slice(1);
   if (!named[name]) problems.push(`${where}: no script called ${name}`);
-  return addScript(padded(name), named[name] ?? "", name);
+  return addScript(padded(name), spelledOut(named[name] ?? ""), name);
 }
 
 // ---------------------------------------------------------------- Short forms
 
 const TIER = 'game.settings.get("wrath-and-glory", "tier")';
 const FIELDS = { pool: "pool", dn: "difficulty", ed: "ed.value", ap: "ap.value", damage: "damage", wrath: "wrath" };
-const keywords = (text) => JSON.stringify(text.split(",").map((k) => k.trim()));
+const keywords = (text) => JSON.stringify(text.includes(",") ? text.split(",").map((k) => k.trim()) : text.trim());
 
 // Each returns [test in a dialog, the same test on a finished roll]
 function when(name = "any") {
@@ -206,10 +216,13 @@ function transferData(transfer = "document") {
   if (transfer.target) data.type = "target";
   if (transfer.equip) data.equipTransfer = true;
   if (transfer.filter) data.filter = transfer.filter;
+  if (transfer.includeSelf) data.area.aura = { transferred: true };
   // "ally: NECRON & CANOPTEK" and "enemy: PSYKER": who it affects. "any" is everyone on that side
+  // "name" narrows it to actors whose name matches a pattern
   const side = transfer.ally ?? transfer.enemy;
   if (side) {
-    const lacks = side === "any" ? [] : side.split("&").map((k) => `!this.actor.hasKeyword(${JSON.stringify(k.trim())})`);
+    const lacks = side === "any" ? [] : side.split("&").map((k) => `!this.actor.hasKeyword(${keywords(k)})`);
+    if (transfer.name) lacks.unshift(`!/${transfer.name}/i.test(this.actor.name)`);
     data.filter = `return ${[...lacks, `${transfer.ally ? "!" : ""}this.actor.sameSideAs(this.effect.sourceActor)`].join(" || ")};`;
   }
   return data;
@@ -270,7 +283,8 @@ function merge(target, source) {
   return target;
 }
 
-function matches(rule, item, actor, name, text) {
+function matches(rule, item, actor, folder, name, text) {
+  if (rule.folders && !rule.folders.test(folder)) return false;
   if (rule.names.length && !rule.names.includes(name)) return false;
   if (rule.match && !new RegExp(rule.match, "i").test(plain(item.name))) return false;
   if (rule.types && !rule.types.includes(item.type)) return false;
@@ -301,7 +315,7 @@ function printedDamage(item, text) {
 }
 const damagePowers = [];
 
-function automate(item, actor, keyPrefix) {
+function automate(item, actor, folder, keyPrefix) {
   if (item.type === "keyword") return 0;
   const kept = (item.effects ?? []).filter((e) => !e.flags?.[MODULE]?.automation);
   const text = plain(`${item.system?.description ?? ""} ${item.system?.effect ?? ""}`);
@@ -309,7 +323,7 @@ function automate(item, actor, keyPrefix) {
   const made = [];
 
   for (const rule of Object.values(rules)) {
-    if (!matches(rule, item, actor, name, text)) continue;
+    if (!matches(rule, item, actor, folder, name, text)) continue;
     rule.used++;
     if (rule.set) merge(item.system, structuredClone(rule.set));
     if (rule.mortal) merge(item.system, { damage: { enabled: true, otherDamage: { mortal: rule.mortal, wounds: "0", shock: "0" } } });
@@ -338,12 +352,18 @@ let written = 0;
 const module = JSON.parse(await readFile(join(root, "module.json"), "utf8"));
 for (const pack of module.packs) {
   const dir = join(root, "src", "packs", pack.name);
+  const folders = {};
+  for (const file of (await readdir(dir)).filter((f) => f.startsWith("_Folder_"))) {
+    const folder = yaml.load(await readFile(join(dir, file), "utf8"));
+    folders[folder._id] = folder;
+  }
+  const topFolder = (id) => (folders[id]?.folder ? topFolder(folders[id].folder) : (folders[id]?.name ?? ""));
   for (const file of (await readdir(dir)).filter((f) => f.endsWith(".yml") && !f.startsWith("_Folder_"))) {
     const path = join(dir, file);
     const source = await readFile(path, "utf8");
     const doc = yaml.load(source);
-    if (pack.type === "Item") effects += automate(doc, null, `!items.effects!${doc._id}`);
-    else for (const item of doc.items ?? []) effects += automate(item, doc.name, `!actors.items.effects!${doc._id}.${item._id}`);
+    if (pack.type === "Item") effects += automate(doc, null, topFolder(doc.folder), `!items.effects!${doc._id}`);
+    else for (const item of doc.items ?? []) effects += automate(item, doc.name, topFolder(doc.folder), `!actors.items.effects!${doc._id}.${item._id}`);
     if (JSON.stringify(doc) === JSON.stringify(yaml.load(source))) continue;
     await writeFile(path, yaml.dump(doc, { lineWidth: -1, quotingType: '"', noRefs: true }));
     written++;

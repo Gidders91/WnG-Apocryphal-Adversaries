@@ -10,7 +10,27 @@ system:
   requirements: ""
   description: <p>Replace the [HIVE FLEET] keyword with GORGON. Tyranids of GORGON add Inflict (Poisoned X), where X is the game’s Tier, to all their melee attacks. If their melee attacks already have Inflict (Poisoned X), increase the rating of the trait by the game’s Tier.</p>
   display: true
-effects: []
+effects:
+  - _id: tqPjUOUQKfj1rVkK
+    name: "Hive Fleet: Gorgon"
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Inflict (Poisoned Tier)
+          trigger: prepareOwnedItemBaseData
+          script: "[Script.Gorgon000000000m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: Gorgon
+    _key: "!items.effects!iDHT7UZK7RH6nZDq.tqPjUOUQKfj1rVkK"
 ownership:
   default: 0
 flags: {}
