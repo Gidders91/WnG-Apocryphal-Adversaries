@@ -204,7 +204,7 @@ system:
       bonus: 0
       total: 0
     defence:
-      bonus: 2
+      bonus: 0
       total: 0
     resilience:
       bonus: 0
@@ -468,7 +468,29 @@ items:
       requirements: ""
       description: <p>The Threat's Defence is always increased by +2 as if in Full Cover (included above).</p>
       display: true
-    effects: []
+    effects:
+      - _id: cAEjowSLb9uBZzpw
+        name: Shadows of Drazak
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData: []
+          changes:
+            - key: system.combat.defence.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AlwaysInCover
+        _key: "!actors.items.effects!BGWqxieGacNFZXvl.KEgUTp8C2mWr2UUx.cAEjowSLb9uBZzpw"
     folder: null
     sort: 0
     ownership:

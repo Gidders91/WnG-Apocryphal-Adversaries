@@ -214,7 +214,7 @@ system:
       bonus: 0
       max: 4
     determination:
-      bonus: 3
+      bonus: 0
       total: 0
     shock:
       value: 0
@@ -1190,6 +1190,28 @@ items:
         dn: null
         type: ""
     effects:
+      - _id: AHEzEjYWOgNcKyV5
+        name: Determination [5d6]
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination
+              trigger: dialog
+              script: "[Script.DrukhariDice300m]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DrukhariDice3
+        _key: "!actors.items.effects!QJUn4UPZqnAQuOG2.im7kypqwzy2n7C8q.AHEzEjYWOgNcKyV5"
       - _id: JTkOQllVcIX6rvVd
         name: Mortal Wounds
         img: modules/wng-core/assets/icons/abilities/ability.webp

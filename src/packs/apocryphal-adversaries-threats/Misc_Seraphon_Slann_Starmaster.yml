@@ -201,10 +201,10 @@ system:
       total: 0
   combat:
     defense:
-      bonus: 5
+      bonus: 0
       total: 0
     defence:
-      bonus: 5
+      bonus: 0
       total: 0
     resilience:
       bonus: 0
@@ -214,7 +214,7 @@ system:
       bonus: 0
       max: 16
     determination:
-      bonus: 5
+      bonus: 0
       total: 0
     shock:
       value: 0
@@ -336,7 +336,36 @@ items:
       base: 0
       traits: []
       invulnerable: false
-    effects: []
+    effects:
+      - _id: akGKO0nWEqNf7AKP
+        name: Shield of the Old Ones
+        img: modules/wng-core/assets/icons/armour/armour.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+            equipTransfer: true
+          scriptData:
+            - label: Shield of the Old Ones
+              trigger: dialog
+              script: "[Script.ShieldOfThILn00m]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+          changes:
+            - key: system.combat.defence.bonus
+              type: add
+              value: 5
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ShieldOfTheOldOnes
+        _key: "!actors.items.effects!5MViDw0Cha2glhN8.nrWVfAx1yA3MBbwn.akGKO0nWEqNf7AKP"
     folder: null
     sort: 0
     ownership:

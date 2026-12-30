@@ -201,10 +201,10 @@ system:
       total: 0
   combat:
     defense:
-      bonus: 2
+      bonus: 0
       total: 0
     defence:
-      bonus: 2
+      bonus: 0
       total: 0
     resilience:
       bonus: 0
@@ -480,7 +480,29 @@ items:
       requirements: ""
       description: <p>The Lictor is considered to be in Full Cover at all times, adding +2 to its Defence (included).</p>
       display: true
-    effects: []
+    effects:
+      - _id: IlYTRtmhNtcne2C1
+        name: Chameleonic Skin
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData: []
+          changes:
+            - key: system.combat.defence.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ChameleonicSkin
+        _key: "!actors.items.effects!zBecA8HRAojp01nm.XlLeKewY12pglWRr.IlYTRtmhNtcne2C1"
     folder: null
     sort: 0
     ownership:

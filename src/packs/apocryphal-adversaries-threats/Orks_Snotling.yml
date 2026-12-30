@@ -221,7 +221,7 @@ system:
       bonus: 0
       max: 2
     resolve:
-      bonus: -1
+      bonus: 0
       total: 0
     conviction:
       bonus: 0
@@ -403,7 +403,29 @@ items:
       requirements: ""
       description: <p>Snotlings have a Resolve of 0 and automatically fail all Resolve tests. Further, they treat any failed Resolve test as if it were a Terror test. Fleeing Snotlings will move towards the largest group of other Snotlings they can see.</p>
       display: true
-    effects: []
+    effects:
+      - _id: SjWYRrD2LRomZbST
+        name: Easily Terrified
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData: []
+          changes:
+            - key: system.combat.resolve.bonus
+              type: add
+              value: -1
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: EasilyTerrified
+        _key: "!actors.items.effects!cAF0qPDBo5DlQsAx.x6PFVoAozJwA7iMm.SjWYRrD2LRomZbST"
     folder: null
     sort: 0
     ownership:

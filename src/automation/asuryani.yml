@@ -233,7 +233,7 @@ rules:
     match: ^Wrath
     scripts: [{ note: "Wrath Critical: may move up to double its Speed", if: args.result.isWrathCritical }]
 
-  # ---- Determination that is not simply Toughness. Each effect's name says what it adds
+  # ---- Determination that is not simply Toughness
   FatedSurvival:
     rules: [Determination]
     text: ^Fated Survival
@@ -250,11 +250,18 @@ rules:
   GracefulAvoidance:
     rules: [Determination]
     only: Jain Zar, the Storm of Silence
-    effects: [{ name: "Graceful Avoidance [+3 dice]", changes: [[system.combat.determination.bonus, add, 3]] }]
+    name: Graceful Avoidance
+    scripts: [{ add: { pool: 3 }, when: determination }]
+  GracefulAvoidanceExarch:
+    rules: [Determination]
+    only: Howling Banshee Exarch
+    name: Graceful Avoidance
+    scripts: [{ add: { pool: 4 }, when: determination }]
   WraithboneResilience:
     rules: [Determination]
     text: ^Wraithbone Resilience
-    effects: [{ name: "Wraithbone Resilience [+3 dice]", changes: [[system.combat.determination.bonus, add, 3]] }]
+    name: Wraithbone Resilience
+    scripts: [{ add: { pool: 3 }, when: determination }]
 
   # ---- Adversary Traits, Craftworlds and Remnants of Glory
   AmbushOfBlades:
@@ -297,7 +304,7 @@ rules:
   BielTan:
     rules: ["Craftworld: Biel-Tan"]
     scripts: [{ note: "May re-roll dice equal to the game's Tier", when: attack }]
-  IyandenResolve: { rules: ["Craftworld: Iyanden"], changes: [[system.combat.resolve.bonus, add, 1]] }
+  IyandenResolve: { rules: ["Iyanden — Stoic Endurance", "Craftworld: Iyanden"], changes: [[system.combat.resolve.bonus, add, 1]] }
   Psytronome:
     rules: ["Psytronome of Iyanden [Iyanden]"]
     transfer: { target: true, ally: WRAITH CONSTRUCT }
@@ -307,3 +314,6 @@ rules:
   TalismanOfTionchar:
     rules: ["The Talisman of Tionchar [Saim-Hann]"]
     scripts: [{ add: { damage: 2, ap: -1 }, when: attack, if: charging }]
+
+  # ---- Determination dice the text prints beyond Toughness, as an option that ticks itself
+  WithstandTheInferno: { rules: [Determination], only: [Fire Dragon Exarch], name: Withstand the Inferno, scripts: [{ add: { pool: -1 }, when: determination }] }

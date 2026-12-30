@@ -1046,20 +1046,20 @@ items:
         type: ""
     effects:
       - _id: u84jm9im6AShVOf0
-        name: Graceful Avoidance [+3 dice]
+        name: Graceful Avoidance
         img: modules/wng-core/assets/icons/abilities/ability.webp
         type: base
         system:
           transferData:
             type: document
             documentType: Actor
-          scriptData: []
-          changes:
-            - key: system.combat.determination.bonus
-              type: add
-              value: 3
-              phase: initial
-              priority: null
+          scriptData:
+            - label: Graceful Avoidance
+              trigger: dialog
+              script: "[Script.GracefulAvDfk00m]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
         disabled: false
         transfer: true
         statuses: []

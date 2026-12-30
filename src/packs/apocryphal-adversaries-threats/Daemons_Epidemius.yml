@@ -201,10 +201,10 @@ system:
       total: 0
   combat:
     defense:
-      bonus: 2
+      bonus: 0
       total: 0
     defence:
-      bonus: 2
+      bonus: 0
       total: 0
     resilience:
       bonus: 0
@@ -507,7 +507,29 @@ items:
       requirements: ""
       description: <p>This Threat is carried upon a throne borne by 21 Nurglings. This counts as Heavy Cover (+2 Defence, included). If all the Nurglings are slain, this Threat’s Speed is reduced to 0, but 2d6 new Nurglings appear at the start of each turn.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 9b2E3OeVcJR9oiYm
+        name: Palanquin
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData: []
+          changes:
+            - key: system.combat.defence.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: HeavyCoverOrMesmerising
+        _key: "!actors.items.effects!03ozioIjy75vw4Se.jDmMzgrZAoSo4FLx.9b2E3OeVcJR9oiYm"
     folder: null
     sort: 0
     ownership:

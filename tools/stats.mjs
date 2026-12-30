@@ -2,17 +2,24 @@
 //
 //   npm run stats
 //
-// Lists the bonuses hidden in the actor data, and the Threats whose calculated Determination
-// is not the number of dice their own text prints.
+// Lists the bonuses hidden in the actor data, and the Threats that do not roll the number of
+// Determination dice their own text prints.
 import { realpathSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { threats } from "../tests/packs.mjs";
+import { code, threats } from "../tests/packs.mjs";
 
 export const STATISTICS = { defence: "Defence", resilience: "Resilience", determination: "Determination", resolve: "Resolve", conviction: "Conviction", passiveAwareness: "Passive Awareness" };
 const SIZES = { small: 1, tiny: 2 };
 const total = (part) => (part?.base ?? 0) + (part?.rating ?? 0) + (part?.bonus ?? 0);
 
-// As in the system's CombatModel, with the visible effects that change a statistic
+// The dice that a ticked option adds in the Determination dialog, such as "Warp Field"
+const dice = (effect) => effect.system.scriptData
+  .filter((s) => s.trigger === "dialog" && s.options?.hideScript === "[Script.NotDetermination]")
+  .map((s) => code(s.script).match(/^args\.fields\.pool (\+|-)= (\d+);$/))
+  .reduce((sum, match) => sum + (match ? Number(match[1] + match[2]) : 0), 0);
+
+// As in the system's CombatModel, with the visible effects that change a statistic. "determination" is
+// the number of dice rolled, so it includes those options
 export function calculate(threat, { hidden = true, effects = true } = {}) {
   const { attributes, skills, combat } = threat.system;
   const attribute = Object.fromEntries(Object.entries(attributes).map(([key, part]) => [key, total(part)]));
@@ -34,12 +41,13 @@ export function calculate(threat, { hidden = true, effects = true } = {}) {
   const result = {
     defence: Math.max(attribute.initiative - 1 + bonus("defence") + shields, 1) + (SIZES[combat.size] ?? 0),
     resilience: Math.max(attribute.toughness + 1 + bonus("resilience") + rating, 1),
-    determination: Math.max(attribute[from] + bonus("determination"), 1),
+    determination: Math.max(attribute[from] + bonus("determination") + active.reduce((sum, e) => sum + dice(e), 0), 1),
     resolve: Math.max(attribute.willpower - 1, 1) + bonus("resolve"),
     conviction: Math.max(attribute.willpower + bonus("conviction"), 1),
     passiveAwareness: Math.max(Math.ceil((attribute.intellect + total(skills.awareness)) / 2) + bonus("passiveAwareness"), 1),
   };
   if (active.some((e) => e.name === "Armour of Vaul [Resolve]")) result.determination = result.resolve;
+  if (active.some((e) => e.name === "Scarper [Stealth]")) result.determination = attribute.agility + total(skills.stealth);
   return result;
 }
 

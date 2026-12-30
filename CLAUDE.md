@@ -38,8 +38,13 @@ After changing a rule or a source, in this order:
 ## Rulings
 
 - **Print wins.** Sheets show what the PDF prints. Report a number that does not add up, do not fix it quietly.
-- **No hidden bonuses.** Never store a bonus to make Defence, Resilience, Determination, Resolve or
-  Conviction match. If a rule explains the difference, use an effect named after that rule.
+- **No hidden bonuses.** Never store one in `system.combat.*.bonus`. Build it into the ability that prints it:
+  - Defence, Resilience, Resolve, Conviction and Passive Awareness: `changes` on that ability, such as
+    Guardian Field's +2 Resilience.
+  - Determination: a dialog option that ticks itself, `{ add: { pool: 6 }, when: determination }`, on the
+    named talent (Warp Field) or on the Threat's Determination ability. The sheet keeps showing Toughness.
+  - Armour and shields on the Resilience line: an armour item each. The Shield trait adds AR to Defence.
+  - If nothing printed explains the difference, report it.
 - **Melee damage.** A stat block prints the total, a weapon profile prints (S) + X. Weapons on Threats
   store X, so that the sheet shows the total. If Strength does not apply, set `damage.attribute: ""`
   and say so in the description.

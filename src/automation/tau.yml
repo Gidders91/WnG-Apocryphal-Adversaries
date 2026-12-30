@@ -23,6 +23,7 @@ rules:
     set: { test: { self: true, dn: 3, type: attribute, specification: agility } }
   StealthField:
     rules: [Stealth Field]
+    changes: [[system.combat.defence.bonus, add, 2]]
     scripts: [{ label: Detecting a Stealth Field, add: { dn: 2 }, when: skill awareness, targeter: true }]
 
   # ---- Commanders
@@ -200,7 +201,10 @@ rules:
     scripts: [{ label: Assisted by a Drone, add: { pool: 2 }, when: skill, if: '["awareness", "tech"].includes(args.skill)' }]
   AdvancedShieldGenerator:
     rules: [Advanced Shield Generator]
-    scripts: [{ trigger: takeDamage, label: Survives on a 5, script: $SurviveOnA5 }]
+    changes: [[system.combat.resilience.bonus, add, 2]]
+    scripts:
+      - { trigger: preTakeDamage, label: Ignore AP, script: args.resilience.invulnerable = true; }
+      - { trigger: takeDamage, label: Survives on a 5, script: $SurviveOnA5 }
   ShieldedMissileDrone:
     rules: [Shield Generator]
     text: on a 5 it has 1 Wound
@@ -215,13 +219,16 @@ rules:
     scripts: [{ trigger: prepareDerivedData, label: Maximum Wounds, script: 'this.actor.system.combat.wounds.max += game.settings.get("wrath-and-glory", "tier");' }]
   GuardianField:
     rules: [Guardian Field]
-    transfer: { aura: 10, ally: FIRE CASTE }
-    changes: [[system.combat.resilience.bonus, add, 1]]
+    effects:
+      - { transfer: { aura: 10, ally: FIRE CASTE }, changes: [[system.combat.resilience.bonus, add, 1]] }
+      - { changes: [[system.combat.resilience.bonus, add, 2]] }
   StealthFieldProjector:
-    # For the drones' user, who gets +2 Defence while within 5m of one of them
+    # The first is for the drones' user, who gets +2 Defence while within 5m of one of them
     rules: [Stealth Field Projector]
-    transfer: target
-    changes: [[system.combat.defence.bonus, add, 2]]
+    effects:
+      - { transfer: target, changes: [[system.combat.defence.bonus, add, 2]] }
+      - { changes: [[system.combat.defence.bonus, add, 2]] }
+  SurveillanceProtocol: { rules: [Surveillance Protocol], changes: [[system.combat.passiveAwareness.bonus, add, 2]] }
   PulseAccelerator:
     rules: [Pulse Accelerator]
     transfer: { aura: 5, ally: any }
@@ -365,6 +372,11 @@ rules:
     rules: [A Ghost Walks Among Us]
     skip: all included
     changes: [[system.combat.defence.bonus, add, 2], [system.combat.speed, add, 1]]
+  AGhostWalksAmongUsDarkstrider:
+    # Speed is typed on the sheet, so only the Defence needs an effect
+    rules: [A Ghost Walks Among Us]
+    text: all included
+    changes: [[system.combat.defence.bonus, add, 2]]
   MasterOfTheHunt:
     rules: [Master of the Hunt (Kroot)]
     transfer: { aura: 6, ally: KROOT }

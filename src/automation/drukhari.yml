@@ -129,31 +129,40 @@ rules:
       - { name: 5. Serpentin, disabled: true, scripts: [{ label: Serpentin, add: { pool: 3 }, when: melee }] }
       - { name: 6. Splintermind, disabled: true, changes: [[system.combat.resolve.bonus, add, 2]], scripts: [{ label: Splintermind, add: { pool: 2 }, when: ranged }] }
   ShadowFieldArchon:
-    # The printed Shadow Field values are the ones stored. The second effect is the fallback
+    # The second effect holds the values printed for when the field has failed. The Archon's *8 AR is an armour item
     rules: [Shadow Field]
     types: [talent]
     only: [Archon]
     effects:
       - name: Shadow Field
-        scripts: &field
-          - { trigger: preTakeDamage, label: Determination against Mortal Wounds, script: $MortalDetermination }
-          - { trigger: dialog, label: Ignore Shock, script: $IgnoreShock, hide: $NotDetermination, activate: $IsDetermination }
-          - { trigger: takeDamage, label: Shadow Field Fails, script: $ShadowFieldFails }
-      - { name: Shadow Field Failed, disabled: true, changes: [[system.combat.determination.bonus, add, -6], [system.combat.resilience.bonus, add, -4]] }
+        scripts:
+          - &field
+            - { trigger: preTakeDamage, label: Determination against Mortal Wounds, script: $MortalDetermination }
+            - { trigger: dialog, label: Ignore Shock, script: $IgnoreShock, hide: $NotDetermination, activate: $IsDetermination }
+            - { trigger: takeDamage, label: Shadow Field Fails, script: $ShadowFieldFails }
+          - { add: { pool: 6 }, when: determination }
+      - { name: Shadow Field Failed, disabled: true, changes: [[system.combat.resilience.bonus, add, -4]] }
+  ShadowFieldSliscus:
+    rules: [Shadow Field]
+    types: [talent]
+    only: [Duke Sliscus]
+    effects:
+      - { name: Shadow Field, changes: [[system.combat.resilience.bonus, add, 8]], scripts: [*field, { add: { pool: 6 }, when: determination }] }
+      - { name: Shadow Field Failed, disabled: true, changes: [[system.combat.resilience.bonus, add, 4]] }
   ShadowFieldVect:
     rules: [Shadow Field]
     types: [talent]
-    only: [Asdrubael Vect, Duke Sliscus]
+    only: [Asdrubael Vect]
     effects:
-      - { name: Shadow Field, changes: [[system.combat.determination.bonus, add, 6]], scripts: *field }
-      - { name: Shadow Field Failed, disabled: true, changes: [[system.combat.resilience.bonus, add, -4]] }
+      - { name: Shadow Field, changes: [[system.combat.resilience.bonus, add, 8]], scripts: [*field, { add: { pool: 5 }, when: determination }] }
+      - { name: Shadow Field Failed, disabled: true, changes: [[system.combat.resilience.bonus, add, 4]], scripts: [{ add: { pool: -1 }, when: determination }] }
   ShadowFieldSathonyx:
     rules: [Shadow Field]
     types: [talent]
     only: [Baron Sathonyx]
     effects:
-      - { name: Shadow Field, changes: [[system.combat.determination.bonus, add, 5]], scripts: *field }
-      - { name: Shadow Field Failed, disabled: true, changes: [[system.combat.resilience.bonus, add, -5]] }
+      - { name: Shadow Field, changes: [[system.combat.resilience.bonus, add, 8]], scripts: [*field, { add: { pool: 5 }, when: determination }] }
+      - { name: Shadow Field Failed, disabled: true, changes: [[system.combat.resilience.bonus, add, 3]] }
   DualWieldDrukhari:
     rules: [Dual Wield]
     scripts: [{ add: { dn: -2 }, when: multi }]
@@ -311,6 +320,7 @@ rules:
   # ---- Haemonculus Covens
   AugmentedResilience:
     rules: [Augmented Resilience]
+    changes: [[system.combat.resilience.bonus, add, 4]]
     scripts:
       - trigger: takeDamage
         label: First Determination Each Round
@@ -598,3 +608,19 @@ rules:
     name: "Sustained by Dark Science [2+: 1d3 + Tier]"
     transfer: self
     scripts: [{ trigger: immediate, label: Roll 1d6, script: $RestoredToLife }]
+
+  # ---- Bonuses the stat block already includes
+  UmbralEntities: { rules: [Umbral Entities, Shrouded from Sight], changes: [[system.combat.defence.bonus, add, 2]] }
+  ToweringArrogance:
+    # It says +2 Resolve, but Lady Malys' printed Resolve only includes +1
+    rules: [Towering Arrogance]
+    only: [Aurelia Malys]
+    changes: [[system.combat.resolve.bonus, add, 1]]
+    scripts: [{ add: { pool: 1 }, when: determination }]
+
+  # ---- Determination dice the text prints beyond Toughness, as an option that ticks itself
+  OneStepAhead: { rules: [Determination], only: [Aurelia Malys], name: One Step Ahead, scripts: [{ add: { pool: 6 }, when: determination }] }
+  QuicksilverDodge: { rules: [Determination], only: [Lelith Hesperax], name: Quicksilver Dodge, scripts: [{ add: { pool: 8 }, when: determination }] }
+  LightningDodge: { rules: [Determination], only: [Succubus], name: Lightning Dodge, scripts: [{ add: { pool: 4 }, when: determination }] }
+  DrukhariDice3: { rules: [Determination], only: [Hekatrix, Hekatrix Bloodbrides, Reaver, Wych], text: "roll (\\d+)d6", name: "Determination [{1}d6]", scripts: [{ add: { pool: 3 }, when: determination }] }
+  ClawedFiendDice: { rules: [Determination], only: [Clawed Fiend], text: "roll (\\d+)d6", name: "Determination [{1}d6]", scripts: [{ add: { pool: -4 }, when: determination }] }

@@ -207,14 +207,14 @@ system:
       bonus: 0
       total: 0
     resilience:
-      bonus: 1
+      bonus: 0
       total: 0
     wounds:
       value: 0
       bonus: 0
       max: 12
     determination:
-      bonus: 1
+      bonus: 0
       total: 0
     shock:
       value: 0
@@ -617,6 +617,34 @@ items:
           wng-apocryphal-adversaries:
             automation: DeathskullzReroll
         _key: "!actors.items.effects!well3ozbjt4VRwwB.9rQz2NUvPiLc1OmM.uW8Sn3swAYwzsZA5"
+      - _id: dOvMW4AbnQQsyyr6
+        name: Deathskullz
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Deathskullz
+              trigger: dialog
+              script: "[Script.Deathskullrz400m]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+          changes:
+            - key: system.combat.resilience.bonus
+              type: add
+              value: 1
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DeathskullzGrotsnik
+        _key: "!actors.items.effects!well3ozbjt4VRwwB.9rQz2NUvPiLc1OmM.dOvMW4AbnQQsyyr6"
     folder: null
     sort: 0
     ownership:

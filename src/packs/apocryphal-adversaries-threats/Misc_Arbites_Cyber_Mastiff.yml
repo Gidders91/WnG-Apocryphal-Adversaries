@@ -214,7 +214,7 @@ system:
       bonus: 0
       max: 5
     determination:
-      bonus: 1
+      bonus: 0
       total: 0
     shock:
       value: 0
@@ -510,7 +510,29 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: OdghnOSYxvOCG9Cx
+        name: Determination [4d6]
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination
+              trigger: dialog
+              script: "[Script.Miscellany5w200m]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MiscellanyDice1
+        _key: "!actors.items.effects!aPQesP67rUfQOBHg.eULLsEwjEg9g8ObO.OdghnOSYxvOCG9Cx"
     folder: null
     sort: 0
     ownership:

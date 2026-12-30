@@ -214,7 +214,7 @@ system:
       bonus: 0
       max: 15
     determination:
-      bonus: 4
+      bonus: 0
       total: 0
     shock:
       value: 0
@@ -527,7 +527,7 @@ items:
       description: "<p>Warp Field: this Threat’s Resilience is not modified by an attack’s AP (an invulnerable defence).</p>"
       display: true
     effects:
-      - _id: cOS2R8E05PTdzVvQ
+      - _id: 0HzkF7lbgYQzCaGw
         name: Warp Field
         img: modules/wng-core/assets/icons/talents/talent.webp
         type: base
@@ -538,15 +538,31 @@ items:
           scriptData:
             - label: Ignore AP
               trigger: preTakeDamage
-              script: "[Script.WarpField000000m]"
+              script: "[Script.WarpFieldZSUw00m]"
               options: {}
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDetermi2jU]"
+              options: {}
+            - label: Ignore Shock
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+            - label: Warp Field
+              trigger: dialog
+              script: "[Script.WarpFieldZSUw03m]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
         disabled: false
         transfer: true
         statuses: []
         flags:
           wng-apocryphal-adversaries:
-            automation: WarpField
-        _key: "!actors.items.effects!0S40Xls4MDG4woz4.rlNcCVSiper6VIZW.cOS2R8E05PTdzVvQ"
+            automation: WarpFieldZoanthrope
+        _key: "!actors.items.effects!0S40Xls4MDG4woz4.rlNcCVSiper6VIZW.0HzkF7lbgYQzCaGw"
     folder: null
     sort: 0
     ownership:
@@ -753,49 +769,7 @@ items:
       test:
         dn: null
         type: ""
-    effects:
-      - _id: YdhhOEAoA63krz7d
-        name: Mortal Wounds
-        img: modules/wng-core/assets/icons/abilities/ability.webp
-        type: base
-        system:
-          transferData:
-            type: document
-            documentType: Actor
-          scriptData:
-            - label: Determination against Mortal Wounds
-              trigger: preTakeDamage
-              script: "[Script.MortalDetermi2jU]"
-              options: {}
-        disabled: false
-        transfer: true
-        statuses: []
-        flags:
-          wng-apocryphal-adversaries:
-            automation: DetMortalWounds
-        _key: "!actors.items.effects!0S40Xls4MDG4woz4.7F2BGmcu4O7UcoIu.YdhhOEAoA63krz7d"
-      - _id: wHZxvUJSCdK12Ayx
-        name: Ignore Shock
-        img: modules/wng-core/assets/icons/abilities/ability.webp
-        type: base
-        system:
-          transferData:
-            type: document
-            documentType: Actor
-          scriptData:
-            - label: Ignore Shock
-              trigger: dialog
-              script: "[Script.IgnoreShock00000]"
-              options:
-                hideScript: "[Script.NotDetermination]"
-                activateScript: "[Script.IsDetermination0]"
-        disabled: false
-        transfer: true
-        statuses: []
-        flags:
-          wng-apocryphal-adversaries:
-            automation: DetIgnoreShock
-        _key: "!actors.items.effects!0S40Xls4MDG4woz4.7F2BGmcu4O7UcoIu.wHZxvUJSCdK12Ayx"
+    effects: []
     folder: null
     sort: 0
     ownership:

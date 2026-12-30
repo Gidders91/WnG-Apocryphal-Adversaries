@@ -85,9 +85,10 @@ rules:
     changes: [[system.combat.defence.bonus, add, 2], [system.combat.resilience.bonus, add, 2]]
     scripts: [{ trigger: preTakeDamage, label: Determination against Mortal Wounds, script: $MortalDetermination }]
   TimesplinterMantle:
-    # Its Defence and Speed are already included
+    # Speed is typed on the sheet, so only the Defence needs an effect
     rules: [Timesplinter Mantle, Wraith Form]
     text: may roll Determination against Mortal Wounds|allows it to roll Determination against Mortal Wounds
+    changes: [[system.combat.defence.bonus, add, 2]]
     scripts: [{ trigger: preTakeDamage, label: Determination against Mortal Wounds, script: $MortalDetermination }]
   WhipcoilBody:
     rules: [Whipcoil Body]
@@ -232,6 +233,7 @@ rules:
     scripts: [{ add: { pool: tier }, when: melee }]
   MediumAsShort:
     rules: [Nemesor of Sautekh, Phaeron of Sautekh]
+    changes: [[system.combat.resolve.bonus, add, 1]]
     scripts: [{ label: Medium Range Counts as Short, add: { pool: 1 }, when: ranged, if: args.fields.range == "medium" }]
   CounterTactics:
     rules: [Counter Tactics]
@@ -349,3 +351,11 @@ rules:
     effects:
       - { transfer: { target: true, ally: NECRON }, heals: 1d3 }
       - { name: Canoptek Control Node, disabled: true, transfer: { aura: 12, ally: CANOPTEK }, scripts: [{ add: { pool: 2 }, when: attack }] }
+
+  # ---- Always in cover
+  AlwaysInCover: { rules: [Misdirection, Shadows of Drazak], changes: [[system.combat.defence.bonus, add, 2]] }
+
+  # ---- Determination dice the text prints beyond Toughness, as an option that ticks itself
+  NecronDice4: { rules: [Determination], only: [Canoptek Plasmacyte], text: "roll (\\d+)d6", name: "Determination [{1}d6]", scripts: [{ add: { pool: -4 }, when: determination }] }
+  NecronDice1: { rules: [Determination], only: [Canoptek Reanimator, Canoptek Spyder], text: "roll (\\d+)d6", name: "Determination [{1}d6]", scripts: [{ add: { pool: -1 }, when: determination }] }
+  NecronDicePlus1: { rules: [Determination], only: [Cryptek Technomancer], text: "roll (\\d+)d6", name: "Determination [{1}d6]", scripts: [{ add: { pool: 1 }, when: determination }] }

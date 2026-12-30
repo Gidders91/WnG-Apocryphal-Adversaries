@@ -214,7 +214,7 @@ system:
       bonus: 0
       max: 10
     determination:
-      bonus: -1
+      bonus: 0
       total: 0
     shock:
       value: 0
@@ -868,6 +868,28 @@ items:
         dn: null
         type: ""
     effects:
+      - _id: hBPxTPSERQY9ohBn
+        name: Determination [3d6]
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination
+              trigger: dialog
+              script: "[Script.AstraDiceMriA00m]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AstraDiceMinus1
+        _key: "!actors.items.effects!284mEMZ1ebtrZgUX.RE0sizu6NSjqeyql.hBPxTPSERQY9ohBn"
       - _id: sDo404ZIEYKmeOQG
         name: Mortal Wounds
         img: modules/wng-core/assets/icons/abilities/ability.webp

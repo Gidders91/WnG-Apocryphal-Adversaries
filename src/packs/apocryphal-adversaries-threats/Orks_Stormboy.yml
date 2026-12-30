@@ -214,7 +214,7 @@ system:
       bonus: 0
       max: 11
     determination:
-      bonus: -1
+      bonus: 0
       total: 0
     shock:
       value: 0
@@ -704,7 +704,29 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: vkH0behiFpRhcZxP
+        name: Determination [6d6]
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination
+              trigger: dialog
+              script: "[Script.StormboyDice000m]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: StormboyDice
+        _key: "!actors.items.effects!1kCxiEzCbiPs5iHj.D6x6lUvKElCF1cl4.vkH0behiFpRhcZxP"
     folder: null
     sort: 0
     ownership:

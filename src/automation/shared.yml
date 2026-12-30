@@ -246,7 +246,7 @@ rules:
     types: [ability]
     # A Shadow Field stops doing this once it fails. See drukhari.yml
     text: (may|can) roll Determination against Mortal Wounds|Determination may be rolled against Mortal Wounds|vs Mortal Wounds|may cancel Mortal Wounds
-    skip: With a Slabshield|Shadow Field
+    skip: With a Slabshield|Shadow Field|^Warp Field
     match: ^determination
     effects:
       - name: Mortal Wounds
@@ -254,7 +254,7 @@ rules:
           - { trigger: preTakeDamage, label: Determination against Mortal Wounds, script: $MortalDetermination }
   DetIgnoreShock:
     types: [ability]
-    skip: Shadow Field
+    skip: Shadow Field|^Warp Field
     text: (ignored|negated) (instead of|rather than)( being)? convert(ed)?|ignored, not converted to Shock|not suffer Shock (when rolling Determination|for wounds negated)|does not cost Shock|no Shock or Ruin cost
     match: ^determination
     effects:

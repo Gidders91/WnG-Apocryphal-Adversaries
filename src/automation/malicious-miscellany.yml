@@ -207,7 +207,8 @@ rules:
     rules: [Gloomshroud]
     types: [talent]
     effects:
-      - scripts:
+      - changes: [[system.combat.defence.bonus, add, 1]]
+        scripts:
           - { note: May re-roll 2 dice, when: skill stealth }
   CorneredFury:
     rules: [Cornered Fury]
@@ -387,11 +388,18 @@ rules:
     rules: [Soul-Bound]
     only: [Astropath]
     effects:
+      - { changes: [[system.combat.conviction.bonus, add, 2]] }
       - name: Blinded (Soul-Bound)
         scripts:
           - { trigger: dialog, label: Sight Related, script: args.fields.difficulty += 4;, activate: 'return ["weaponSkill", "ballisticSkill", "psychicMastery"].includes(args.skill)' }
 
   # ---- Seraphon
+  ShieldOfTheOldOnes:
+    rules: [Shield of the Old Ones]
+    types: [armour]
+    transfer: { equip: true }
+    changes: [[system.combat.defence.bonus, add, 5]]
+    scripts: [{ add: { pool: 5 }, when: determination }]
   WrathOfTheSeraphon:
     rules: [Wrath of the Seraphon]
     effects:
@@ -787,3 +795,9 @@ rules:
           let roll = await new Roll("1d3").evaluate();
           await this.actor.applyDamage(0, { shock: roll.total });
           return false;
+
+  # ---- Determination dice the text prints beyond Toughness, as an option that ticks itself
+  LightningReflexes: { rules: [Determination], only: [Callidus Assassin, Culexus Assassin, Vindicare Assassin], name: Lightning Reflexes, scripts: [{ add: { pool: 2 }, when: determination }] }
+  LightningReflexesEversor: { rules: [Determination], only: [Eversor Assassin], name: Lightning Reflexes, scripts: [{ add: { pool: 1 }, when: determination }] }
+  MiscellanyDice1: { rules: [Determination], only: ["Arbites R-VR Cyber-Mastiff", Navis Gheistskull], text: "roll (\\d+)d6", name: "Determination [{1}d6]", scripts: [{ add: { pool: 1 }, when: determination }] }
+  MiscellanyDice2: { rules: [Determination], only: ["Anathema Psykana Knight-Centura", Anathema Psykana Prosecutor, Anathema Psykana Vigilator, Anathema Psykana Witchseeker, Eshin Deathmaster, "Eshin Gloom-Runners"], text: "roll (\\d+)d6", name: "Determination [{1}d6]", scripts: [{ add: { pool: 2 }, when: determination }] }

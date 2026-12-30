@@ -207,7 +207,7 @@ system:
       bonus: 0
       total: 0
     resilience:
-      bonus: 8
+      bonus: 0
       total: 0
     wounds:
       value: 0
@@ -657,7 +657,7 @@ items:
       description: <p>This Threat has two separate values for Resilience and Determination. At the start of a scene use the first (Shadow Field) value (shown). If, after rolling Determination, the Threat suffers any damage, the Shadow Field fails and the Threat uses the second value for the rest of the scene (see notes).</p>
       display: true
     effects:
-      - _id: yy2o8jLL1w3FUh9a
+      - _id: dhsrm2flYcq0LC9l
         name: Shadow Field
         img: modules/wng-core/assets/icons/talents/talent.webp
         type: base
@@ -680,10 +680,16 @@ items:
               trigger: takeDamage
               script: "[Script.ShadowFieldFails]"
               options: {}
+            - label: Shadow Field
+              trigger: dialog
+              script: "[Script.ShadowFielxKt03m]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
           changes:
-            - key: system.combat.determination.bonus
+            - key: system.combat.resilience.bonus
               type: add
-              value: 6
+              value: 8
               phase: initial
               priority: null
         disabled: false
@@ -691,9 +697,9 @@ items:
         statuses: []
         flags:
           wng-apocryphal-adversaries:
-            automation: ShadowFieldVect
-        _key: "!actors.items.effects!1wthDTHlAKCfZUJU.3SB92Z1gZWj9YIVw.yy2o8jLL1w3FUh9a"
-      - _id: 1lWiDuKadqus94JB
+            automation: ShadowFieldSliscus
+        _key: "!actors.items.effects!1wthDTHlAKCfZUJU.3SB92Z1gZWj9YIVw.dhsrm2flYcq0LC9l"
+      - _id: VV8qwFwpEBlMUnGn
         name: Shadow Field Failed
         img: modules/wng-core/assets/icons/talents/talent.webp
         type: base
@@ -705,7 +711,7 @@ items:
           changes:
             - key: system.combat.resilience.bonus
               type: add
-              value: -4
+              value: 4
               phase: initial
               priority: null
         disabled: true
@@ -713,8 +719,8 @@ items:
         statuses: []
         flags:
           wng-apocryphal-adversaries:
-            automation: ShadowFieldVect
-        _key: "!actors.items.effects!1wthDTHlAKCfZUJU.3SB92Z1gZWj9YIVw.1lWiDuKadqus94JB"
+            automation: ShadowFieldSliscus
+        _key: "!actors.items.effects!1wthDTHlAKCfZUJU.3SB92Z1gZWj9YIVw.VV8qwFwpEBlMUnGn"
     folder: null
     sort: 0
     ownership:

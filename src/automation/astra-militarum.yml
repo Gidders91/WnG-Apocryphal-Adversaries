@@ -639,3 +639,12 @@ rules:
         label: Moved Its Speed or Less
         script: args.fields.difficulty += 1;
         hide: return !args.weapon?.isRanged || ["halfCover", "fullCover"].some(c => this.actor.statuses.has(c));
+
+  # ---- Determination dice the text prints beyond Toughness, as an option that ticks itself
+  ExtensiveBionics: { rules: [Determination], only: ["Colonel 'Iron Hand' Straken"], name: Extensive Bionics, scripts: [{ add: { pool: 2 }, when: determination }] }
+  Bionics: { rules: [Determination], only: [Hardened Veteran], name: Bionics, scripts: [{ add: { pool: 1 }, when: determination }] }
+  EnhancedBionics: { rules: [Determination], only: ["Tech-Priest Enginseer"], name: Enhanced Bionics, scripts: [{ add: { pool: 2 }, when: determination }] }
+  HelmOfMacharius: { rules: [Determination], only: [Lord Commander Solar Macharius], name: Helm of Macharius, scripts: [{ add: { pool: 2 }, when: determination }] }
+  CyberHorse: { rules: [Determination], only: ["Cyber-Horse", Konstantin], name: Cyber-Horse, scripts: [{ add: { pool: 1 }, when: determination }] }
+  Lucky: { rules: [Determination], only: [Stumper Muckstart], name: Lucky, scripts: [{ add: { pool: 5 }, when: determination }] }
+  AstraDiceMinus1: { rules: [Determination], only: ["Knight-Commander Pask", Mogul Kamir, Tank Crew], text: "roll (\\d+)d6", name: "Determination [{1}d6]", scripts: [{ add: { pool: -1 }, when: determination }] }

@@ -82,6 +82,20 @@ test("a Dark Pact goes to the Threat that swears it, and to targeted Legionaries
   assert.deepEqual(log, []);
 });
 
+// ---------------------------------------------------------------- Tyranids
+
+test("Warp Field adds its dice and ignores Shock when rolling Determination, and at no other time", () => {
+  const field = threat("Neurothrope").items.find((i) => i.name === "Warp Field" && i.type === "talent");
+  assert.ok(offer(script(field, "Warp Field"), { context: { flags: {} } }).hidden);
+  const rolled = offer(script(field, "Warp Field"), { context: { determination: true, flags: {} } });
+  assert.ok(rolled.ticked);
+  assert.equal(rolled.fields.pool, 14);
+  assert.ok(offer(script(field, "Ignore Shock"), { context: { determination: true, flags: {} } }).fields.ignoreShock);
+  const damage = { resilience: {} };
+  for (const label of ["Ignore AP", "Determination against Mortal Wounds"]) run(script(field, label).script, {}, damage);
+  assert.ok(damage.resilience.invulnerable && damage.mortalDetermination);
+});
+
 // ---------------------------------------------------------------- Orks
 
 test("Mob Rule gives 1 Icon for every 10 Orks in the Mob", () => {

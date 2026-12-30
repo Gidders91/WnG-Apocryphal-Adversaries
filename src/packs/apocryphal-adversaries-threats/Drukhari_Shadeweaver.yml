@@ -201,13 +201,13 @@ system:
       total: 0
   combat:
     defense:
-      bonus: 2
+      bonus: 0
       total: 0
     defence:
-      bonus: 2
+      bonus: 0
       total: 0
     resilience:
-      bonus: 4
+      bonus: 1
       total: 0
     wounds:
       value: 0
@@ -321,6 +321,28 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!BZWdE5sIxEf670sx.R21QwNxfxtbN8hjk"
+  - name: Umbral Form
+    type: armour
+    _id: ThynWBvTcjUveKDU
+    img: modules/wng-core/assets/icons/armour/armour.webp
+    system:
+      quantity: 1
+      rarity: common
+      description: <p>*3 AR — invulnerable; Resilience is not modified by AP.</p>
+      value: 0
+      keywords: ""
+      equipped: true
+      rating: 3
+      base: 0
+      traits: []
+      invulnerable: true
+    effects: []
+    folder: null
+    sort: 0
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!BZWdE5sIxEf670sx.ThynWBvTcjUveKDU"
   - name: Glimmersteel Blade
     type: weapon
     _id: ZpZMMgWhXv0puuv9
@@ -581,7 +603,29 @@ items:
       requirements: ""
       description: <p>Mandrakes always count as being in full cover, adding +2 to their Defence (included). If they are in an area of shadow, their Resilience increases by +Tier.</p>
       display: true
-    effects: []
+    effects:
+      - _id: g5Yz6kKEes2ObrdW
+        name: Umbral Entities
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData: []
+          changes:
+            - key: system.combat.defence.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: UmbralEntities
+        _key: "!actors.items.effects!BZWdE5sIxEf670sx.tHbIJNhzQqAGJeVw.g5Yz6kKEes2ObrdW"
     folder: null
     sort: 0
     ownership:

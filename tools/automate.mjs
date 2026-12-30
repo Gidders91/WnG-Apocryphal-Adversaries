@@ -160,8 +160,8 @@ function longForm(s, name, key) {
     const dialog = {
       trigger: "dialog", label: s.ruin ? `${label} (${s.ruin} Ruin)` : label, targeter: s.targeter,
       script: lines.join("\n"),
-      hide: s.when ? `return !(${when(s.when)[0]});` : "",
-      activate: s.ask || s.ruin ? "" : `return ${[s.when && s.if && when(s.when)[0], s.if && `(${condition(s.if)[0]})`].filter(Boolean).join(" && ") || "true"};`,
+      hide: s.when === "determination" ? "$NotDetermination" : s.when ? `return !(${when(s.when)[0]});` : "",
+      activate: s.ask || s.ruin ? "" : s.when === "determination" && !s.if ? "$IsDetermination" : `return ${[s.when && s.if && when(s.when)[0], s.if && `(${condition(s.if)[0]})`].filter(Boolean).join(" && ") || "true"};`,
       submission: [s.gain && flag, s.ruin && (s.ruin === 1 && !s.gain ? "$SpendRuin" : named.SpendRuin.replaceAll("1", s.ruin))].filter(Boolean).join("\n"),
     };
     if (!s.gain) return dialog;
@@ -242,7 +242,7 @@ function buildEffect(definition, item, key, index, groups) {
   const conditions = list(def.condition ?? def.conditions).map(parseCondition);
   if (conditions.includes(null)) problems.push(`${key}: unknown condition in ${JSON.stringify(def.condition ?? def.conditions)}`);
 
-  const scripts = list(def.scripts).flatMap((s, i) => longForm(s, definition.name?.replace(/\s*\[.*\]/, "") ?? plain(item.name).replace(/^[^:]*:\s*(?=\S)/, ""), `${key}${index}${i}`));
+  const scripts = list(def.scripts).flat().flatMap((s, i) => longForm(s, definition.name?.replace(/\s*\[.*\]/, "") ?? plain(item.name).replace(/^[^:]*:\s*(?=\S)/, ""), `${key}${index}${i}`));
   if (def.inflicts) scripts.push({ trigger: "immediate", label: "Mortal Wounds", script: "$MortalFromName" });
   if (def.heals) scripts.push({ trigger: "immediate", label: "Heal", script: "$HealFromName" });
   if (def.immune) scripts.push({ trigger: "updateDocument", label: "Condition Immunity", script: `for (let key of ${JSON.stringify(list(def.immune))}) {\n    let condition = this.actor.hasCondition(key);\n    if (!condition) continue;\n    await condition.delete();\n    this.script.notification(\`Removed \${condition.name}\`);\n}` });

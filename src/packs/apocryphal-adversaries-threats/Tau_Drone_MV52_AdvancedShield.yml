@@ -207,7 +207,7 @@ system:
       bonus: 0
       total: 0
     resilience:
-      bonus: 2
+      bonus: 0
       total: 0
     wounds:
       value: 0
@@ -400,10 +400,20 @@ items:
             type: document
             documentType: Actor
           scriptData:
+            - label: Ignore AP
+              trigger: preTakeDamage
+              script: "[Script.AdvancedShsyC00m]"
+              options: {}
             - label: Survives on a 5
               trigger: takeDamage
               script: "[Script.SurviveOnA500000]"
               options: {}
+          changes:
+            - key: system.combat.resilience.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
         disabled: false
         transfer: true
         statuses: []

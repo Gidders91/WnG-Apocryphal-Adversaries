@@ -164,8 +164,9 @@ rules, and checks that `packs/` matches the sources. It needs nothing beyond
   faction, because the GM replaces them with a real name.
 - Dialog options that are not ticked by themselves need something only the GM knows,
   such as whether the target was surprised.
-- Bonuses the source calls "included" are already in the actor's bonus fields, so
-  they must not be given an effect as well.
+- A bonus that the source calls "included" comes from an effect on the ability that
+  prints it, not from the actor's own bonus fields, so that it can be seen and
+  switched off. `npm run stats` lists the ones that are still stored.
 
 ### Releasing
 

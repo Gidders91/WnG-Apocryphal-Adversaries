@@ -201,10 +201,10 @@ system:
       total: 0
   combat:
     defense:
-      bonus: 2
+      bonus: 0
       total: 0
     defence:
-      bonus: 2
+      bonus: 0
       total: 0
     resilience:
       bonus: 4
@@ -528,7 +528,29 @@ items:
       requirements: ""
       description: <p>This Threat is always considered to be in cover. This effect is already included in its Defence.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 5IANvGxUiu38GBXH
+        name: Misdirection
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData: []
+          changes:
+            - key: system.combat.defence.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AlwaysInCover
+        _key: "!actors.items.effects!TGPqTPvZFAs60Dav.rNZsZu730b21KFc5.5IANvGxUiu38GBXH"
     folder: null
     sort: 0
     ownership:

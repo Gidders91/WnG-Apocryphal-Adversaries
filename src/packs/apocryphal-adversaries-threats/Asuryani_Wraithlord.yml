@@ -1017,20 +1017,20 @@ items:
         type: ""
     effects:
       - _id: i2CWzKeK61njD5Jx
-        name: Wraithbone Resilience [+3 dice]
+        name: Wraithbone Resilience
         img: modules/wng-core/assets/icons/abilities/ability.webp
         type: base
         system:
           transferData:
             type: document
             documentType: Actor
-          scriptData: []
-          changes:
-            - key: system.combat.determination.bonus
-              type: add
-              value: 3
-              phase: initial
-              priority: null
+          scriptData:
+            - label: Wraithbone Resilience
+              trigger: dialog
+              script: "[Script.WraithboneDPb00m]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
         disabled: false
         transfer: true
         statuses: []

@@ -1,7 +1,7 @@
 // The rulings about what a Threat's sheet and token show.
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { calculate } from "../tools/stats.mjs";
+import { STATISTICS, calculate, printedDetermination } from "../tools/stats.mjs";
 import { item, threat, threats } from "./packs.mjs";
 
 const strength = (actor) => {
@@ -42,11 +42,53 @@ test("dice of Extra Damage are rolled", () => {
   }
 });
 
-test("Determination that is not simply Toughness comes from a visible effect", () => {
-  const expected = { "Eldrad Ulthran": 9, Farseer: 8, "Prince Yriel of Iyanden": 8, "Iyanna Arienal, Angel of Iyanden": 8, "Jain Zar, the Storm of Silence": 9, Wraithguard: 10, Wraithblades: 10, Wraithlord: 16 };
-  for (const [name, dice] of Object.entries(expected)) {
-    assert.equal(calculate(threat(name)).determination, dice, name);
-    assert.equal(threat(name).system.combat.determination.bonus, 0, name);
+test("Threats roll the Determination dice their own text prints", () => {
+  // Their Toughness and their text disagree in the book. See docs/automation-notes.md
+  const known = ["Illic Nightspear", "Ur-Ghul", "Kroot Shaper", "Longstrike"];
+  for (const actor of threats.filter((t) => t.type === "threat" && !known.includes(t.name))) {
+    const printed = printedDetermination(actor);
+    if (printed) assert.equal(calculate(actor).determination, printed, actor.name);
+    assert.equal(actor.system.combat.determination.bonus, 0, `${actor.name}: a hidden bonus`);
+  }
+});
+
+test("a bonus comes from the ability that prints it", () => {
+  const expected = [
+    ["MV-36 Guardian Drone", "resilience", 9, 11],
+    ["Mandrake", "defence", 6, 8],
+    ["Hrud Verminkin", "defence", 3, 4],
+    ["Weirdboy", "resolve", 5, 3],
+    ["Astropath", "conviction", 6, 8],
+    ["DX-4 Technical Drone", "passiveAwareness", 2, 4],
+    ["Neurothrope", "determination", 6, 12],
+  ];
+  for (const [name, statistic, without, shown] of expected) {
+    const actor = threat(name);
+    assert.ok(!actor.system.combat[statistic].bonus, `${name}: a hidden bonus`);
+    assert.equal(calculate(actor, { effects: false })[statistic], without, name);
+    assert.equal(calculate(actor)[statistic], shown, name);
+  }
+});
+
+test("no hidden bonus is added", () => {
+  const hidden = threats.flatMap((t) => (t.type === "threat" ? Object.keys(STATISTICS).filter((key) => t.system.combat[key]?.bonus) : []));
+  assert.ok(hidden.length <= 198, `${hidden.length} hidden bonuses. Lower the number here when some are removed`);
+});
+
+test("a shield adds its AR to Defence as well", () => {
+  for (const [name, defence, resilience] of [["Bullgryn", 5, 15], ["Saurus Oldblood", 6, 16], ["Saurus Warriors", 3, 12], ["Traitor Trench Sweeper", 4, 9], ["Arbites Subductor", 5, 11]]) {
+    const shown = calculate(threat(name));
+    assert.deepEqual([shown.defence, shown.resilience], [defence, resilience], name);
+  }
+});
+
+test("a Shadow Field that fails leaves the second values printed", () => {
+  for (const [name, before, after] of [["Archon", [12, 9], [8, 3]], ["Asdrubael Vect", [13, 9], [9, 3]], ["Duke Sliscus", [12, 9], [8, 3]], ["Baron Sathonyx", [13, 9], [8, 4]]]) {
+    const actor = structuredClone(threat(name));
+    const shown = () => [calculate(actor).resilience, calculate(actor).determination];
+    assert.deepEqual(shown(), before, name);
+    for (const effect of actor.items.flatMap((i) => i.effects ?? []).filter((e) => e.name.startsWith("Shadow Field"))) effect.disabled = !effect.disabled;
+    assert.deepEqual(shown(), after, name);
   }
 });
 

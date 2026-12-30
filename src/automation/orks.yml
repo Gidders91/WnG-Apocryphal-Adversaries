@@ -765,3 +765,27 @@ rules:
       - { label: Two Killsaws (Single Target), add: { ed: 6 }, when: melee, ask: true }
   Kompetitive: { rules: [Kompetitive], scripts: [{ trigger: manual, label: Hit Another Wrecka's Target, script: $GainRuin }] }
   RampageAgain: { rules: [Rampage], scripts: [{ note: "Wrath Critical: move up to 2d3m and attack again with a different weapon", when: attack, if: args.result.isWrathCritical }] }
+
+  # ---- Bonuses the stat block already includes
+  DeathskullzGrotsnik:
+    rules: [Deathskullz]
+    text: Resilience is increased by \+1
+    changes: [[system.combat.resilience.bonus, add, 1]]
+    scripts: [{ add: { pool: 1 }, when: determination }]
+  Reluctant: { rules: [Reluctant], changes: [[system.combat.resolve.bonus, add, -2]] }
+  EasilyTerrified: { rules: [Easily Terrified], text: have a Resolve of 0, changes: [[system.combat.resolve.bonus, add, -1]] }
+
+  # ---- Determination dice the text prints beyond Toughness, as an option that ticks itself
+  ArdBioniksDice: { match: ^determination, only: [Beast Snagga Boy], name: "'Ard Bioniks", scripts: [{ add: { pool: 1 }, when: determination }] }
+  DeadArd: { match: ^determination, only: [Kaptin Badrukk], name: "Dead 'Ard", scripts: [{ add: { pool: 1 }, when: determination }] }
+  SuspiciouslyLuckyDice: { match: ^determination, only: [Makari], name: Suspiciously Lucky, scripts: [{ add: { pool: -2 }, when: determination }] }
+  IrrepressiblePowerDice: { match: ^determination, only: [Old Zogwort], name: Irrepressible Power, scripts: [{ add: { pool: -1 }, when: determination }] }
+  StormboyDice: { rules: [Determination], only: [Stormboy], text: "roll (\\d+)d6", name: "Determination [{1}d6]", scripts: [{ add: { pool: -1 }, when: determination }] }
+  Scarper:
+    rules: [Determination]
+    only: Kommando Grot
+    effects:
+      - name: Scarper [Stealth]
+        scripts:
+          - { trigger: prepareDerivedData, label: Determination, script: this.actor.system.combat.determination.total = this.actor.system.skills.stealth.total; }
+          - { trigger: dialog, label: Ignore Shock, script: $IgnoreShock, hide: $NotDetermination, activate: $IsDetermination }

@@ -201,10 +201,10 @@ system:
       total: 0
   combat:
     defense:
-      bonus: 2
+      bonus: 0
       total: 0
     defence:
-      bonus: 2
+      bonus: 0
       total: 0
     resilience:
       bonus: 0
@@ -493,7 +493,29 @@ items:
       requirements: ""
       description: <p>Darkstrider’s Defence is increased by +2, and he adds +1 to his Speed and may move at full speed while he has a Stealth Score (all included).</p>
       display: true
-    effects: []
+    effects:
+      - _id: A3EHdEe5OhmLXHFh
+        name: A Ghost Walks Among Us
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData: []
+          changes:
+            - key: system.combat.defence.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AGhostWalksAmongUsDarkstrider
+        _key: "!actors.items.effects!XxnFCLSHvmDxu3nK.gPro9zSxDuobREK4.A3EHdEe5OhmLXHFh"
     folder: null
     sort: 0
     ownership:

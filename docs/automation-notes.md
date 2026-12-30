@@ -5,7 +5,7 @@ the README explains the format. Last updated for W&G 8.3.0 and Foundry 14.
 
 ## State
 
-- All ten factions are scripted: 1,072 rules, 1,624 scripts, 3,530 effects, 130 Fear or Terror tests.
+- All ten factions are scripted: 1,120 rules, 1,661 scripts, 3,603 effects, 130 Fear or Terror tests.
 - 418 distinct rules stay as text. Most are movement, extra attacks or turns, summoning, Ruin refunds,
   lists of known powers, or options for the GM.
 - The first live test (30 December 2026) confirmed that On Fire and Marked apply. The faults it found are
@@ -13,10 +13,14 @@ the README explains the format. Last updated for W&G 8.3.0 and Foundry 14.
 
 ## Open questions
 
-- **Hidden stat bonuses.** The original sheets store 318 bonuses on 229 Threats in `system.combat.*.bonus`
-  (`npm run stats` lists them). All of them make the sheet match the book, and a rule on the sheet explains
-  64. They stay as they are until the maintainer decides. Four more made the sheet 1 too high and are
-  removed: Zealot Veteran Resolve and Conviction, Darkstrider and Longstrike Passive Awareness.
+- **Hidden stat bonuses.** Of the 322 that the original sheets stored in `system.combat.*.bonus`, 198 are left
+  (`npm run stats` lists them). They make the sheet match the book, but nothing printed explains them, so
+  they stay until the maintainer decides. 61 are +1 Resolve on HERETIC ASTARTES. The likely source is Honour
+  the Chapter in the Core Rulebook, which gives Astartes +1 Resolve, but no stat block mentions it.
+  The other 124 now come from the ability or armour that prints them, or were wrong and are removed.
+- **Invulnerable AR.** The book prints *N AR for these, but their armour is not ticked as invulnerable, so AP
+  reduces it: Eldrad Ulthran, Farseer, Iyanna Arienal, Spiritseer, Dark Apostle, Traitor Enforcer, Slann
+  Starmaster, MV-4 Shield Drone, MV84 Shielded Missile Drone.
 - **Pull request to flippelt.** After live testing, and only when the maintainer says so.
 
 ## Sources
@@ -42,8 +46,11 @@ the README explains the format. Last updated for W&G 8.3.0 and Foundry 14.
 - Dark Pacts: targeted allied HERETIC ASTARTES share the boon that the Champion chooses.
 - Ded Killy is read as 2 off the Multi-Attack penalty, plus 1 for each ranged weapon or Dread Klaw.
 - A Red Skull Kommando whose `[CLAN]` is not filled in counts as a Blood Axe.
-- Fated Survival uses Willpower for Determination, and Graceful Avoidance and Wraithbone Resilience add 3
-  dice. The PDF does not explain these. They only match its printed dice.
+- The PDF prints how many Determination dice a Threat rolls, but seldom why. The difference from Toughness is
+  an option named after the rule beside the dice (Extensive Bionics, Lightning Reflexes), or "Determination
+  [6d6]" where no rule is named. Fated Survival is read as using Willpower.
+- Mandrakes have Umbral Form (*3 AR) as armour, as printed. All but Kheradruakh still store +1 Resilience.
+- The Arbites Subductor's 6 AR is read as 4 for the carapace, as on other Arbites, and 2 for the shield.
 - Options are included but switched off: Daemon Prince marks, Mortarion's Contagions, Angron's Wrathful
   Presence, Strain Leader, Dishonoured, Star-Buckler, Kustom Force Field and similar.
 
@@ -73,6 +80,7 @@ Left as the system calculates them:
 
 Left as printed:
 
+- Towering Arrogance gives +2 Resolve, but Aurelia Malys' printed Resolve 7 only includes +1.
 - Skills below their attribute: Mad Dok Grotsnik Awareness 4 (Intellect 5), Makari Weapon Skill 5
   (Initiative 6).
 - Melee totals below the wielder's Strength: Mogul Kamir Combat Knife 5, The Chirurgeon 10, Kommando Rokkit

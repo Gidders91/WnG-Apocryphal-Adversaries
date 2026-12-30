@@ -201,13 +201,13 @@ system:
       total: 0
   combat:
     defense:
-      bonus: 2
+      bonus: 0
       total: 0
     defence:
-      bonus: 2
+      bonus: 0
       total: 0
     resilience:
-      bonus: 3
+      bonus: 0
       total: 0
     wounds:
       value: 0
@@ -321,6 +321,28 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!3Ei5QSRt8bNxe8ep.khRSIWlBedcSjxyo"
+  - name: Umbral Form
+    type: armour
+    _id: YYuml307lNZMOYgL
+    img: modules/wng-core/assets/icons/armour/armour.webp
+    system:
+      quantity: 1
+      rarity: common
+      description: <p>*3 AR — invulnerable; Resilience is not modified by AP.</p>
+      value: 0
+      keywords: ""
+      equipped: true
+      rating: 3
+      base: 0
+      traits: []
+      invulnerable: true
+    effects: []
+    folder: null
+    sort: 0
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!3Ei5QSRt8bNxe8ep.YYuml307lNZMOYgL"
   - name: Decapitator
     type: weapon
     _id: hYkK5eYpDFYpBGby
@@ -624,7 +646,29 @@ items:
       requirements: ""
       description: <p>Always counts as in full cover, adding +2 to Defence (included). In an area of shadow, Resilience increases by +Tier.</p>
       display: true
-    effects: []
+    effects:
+      - _id: xGYPukR1URLvQGyE
+        name: Umbral Entities
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData: []
+          changes:
+            - key: system.combat.defence.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: UmbralEntities
+        _key: "!actors.items.effects!3Ei5QSRt8bNxe8ep.K3vWw1Cgbta2rEFL.xGYPukR1URLvQGyE"
     folder: null
     sort: 0
     ownership:

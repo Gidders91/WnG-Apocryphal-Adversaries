@@ -214,7 +214,7 @@ system:
       bonus: 0
       max: 17
     determination:
-      bonus: -1
+      bonus: 0
       total: 0
     shock:
       value: 0
@@ -700,7 +700,29 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: zyx8BTW8FEuhVHZz
+        name: Determination [10d6]
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination
+              trigger: dialog
+              script: "[Script.NecronDice10000m]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: NecronDice1
+        _key: "!actors.items.effects!4ksnE7sEC8CFpw78.DcxgvNHhrNwoebDk.zyx8BTW8FEuhVHZz"
     folder: null
     sort: 0
     ownership:

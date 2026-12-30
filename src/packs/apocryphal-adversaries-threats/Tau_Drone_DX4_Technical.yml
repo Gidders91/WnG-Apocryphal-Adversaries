@@ -230,7 +230,7 @@ system:
     speed: 10
     fly: 10
     passiveAwareness:
-      bonus: 2
+      bonus: 0
       total: 0
     stealth: 0
   bio:
@@ -390,7 +390,29 @@ items:
       requirements: ""
       description: <p>The drone’s Passive Awareness is increased by +2 (included).</p>
       display: true
-    effects: []
+    effects:
+      - _id: 8yO0rUYEyK93R5UW
+        name: Surveillance Protocol
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData: []
+          changes:
+            - key: system.combat.passiveAwareness.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SurveillanceProtocol
+        _key: "!actors.items.effects!eoKjjrzIuoy9Vsfu.BeuilAYmsSkjDQxy.8yO0rUYEyK93R5UW"
     folder: null
     sort: 0
     ownership:

@@ -207,7 +207,7 @@ system:
       bonus: 0
       total: 0
     resilience:
-      bonus: 8
+      bonus: 0
       total: 0
     wounds:
       value: 0
@@ -659,10 +659,16 @@ items:
               trigger: takeDamage
               script: "[Script.ShadowFieldFails]"
               options: {}
+            - label: Shadow Field
+              trigger: dialog
+              script: "[Script.ShadowFielQdu03m]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
           changes:
-            - key: system.combat.determination.bonus
+            - key: system.combat.resilience.bonus
               type: add
-              value: 5
+              value: 8
               phase: initial
               priority: null
         disabled: false
@@ -684,7 +690,7 @@ items:
           changes:
             - key: system.combat.resilience.bonus
               type: add
-              value: -5
+              value: 3
               phase: initial
               priority: null
         disabled: true

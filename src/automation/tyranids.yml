@@ -293,7 +293,22 @@ rules:
         script: if (this.actor.effects.find(e => e.name == "Synapse Creature")) args.mortalDetermination = true;
 
   # ---- Second pass
-  WarpField: { rules: [Warp Field], types: [talent], scripts: [{ trigger: preTakeDamage, label: Ignore AP, script: args.resilience.invulnerable = true; }] }
+  WarpFieldNeurothrope:
+    rules: [Warp Field]
+    types: [talent]
+    only: Neurothrope
+    scripts:
+      - &warpField
+        - { trigger: preTakeDamage, label: Ignore AP, script: args.resilience.invulnerable = true; }
+        - { trigger: preTakeDamage, label: Determination against Mortal Wounds, script: $MortalDetermination }
+        - { trigger: dialog, label: Ignore Shock, script: $IgnoreShock, hide: $NotDetermination, activate: $IsDetermination }
+      - { add: { pool: 6 }, when: determination }
+  WarpFieldZoanthrope:
+    rules: [Warp Field]
+    types: [talent]
+    only: Zoanthrope
+    scripts: [*warpField, { add: { pool: 4 }, when: determination }]
+  ChameleonicSkin: { rules: [Chameleonic Skin], changes: [[system.combat.defence.bonus, add, 2]] }
   RapaciousHunger:
     rules: [Rapacious Hunger]
     name: "Devoured [1d3]"

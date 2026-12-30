@@ -299,6 +299,7 @@ rules:
   # ---- Legions
   BlackLegion:
     rules: [Black Legion]
+    changes: [[system.combat.resolve.bonus, add, 1]]
     scripts: [{ add: { pool: 2 }, when: attack, if: 'args.weapon.isRanged ? args.fields.range == "short" : args.fields.charging' }]
   EmperorsChildren:
     rules: ["Emperor's Children [Legion]"]
@@ -307,7 +308,9 @@ rules:
       - { trigger: preApplyDamage, label: Improve AP, script: 'if (args.test?.weapon && args.damageRoll?.result.dice.some(d => d.result == 6)) args.modifiers.ap.push({ label: this.effect.name, value: 1 });' }
   ThousandSons:
     rules: ["Thousand Sons [Legion]"]
-    scripts: [{ trigger: preTakeDamage, label: Determination against Mortal Wounds, script: $MortalDetermination }]
+    scripts:
+      - { trigger: preTakeDamage, label: Determination against Mortal Wounds, script: $MortalDetermination }
+      - { add: { pool: 2 }, when: determination }
   WorldEaters:
     rules: ["World Eaters [Legion]"]
     scripts: [{ add: { ed: 1 }, when: melee, if: charging }]
@@ -610,6 +613,7 @@ rules:
     scripts:
       - { trigger: dialog, label: Wounds Are Negated, script: $IgnoreShock, hide: $NotDetermination, activate: $IsDetermination }
       - { note: May re-roll 1s, when: determination }
+      - { add: { pool: 1 }, when: determination }
   ArcaneAutomata:
     rules: [Arcane Automata]
     scripts:
@@ -1272,3 +1276,12 @@ rules:
   Pounce:
     rules: [Pounce]
     scripts: [{ label: Pounce (Prone), gain: prone, when: melee, ask: true }]
+
+  # ---- Determination dice the text prints beyond Toughness, as an option that ticks itself
+  # All is Dust gives 1 die, and THOUSAND SONS another 2
+  ThousandSonsDice: { rules: [Determination], only: [Rubric Marine, Scarab Occult Terminator], name: Thousand Sons, scripts: [{ add: { pool: 2 }, when: determination }] }
+  AllIsDustDice: { rules: [Determination], only: [Scarab Occult Terminator], name: All is Dust, scripts: [{ add: { pool: 1 }, when: determination }] }
+  UndyingFormDice: { rules: [Determination], only: [Magnus the Red], name: Undying Form, scripts: [{ add: { pool: 2 }, when: determination }] }
+  Augmetics: { rules: [Determination], only: [Fellgor Gnarlscar], name: Augmetics, scripts: [{ add: { pool: 2 }, when: determination }] }
+  BodyOfUnholyArtifice: { rules: [Determination], only: [Vashtorr the Arkifane], name: Body of Unholy Artifice, scripts: [{ add: { pool: -2 }, when: determination }] }
+  DeathGuardDice: { rules: [Determination], only: [Blightlord Terminator, Deathshroud Terminator], text: "roll (\\d+)d6", name: "Determination [{1}d6]", scripts: [{ add: { pool: 2 }, when: determination }] }

@@ -214,14 +214,14 @@ system:
       bonus: 0
       max: 9
     determination:
-      bonus: 7
+      bonus: 0
       total: 0
     shock:
       value: 0
       bonus: 0
       max: 10
     resolve:
-      bonus: 1
+      bonus: 0
       total: 0
     conviction:
       bonus: 0
@@ -682,7 +682,35 @@ items:
       requirements: ""
       description: <p>Lady Malys and all KABAL OF THE POISONED TONGUE Threats within 6m add +1 die to Determination rolls and +2 to Resolve (included).</p>
       display: true
-    effects: []
+    effects:
+      - _id: La4vrtMtCUmBwp7f
+        name: Towering Arrogance
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Towering Arrogance
+              trigger: dialog
+              script: "[Script.ToweringArIiJ00m]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+          changes:
+            - key: system.combat.resolve.bonus
+              type: add
+              value: 1
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ToweringArrogance
+        _key: "!actors.items.effects!MdsFGPfz1EqoYD6R.S8vbLDYKaXVhRKvS.La4vrtMtCUmBwp7f"
     folder: null
     sort: 0
     ownership:
@@ -912,6 +940,28 @@ items:
         dn: null
         type: ""
     effects:
+      - _id: W05fuwGwkzqfOcVb
+        name: One Step Ahead
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: One Step Ahead
+              trigger: dialog
+              script: "[Script.OneStepAhead000m]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: OneStepAhead
+        _key: "!actors.items.effects!MdsFGPfz1EqoYD6R.pTNzy9PWHJwtZs8L.W05fuwGwkzqfOcVb"
       - _id: Zbm1bpbDTbFVaW7L
         name: Mortal Wounds
         img: modules/wng-core/assets/icons/abilities/ability.webp

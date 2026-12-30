@@ -201,10 +201,10 @@ system:
       total: 0
   combat:
     defense:
-      bonus: 1
+      bonus: 0
       total: 0
     defence:
-      bonus: 1
+      bonus: 0
       total: 0
     resilience:
       bonus: 0
@@ -214,7 +214,7 @@ system:
       bonus: 0
       max: 11
     determination:
-      bonus: 2
+      bonus: 0
       total: 0
     shock:
       value: 0
@@ -521,6 +521,12 @@ items:
               trigger: rollTest
               script: "[Script.Gloomshroud0000m]"
               options: {}
+          changes:
+            - key: system.combat.defence.bonus
+              type: add
+              value: 1
+              phase: initial
+              priority: null
         disabled: false
         transfer: true
         statuses: []
@@ -725,7 +731,29 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: bEBsjWV4HsJ0eqGY
+        name: Determination [7d6]
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination
+              trigger: dialog
+              script: "[Script.MiscellanyeS500m]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MiscellanyDice2
+        _key: "!actors.items.effects!Fx2lTJkPBATU6zkW.FRu0vcYbiX6yKfjW.bEBsjWV4HsJ0eqGY"
     folder: null
     sort: 0
     ownership:
