@@ -5,7 +5,7 @@ the README explains the format. Last updated for W&G 8.3.0 and Foundry 14.
 
 ## State
 
-- All ten factions are scripted: 1,194 rules, 1,769 scripts, 3,527 effects, 130 Fear or Terror tests.
+- All ten factions are scripted: 1,195 rules, 1,769 scripts, 3,529 effects, 130 Fear or Terror tests.
 - About 420 distinct rules stay as text. Most are movement, extra attacks or turns, summoning, Ruin refunds,
   lists of known powers, or options for the GM.
 - The first live test (30 December 2026) confirmed that On Fire and Marked apply. The faults it found are
@@ -13,22 +13,11 @@ the README explains the format. Last updated for W&G 8.3.0 and Foundry 14.
 
 ## Open questions
 
-- **Hidden stat bonuses.** Of the 322 that the original sheets stored in `system.combat.*.bonus`, 64 are left on 57
-  Threats (`npm run stats` lists them). They make the sheet match the book. The causes below are deduced from the
-  printed numbers, and the maintainer has not decided yet:
-  - 5 have a real source that the stat block does not name. Wrack and Acothyst +2 Resilience is Gnarlskin
-    (*Apocrypha* p.96 and 454). The three C'tan Shards +4, +4 and +5 is their Necrodermis body (Necrons p.33).
-  - 22 are copied from another stat block: Pask from the Tank Commander, Vashtorr from the Daemon Prince, Zodgrod
-    from the Runtherd, Sslyth from the Kabalite Armour wearers with Toughness 3, Aun'Va from Aun'Shi, the Crisis and
-    Broadside suits from the Stealthsuits, the Plasmancer and Psychomancer from the Chronomancer, the Wurrboy from the
-    Weirdboy, and the Clawlord from the Verminkin.
-  - 11 are a Resilience without the +1: Catachan Devil, Kell, Kamir, Primaris Psyker, Clawed Fiend, Daemon Prince,
-    Traitor Enforcer, Trazyn, Ghazghkull, Nazdreg and the Warboss in Mega-Armour.
-  - 16 fit another AR than the one printed: Autarch, Yriel, the six Mandrakes, Crimson Hunter, Harker, Navis
-    Sergeant-at-Arms, Pale Seer, Angron and both Eightbound.
-  - 10 are out by 1 without a clear cause: Aquilon Tempestor, Al'rahem, Obyron, Ripper, Grotesque, Haemonculus,
-    Gretchin, Kommando Grot, Ur-Ghul and Mortarion.
-  The others now come from the ability or armour that prints them, or were wrong and are removed.
+- **Printed Determination dice.** 20 Threats have a ticked option that adds or takes dice, so that they roll the number
+  the book prints: Pask, Kamir, Tank Crew, Exalted Flamer, Karanak, Vect, Clawed Fiend, Reaver, Blightlord and
+  Deathshroud Terminators, Vashtorr, Cyber-Mastiff, Eshin Deathmaster and Gloom-Runners, Gheistskull, Canoptek
+  Plasmacyte, Reanimator and Spyder, Technomancer, Stormboy. Nothing printed explains it, apart from the number. At
+  least Pask (3d6) and Vashtorr (9d6) have the dice of the stat block that their Resilience was copied from.
 - **Aspect Armour and Ghostplate without Power Field.** Crimson Hunter, Nuadhu, Shining Spears and their Exarch,
   Scourge and Solarite wear armour that has the trait in the *Apocrypha*, but their Determination does not
   mention Mortal Wounds. They do not have the trait. Nor does the MV84 Shielded Missile Drone.
@@ -141,14 +130,47 @@ and for 5 HERETIC ASTARTES without Space Marine Implants (Daemon Prince, Helbrut
 Passive Awareness was rounded down in print for Clawed Fiend (3, now 4), Mad Dok Grotsnik (2, now 3), Haruspex,
 Hive Guard, Ravener, Tyrannofex and Tyrant Guard (5, now 6).
 
+Defence, Resilience and the rest of the hidden bonuses, removed on the maintainer's word (30 December 2026). The
+causes are deduced from the printed numbers:
+
+| Threat | Value | Calculated | Printed | Likely cause |
+| --- | --- | --- | --- | --- |
+| Knight-Commander Pask | Defence, Resilience | 4, 8 | 3, 7 | Tank Commander's stat block |
+| Zodgrod Wortsnagga | Defence | 4 | 3 | Runtherd's stat block |
+| Vashtorr the Arkifane | Resilience | 19 | 14 | Daemon Prince's stat block |
+| Sslyth | Resilience | 11 | 8 | Kabalite Armour on Toughness 3 |
+| Aun'Va | Defence, Resilience | 3, 9 | 6, 6 | Aun'Shi's Defence. The Hover Throne's *5 AR is not in the total |
+| Crisis and Broadside suits | Defence | 3 | 5 | Stealth Field of the Stealthsuits |
+| Crisis, Broadside and Stealthsuits | Passive Awareness | 4 | 3 | Rounded wrong, then repeated |
+| Plasmancer, Psychomancer | Defence | 4 | 6 | Timesplinter Mantle of the Chronomancer |
+| Wurrboy | Resolve | 5 | 3 | Reluctant, of the Weirdboy |
+| Hrud Clawlord | Conviction, Resolve | 3, 2 | 1, 1 | Verminkin's stat block |
+| Catachan Devil, Traitor Enforcer, Primaris Psyker | Resilience | 9, 8, 8 | 8, 7, 7 | The +1 is missing |
+| Jarran Kell, Mogul Kamir, Clawed Fiend | Resilience | 10, 10, 12 | 9, 9, 11 | The +1 is missing |
+| Daemon Prince, Trazyn, Ghazghkull | Resilience | 15, 15, 20 | 14, 14, 19 | The +1 is missing |
+| Nazdreg, Warboss in Mega-Armour | Resilience | 18 | 17 | The +1 is missing |
+| Autarch | Defence, Resilience | 8, 12 | 9, 13 | Fits a Force Shield of 4 AR |
+| Prince Yriel | Defence | 8 | 9 | Fits a Force Shield of 4 AR |
+| Mandrake and the five specialists | Resilience | 7 | 8 | Fits 4 AR |
+| Harker, Crimson Hunter, Navis Sergeant-at-Arms | Resilience | 10, 8, 8 | 11, 9, 9 | Fits 1 AR more |
+| Angron, both Eightbound | Resilience | 21, 14 | 19, 12 | Fits 2 AR less |
+| Pale Seer | Resilience | 9 | 6 | His 3 AR is not in the total |
+| Aquilon Tempestor, Al'rahem | Defence | 4 | 3 | |
+| Vargard Obyron | Defence | 5 | 4 | |
+| Ripper | Defence | 5 | 4 | Small's +1. The Core Rulebook (p.191) names it as Tiny, +2 |
+| Grotesque, Haemonculus | Resilience | 8, 6 | 9, 7 | |
+| Gretchin, Kommando Grot | Resilience | 3 | 4 | |
+| Ur-Ghul, Mortarion | Conviction | 2, 9 | 1, 8 | |
+
 Left as printed:
 
+- Wrack and Acothyst print Resilience 8 without a reason. They have Gnarlskin, +2 Resilience (*Apocrypha* p.454, Wrack
+  wargear on p.96). The three C'tan Shards print 16, 16 and 17. They have a Necrodermis of 4, 4 and 5 AR, the body that
+  their text describes (Necrons p.33). The stat blocks name neither.
 - 56 HERETIC ASTARTES print Resolve equal to Willpower. The sheet shows 1 less, and Space Marine Implants add the die
   to Resolve tests. Rules that read Resolve as a number (a leader's Resolve, Neural Shredder, Abyssal Staff, The Dark
   Creed) use `$FullResolve`, which counts it. The source is Honour the Chapter, Core Rulebook p.29.
 - Towering Arrogance gives +2 Resolve, but Aurelia Malys' printed Resolve 7 only includes +1.
-- Aun'Va's Hover Throne prints *5 AR but Resilience 6, which is Toughness 3 + 1 + 2. The sheet has 2 AR.
-- The Autarch prints Resilience 13 and Defence 9, and Yriel Defence 9. Their armour and Force Shield make 1 less.
 - Traitor's Laurels raise "Personal Threat" by 1, which is not a statistic. It has no script.
 - Skills below their attribute: Mad Dok Grotsnik Awareness 4 (Intellect 5), Makari Weapon Skill 5
   (Initiative 6).

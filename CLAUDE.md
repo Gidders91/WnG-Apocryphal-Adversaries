@@ -23,7 +23,8 @@ After changing a rule or a source, in this order:
     npm test           # runs every script against a stand-in for Foundry, and checks the rulings
 
 - `npm run report` writes what every script did to `tests/report.txt`. Compare it before and after a change.
-- `npm run stats` lists hidden stat bonuses, and Determination that does not match the printed dice.
+- `npm run stats` lists hidden stat bonuses (there should be none), and Determination that does not match the
+  printed dice.
 - The tests do not replace Foundry. When play shows a fault, add a test for it first, then fix it.
 
 ## Where things are
@@ -39,7 +40,8 @@ After changing a rule or a source, in this order:
 
 - **Print wins.** Sheets show what the PDF prints. Report a number that does not add up, do not fix it quietly.
   The maintainer has ruled some to be slips: those show what the system calculates, and the notes list them.
-- **No hidden bonuses.** Never store one in `system.combat.*.bonus`. Build it into the ability that prints it:
+- **No hidden bonuses.** None are left, and a test fails if `system.combat.*.bonus` is used. Build a bonus into the
+  ability that prints it:
   - Defence, Resilience, Resolve, Conviction and Passive Awareness: `changes` on that ability, such as
     Guardian Field's +2 Resilience.
   - Determination: a dialog option that ticks itself, `{ add: { pool: 6 }, when: determination }`, on the
@@ -48,7 +50,9 @@ After changing a rule or a source, in this order:
     The Shield trait adds AR to Defence.
   - Astartes' +1 Resolve: Space Marine Implants, a dialog option that ticks itself on Resolve tests. The sheet
     shows Willpower − 1. A script that reads Resolve as a number uses `$FullResolve`.
-  - If nothing printed explains the difference, report it.
+  - A source that the *Apocrypha* gives but the stat block does not name is an item as well: Gnarlskin (Wracks),
+    Necrodermis (C'tan Shards).
+  - If nothing explains the difference, report it.
 - **One effect, several scripts.** Everything an ability does to the same recipient is one effect, named after
   the ability. The script labels say what each part does. Use a second effect only for another recipient (the
   owner and an aura), or for a choice (Dark Pacts, orders, Combat Drugs). `npm run automate` joins them.

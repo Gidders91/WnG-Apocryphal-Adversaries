@@ -58,6 +58,8 @@ test("a bonus comes from the ability that prints it", () => {
     ["Mandrake", "defence", 6, 8],
     ["Hrud Verminkin", "defence", 3, 4],
     ["Weirdboy", "resolve", 5, 3],
+    ["Wrack", "resilience", 6, 8],
+    ["Acothyst", "resilience", 6, 8],
     ["Astropath", "conviction", 6, 8],
     ["DX-4 Technical Drone", "passiveAwareness", 2, 4],
     ["Neurothrope", "determination", 6, 12],
@@ -70,9 +72,8 @@ test("a bonus comes from the ability that prints it", () => {
   }
 });
 
-test("no hidden bonus is added", () => {
-  const hidden = threats.flatMap((t) => (t.type === "threat" ? Object.keys(STATISTICS).filter((key) => t.system.combat[key]?.bonus) : []));
-  assert.ok(hidden.length <= 64, `${hidden.length} hidden bonuses. Lower the number here when some are removed`);
+test("there are no hidden bonuses", () => {
+  for (const { name, type, system } of threats) if (type === "threat") for (const key of Object.keys(STATISTICS)) assert.ok(!system.combat[key]?.bonus, `${name}: ${key}`);
 });
 
 test("AR printed with a * is ticked as invulnerable", () => {
@@ -102,8 +103,8 @@ test("each armour a stat block prints is an item of its own", () => {
   const pairs = threats.flatMap((t) => (t.items ?? []).filter((i) => i.type === "armour" && i.name.includes("&")).map(() => t.name));
   assert.deepEqual(pairs, ["Arbites Proctor"]); // prints one AR for "Arbites Carapace & Flak Greatcoat"
   for (const [name, armour, shield, defence, resilience] of [
-    ["Autarch", "Autarch Armour", "Force Shield", 9, 13],
-    ["Prince Yriel of Iyanden", "Autarch Armour", "Force Shield", 9, 13],
+    ["Autarch", "Autarch Armour", "Force Shield", 8, 12],
+    ["Prince Yriel of Iyanden", "Autarch Armour", "Force Shield", 8, 13],
     ["Anathema Psykana Knight-Centura", "Vratine Armour", "Voidsheen Cloak", 6, 11],
     ["Navis Endurant", "Navis Armoured Voidsuit", "Endurant Shield", 4, 11],
   ]) {
@@ -128,6 +129,21 @@ test("what an ability does to one recipient is one effect", () => {
       assert.equal(new Set(recipients).size, recipients.length, `${owner.name}: ${from.name}`);
     }
   }
+});
+
+test("armour and size alone explain the Threats whose bonus is gone", () => {
+  for (const [name, defence, resilience] of [
+    ["C’Tan Shard of the Nightbringer", 7, 16],
+    ["C’Tan Shard of the Void Dragon", 7, 17],
+    ["Aun’Va", 3, 9],
+    ["Vashtorr the Arkifane", 5, 19],
+    ["Sslyth", 4, 11],
+    ["Ripper", 5, 5],
+  ]) {
+    const shown = calculate(threat(name));
+    assert.deepEqual([shown.defence, shown.resilience], [defence, resilience], name);
+  }
+  assert.ok(item("Hover Throne", "Aun’Va").system.invulnerable);
 });
 
 test("a shield adds its AR to Defence as well", () => {
