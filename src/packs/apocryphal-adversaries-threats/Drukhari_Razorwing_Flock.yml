@@ -370,7 +370,29 @@ items:
       requirements: ""
       description: <p>Increase the base damage of this mob’s melee attacks by +1 and add +1ED for each creature in the mob, up to a maximum of +5 and +5ED.</p>
       display: true
-    effects: []
+    effects:
+      - _id: TrnyJFdBSpgqvPy9
+        name: "Mob: Flock of Blades"
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Flock of Blades
+              trigger: dialog
+              script: "[Script.FlockOfBlades00m]"
+              options:
+                hideScript: "[Script.FlockOfBlades00h]"
+                activateScript: "[Script.FlockOfBlades00a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: FlockOfBlades
+        _key: "!actors.items.effects!LaDIJhDuFqRqGgCE.xjAeziNq7phyhijH.TrnyJFdBSpgqvPy9"
     folder: null
     sort: 0
     ownership:
@@ -411,7 +433,34 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: GPiX6OczdGJLOQvA
+        name: "Determination: Scattered Flock"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            selfOnly: true
+          scriptData:
+            - label: Until Next Turn
+              trigger: startTurn
+              script: "[Script.ScatteredFRj500m]"
+              options: {}
+          changes:
+            - key: system.combat.defence.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ScatteredFlock
+        _key: "!actors.items.effects!LaDIJhDuFqRqGgCE.yP2HzceDPgkD6nie.GPiX6OczdGJLOQvA"
     folder: null
     sort: 0
     ownership:

@@ -154,7 +154,7 @@ function longForm(s, name, key) {
       trigger: "dialog", label: s.ruin ? `${label} (${s.ruin} Ruin)` : label, targeter: s.targeter,
       script: lines.join("\n"),
       hide: s.when ? `return !(${when(s.when)[0]});` : "",
-      activate: s.ask || s.ruin ? "" : `return ${s.if ? condition(s.if)[0] : "true"};`,
+      activate: s.ask || s.ruin ? "" : `return ${[s.when && s.if && when(s.when)[0], s.if && `(${condition(s.if)[0]})`].filter(Boolean).join(" && ") || "true"};`,
       submission: [s.gain && flag, s.ruin && (s.ruin === 1 && !s.gain ? "$SpendRuin" : named.SpendRuin.replaceAll("1", s.ruin))].filter(Boolean).join("\n"),
     };
     if (!s.gain) return dialog;

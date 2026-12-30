@@ -426,7 +426,27 @@ items:
       requirements: ""
       description: "<p>Blade Artist: when this Drukhari makes a melee attack, increase the weapon’s AP by 1 (e.g. −1 to −2) if they shift one or more Icons on the attack. Stacks with Rending. See page 6.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: ZluktYUYhR96ARhB
+        name: Blade Artist [1]
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Add AP
+              trigger: preApplyDamage
+              script: "[Script.RendMelee0000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: BladeArtist
+        _key: "!actors.items.effects!08QMCBNRoD05yRcP.wq5T6w2dJ2bPgZp5.ZluktYUYhR96ARhB"
     folder: null
     sort: 0
     ownership:
@@ -460,7 +480,73 @@ items:
       requirements: ""
       description: "<p><strong>Power Through Pain.</strong> <em>Harvesting Pain:</em> each time a DRUKHARI Threat or Mob kills an enemy, or causes one to become Wounded, Exhausted, Pinned, or to suffer the Fear or Terror condition, gain 1 Pain Token — a general pool usable by any DRUKHARI Threat or Mob in the scene (never gained from unliving enemies).</p><p><em>Spending Pain Tokens:</em> <strong>Tormentor’s Fury</strong> (on a charge, 1 token: +Tier Speed and +Tier dice to the attack); <strong>Tormentor’s Majesty</strong> (Intimidation Interaction Attack, 1 token: +Tier dice and inflict Fear); <strong>Tormentor’s Might</strong> (melee attack, 1 token: +Tier Strength, increasing melee damage); <strong>Tormentor’s Supremacy</strong> (Determination, 1 token: +Tier dice, and wounds negated are ignored rather than converted to Shock); <strong>Tormentor’s Vigour</strong> (start of turn, 1 token: recover 1d3+Tier Wounds and all Shock); <strong>Tormentor’s Will</strong> (Resolve or Conviction Test, 1 token: automatically succeed). See page 7.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: FG1LBKGMK42lSYIQ
+        name: Power Through Pain
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Harvesting Pain
+              trigger: applyDamage
+              script: "[Script.HarvestPain00000]"
+              options: {}
+            - label: Tormentor's Vigour
+              trigger: startTurn
+              script: "[Script.TormentorsVigour]"
+              options: {}
+            - label: Tormentor's Fury
+              trigger: dialog
+              script: "[Script.TierDice00000000]"
+              options:
+                hideScript: "[Script.PowerThrouDtr02h]"
+                submissionScript: "[Script.PayPainToken0000]"
+            - label: Tormentor's Majesty
+              trigger: dialog
+              script: "[Script.TierDice00000000]"
+              options:
+                hideScript: "[Script.PowerThrouDtr03h]"
+                submissionScript: "[Script.PayPainToken0000]"
+            - label: Tormentor's Might
+              trigger: dialog
+              script: "[Script.PowerThrouDtr04m]"
+              options:
+                hideScript: "[Script.PowerThrouDtr04h]"
+                submissionScript: "[Script.PayPainToken0000]"
+            - label: Tormentor's Supremacy
+              trigger: dialog
+              script: "[Script.PowerThrouDtr05m]"
+              options:
+                hideScript: "[Script.PowerThrouDtr05h]"
+                submissionScript: "[Script.PayPainToken0000]"
+            - label: Tormentor's Will
+              trigger: dialog
+              script: "[Script.PowerThrouDtr06m]"
+              options:
+                hideScript: "[Script.PowerThrouDtr06h]"
+                submissionScript: "[Script.PayPainToken0000]"
+            - label: Spend Pain Tokens
+              trigger: rollTest
+              script: "[Script.SpendPainTokens0]"
+              options: {}
+            - label: Pain Token Pool
+              trigger: manual
+              script: "[Script.PowerThrouDtr08m]"
+              options: {}
+            - label: Empty the Pool
+              trigger: endCombat
+              script: "[Script.PowerThrouDtr09m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PowerThroughPain
+        _key: "!actors.items.effects!08QMCBNRoD05yRcP.hC8evTTSKHP0Z4Fv.FG1LBKGMK42lSYIQ"
     folder: null
     sort: 0
     ownership:
@@ -576,7 +662,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: TrMYIYz7o8w5kqyh
+        name: Horrifying Scream
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+          scriptData:
+            - label: Staggered and 1d3 Shock
+              trigger: immediate
+              script: "[Script.HorrifyingaJc00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: HorrifyingScream
+        _key: "!actors.items.effects!08QMCBNRoD05yRcP.oDr3jsWHm3JGiYFD.TrMYIYz7o8w5kqyh"
     folder: null
     sort: 0
     ownership:
@@ -617,7 +723,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: qu0pirtAmIiUxAky
+        name: "Wrath: Vanish"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Vanish
+              trigger: rollTest
+              script: "[Script.Vanish000000000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Vanish
+        _key: "!actors.items.effects!08QMCBNRoD05yRcP.FFfmKUab3szfMmdb.qu0pirtAmIiUxAky"
     folder: null
     sort: 0
     ownership:

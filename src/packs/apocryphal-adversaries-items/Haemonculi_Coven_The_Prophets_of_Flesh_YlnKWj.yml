@@ -10,7 +10,31 @@ system:
   requirements: ""
   description: <p>Replace [COVEN] with PROPHETS OF FLESH. The character adds +Tier to their Determination, and each Exalted Icon rolled when rolling Determination restores a single lost Wound after the attack is resolved.</p>
   display: true
-effects: []
+effects:
+  - _id: 39sxjqZZMcBt6nmS
+    name: "Haemonculi Coven: The Prophets of Flesh"
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Determination
+          trigger: prepareBaseData
+          script: "[Script.ProphetsOfURX00m]"
+          options: {}
+        - label: Exalted Icons Restore Wounds
+          trigger: takeDamage
+          script: "[Script.ProphetsOfURX01m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: ProphetsOfFlesh
+    _key: "!items.effects!YlnKWjFndx1QTZz6.39sxjqZZMcBt6nmS"
 ownership:
   default: 0
 flags: {}

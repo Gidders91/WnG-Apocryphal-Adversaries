@@ -10,7 +10,27 @@ system:
   requirements: ""
   description: <p>Replace [CULT] with CURSED BLADE. When the character rolls Determination against damage inflicted in melee, each Exalted Icon rolled inflicts a single Mortal Wound upon the attacker.</p>
   display: true
-effects: []
+effects:
+  - _id: dzf39lUaGILbcl3l
+    name: "Wych Cult: The Cursed Blade"
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Mortal Wounds to the Attacker
+          trigger: takeDamage
+          script: "[Script.CursedBlade0000m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: CursedBlade
+    _key: "!items.effects!XnO1LSddiKRVDSDr.dzf39lUaGILbcl3l"
 ownership:
   default: 0
 flags: {}

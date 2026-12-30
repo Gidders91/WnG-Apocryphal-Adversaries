@@ -10,7 +10,163 @@ system:
   requirements: ""
   description: "<p>At the start of battle, inject combat drugs — choose one effect or roll two d6: (1) Adrenalight: after charging, may make a second attack by spending 1 Ruin; (2) Grave Lotus: +3 Strength; (3) Hypex: +2 Speed; (4) Painbringer: +2 Resilience; (5) Serpentin: +3 dice on all melee attacks; (6) Splintermind: +2 dice to ranged attacks and +2 Resolve.</p>"
   display: true
-effects: []
+effects:
+  - _id: 1mxPD9WoJWstmE1T
+    name: Combat Drugs
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Choose Combat Drugs
+          trigger: manual
+          script: "[Script.CombatDrugs0000m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: CombatDrugs
+    _key: "!items.effects!2YvvOYAgxsiUKg1v.1mxPD9WoJWstmE1T"
+  - _id: lb0kEZlGHheRawQ9
+    name: 1. Adrenalight
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: 1. Adrenalight
+          trigger: rollTest
+          script: "[Script.CombatDrugs0010m]"
+          options: {}
+    disabled: true
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: CombatDrugs
+    _key: "!items.effects!2YvvOYAgxsiUKg1v.lb0kEZlGHheRawQ9"
+  - _id: 8Q7K2QzD6Aon67U6
+    name: 2. Grave Lotus
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData: []
+      changes:
+        - key: system.attributes.strength.bonus
+          type: add
+          value: 3
+          phase: initial
+          priority: null
+    disabled: true
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: CombatDrugs
+    _key: "!items.effects!2YvvOYAgxsiUKg1v.8Q7K2QzD6Aon67U6"
+  - _id: su07BK4ZYJSPHK0j
+    name: 3. Hypex
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData: []
+      changes:
+        - key: system.combat.speed
+          type: add
+          value: 2
+          phase: initial
+          priority: null
+    disabled: true
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: CombatDrugs
+    _key: "!items.effects!2YvvOYAgxsiUKg1v.su07BK4ZYJSPHK0j"
+  - _id: VNFPQzVig4N1R4Z7
+    name: 4. Painbringer
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData: []
+      changes:
+        - key: system.combat.resilience.bonus
+          type: add
+          value: 2
+          phase: initial
+          priority: null
+    disabled: true
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: CombatDrugs
+    _key: "!items.effects!2YvvOYAgxsiUKg1v.VNFPQzVig4N1R4Z7"
+  - _id: QIDw0toXiduYzpgs
+    name: 5. Serpentin
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Serpentin
+          trigger: dialog
+          script: "[Script.CombatDrugs0050m]"
+          options:
+            hideScript: "[Script.CombatDrugs0050h]"
+            activateScript: "[Script.CombatDrugs0050a]"
+    disabled: true
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: CombatDrugs
+    _key: "!items.effects!2YvvOYAgxsiUKg1v.QIDw0toXiduYzpgs"
+  - _id: dTVBTD1tscrXAEW5
+    name: 6. Splintermind
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Splintermind
+          trigger: dialog
+          script: "[Script.CombatDrugs0060m]"
+          options:
+            hideScript: "[Script.CombatDrugs0060h]"
+            activateScript: "[Script.CombatDrugs0060a]"
+      changes:
+        - key: system.combat.resolve.bonus
+          type: add
+          value: 2
+          phase: initial
+          priority: null
+    disabled: true
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: CombatDrugs
+    _key: "!items.effects!2YvvOYAgxsiUKg1v.dTVBTD1tscrXAEW5"
 ownership:
   default: 0
 flags: {}

@@ -173,19 +173,7 @@ rules:
         avoid: { value: custom, opposed: true, prevention: true, reversed: false, type: resolve }
   ProphetOfGorkAndMork:
     rules: [Prophet of Gork and Mork]
-    effects:
-      - scripts:
-          - trigger: takeDamage
-            label: Maximum 7 Wounds a Round
-            script: |
-              if (!game.combat) return;
-              let round = game.combat.round;
-              let flags = this.actor.flags.world || {};
-              let taken = flags.woundRound == round ? (flags.woundsTaken || 0) : 0;
-
-              args.wounds = Math.min(args.wounds, Math.max(0, 7 - taken));
-              args.updateObj["flags.world.woundRound"] = round;
-              args.updateObj["flags.world.woundsTaken"] = taken + args.wounds;
+    effects: [{ name: "Prophet of Gork and Mork [7]", scripts: [{ trigger: takeDamage, label: Maximum Wounds a Round, script: $MaxWoundsPerRound }] }]
   BeastOfArmageddon:
     # The Ruin at the start of the turn comes from StartTurnRuin in shared.yml
     rules: [The Beast of Armageddon]

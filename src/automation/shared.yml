@@ -68,6 +68,27 @@ scripts:
   StealthPool: args.fields.pool = args.actor.system.skills.stealth.total;
   AfterFirstRound: return game.combat?.round >= 2;
 
+  # ---- Damage dice
+  ExtraED: |
+    // One more ED for each Exalted Icon. The extra dice do not add more
+    let dice = args.roll.damageData.dice;
+    let exalted = dice.filter(d => d.result == 6).length;
+    if (!exalted) return;
+    let roll = await new Roll(exalted + "dp").roll();
+    await roll.toMessage(this.script.getChatData({ flavor: this.effect.name }));
+    for (let die of roll.dice[0].results) dice.push({ ...die, index: dice.length });
+  MaxWoundsPerRound: |
+    // The limit is the number in this effect's name
+    if (!game.combat) return;
+    let limit = parseInt(this.effect.specifier);
+    let round = game.combat.round;
+    let flags = this.actor.flags.world || {};
+    let taken = flags.woundRound == round ? (flags.woundsTaken || 0) : 0;
+
+    args.wounds = Math.min(args.wounds, Math.max(0, limit - taken));
+    args.updateObj["flags.world.woundRound"] = round;
+    args.updateObj["flags.world.woundsTaken"] = taken + args.wounds;
+
   # ---- Cover
   IgnoreCover: 'args.fields.difficulty -= args.target.statuses.has("fullCover") ? 2 : 1;'
   InCover: 'return ["halfCover", "fullCover"].some(c => args.target?.statuses.has(c));'
@@ -147,8 +168,9 @@ rules:
   # ---- Determination abilities, matched on their printed wording
   DetMortalWounds:
     types: [ability]
+    # A Shadow Field stops doing this once it fails. See drukhari.yml
     text: (may|can) roll Determination against Mortal Wounds|Determination may be rolled against Mortal Wounds|vs Mortal Wounds|may cancel Mortal Wounds
-    skip: With a Slabshield
+    skip: With a Slabshield|Shadow Field
     match: ^determination
     effects:
       - name: Mortal Wounds
@@ -156,6 +178,7 @@ rules:
           - { trigger: preTakeDamage, label: Determination against Mortal Wounds, script: $MortalDetermination }
   DetIgnoreShock:
     types: [ability]
+    skip: Shadow Field
     text: (ignored|negated) (instead of|rather than)( being)? convert(ed)?|ignored, not converted to Shock|not suffer Shock (when rolling Determination|for wounds negated)|does not cost Shock|no Shock or Ruin cost
     match: ^determination
     effects:

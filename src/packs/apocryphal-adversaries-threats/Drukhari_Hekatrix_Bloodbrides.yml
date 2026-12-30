@@ -694,7 +694,27 @@ items:
       requirements: ""
       description: <p>When a Hekatrix Bloodbride makes a melee attack, increase the weapon’s AP by 3 (e.g. −1 to −4) if they shift one or more Icons on the attack. This replaces the normal Blade Artist ability.</p>
       display: true
-    effects: []
+    effects:
+      - _id: x5DbX20qofOc59pL
+        name: Deadly Grace [3]
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Add AP
+              trigger: preApplyDamage
+              script: "[Script.RendMelee0000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DeadlyGrace
+        _key: "!actors.items.effects!2C6eHUkhgW2hkckZ.3LOzqGS37i0bLqMP.x5DbX20qofOc59pL"
     folder: null
     sort: 0
     ownership:
@@ -711,7 +731,29 @@ items:
       requirements: ""
       description: "<p>Dual Wield: this Threat reduces the Multi-Attack penalty by 2 DN, as though it had the Dual Wield Talent.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: qFRMJX0IQZgRTtKz
+        name: Dual Wield
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Dual Wield
+              trigger: dialog
+              script: "[Script.DualWieldDokS00m]"
+              options:
+                hideScript: "[Script.DualWieldDokS00h]"
+                activateScript: "[Script.DualWieldDokS00a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DualWieldDrukhari
+        _key: "!actors.items.effects!2C6eHUkhgW2hkckZ.zcgqEfjNOnuFnLq0.qFRMJX0IQZgRTtKz"
     folder: null
     sort: 0
     ownership:
@@ -745,7 +787,73 @@ items:
       requirements: ""
       description: "<p><strong>Power Through Pain.</strong> <em>Harvesting Pain:</em> each time a DRUKHARI Threat or Mob kills an enemy, or causes one to become Wounded, Exhausted, Pinned, or to suffer the Fear or Terror condition, gain 1 Pain Token — a general pool usable by any DRUKHARI Threat or Mob in the scene (never gained from unliving enemies).</p><p><em>Spending Pain Tokens:</em> <strong>Tormentor’s Fury</strong> (on a charge, 1 token: +Tier Speed and +Tier dice to the attack); <strong>Tormentor’s Majesty</strong> (Intimidation Interaction Attack, 1 token: +Tier dice and inflict Fear); <strong>Tormentor’s Might</strong> (melee attack, 1 token: +Tier Strength, increasing melee damage); <strong>Tormentor’s Supremacy</strong> (Determination, 1 token: +Tier dice, and wounds negated are ignored rather than converted to Shock); <strong>Tormentor’s Vigour</strong> (start of turn, 1 token: recover 1d3+Tier Wounds and all Shock); <strong>Tormentor’s Will</strong> (Resolve or Conviction Test, 1 token: automatically succeed). See page 7.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: 9NFqhvkmii9bAzw7
+        name: Power Through Pain
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Harvesting Pain
+              trigger: applyDamage
+              script: "[Script.HarvestPain00000]"
+              options: {}
+            - label: Tormentor's Vigour
+              trigger: startTurn
+              script: "[Script.TormentorsVigour]"
+              options: {}
+            - label: Tormentor's Fury
+              trigger: dialog
+              script: "[Script.TierDice00000000]"
+              options:
+                hideScript: "[Script.PowerThrouDtr02h]"
+                submissionScript: "[Script.PayPainToken0000]"
+            - label: Tormentor's Majesty
+              trigger: dialog
+              script: "[Script.TierDice00000000]"
+              options:
+                hideScript: "[Script.PowerThrouDtr03h]"
+                submissionScript: "[Script.PayPainToken0000]"
+            - label: Tormentor's Might
+              trigger: dialog
+              script: "[Script.PowerThrouDtr04m]"
+              options:
+                hideScript: "[Script.PowerThrouDtr04h]"
+                submissionScript: "[Script.PayPainToken0000]"
+            - label: Tormentor's Supremacy
+              trigger: dialog
+              script: "[Script.PowerThrouDtr05m]"
+              options:
+                hideScript: "[Script.PowerThrouDtr05h]"
+                submissionScript: "[Script.PayPainToken0000]"
+            - label: Tormentor's Will
+              trigger: dialog
+              script: "[Script.PowerThrouDtr06m]"
+              options:
+                hideScript: "[Script.PowerThrouDtr06h]"
+                submissionScript: "[Script.PayPainToken0000]"
+            - label: Spend Pain Tokens
+              trigger: rollTest
+              script: "[Script.SpendPainTokens0]"
+              options: {}
+            - label: Pain Token Pool
+              trigger: manual
+              script: "[Script.PowerThrouDtr08m]"
+              options: {}
+            - label: Empty the Pool
+              trigger: endCombat
+              script: "[Script.PowerThrouDtr09m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PowerThroughPain
+        _key: "!actors.items.effects!2C6eHUkhgW2hkckZ.oSXJXAqYe1nkOxDc.9NFqhvkmii9bAzw7"
     folder: null
     sort: 0
     ownership:
@@ -762,7 +870,163 @@ items:
       requirements: ""
       description: "<p>Hekatarii Combat Drugs: at the start of battle, inject combat drugs — choose one effect or roll two d6: (1) Adrenalight: after charging, may make a second attack by spending 1 Ruin; (2) Grave Lotus: +3 Strength; (3) Hypex: +2 Speed; (4) Painbringer: +2 Resilience; (5) Serpentin: +3 dice on all melee attacks; (6) Splintermind: +2 dice to ranged attacks and +2 Resolve. See page 6.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: KKzEcSmUYerLkY6t
+        name: Combat Drugs
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Choose Combat Drugs
+              trigger: manual
+              script: "[Script.CombatDrugs0000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: CombatDrugs
+        _key: "!actors.items.effects!2C6eHUkhgW2hkckZ.gWhBDYLCQbDyc9Ex.KKzEcSmUYerLkY6t"
+      - _id: XsD5smYPemXrVvFk
+        name: 1. Adrenalight
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: 1. Adrenalight
+              trigger: rollTest
+              script: "[Script.CombatDrugs0010m]"
+              options: {}
+        disabled: true
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: CombatDrugs
+        _key: "!actors.items.effects!2C6eHUkhgW2hkckZ.gWhBDYLCQbDyc9Ex.XsD5smYPemXrVvFk"
+      - _id: uyBwB1vxo8wyrSI7
+        name: 2. Grave Lotus
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData: []
+          changes:
+            - key: system.attributes.strength.bonus
+              type: add
+              value: 3
+              phase: initial
+              priority: null
+        disabled: true
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: CombatDrugs
+        _key: "!actors.items.effects!2C6eHUkhgW2hkckZ.gWhBDYLCQbDyc9Ex.uyBwB1vxo8wyrSI7"
+      - _id: bl1PUNN4J9xXyXYt
+        name: 3. Hypex
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData: []
+          changes:
+            - key: system.combat.speed
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: true
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: CombatDrugs
+        _key: "!actors.items.effects!2C6eHUkhgW2hkckZ.gWhBDYLCQbDyc9Ex.bl1PUNN4J9xXyXYt"
+      - _id: AbzKmmvDo5VkTOCq
+        name: 4. Painbringer
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData: []
+          changes:
+            - key: system.combat.resilience.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: true
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: CombatDrugs
+        _key: "!actors.items.effects!2C6eHUkhgW2hkckZ.gWhBDYLCQbDyc9Ex.AbzKmmvDo5VkTOCq"
+      - _id: GJhbRGcffovE0WAP
+        name: 5. Serpentin
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Serpentin
+              trigger: dialog
+              script: "[Script.CombatDrugs0050m]"
+              options:
+                hideScript: "[Script.CombatDrugs0050h]"
+                activateScript: "[Script.CombatDrugs0050a]"
+        disabled: true
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: CombatDrugs
+        _key: "!actors.items.effects!2C6eHUkhgW2hkckZ.gWhBDYLCQbDyc9Ex.GJhbRGcffovE0WAP"
+      - _id: b02jmhNNaEdxyzF7
+        name: 6. Splintermind
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Splintermind
+              trigger: dialog
+              script: "[Script.CombatDrugs0060m]"
+              options:
+                hideScript: "[Script.CombatDrugs0060h]"
+                activateScript: "[Script.CombatDrugs0060a]"
+          changes:
+            - key: system.combat.resolve.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: true
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: CombatDrugs
+        _key: "!actors.items.effects!2C6eHUkhgW2hkckZ.gWhBDYLCQbDyc9Ex.b02jmhNNaEdxyzF7"
     folder: null
     sort: 0
     ownership:
@@ -779,7 +1043,27 @@ items:
       requirements: ""
       description: <p>Hekatrix Bloodbrides may re-roll all dice on Resolve tests.</p>
       display: true
-    effects: []
+    effects:
+      - _id: FxofyWIUYzbopa4j
+        name: Ascendant Disdain
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ascendant Disdain
+              trigger: rollTest
+              script: "[Script.AscendantDOek00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AscendantDisdain
+        _key: "!actors.items.effects!2C6eHUkhgW2hkckZ.f0qBKHEdWt2MoSyX.FxofyWIUYzbopa4j"
     folder: null
     sort: 0
     ownership:

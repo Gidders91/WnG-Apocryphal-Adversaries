@@ -11,7 +11,33 @@ system:
   value: 0
   keywords: ""
   effect: ""
-effects: []
+effects:
+  - _id: qAOiAJPe39TOBwmq
+    name: Soulhelm
+    img: modules/wng-core/assets/icons/gear/gear.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Determination against Mortal Wounds
+          trigger: preTakeDamage
+          script: "[Script.MortalDetermi2jU]"
+          options: {}
+      changes:
+        - key: system.combat.defence.bonus
+          type: add
+          value: 1
+          phase: initial
+          priority: null
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: Soulhelm
+    _key: "!items.effects!KDoDZQCFsLlT8FlO.qAOiAJPe39TOBwmq"
 ownership:
   default: 0
 flags: {}

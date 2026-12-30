@@ -634,7 +634,27 @@ items:
       requirements: ""
       description: "<p>Blade Artist: when this Drukhari makes a melee attack, increase the weapon’s AP by 1 (e.g. −1 to −2) if they shift one or more Icons on the attack. Stacks with Rending. See page 6.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: b7TCet3c7TvXIy8G
+        name: Blade Artist [1]
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Add AP
+              trigger: preApplyDamage
+              script: "[Script.RendMelee0000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: BladeArtist
+        _key: "!actors.items.effects!a695K8JYD3OyhHa2.3qcQcZk3Tl1JRYSr.b7TCet3c7TvXIy8G"
     folder: null
     sort: 0
     ownership:
@@ -668,7 +688,30 @@ items:
       requirements: ""
       description: <p>Allied threats with the [KABAL] or INCUBI keywords within 12m may re-roll rolls of 1 on all attacks.</p>
       display: true
-    effects: []
+    effects:
+      - _id: V62kUXZco4egna1v
+        name: Overlord
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "12"
+            filter: return !this.actor.hasKeyword(["INCUBI","[KABAL]","KABAL OF THE BLACK HEART","KABAL OF THE POISONED TONGUE"]) || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Overlord
+              trigger: rollTest
+              script: "[Script.Overlord0000000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Overlord
+        _key: "!actors.items.effects!a695K8JYD3OyhHa2.kHdmptTYtT8kJxgG.V62kUXZco4egna1v"
     folder: null
     sort: 0
     ownership:
@@ -685,7 +728,73 @@ items:
       requirements: ""
       description: "<p><strong>Power Through Pain.</strong> <em>Harvesting Pain:</em> each time a DRUKHARI Threat or Mob kills an enemy, or causes one to become Wounded, Exhausted, Pinned, or to suffer the Fear or Terror condition, gain 1 Pain Token — a general pool usable by any DRUKHARI Threat or Mob in the scene (never gained from unliving enemies).</p><p><em>Spending Pain Tokens:</em> <strong>Tormentor’s Fury</strong> (on a charge, 1 token: +Tier Speed and +Tier dice to the attack); <strong>Tormentor’s Majesty</strong> (Intimidation Interaction Attack, 1 token: +Tier dice and inflict Fear); <strong>Tormentor’s Might</strong> (melee attack, 1 token: +Tier Strength, increasing melee damage); <strong>Tormentor’s Supremacy</strong> (Determination, 1 token: +Tier dice, and wounds negated are ignored rather than converted to Shock); <strong>Tormentor’s Vigour</strong> (start of turn, 1 token: recover 1d3+Tier Wounds and all Shock); <strong>Tormentor’s Will</strong> (Resolve or Conviction Test, 1 token: automatically succeed). See page 7.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: PjxYSJrCX4z7gWeM
+        name: Power Through Pain
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Harvesting Pain
+              trigger: applyDamage
+              script: "[Script.HarvestPain00000]"
+              options: {}
+            - label: Tormentor's Vigour
+              trigger: startTurn
+              script: "[Script.TormentorsVigour]"
+              options: {}
+            - label: Tormentor's Fury
+              trigger: dialog
+              script: "[Script.TierDice00000000]"
+              options:
+                hideScript: "[Script.PowerThrouDtr02h]"
+                submissionScript: "[Script.PayPainToken0000]"
+            - label: Tormentor's Majesty
+              trigger: dialog
+              script: "[Script.TierDice00000000]"
+              options:
+                hideScript: "[Script.PowerThrouDtr03h]"
+                submissionScript: "[Script.PayPainToken0000]"
+            - label: Tormentor's Might
+              trigger: dialog
+              script: "[Script.PowerThrouDtr04m]"
+              options:
+                hideScript: "[Script.PowerThrouDtr04h]"
+                submissionScript: "[Script.PayPainToken0000]"
+            - label: Tormentor's Supremacy
+              trigger: dialog
+              script: "[Script.PowerThrouDtr05m]"
+              options:
+                hideScript: "[Script.PowerThrouDtr05h]"
+                submissionScript: "[Script.PayPainToken0000]"
+            - label: Tormentor's Will
+              trigger: dialog
+              script: "[Script.PowerThrouDtr06m]"
+              options:
+                hideScript: "[Script.PowerThrouDtr06h]"
+                submissionScript: "[Script.PayPainToken0000]"
+            - label: Spend Pain Tokens
+              trigger: rollTest
+              script: "[Script.SpendPainTokens0]"
+              options: {}
+            - label: Pain Token Pool
+              trigger: manual
+              script: "[Script.PowerThrouDtr08m]"
+              options: {}
+            - label: Empty the Pool
+              trigger: endCombat
+              script: "[Script.PowerThrouDtr09m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PowerThroughPain
+        _key: "!actors.items.effects!a695K8JYD3OyhHa2.tkT7r8qaKFR9YEZW.PjxYSJrCX4z7gWeM"
     folder: null
     sort: 0
     ownership:
@@ -702,7 +811,64 @@ items:
       requirements: ""
       description: "<p>The Archon has two Resilience/Determination values. While the Shadow Field holds, use Resilience 12 and roll 9d6 Determination (no Shock/Ruin cost, may cancel Mortal Wounds). The first time the Archon suffers any damage after rolling Determination, the Shadow Field fails: for the rest of the scene use Resilience 8 (Kabalite Armour 4 AR) and roll 3d6 Determination by spending 1 Ruin.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: RYjg2doqt16IM1Mg
+        name: Shadow Field
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDetermi2jU]"
+              options: {}
+            - label: Ignore Shock
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+            - label: Shadow Field Fails
+              trigger: takeDamage
+              script: "[Script.ShadowFieldFails]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ShadowFieldArchon
+        _key: "!actors.items.effects!a695K8JYD3OyhHa2.zqVCWAmb4yEcR7Mf.RYjg2doqt16IM1Mg"
+      - _id: VJ8bp2bmOVJun4fq
+        name: Shadow Field Failed
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData: []
+          changes:
+            - key: system.combat.determination.bonus
+              type: add
+              value: -6
+              phase: initial
+              priority: null
+            - key: system.combat.resilience.bonus
+              type: add
+              value: -4
+              phase: initial
+              priority: null
+        disabled: true
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ShadowFieldArchon
+        _key: "!actors.items.effects!a695K8JYD3OyhHa2.zqVCWAmb4yEcR7Mf.VJ8bp2bmOVJun4fq"
     folder: null
     sort: 0
     ownership:
@@ -784,7 +950,35 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: sVAOBLA2cuFO12GA
+        name: "Ruin: Soul Trap"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            selfOnly: true
+          scriptData: []
+          changes:
+            - key: system.attributes.strength.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+            - key: system.skills.weaponSkill.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SoulTrap
+        _key: "!actors.items.effects!a695K8JYD3OyhHa2.9vapLpbRPClowWs4.sVAOBLA2cuFO12GA"
     folder: null
     sort: 0
     ownership:
@@ -825,49 +1019,7 @@ items:
       test:
         dn: null
         type: ""
-    effects:
-      - _id: 3Uml9S379rrXGgru
-        name: Mortal Wounds
-        img: modules/wng-core/assets/icons/abilities/ability.webp
-        type: base
-        system:
-          transferData:
-            type: document
-            documentType: Actor
-          scriptData:
-            - label: Determination against Mortal Wounds
-              trigger: preTakeDamage
-              script: "[Script.MortalDetermi2jU]"
-              options: {}
-        disabled: false
-        transfer: true
-        statuses: []
-        flags:
-          wng-apocryphal-adversaries:
-            automation: DetMortalWounds
-        _key: "!actors.items.effects!a695K8JYD3OyhHa2.DgjK6hCjk28zp9Ls.3Uml9S379rrXGgru"
-      - _id: sOL7q7kBUPntKx2W
-        name: Ignore Shock
-        img: modules/wng-core/assets/icons/abilities/ability.webp
-        type: base
-        system:
-          transferData:
-            type: document
-            documentType: Actor
-          scriptData:
-            - label: Ignore Shock
-              trigger: dialog
-              script: "[Script.IgnoreShock00000]"
-              options:
-                hideScript: "[Script.NotDetermination]"
-                activateScript: "[Script.IsDetermination0]"
-        disabled: false
-        transfer: true
-        statuses: []
-        flags:
-          wng-apocryphal-adversaries:
-            automation: DetIgnoreShock
-        _key: "!actors.items.effects!a695K8JYD3OyhHa2.DgjK6hCjk28zp9Ls.sOL7q7kBUPntKx2W"
+    effects: []
     folder: null
     sort: 0
     ownership:

@@ -10,7 +10,54 @@ system:
   requirements: ""
   description: <p>Replace [COVEN] with DARK CREED. Enemies within 6m add +2 DN to all Resolve tests. The character also adds +Tier dice to all attacks against enemies with a lower Resolve than them.</p>
   display: true
-effects: []
+effects:
+  - _id: 2q8TGCi52r3acsN9
+    name: "Haemonculi Coven: The Dark Creed"
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Target Has Lower Resolve
+          trigger: dialog
+          script: "[Script.DarkCreed000000m]"
+          options:
+            hideScript: "[Script.DarkCreed000000h]"
+            activateScript: "[Script.DarkCreed000000a]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: DarkCreed
+    _key: "!items.effects!TZhnTJJbxQSNoDa9.2q8TGCi52r3acsN9"
+  - _id: usMAXDQ6RnJYkKTM
+    name: The Dark Creed (Aura)
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "6"
+        filter: return this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: The Dark Creed (Aura)
+          trigger: dialog
+          script: "[Script.DarkCreed000010m]"
+          options:
+            hideScript: "[Script.DarkCreed000010h]"
+            activateScript: "[Script.DarkCreed000010a]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: DarkCreed
+    _key: "!items.effects!TZhnTJJbxQSNoDa9.usMAXDQ6RnJYkKTM"
 ownership:
   default: 0
 flags: {}

@@ -10,7 +10,35 @@ system:
   requirements: ""
   description: <p>Replace [KABAL] with POISONED TONGUE. The character adds +Tier dice to Stealth tests and +Tier ED to damage rolls with Poisonous weapons.</p>
   display: true
-effects: []
+effects:
+  - _id: MtMDIunRP3gKQ8Uu
+    name: "Kabal: The Poisoned Tongue"
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: The Poisoned Tongue
+          trigger: dialog
+          script: "[Script.KabalPoisowh400m]"
+          options:
+            hideScript: "[Script.KabalPoisowh400h]"
+            activateScript: "[Script.KabalPoisowh400a]"
+        - label: Poisoned Weapon
+          trigger: dialog
+          script: "[Script.KabalPoisowh401m]"
+          options:
+            hideScript: "[Script.KabalPoisowh401h]"
+            activateScript: "[Script.KabalPoisowh401a]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: KabalPoisonedTongue
+    _key: "!items.effects!kSzKqYbDrIXAjLBe.MtMDIunRP3gKQ8Uu"
 ownership:
   default: 0
 flags: {}

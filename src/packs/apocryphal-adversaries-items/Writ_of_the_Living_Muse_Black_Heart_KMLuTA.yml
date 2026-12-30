@@ -11,7 +11,30 @@ system:
   value: 0
   keywords: ""
   effect: ""
-effects: []
+effects:
+  - _id: NwKJRLv0K6t3HG6s
+    name: Writ of the Living Muse [Black Heart]
+    img: modules/wng-core/assets/icons/gear/gear.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "12"
+        filter: return !this.actor.hasKeyword("KABAL OF THE BLACK HEART") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Writ of the Living Muse [Black Heart]
+          trigger: rollTest
+          script: "[Script.WritOfTheLRv400m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: WritOfTheLivingMuse
+    _key: "!items.effects!KMLuTAINzJ6MqS8P.NwKJRLv0K6t3HG6s"
 ownership:
   default: 0
 flags: {}
