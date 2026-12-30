@@ -45,7 +45,40 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: 1xwAhRukGeUERPhV
+    name: Swelled by the Warp
+    img: modules/wng-core/assets/icons/powers/power.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return !this.actor.hasKeyword("CHAOS") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Swelled by the Warp
+          trigger: dialog
+          script: "[Script.SwelledByTa2c00m]"
+          options:
+            hideScript: "[Script.SwelledByTa2c00h]"
+            activateScript: "[Script.SwelledByTa2c00a]"
+        - label: 1d3 Mortal Wounds When It Ends
+          trigger: deleteEffect
+          script: "[Script.SwelledByTa2c01m]"
+          options: {}
+      changes:
+        - key: system.attributes.strength.bonus
+          type: add
+          value: 2
+          phase: initial
+          priority: null
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: SwelledByTheWarp
+    _key: "!items.effects!iPEn0EN7zqCIJ55L.1xwAhRukGeUERPhV"
 ownership:
   default: 0
 flags: {}

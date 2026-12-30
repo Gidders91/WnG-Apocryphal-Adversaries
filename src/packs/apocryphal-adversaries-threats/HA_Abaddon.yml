@@ -563,7 +563,30 @@ items:
       requirements: ""
       description: <p>While allied CHAOS Threats are within 6m of Abaddon, they add +1 to Speed when Charging, and may re-roll any dice which roll 1 when making an attack.</p>
       display: true
-    effects: []
+    effects:
+      - _id: O3J8X8bICsnG05y3
+        name: The Despoiler
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "6"
+            filter: return !this.actor.hasKeyword("CHAOS") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: The Despoiler
+              trigger: rollTest
+              script: "[Script.TheDespoiler000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TheDespoiler
+        _key: "!actors.items.effects!EByqX75faKtrZHXJ.Fefq4RhVJuYAdH6t.O3J8X8bICsnG05y3"
     folder: null
     sort: 0
     ownership:
@@ -580,7 +603,29 @@ items:
       requirements: ""
       description: <p>When the Threat makes a ranged attack at close range, or a melee attack when Charging, it gains +2 bonus dice. It also has +1 Resolve (included).</p>
       display: true
-    effects: []
+    effects:
+      - _id: naevnKwJb6AalvTO
+        name: Black Legion
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Black Legion
+              trigger: dialog
+              script: "[Script.BlackLegion0000m]"
+              options:
+                hideScript: "[Script.BlackLegion0000h]"
+                activateScript: "[Script.BlackLegion0000a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: BlackLegion
+        _key: "!actors.items.effects!EByqX75faKtrZHXJ.Fe5f2syRpcCzjkPH.naevnKwJb6AalvTO"
     folder: null
     sort: 0
     ownership:
@@ -614,7 +659,27 @@ items:
       requirements: ""
       description: <p>Each time this Threat rolls an Exalted Icon on an attack against an enemy with the IMPERIUM keyword, it may immediately roll one additional die on that attack. These additional dice cannot themselves grant extra dice.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 3T7w0ohR17DBRKB0
+        name: Death to the False Emperor
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Death to the False Emperor
+              trigger: rollTest
+              script: "[Script.DeathToThel1b00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DeathToTheFalseEmperor
+        _key: "!actors.items.effects!EByqX75faKtrZHXJ.OFfeJBcrIZFYvTcM.3T7w0ohR17DBRKB0"
     folder: null
     sort: 0
     ownership:
@@ -631,7 +696,27 @@ items:
       requirements: ""
       description: <p>When making a ranged attack with a BOLT weapon with the Rapid Fire (X) trait, the Threat increases the trait’s rating by +Tier.</p>
       display: true
-    effects: []
+    effects:
+      - _id: uq0hmrCvhRNmuSIA
+        name: Malicious Volleys
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Rapid Fire +Tier
+              trigger: prepareOwnedItemBaseData
+              script: "[Script.MaliciousV37300m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MaliciousVolleys
+        _key: "!actors.items.effects!EByqX75faKtrZHXJ.NDPtYyG32qUcS1NE.uq0hmrCvhRNmuSIA"
     folder: null
     sort: 0
     ownership:
@@ -665,7 +750,29 @@ items:
       requirements: ""
       description: <p>Abaddon adds +2 to Speed when he Charges and reduces the DN increase for a melee Multi-Attack by an amount equal to the game’s Tier.</p>
       display: true
-    effects: []
+    effects:
+      - _id: aoYawphtz620jEtK
+        name: Paragon of Hatred
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Reduced Multi-Attack Penalty
+              trigger: dialog
+              script: "[Script.MultiAttackLeEvL]"
+              options:
+                hideScript: "[Script.LashingAppu5a00h]"
+                activateScript: "[Script.LashingAppu5a00a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: LashingAppendages
+        _key: "!actors.items.effects!EByqX75faKtrZHXJ.0xNGoMMGN5wOTHCo.aoYawphtz620jEtK"
     folder: null
     sort: 0
     ownership:
@@ -699,7 +806,27 @@ items:
       requirements: ""
       description: <p>Ignores the Heavy quality on any weapons he wields.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 09hlDK9sRB1vfVls
+        name: Tactical Dreadnought Armour
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ignore Heavy
+              trigger: prepareOwnedItemBaseData
+              script: "[Script.IgnoreHeavy00000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: IgnoresHeavy
+        _key: "!actors.items.effects!EByqX75faKtrZHXJ.dRDAng7RFhlqkQEE.09hlDK9sRB1vfVls"
     folder: null
     sort: 0
     ownership:
@@ -740,7 +867,30 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: wgJLSOB48n20uSik
+        name: "Battlecry: Eternal Vendetta"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "6"
+            filter: return !this.actor.hasKeyword("HERETIC ASTARTES") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Eternal Vendetta
+              trigger: rollTest
+              script: "[Script.EternalVenu9Z00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: EternalVendetta
+        _key: "!actors.items.effects!EByqX75faKtrZHXJ.avUFOVrbZqM6tAUf.wgJLSOB48n20uSik"
     folder: null
     sort: 0
     ownership:
@@ -781,7 +931,32 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 3ynYJeTSr3KyK0NW
+        name: Lord of the Traitor Legions
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("HERETIC ASTARTES") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Lord of the Traitor Legions
+              trigger: rollTest
+              script: "[Script.LordsCommand000m]"
+              options: {}
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: LordsCommand
+        _key: "!actors.items.effects!EByqX75faKtrZHXJ.P7cpty6kE27EB1Nm.3ynYJeTSr3KyK0NW"
     folder: null
     sort: 0
     ownership:
@@ -822,7 +997,38 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: G1OLHnUWLMotcc2g
+        name: "Ruin: Crimson Path"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: area
+            documentType: Actor
+            area:
+              radius: "6"
+              aura:
+                transferred: true
+            filter: return !this.actor.hasKeyword("HERETIC ASTARTES") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Crimson Path
+              trigger: dialog
+              script: "[Script.ChanceForGVs700m]"
+              options:
+                hideScript: "[Script.ChanceForGVs700h]"
+                activateScript: "[Script.ChanceForGVs700a]"
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ChanceForGlory
+        _key: "!actors.items.effects!EByqX75faKtrZHXJ.SlqRu6hOHi0YUefT.G1OLHnUWLMotcc2g"
     folder: null
     sort: 0
     ownership:
@@ -863,7 +1069,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: GPGVxsi5teSEtdRu
+        name: Add 2 Ruin
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Slain
+              trigger: manual
+              script: "[Script.ReturnsLater000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ReturnsLater
+        _key: "!actors.items.effects!EByqX75faKtrZHXJ.92h5jL4SrfSZFPEi.GPGVxsi5teSEtdRu"
     folder: null
     sort: 0
     ownership:

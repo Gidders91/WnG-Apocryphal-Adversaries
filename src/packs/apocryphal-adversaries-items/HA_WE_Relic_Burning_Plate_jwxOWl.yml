@@ -12,7 +12,33 @@ system:
   keywords: ""
   equipped: false
   traits: []
-effects: []
+effects:
+  - _id: 3ihHAuTj0U206Fgk
+    name: Burning Plate
+    img: modules/wng-core/assets/icons/gear/gear.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Maximum Wounds
+          trigger: prepareDerivedData
+          script: "[Script.BurningPlate000m]"
+          options: {}
+      changes:
+        - key: system.combat.resilience.bonus
+          type: add
+          value: 2
+          phase: initial
+          priority: null
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: BurningPlate
+    _key: "!items.effects!jwxOWlSnCsh8rmhf.3ihHAuTj0U206Fgk"
 ownership:
   default: 0
 flags: {}

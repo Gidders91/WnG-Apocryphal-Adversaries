@@ -429,7 +429,33 @@ items:
       requirements: ""
       description: <p>When one or more enemies are Wounded and at least one FELLGOR Threat is present, add +1 to Ruin at the start of the round. FELLGOR Threats add +2 to their Resolve when one or more enemies are Wounded.</p>
       display: true
-    effects: []
+    effects:
+      - _id: ISDFkFSMf0nGNZS7
+        name: Bloodsense
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: An Enemy Is Wounded
+              trigger: dialog
+              script: "[Script.Bloodsense00000m]"
+              options:
+                hideScript: "[Script.Bloodsense00000h]"
+                activateScript: "[Script.Bloodsense00000a]"
+            - label: An Enemy Is Wounded (Once a Round)
+              trigger: manual
+              script: "[Script.GainRuin00000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Bloodsense
+        _key: "!actors.items.effects!i3RIZh8YWNMY2oWw.77Tpaecdia01yFsu.ISDFkFSMf0nGNZS7"
     folder: null
     sort: 0
     ownership:
@@ -528,7 +554,30 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: fZ0V9CQW5y0HMiZI
+        name: Frenzied
+        img: systems/wrath-and-glory/assets/icons/conditions/frenzied.svg
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            selfOnly: true
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("frenzied");
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Berserker
+        _key: "!actors.items.effects!i3RIZh8YWNMY2oWw.JgTQpheovGFG77bn.fZ0V9CQW5y0HMiZI"
     folder: null
     sort: 0
     ownership:
@@ -569,7 +618,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: fsIt8TccGLnOuhLd
+        name: "Wrath: Savage Assault"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Savage Assault
+              trigger: rollTest
+              script: "[Script.SavageAssault00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SavageAssault
+        _key: "!actors.items.effects!i3RIZh8YWNMY2oWw.WuZAauq4wAMlGiNL.fsIt8TccGLnOuhLd"
     folder: null
     sort: 0
     ownership:

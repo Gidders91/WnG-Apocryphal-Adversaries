@@ -579,7 +579,32 @@ items:
       requirements: ""
       description: <p>While allied [LEGION] or HERETIC Threats are within 12m of the Dark Apostle, they may use the Dark Apostle’s Resolve instead of their own.</p>
       display: true
-    effects: []
+    effects:
+      - _id: ZdkxdZdBnvAu1URD
+        name: Demagogue
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "12"
+            filter: return !this.actor.hasKeyword(["HERETIC ASTARTES","HERETIC"]) || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Use the Leader's Resolve
+              trigger: dialog
+              script: "[Script.UseLeaderResolve]"
+              options:
+                hideScript: "[Script.HideLeaderResjFJ]"
+                activateScript: "[Script.LendsResolve000a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: LendsResolve
+        _key: "!actors.items.effects!qdoKIkzivjZ5bdbg.2Z0uNdfIQSTVKKlK.ZdkxdZdBnvAu1URD"
     folder: null
     sort: 0
     ownership:
@@ -613,7 +638,27 @@ items:
       requirements: ""
       description: <p>Each time this Threat rolls an Exalted Icon on an attack against an enemy with the IMPERIUM keyword, it may immediately roll one additional die on that attack. These additional dice cannot themselves grant extra dice.</p>
       display: true
-    effects: []
+    effects:
+      - _id: hY6PYyfM1o9m6xU5
+        name: Death to the False Emperor
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Death to the False Emperor
+              trigger: rollTest
+              script: "[Script.DeathToThel1b00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DeathToTheFalseEmperor
+        _key: "!actors.items.effects!qdoKIkzivjZ5bdbg.wUv4IKRPXZXSlvgM.hY6PYyfM1o9m6xU5"
     folder: null
     sort: 0
     ownership:
@@ -630,7 +675,27 @@ items:
       requirements: ""
       description: <p>When making a ranged attack with a BOLT weapon with the Rapid Fire (X) trait, the Threat increases the trait’s rating by +Tier.</p>
       display: true
-    effects: []
+    effects:
+      - _id: mQRlIhcDafFzvquc
+        name: Malicious Volleys
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Rapid Fire +Tier
+              trigger: prepareOwnedItemBaseData
+              script: "[Script.MaliciousV37300m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MaliciousVolleys
+        _key: "!actors.items.effects!qdoKIkzivjZ5bdbg.mqgXmtdsjkh8P8wF.mQRlIhcDafFzvquc"
     folder: null
     sort: 0
     ownership:
@@ -727,9 +792,31 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
-    effects: []
+        dn: 3
+        type: skill
+        self: true
+        specification: persuasion
+    effects:
+      - _id: U5pab6bLk7Pqw0XZ
+        name: Prayers to the Dark Gods
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Item
+          scriptData:
+            - label: Suffer Shock
+              trigger: rollTest
+              script: "[Script.PrayerCost000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PrayerTest
+        _key: "!actors.items.effects!qdoKIkzivjZ5bdbg.kTwSVzpHxu0GxsWD.U5pab6bLk7Pqw0XZ"
     folder: null
     sort: 0
     ownership:

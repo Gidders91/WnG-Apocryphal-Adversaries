@@ -40,7 +40,61 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: R8ADyfxu23PHSLh9
+    name: Mutated Invigoration (Strength)
+    img: modules/wng-core/assets/icons/powers/power.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return !this.actor.hasKeyword(["DAEMONKIN","DAEMON ENGINE"]) || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Ends on the Source's Next Turn
+          trigger: updateCombat
+          script: "[Script.UntilSourceTurn0]"
+          options: {}
+      changes:
+        - key: system.attributes.strength.bonus
+          type: add
+          value: 1
+          phase: initial
+          priority: null
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: MutatedInvigoration
+    _key: "!items.effects!qwTl2CdEvHQKPgoI.R8ADyfxu23PHSLh9"
+  - _id: MYyBbsAAqUSY8veN
+    name: Mutated Invigoration (Toughness)
+    img: modules/wng-core/assets/icons/powers/power.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return !this.actor.hasKeyword(["DAEMONKIN","DAEMON ENGINE"]) || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Ends on the Source's Next Turn
+          trigger: updateCombat
+          script: "[Script.UntilSourceTurn0]"
+          options: {}
+      changes:
+        - key: system.attributes.toughness.bonus
+          type: add
+          value: 1
+          phase: initial
+          priority: null
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: MutatedInvigoration
+    _key: "!items.effects!qwTl2CdEvHQKPgoI.MYyBbsAAqUSY8veN"
 ownership:
   default: 0
 flags: {}

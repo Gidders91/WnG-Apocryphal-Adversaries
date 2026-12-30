@@ -10,7 +10,28 @@ system:
   requirements: ""
   description: "<p>TZEENTCH PRIESTS know this Prayer in addition to any others. If successful, you instantly recover Tier Wounds. This Prayer has no ongoing duration.</p><p><em>A PRIEST invokes a Prayer as a Simple Action: a DN 3 Persuasion test that inflicts 1d3 Shock (no Shock if the Wrath die is a 6; 1 Mortal Wound to the Priest if the Wrath die is a 1). Each Prayer lasts one round; each Exalted Icon shifted extends the duration by one round, up to the game’s Tier.</em></p>"
   display: true
-effects: []
+effects:
+  - _id: VppE6VS8Ae2BzDbO
+    name: Heal [Tier]
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        selfOnly: true
+      scriptData:
+        - label: Heal
+          trigger: immediate
+          script: "[Script.HealFromName0000]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: MutatingInvocation
+    _key: "!items.effects!UI3HqUmt6i3MxYu5.VppE6VS8Ae2BzDbO"
 ownership:
   default: 0
 flags: {}

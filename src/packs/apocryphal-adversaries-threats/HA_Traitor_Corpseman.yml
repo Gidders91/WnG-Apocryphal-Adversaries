@@ -537,7 +537,51 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: gXLCgk5Z01xXO9pm
+        name: Frenzied
+        img: systems/wrath-and-glory/assets/icons/conditions/frenzied.svg
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("frenzied");
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: RegularDosage
+        _key: "!actors.items.effects!CqHWqeg9BfJrzvcP.rMJbgnsBfXlpOsny.gXLCgk5Z01xXO9pm"
+      - _id: d02ttYqve4pQB1rY
+        name: Regular Dosage (Determination)
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+          scriptData:
+            - label: Regular Dosage (Determination)
+              trigger: dialog
+              script: "[Script.RegularDosage10m]"
+              options:
+                hideScript: "[Script.RegularDosage10h]"
+                activateScript: "[Script.RegularDosage10a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: RegularDosage
+        _key: "!actors.items.effects!CqHWqeg9BfJrzvcP.rMJbgnsBfXlpOsny.d02ttYqve4pQB1rY"
     folder: null
     sort: 0
     ownership:
@@ -576,9 +620,31 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
-    effects: []
+        dn: 3
+        type: skill
+        self: true
+        specification: medicae
+    effects:
+      - _id: ERrNevTwEFNzfMhm
+        name: Heal [1d3]
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+          scriptData:
+            - label: Heal
+              trigger: immediate
+              script: "[Script.HealFromName0000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TraitorMedicae
+        _key: "!actors.items.effects!CqHWqeg9BfJrzvcP.mBBnAwqDmmkkRGY7.ERrNevTwEFNzfMhm"
     folder: null
     sort: 0
     ownership:

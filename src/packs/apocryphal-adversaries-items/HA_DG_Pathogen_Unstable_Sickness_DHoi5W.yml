@@ -10,7 +10,27 @@ system:
   requirements: ""
   description: "<p>Each time an enemy is killed while suffering Poisoned X from this weapon, they explode, inflicting Tier Mortal Wounds to all other creatures within 3m (NURGLE creatures unaffected).</p><p><em>A Deadly Pathogen upgrades a single Plague Weapon (not a Relic of Decay or grenade): increase its damage by +1ED and apply this effect.</em></p>"
   display: true
-effects: []
+effects:
+  - _id: x8slZ2FhM345l4km
+    name: Unstable Sickness [weapon name]
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Deadly Pathogen
+          trigger: prepareOwnedItemBaseData
+          script: "[Script.PlagueWeapon0000]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: UnstableSickness
+    _key: "!items.effects!DHoi5Wsn78uRltht.x8slZ2FhM345l4km"
 ownership:
   default: 0
 flags: {}

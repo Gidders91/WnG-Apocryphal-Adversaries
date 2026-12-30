@@ -578,7 +578,30 @@ items:
       requirements: ""
       description: <p>Enemy PSYKERS within 12m suffer Complications on Psychic Mastery tests for each Wrath Die that rolls 1, 2, or 3.</p>
       display: true
-    effects: []
+    effects:
+      - _id: pMMHKJ1Ig9VF8es4
+        name: Rites of Possession
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "12"
+            filter: return !this.actor.hasKeyword("PSYKER") || this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Rites of Possession
+              trigger: rollTest
+              script: "[Script.RitesOfPos3Su00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: RitesOfPossession
+        _key: "!actors.items.effects!FPdr2AhDeqqtPouE.3Kk8GNr4ZCkyr9Cv.pMMHKJ1Ig9VF8es4"
     folder: null
     sort: 0
     ownership:
@@ -612,7 +635,27 @@ items:
       requirements: ""
       description: <p>Each time this Threat rolls an Exalted Icon on an attack against an enemy with the IMPERIUM keyword, it may immediately roll one additional die on that attack. These additional dice cannot themselves grant extra dice.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 6cIxTW1RFvNAX3tT
+        name: Death to the False Emperor
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Death to the False Emperor
+              trigger: rollTest
+              script: "[Script.DeathToThel1b00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DeathToTheFalseEmperor
+        _key: "!actors.items.effects!FPdr2AhDeqqtPouE.RfjSJQazL5obKpt6.6cIxTW1RFvNAX3tT"
     folder: null
     sort: 0
     ownership:
@@ -629,7 +672,27 @@ items:
       requirements: ""
       description: <p>When making a ranged attack with a BOLT weapon with the Rapid Fire (X) trait, the Threat increases the trait’s rating by +Tier.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 621RZIUwj53yqwAv
+        name: Malicious Volleys
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Rapid Fire +Tier
+              trigger: prepareOwnedItemBaseData
+              script: "[Script.MaliciousV37300m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MaliciousVolleys
+        _key: "!actors.items.effects!FPdr2AhDeqqtPouE.AliQmMzFf8spv28T.621RZIUwj53yqwAv"
     folder: null
     sort: 0
     ownership:
@@ -728,7 +791,29 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: utsnhycbFler4jSN
+        name: "Ruin: Sacrificial Dagger"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Sacrificial Dagger (an Ally Suffers Tier Mortal Wounds) (1 Ruin)
+              trigger: dialog
+              script: "[Script.SacrificiacDw00m]"
+              options:
+                hideScript: "[Script.SacrificiacDw00h]"
+                submissionScript: "[Script.SpendRuin0000000]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SacrificialDagger
+        _key: "!actors.items.effects!FPdr2AhDeqqtPouE.eMxPBpct4NriKKKj.utsnhycbFler4jSN"
     folder: null
     sort: 0
     ownership:

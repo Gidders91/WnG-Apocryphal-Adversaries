@@ -10,7 +10,30 @@ system:
   requirements: ""
   description: <p>If an enemy is within Contagion Range at the start of their turn, they must pass a Toughness test (DN 2 +Tier) or be Staggered.</p>
   display: true
-effects: []
+effects:
+  - _id: GRhc0wpjB1ZXTWJ2
+    name: The Droning
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "24"
+        filter: return this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Toughness or Staggered
+          trigger: startTurn
+          script: "[Script.TheDroning00000m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: TheDroning
+    _key: "!items.effects!okSLLKfQ5LTUBtUY.GRhc0wpjB1ZXTWJ2"
 ownership:
   default: 0
 flags: {}

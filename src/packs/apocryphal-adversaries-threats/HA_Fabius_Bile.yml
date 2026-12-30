@@ -488,7 +488,32 @@ items:
       traits:
         - name: reaping
       upgrades: []
-    effects: []
+      test:
+        self: true
+        dn: 3
+        type: skill
+        specification: medicae
+    effects:
+      - _id: y0JcDu6rW0eOHKm2
+        name: The Chirurgeon
+        img: modules/wng-core/assets/icons/weapons/melee-weapon.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+          scriptData:
+            - label: Heal 1d3 + Tier and Recover Shock
+              trigger: immediate
+              script: "[Script.TheChirurgeon00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TheChirurgeon
+        _key: "!actors.items.effects!vyhaBmTPwulayms3.WO9L9gcmDwc0OQNV.y0JcDu6rW0eOHKm2"
     folder: null
     sort: 0
     ownership:
@@ -599,7 +624,27 @@ items:
       requirements: ""
       description: <p>At the start of each turn, Fabius Bile regains Wounds equal to the game’s Tier.</p>
       display: true
-    effects: []
+    effects:
+      - _id: pkNxIWb7UMFZJNJE
+        name: Chirurgeon [Tier]
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Regain Wounds
+              trigger: startTurn
+              script: "[Script.HealAtTurnStart0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Chirurgeon
+        _key: "!actors.items.effects!vyhaBmTPwulayms3.2r2Xj9iqMYEAkQ1x.pkNxIWb7UMFZJNJE"
     folder: null
     sort: 0
     ownership:
@@ -633,7 +678,27 @@ items:
       requirements: ""
       description: <p>Each time this Threat rolls an Exalted Icon on an attack against an enemy with the IMPERIUM keyword, it may immediately roll one additional die on that attack. These additional dice cannot themselves grant extra dice.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 2vq7JTOVffexIhxt
+        name: Death to the False Emperor
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Death to the False Emperor
+              trigger: rollTest
+              script: "[Script.DeathToThel1b00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DeathToTheFalseEmperor
+        _key: "!actors.items.effects!vyhaBmTPwulayms3.ytt6Et5f8X0Nyi4z.2vq7JTOVffexIhxt"
     folder: null
     sort: 0
     ownership:
@@ -667,7 +732,27 @@ items:
       requirements: ""
       description: <p>When Fabius Bile makes a melee attack, the attack scores a Critical Hit if the Wrath die rolls a 4, 5, or 6.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 8L79QyA2fYoSL0SI
+        name: Surgical Precision
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Surgical Precision
+              trigger: rollTest
+              script: "[Script.SurgicalPrqvg00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SurgicalPrecision
+        _key: "!actors.items.effects!vyhaBmTPwulayms3.ucyNOIqDAJLd1LXR.8L79QyA2fYoSL0SI"
     folder: null
     sort: 0
     ownership:
@@ -708,7 +793,76 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: oNVA8L4ZpWsx3QkL
+        name: "Enhanced (1): Strength"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("HERETIC ASTARTES") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData: []
+          changes:
+            - key: system.attributes.strength.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: EnhanceWarriors
+        _key: "!actors.items.effects!vyhaBmTPwulayms3.jP5BYxY3GnFDyGmU.oNVA8L4ZpWsx3QkL"
+      - _id: 7dg1pxzJ8obn9dbR
+        name: "Enhanced (2): Toughness"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("HERETIC ASTARTES") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData: []
+          changes:
+            - key: system.attributes.toughness.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: EnhanceWarriors
+        _key: "!actors.items.effects!vyhaBmTPwulayms3.jP5BYxY3GnFDyGmU.7dg1pxzJ8obn9dbR"
+      - _id: 6MVoBgFDRy6pHFkV
+        name: "Enhanced (3): Weapon Skill"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("HERETIC ASTARTES") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData: []
+          changes:
+            - key: system.skills.weaponSkill.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: EnhanceWarriors
+        _key: "!actors.items.effects!vyhaBmTPwulayms3.jP5BYxY3GnFDyGmU.6MVoBgFDRy6pHFkV"
     folder: null
     sort: 0
     ownership:
@@ -747,9 +901,31 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
-    effects: []
+        dn: 3
+        type: skill
+        self: true
+        specification: medicae
+    effects:
+      - _id: TrWrBfTlBp1J3e0l
+        name: "Ruin: The Chirurgeon"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+          scriptData:
+            - label: Heal 1d3 + Tier and Recover Shock
+              trigger: immediate
+              script: "[Script.TheChirurgeon00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TheChirurgeon
+        _key: "!actors.items.effects!vyhaBmTPwulayms3.wlHl7BYOHBw92ePb.TrWrBfTlBp1J3e0l"
     folder: null
     sort: 0
     ownership:
@@ -790,7 +966,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: b7sfBXoz3R9maJZL
+        name: Add 2 Ruin
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Slain
+              trigger: manual
+              script: "[Script.ReturnsLater000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ReturnsLater
+        _key: "!actors.items.effects!vyhaBmTPwulayms3.yOIADnFggfOjLXgv.b7sfBXoz3R9maJZL"
     folder: null
     sort: 0
     ownership:

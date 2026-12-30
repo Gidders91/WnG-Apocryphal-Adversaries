@@ -533,7 +533,36 @@ items:
       requirements: ""
       description: <p>HERETICS within 18m of the Iconarch add +2 to their Resolve and may re-roll any 1s rolled when they make attacks.</p>
       display: true
-    effects: []
+    effects:
+      - _id: TXRODDWOqiFrvFyx
+        name: Chaos Icon
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "18"
+            filter: return !this.actor.hasKeyword("HERETIC") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Chaos Icon
+              trigger: rollTest
+              script: "[Script.Iconarch0000000m]"
+              options: {}
+          changes:
+            - key: system.combat.resolve.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Iconarch
+        _key: "!actors.items.effects!57bXiuQVIq1Sh5P7.JKIIm8HRCuKy7rqL.TXRODDWOqiFrvFyx"
     folder: null
     sort: 0
     ownership:
@@ -574,7 +603,38 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: nXpCUfvH2Ob6v71S
+        name: Ruinous Deterioration
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: area
+            documentType: Actor
+            area:
+              radius: "6"
+              aura:
+                transferred: true
+            filter: return !this.actor.hasKeyword("HERETIC") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Ruinous Deterioration
+              trigger: dialog
+              script: "[Script.RuinousDetthy00m]"
+              options:
+                hideScript: "[Script.RuinousDetthy00h]"
+                activateScript: "[Script.RuinousDetthy00a]"
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: RuinousDeterioration
+        _key: "!actors.items.effects!57bXiuQVIq1Sh5P7.DkGmksr3VFZNk7jb.nXpCUfvH2Ob6v71S"
     folder: null
     sort: 0
     ownership:
@@ -615,7 +675,36 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: ozw3N3Yjqxgj3UIa
+        name: Ruinous Invigoration
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: area
+            documentType: Actor
+            area:
+              radius: "6"
+              aura:
+                transferred: true
+            filter: return !this.actor.hasKeyword("HERETIC") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Resilience
+              trigger: prepareBaseData
+              script: "[Script.RuinousInvULi00m]"
+              options: {}
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: RuinousInvigoration
+        _key: "!actors.items.effects!57bXiuQVIq1Sh5P7.dFfnhrVj7D8d1gdG.ozw3N3Yjqxgj3UIa"
     folder: null
     sort: 0
     ownership:

@@ -12,7 +12,57 @@ system:
   keywords: ""
   equipped: false
   traits: []
-effects: []
+effects:
+  - _id: O2NU7W7hYzqIfRj6
+    name: Raiment Revulsive
+    img: modules/wng-core/assets/icons/gear/gear.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "6"
+          aura:
+            transferred: true
+        filter: return !this.actor.hasKeyword(["EMPEROR'S CHILDREN","CULTIST"]) || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Raiment Revulsive
+          trigger: dialog
+          script: "[Script.RaimentRevioV00m]"
+          options:
+            hideScript: "[Script.RaimentRevioV00h]"
+            activateScript: "[Script.RaimentRevioV00a]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: RaimentRevulsive
+    _key: "!items.effects!A41kQi0uMkOdNBF3.O2NU7W7hYzqIfRj6"
+  - _id: XB5iAMRyEsY2a4Qq
+    name: Raiment Revulsive (Hindered)
+    img: modules/wng-core/assets/icons/gear/gear.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "6"
+        filter: return this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Hindered (2)
+          trigger: startTurn
+          script: "[Script.RaimentRevioV10m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: RaimentRevulsive
+    _key: "!items.effects!A41kQi0uMkOdNBF3.XB5iAMRyEsY2a4Qq"
 ownership:
   default: 0
 flags: {}

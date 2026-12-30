@@ -12,7 +12,30 @@ system:
   keywords: ""
   equipped: false
   traits: []
-effects: []
+effects:
+  - _id: NZnoDiOzw7IsBTnb
+    name: Paradoxical Chatterfowl
+    img: modules/wng-core/assets/icons/gear/gear.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "3"
+        filter: return this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Conviction or Hindered
+          trigger: startTurn
+          script: "[Script.ParadoxicaLI700m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: ParadoxicalChatterfowl
+    _key: "!items.effects!vERTdVzgDmeewSJb.NZnoDiOzw7IsBTnb"
 ownership:
   default: 0
 flags: {}

@@ -40,7 +40,31 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: e7vhsPnfwvQxqsYq
+    name: Curse Weapon
+    img: modules/wng-core/assets/icons/powers/power.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+      scriptData:
+        - label: Volatile (3)
+          trigger: prepareOwnedItemBaseData
+          script: "[Script.CurseWeapon0000m]"
+          options: {}
+        - label: Ends on the Source's Next Turn
+          trigger: updateCombat
+          script: "[Script.UntilSourceTurn0]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: CurseWeapon
+    _key: "!items.effects!K2jJKzvpzeBo7dyS.e7vhsPnfwvQxqsYq"
 ownership:
   default: 0
 flags: {}

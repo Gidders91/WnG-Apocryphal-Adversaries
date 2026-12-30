@@ -1043,7 +1043,8 @@ for (let token of args.targetTokens)
             },
             scriptData: [
                 {
-                    script: onWound(`"On Fire"`),
+                    // The Death Guard's Plague Weapons poison their target instead
+                    script: `if (this.item.actor?.itemTypes.talent.some(t => t.name == "Plague Weapons")) return;\n` + onWound(`"On Fire"`),
                     label: "On Fire",
                     trigger: "applyDamage",
                 }

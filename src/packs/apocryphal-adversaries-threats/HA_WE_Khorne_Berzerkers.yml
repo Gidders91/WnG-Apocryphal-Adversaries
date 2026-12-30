@@ -730,7 +730,27 @@ items:
       requirements: ""
       description: <p>When making a ranged attack with a BOLT weapon with the Rapid Fire (X) trait, the Threat increases the trait’s rating by +Tier.</p>
       display: true
-    effects: []
+    effects:
+      - _id: lCjtkHtCO9IdjUaE
+        name: Malicious Volleys
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Rapid Fire +Tier
+              trigger: prepareOwnedItemBaseData
+              script: "[Script.MaliciousV37300m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MaliciousVolleys
+        _key: "!actors.items.effects!q2QiobUudoI1B0sC.4jsWpovkKMZlejcF.lCjtkHtCO9IdjUaE"
     folder: null
     sort: 0
     ownership:
@@ -764,7 +784,52 @@ items:
       requirements: ""
       description: <p>A KHORNE Threat adds +1ED to damage when making an All-Out Attack and may become Frenzied as a simple action. This cannot be taken by a PSYKER.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 284VlMET8YerjWtz
+        name: Mark of Khorne
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Mark of Khorne (All-Out Attack)
+              trigger: dialog
+              script: "[Script.MarkOfKhorne000m]"
+              options:
+                hideScript: "[Script.MarkOfKhorne000h]"
+                activateScript: "[Script.MarkOfKhorne000a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MarkOfKhorne
+        _key: "!actors.items.effects!q2QiobUudoI1B0sC.pwk6z4953FBC3GVc.284VlMET8YerjWtz"
+      - _id: yXdnHN0dG6rvdn3O
+        name: Frenzied
+        img: systems/wrath-and-glory/assets/icons/conditions/frenzied.svg
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            selfOnly: true
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("frenzied");
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MarkOfKhorne
+        _key: "!actors.items.effects!q2QiobUudoI1B0sC.pwk6z4953FBC3GVc.yXdnHN0dG6rvdn3O"
     folder: null
     sort: 0
     ownership:
@@ -781,7 +846,29 @@ items:
       requirements: ""
       description: <p>When a WORLD EATERS Threat takes the Charge action, add +1ED to the attack’s damage. (Requires the Mark of Khorne.)</p>
       display: true
-    effects: []
+    effects:
+      - _id: TxtF7aAXXvwuKCgz
+        name: World Eaters [Legion]
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: World Eaters [Legion]
+              trigger: dialog
+              script: "[Script.WorldEaters0000m]"
+              options:
+                hideScript: "[Script.WorldEaters0000h]"
+                activateScript: "[Script.WorldEaters0000a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: WorldEaters
+        _key: "!actors.items.effects!q2QiobUudoI1B0sC.AW50Gm5VLRBOfMLD.TxtF7aAXXvwuKCgz"
     folder: null
     sort: 0
     ownership:

@@ -440,7 +440,27 @@ items:
       requirements: ""
       description: "<p>This Threat has two Resilience values: 8 vs melee attacks (*2 AR) and 11 vs shooting attacks (*5 AR). Neither is modified by an attack’s AP, but may be replaced by other armour.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: FDQat8hS9akS8wYh
+        name: Daemonic Aura [+3 vs ranged]
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Daemonic Aura
+              trigger: preTakeDamage
+              script: "[Script.RangedResilience]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DiscAura
+        _key: "!actors.items.effects!8Lv4Ofc1SuWWKU91.SST4LKP7qtzPxQkL.FDQat8hS9akS8wYh"
     folder: null
     sort: 0
     ownership:

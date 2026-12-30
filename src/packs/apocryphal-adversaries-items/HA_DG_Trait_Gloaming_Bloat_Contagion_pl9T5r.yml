@@ -10,7 +10,30 @@ system:
   requirements: ""
   description: <p>Enemies within Contagion Range cannot make Reflexive Actions, and may not re-roll any dice on attacks or damage rolls.</p>
   display: true
-effects: []
+effects:
+  - _id: sEeLkIdy5phbtrc8
+    name: Gloaming Bloat
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "24"
+        filter: return this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Gloaming Bloat
+          trigger: rollTest
+          script: "[Script.GloamingBloat00m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: GloamingBloat
+    _key: "!items.effects!pl9T5rkNAo8BbmNo.sEeLkIdy5phbtrc8"
 ownership:
   default: 0
 flags: {}

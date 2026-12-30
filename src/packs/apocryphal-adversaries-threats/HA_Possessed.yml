@@ -467,7 +467,27 @@ items:
       requirements: ""
       description: <p>Each time this Threat rolls an Exalted Icon on an attack against an enemy with the IMPERIUM keyword, it may immediately roll one additional die on that attack. These additional dice cannot themselves grant extra dice.</p>
       display: true
-    effects: []
+    effects:
+      - _id: Joc18Jphip9E8AWd
+        name: Death to the False Emperor
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Death to the False Emperor
+              trigger: rollTest
+              script: "[Script.DeathToThel1b00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DeathToTheFalseEmperor
+        _key: "!actors.items.effects!0OocIyIwj6ggohRY.zojLYPYOJxRUfaEG.Joc18Jphip9E8AWd"
     folder: null
     sort: 0
     ownership:
@@ -484,7 +504,29 @@ items:
       requirements: ""
       description: <p>When this Threat makes a Multi-Attack, it may reduce the DN penalty by the game’s Tier.</p>
       display: true
-    effects: []
+    effects:
+      - _id: Ktl7VNPvw6TJ2nT5
+        name: Lashing Appendages
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Reduced Multi-Attack Penalty
+              trigger: dialog
+              script: "[Script.MultiAttackLeEvL]"
+              options:
+                hideScript: "[Script.LashingAppu5a00h]"
+                activateScript: "[Script.LashingAppu5a00a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: LashingAppendages
+        _key: "!actors.items.effects!0OocIyIwj6ggohRY.IDcMOeCQ5oHPpxES.Ktl7VNPvw6TJ2nT5"
     folder: null
     sort: 0
     ownership:
@@ -568,7 +610,34 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: UQ8QPxSSfBBLOLHX
+        name: "Ruin: Veteran of the Long War"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            selfOnly: true
+          scriptData:
+            - label: Veteran of the Long War
+              trigger: dialog
+              script: "[Script.VeteranOfTMTB00m]"
+              options:
+                hideScript: "[Script.VeteranOfTMTB00h]"
+                activateScript: "[Script.VeteranOfTMTB00a]"
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: VeteranOfTheLongWar
+        _key: "!actors.items.effects!0OocIyIwj6ggohRY.WrxsVwhaSg4CNOrM.UQ8QPxSSfBBLOLHX"
     folder: null
     sort: 0
     ownership:
@@ -609,7 +678,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: APYUQgX6lvkSZt3E
+        name: Add 2 Ruin
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Slain
+              trigger: manual
+              script: "[Script.ReturnsLater000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ReturnsLater
+        _key: "!actors.items.effects!0OocIyIwj6ggohRY.kcC9VmtuUrm6rZDD.APYUQgX6lvkSZt3E"
     folder: null
     sort: 0
     ownership:

@@ -583,7 +583,55 @@ items:
       requirements: ""
       description: <p>While allied THOUSAND SONS Threats are within 9m of Magnus, they add +Tier dice when making an Attack, and may re-roll any failures.</p>
       display: true
-    effects: []
+    effects:
+      - _id: zlfeqqc3CvdyY5ni
+        name: Primarch of the Thousand Sons
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "9"
+            filter: return !this.actor.hasKeyword("THOUSAND SONS") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Primarch of the Thousand Sons
+              trigger: dialog
+              script: "[Script.LordsOfChaos000m]"
+              options:
+                hideScript: "[Script.LordsOfChaos000h]"
+                activateScript: "[Script.LordsOfChaos000a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: LordsOfChaos
+        _key: "!actors.items.effects!6FrU12ttlgkpYGaO.dCrf8RhuOOAWHxl5.zlfeqqc3CvdyY5ni"
+      - _id: EsvMxOQNc47x0i62
+        name: Primarch (Re-rolls)
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "9"
+            filter: return !this.actor.hasKeyword("THOUSAND SONS") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Primarch (Re-rolls)
+              trigger: rollTest
+              script: "[Script.Primarchs000000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Primarchs
+        _key: "!actors.items.effects!6FrU12ttlgkpYGaO.dCrf8RhuOOAWHxl5.EsvMxOQNc47x0i62"
     folder: null
     sort: 0
     ownership:
@@ -600,7 +648,27 @@ items:
       requirements: ""
       description: <p>Magnus may re-roll any failures on Psychic Mastery tests and may spend 1 Ruin to add +Tier additional Exalted Icons to a successful Psychic Mastery test.</p>
       display: true
-    effects: []
+    effects:
+      - _id: UICdvWyJuxs7BeVM
+        name: Unearthly Power
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Unearthly Power
+              trigger: rollTest
+              script: "[Script.UnearthlyPsGK00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: UnearthlyPower
+        _key: "!actors.items.effects!6FrU12ttlgkpYGaO.whKQkRpzBxRixOhX.UICdvWyJuxs7BeVM"
     folder: null
     sort: 0
     ownership:
@@ -617,7 +685,27 @@ items:
       requirements: ""
       description: <p>Once per scene, when rolling Determination, a TZEENTCH Threat may instantly reduce an attack’s damage to 0 without rolling. TZEENTCH PSYKERS know one additional psychic power.</p>
       display: true
-    effects: []
+    effects:
+      - _id: MxxUmsheUBlZisfD
+        name: Mark of Tzeentch
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Mark of Tzeentch
+              trigger: rollTest
+              script: "[Script.MarkOfTzeewbm00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MarkOfTzeentch
+        _key: "!actors.items.effects!6FrU12ttlgkpYGaO.rKji9MyKymvUG7cf.MxxUmsheUBlZisfD"
     folder: null
     sort: 0
     ownership:
@@ -783,7 +871,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: qGIefPSGWgvSCG5A
+        name: Add 2 Ruin
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Slain
+              trigger: manual
+              script: "[Script.ReturnsLater000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ReturnsLater
+        _key: "!actors.items.effects!6FrU12ttlgkpYGaO.HAPb0kpc4aF7BoFS.qGIefPSGWgvSCG5A"
     folder: null
     sort: 0
     ownership:

@@ -10,7 +10,31 @@ system:
   requirements: ""
   description: <p>The Adversary’s melee weapons gain the Tearing and Mortal (1) qualities if they lacked them.</p><p><em>One of the general Adversary Traits applicable to a CHAOS / HERETIC ASTARTES Adversary. (Legion-specific traits from the source are summarised in their legion releases.)</em></p>
   display: true
-effects: []
+effects:
+  - _id: vtGSBbJGPMX7xxb0
+    name: Flames of Spite
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Tearing
+          trigger: prepareOwnedItemBaseData
+          script: "[Script.FlamesOfSpite00m]"
+          options: {}
+        - label: Mortal (1)
+          trigger: prepareOwnedItemBaseData
+          script: "[Script.FlamesOfSpite01m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: FlamesOfSpite
+    _key: "!items.effects!XyEdcEZ9C6oXLZaR.vtGSBbJGPMX7xxb0"
 ownership:
   default: 0
 flags: {}

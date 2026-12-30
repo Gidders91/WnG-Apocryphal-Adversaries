@@ -594,7 +594,110 @@ items:
       requirements: ""
       description: "<p>By its Mark: KHORNE +2 Strength & +2 Weapon Skill; NURGLE +2 Toughness (raises Resilience/Wounds/Determination); SLAANESH +2 Initiative (Defence) & +2 Speed; TZEENTCH +2 Willpower (Resolve/Conviction) & +2 Psychic Mastery.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: QYkGeWd6X7sohNSl
+        name: Daemon of Khorne
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData: []
+          changes:
+            - key: system.attributes.strength.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+            - key: system.skills.weaponSkill.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: true
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DaemonPrinceMark
+        _key: "!actors.items.effects!X4ko4E5asiO9INrT.MsO75UduhXHbLfZL.QYkGeWd6X7sohNSl"
+      - _id: 18v1nTqyNRvchDyI
+        name: Daemon of Nurgle
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData: []
+          changes:
+            - key: system.attributes.toughness.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: true
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DaemonPrinceMark
+        _key: "!actors.items.effects!X4ko4E5asiO9INrT.MsO75UduhXHbLfZL.18v1nTqyNRvchDyI"
+      - _id: IYorJOcCEihVNAO0
+        name: Daemon of Slaanesh
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData: []
+          changes:
+            - key: system.attributes.initiative.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+            - key: system.combat.speed
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: true
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DaemonPrinceMark
+        _key: "!actors.items.effects!X4ko4E5asiO9INrT.MsO75UduhXHbLfZL.IYorJOcCEihVNAO0"
+      - _id: G3SeOXSpjQ7gq8kP
+        name: Daemon of Tzeentch
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData: []
+          changes:
+            - key: system.attributes.willpower.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+            - key: system.skills.psychicMastery.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: true
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DaemonPrinceMark
+        _key: "!actors.items.effects!X4ko4E5asiO9INrT.MsO75UduhXHbLfZL.G3SeOXSpjQ7gq8kP"
     folder: null
     sort: 0
     ownership:
@@ -645,7 +748,27 @@ items:
       requirements: ""
       description: <p>Each time this Threat rolls an Exalted Icon on an attack against an enemy with the IMPERIUM keyword, it may immediately roll one additional die on that attack. These additional dice cannot themselves grant extra dice.</p>
       display: true
-    effects: []
+    effects:
+      - _id: q98ozBJYKukvevn4
+        name: Death to the False Emperor
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Death to the False Emperor
+              trigger: rollTest
+              script: "[Script.DeathToThel1b00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DeathToTheFalseEmperor
+        _key: "!actors.items.effects!X4ko4E5asiO9INrT.Y1wrPZqNQjEYRnRt.q98ozBJYKukvevn4"
     folder: null
     sort: 0
     ownership:

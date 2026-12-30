@@ -40,7 +40,28 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: LOW6pWBi1koBi9gC
+    name: Heal [Tier]
+    img: modules/wng-core/assets/icons/powers/power.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return !this.actor.hasKeyword(["DAEMONKIN","CHAMPION"]) || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Heal
+          trigger: immediate
+          script: "[Script.HealFromName0000]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: PactOfFlesh
+    _key: "!items.effects!3PxzLcebLBEjhE3q.LOW6pWBi1koBi9gC"
 ownership:
   default: 0
 flags: {}

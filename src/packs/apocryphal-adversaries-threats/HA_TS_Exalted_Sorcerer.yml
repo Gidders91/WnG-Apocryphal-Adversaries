@@ -723,7 +723,32 @@ items:
       requirements: ""
       description: <p>While allied THOUSAND SONS Threats are within 6m of this Threat, they add +Tier dice when making an Attack.</p>
       display: true
-    effects: []
+    effects:
+      - _id: bTcLLeYVodYmCBmo
+        name: Lord of the Thousand Sons
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "6"
+            filter: return !this.actor.hasKeyword("THOUSAND SONS") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Lord of the Thousand Sons
+              trigger: dialog
+              script: "[Script.LordsOfChaos000m]"
+              options:
+                hideScript: "[Script.LordsOfChaos000h]"
+                activateScript: "[Script.LordsOfChaos000a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: LordsOfChaos
+        _key: "!actors.items.effects!SMyWiVDhfHmF5Usc.yR4C88SJoJQstaEP.bTcLLeYVodYmCBmo"
     folder: null
     sort: 0
     ownership:
@@ -774,7 +799,27 @@ items:
       requirements: ""
       description: <p>When making a ranged attack with a BOLT weapon with the Rapid Fire (X) trait, the Threat increases the trait’s rating by +Tier.</p>
       display: true
-    effects: []
+    effects:
+      - _id: AoFU3PmmvUswbm5j
+        name: Malicious Volleys
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Rapid Fire +Tier
+              trigger: prepareOwnedItemBaseData
+              script: "[Script.MaliciousV37300m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MaliciousVolleys
+        _key: "!actors.items.effects!SMyWiVDhfHmF5Usc.olRPBmP880CezaYd.AoFU3PmmvUswbm5j"
     folder: null
     sort: 0
     ownership:
@@ -791,7 +836,27 @@ items:
       requirements: ""
       description: <p>Once per scene, when rolling Determination, a TZEENTCH Threat may instantly reduce an attack’s damage to 0 without rolling. TZEENTCH PSYKERS know one additional psychic power.</p>
       display: true
-    effects: []
+    effects:
+      - _id: vkkd75lgrV3Cgn5F
+        name: Mark of Tzeentch
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Mark of Tzeentch
+              trigger: rollTest
+              script: "[Script.MarkOfTzeewbm00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MarkOfTzeentch
+        _key: "!actors.items.effects!SMyWiVDhfHmF5Usc.riNYvLoVIfNGg9qa.vkkd75lgrV3Cgn5F"
     folder: null
     sort: 0
     ownership:
@@ -808,7 +873,27 @@ items:
       requirements: ""
       description: <p>A THOUSAND SONS Threat adds +2 to its Psychic Mastery skill, +2 dice to its Determination, and may roll Determination against Mortal Wounds.</p>
       display: true
-    effects: []
+    effects:
+      - _id: hnn0URHtQ6hwFc32
+        name: Thousand Sons [Legion]
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDetermi2jU]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ThousandSons
+        _key: "!actors.items.effects!SMyWiVDhfHmF5Usc.aAbx7VgWNFQXy4xb.hnn0URHtQ6hwFc32"
     folder: null
     sort: 0
     ownership:

@@ -10,7 +10,36 @@ system:
   requirements: ""
   description: <p>While an enemy is within Contagion Range, all attacks against them inflict the Bleeding condition, and their Resolve is reduced by 1 (min 1).</p>
   display: true
-effects: []
+effects:
+  - _id: 8F5BcSyqTZlRKDy6
+    name: Sanguous Flux
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "24"
+        filter: return this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Bleeding
+          trigger: takeDamage
+          script: "[Script.SanguousFlux000m]"
+          options: {}
+        - label: Sanguous Flux
+          trigger: dialog
+          script: "[Script.SanguousFlux001m]"
+          options:
+            hideScript: "[Script.NotResolve000000]"
+            activateScript: "[Script.SanguousFlux001a]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: SanguousFlux
+    _key: "!items.effects!cff8gHjoJGV9YSZY.8F5BcSyqTZlRKDy6"
 ownership:
   default: 0
 flags: {}

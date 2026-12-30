@@ -456,7 +456,29 @@ items:
       requirements: ""
       description: <p>This Threat may reduce the DN penalty of a Multi-Attack by 2, as if it had the Dual-Wield talent.</p>
       display: true
-    effects: []
+    effects:
+      - _id: oZ5jvdMVdvfV0vBR
+        name: Dual Strike
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Dual Strike
+              trigger: dialog
+              script: "[Script.DualStrike00000m]"
+              options:
+                hideScript: "[Script.DualStrike00000h]"
+                activateScript: "[Script.DualStrike00000a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DualStrike
+        _key: "!actors.items.effects!BMlmXIvCt1aphT7H.f1f83lxZGYtP7M7e.oZ5jvdMVdvfV0vBR"
     folder: null
     sort: 0
     ownership:
@@ -524,7 +546,52 @@ items:
       requirements: ""
       description: <p>A KHORNE Threat adds +1ED to damage when making an All-Out Attack and may become Frenzied as a simple action. This cannot be taken by a PSYKER.</p>
       display: true
-    effects: []
+    effects:
+      - _id: lCxJ3UgJjuPqixBT
+        name: Mark of Khorne
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Mark of Khorne (All-Out Attack)
+              trigger: dialog
+              script: "[Script.MarkOfKhorne000m]"
+              options:
+                hideScript: "[Script.MarkOfKhorne000h]"
+                activateScript: "[Script.MarkOfKhorne000a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MarkOfKhorne
+        _key: "!actors.items.effects!BMlmXIvCt1aphT7H.YOPJwAuZia3VanFG.lCxJ3UgJjuPqixBT"
+      - _id: 5V3PACFsfqJWjgjn
+        name: Frenzied
+        img: systems/wrath-and-glory/assets/icons/conditions/frenzied.svg
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            selfOnly: true
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("frenzied");
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MarkOfKhorne
+        _key: "!actors.items.effects!BMlmXIvCt1aphT7H.YOPJwAuZia3VanFG.5V3PACFsfqJWjgjn"
     folder: null
     sort: 0
     ownership:
@@ -541,7 +608,29 @@ items:
       requirements: ""
       description: <p>When a WORLD EATERS Threat takes the Charge action, add +1ED to the attack’s damage. (Requires the Mark of Khorne.)</p>
       display: true
-    effects: []
+    effects:
+      - _id: AN8gdepGj7u4L3fh
+        name: World Eaters [Legion]
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: World Eaters [Legion]
+              trigger: dialog
+              script: "[Script.WorldEaters0000m]"
+              options:
+                hideScript: "[Script.WorldEaters0000h]"
+                activateScript: "[Script.WorldEaters0000a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: WorldEaters
+        _key: "!actors.items.effects!BMlmXIvCt1aphT7H.VUKUSW0SHhPtHkNq.AN8gdepGj7u4L3fh"
     folder: null
     sort: 0
     ownership:
@@ -625,7 +714,33 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: gdJ4FDAOXoz5BGX0
+        name: "Ruin: Red Butcher"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Red Butcher (1 Ruin)
+              trigger: dialog
+              script: ""
+              options:
+                hideScript: "[Script.SpaceForChTsQ00h]"
+                submissionScript: "[Script.SpaceForChTsQ00s]"
+            - label: Mortal (1)
+              trigger: preApplyDamage
+              script: "[Script.SpaceForChTsQ01m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SpaceForChampions
+        _key: "!actors.items.effects!BMlmXIvCt1aphT7H.xMRKUk5K3CIV7dEt.gdJ4FDAOXoz5BGX0"
     folder: null
     sort: 0
     ownership:

@@ -430,7 +430,33 @@ items:
       requirements: ""
       description: <p>When one or more enemies are Wounded and at least one FELLGOR Threat is present, add +1 to Ruin at the start of the round. FELLGOR Threats add +2 to their Resolve when one or more enemies are Wounded.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 6aTUTvgOjBDGNSuV
+        name: Bloodsense
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: An Enemy Is Wounded
+              trigger: dialog
+              script: "[Script.Bloodsense00000m]"
+              options:
+                hideScript: "[Script.Bloodsense00000h]"
+                activateScript: "[Script.Bloodsense00000a]"
+            - label: An Enemy Is Wounded (Once a Round)
+              trigger: manual
+              script: "[Script.GainRuin00000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Bloodsense
+        _key: "!actors.items.effects!7OGu3ywxNCrbV0ph.60qucuNN7iMjOboG.6aTUTvgOjBDGNSuV"
     folder: null
     sort: 0
     ownership:
@@ -464,7 +490,40 @@ items:
       requirements: ""
       description: <p>FELLGOR Threats add +1 to Resolve and ignore the penalty for being Wounded.</p>
       display: true
-    effects: []
+    effects:
+      - _id: nFszpIhqopAHj2E5
+        name: Chaos Icon
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "18"
+              aura:
+                transferred: true
+            filter: return !this.actor.hasKeyword("FELLGOR") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Chaos Icon
+              trigger: dialog
+              script: "[Script.FellgorIcon0000m]"
+              options:
+                hideScript: "[Script.FellgorIcon0000h]"
+                activateScript: "[Script.FellgorIcon0000a]"
+            - label: Ignore Wounded Penalty
+              trigger: dialog
+              script: "[Script.IgnoreWounded000]"
+              options:
+                hideScript: "[Script.NotWounded000000]"
+                activateScript: "[Script.IsWounded0000000]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: FellgorIcon
+        _key: "!actors.items.effects!7OGu3ywxNCrbV0ph.sdTBcVbDNSqtvfjR.nFszpIhqopAHj2E5"
     folder: null
     sort: 0
     ownership:

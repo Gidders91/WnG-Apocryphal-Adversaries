@@ -18,9 +18,14 @@ system:
   keywords: CHAOS, TZEENTCH, PSYCHIC
   prerequisites: Psyker must have the CHAOS and TZEENTCH keywords.
   damage:
-    base: 0
+    base: 9
     bonus: 0
     rank: none
+    enabled: true
+    ed:
+      base: 3
+    ap:
+      base: -2
   ed:
     base: 0
     bonus: 0
@@ -40,7 +45,28 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: wi1QtaA23OrHQqPS
+    name: Doombolt
+    img: modules/wng-core/assets/icons/powers/power.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Item
+      scriptData:
+        - label: Willpower
+          trigger: dialog
+          script: "[Script.Doombolt0000000m]"
+          options:
+            activateScript: "[Script.Doombolt0000000a]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: Doombolt
+    _key: "!items.effects!vmPIjFKjpQyEDU7d.wi1QtaA23OrHQqPS"
 ownership:
   default: 0
 flags: {}

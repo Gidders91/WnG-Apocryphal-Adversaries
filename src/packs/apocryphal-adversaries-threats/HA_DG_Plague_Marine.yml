@@ -833,7 +833,36 @@ items:
       requirements: ""
       description: <p>While an enemy is within Contagion Range (metres = the GM’s current Ruin) of one or more Threats with this Contagion, they reduce their Resilience by 1 and roll 1 fewer die when rolling Determination.</p>
       display: true
-    effects: []
+    effects:
+      - _id: ov2OJvuK5WCoX7aK
+        name: "Contagion: Nurgle’s Gift"
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "24"
+            filter: return this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Resilience -1
+              trigger: preTakeDamage
+              script: "[Script.NurglesGift0000m]"
+              options: {}
+            - label: Nurgle's Gift
+              trigger: dialog
+              script: "[Script.NurglesGift0001m]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.NurglesGift0001a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: NurglesGift
+        _key: "!actors.items.effects!Crm3xxd38yGLraJF.zuo1zzZ5t6I2qD0c.ov2OJvuK5WCoX7aK"
     folder: null
     sort: 0
     ownership:
@@ -850,7 +879,37 @@ items:
       requirements: ""
       description: <p>A NURGLE Threat does not need to spend Ruin to roll Determination and gains bonus dice on the Determination roll equal to the attack’s ED. NURGLE Threats are immune to the Poisoned condition.</p>
       display: true
-    effects: []
+    effects:
+      - _id: ctnJSz6UYJnsGSnb
+        name: Mark of Nurgle
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Remember the ED
+              trigger: preTakeDamage
+              script: "[Script.MarkOfNurgle000m]"
+              options: {}
+            - label: Mark of Nurgle (the Attack's ED)
+              trigger: dialog
+              script: "[Script.MarkOfNurgle001m]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.MarkOfNurgle001a]"
+            - label: Condition Immunity
+              trigger: updateDocument
+              script: "[Script.MarkOfNurgle002m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MarkOfNurgle
+        _key: "!actors.items.effects!Crm3xxd38yGLraJF.gg3tVRulcFlPQFDO.ctnJSz6UYJnsGSnb"
     folder: null
     sort: 0
     ownership:
@@ -867,7 +926,29 @@ items:
       requirements: ""
       description: <p>When this Threat rolls Determination, wounds are negated rather than converted into Shock.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 32gRZPYLNrL5U2UW
+        name: Disgustingly Resilient
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Wounds Are Negated
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DisgustinglyResilient
+        _key: "!actors.items.effects!Crm3xxd38yGLraJF.MQKShQ30MiPEljG0.32gRZPYLNrL5U2UW"
     folder: null
     sort: 0
     ownership:
@@ -884,7 +965,27 @@ items:
       requirements: ""
       description: <p>When making a ranged attack with a BOLT weapon with the Rapid Fire (X) trait, the Threat increases the trait’s rating by +Tier.</p>
       display: true
-    effects: []
+    effects:
+      - _id: szvc4v2EyP7e01X9
+        name: Malicious Volleys
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Rapid Fire +Tier
+              trigger: prepareOwnedItemBaseData
+              script: "[Script.MaliciousV37300m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MaliciousVolleys
+        _key: "!actors.items.effects!Crm3xxd38yGLraJF.TOepH5KYgwL5gRFV.szvc4v2EyP7e01X9"
     folder: null
     sort: 0
     ownership:
@@ -901,7 +1002,47 @@ items:
       requirements: ""
       description: <p>Any weapon this Threat wields with the Inflict (Poisoned X) trait is coated in virulent disease — a character Poisoned by it suffers 1d3 Mortal Wounds at the start of each of their turns. Flamer-trait weapons inflict Poisoned 4 instead of On Fire.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 8lmXIz4O6kLrxqcq
+        name: Plague Weapons
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Plague Weapons
+              trigger: applyDamage
+              script: "[Script.PlagueWeapons00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PlagueWeapons
+        _key: "!actors.items.effects!Crm3xxd38yGLraJF.JIkx1AbiuJz6IdM3.8lmXIz4O6kLrxqcq"
+      - _id: NH2G94sOWdP3JwgN
+        name: Plague Weapons [1d3]
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: other
+            documentType: Actor
+          scriptData:
+            - label: Plague Weapons
+              trigger: startTurn
+              script: "[Script.PoisonRider00000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PlagueWeapons
+        _key: "!actors.items.effects!Crm3xxd38yGLraJF.JIkx1AbiuJz6IdM3.NH2G94sOWdP3JwgN"
     folder: null
     sort: 0
     ownership:
@@ -918,7 +1059,27 @@ items:
       requirements: ""
       description: <p>DEATH GUARD Threats may re-roll any failures on Resolve tests.</p>
       display: true
-    effects: []
+    effects:
+      - _id: xKzYw4gNEwadrEmB
+        name: Remorseless
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Remorseless
+              trigger: rollTest
+              script: "[Script.Remorseless0000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Remorseless
+        _key: "!actors.items.effects!Crm3xxd38yGLraJF.7mbV3eE0GlWIAOmy.xKzYw4gNEwadrEmB"
     folder: null
     sort: 0
     ownership:
@@ -976,7 +1137,35 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 9P4ADvsB6GTR7WyR
+        name: "Reaction: Cloud of Flies"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("CHAOS") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Cloud of Flies
+              trigger: dialog
+              script: "[Script.InHeavyCover000m]"
+              options:
+                hideScript: "[Script.InHeavyCover000h]"
+                activateScript: "[Script.InHeavyCover000a]"
+                targeter: true
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: InHeavyCover
+        _key: "!actors.items.effects!Crm3xxd38yGLraJF.wP11rkiN3CmhnBnm.9P4ADvsB6GTR7WyR"
     folder: null
     sort: 0
     ownership:

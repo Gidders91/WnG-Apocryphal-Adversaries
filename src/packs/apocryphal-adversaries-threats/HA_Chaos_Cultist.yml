@@ -692,7 +692,27 @@ items:
       requirements: ""
       description: <p>Each time a Cultist (or Mob of Cultists) kills an enemy, add +1 to their Resolve and add 1 to Ruin.</p>
       display: true
-    effects: []
+    effects:
+      - _id: AomLhyCFHWpxm6ST
+        name: Ritual Kill
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Enemy Killed
+              trigger: manual
+              script: "[Script.GainRuin00000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: GainsRuinForAKill
+        _key: "!actors.items.effects!qp3eLMoQzueuJUnQ.mRLCiGiQU6dotiXt.AomLhyCFHWpxm6ST"
     folder: null
     sort: 0
     ownership:

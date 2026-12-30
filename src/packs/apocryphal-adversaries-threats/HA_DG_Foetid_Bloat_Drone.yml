@@ -592,7 +592,36 @@ items:
       requirements: ""
       description: <p>While an enemy is within Contagion Range (metres = the GM’s current Ruin) of a Threat with this Contagion, they reduce their Resilience by 1 and roll 1 fewer die when rolling Determination.</p>
       display: true
-    effects: []
+    effects:
+      - _id: QOp3GvU1lQFI8ZLb
+        name: "Contagion: Nurgle’s Gift"
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "24"
+            filter: return this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Resilience -1
+              trigger: preTakeDamage
+              script: "[Script.NurglesGift0000m]"
+              options: {}
+            - label: Nurgle's Gift
+              trigger: dialog
+              script: "[Script.NurglesGift0001m]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.NurglesGift0001a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: NurglesGift
+        _key: "!actors.items.effects!uDpckYr4mOxZlsL0.f5CX7uP9xsJ2JBv0.QOp3GvU1lQFI8ZLb"
     folder: null
     sort: 0
     ownership:
@@ -609,7 +638,31 @@ items:
       requirements: ""
       description: <p>This Threat heals 1d3 Wounds at the start of each of its turns unless already dead, and may roll Determination against Mortal Wounds. It counts as a Vehicle for Arc and Melta weapons.</p>
       display: true
-    effects: []
+    effects:
+      - _id: sOJPAeVvuYkUwhBK
+        name: Daemon Engine [1d3]
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Heal 1d3 Wounds
+              trigger: startTurn
+              script: "[Script.HealAtTurnStart0]"
+              options: {}
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDetermi2jU]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DaemonEngine
+        _key: "!actors.items.effects!uDpckYr4mOxZlsL0.cBseu7U3NzDkcyHJ.sOJPAeVvuYkUwhBK"
     folder: null
     sort: 0
     ownership:
@@ -663,7 +716,47 @@ items:
       requirements: ""
       description: <p>Any weapon this Threat wields with the Inflict (Poisoned X) trait is coated in virulent disease — a Poisoned character suffers 1d3 Mortal Wounds at the start of each turn. Flamer weapons inflict Poisoned 4 instead of On Fire.</p>
       display: true
-    effects: []
+    effects:
+      - _id: CwTEZQb3PZwK8r3y
+        name: Plague Weapons
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Plague Weapons
+              trigger: applyDamage
+              script: "[Script.PlagueWeapons00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PlagueWeapons
+        _key: "!actors.items.effects!uDpckYr4mOxZlsL0.1E1B3RL6OG7WYn82.CwTEZQb3PZwK8r3y"
+      - _id: cNLAarLIpqpfOeW4
+        name: Plague Weapons [1d3]
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: other
+            documentType: Actor
+          scriptData:
+            - label: Plague Weapons
+              trigger: startTurn
+              script: "[Script.PoisonRider00000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PlagueWeapons
+        _key: "!actors.items.effects!uDpckYr4mOxZlsL0.1E1B3RL6OG7WYn82.cNLAarLIpqpfOeW4"
     folder: null
     sort: 0
     ownership:
@@ -747,7 +840,28 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: C07Ak7oqnQj5O3XT
+        name: Heal [Tier]
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            selfOnly: true
+          scriptData:
+            - label: Heal
+              trigger: immediate
+              script: "[Script.HealFromName0000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DarkCravings
+        _key: "!actors.items.effects!uDpckYr4mOxZlsL0.aFmR8K9IZg8lZmrq.C07Ak7oqnQj5O3XT"
     folder: null
     sort: 0
     ownership:

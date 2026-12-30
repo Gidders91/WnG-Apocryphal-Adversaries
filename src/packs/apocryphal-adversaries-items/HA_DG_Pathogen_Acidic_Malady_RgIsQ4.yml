@@ -10,7 +10,27 @@ system:
   requirements: ""
   description: "<p>The weapon’s AP is improved by 1 (e.g. from AP -1 to AP -2).</p><p><em>A Deadly Pathogen upgrades a single Plague Weapon (not a Relic of Decay or grenade): increase its damage by +1ED and apply this effect.</em></p>"
   display: true
-effects: []
+effects:
+  - _id: 7ipJzwn7ZWIQ1mDh
+    name: Acidic Malady [weapon name]
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Deadly Pathogen
+          trigger: prepareOwnedItemBaseData
+          script: "[Script.AcidicMalady000m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: AcidicMalady
+    _key: "!items.effects!RgIsQ4LmGIl5TErT.7ipJzwn7ZWIQ1mDh"
 ownership:
   default: 0
 flags: {}

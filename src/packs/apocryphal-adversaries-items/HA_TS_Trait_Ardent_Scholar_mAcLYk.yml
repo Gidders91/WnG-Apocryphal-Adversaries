@@ -10,7 +10,31 @@ system:
   requirements: THOUSAND SONS Adversary only.
   description: <p>Each time the Adversary attempts a Psychic Mastery or Scholar test, they may re-roll any dice which roll a 1.</p>
   display: true
-effects: []
+effects:
+  - _id: z5pp9kjlxo58UIWO
+    name: Ardent Scholar
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Ardent Scholar
+          trigger: rollTest
+          script: "[Script.ArdentScholar00m]"
+          options: {}
+        - label: Ardent Scholar
+          trigger: rollTest
+          script: "[Script.ArdentScholar01m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: ArdentScholar
+    _key: "!items.effects!mAcLYk8aX9Db4FhX.z5pp9kjlxo58UIWO"
 ownership:
   default: 0
 flags: {}

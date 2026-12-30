@@ -565,7 +565,31 @@ items:
       requirements: ""
       description: <p>This Threat heals 1d3 Wounds at the start of each of its turns unless already dead, and may roll Determination against Mortal Wounds. It counts as a Vehicle for the purposes of Arc and Melta weapons.</p>
       display: true
-    effects: []
+    effects:
+      - _id: kUeqxc5HZMowVcHX
+        name: Daemon Engine [1d3]
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Heal 1d3 Wounds
+              trigger: startTurn
+              script: "[Script.HealAtTurnStart0]"
+              options: {}
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDetermi2jU]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DaemonEngine
+        _key: "!actors.items.effects!6jVtTT698i4tdmph.ukLEYyXLV4DIcnxU.kUeqxc5HZMowVcHX"
     folder: null
     sort: 0
     ownership:
@@ -599,7 +623,27 @@ items:
       requirements: ""
       description: <p>Each time this Threat rolls an Exalted Icon on an attack against an enemy with the IMPERIUM keyword, it may immediately roll one additional die on that attack. These additional dice cannot themselves grant extra dice.</p>
       display: true
-    effects: []
+    effects:
+      - _id: iQwRbZlNieT4JXef
+        name: Death to the False Emperor
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Death to the False Emperor
+              trigger: rollTest
+              script: "[Script.DeathToThel1b00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DeathToTheFalseEmperor
+        _key: "!actors.items.effects!6jVtTT698i4tdmph.lkJcnVmXPckCyfOv.iQwRbZlNieT4JXef"
     folder: null
     sort: 0
     ownership:
@@ -720,7 +764,29 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: q2J5EWvR8lk2bpGZ
+        name: "Ruin: Daemonforge"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Daemonforge (1 Ruin)
+              trigger: dialog
+              script: "[Script.Daemonforge0000m]"
+              options:
+                hideScript: "[Script.Daemonforge0000h]"
+                submissionScript: "[Script.SpendRuin0000000]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Daemonforge
+        _key: "!actors.items.effects!6jVtTT698i4tdmph.wHOqs6k3aRjMCyoE.q2J5EWvR8lk2bpGZ"
     folder: null
     sort: 0
     ownership:

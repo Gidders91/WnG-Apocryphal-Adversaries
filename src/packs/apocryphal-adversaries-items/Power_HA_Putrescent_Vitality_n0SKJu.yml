@@ -40,7 +40,39 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: JYBb9NP3Zse4wvjg
+    name: Putrescent Vitality
+    img: modules/wng-core/assets/icons/powers/power.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return !this.actor.hasKeyword("NURGLE") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Ends on the Source's Next Turn
+          trigger: updateCombat
+          script: "[Script.UntilSourceTurn0]"
+          options: {}
+      changes:
+        - key: system.attributes.strength.bonus
+          type: add
+          value: 2
+          phase: initial
+          priority: null
+        - key: system.attributes.toughness.bonus
+          type: add
+          value: 2
+          phase: initial
+          priority: null
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: PutrescentVitality
+    _key: "!items.effects!n0SKJuLrUwZi1u50.JYBb9NP3Zse4wvjg"
 ownership:
   default: 0
 flags: {}

@@ -541,7 +541,27 @@ items:
       requirements: ""
       description: <p>The GM gains 1 Ruin at the start of each of a Chaos Spawn’s turns.</p>
       display: true
-    effects: []
+    effects:
+      - _id: S9Ixxgi9ZHTgkHds
+        name: Creature of Chaos
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Gain Ruin
+              trigger: startTurn
+              script: "[Script.GainRuin00000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: GainsRuin
+        _key: "!actors.items.effects!5hTX3KYy7qgY4w7B.EKEod606zMz8SPrd.S9Ixxgi9ZHTgkHds"
     folder: null
     sort: 0
     ownership:
@@ -558,7 +578,30 @@ items:
       requirements: ""
       description: <p>Any creature Engaged with a Chaos Spawn at the start of their turn must pass a DN 3 Athletics test or be knocked prone.</p>
       display: true
-    effects: []
+    effects:
+      - _id: umh6b0As88L9eHBt
+        name: Lashing and Flailing
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "2"
+            filter: return this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Athletics or Prone
+              trigger: startTurn
+              script: "[Script.LashingAndBbK00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: LashingAndFlailing
+        _key: "!actors.items.effects!5hTX3KYy7qgY4w7B.6dJeG2BQ6tQuF25z.umh6b0As88L9eHBt"
     folder: null
     sort: 0
     ownership:
@@ -575,7 +618,29 @@ items:
       requirements: ""
       description: <p>A Chaos Spawn is unaffected by abilities that target the mind, and never needs to make a Resolve Test.</p>
       display: true
-    effects: []
+    effects:
+      - _id: Z6WmKhegxPShBeN5
+        name: Mindless
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Mindless
+              trigger: dialog
+              script: "[Script.PassesResolve00m]"
+              options:
+                hideScript: "[Script.PassesResolve00h]"
+                activateScript: "[Script.PassesResolve00a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PassesResolve
+        _key: "!actors.items.effects!5hTX3KYy7qgY4w7B.EgSkuAMWtxtMHsfI.Z6WmKhegxPShBeN5"
     folder: null
     sort: 0
     ownership:
@@ -741,7 +806,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: za8OzhiQ3cuSZ2lW
+        name: Determination
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Heal for Each Exalted Icon
+              trigger: rollTest
+              script: "[Script.Regenerates0000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Regenerates
+        _key: "!actors.items.effects!5hTX3KYy7qgY4w7B.DFSKlx2eN4ZqIM8O.za8OzhiQ3cuSZ2lW"
     folder: null
     sort: 0
     ownership:

@@ -553,7 +553,29 @@ items:
       requirements: ""
       description: <p>A Jakhal Dishonoured increases his Strength by +2 (Jakhal Chainblades then inflict 10 +3ED) and is a Champion with 1 Personal Ruin.</p>
       display: true
-    effects: []
+    effects:
+      - _id: k0AROqd7plbUoi2p
+        name: Dishonoured
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData: []
+          changes:
+            - key: system.attributes.strength.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: true
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Dishonoured
+        _key: "!actors.items.effects!wPkk9LGrCnJvwiaP.mfEt9PuNhSfocCBO.k0AROqd7plbUoi2p"
     folder: null
     sort: 0
     ownership:
@@ -570,7 +592,38 @@ items:
       requirements: ""
       description: "<p>When a Jakhal begins their turn, they may activate their Stimms: they immediately become Frenzied and inflict +2ED on melee attacks, but suffer 1d3 Mortal Wounds at the end of their turn.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: mD86hrk30gJiR2p1
+        name: Jakhal Stimms
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            selfOnly: true
+          scriptData:
+            - label: Frenzied
+              trigger: immediate
+              script: "[Script.JakhalStimms000m]"
+              options: {}
+            - label: Jakhal Stimms
+              trigger: dialog
+              script: "[Script.JakhalStimms001m]"
+              options:
+                hideScript: "[Script.JakhalStimms001h]"
+                activateScript: "[Script.JakhalStimms001a]"
+            - label: 1d3 Mortal Wounds
+              trigger: endTurn
+              script: "[Script.JakhalStimms002m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: JakhalStimms
+        _key: "!actors.items.effects!wPkk9LGrCnJvwiaP.DL8a4mDh8RiUKYZF.mD86hrk30gJiR2p1"
     folder: null
     sort: 0
     ownership:
@@ -628,7 +681,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: yUNyAN6ghWLE507Z
+        name: "Wrath: Blood Spilled"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Bleeding
+              trigger: rollWeaponTest
+              script: "[Script.BloodSpilled000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: BloodSpilled
+        _key: "!actors.items.effects!wPkk9LGrCnJvwiaP.DcyEPGHHKW5FYYHU.yUNyAN6ghWLE507Z"
     folder: null
     sort: 0
     ownership:

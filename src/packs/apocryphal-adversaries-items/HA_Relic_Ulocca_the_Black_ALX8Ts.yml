@@ -12,7 +12,53 @@ system:
   keywords: ""
   equipped: false
   traits: []
-effects: []
+effects:
+  - _id: ZnNzcCcKGupFOgKF
+    name: Daemon Weapon
+    img: modules/wng-core/assets/icons/gear/gear.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Daemon Weapon
+          trigger: dialog
+          script: "[Script.DaemonWeapon000m]"
+          options:
+            hideScript: "[Script.DaemonWeapon000h]"
+            activateScript: "[Script.DaemonWeapon000a]"
+        - label: Complication
+          trigger: rollWeaponTest
+          script: "[Script.DaemonWeapon001m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: DaemonWeapon
+    _key: "!items.effects!ALX8TsWH6bui1mT2.ZnNzcCcKGupFOgKF"
+  - _id: QXbgld7Fxbzajyre
+    name: Ul'o'cca, the Black
+    img: modules/wng-core/assets/icons/gear/gear.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Mortal (1)
+          trigger: prepareOwnedItemBaseData
+          script: "[Script.Ulocca000000000m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: Ulocca
+    _key: "!items.effects!ALX8TsWH6bui1mT2.QXbgld7Fxbzajyre"
 ownership:
   default: 0
 flags: {}

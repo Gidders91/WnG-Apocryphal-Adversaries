@@ -10,7 +10,33 @@ system:
   requirements: ""
   description: <p>Each time a DEATH GUARD Threat attacks an enemy within Contagion Range, the AP of that attack is improved by 1.</p>
   display: true
-effects: []
+effects:
+  - _id: aTt5zMKpP4aEuA3Z
+    name: Ferric Blight
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "24"
+        filter: return this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Ferric Blight
+          trigger: dialog
+          script: "[Script.FerricBlight000m]"
+          options:
+            hideScript: "[Script.FerricBlight000h]"
+            activateScript: "[Script.FerricBlight000a]"
+            targeter: true
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: FerricBlight
+    _key: "!items.effects!Gas6I0nRKbKh2tEO.aTt5zMKpP4aEuA3Z"
 ownership:
   default: 0
 flags: {}

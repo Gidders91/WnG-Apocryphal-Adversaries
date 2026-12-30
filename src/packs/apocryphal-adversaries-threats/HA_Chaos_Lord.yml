@@ -947,7 +947,32 @@ items:
       requirements: ""
       description: <p>While allied [LEGION] Threats are within 6m of the Chaos Lord, they add +Tier dice when making an Attack.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 0wKS2yK2owAzX1p3
+        name: Lord of Chaos
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "6"
+            filter: return !this.actor.hasKeyword("HERETIC ASTARTES") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Lord of Chaos
+              trigger: dialog
+              script: "[Script.LordsOfChaos000m]"
+              options:
+                hideScript: "[Script.LordsOfChaos000h]"
+                activateScript: "[Script.LordsOfChaos000a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: LordsOfChaos
+        _key: "!actors.items.effects!2VT9Vqv8Q318rd1q.cm4RJ5Wfy4PkgHpe.0wKS2yK2owAzX1p3"
     folder: null
     sort: 0
     ownership:
@@ -981,7 +1006,27 @@ items:
       requirements: ""
       description: <p>Each time this Threat rolls an Exalted Icon on an attack against an enemy with the IMPERIUM keyword, it may immediately roll one additional die on that attack. These additional dice cannot themselves grant extra dice.</p>
       display: true
-    effects: []
+    effects:
+      - _id: qrmcBaq1B2udyiQz
+        name: Death to the False Emperor
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Death to the False Emperor
+              trigger: rollTest
+              script: "[Script.DeathToThel1b00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DeathToTheFalseEmperor
+        _key: "!actors.items.effects!2VT9Vqv8Q318rd1q.3g94Hs6FVSaOYKZr.qrmcBaq1B2udyiQz"
     folder: null
     sort: 0
     ownership:
@@ -998,7 +1043,27 @@ items:
       requirements: ""
       description: <p>When making a ranged attack with a BOLT weapon with the Rapid Fire (X) trait, the Threat increases the trait’s rating by +Tier.</p>
       display: true
-    effects: []
+    effects:
+      - _id: Ax30AtTW7UJZy6OG
+        name: Malicious Volleys
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Rapid Fire +Tier
+              trigger: prepareOwnedItemBaseData
+              script: "[Script.MaliciousV37300m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MaliciousVolleys
+        _key: "!actors.items.effects!2VT9Vqv8Q318rd1q.F3gFcFj1QYluvdFQ.Ax30AtTW7UJZy6OG"
     folder: null
     sort: 0
     ownership:
@@ -1056,7 +1121,38 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: DGbL7ngaI4UP28MP
+        name: "Ruin: Chance for Glory"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: area
+            documentType: Actor
+            area:
+              radius: "6"
+              aura:
+                transferred: true
+            filter: return !this.actor.hasKeyword("HERETIC ASTARTES") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Chance for Glory
+              trigger: dialog
+              script: "[Script.ChanceForGVs700m]"
+              options:
+                hideScript: "[Script.ChanceForGVs700h]"
+                activateScript: "[Script.ChanceForGVs700a]"
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ChanceForGlory
+        _key: "!actors.items.effects!2VT9Vqv8Q318rd1q.b0ZbvkM8qRi2xPXm.DGbL7ngaI4UP28MP"
     folder: null
     sort: 0
     ownership:

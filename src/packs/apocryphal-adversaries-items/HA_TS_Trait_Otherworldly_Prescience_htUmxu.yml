@@ -10,7 +10,28 @@ system:
   requirements: THOUSAND SONS Adversary only.
   description: <p>Once per scene when rolling Determination for this Adversary, Wounds are negated rather than converted to Shock.</p>
   display: true
-effects: []
+effects:
+  - _id: 6vi5Aai38U0OzlGX
+    name: Otherworldly Prescience
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Otherworldly Prescience (Once a Scene)
+          trigger: dialog
+          script: "[Script.IgnoreShock00000]"
+          options:
+            hideScript: "[Script.NotDetermination]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: OtherworldlyPrescience
+    _key: "!items.effects!htUmxuE7DjngQp5P.6vi5Aai38U0OzlGX"
 ownership:
   default: 0
 flags: {}

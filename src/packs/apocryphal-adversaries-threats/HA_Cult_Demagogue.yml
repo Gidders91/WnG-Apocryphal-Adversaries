@@ -502,7 +502,34 @@ items:
       requirements: ""
       description: <p>DARK COMMUNE Threats within 6m automatically pass Resolve tests.</p>
       display: true
-    effects: []
+    effects:
+      - _id: JpCIB8AfRvsMqyGb
+        name: Faithful Flock
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "6"
+              aura:
+                transferred: true
+            filter: return !this.actor.hasKeyword("DARK COMMUNE") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Faithful Flock
+              trigger: dialog
+              script: "[Script.FaithfulFlock00m]"
+              options:
+                hideScript: "[Script.FaithfulFlock00h]"
+                activateScript: "[Script.FaithfulFlock00a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: FaithfulFlock
+        _key: "!actors.items.effects!hv0PxoRMGAHGvVno.CQLE55xR9Ayxe8G3.JpCIB8AfRvsMqyGb"
     folder: null
     sort: 0
     ownership:
@@ -519,7 +546,27 @@ items:
       requirements: ""
       description: <p>At the start of each round this Threat is alive, the GM gains +1 Ruin for every 6 HERETIC Threats alive in the scene.</p>
       display: true
-    effects: []
+    effects:
+      - _id: nVoC1oNMS7eAlUh7
+        name: Herald of Ruin
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: 1 Ruin for Every 6 HERETICS
+              trigger: startTurn
+              script: "[Script.HeraldOfRuin000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: HeraldOfRuin
+        _key: "!actors.items.effects!hv0PxoRMGAHGvVno.TxMBLpiHsqx0tOoL.nVoC1oNMS7eAlUh7"
     folder: null
     sort: 0
     ownership:
@@ -599,9 +646,31 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
-    effects: []
+        dn: 3
+        type: skill
+        self: true
+        specification: persuasion
+    effects:
+      - _id: NUUhLbUOUditVQQ4
+        name: Prayers to the Dark Gods
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Item
+          scriptData:
+            - label: Suffer Shock
+              trigger: rollTest
+              script: "[Script.PrayerCost000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PrayerTest
+        _key: "!actors.items.effects!hv0PxoRMGAHGvVno.Lwt3SlxvnMWAzFHn.NUUhLbUOUditVQQ4"
     folder: null
     sort: 0
     ownership:

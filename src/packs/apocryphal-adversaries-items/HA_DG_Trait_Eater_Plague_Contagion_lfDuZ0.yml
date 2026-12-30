@@ -10,7 +10,30 @@ system:
   requirements: ""
   description: <p>Each time a DEATH GUARD Threat attacks an enemy within Contagion Range, the attack inflicts a minimum of 1 Wound for each Exalted Icon rolled.</p>
   display: true
-effects: []
+effects:
+  - _id: 6CPj485hejQHVd3r
+    name: Eater Plague
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "24"
+        filter: return this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Minimum Wounds
+          trigger: takeDamage
+          script: "[Script.EaterPlague0000m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: EaterPlague
+    _key: "!items.effects!lfDuZ02aWw8ckVhQ.6CPj485hejQHVd3r"
 ownership:
   default: 0
 flags: {}

@@ -10,7 +10,30 @@ system:
   requirements: ""
   description: "<p>BATTLECRY: Select a single enemy before the first round of combat. Any [LEGION] ally within 6m of the Adversary may re-roll failures on ED against that chosen enemy.</p><p><em>One of the general Adversary Traits applicable to a CHAOS / HERETIC ASTARTES Adversary. (Legion-specific traits from the source are summarised in their legion releases.)</em></p>"
   display: true
-effects: []
+effects:
+  - _id: wDad4ExelqTvZbfq
+    name: Eternal Vendetta
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "6"
+        filter: return !this.actor.hasKeyword("HERETIC ASTARTES") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Eternal Vendetta
+          trigger: rollTest
+          script: "[Script.EternalVenu9Z00m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: EternalVendetta
+    _key: "!items.effects!9LdQfwWLqTjXykqL.wDad4ExelqTvZbfq"
 ownership:
   default: 0
 flags: {}

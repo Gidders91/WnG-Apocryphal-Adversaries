@@ -614,7 +614,32 @@ items:
       requirements: ""
       description: <p>While allied [LEGION] Threats are within 6m of the Exalted Champion, they add +2 ED to the damage of their attacks.</p>
       display: true
-    effects: []
+    effects:
+      - _id: wpMAtKzBUmDsEu7a
+        name: Aspire to Glory
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "6"
+            filter: return !this.actor.hasKeyword("HERETIC ASTARTES") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Aspire to Glory
+              trigger: dialog
+              script: "[Script.AspireToGlory00m]"
+              options:
+                hideScript: "[Script.AspireToGlory00h]"
+                activateScript: "[Script.AspireToGlory00a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AspireToGlory
+        _key: "!actors.items.effects!xP8btkldJYUlvQ59.Q1WdCP3I1EZnM8CT.wpMAtKzBUmDsEu7a"
     folder: null
     sort: 0
     ownership:
@@ -648,7 +673,27 @@ items:
       requirements: ""
       description: <p>Each time this Threat rolls an Exalted Icon on an attack against an enemy with the IMPERIUM keyword, it may immediately roll one additional die on that attack. These additional dice cannot themselves grant extra dice.</p>
       display: true
-    effects: []
+    effects:
+      - _id: pMNDBdbZHtuogOBs
+        name: Death to the False Emperor
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Death to the False Emperor
+              trigger: rollTest
+              script: "[Script.DeathToThel1b00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DeathToTheFalseEmperor
+        _key: "!actors.items.effects!xP8btkldJYUlvQ59.nscegt4rBN7alft6.pMNDBdbZHtuogOBs"
     folder: null
     sort: 0
     ownership:
@@ -665,7 +710,27 @@ items:
       requirements: ""
       description: <p>When making a ranged attack with a BOLT weapon with the Rapid Fire (X) trait, the Threat increases the trait’s rating by +Tier.</p>
       display: true
-    effects: []
+    effects:
+      - _id: fW3ly1DmZikn7bvA
+        name: Malicious Volleys
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Rapid Fire +Tier
+              trigger: prepareOwnedItemBaseData
+              script: "[Script.MaliciousV37300m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MaliciousVolleys
+        _key: "!actors.items.effects!xP8btkldJYUlvQ59.lNjEqfK24WRFELIk.fW3ly1DmZikn7bvA"
     folder: null
     sort: 0
     ownership:

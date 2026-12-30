@@ -10,7 +10,32 @@ system:
   requirements: THOUSAND SONS Adversary only.
   description: <p>While within 3m of this Adversary, THOUSAND SONS Threats reduce the DN penalty of a Multi-Action by 2.</p>
   display: true
-effects: []
+effects:
+  - _id: Tn6Kr6SCXJEdDfWm
+    name: Grand Schemer
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "3"
+        filter: return !this.actor.hasKeyword("THOUSAND SONS") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Grand Schemer
+          trigger: dialog
+          script: "[Script.GrandSchemer000m]"
+          options:
+            hideScript: "[Script.GrandSchemer000h]"
+            activateScript: "[Script.GrandSchemer000a]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: GrandSchemer
+    _key: "!items.effects!DIL6h9hC6WlJPmBb.Tn6Kr6SCXJEdDfWm"
 ownership:
   default: 0
 flags: {}

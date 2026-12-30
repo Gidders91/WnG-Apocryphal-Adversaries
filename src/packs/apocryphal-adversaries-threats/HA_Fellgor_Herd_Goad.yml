@@ -463,7 +463,33 @@ items:
       requirements: ""
       description: <p>When one or more enemies are Wounded and at least one FELLGOR Threat is present, add +1 to Ruin at the start of the round. FELLGOR Threats add +2 to their Resolve when one or more enemies are Wounded.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 7Y0QMAKcbtcM8lVk
+        name: Bloodsense
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: An Enemy Is Wounded
+              trigger: dialog
+              script: "[Script.Bloodsense00000m]"
+              options:
+                hideScript: "[Script.Bloodsense00000h]"
+                activateScript: "[Script.Bloodsense00000a]"
+            - label: An Enemy Is Wounded (Once a Round)
+              trigger: manual
+              script: "[Script.GainRuin00000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Bloodsense
+        _key: "!actors.items.effects!celxqoo0cUqut1R6.7MaoKahe3oMY2wor.7Y0QMAKcbtcM8lVk"
     folder: null
     sort: 0
     ownership:
@@ -497,7 +523,27 @@ items:
       requirements: ""
       description: <p>When the Threat makes an Intimidation Interaction Attack against an enemy within range of their Crackthorn Whip, the target suffers 1d3 Shock.</p>
       display: true
-    effects: []
+    effects:
+      - _id: RgDB4SqjAN39a3f5
+        name: Whip Control
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+          scriptData:
+            - label: 1d3 Shock
+              trigger: immediate
+              script: "[Script.WhipControl0000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: WhipControl
+        _key: "!actors.items.effects!celxqoo0cUqut1R6.t9PE1bE2uEKqePPk.RgDB4SqjAN39a3f5"
     folder: null
     sort: 0
     ownership:
@@ -579,7 +625,34 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 4Lnujvxmm7qec9rk
+        name: "Ruin: Incite Fury"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("FELLGOR") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Incite Fury (Next Test)
+              trigger: dialog
+              script: "[Script.InciteFury00000m]"
+              options:
+                hideScript: "[Script.InciteFury00000h]"
+                activateScript: "[Script.InciteFury00000a]"
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: InciteFury
+        _key: "!actors.items.effects!celxqoo0cUqut1R6.TJzwmZhQDfgqfKx3.4Lnujvxmm7qec9rk"
     folder: null
     sort: 0
     ownership:

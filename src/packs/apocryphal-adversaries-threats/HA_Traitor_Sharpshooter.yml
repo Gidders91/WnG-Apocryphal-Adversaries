@@ -463,7 +463,35 @@ items:
       requirements: ""
       description: <p>When in shadows or cover, this Threat gains +2d on Stealth tests and +2 Defence.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 2JwVAE6y6YQyoeIF
+        name: Camo Cloak
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Camo Cloak in Cover or Shadows
+              trigger: dialog
+              script: "[Script.TraitorCamQNz00m]"
+              options:
+                hideScript: "[Script.TraitorCamQNz00h]"
+            - label: Camo Cloak in Cover or Shadows
+              trigger: dialog
+              script: "[Script.TraitorCamQNz01m]"
+              options:
+                hideScript: "[Script.TraitorCamQNz01h]"
+                activateScript: "[Script.TraitorCamQNz01a]"
+                targeter: true
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TraitorCamoCloak
+        _key: "!actors.items.effects!xDd8lzV11HVfRXqm.6WMNW1kUXFVF7kN4.2JwVAE6y6YQyoeIF"
     folder: null
     sort: 0
     ownership:

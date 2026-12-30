@@ -12,7 +12,79 @@ system:
   keywords: ""
   equipped: false
   traits: []
-effects: []
+effects:
+  - _id: vfLupEPAJZAyChbj
+    name: Gorget of Eternal Hate
+    img: modules/wng-core/assets/icons/gear/gear.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData: []
+      changes:
+        - key: system.combat.resilience.bonus
+          type: add
+          value: 2
+          phase: initial
+          priority: null
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: GorgetOfEternalHate
+    _key: "!items.effects!UwQtJeuMHctF4bhH.vfLupEPAJZAyChbj"
+  - _id: 21Zsnw6urjhSLbmb
+    name: Mortal Wounds [1d3]
+    img: modules/wng-core/assets/icons/gear/gear.webp
+    type: base
+    system:
+      transferData:
+        type: area
+        documentType: Actor
+        area:
+          radius: "3"
+          duration: instantaneous
+        filter: return this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Mortal Wounds
+          trigger: immediate
+          script: "[Script.MortalFromName00]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: GorgetOfEternalHate
+    _key: "!items.effects!UwQtJeuMHctF4bhH.21Zsnw6urjhSLbmb"
+  - _id: LsRhXNBaQx3plrUk
+    name: On Fire
+    img: systems/wrath-and-glory/assets/icons/conditions/onfire.svg
+    type: base
+    system:
+      transferData:
+        type: area
+        documentType: Actor
+        area:
+          radius: "3"
+          duration: instantaneous
+        filter: return this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Add Condition
+          trigger: immediate
+          script: |-
+            await this.actor.addCondition("onfire");
+            return false;
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: GorgetOfEternalHate
+    _key: "!items.effects!UwQtJeuMHctF4bhH.LsRhXNBaQx3plrUk"
 ownership:
   default: 0
 flags: {}

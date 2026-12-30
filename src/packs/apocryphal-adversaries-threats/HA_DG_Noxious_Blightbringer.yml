@@ -588,7 +588,36 @@ items:
       requirements: ""
       description: <p>While an enemy is within Contagion Range (metres = the GM’s current Ruin) of one or more Threats with this Contagion, they reduce their Resilience by 1 and roll 1 fewer die when rolling Determination.</p>
       display: true
-    effects: []
+    effects:
+      - _id: VYMkXJ3I5Tlklihp
+        name: "Contagion: Nurgle’s Gift"
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "24"
+            filter: return this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Resilience -1
+              trigger: preTakeDamage
+              script: "[Script.NurglesGift0000m]"
+              options: {}
+            - label: Nurgle's Gift
+              trigger: dialog
+              script: "[Script.NurglesGift0001m]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.NurglesGift0001a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: NurglesGift
+        _key: "!actors.items.effects!ixZ3TXMHQsdcrY6v.lSLkOOBis8AKeGRl.VYMkXJ3I5Tlklihp"
     folder: null
     sort: 0
     ownership:
@@ -605,7 +634,37 @@ items:
       requirements: ""
       description: <p>A NURGLE Threat does not need to spend Ruin to roll Determination and gains bonus dice on the Determination roll equal to the attack’s ED. NURGLE Threats are immune to the Poisoned condition.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 5gmLxwGRbP83VdpU
+        name: Mark of Nurgle
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Remember the ED
+              trigger: preTakeDamage
+              script: "[Script.MarkOfNurgle000m]"
+              options: {}
+            - label: Mark of Nurgle (the Attack's ED)
+              trigger: dialog
+              script: "[Script.MarkOfNurgle001m]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.MarkOfNurgle001a]"
+            - label: Condition Immunity
+              trigger: updateDocument
+              script: "[Script.MarkOfNurgle002m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MarkOfNurgle
+        _key: "!actors.items.effects!ixZ3TXMHQsdcrY6v.kUqUW1aEia7bHco4.5gmLxwGRbP83VdpU"
     folder: null
     sort: 0
     ownership:
@@ -622,7 +681,29 @@ items:
       requirements: ""
       description: <p>When this Threat rolls Determination, wounds are negated rather than converted into Shock.</p>
       display: true
-    effects: []
+    effects:
+      - _id: fya9edJ3xyIGvRWX
+        name: Disgustingly Resilient
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Wounds Are Negated
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DisgustinglyResilient
+        _key: "!actors.items.effects!ixZ3TXMHQsdcrY6v.HzBYxZ4IEOuIKBz8.fya9edJ3xyIGvRWX"
     folder: null
     sort: 0
     ownership:
@@ -639,7 +720,32 @@ items:
       requirements: ""
       description: <p>An enemy PSYKER within 7m adds +2 DN to any Psychic Mastery test they attempt.</p>
       display: true
-    effects: []
+    effects:
+      - _id: oZSL4OAGup0IJky5
+        name: Empyric Malaise
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "7"
+            filter: return !this.actor.hasKeyword("PSYKER") || this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Empyric Malaise
+              trigger: dialog
+              script: "[Script.EmpyricMalFfY00m]"
+              options:
+                hideScript: "[Script.EmpyricMalFfY00h]"
+                activateScript: "[Script.EmpyricMalFfY00a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: EmpyricMalaise
+        _key: "!actors.items.effects!ixZ3TXMHQsdcrY6v.jWkFyh02wqNDsmJc.oZSL4OAGup0IJky5"
     folder: null
     sort: 0
     ownership:
@@ -656,7 +762,47 @@ items:
       requirements: ""
       description: <p>Any weapon this Threat wields with the Inflict (Poisoned X) trait is coated in virulent disease — a character Poisoned by it suffers 1d3 Mortal Wounds at the start of each of their turns. Flamer-trait weapons inflict Poisoned 4 instead of On Fire.</p>
       display: true
-    effects: []
+    effects:
+      - _id: e6pqu0JRVX4w0vA5
+        name: Plague Weapons
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Plague Weapons
+              trigger: applyDamage
+              script: "[Script.PlagueWeapons00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PlagueWeapons
+        _key: "!actors.items.effects!ixZ3TXMHQsdcrY6v.JJNFp0c4WUN9CxYE.e6pqu0JRVX4w0vA5"
+      - _id: UtU08OvYcUWmvtSk
+        name: Plague Weapons [1d3]
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: other
+            documentType: Actor
+          scriptData:
+            - label: Plague Weapons
+              trigger: startTurn
+              script: "[Script.PoisonRider00000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PlagueWeapons
+        _key: "!actors.items.effects!ixZ3TXMHQsdcrY6v.JJNFp0c4WUN9CxYE.UtU08OvYcUWmvtSk"
     folder: null
     sort: 0
     ownership:
@@ -673,7 +819,27 @@ items:
       requirements: ""
       description: <p>DEATH GUARD Threats may re-roll any failures on Resolve tests.</p>
       display: true
-    effects: []
+    effects:
+      - _id: Ronk2bcRcqnH3nUR
+        name: Remorseless
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Remorseless
+              trigger: rollTest
+              script: "[Script.Remorseless0000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Remorseless
+        _key: "!actors.items.effects!ixZ3TXMHQsdcrY6v.vLvoc0j8q5Fiwzw8.Ronk2bcRcqnH3nUR"
     folder: null
     sort: 0
     ownership:
@@ -690,7 +856,32 @@ items:
       requirements: ""
       description: <p>Allied DEATH GUARD Threats within 7m of this Threat add +1 to their Speed.</p>
       display: true
-    effects: []
+    effects:
+      - _id: OmZpNx9sxPJz7e8y
+        name: Sickening Vitality
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "7"
+            filter: return !this.actor.hasKeyword("DEATH GUARD") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData: []
+          changes:
+            - key: system.combat.speed
+              type: add
+              value: 1
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SickeningVitality
+        _key: "!actors.items.effects!ixZ3TXMHQsdcrY6v.ZoDxGvSOSdsBPz1R.OmZpNx9sxPJz7e8y"
     folder: null
     sort: 0
     ownership:
@@ -724,7 +915,32 @@ items:
       requirements: ""
       description: <p>Enemies within 7m add +2 to the DN of any Resolve tests they attempt.</p>
       display: true
-    effects: []
+    effects:
+      - _id: wlOlChXH6kJdyq4Q
+        name: Tocsin of Misery
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "7"
+            filter: return this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Tocsin of Misery
+              trigger: dialog
+              script: "[Script.TocsinOfMibl600m]"
+              options:
+                hideScript: "[Script.TocsinOfMibl600h]"
+                activateScript: "[Script.TocsinOfMibl600a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TocsinOfMisery
+        _key: "!actors.items.effects!ixZ3TXMHQsdcrY6v.qyHFxBuYYzf4zFOP.wlOlChXH6kJdyq4Q"
     folder: null
     sort: 0
     ownership:

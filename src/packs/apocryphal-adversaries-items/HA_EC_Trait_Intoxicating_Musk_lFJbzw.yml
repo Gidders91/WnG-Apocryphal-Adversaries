@@ -10,7 +10,30 @@ system:
   requirements: ""
   description: <p>Enemies who begin their turn within 3m of this Adversary are Hindered.</p>
   display: true
-effects: []
+effects:
+  - _id: G306l3DtZAe8UOPW
+    name: Intoxicating Musk
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "3"
+        filter: return this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Hindered
+          trigger: startTurn
+          script: "[Script.IntoxicatiGQ800m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: IntoxicatingMusk
+    _key: "!items.effects!lFJbzwzQIrXrPDeK.G306l3DtZAe8UOPW"
 ownership:
   default: 0
 flags: {}

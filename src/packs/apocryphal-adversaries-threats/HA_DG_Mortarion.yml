@@ -623,7 +623,30 @@ items:
       requirements: ""
       description: <p>Allied DEATH GUARD within 7m may re-roll any failures on ED with any weapon that has the Inflict (Poisoned X) quality.</p>
       display: true
-    effects: []
+    effects:
+      - _id: bgpU2YiKxFT7R24q
+        name: Arch-Contaminator
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "7"
+            filter: return !this.actor.hasKeyword("DEATH GUARD") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Arch-Contaminator
+              trigger: rollTest
+              script: "[Script.ArchContamari00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ArchContaminator
+        _key: "!actors.items.effects!bj4EWd7k5nCVUPWA.1ltSgvGE67224MT1.bgpU2YiKxFT7R24q"
     folder: null
     sort: 0
     ownership:
@@ -657,7 +680,36 @@ items:
       requirements: ""
       description: <p>While an enemy is within Contagion Range (metres = the GM’s current Ruin) of a Threat with this Contagion, they reduce their Resilience by 1 and roll 1 fewer die when rolling Determination.</p>
       display: true
-    effects: []
+    effects:
+      - _id: TllTBYcTbyoWpbl1
+        name: "Contagion: Nurgle’s Gift"
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "24"
+            filter: return this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Resilience -1
+              trigger: preTakeDamage
+              script: "[Script.NurglesGift0000m]"
+              options: {}
+            - label: Nurgle's Gift
+              trigger: dialog
+              script: "[Script.NurglesGift0001m]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.NurglesGift0001a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: NurglesGift
+        _key: "!actors.items.effects!bj4EWd7k5nCVUPWA.eYjHCfVpjzWyU2wO.TllTBYcTbyoWpbl1"
     folder: null
     sort: 0
     ownership:
@@ -728,7 +780,47 @@ items:
       requirements: ""
       description: <p>Any weapon this Threat wields with the Inflict (Poisoned X) trait is coated in virulent disease — a Poisoned character suffers 1d3 Mortal Wounds at the start of each turn. Flamer weapons inflict Poisoned 4 instead of On Fire.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 9zcXM5YvrHwtTeaT
+        name: Plague Weapons
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Plague Weapons
+              trigger: applyDamage
+              script: "[Script.PlagueWeapons00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PlagueWeapons
+        _key: "!actors.items.effects!bj4EWd7k5nCVUPWA.HHcvn33kRknOogii.9zcXM5YvrHwtTeaT"
+      - _id: HuivjAZEO1yPlB7O
+        name: Plague Weapons [1d3]
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: other
+            documentType: Actor
+          scriptData:
+            - label: Plague Weapons
+              trigger: startTurn
+              script: "[Script.PoisonRider00000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PlagueWeapons
+        _key: "!actors.items.effects!bj4EWd7k5nCVUPWA.HHcvn33kRknOogii.HuivjAZEO1yPlB7O"
     folder: null
     sort: 0
     ownership:
@@ -745,7 +837,55 @@ items:
       requirements: ""
       description: <p>While allied DEATH GUARD Threats are within 7m of Mortarion, they add +Tier dice when making an Attack, and may re-roll any failures.</p>
       display: true
-    effects: []
+    effects:
+      - _id: nbynLVmHoDirxBdR
+        name: Primarch of the Death Guard
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "7"
+            filter: return !this.actor.hasKeyword("DEATH GUARD") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Primarch of the Death Guard
+              trigger: dialog
+              script: "[Script.LordsOfChaos000m]"
+              options:
+                hideScript: "[Script.LordsOfChaos000h]"
+                activateScript: "[Script.LordsOfChaos000a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: LordsOfChaos
+        _key: "!actors.items.effects!bj4EWd7k5nCVUPWA.0LAQqQ7uJjtPrWHk.nbynLVmHoDirxBdR"
+      - _id: YZ6WVt6zzxIgi4Sx
+        name: Primarch (Re-rolls)
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "7"
+            filter: return !this.actor.hasKeyword("DEATH GUARD") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Primarch (Re-rolls)
+              trigger: rollTest
+              script: "[Script.Primarchs000000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Primarchs
+        _key: "!actors.items.effects!bj4EWd7k5nCVUPWA.0LAQqQ7uJjtPrWHk.YZ6WVt6zzxIgi4Sx"
     folder: null
     sort: 0
     ownership:
@@ -762,7 +902,27 @@ items:
       requirements: ""
       description: <p>DEATH GUARD Threats may re-roll any failures on Resolve tests.</p>
       display: true
-    effects: []
+    effects:
+      - _id: I12iVqrxquFdcACv
+        name: Remorseless
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Remorseless
+              trigger: rollTest
+              script: "[Script.Remorseless0000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Remorseless
+        _key: "!actors.items.effects!bj4EWd7k5nCVUPWA.ZYLEpTNPMMZTUQEv.I12iVqrxquFdcACv"
     folder: null
     sort: 0
     ownership:
@@ -822,7 +982,180 @@ items:
         dn: 7
         type: resolve
         specification: terror
-    effects: []
+    effects:
+      - _id: 1WO1OJ7yCmwl9CNp
+        name: Shamblerot
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "24"
+            filter: return this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Roll 1d6
+              trigger: startTurn
+              script: "[Script.HostOfPlagues00m]"
+              options: {}
+        disabled: true
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: HostOfPlagues
+        _key: "!actors.items.effects!bj4EWd7k5nCVUPWA.q0BpzpxqjQzGEzwB.1WO1OJ7yCmwl9CNp"
+      - _id: 8IVdQdIljBFxdnpM
+        name: Ferric Blight
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "24"
+            filter: return this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Ferric Blight
+              trigger: dialog
+              script: "[Script.HostOfPlagues10m]"
+              options:
+                hideScript: "[Script.HostOfPlagues10h]"
+                activateScript: "[Script.HostOfPlagues10a]"
+                targeter: true
+        disabled: true
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: HostOfPlagues
+        _key: "!actors.items.effects!bj4EWd7k5nCVUPWA.q0BpzpxqjQzGEzwB.8IVdQdIljBFxdnpM"
+      - _id: UEOlgBWbqtlrOYUS
+        name: Gloaming Bloat
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "24"
+            filter: return this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Gloaming Bloat
+              trigger: rollTest
+              script: "[Script.HostOfPlagues20m]"
+              options: {}
+        disabled: true
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: HostOfPlagues
+        _key: "!actors.items.effects!bj4EWd7k5nCVUPWA.q0BpzpxqjQzGEzwB.UEOlgBWbqtlrOYUS"
+      - _id: BEFpFDx8XpYDuWJI
+        name: Eater Plague
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "24"
+            filter: return this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Minimum Wounds
+              trigger: takeDamage
+              script: "[Script.HostOfPlagues30m]"
+              options: {}
+        disabled: true
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: HostOfPlagues
+        _key: "!actors.items.effects!bj4EWd7k5nCVUPWA.q0BpzpxqjQzGEzwB.BEFpFDx8XpYDuWJI"
+      - _id: KFwnRKLVyHlJ0oJz
+        name: Sanguous Flux
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "24"
+            filter: return this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Bleeding
+              trigger: takeDamage
+              script: "[Script.HostOfPlagues40m]"
+              options: {}
+            - label: Sanguous Flux
+              trigger: dialog
+              script: "[Script.HostOfPlagues41m]"
+              options:
+                hideScript: "[Script.NotResolve000000]"
+                activateScript: "[Script.HostOfPlagues41a]"
+        disabled: true
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: HostOfPlagues
+        _key: "!actors.items.effects!bj4EWd7k5nCVUPWA.q0BpzpxqjQzGEzwB.KFwnRKLVyHlJ0oJz"
+      - _id: kEK9NPdkneQTlBDn
+        name: The Droning
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "24"
+            filter: return this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Toughness or Staggered
+              trigger: startTurn
+              script: "[Script.HostOfPlagues50m]"
+              options: {}
+        disabled: true
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: HostOfPlagues
+        _key: "!actors.items.effects!bj4EWd7k5nCVUPWA.q0BpzpxqjQzGEzwB.kEK9NPdkneQTlBDn"
+      - _id: YPloE6HuBTFR7GRJ
+        name: Nurgle's Fruit
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "24"
+            filter: return this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Nurgle's Fruit (Ignore Cover)
+              trigger: dialog
+              script: "[Script.IgnoreCover00000]"
+              options:
+                hideScript: "[Script.HostOfPlagues60h]"
+                activateScript: "[Script.HostOfPlagues60a]"
+                targeter: true
+        disabled: true
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: HostOfPlagues
+        _key: "!actors.items.effects!bj4EWd7k5nCVUPWA.q0BpzpxqjQzGEzwB.YPloE6HuBTFR7GRJ"
     folder: null
     sort: 0
     ownership:
@@ -904,7 +1237,34 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: fuXDwRrH5vYefEpR
+        name: "Ruin: Infectious Onslaught"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: area
+            documentType: Actor
+            area:
+              radius: "60"
+            filter: return !this.actor.hasKeyword("DEATH GUARD") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Sustained
+              trigger: prepareOwnedItemBaseData
+              script: "[Script.Infectiousuqq00m]"
+              options: {}
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: InfectiousOnslaught
+        _key: "!actors.items.effects!bj4EWd7k5nCVUPWA.DpUTboy0XWeJ2NKr.fuXDwRrH5vYefEpR"
     folder: null
     sort: 0
     ownership:
@@ -945,7 +1305,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: KnLQocsyrfB6y4pd
+        name: Add 2 Ruin
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Slain
+              trigger: manual
+              script: "[Script.ReturnsLater000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ReturnsLater
+        _key: "!actors.items.effects!bj4EWd7k5nCVUPWA.9AZBuffw8pcVHFIp.KnLQocsyrfB6y4pd"
     folder: null
     sort: 0
     ownership:

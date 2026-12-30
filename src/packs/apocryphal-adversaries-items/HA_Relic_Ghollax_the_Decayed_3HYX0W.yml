@@ -12,7 +12,53 @@ system:
   keywords: ""
   equipped: false
   traits: []
-effects: []
+effects:
+  - _id: CZUndRc9mqKTzqHA
+    name: Daemon Weapon
+    img: modules/wng-core/assets/icons/gear/gear.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Daemon Weapon
+          trigger: dialog
+          script: "[Script.DaemonWeapon000m]"
+          options:
+            hideScript: "[Script.DaemonWeapon000h]"
+            activateScript: "[Script.DaemonWeapon000a]"
+        - label: Complication
+          trigger: rollWeaponTest
+          script: "[Script.DaemonWeapon001m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: DaemonWeapon
+    _key: "!items.effects!3HYX0WR0MxqasYAd.CZUndRc9mqKTzqHA"
+  - _id: SeMFos4VPq9QYGnW
+    name: G'holl'ax, the Decayed
+    img: modules/wng-core/assets/icons/gear/gear.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: No Determination
+          trigger: preApplyDamage
+          script: "[Script.Ghollax00000000m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: Ghollax
+    _key: "!items.effects!3HYX0WR0MxqasYAd.SeMFos4VPq9QYGnW"
 ownership:
   default: 0
 flags: {}

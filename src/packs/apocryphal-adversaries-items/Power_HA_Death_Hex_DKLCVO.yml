@@ -40,7 +40,31 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: 99HoV3gmylualDlI
+    name: Death Hex
+    img: modules/wng-core/assets/icons/powers/power.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+      scriptData:
+        - label: No Determination
+          trigger: preTakeDamage
+          script: "[Script.NoDetermination0]"
+          options: {}
+        - label: Ends on the Source's Next Turn
+          trigger: updateCombat
+          script: "[Script.UntilSourceTurn0]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: NoDeterminationHex
+    _key: "!items.effects!DKLCVO0uQig4raSR.99HoV3gmylualDlI"
 ownership:
   default: 0
 flags: {}

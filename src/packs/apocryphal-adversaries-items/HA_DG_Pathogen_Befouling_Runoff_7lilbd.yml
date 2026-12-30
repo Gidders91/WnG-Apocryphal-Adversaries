@@ -10,7 +10,33 @@ system:
   requirements: ""
   description: "<p>The target does not benefit from being in Cover against attacks from this weapon.</p><p><em>A Deadly Pathogen upgrades a single Plague Weapon (not a Relic of Decay or grenade): increase its damage by +1ED and apply this effect.</em></p>"
   display: true
-effects: []
+effects:
+  - _id: L3ddXx6VfPuf2tlo
+    name: Befouling Runoff [weapon name]
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Deadly Pathogen
+          trigger: prepareOwnedItemBaseData
+          script: "[Script.PlagueWeapon0000]"
+          options: {}
+        - label: Befouling Runoff (Ignore Cover)
+          trigger: dialog
+          script: "[Script.IgnoreCover00000]"
+          options:
+            hideScript: "[Script.BefoulingRUlj01h]"
+            activateScript: "[Script.BefoulingRUlj01a]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: BefoulingRunoff
+    _key: "!items.effects!7lilbdPo53ZQyRpf.L3ddXx6VfPuf2tlo"
 ownership:
   default: 0
 flags: {}

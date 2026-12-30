@@ -10,7 +10,27 @@ system:
   requirements: ""
   description: "<p>The weapon gains the Mortal (1) quality.</p><p><em>A Deadly Pathogen upgrades a single Plague Weapon (not a Relic of Decay or grenade): increase its damage by +1ED and apply this effect.</em></p>"
   display: true
-effects: []
+effects:
+  - _id: To7BJdfznZittgFS
+    name: Virulent Fever [weapon name]
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Deadly Pathogen
+          trigger: prepareOwnedItemBaseData
+          script: "[Script.VirulentFever00m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: VirulentFever
+    _key: "!items.effects!xN21pUiX34VAhXSY.To7BJdfznZittgFS"
 ownership:
   default: 0
 flags: {}

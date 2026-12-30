@@ -45,7 +45,31 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: xhgVrM9CVfQryUVK
+    name: Mortal Wounds [1d3]
+    img: modules/wng-core/assets/icons/powers/power.webp
+    type: base
+    system:
+      transferData:
+        type: area
+        documentType: Actor
+        area:
+          radius: "3"
+          duration: instantaneous
+        filter: return this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Mortal Wounds
+          trigger: immediate
+          script: "[Script.MortalFromName00]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: AstralBlast
+    _key: "!items.effects!S8X6EzXU6dVbsrHL.xhgVrM9CVfQryUVK"
 ownership:
   default: 0
 flags: {}

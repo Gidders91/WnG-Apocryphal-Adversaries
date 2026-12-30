@@ -544,7 +544,30 @@ items:
       requirements: ""
       description: <p>Enemies who begin their turn within 8m of Angron become Hindered.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 8unk1NIVaA7VGfOU
+        name: The Red Angel
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "8"
+            filter: return this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Hindered
+              trigger: startTurn
+              script: "[Script.TheRedAngel0000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TheRedAngel
+        _key: "!actors.items.effects!heNoOBUVfp7FavOt.6RN2O7xg0IDygiLW.8unk1NIVaA7VGfOU"
     folder: null
     sort: 0
     ownership:
@@ -598,7 +621,32 @@ items:
       requirements: ""
       description: <p>While allied WORLD EATERS Threats are within 8m of Angron, they add +Tier dice when making an Attack.</p>
       display: true
-    effects: []
+    effects:
+      - _id: zN4gIsOaR9eJlxdz
+        name: Lord of the Arena
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "8"
+            filter: return !this.actor.hasKeyword("WORLD EATERS") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Lord of the Arena
+              trigger: dialog
+              script: "[Script.LordsOfChaos000m]"
+              options:
+                hideScript: "[Script.LordsOfChaos000h]"
+                activateScript: "[Script.LordsOfChaos000a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: LordsOfChaos
+        _key: "!actors.items.effects!heNoOBUVfp7FavOt.nmWmce7ddLA805nc.zN4gIsOaR9eJlxdz"
     folder: null
     sort: 0
     ownership:
@@ -615,7 +663,55 @@ items:
       requirements: ""
       description: "<p>When Angron makes a Charge action, or begins his turn Engaged with one or more enemies, he may choose one option until the start of his next turn: Infectious Rage (WORLD EATERS allies within 8m reduce multi-attack DN penalty by 2); Glorious Bloodletting (WORLD EATERS allies within 8m may re-roll 1s on melee attacks); Righteous Slaughter (enemies within 8m cannot Fall Back).</p>"
       display: true
-    effects: []
+    effects:
+      - _id: XolHBqv7iJa1cmFd
+        name: Infectious Rage
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "8"
+            filter: return !this.actor.hasKeyword("WORLD EATERS") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Infectious Rage
+              trigger: dialog
+              script: "[Script.WrathfulPrWbc00m]"
+              options:
+                hideScript: "[Script.WrathfulPrWbc00h]"
+                activateScript: "[Script.WrathfulPrWbc00a]"
+        disabled: true
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: WrathfulPresence
+        _key: "!actors.items.effects!heNoOBUVfp7FavOt.5IBeIIeu51x28dXw.XolHBqv7iJa1cmFd"
+      - _id: td8OEgJHqM4Kqym1
+        name: Glorious Bloodletting
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "8"
+            filter: return !this.actor.hasKeyword("WORLD EATERS") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Glorious Bloodletting
+              trigger: rollTest
+              script: "[Script.WrathfulPrWbc10m]"
+              options: {}
+        disabled: true
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: WrathfulPresence
+        _key: "!actors.items.effects!heNoOBUVfp7FavOt.5IBeIIeu51x28dXw.td8OEgJHqM4Kqym1"
     folder: null
     sort: 0
     ownership:
@@ -632,7 +728,52 @@ items:
       requirements: ""
       description: <p>A KHORNE Threat adds +1ED to damage when making an All-Out Attack and may become Frenzied as a simple action. This cannot be taken by a PSYKER.</p>
       display: true
-    effects: []
+    effects:
+      - _id: E5krewjNEAU71Wi0
+        name: Mark of Khorne
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Mark of Khorne (All-Out Attack)
+              trigger: dialog
+              script: "[Script.MarkOfKhorne000m]"
+              options:
+                hideScript: "[Script.MarkOfKhorne000h]"
+                activateScript: "[Script.MarkOfKhorne000a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MarkOfKhorne
+        _key: "!actors.items.effects!heNoOBUVfp7FavOt.wqsmyjvRi3VqI5dM.E5krewjNEAU71Wi0"
+      - _id: x9QiRsIDG0ssz3bF
+        name: Frenzied
+        img: systems/wrath-and-glory/assets/icons/conditions/frenzied.svg
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            selfOnly: true
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("frenzied");
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MarkOfKhorne
+        _key: "!actors.items.effects!heNoOBUVfp7FavOt.wqsmyjvRi3VqI5dM.x9QiRsIDG0ssz3bF"
     folder: null
     sort: 0
     ownership:
@@ -649,7 +790,29 @@ items:
       requirements: ""
       description: <p>When a WORLD EATERS Threat takes the Charge action, add +1ED to the attack’s damage. (Requires the Mark of Khorne.)</p>
       display: true
-    effects: []
+    effects:
+      - _id: QjE9AgzyM5OSJSJL
+        name: World Eaters [Legion]
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: World Eaters [Legion]
+              trigger: dialog
+              script: "[Script.WorldEaters0000m]"
+              options:
+                hideScript: "[Script.WorldEaters0000h]"
+                activateScript: "[Script.WorldEaters0000a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: WorldEaters
+        _key: "!actors.items.effects!heNoOBUVfp7FavOt.W22154OO6e1F2drw.QjE9AgzyM5OSJSJL"
     folder: null
     sort: 0
     ownership:
@@ -794,7 +957,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: fxhJ95bVzKCo2CQm
+        name: Add 2 Ruin
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Slain
+              trigger: manual
+              script: "[Script.ReturnsLater000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ReturnsLater
+        _key: "!actors.items.effects!heNoOBUVfp7FavOt.jmq7mCqa0JXhgXIz.fxhJ95bVzKCo2CQm"
     folder: null
     sort: 0
     ownership:

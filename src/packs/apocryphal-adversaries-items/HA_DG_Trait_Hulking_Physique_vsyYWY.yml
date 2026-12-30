@@ -10,7 +10,31 @@ system:
   requirements: ""
   description: <p>The Adversary’s Maximum Wounds are increased by +Tier. The maximum Wounds the Adversary can lose to a single attack equals the total Icons rolled on the attack’s ED. If Average, its Size becomes Large.</p>
   display: true
-effects: []
+effects:
+  - _id: MzpswAx1MjNRpd4c
+    name: Hulking Physique
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Maximum Wounds
+          trigger: prepareDerivedData
+          script: "[Script.HulkingPhyiNV00m]"
+          options: {}
+        - label: Maximum Wounds from One Attack
+          trigger: takeDamage
+          script: "[Script.HulkingPhyiNV01m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: HulkingPhysique
+    _key: "!items.effects!vsyYWYbWmHwJgNVS.MzpswAx1MjNRpd4c"
 ownership:
   default: 0
 flags: {}

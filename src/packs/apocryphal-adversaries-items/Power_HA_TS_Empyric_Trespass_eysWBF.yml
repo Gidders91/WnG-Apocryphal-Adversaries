@@ -40,7 +40,34 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: FcKflUEIZKaMWUDN
+    name: Empyric Trespass
+    img: modules/wng-core/assets/icons/powers/power.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+      scriptData:
+        - label: Empyric Trespass
+          trigger: dialog
+          script: "[Script.EmpyricTreiT400m]"
+          options:
+            hideScript: "[Script.EmpyricTreiT400h]"
+            activateScript: "[Script.EmpyricTreiT400a]"
+            targeter: true
+        - label: Ends on the Source's Next Turn
+          trigger: updateCombat
+          script: "[Script.UntilSourceTurn0]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: EmpyricTrespass
+    _key: "!items.effects!eysWBFXZOcvcMhyo.FcKflUEIZKaMWUDN"
 ownership:
   default: 0
 flags: {}

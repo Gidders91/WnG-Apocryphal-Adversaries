@@ -10,7 +10,33 @@ system:
   requirements: ""
   description: "<p>If the weapon has Blast (X), increase the Blast rating by +2. If it has Flamer, count the wielder’s Ballistic Skill as 2 higher.</p><p><em>A Deadly Pathogen upgrades a single Plague Weapon (not a Relic of Decay or grenade): increase its damage by +1ED and apply this effect.</em></p>"
   display: true
-effects: []
+effects:
+  - _id: BBhdLWeyIRCZrVZD
+    name: Viscous Death [weapon name]
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Deadly Pathogen
+          trigger: prepareOwnedItemBaseData
+          script: "[Script.ViscousDeath000m]"
+          options: {}
+        - label: Viscous Death (Flamer)
+          trigger: dialog
+          script: "[Script.ViscousDeath001m]"
+          options:
+            hideScript: "[Script.ViscousDeath001h]"
+            activateScript: "[Script.ViscousDeath001a]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: ViscousDeath
+    _key: "!items.effects!f7ibfdywjD1WaoNu.BBhdLWeyIRCZrVZD"
 ownership:
   default: 0
 flags: {}

@@ -730,7 +730,27 @@ items:
       requirements: ""
       description: <p>Each time this Threat rolls an Exalted Icon on an attack against an enemy with the IMPERIUM keyword, it may immediately roll one additional die on that attack. These additional dice cannot themselves grant extra dice.</p>
       display: true
-    effects: []
+    effects:
+      - _id: ow6ZtHQQRgtW35vc
+        name: Death to the False Emperor
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Death to the False Emperor
+              trigger: rollTest
+              script: "[Script.DeathToThel1b00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DeathToTheFalseEmperor
+        _key: "!actors.items.effects!bY6psVQiBhgbzGU5.UjxyI7HVBeqeY25J.ow6ZtHQQRgtW35vc"
     folder: null
     sort: 0
     ownership:
@@ -747,7 +767,32 @@ items:
       requirements: ""
       description: <p>An EMPEROR'S CHILDREN Threat may ignore up to 2 DN worth of penalties to any attack. If any Exalted Icons are rolled on the damage roll of an attack, the attack's AP is improved by 1.</p>
       display: true
-    effects: []
+    effects:
+      - _id: gsABrcFcNNTHi0E5
+        name: Emperor's Children [Legion]
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ignore up to 2 DN of Penalties
+              trigger: dialog
+              script: "[Script.EmperorsChKlu00m]"
+              options:
+                hideScript: "[Script.EmperorsChKlu00h]"
+            - label: Improve AP
+              trigger: preApplyDamage
+              script: "[Script.EmperorsChKlu01m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: EmperorsChildren
+        _key: "!actors.items.effects!bY6psVQiBhgbzGU5.2WpDRFrcyzCddYBU.gsABrcFcNNTHi0E5"
     folder: null
     sort: 0
     ownership:
@@ -764,7 +809,27 @@ items:
       requirements: ""
       description: <p>When making a ranged attack with a BOLT weapon with the Rapid Fire (X) trait, the Threat increases the trait’s rating by +Tier.</p>
       display: true
-    effects: []
+    effects:
+      - _id: UaIL0HxEmx08JatT
+        name: Malicious Volleys
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Rapid Fire +Tier
+              trigger: prepareOwnedItemBaseData
+              script: "[Script.MaliciousV37300m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MaliciousVolleys
+        _key: "!actors.items.effects!bY6psVQiBhgbzGU5.q0suddmCsv1YfYlH.UaIL0HxEmx08JatT"
     folder: null
     sort: 0
     ownership:
@@ -798,7 +863,27 @@ items:
       requirements: ""
       description: <p>When this Threat inflicts one or more Wounds with a ranged attack, the target and all enemies within 3m must pass a DN 3 Fear Test.</p>
       display: true
-    effects: []
+    effects:
+      - _id: msqDaOwxE7w7qmqy
+        name: Riotous Cacophony
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Riotous Cacophony
+              trigger: rollTest
+              script: "[Script.RiotousCacAte00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: RiotousCacophony
+        _key: "!actors.items.effects!bY6psVQiBhgbzGU5.1nRSsuKEyfYBcSzw.msqDaOwxE7w7qmqy"
     folder: null
     sort: 0
     ownership:
@@ -815,7 +900,28 @@ items:
       requirements: ""
       description: <p>Sonic weapons have the Cacophony trait (attacks ignore cover bonuses to Defence). When a SLAANESH Threat with a Sonic weapon hits a target already hit by other Sonic weapons since its last turn, add +1 ED for each Sonic weapon that has hit it.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 5a0o433Jp5n8CGOj
+        name: Sonic Weapons
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Target Already Hit by a Sonic Weapon
+              trigger: dialog
+              script: "[Script.SonicWeapons000m]"
+              options:
+                hideScript: "[Script.SonicWeapons000h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SonicWeapons
+        _key: "!actors.items.effects!bY6psVQiBhgbzGU5.cq2aZRMKtvFEesy8.5a0o433Jp5n8CGOj"
     folder: null
     sort: 0
     ownership:

@@ -10,7 +10,33 @@ system:
   requirements: ""
   description: <p>Enemies within Contagion Range gain no Cover bonus to Defence against attacks from DEATH GUARD threats.</p>
   display: true
-effects: []
+effects:
+  - _id: qv5cfAm7lYkCsdas
+    name: Nurgle's Fruit
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "24"
+        filter: return this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Nurgle's Fruit (Ignore Cover)
+          trigger: dialog
+          script: "[Script.IgnoreCover00000]"
+          options:
+            hideScript: "[Script.NurglesFruit000h]"
+            activateScript: "[Script.NurglesFruit000a]"
+            targeter: true
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: NurglesFruit
+    _key: "!items.effects!gGPfwO0Y2JH3eDnq.qv5cfAm7lYkCsdas"
 ownership:
   default: 0
 flags: {}

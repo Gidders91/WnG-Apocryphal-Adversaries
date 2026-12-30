@@ -12,7 +12,30 @@ system:
   keywords: ""
   equipped: false
   traits: []
-effects: []
+effects:
+  - _id: BdC9EIweQ0K5pI2H
+    name: Tollkeeper
+    img: modules/wng-core/assets/icons/gear/gear.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "7"
+        filter: return !this.actor.hasKeyword("DEATH GUARD") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Tollkeeper
+          trigger: rollTest
+          script: "[Script.Tollkeeper00000m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: Tollkeeper
+    _key: "!items.effects!7QY72K2RFLu0h510.BdC9EIweQ0K5pI2H"
 ownership:
   default: 0
 flags: {}

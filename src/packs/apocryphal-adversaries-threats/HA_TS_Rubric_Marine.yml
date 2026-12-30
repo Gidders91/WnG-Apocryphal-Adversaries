@@ -567,7 +567,33 @@ items:
       requirements: ""
       description: <p>This Threat rolls 1 additional die when rolling Determination and may re-roll any dice which roll 1s. It does not convert Wounds to Shock — each Icon simply negates one Wound suffered.</p>
       display: true
-    effects: []
+    effects:
+      - _id: NHpeQsey6giEBrw7
+        name: All is Dust
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Wounds Are Negated
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+            - label: All is Dust
+              trigger: rollTest
+              script: "[Script.AllIsDust000001m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AllIsDust
+        _key: "!actors.items.effects!s8Zro0AZYdBzdZ42.hZYpRy7U1qyTOjSA.NHpeQsey6giEBrw7"
     folder: null
     sort: 0
     ownership:
@@ -584,7 +610,40 @@ items:
       requirements: ""
       description: <p>This Threat is unaffected by abilities which target the mind and automatically succeeds at all Resolve and Conviction tests. It adds +2 DN to any skill test attempted when there is no THOUSAND SONS PSYKER within 6m.</p>
       display: true
-    effects: []
+    effects:
+      - _id: wQDWJfwvA7jEX7RX
+        name: Arcane Automata
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Arcane Automata
+              trigger: dialog
+              script: "[Script.ArcaneAutoq0F00m]"
+              options:
+                hideScript: "[Script.ArcaneAutoq0F00h]"
+                activateScript: "[Script.ArcaneAutoq0F00a]"
+            - label: Arcane Automata
+              trigger: dialog
+              script: "[Script.ArcaneAutoq0F01m]"
+              options:
+                hideScript: "[Script.ArcaneAutoq0F01h]"
+                activateScript: "[Script.ArcaneAutoq0F01a]"
+            - label: No THOUSAND SONS PSYKER within 6m
+              trigger: dialog
+              script: "[Script.ArcaneAutoq0F02m]"
+              options:
+                hideScript: "[Script.ArcaneAutoq0F02h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ArcaneAutomata
+        _key: "!actors.items.effects!s8Zro0AZYdBzdZ42.prr8ouX7RniuBOt3.wQDWJfwvA7jEX7RX"
     folder: null
     sort: 0
     ownership:
@@ -601,7 +660,27 @@ items:
       requirements: ""
       description: <p>When making a ranged attack with a BOLT weapon with the Rapid Fire (X) trait, the Threat increases the trait’s rating by +Tier.</p>
       display: true
-    effects: []
+    effects:
+      - _id: p0wt8RNZgAWBdy1J
+        name: Malicious Volleys
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Rapid Fire +Tier
+              trigger: prepareOwnedItemBaseData
+              script: "[Script.MaliciousV37300m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MaliciousVolleys
+        _key: "!actors.items.effects!s8Zro0AZYdBzdZ42.jKrtUeetMVPK42PZ.p0wt8RNZgAWBdy1J"
     folder: null
     sort: 0
     ownership:
@@ -618,7 +697,27 @@ items:
       requirements: ""
       description: <p>Once per scene, when rolling Determination, a TZEENTCH Threat may instantly reduce an attack’s damage to 0 without rolling. TZEENTCH PSYKERS know one additional psychic power.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 2PdTfBMQ9jfl4Epa
+        name: Mark of Tzeentch
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Mark of Tzeentch
+              trigger: rollTest
+              script: "[Script.MarkOfTzeewbm00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MarkOfTzeentch
+        _key: "!actors.items.effects!s8Zro0AZYdBzdZ42.PCA4nR447HDfaMjq.2PdTfBMQ9jfl4Epa"
     folder: null
     sort: 0
     ownership:

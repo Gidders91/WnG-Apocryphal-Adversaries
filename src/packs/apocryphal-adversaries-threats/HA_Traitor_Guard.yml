@@ -492,7 +492,33 @@ items:
       requirements: ""
       description: "<p>HUMAN WAVES: The GM gains 1 Ruin whenever this Mob fails a Resolve test or is wiped out. BRING IT DOWN!: The Mob gains +2ED when all members attack the same target.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: 1vkkCpBrW3dvOztZ
+        name: "Mob: Human Waves & Bring It Down!"
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Bring It Down!
+              trigger: dialog
+              script: "[Script.TraitorMob00000m]"
+              options:
+                hideScript: "[Script.TraitorMob00000h]"
+                activateScript: "[Script.TraitorMob00000a]"
+            - label: Human Waves
+              trigger: rollTest
+              script: "[Script.TraitorMob00001m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TraitorMob
+        _key: "!actors.items.effects!fG1V3Zf2YcG1cuGC.PKwIEKZRjMeEK5Cd.1vkkCpBrW3dvOztZ"
     folder: null
     sort: 0
     ownership:
@@ -533,7 +559,29 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: yluEC6K6vc2gwu6e
+        name: Bayonet Charge
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Bayonet Charge
+              trigger: dialog
+              script: "[Script.BayonetCharge00m]"
+              options:
+                hideScript: "[Script.NotMelee00000000]"
+                activateScript: "[Script.BayonetCharge00a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: BayonetCharge
+        _key: "!actors.items.effects!fG1V3Zf2YcG1cuGC.HaQSqmGEPmkuZ993.yluEC6K6vc2gwu6e"
     folder: null
     sort: 0
     ownership:

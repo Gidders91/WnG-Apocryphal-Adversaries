@@ -521,7 +521,32 @@ items:
       requirements: ""
       description: <p>While allied EMPEROR'S CHILDREN Threats are within 6m, they add +Tier dice when making an Attack.</p>
       display: true
-    effects: []
+    effects:
+      - _id: FtNWCrDPnPZ05wpk
+        name: Lord of Chaos
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "6"
+            filter: return !this.actor.hasKeyword("EMPEROR'S CHILDREN") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Lord of Chaos
+              trigger: dialog
+              script: "[Script.LordsOfChaos000m]"
+              options:
+                hideScript: "[Script.LordsOfChaos000h]"
+                activateScript: "[Script.LordsOfChaos000a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: LordsOfChaos
+        _key: "!actors.items.effects!YC89ZgyGmRbOuLTk.EylEo5robsZvuAor.FtNWCrDPnPZ05wpk"
     folder: null
     sort: 0
     ownership:
@@ -555,7 +580,27 @@ items:
       requirements: ""
       description: <p>Each time this Threat rolls an Exalted Icon on an attack against an enemy with the IMPERIUM keyword, it may immediately roll one additional die on that attack. These additional dice cannot themselves grant extra dice.</p>
       display: true
-    effects: []
+    effects:
+      - _id: JL5IGwNCz2egJKJl
+        name: Death to the False Emperor
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Death to the False Emperor
+              trigger: rollTest
+              script: "[Script.DeathToThel1b00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DeathToTheFalseEmperor
+        _key: "!actors.items.effects!YC89ZgyGmRbOuLTk.1bs1g4xCZk16MNV6.JL5IGwNCz2egJKJl"
     folder: null
     sort: 0
     ownership:
@@ -572,7 +617,27 @@ items:
       requirements: ""
       description: <p>Lucius gains 1 Ruin each time an enemy makes a successful melee attack against him.</p>
       display: true
-    effects: []
+    effects:
+      - _id: BS7UbM2Eelh3cxRv
+        name: Duellist's Pride
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Gain Ruin When Hit in Melee
+              trigger: takeDamage
+              script: "[Script.DuellistsPWYr00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DuellistsPride
+        _key: "!actors.items.effects!YC89ZgyGmRbOuLTk.XWAbyv6JhhGS6fpS.BS7UbM2Eelh3cxRv"
     folder: null
     sort: 0
     ownership:
@@ -589,7 +654,50 @@ items:
       requirements: ""
       description: <p>Lucius may re-roll any dice which roll failures when making a melee attack. Enemies in engagement range at the start of their turn become Hindered.</p>
       display: true
-    effects: []
+    effects:
+      - _id: R8KS6bDEEcMMftfS
+        name: Faultless Duellist
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Faultless Duellist
+              trigger: rollTest
+              script: "[Script.FaultlessDQcJ00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: FaultlessDuellist
+        _key: "!actors.items.effects!YC89ZgyGmRbOuLTk.ZvHdrcIzRba4uEY9.R8KS6bDEEcMMftfS"
+      - _id: BT2SuBaUqaWsXgvD
+        name: Faultless Duellist (Engaged)
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "2"
+            filter: return this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Hindered
+              trigger: startTurn
+              script: "[Script.FaultlessDQcJ10m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: FaultlessDuellist
+        _key: "!actors.items.effects!YC89ZgyGmRbOuLTk.ZvHdrcIzRba4uEY9.BT2SuBaUqaWsXgvD"
     folder: null
     sort: 0
     ownership:
@@ -606,7 +714,27 @@ items:
       requirements: ""
       description: <p>When making a ranged attack with a BOLT weapon with the Rapid Fire (X) trait, the Threat increases the trait’s rating by +Tier.</p>
       display: true
-    effects: []
+    effects:
+      - _id: rPxu25fBVg6H98Kz
+        name: Malicious Volleys
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Rapid Fire +Tier
+              trigger: prepareOwnedItemBaseData
+              script: "[Script.MaliciousV37300m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MaliciousVolleys
+        _key: "!actors.items.effects!YC89ZgyGmRbOuLTk.gI5uqpsRQu4HmOGE.rPxu25fBVg6H98Kz"
     folder: null
     sort: 0
     ownership:
@@ -623,7 +751,28 @@ items:
       requirements: ""
       description: <p>Sonic weapons have the Cacophony trait (attacks ignore cover bonuses to Defence). When a SLAANESH Threat with a Sonic weapon hits a target already hit by other Sonic weapons since its last turn, add +1 ED for each Sonic weapon that has hit it.</p>
       display: true
-    effects: []
+    effects:
+      - _id: BRf52pKG60l5kzI4
+        name: Sonic Weapons
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Target Already Hit by a Sonic Weapon
+              trigger: dialog
+              script: "[Script.SonicWeapons000m]"
+              options:
+                hideScript: "[Script.SonicWeapons000h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SonicWeapons
+        _key: "!actors.items.effects!YC89ZgyGmRbOuLTk.TECeVKVMzcUnKknF.BRf52pKG60l5kzI4"
     folder: null
     sort: 0
     ownership:

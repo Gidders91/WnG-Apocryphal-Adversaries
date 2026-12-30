@@ -739,7 +739,27 @@ items:
       requirements: ""
       description: <p>Each time this Threat rolls an Exalted Icon on an attack against an enemy with the IMPERIUM keyword, it may immediately roll one additional die on that attack. These additional dice cannot themselves grant extra dice.</p>
       display: true
-    effects: []
+    effects:
+      - _id: O97Qu7DcbS9cUs0g
+        name: Death to the False Emperor
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Death to the False Emperor
+              trigger: rollTest
+              script: "[Script.DeathToThel1b00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DeathToTheFalseEmperor
+        _key: "!actors.items.effects!Gj36I9A8Tf0k3VcB.MyGX8AV3BOXzk3aX.O97Qu7DcbS9cUs0g"
     folder: null
     sort: 0
     ownership:
@@ -773,7 +793,27 @@ items:
       requirements: ""
       description: <p>When making a ranged attack with a BOLT weapon with the Rapid Fire (X) trait, the Threat increases the trait’s rating by +Tier.</p>
       display: true
-    effects: []
+    effects:
+      - _id: n1LyoNzOq48FnrT9
+        name: Malicious Volleys
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Rapid Fire +Tier
+              trigger: prepareOwnedItemBaseData
+              script: "[Script.MaliciousV37300m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MaliciousVolleys
+        _key: "!actors.items.effects!Gj36I9A8Tf0k3VcB.P7llc4Rqx0wyHjrA.n1LyoNzOq48FnrT9"
     folder: null
     sort: 0
     ownership:
@@ -829,9 +869,32 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
-    effects: []
+        dn: 3
+        type: skill
+        self: true
+        specification: tech
+    effects:
+      - _id: 6q7GI5NY8zhf1NEj
+        name: Heal [1d3]
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("CHAOS") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Heal
+              trigger: immediate
+              script: "[Script.HealFromName0000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MasterOfMechanisms
+        _key: "!actors.items.effects!Gj36I9A8Tf0k3VcB.9j0uPii60WgIbkfE.6q7GI5NY8zhf1NEj"
     folder: null
     sort: 0
     ownership:
@@ -872,7 +935,34 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: IDgpI2K9Dbir5NKh
+        name: "Ruin: Enrage Machine Spirits"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("CHAOS") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Enrage Machine Spirits
+              trigger: dialog
+              script: "[Script.MachineSpiTS300m]"
+              options:
+                hideScript: "[Script.MachineSpiTS300h]"
+                activateScript: "[Script.MachineSpiTS300a]"
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MachineSpirits
+        _key: "!actors.items.effects!Gj36I9A8Tf0k3VcB.Hql6f1Q5haDrHqPk.IDgpI2K9Dbir5NKh"
     folder: null
     sort: 0
     ownership:

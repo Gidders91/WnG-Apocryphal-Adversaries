@@ -40,7 +40,38 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: s2MgSA8UtUkAozpK
+    name: Weaver of Fates
+    img: modules/wng-core/assets/icons/powers/power.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return !this.actor.hasKeyword("TZEENTCH") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Determination against Mortal Wounds
+          trigger: preTakeDamage
+          script: "[Script.MortalDetermi2jU]"
+          options: {}
+        - label: Ends on the Source's Next Turn
+          trigger: updateCombat
+          script: "[Script.UntilSourceTurn0]"
+          options: {}
+      changes:
+        - key: system.combat.resilience.bonus
+          type: add
+          value: 2
+          phase: initial
+          priority: null
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: WeaverOfFates
+    _key: "!items.effects!s2h5y7PpUyhDkAZB.s2MgSA8UtUkAozpK"
 ownership:
   default: 0
 flags: {}

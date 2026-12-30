@@ -502,7 +502,27 @@ items:
       requirements: ""
       description: <p>Each time this Threat rolls an Exalted Icon on an attack against an enemy with the IMPERIUM keyword, it may immediately roll one additional die on that attack. These additional dice cannot themselves grant extra dice.</p>
       display: true
-    effects: []
+    effects:
+      - _id: lAZnVWOEoh1AcvMC
+        name: Death to the False Emperor
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Death to the False Emperor
+              trigger: rollTest
+              script: "[Script.DeathToThel1b00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DeathToTheFalseEmperor
+        _key: "!actors.items.effects!vZSsShWN2s6DLOPJ.dmQ1PJWQoQg9H5tZ.lAZnVWOEoh1AcvMC"
     folder: null
     sort: 0
     ownership:
@@ -519,7 +539,27 @@ items:
       requirements: ""
       description: <p>When making a ranged attack with a BOLT weapon with the Rapid Fire (X) trait, the Threat increases the trait’s rating by +Tier.</p>
       display: true
-    effects: []
+    effects:
+      - _id: G67assLFs1X7MPT3
+        name: Malicious Volleys
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Rapid Fire +Tier
+              trigger: prepareOwnedItemBaseData
+              script: "[Script.MaliciousV37300m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MaliciousVolleys
+        _key: "!actors.items.effects!vZSsShWN2s6DLOPJ.6vjibAzUTOjknFxS.G67assLFs1X7MPT3"
     folder: null
     sort: 0
     ownership:
@@ -577,7 +617,36 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: z98I5RtIYdWxqq9u
+        name: "Ruin: Unleash Daemon"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            selfOnly: true
+          scriptData:
+            - label: Frenzied
+              trigger: immediate
+              script: "[Script.UnleashDaemon00m]"
+              options: {}
+            - label: Brutal Claws
+              trigger: prepareOwnedItemBaseData
+              script: "[Script.UnleashDaemon01m]"
+              options: {}
+            - label: No Shock
+              trigger: takeDamage
+              script: "[Script.NoShock000000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: UnleashDaemon
+        _key: "!actors.items.effects!vZSsShWN2s6DLOPJ.1y7gmy35LBMtO9gm.z98I5RtIYdWxqq9u"
     folder: null
     sort: 0
     ownership:
@@ -618,7 +687,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: rOxJ3NBJWEvEuAqp
+        name: "Wrath: Let the Galaxy Burn"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Let the Galaxy Burn
+              trigger: rollTest
+              script: "[Script.LetTheGalanK300m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: LetTheGalaxyBurn
+        _key: "!actors.items.effects!vZSsShWN2s6DLOPJ.iCcsWnzL8X5YEg1W.rOxJ3NBJWEvEuAqp"
     folder: null
     sort: 0
     ownership:

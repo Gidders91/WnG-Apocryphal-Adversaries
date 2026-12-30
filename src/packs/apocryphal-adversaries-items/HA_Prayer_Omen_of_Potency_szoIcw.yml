@@ -10,7 +10,40 @@ system:
   requirements: ""
   description: "<p>If successful, while the Prayer remains in effect the PRIEST gains +Tier bonus dice to melee attacks and counts all melee weapons as having AP -4.</p><p><em>A PRIEST invokes a Prayer as a Simple Action: a DN 3 Persuasion test that inflicts 1d3 Shock (no Shock if the Wrath die is a 6; 1 Mortal Wound to the Priest if the Wrath die is a 1). Each Prayer lasts one round; each Exalted Icon shifted extends the duration by one round, up to the game’s Tier.</em></p>"
   display: true
-effects: []
+effects:
+  - _id: hn59UWy96LdoyjSe
+    name: Omen of Potency
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        selfOnly: true
+      scriptData:
+        - label: Omen of Potency
+          trigger: dialog
+          script: "[Script.OmenOfPotency00m]"
+          options:
+            hideScript: "[Script.OmenOfPotency00h]"
+            activateScript: "[Script.OmenOfPotency00a]"
+        - label: AP -4
+          trigger: dialog
+          script: "[Script.OmenOfPotency01m]"
+          options:
+            hideScript: "[Script.NotMelee00000000]"
+            activateScript: "[Script.IsMelee000000000]"
+        - label: Ends on the Source's Next Turn
+          trigger: updateCombat
+          script: "[Script.UntilSourceTurn0]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: OmenOfPotency
+    _key: "!items.effects!szoIcwBfpyckmHG4.hn59UWy96LdoyjSe"
 ownership:
   default: 0
 flags: {}

@@ -109,6 +109,8 @@ function script(code, where, suffix) {
 
 const TIER = 'game.settings.get("wrath-and-glory", "tier")';
 const FIELDS = { pool: "pool", dn: "difficulty", ed: "ed.value", ap: "ap.value", damage: "damage", wrath: "wrath" };
+// "[LEGION]" and the like stand for a name the GM fills in, so any ally of that faction counts
+const PLACEHOLDERS = { "[LEGION]": "HERETIC ASTARTES", "[MARK OF CHAOS]": "CHAOS", "[REGIMENT]": "ASTRA MILITARUM", "[SEPT]": "T’AU EMPIRE", "[CRAFTWORLD]": "ASURYANI", "[DYNASTY]": "NECRON" };
 const keywords = (text) => JSON.stringify(text.includes(",") ? text.split(",").map((k) => k.trim()) : text.trim());
 
 // Each returns [test in a dialog, the same test on a finished roll]
@@ -224,7 +226,8 @@ function transferData(transfer = "document") {
   // "name" narrows it to actors whose name matches a pattern
   const side = transfer.ally ?? transfer.enemy;
   if (side) {
-    const lacks = side === "any" ? [] : side.split("&").map((k) => `!this.actor.hasKeyword(${keywords(k)})`);
+    const known = side.replace(/\[[A-Z ]+\]/g, (placeholder) => PLACEHOLDERS[placeholder] ?? placeholder);
+    const lacks = side === "any" ? [] : known.split("&").map((k) => `!this.actor.hasKeyword(${keywords(k)})`);
     if (transfer.name) lacks.unshift(`!/${transfer.name}/i.test(this.actor.name)`);
     data.filter = `return ${[...lacks, `${transfer.ally ? "!" : ""}this.actor.sameSideAs(this.effect.sourceActor)`].join(" || ")};`;
   }

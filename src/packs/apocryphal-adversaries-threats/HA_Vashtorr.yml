@@ -526,7 +526,30 @@ items:
       requirements: ""
       description: <p>When an enemy within 6m makes a Resolve test, they treat any Wrath die result of 1, 2, or 3 as a Complication.</p>
       display: true
-    effects: []
+    effects:
+      - _id: s8UqC9cRvSmbyUqp
+        name: Lord of Terror
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "6"
+            filter: return this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Lord of Terror
+              trigger: rollTest
+              script: "[Script.LordOfTerror000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: LordOfTerror
+        _key: "!actors.items.effects!LvJ1M2xkli1RStNb.Vnjq93YbfSHY8ekt.s8UqC9cRvSmbyUqp"
     folder: null
     sort: 0
     ownership:
@@ -580,7 +603,32 @@ items:
       requirements: ""
       description: <p>While an allied DAEMON ENGINE is within 6m of Vashtorr, it adds +Tier ED to the damage of all its weapons.</p>
       display: true
-    effects: []
+    effects:
+      - _id: kSpCx7f03ZORMUYw
+        name: Unholy Mechanisms
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "6"
+            filter: return !this.actor.hasKeyword("DAEMON ENGINE") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Unholy Mechanisms
+              trigger: dialog
+              script: "[Script.UnholyMechaXD00m]"
+              options:
+                hideScript: "[Script.UnholyMechaXD00h]"
+                activateScript: "[Script.UnholyMechaXD00a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: UnholyMechanisms
+        _key: "!actors.items.effects!LvJ1M2xkli1RStNb.1KMbEa87C3OfTS08.kSpCx7f03ZORMUYw"
     folder: null
     sort: 0
     ownership:
@@ -705,7 +753,34 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: HTXj9qdNeoGCL98J
+        name: "Ruin: Cogitated Fates"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("CHAOS") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Cogitated Fates
+              trigger: dialog
+              script: "[Script.MachineSpiTS300m]"
+              options:
+                hideScript: "[Script.MachineSpiTS300h]"
+                activateScript: "[Script.MachineSpiTS300a]"
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MachineSpirits
+        _key: "!actors.items.effects!LvJ1M2xkli1RStNb.0xVXSxuRgc0Gp22V.HTXj9qdNeoGCL98J"
     folder: null
     sort: 0
     ownership:

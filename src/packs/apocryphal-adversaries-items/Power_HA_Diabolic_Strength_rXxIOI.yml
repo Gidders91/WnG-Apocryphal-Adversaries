@@ -40,7 +40,36 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: U8fhLWTTYo5btIp7
+    name: Diabolic Strength
+    img: modules/wng-core/assets/icons/powers/power.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return !this.actor.hasKeyword("CHAOS") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Diabolic Strength
+          trigger: dialog
+          script: "[Script.DiabolicStvOS00m]"
+          options:
+            hideScript: "[Script.DiabolicStvOS00h]"
+            activateScript: "[Script.DiabolicStvOS00a]"
+      changes:
+        - key: system.attributes.strength.bonus
+          type: add
+          value: 4
+          phase: initial
+          priority: null
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: DiabolicStrength
+    _key: "!items.effects!rXxIOIvje1jUEn74.U8fhLWTTYo5btIp7"
 ownership:
   default: 0
 flags: {}

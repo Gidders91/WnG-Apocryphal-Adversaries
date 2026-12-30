@@ -390,7 +390,36 @@ items:
       requirements: ""
       description: <p>While an enemy is within Contagion Range (metres = the GM’s current Ruin) of one or more Threats with this Contagion, they reduce their Resilience by 1 and roll 1 fewer die when rolling Determination.</p>
       display: true
-    effects: []
+    effects:
+      - _id: UJNEbLijFdQop0k6
+        name: "Contagion: Nurgle’s Gift"
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "24"
+            filter: return this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Resilience -1
+              trigger: preTakeDamage
+              script: "[Script.NurglesGift0000m]"
+              options: {}
+            - label: Nurgle's Gift
+              trigger: dialog
+              script: "[Script.NurglesGift0001m]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.NurglesGift0001a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: NurglesGift
+        _key: "!actors.items.effects!926zdwaOAX37D0bd.MZ2FOCkHj0dFgBJZ.UJNEbLijFdQop0k6"
     folder: null
     sort: 0
     ownership:
@@ -407,7 +436,29 @@ items:
       requirements: ""
       description: <p>This Threat automatically passes Resolve tests.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 9cAV0g6EJSISCFu7
+        name: Mindless
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Mindless
+              trigger: dialog
+              script: "[Script.PassesResolve00m]"
+              options:
+                hideScript: "[Script.PassesResolve00h]"
+                activateScript: "[Script.PassesResolve00a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PassesResolve
+        _key: "!actors.items.effects!926zdwaOAX37D0bd.193avM9PhKooaFer.9cAV0g6EJSISCFu7"
     folder: null
     sort: 0
     ownership:
@@ -441,7 +492,33 @@ items:
       requirements: ""
       description: "<p>UNENDING HORDE: each time a member is slain, roll 1d6; on a 6 it returns to the mob. MUTANT STRAIN: spend 1 Ruin when the mob attacks to add Mortal (1), but a Wrath Complication slays 1d3 Poxwalkers.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: kYQmM76k00wlRM7i
+        name: "Mob: Unending Horde & Mutant Strain"
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Mutant Strain (1 Ruin)
+              trigger: dialog
+              script: ""
+              options:
+                hideScript: "[Script.MutantStrain000h]"
+                submissionScript: "[Script.MutantStrain000s]"
+            - label: Mortal (1)
+              trigger: preApplyDamage
+              script: "[Script.MutantStrain001m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MutantStrain
+        _key: "!actors.items.effects!926zdwaOAX37D0bd.7slc8BrRYHdhgH5h.kYQmM76k00wlRM7i"
     folder: null
     sort: 0
     ownership:

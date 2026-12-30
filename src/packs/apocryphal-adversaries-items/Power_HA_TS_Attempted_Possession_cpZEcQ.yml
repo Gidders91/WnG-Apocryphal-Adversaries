@@ -40,7 +40,50 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: KPGu4ojuq6k7ucZh
+    name: Attempted Possession (Shock)
+    img: modules/wng-core/assets/icons/powers/power.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+      scriptData:
+        - label: 1d3 + Tier Shock
+          trigger: immediate
+          script: "[Script.AttemptedPcfB00m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: AttemptedPossession
+    _key: "!items.effects!cpZEcQIgxFVEETYY.KPGu4ojuq6k7ucZh"
+  - _id: MzXTigUyh1KzP1jS
+    name: Attempted Possession (PSYKER)
+    img: modules/wng-core/assets/icons/powers/power.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return !this.actor.hasKeyword("PSYKER") || this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Attempted Possession (PSYKER)
+          trigger: dialog
+          script: "[Script.AttemptedPcfB10m]"
+          options:
+            hideScript: "[Script.AttemptedPcfB10h]"
+            activateScript: "[Script.AttemptedPcfB10a]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: AttemptedPossession
+    _key: "!items.effects!cpZEcQIgxFVEETYY.MzXTigUyh1KzP1jS"
 ownership:
   default: 0
 flags: {}

@@ -570,7 +570,48 @@ items:
       requirements: ""
       description: "<p>Grants a bonus to all [MARK OF CHAOS] Threats within 6m, by the Icon Bearer’s own Mark: KHORNE +1 Speed when Charging; TZEENTCH add Inflict (On Fire) to attacks; NURGLE add Inflict (Poisoned 3) to attacks; SLAANESH re-roll any 1s on attacks; UNDIVIDED add +1 Resolve and ignore the penalty for being Wounded.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: 39PGXWHSVjKWkVAc
+        name: Chaos Icon
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "6"
+              aura:
+                transferred: true
+            filter: return !this.actor.hasKeyword("CHAOS") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Tzeentch and Nurgle
+              trigger: prepareOwnedItemBaseData
+              script: "[Script.LegionaryIokt00m]"
+              options: {}
+            - label: Chaos Icon
+              trigger: rollTest
+              script: "[Script.LegionaryIokt01m]"
+              options: {}
+            - label: Icon of Chaos Undivided
+              trigger: dialog
+              script: "[Script.LegionaryIokt02m]"
+              options:
+                hideScript: "[Script.LegionaryIokt02h]"
+                activateScript: "[Script.LegionaryIokt02a]"
+            - label: Icon of Chaos Undivided (Wounded)
+              trigger: dialog
+              script: "[Script.IgnoreWounded000]"
+              options:
+                hideScript: "[Script.NotWounded000000]"
+                activateScript: "[Script.LegionaryIokt03a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: LegionaryIconBearer
+        _key: "!actors.items.effects!w1VuuuFmxyezd7p9.MvXyaSKWyegF3msa.39PGXWHSVjKWkVAc"
     folder: null
     sort: 0
     ownership:
@@ -587,7 +628,27 @@ items:
       requirements: ""
       description: <p>Each time this Threat rolls an Exalted Icon on an attack against an enemy with the IMPERIUM keyword, it may immediately roll one additional die on that attack. These additional dice cannot themselves grant extra dice.</p>
       display: true
-    effects: []
+    effects:
+      - _id: kuZzjcFHotuUzjMK
+        name: Death to the False Emperor
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Death to the False Emperor
+              trigger: rollTest
+              script: "[Script.DeathToThel1b00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DeathToTheFalseEmperor
+        _key: "!actors.items.effects!w1VuuuFmxyezd7p9.Gdz5n0fmHgsfU3Xj.kuZzjcFHotuUzjMK"
     folder: null
     sort: 0
     ownership:
@@ -604,7 +665,27 @@ items:
       requirements: ""
       description: <p>When making a ranged attack with a BOLT weapon with the Rapid Fire (X) trait, the Threat increases the trait’s rating by +Tier.</p>
       display: true
-    effects: []
+    effects:
+      - _id: twQOvzb1QFKN1x5A
+        name: Malicious Volleys
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Rapid Fire +Tier
+              trigger: prepareOwnedItemBaseData
+              script: "[Script.MaliciousV37300m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MaliciousVolleys
+        _key: "!actors.items.effects!w1VuuuFmxyezd7p9.3rNzcc0zpYgjoXGx.twQOvzb1QFKN1x5A"
     folder: null
     sort: 0
     ownership:
@@ -662,7 +743,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: poxlhDyoRi2NyVIK
+        name: "Wrath: Let the Galaxy Burn"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Let the Galaxy Burn
+              trigger: rollTest
+              script: "[Script.LetTheGalanK300m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: LetTheGalaxyBurn
+        _key: "!actors.items.effects!w1VuuuFmxyezd7p9.l1qg4vhoDsTX4Yvj.poxlhDyoRi2NyVIK"
     folder: null
     sort: 0
     ownership:

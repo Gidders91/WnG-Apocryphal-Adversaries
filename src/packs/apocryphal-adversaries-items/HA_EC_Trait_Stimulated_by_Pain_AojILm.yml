@@ -10,7 +10,35 @@ system:
   requirements: ""
   description: "<p>This Adversary suffers no penalty for being Wounded and instead adds +Tier bonus dice to all attacks while Wounded. It also gains: ANNIHILATION — when slain, it continues to fight until the end of its next turn, at which point it finally dies.</p>"
   display: true
-effects: []
+effects:
+  - _id: GxFkQKQNgzYkZjDz
+    name: Stimulated by Pain
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Ignore Wounded Penalty
+          trigger: dialog
+          script: "[Script.IgnoreWounded000]"
+          options:
+            hideScript: "[Script.NotWounded000000]"
+            activateScript: "[Script.IsWounded0000000]"
+        - label: Stimulated by Pain
+          trigger: dialog
+          script: "[Script.StimulatedSmn01m]"
+          options:
+            hideScript: "[Script.StimulatedSmn01h]"
+            activateScript: "[Script.StimulatedSmn01a]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: StimulatedByPain
+    _key: "!items.effects!AojILmXigIBNUW83.GxFkQKQNgzYkZjDz"
 ownership:
   default: 0
 flags: {}

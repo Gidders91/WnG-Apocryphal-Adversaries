@@ -40,7 +40,28 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: M5VYqeG8ur3mov3L
+    name: Cursed Earth
+    img: modules/wng-core/assets/icons/powers/power.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return !this.actor.hasKeyword(["DAEMONKIN","DAEMON"]) || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Resilience
+          trigger: prepareBaseData
+          script: "[Script.CursedEarth0000m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: CursedEarth
+    _key: "!items.effects!DXTQEOp5Sxwnp7QA.M5VYqeG8ur3mov3L"
 ownership:
   default: 0
 flags: {}

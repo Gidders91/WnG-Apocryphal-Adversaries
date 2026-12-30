@@ -502,7 +502,27 @@ items:
       requirements: ""
       description: <p>A warrior in Terminator Armour ignores the Heavy quality on any weapons they wield.</p>
       display: true
-    effects: []
+    effects:
+      - _id: TvyRK4EcRcYrnIF3
+        name: Cataphractii Terminator Armour
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ignore Heavy
+              trigger: prepareOwnedItemBaseData
+              script: "[Script.IgnoreHeavy00000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: IgnoresHeavy
+        _key: "!actors.items.effects!yDokJdk27IErgnjh.Cd4FZs5EYLC7npu2.TvyRK4EcRcYrnIF3"
     folder: null
     sort: 0
     ownership:
@@ -536,7 +556,36 @@ items:
       requirements: ""
       description: <p>While an enemy is within Contagion Range (metres = the GM’s current Ruin) of a Threat with this Contagion, they reduce their Resilience by 1 and roll 1 fewer die when rolling Determination.</p>
       display: true
-    effects: []
+    effects:
+      - _id: Eso71en3CvLlcMDk
+        name: "Contagion: Nurgle’s Gift"
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "24"
+            filter: return this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Resilience -1
+              trigger: preTakeDamage
+              script: "[Script.NurglesGift0000m]"
+              options: {}
+            - label: Nurgle's Gift
+              trigger: dialog
+              script: "[Script.NurglesGift0001m]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.NurglesGift0001a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: NurglesGift
+        _key: "!actors.items.effects!yDokJdk27IErgnjh.woPAHIMz9HcxAzsx.Eso71en3CvLlcMDk"
     folder: null
     sort: 0
     ownership:
@@ -553,7 +602,30 @@ items:
       requirements: ""
       description: "<p>Any creature within Contagion Range of Typhus at the start of their turn rolls 1d6: an Icon = 1 Mortal Wound, an Exalted Icon = 1d3 Mortal Wounds.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: yD9w1J6z48QDWEtC
+        name: Shamblerot
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "24"
+            filter: return this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Roll 1d6
+              trigger: startTurn
+              script: "[Script.Shamblerot00000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Shamblerot
+        _key: "!actors.items.effects!yDokJdk27IErgnjh.GCKwsWfRjVwtKhZG.yD9w1J6z48QDWEtC"
     folder: null
     sort: 0
     ownership:
@@ -570,7 +642,29 @@ items:
       requirements: ""
       description: <p>When this Threat rolls Determination, wounds are negated rather than converted into Shock.</p>
       display: true
-    effects: []
+    effects:
+      - _id: pX72lAYGbvViIcP6
+        name: Disgustingly Resilient
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Wounds Are Negated
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DisgustinglyResilient
+        _key: "!actors.items.effects!yDokJdk27IErgnjh.PZqUMBmNg8MbGVmq.pX72lAYGbvViIcP6"
     folder: null
     sort: 0
     ownership:
@@ -587,7 +681,32 @@ items:
       requirements: ""
       description: <p>While allied DEATH GUARD Threats are within 7m, they add +Tier dice when making an Attack.</p>
       display: true
-    effects: []
+    effects:
+      - _id: xNYKQVxluw5SjFbD
+        name: Lord of the Death Guard
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "7"
+            filter: return !this.actor.hasKeyword("DEATH GUARD") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Lord of the Death Guard
+              trigger: dialog
+              script: "[Script.LordsOfChaos000m]"
+              options:
+                hideScript: "[Script.LordsOfChaos000h]"
+                activateScript: "[Script.LordsOfChaos000a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: LordsOfChaos
+        _key: "!actors.items.effects!yDokJdk27IErgnjh.biu9mPHMqtviRUEK.xNYKQVxluw5SjFbD"
     folder: null
     sort: 0
     ownership:
@@ -604,7 +723,32 @@ items:
       requirements: ""
       description: <p>While allied Poxwalkers are within 7m of Typhus, they add +Tier ED to their attacks.</p>
       display: true
-    effects: []
+    effects:
+      - _id: n2h9DOL84xynNvqJ
+        name: Master of the Dead Who Walk
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "7"
+            filter: return !/^poxwalker/i.test(this.actor.name) || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Master of the Dead Who Walk
+              trigger: dialog
+              script: "[Script.MasterOfThzHJ00m]"
+              options:
+                hideScript: "[Script.MasterOfThzHJ00h]"
+                activateScript: "[Script.MasterOfThzHJ00a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MasterOfTheDeadWhoWalk
+        _key: "!actors.items.effects!yDokJdk27IErgnjh.d54jj1F4ZTviBEJ4.n2h9DOL84xynNvqJ"
     folder: null
     sort: 0
     ownership:
@@ -621,7 +765,37 @@ items:
       requirements: ""
       description: <p>A NURGLE Threat does not need to spend Ruin to roll Determination and gains bonus dice on it equal to the attack’s ED. NURGLE Threats are immune to the Poisoned condition.</p>
       display: true
-    effects: []
+    effects:
+      - _id: BVhbMtPNnYgtZsSC
+        name: Mark of Nurgle
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Remember the ED
+              trigger: preTakeDamage
+              script: "[Script.MarkOfNurgle000m]"
+              options: {}
+            - label: Mark of Nurgle (the Attack's ED)
+              trigger: dialog
+              script: "[Script.MarkOfNurgle001m]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.MarkOfNurgle001a]"
+            - label: Condition Immunity
+              trigger: updateDocument
+              script: "[Script.MarkOfNurgle002m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MarkOfNurgle
+        _key: "!actors.items.effects!yDokJdk27IErgnjh.7L9EgnykbVMUEVZI.BVhbMtPNnYgtZsSC"
     folder: null
     sort: 0
     ownership:
@@ -638,7 +812,47 @@ items:
       requirements: ""
       description: <p>Any weapon this Threat wields with the Inflict (Poisoned X) trait is coated in virulent disease — a Poisoned character suffers 1d3 Mortal Wounds at the start of each turn. Flamer weapons inflict Poisoned 4 instead of On Fire.</p>
       display: true
-    effects: []
+    effects:
+      - _id: jn1KMfb4CK5epEMH
+        name: Plague Weapons
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Plague Weapons
+              trigger: applyDamage
+              script: "[Script.PlagueWeapons00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PlagueWeapons
+        _key: "!actors.items.effects!yDokJdk27IErgnjh.CTaRKhHmrhZfeBGI.jn1KMfb4CK5epEMH"
+      - _id: ylHAjYCGT4dFcG6n
+        name: Plague Weapons [1d3]
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: other
+            documentType: Actor
+          scriptData:
+            - label: Plague Weapons
+              trigger: startTurn
+              script: "[Script.PoisonRider00000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PlagueWeapons
+        _key: "!actors.items.effects!yDokJdk27IErgnjh.CTaRKhHmrhZfeBGI.ylHAjYCGT4dFcG6n"
     folder: null
     sort: 0
     ownership:
@@ -655,7 +869,27 @@ items:
       requirements: ""
       description: <p>DEATH GUARD Threats may re-roll any failures on Resolve tests.</p>
       display: true
-    effects: []
+    effects:
+      - _id: pVCwuLlMPDqU58a7
+        name: Remorseless
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Remorseless
+              trigger: rollTest
+              script: "[Script.Remorseless0000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Remorseless
+        _key: "!actors.items.effects!yDokJdk27IErgnjh.932ipoJMX67b3NvK.pVCwuLlMPDqU58a7"
     folder: null
     sort: 0
     ownership:
@@ -771,7 +1005,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: wVqewynTdxw1PGiW
+        name: Destroyer Hive
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+          scriptData:
+            - label: Mortal Wounds on a 2+
+              trigger: immediate
+              script: "[Script.DestroyerHive00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DestroyerHive
+        _key: "!actors.items.effects!yDokJdk27IErgnjh.YNrl8LyK85bsEpky.wVqewynTdxw1PGiW"
     folder: null
     sort: 0
     ownership:
@@ -812,7 +1066,34 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 0NDPCCkM7OqEYtw8
+        name: "Ruin: The Wrathful Dead"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: area
+            documentType: Actor
+            area:
+              radius: "14"
+            filter: return !/^poxwalker/i.test(this.actor.name) || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: The Wrathful Dead
+              trigger: rollTest
+              script: "[Script.TheWrathfupaZ00m]"
+              options: {}
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TheWrathfulDead
+        _key: "!actors.items.effects!yDokJdk27IErgnjh.wg9tc2pNZdOAHK8e.0NDPCCkM7OqEYtw8"
     folder: null
     sort: 0
     ownership:
@@ -853,7 +1134,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: UPzqNhTl7XCJh9cs
+        name: Add 2 Ruin
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Slain
+              trigger: manual
+              script: "[Script.ReturnsLater000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ReturnsLater
+        _key: "!actors.items.effects!yDokJdk27IErgnjh.nYfFZiN9jcLlzUjD.UPzqNhTl7XCJh9cs"
     folder: null
     sort: 0
     ownership:
