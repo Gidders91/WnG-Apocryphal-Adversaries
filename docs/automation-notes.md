@@ -63,8 +63,9 @@ the README explains the format. Last updated for W&G 8.3.0 and Foundry 14.
   the Armour of Vaul. Her Force Shield adds nothing to the printed Resilience and Defence, so it is not an item.
 - A Shadow Field is an armour item. When it fails, its script takes it off, and with it the 9d6. Equip it again for
   the next scene.
-- Mandrakes have Umbral Form (*3 AR) as armour, as printed. Their +2 Defence for full cover comes from
-  `scripts/umbral-entities.js`, the maintainer's own script. In an area of shadow, press the button on Umbral Entities.
+- Mandrakes have Umbral Form (*3 AR) as armour, as printed. Their +2 Defence is an effect on Umbral
+  Entities. In an area of shadow they gain +Tier Resilience: `scripts/umbral-entities.js`, the maintainer's own script,
+  switches it from the scene's lighting. In a scene without lighting, use the button on Umbral Entities.
 - The Arbites Subductor's 6 AR is read as 4 for the carapace, as on other Arbites, and 2 for the shield.
 - Options are included but switched off: Daemon Prince marks, Mortarion's Contagions, Angron's Wrathful
   Presence, Strain Leader, Dishonoured, Star-Buckler, Kustom Force Field and similar.
