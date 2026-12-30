@@ -507,7 +507,27 @@ items:
       requirements: ""
       description: <p>This Threat’s Resilience is increased by +3 against any attack with the Spread, Blast (X), or Flamer qualities.</p>
       display: true
-    effects: []
+    effects:
+      - _id: V2XE2mgJ1o7k8fH2
+        name: Blast Padding
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Spread, Blast and Flamer
+              trigger: preTakeDamage
+              script: "[Script.BlastPadding000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: BlastPadding
+        _key: "!actors.items.effects!KWq6tnhVGUYzx0TB.fHEEcuLdQTdeSYMQ.V2XE2mgJ1o7k8fH2"
     folder: null
     sort: 0
     ownership:
@@ -541,7 +561,27 @@ items:
       requirements: ""
       description: <p>Each time this Threat shifts an Exalted Icon for damage when making an attack, it adds +2 ED rather than +1.</p>
       display: true
-    effects: []
+    effects:
+      - _id: MQCliflj42Thumey
+        name: Storm Trooper
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Extra Damage
+              trigger: preComputeDamage
+              script: "[Script.StormTrooper000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: StormTrooper
+        _key: "!actors.items.effects!KWq6tnhVGUYzx0TB.9Lh5n4YO4S9KyC1L.MQCliflj42Thumey"
     folder: null
     sort: 0
     ownership:
@@ -599,7 +639,33 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: s1jIOPp4SsUod1y4
+        name: "Ruin: Overcharged Las-Cells"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Overcharged Las-Cells (1 Ruin)
+              trigger: dialog
+              script: ""
+              options:
+                hideScript: "[Script.OverchargeP7c00h]"
+                submissionScript: "[Script.OverchargeP7c00s]"
+            - label: Mortal (1)
+              trigger: preApplyDamage
+              script: "[Script.OverchargeP7c01m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: OverchargedLasCells
+        _key: "!actors.items.effects!KWq6tnhVGUYzx0TB.OWvplu2mL0LLcXOx.s1jIOPp4SsUod1y4"
     folder: null
     sort: 0
     ownership:

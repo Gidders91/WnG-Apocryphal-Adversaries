@@ -10,7 +10,34 @@ system:
   requirements: ""
   description: "<p><strong>XP Cost: 20.</strong> If this Prayer is successful, you add Double Rank bonus dice to all melee attacks you make and improve the AP of your melee attacks by 1 while the Prayer remains in effect.</p><p><em>Invoking a Prayer is a Simple Action requiring a DN 3 Persuasion test, and inflicts 1d3 Shock (no Shock if the Wrath die is a 6). Each Prayer lasts one round; each Exalted Icon shifted extends the duration by one round, to a maximum of your Persuasion rank. Only PRIESTS with the IMPERIUM and ADEPTUS MINISTORUM keywords (and without CHAOS) may know these.</em></p>"
   display: true
-effects: []
+effects:
+  - _id: rjuEpiPNcyXA7Glo
+    name: Psalm of Righteous Smiting
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        selfOnly: true
+      scriptData:
+        - label: Psalm of Righteous Smiting
+          trigger: dialog
+          script: "[Script.PsalmOfRigK1w00m]"
+          options:
+            hideScript: "[Script.PsalmOfRigK1w00h]"
+            activateScript: "[Script.PsalmOfRigK1w00a]"
+        - label: Ends on the Source's Next Turn
+          trigger: updateCombat
+          script: "[Script.UntilSourceTurn0]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: PsalmOfRighteousSmiting
+    _key: "!items.effects!7fVopgOU8ZkBVSda.rjuEpiPNcyXA7Glo"
 ownership:
   default: 0
 flags: {}

@@ -40,7 +40,51 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: ETJlOMBLNlC7MKi1
+    name: Staggered
+    img: systems/wrath-and-glory/assets/icons/conditions/staggered.svg
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+      scriptData:
+        - label: Add Condition
+          trigger: immediate
+          script: |-
+            await this.actor.addCondition("staggered");
+            return false;
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: MentalShackles
+    _key: "!items.effects!U8f4aoqIoGLs0JM8.ETJlOMBLNlC7MKi1"
+  - _id: biqQhLfowGMFMM7W
+    name: Restrained
+    img: systems/wrath-and-glory/assets/icons/conditions/restrained.svg
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+      scriptData:
+        - label: Add Condition
+          trigger: immediate
+          script: |-
+            await this.actor.addCondition("restrained");
+            return false;
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: MentalShackles
+    _key: "!items.effects!U8f4aoqIoGLs0JM8.biqQhLfowGMFMM7W"
 ownership:
   default: 0
 flags: {}

@@ -1,0 +1,429 @@
+# Astra Militarum
+folders: "^Astra"
+rules:
+  # ---- Orders. Each is an effect to apply to the Threat or Mob that receives it.
+  # Those that only grant a move or a test have nothing to apply
+  RegimentalOrders:
+    rules: [Voice of Command, "It's Up to Us, Lads", Squad Leader, Sniper, Taskmaster]
+    text: Regimental|as per Voice of Command
+    effects:
+      - name: "First Rank, Fire! Second Rank, Fire!"
+        transfer: &ordered { target: true, ally: ASTRA MILITARUM }
+        until: true
+        scripts: [{ trait: [sustained], when: ranged, weapon: lasgun|lascarbine, label: Sustained }, { note: Counts as a Salvo attack, when: ranged, if: "/lasgun|lascarbine/i.test(args.item.name)" }]
+      - name: Take Aim!
+        transfer: *ordered
+        until: true
+        scripts: [{ add: { pool: 1, ap: -1 }, when: ranged }]
+      - name: Fix Bayonets!
+        transfer: *ordered
+        until: true
+        scripts: [{ add: { ed: 2, ap: -1 }, when: melee, if: charging }]
+      - name: Take Cover!
+        transfer: *ordered
+        until: true
+        scripts: [{ add: { dn: 1 }, when: attack, if: 'this.actor.statuses.has("halfCover") || this.actor.statuses.has("fullCover")', targeter: true }]
+  PrefectusOrders:
+    rules: [Voice of Command, Command Rod (option), Taskmaster]
+    text: Prefectus
+    effects:
+      - name: At All Costs!
+        transfer: *ordered
+        until: true
+        changes: [[system.combat.resilience.bonus, add, 2], [system.combat.determination.bonus, add, 2]]
+      - name: Show Them Steel, Show Them Contempt!
+        transfer: *ordered
+        until: true
+        changes: [[system.combat.resolve.bonus, add, 2], [system.combat.conviction.bonus, add, 2]]
+  MechanisedOrders:
+    rules: [Voice of Command]
+    text: Mechanised
+    effects:
+      - name: Gunners, Kill on Sight!
+        transfer: *ordered
+        until: true
+        scripts: [{ add: { pool: 1 }, when: ranged }]
+      - name: Pinning Fire!
+        transfer: *ordered
+        until: true
+        scripts: [{ gain: pinned, when: ranged, label: Pinning Fire! (Pinned) }, { gain: staggered, when: ranged, label: Pinning Fire! (Staggered) }]
+  CadiaStands:
+    rules: [Cadia Stands!]
+    name: For the Honour of Cadia!
+    transfer: { target: true, ally: CADIAN }
+    until: true
+    changes: [[system.combat.resolve.bonus, add, 2]]
+    scripts: [{ add: { ed: 2 }, when: attack, if: charging }]
+  ColdSteelAndCourage:
+    rules: [Cold Steel and Courage]
+    transfer: { target: true, ally: CATACHAN }
+    until: true
+    scripts: [{ add: { ed: 2 }, when: melee }]
+  LordCastellansFury:
+    rules: ["Lord Castellan's Fury"]
+    transfer: { target: true, ally: ASTRA MILITARUM }
+    until: true
+    scripts: [{ add: { damage: tier }, when: attack }]
+
+  # ---- Officers, Commissars and standards
+  DraconianDisciplinarian:
+    rules: [Draconian Disciplinarian]
+    transfer: { aura: 6, ally: "[REGIMENT]" }
+    scripts: [{ add: { pool: tier }, when: resolve }, { note: May re-roll failures, when: resolve }]
+  KhanasansFiercest:
+    rules: ["Khanasan's Fiercest"]
+    transfer: { aura: 6, ally: ATTILAN }
+    scripts: &rerollNerve [{ note: May re-roll failures, when: resolve }, { note: May re-roll failures, when: conviction }]
+  NeverGiveUp:
+    rules: ["Never Give Up, Never Surrender!"]
+    transfer: { aura: 12, ally: "VETERAN, KASRKIN" }
+    scripts:
+      - { trigger: dialog, label: "Use the Sergeant's Resolve", script: $UseLeaderResolve, hide: $HideLeaderResolve, activate: return true; }
+      - { trigger: dialog, label: "Use the Sergeant's Conviction", script: $UseLeaderConviction, hide: $HideLeaderConviction, activate: return true; }
+      - { note: May re-roll failures, when: resolve }
+      - { note: May re-roll failures, when: conviction }
+  ClarionVoxNet:
+    rules: [Clarion Vox-Net]
+    transfer: { aura: 25, ally: MILITARUM TEMPESTUS, includeSelf: true }
+    scripts:
+      - &tempestorResolve
+        trigger: dialog
+        label: "Use a Tempestor's Resolve or Conviction"
+        hide: return !(args.context.resolve || args.context.conviction);
+        activate: ""
+        script: |
+          let key = args.context.resolve ? "resolve" : "conviction";
+          let scores = canvas.tokens.placeables.filter(t => /^tempestor/i.test(t.actor?.name) && t.actor.sameSideAs(args.actor)).map(t => t.actor.system.combat[key].total);
+          args.fields.pool = Math.max(args.fields.pool, ...scores);
+  PoliticalOfficer:
+    rules: [Political Officer]
+    text: within (\d+)m
+    transfer: { aura: "{1}", ally: ASTRA MILITARUM & OFFICER }
+    scripts: *rerollNerve
+  SupremeCommanderAura:
+    rules: [Supreme Commander]
+    types: [talent]
+    name: Supreme Commander (Re-rolls)
+    transfer: { aura: 12, ally: ASTRA MILITARUM }
+    scripts: [{ note: "May re-roll 1s, on the attack and on the damage roll", when: attack }]
+  LordCommanderSolar:
+    rules: [Lord Commander Solar]
+    transfer: { target: true, ally: ASTRA MILITARUM }
+    scripts:
+      - { note: May re-roll failures, when: attack }
+      - { trigger: endTurn, label: Until the End of Its Turn, script: this.effect.delete(); }
+  RegimentalStandard:
+    rules: [Regimental Standard]
+    transfer: { aura: 6, ally: "[REGIMENT]" }
+    scripts: [{ note: May re-roll 1s, when: attack }, { note: May re-roll 1s, when: resolve }]
+  ColoursOfTheCadian8th:
+    rules: [Colours of the Cadian 8th]
+    transfer: { aura: 12, ally: CADIAN }
+    scripts: [{ note: May re-roll failures, when: attack }, { note: May re-roll failures, when: resolve }]
+  HeroOfHadesHive:
+    rules: [Hero of Hades Hive]
+    transfer: { aura: 6, ally: ASTRA MILITARUM }
+    scripts: [{ note: "May re-roll 1s, or any failures against an ORK", when: attack }]
+  UnquestioningObedience:
+    rules: [Unquestioning Obedience]
+    transfer: { area: 12, ally: ASTRA MILITARUM, includeSelf: true }
+    scripts:
+      - trigger: immediate
+        label: Recover from Fear, Terror and Pinning
+        script: |
+          for (let condition of ["fear", "terror", "pinned"]) if (this.actor.hasCondition(condition)) await this.actor.removeCondition(condition);
+          return false;
+  FireSpotting:
+    rules: [Aeronautica Commander, Artillery Commander]
+    text: (AERONAUTICA IMPERIALIS|\[REGIMENT\]) allies within 30m
+    transfer: { aura: 30, ally: "{1}" }
+    scripts: [{ note: "May re-roll 1s within 6m of the chosen point (Artillery: Indirect weapons only)", when: ranged }]
+  CollegiateAstrolex:
+    rules: [Collegiate Astrolex]
+    scripts: [{ trigger: startTurn, label: Gain Ruin, script: $GainRuin }]
+  TacticalGenius:
+    rules: [Tactical Genius]
+    scripts: [{ trigger: manual, label: Add 2 Ruin, script: 'game.wng.RuinGloryCounter.changeCounter(2, "ruin");' }]
+  OldWarWounds:
+    rules: [Old War Wounds]
+    scripts:
+      - trigger: startTurn
+        label: Exhausted on a 1
+        script: |
+          let roll = await new Roll("1d6").evaluate();
+          await roll.toMessage(this.script.getChatData({ flavor: this.effect.name }));
+          if (roll.total == 1) await this.actor.addCondition("exhausted");
+      - { trigger: endTurn, label: Recovers, script: 'if (this.actor.system.combat.shock.value < this.actor.system.combat.shock.max && this.actor.hasCondition("exhausted")) await this.actor.removeCondition("exhausted");' }
+
+  # ---- Infantry
+  OperatingATank:
+    rules: [Ace Crew, Iron Bulwark]
+    scripts: [{ label: Operating a Vehicle, add: { pool: 3 }, when: resolve, ask: true }]
+  MainGunner:
+    rules: [Main Gunner]
+    scripts: [{ label: Main Turret Gun, add: { pool: 2 }, when: ranged, ask: true }]
+  CrackShotTank:
+    rules: [Crack Shot]
+    scripts: [{ note: "If the TANK is stationary, may re-roll ED that roll a failure", when: ranged }]
+  BringItDown:
+    rules: [Bring It Down!]
+    scripts: [{ label: Bring It Down!, add: { ed: 2 }, when: attack, if: args.actor.isMob }]
+  HumanWaves:
+    rules: [Human Waves]
+    scripts:
+      - trigger: rollTest
+        label: Failed Resolve
+        script: |
+          if (!this.actor.isMob || args.context.rollClass != "ResolveTest" || args.result.isSuccess) return;
+          $GainRuin
+  Entrench:
+    rules: [Entrench]
+    scripts: [{ add: { dn: '["halfCover", "fullCover"].some(c => this.actor.statuses.has(c)) ? 2 : 1' }, when: attack, if: game.combat?.round <= 1, targeter: true }]
+  GrimDemeanour:
+    rules: [Grim Demeanour]
+    scripts:
+      - { trigger: dialog, label: Ignore Wounded Penalty, script: $IgnoreWounded, hide: $NotWounded, activate: $IsWounded }
+      - { trigger: rollTest, label: Succeeds on a Wrath Critical, script: $SucceedOnCritical }
+  JungleFighters:
+    rules: [Jungle Fighters]
+    scripts:
+      - { add: { ed: 2 }, when: melee, if: charging }
+      - { note: "Sustained: roll one more die for each Exalted Icon", when: melee, if: charging }
+  SuddenAmbush:
+    rules: [Sudden Ambush]
+    scripts: [{ label: Surprise Attack (Pinned), gain: pinned, when: attack, ask: true }]
+  DeathworldToxins:
+    rules: [Deathworld Toxins]
+    effects:
+      - scripts:
+          - { trigger: applyDamage, label: Deathworld Toxins, script: $ApplyPoisonRider }
+      - name: "Deathworld Toxins [1d3]"
+        transfer: other
+        scripts: [{ trigger: startTurn, label: Deathworld Toxins, script: $PoisonRider }]
+  FiringPosition:
+    rules: [Firing Position]
+    scripts: [{ label: Braced Heavy Weapon, add: { dn: 1 }, when: attack, ask: true, targeter: true }]
+  WeaponTeam:
+    rules: [Weapon Team]
+    scripts: [{ trait: [sustained], when: ranged, label: Sustained }]
+  GunShield:
+    rules: [Gun Shield]
+    scripts: [{ label: Emplaced Gun Shield, add: { dn: 2 }, when: attack, ask: true, targeter: true }]
+  MedicReaction:
+    rules: ["Reaction: Medic!"]
+    set: { test: { self: true, dn: 5, type: skill, specification: medicae } }
+    transfer: item
+    scripts: [{ trigger: rollTest, label: Recover 1 Wound, script: $HealOneWound }]
+  WardenAuspex:
+    rules: [Warden Auspex]
+    set: { test: { self: true, dn: 3, type: skill, specification: tech } }
+  Spotter:
+    rules: [Spotter]
+    transfer: { target: true, ally: VETERAN }
+    until: true
+    scripts:
+      - { label: Spotter's Target, add: { pool: tier }, when: ranged }
+      - { trigger: dialog, label: Spotter (Ignore Cover), script: $IgnoreCover, hide: $RangedNotInCover, activate: $InCover }
+  UpliftingPrimer:
+    rules: [Uplifting Primer]
+    transfer: { target: true, ally: VETERAN }
+    until: true
+    scripts: [{ note: "First attack: may re-roll dice up to the game's Tier", when: attack }]
+  VeteranRuin:
+    rules: ["Wrath: Veteran"]
+    scripts:
+      - trigger: rollWeaponTest
+        label: Gain Ruin on a Wrath Critical
+        script: |
+          if (!args.result.isWrathCritical) return;
+          $GainRuin
+  Brutality:
+    rules: ["Wrath: Brutality"]
+    scripts: [{ crit: staggered, when: melee, label: Staggered }]
+  DeadeyeShot:
+    rules: [Deadeye Shot]
+    scripts:
+      - trigger: preApplyDamage
+        label: Mortal Wounds
+        script: |
+          if (!args.test?.weapon?.isRanged || !args.test.result.isWrathCritical) return;
+          args.modifiers.mortal.push({ label: this.effect.name, value: (await new Roll("1d3").evaluate()).total });
+  FireAndReposition:
+    rules: [Fire and Reposition]
+    scripts: [{ note: "Wrath Critical: may move up to its Speed", when: ranged, if: args.result.isWrathCritical }]
+  ShockTroops:
+    rules: [Shock Troops]
+    scripts: [{ note: "Wrath Critical: may attack again with a lasgun or laspistol", when: ranged, if: "args.result.isWrathCritical && /lasgun|laspistol/i.test(args.item.name)" }]
+
+  # ---- Tempestus and Kasrkin
+  StormTrooper:
+    rules: [Storm Trooper]
+    scripts: [{ trigger: preComputeDamage, label: Extra Damage, script: "if (args.test?.weapon) {\n    $DoubleShiftedED\n}" }]
+  OverchargedLasCells:
+    rules: [Overcharged Las-Cells]
+    scripts: [{ gain: mortal, when: ranged, ruin: 1 }]
+  AlphaStrike:
+    rules: [Alpha Strike]
+    scripts: [{ label: Aimed Surprise Attack (Sniper +Tier), add: { ed: tier }, when: ranged, ask: true }]
+  SnipersVantage:
+    rules: ["Sniper's Vantage"]
+    scripts: [{ label: Target at a Lower Elevation, add: { ed: 2 }, when: ranged, ask: true }]
+  HotDrop:
+    rules: [Hot Drop]
+    scripts: [{ note: "First round after landing: may re-roll Tier dice (melee or short range)", when: attack, if: game.combat?.round <= 2 }]
+  CamoCloak:
+    rules: [Camo Cloak]
+    scripts: [{ label: Camo Cloak in Cover or Shadows, add: { dn: 1 }, when: attack, if: 'this.actor.statuses.has("halfCover") || this.actor.statuses.has("fullCover")', targeter: true }]
+  BlastPadding:
+    rules: [Blast Padding]
+    scripts:
+      - trigger: preTakeDamage
+        label: Spread, Blast and Flamer
+        script: 'if (["spread", "blast", "flamer"].some(t => args.test?.item?.system.traits?.has(t))) args.modifiers.resilience.push({ label: this.effect.name, value: 3 });'
+
+  # ---- Abhumans
+  PointBlankBarrage:
+    rules: [Point-Blank Barrage]
+    scripts:
+      - { trait: [pistol], when: ranged, label: Fires in Engagement }
+      - { label: Point-Blank Barrage (Engaged), add: { pool: tier }, when: ranged, ask: true }
+  NaturallyStealthy:
+    rules: [Naturally Stealthy]
+    scripts:
+      - trigger: preTakeDamage
+        label: Resilience in Cover
+        script: 'if (["halfCover", "fullCover"].some(c => this.actor.statuses.has(c))) args.modifiers.resilience.push({ label: this.effect.name, value: 2 });'
+  KillerShot:
+    rules: [Killer Shot]
+    scripts: [{ label: Killer Shot (Aimed Called Shot), gain: mortal, when: ranged, ask: true }]
+  ShieldOfFlesh:
+    # +2 Defence and Resilience, worked out from the attacker's side
+    rules: [Shield of Flesh]
+    transfer: { aura: 3, ally: ASTRA MILITARUM }
+    scripts: [{ label: Shield of Flesh (Bullgryn Is Closer), add: { dn: 2, damage: -2 }, when: attack, ask: true, targeter: true }]
+  MakeWay:
+    rules: [Make Way]
+    scripts: [{ label: Make Way (Reaction Attack), add: { dn: tier }, when: attack, ask: true, targeter: true }]
+
+  # ---- Heroes
+  ChargeDice:
+    rules: [Impetuous Ferocity, Vicious Temperament]
+    scripts: [{ add: { pool: tier }, when: melee, if: charging }]
+  CrushingArm:
+    rules: [Crushing Arm of Kamir]
+    scripts: [{ trait: [brutal], when: melee, label: Brutal }]
+  BeenThereSeenIt:
+    rules: ["Been There, Seen It, Killed It"]
+    scripts: [{ note: May re-roll any ED, when: melee, if: 'target MONSTER, MONSTROUS CREATURE' }]
+  HarkersHellraisers:
+    rules: ["Harker's Hellraisers"]
+    transfer: { aura: 12, ally: CATACHAN & VETERAN }
+    scripts: [{ label: Attacker Is 12m or More Away, add: { dn: 2 }, when: attack, if: args.fields.distance >= 12, targeter: true }]
+  WarriorZealot:
+    rules: [Warrior Zealot]
+    scripts: [{ note: May re-roll failures, when: attack, if: charging }]
+
+  # ---- Psykana discipline
+  GazeOfTheEmperor:
+    rules: [Gaze of the Emperor]
+    transfer: target
+    scripts:
+      - trigger: immediate
+        label: Roll 3d6
+        script: |
+          let roll = await new Roll("3dp").roll();
+          let mortal = roll.dice[0].results.reduce((total, die) => total + die.value, 0);
+          await roll.toMessage(this.script.getChatData({ flavor: this.effect.name }));
+          if (!mortal) return false;
+          $DealMortal
+          return false;
+  MentalShackles:
+    rules: [Mental Shackles]
+    effects:
+      - { condition: staggered, transfer: target }
+      - { condition: restrained, transfer: target }
+  Nightshroud:
+    rules: [Nightshroud]
+    transfer: { target: true, ally: IMPERIUM }
+    changes: [[system.combat.defence.bonus, add, 2]]
+    scripts: [{ add: { pool: 2 }, when: skill stealth }]
+  PsychicBarrier:
+    rules: [Psychic Barrier]
+    transfer: { target: true, ally: IMPERIUM }
+    changes: [[system.combat.resilience.bonus, add, 2]]
+    scripts: [{ trigger: preTakeDamage, label: Determination against Mortal Wounds, script: $MortalDetermination }]
+  TerrifyingVisions:
+    rules: [Terrifying Visions]
+    effects:
+      - { transfer: target, until: true, scripts: [{ add: { dn: 2 }, when: resolve }] }
+      - { condition: hindered, transfer: target }
+
+  # ---- Hymns of Battle
+  HymnTest:
+    rules: [Hymns of Battle, Chorus of Spiritual Fortitude]
+    types: [ability]
+    set: { test: { self: true, dn: 3, type: skill, specification: persuasion } }
+  PsalmOfRighteousSmiting:
+    rules: [Psalm of Righteous Smiting]
+    transfer: self
+    until: true
+    scripts: [{ add: { pool: 2 * rank, ap: -1 }, when: melee }]
+  WarHymn:
+    rules: [War Hymn]
+    transfer: { area: 12, ally: IMPERIUM, includeSelf: true }
+    until: true
+    scripts: [{ note: May re-roll dice up to Double Rank, when: melee }]
+  RefrainOfBlazingPiety:
+    rules: [Refrain of Blazing Piety]
+    effects:
+      - { transfer: target, inflicts: 1d3 }
+      - { transfer: { target: true, enemy: CHAOS }, inflicts: 2d3 }
+
+  # ---- Adversary Traits
+  DrillCommander:
+    rules: ["Drill Commander [Militarum Tempestus]"]
+    transfer: { aura: 6, ally: MILITARUM TEMPESTUS }
+    scripts: [{ label: Rapid Fire at Any Range, add: { ed: Number(args.weapon.traitList.rapidFire?.rating) || 0 }, when: ranged, if: 'args.weapon.traitList.rapidFire && args.fields.range != "short"' }]
+  FrontLineCombatant:
+    rules: [Front-Line Combatant]
+    scripts: [{ add: { ed: tier }, when: melee }, { trait: [sustained], when: melee, label: Sustained }]
+  OldGrudges:
+    rules: [Old Grudges]
+    transfer: { aura: 6, ally: "[REGIMENT]" }
+    scripts: [{ label: Old Grudges (Chosen Keyword), add: { ed: 1 }, when: attack, ask: true }]
+  PrecisionTargeting:
+    rules: ["Precision Targeting [Militarum Tempestus]"]
+    transfer: { aura: 6, ally: MILITARUM TEMPESTUS }
+    scripts: [{ trigger: dialog, label: Ignore Cover, script: $IgnoreCover, hide: $RangedNotInCover, activate: $InCover }]
+  Uncompromising:
+    rules: ["Uncompromising [Militarum Tempestus]"]
+    transfer: { aura: 6, ally: MILITARUM TEMPESTUS }
+    scripts: [{ add: { ap: -1 }, when: ranged, if: short }]
+
+  # ---- Heirlooms of Conquest
+  ArmourOfGrafToschenko:
+    rules: ["Armour of Graf Toschenko [Vostroyan]"]
+    changes: [[system.combat.resilience.bonus, add, 3]]
+    scripts: [{ trigger: prepareDerivedData, label: Maximum Wounds, script: this.actor.system.combat.wounds.max += 3; }]
+  DeathmaskOfOllanius:
+    rules: [Deathmask of Ollanius]
+    transfer: { aura: 3, ally: ASTRA MILITARUM, includeSelf: true }
+    changes: [[system.combat.resilience.bonus, add, 2]]
+    scripts: [{ trigger: preTakeDamage, label: Ignore AP, script: args.resilience.invulnerable = true; }]
+  OrderOfTheBastiumStellaris:
+    rules: [Order of the Bastium Stellaris]
+    transfer: { aura: 3, ally: "[REGIMENT]", includeSelf: true }
+    scripts: [{ trigger: dialog, label: Ignore Shock, script: $IgnoreShock, hide: $NotDetermination, activate: $IsDetermination }]
+  RefractorFieldGenerator:
+    rules: [Refractor Field Generator]
+    transfer: { aura: 6, ally: MILITARUM TEMPESTUS, includeSelf: true }
+    changes: [[system.combat.resilience.bonus, add, 2]]
+    scripts: [{ trigger: preTakeDamage, label: Determination against Mortal Wounds, script: $MortalDetermination }]
+  RelicOfLostCadia:
+    rules: ["Relic of Lost Cadia [Cadian]"]
+    transfer: { aura: 6, ally: CADIAN, includeSelf: true }
+    scripts: [{ note: "May re-roll 1s on the attack and damage, or any failures against CHAOS", when: attack }]
+  SkullMaskOfAcheron:
+    rules: ["Skull Mask of Acheron [Armageddon]"]
+    transfer: { aura: 3, enemy: any }
+    scripts: [{ add: { dn: 'args.actor.hasKeyword("ORK") ? 4 : 2' }, when: resolve }]

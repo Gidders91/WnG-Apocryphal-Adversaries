@@ -5,18 +5,7 @@ rules:
   TalisseraBondingRitual:
     rules: ["Ta'lissera Bonding Ritual"]
     scripts:
-      - trigger: rollTest
-        label: Succeeds on a Wrath Critical
-        script: |
-          let bonded = args.context.rollClass == "ResolveTest" || ["CorruptionTest", "MutationTest"].includes(args.context.rollClass);
-          if (!bonded || args.result.isSuccess || !args.result.isWrathCritical) return;
-          args.testData.icons += args.result.dn - args.result.success;
-          args.result.success = args.result.dn;
-          args.result.isSuccess = true;
-          args.result.text[this.effect.id] = { label: this.effect.name, description: "Automatic success on a Wrath Critical" };
-          // The system adds the condition while the test is rolled, so give it time to arrive
-          if (args.fear || args.terror) await new Promise(resolve => setTimeout(resolve, 500));
-          for (let condition of ["fear", "terror"]) if (this.actor.hasCondition(condition)) await this.actor.removeCondition(condition);
+      - { trigger: rollTest, label: Succeeds on a Wrath Critical, script: $SucceedOnCritical }
   Battlesuit:
     rules: [Battlesuit]
     scripts:
@@ -103,7 +92,7 @@ rules:
     transfer: target
     until: true
     scripts:
-      - { trigger: dialog, targeter: true, label: Structural Analyser (Brutal), hide: 'return !args.weapon?.isRanged || !args.actor.hasKeyword("T’AU SEPT");', activate: "return !args.weapon.traitList.brutal;", script: $BrutalAttack }
+      - { trigger: dialog, targeter: true, label: Structural Analyser (Brutal), hide: 'return !args.weapon?.isRanged || !args.actor.hasKeyword("T’AU SEPT") || args.weapon.traitList.brutal;', activate: return true;, script: $BrutalAttack }
   TargetUplink:
     rules: [Target Uplink]
     transfer: { target: true, ally: "T’AU SEPT" }
@@ -253,18 +242,6 @@ rules:
     scripts:
       - { add: { pool: 2 }, when: ranged }
       - { trait: [mortal, 1], when: ranged, weapon: longshot, label: Mortal (1) }
-  Repairs:
-    rules: [Field Repairs, Repair Protocol]
-    set: { test: { self: true, dn: 3, type: skill, specification: tech } }
-    scripts:
-      - trigger: rollTest
-        label: Restore Wounds
-        script: |
-          if (!args.result.isSuccess) return;
-          let machine = args.targetTokens?.[0]?.actor || Array.from(game.user.targets)[0]?.actor;
-          if (!machine) return this.script.notification("No target selected.", "warning");
-          await machine.applyHealing({ wounds: Math.min(1, machine.system.combat.wounds.value) }, { messageData: this.script.getChatData() });
-          args.result.text[this.effect.id] = { label: this.effect.name, description: `${machine.name} regains 1 Wound, +1 for each Icon shifted` };
 
   # ---- Fire Warriors and battlesuits
   RelentlessFusillade:

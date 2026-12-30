@@ -482,7 +482,32 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: ZbznNm66r6l62848
+        name: Uplifting Primer
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("VETERAN") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Uplifting Primer
+              trigger: rollTest
+              script: "[Script.UpliftingP8mF00m]"
+              options: {}
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: UpliftingPrimer
+        _key: "!actors.items.effects!qkS5LvXd0Wq1yD1R.2MlCiUmlxUDeN4Hg.ZbznNm66r6l62848"
     folder: null
     sort: 0
     ownership:
@@ -523,7 +548,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: AlEaDsMpBDbojr4n
+        name: "Wrath: Veteran"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Gain Ruin on a Wrath Critical
+              trigger: rollWeaponTest
+              script: "[Script.VeteranRuin0000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: VeteranRuin
+        _key: "!actors.items.effects!qkS5LvXd0Wq1yD1R.PJYvwO1Eahu7TvWh.AlEaDsMpBDbojr4n"
     folder: null
     sort: 0
     ownership:

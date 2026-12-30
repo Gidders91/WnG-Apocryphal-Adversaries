@@ -612,7 +612,29 @@ items:
       requirements: ""
       description: <p>When Nork moves out of Engagement range of an enemy without falling back, add +Tier to his Defence against Reaction Attacks. Any enemy who fails a Reaction Attack against Nork becomes Staggered.</p>
       display: true
-    effects: []
+    effects:
+      - _id: jdEd1x8eIuxgFYl5
+        name: Make Way
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Make Way (Reaction Attack)
+              trigger: dialog
+              script: "[Script.MakeWay00000000m]"
+              options:
+                hideScript: "[Script.MakeWay00000000h]"
+                targeter: true
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MakeWay
+        _key: "!actors.items.effects!3Ne0GdBoLfzopqzZ.4MlR8OXghh3f98hg.jdEd1x8eIuxgFYl5"
     folder: null
     sort: 0
     ownership:
@@ -629,7 +651,32 @@ items:
       requirements: ""
       description: <p>This Threat may make ranged attacks while Engaged, as if the weapon had the Pistol quality, adding +Tier bonus dice to the attack.</p>
       display: true
-    effects: []
+    effects:
+      - _id: K3uAij1DvRZnxbgo
+        name: Point-Blank Barrage
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Fires in Engagement
+              trigger: prepareOwnedItemBaseData
+              script: "[Script.PointBlankgqW00m]"
+              options: {}
+            - label: Point-Blank Barrage (Engaged)
+              trigger: dialog
+              script: "[Script.PointBlankgqW01m]"
+              options:
+                hideScript: "[Script.PointBlankgqW01h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PointBlankBarrage
+        _key: "!actors.items.effects!3Ne0GdBoLfzopqzZ.5Z0kbJhrLJXf0pIB.K3uAij1DvRZnxbgo"
     folder: null
     sort: 0
     ownership:
@@ -711,7 +758,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: a8xouSufhlpB7ZJx
+        name: Re-roll 1s
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Re-roll 1s
+              trigger: rollTest
+              script: "[Script.DetRerollOnes00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetRerollOnes
+        _key: "!actors.items.effects!3Ne0GdBoLfzopqzZ.a4D1ViTImpuv6AMh.a8xouSufhlpB7ZJx"
     folder: null
     sort: 0
     ownership:

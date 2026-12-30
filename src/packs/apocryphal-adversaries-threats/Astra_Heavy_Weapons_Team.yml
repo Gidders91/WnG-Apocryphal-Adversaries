@@ -691,7 +691,27 @@ items:
       requirements: ""
       description: <p>Heavy Weapons Troopers work in pairs (gunner + loader). If a gunner is killed, the loader may take over the weapon. While the loader is within 1m, the gunner’s heavy weapon gains the Sustained quality and the gunner may make a Salvo Attack despite being Troops.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 9unmQO3EDc9bmFpT
+        name: Weapon Team
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Sustained
+              trigger: prepareOwnedItemBaseData
+              script: "[Script.WeaponTeam00000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: WeaponTeam
+        _key: "!actors.items.effects!TZ2WXrgOdQN13j27.Yj4FuPEt0cmLgk3v.9unmQO3EDc9bmFpT"
     folder: null
     sort: 0
     ownership:
@@ -708,7 +728,29 @@ items:
       requirements: ""
       description: <p>When their heavy weapon is braced, the team gains +1 Defence.</p>
       display: true
-    effects: []
+    effects:
+      - _id: zGavCtqIo8LTM1yf
+        name: Firing Position
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Braced Heavy Weapon
+              trigger: dialog
+              script: "[Script.FiringPosiReS00m]"
+              options:
+                hideScript: "[Script.FiringPosiReS00h]"
+                targeter: true
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: FiringPosition
+        _key: "!actors.items.effects!TZ2WXrgOdQN13j27.xF2D710XYCj4qI60.zGavCtqIo8LTM1yf"
     folder: null
     sort: 0
     ownership:

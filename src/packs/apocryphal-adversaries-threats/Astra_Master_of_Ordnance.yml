@@ -511,7 +511,30 @@ items:
       requirements: ""
       description: <p>Each turn, as a free action, pick one point this Threat can see. [REGIMENT] allies within 30m attacking with an Indirect weapon within 6m of that point may re-roll any dice that roll 1s on the attack.</p>
       display: true
-    effects: []
+    effects:
+      - _id: veBnKRIzWvcDEY5K
+        name: Artillery Commander
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "30"
+            filter: return !this.actor.hasKeyword("[REGIMENT]") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Artillery Commander
+              trigger: rollTest
+              script: "[Script.FireSpotting000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: FireSpotting
+        _key: "!actors.items.effects!kn85JtYcWKF9YZpg.tx51sjkuUuPDMkf4.veBnKRIzWvcDEY5K"
     folder: null
     sort: 0
     ownership:

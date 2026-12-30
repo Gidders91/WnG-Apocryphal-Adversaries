@@ -10,7 +10,32 @@ system:
   requirements: ""
   description: <p><em>ARMAGEDDON Adversaries only.</em> Enemies within 3m of the bearer add +2 DN to all Resolve tests. ORK enemies add +4 DN instead.</p>
   display: true
-effects: []
+effects:
+  - _id: va3TIu0mbkIe3o4z
+    name: Skull Mask of Acheron [Armageddon]
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "3"
+        filter: return this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Skull Mask of Acheron [Armageddon]
+          trigger: dialog
+          script: "[Script.SkullMaskO7NY00m]"
+          options:
+            hideScript: "[Script.SkullMaskO7NY00h]"
+            activateScript: "[Script.SkullMaskO7NY00a]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: SkullMaskOfAcheron
+    _key: "!items.effects!fB0YZ788zvu749Dg.va3TIu0mbkIe3o4z"
 ownership:
   default: 0
 flags: {}

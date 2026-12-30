@@ -480,9 +480,31 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
-    effects: []
+        dn: 3
+        type: skill
+        self: true
+        specification: medicae
+    effects:
+      - _id: rVNzXoQ2j5BqcFf0
+        name: Medicae
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Item
+          scriptData:
+            - label: Heal a Wound
+              trigger: rollTest
+              script: "[Script.HealOneWound0000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MedicaeTest
+        _key: "!actors.items.effects!MDHp9VEHGepkxOJU.hJutenUEnwwtkVYh.rVNzXoQ2j5BqcFf0"
     folder: null
     sort: 0
     ownership:
@@ -521,9 +543,31 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
-    effects: []
+        dn: 5
+        type: skill
+        self: true
+        specification: medicae
+    effects:
+      - _id: Fsj9RTO4OwyOiuag
+        name: "Reaction: Medic!"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Item
+          scriptData:
+            - label: Recover 1 Wound
+              trigger: rollTest
+              script: "[Script.HealOneWound0000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MedicReaction
+        _key: "!actors.items.effects!MDHp9VEHGepkxOJU.WFoNtJvJuwABTgeX.Fsj9RTO4OwyOiuag"
     folder: null
     sort: 0
     ownership:
@@ -564,7 +608,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: pAmLIjG1Vi8UbWO1
+        name: "Wrath: Veteran"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Gain Ruin on a Wrath Critical
+              trigger: rollWeaponTest
+              script: "[Script.VeteranRuin0000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: VeteranRuin
+        _key: "!actors.items.effects!MDHp9VEHGepkxOJU.Ci83uikMwPbcb9qg.pAmLIjG1Vi8UbWO1"
     folder: null
     sort: 0
     ownership:

@@ -10,7 +10,33 @@ system:
   requirements: ""
   description: <p>This Adversary’s melee attacks gain the Sustained quality, and roll +Tier ED on the damage roll.</p>
   display: true
-effects: []
+effects:
+  - _id: zhb4GS9wKgDmgBnC
+    name: Front-Line Combatant
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Front-Line Combatant
+          trigger: dialog
+          script: "[Script.FrontLineCi2n00m]"
+          options:
+            hideScript: "[Script.FrontLineCi2n00h]"
+            activateScript: "[Script.FrontLineCi2n00a]"
+        - label: Sustained
+          trigger: prepareOwnedItemBaseData
+          script: "[Script.FrontLineCi2n01m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: FrontLineCombatant
+    _key: "!items.effects!CpDJQJ1ULarakGPL.zhb4GS9wKgDmgBnC"
 ownership:
   default: 0
 flags: {}

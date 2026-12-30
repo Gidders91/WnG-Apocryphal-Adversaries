@@ -600,7 +600,38 @@ items:
       requirements: ""
       description: <p>ASTRA MILITARUM allies within 6m may use the Officer’s Conviction and Resolve scores instead of their own.</p>
       display: true
-    effects: []
+    effects:
+      - _id: Nub4aaZP8mHNMeXi
+        name: Aura of Discipline
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "6"
+            filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Use the Leader's Resolve
+              trigger: dialog
+              script: "[Script.UseLeaderResolve]"
+              options:
+                hideScript: "[Script.HideLeaderResjFJ]"
+                activateScript: "[Script.LeadersPre3Vc00a]"
+            - label: Use the Leader's Conviction
+              trigger: dialog
+              script: "[Script.UseLeaderConvWS4]"
+              options:
+                hideScript: "[Script.HideLeaderConWic]"
+                activateScript: "[Script.LeadersPre3Vc01a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: LeadersPresence
+        _key: "!actors.items.effects!a0wn3MR6RWI2o3D0.qPd8inajBppQxGkz.Nub4aaZP8mHNMeXi"
     folder: null
     sort: 0
     ownership:
@@ -634,7 +665,34 @@ items:
       requirements: ""
       description: <p>An ASTRA MILITARUM OFFICER within 12m may re-roll any failures on Resolve or Conviction tests.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 0vx6B8cu7QG6Y4fc
+        name: Political Officer
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "12"
+            filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.hasKeyword("OFFICER") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Political Officer
+              trigger: rollTest
+              script: "[Script.PoliticalOxJq00m]"
+              options: {}
+            - label: Political Officer
+              trigger: rollTest
+              script: "[Script.PoliticalOxJq01m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PoliticalOfficer
+        _key: "!actors.items.effects!a0wn3MR6RWI2o3D0.dYwKRxee6TdPPzeF.0vx6B8cu7QG6Y4fc"
     folder: null
     sort: 0
     ownership:
@@ -675,7 +733,71 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 7hWz8TFsdSwMMY8J
+        name: At All Costs!
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+          changes:
+            - key: system.combat.resilience.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+            - key: system.combat.determination.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PrefectusOrders
+        _key: "!actors.items.effects!a0wn3MR6RWI2o3D0.ZaeElXB5lzg4DgNO.7hWz8TFsdSwMMY8J"
+      - _id: mp1Cx7p8PBWECCrD
+        name: Show Them Steel, Show Them Contempt!
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+          changes:
+            - key: system.combat.resolve.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+            - key: system.combat.conviction.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PrefectusOrders
+        _key: "!actors.items.effects!a0wn3MR6RWI2o3D0.ZaeElXB5lzg4DgNO.mp1Cx7p8PBWECCrD"
     folder: null
     sort: 0
     ownership:
@@ -716,7 +838,33 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: Enx4MuyWTSh14n5i
+        name: "Ruin: Unquestioning Obedience"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: area
+            documentType: Actor
+            area:
+              radius: "12"
+              aura:
+                transferred: true
+              duration: instantaneous
+            filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Recover from Fear, Terror and Pinning
+              trigger: immediate
+              script: "[Script.UnquestionHUk00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: UnquestioningObedience
+        _key: "!actors.items.effects!a0wn3MR6RWI2o3D0.hEtcP1t1ZSAisr4Z.Enx4MuyWTSh14n5i"
     folder: null
     sort: 0
     ownership:

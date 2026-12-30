@@ -474,7 +474,28 @@ items:
       requirements: ""
       description: <p>This Threat adds +3 to Resolve when operating an ASTRA MILITARUM vehicle. All Tank Crew in the same vehicle may use the Threat’s Resolve and Conviction and add +2 to all of their Skill ratings.</p>
       display: true
-    effects: []
+    effects:
+      - _id: hl7v3fpbvl9a3Jp4
+        name: Ace Crew
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Operating a Vehicle
+              trigger: dialog
+              script: "[Script.OperatingAb1X00m]"
+              options:
+                hideScript: "[Script.OperatingAb1X00h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: OperatingATank
+        _key: "!actors.items.effects!YReQ40mozLXEzpY5.NGTcZwnJ3ITADoQQ.hl7v3fpbvl9a3Jp4"
     folder: null
     sort: 0
     ownership:
@@ -549,7 +570,77 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 9HPTmkIkGhAlJG69
+        name: Gunners, Kill on Sight!
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Gunners, Kill on Sight!
+              trigger: dialog
+              script: "[Script.MechanisedFra00m]"
+              options:
+                hideScript: "[Script.MechanisedFra00h]"
+                activateScript: "[Script.MechanisedFra00a]"
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MechanisedOrders
+        _key: "!actors.items.effects!YReQ40mozLXEzpY5.R9nVCOBXepFibyeA.9HPTmkIkGhAlJG69"
+      - _id: jtuXHL4ZjkOyDYxT
+        name: Pinning Fire!
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Pinning Fire! (Pinned)
+              trigger: dialog
+              script: ""
+              options:
+                hideScript: "[Script.MechanisedFra10h]"
+                activateScript: "[Script.MechanisedFra10a]"
+                submissionScript: "[Script.MechanisedFra10s]"
+            - label: Pinned
+              trigger: applyDamage
+              script: "[Script.MechanisedFra11m]"
+              options: {}
+            - label: Pinning Fire! (Staggered)
+              trigger: dialog
+              script: ""
+              options:
+                hideScript: "[Script.MechanisedFra12h]"
+                activateScript: "[Script.MechanisedFra12a]"
+                submissionScript: "[Script.MechanisedFra12s]"
+            - label: Staggered
+              trigger: applyDamage
+              script: "[Script.MechanisedFra13m]"
+              options: {}
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MechanisedOrders
+        _key: "!actors.items.effects!YReQ40mozLXEzpY5.R9nVCOBXepFibyeA.jtuXHL4ZjkOyDYxT"
     folder: null
     sort: 0
     ownership:

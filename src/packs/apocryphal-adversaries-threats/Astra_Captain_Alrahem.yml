@@ -527,7 +527,38 @@ items:
       requirements: ""
       description: <p>TALLARN allies within 6m may use the Officer’s Conviction and Resolve scores instead of their own.</p>
       display: true
-    effects: []
+    effects:
+      - _id: Nfp3UrqEg87kjQUD
+        name: Command Structure
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "6"
+            filter: return !this.actor.hasKeyword("TALLARN") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Use the Leader's Resolve
+              trigger: dialog
+              script: "[Script.UseLeaderResolve]"
+              options:
+                hideScript: "[Script.HideLeaderResjFJ]"
+                activateScript: "[Script.LeadersPre3Vc00a]"
+            - label: Use the Leader's Conviction
+              trigger: dialog
+              script: "[Script.UseLeaderConvWS4]"
+              options:
+                hideScript: "[Script.HideLeaderConWic]"
+                activateScript: "[Script.LeadersPre3Vc01a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: LeadersPresence
+        _key: "!actors.items.effects!YvyiPAKoC0w5vaBr.INzjDu8IiF7rjT1C.Nfp3UrqEg87kjQUD"
     folder: null
     sort: 0
     ownership:
@@ -626,7 +657,118 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: LyIX0lb6ml3aiEzv
+        name: First Rank, Fire! Second Rank, Fire!
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Sustained
+              trigger: prepareOwnedItemBaseData
+              script: "[Script.Regimentalsxl00m]"
+              options: {}
+            - label: First Rank, Fire! Second Rank, Fire!
+              trigger: rollTest
+              script: "[Script.Regimentalsxl01m]"
+              options: {}
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: RegimentalOrders
+        _key: "!actors.items.effects!YvyiPAKoC0w5vaBr.Mn5Fr9aAMPoBoJ81.LyIX0lb6ml3aiEzv"
+      - _id: p0vacILzpObJbudh
+        name: Take Aim!
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Take Aim!
+              trigger: dialog
+              script: "[Script.Regimentalsxl10m]"
+              options:
+                hideScript: "[Script.Regimentalsxl10h]"
+                activateScript: "[Script.Regimentalsxl10a]"
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: RegimentalOrders
+        _key: "!actors.items.effects!YvyiPAKoC0w5vaBr.Mn5Fr9aAMPoBoJ81.p0vacILzpObJbudh"
+      - _id: DvyYHyND4HC4WRml
+        name: Fix Bayonets!
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Fix Bayonets!
+              trigger: dialog
+              script: "[Script.Regimentalsxl20m]"
+              options:
+                hideScript: "[Script.Regimentalsxl20h]"
+                activateScript: "[Script.Regimentalsxl20a]"
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: RegimentalOrders
+        _key: "!actors.items.effects!YvyiPAKoC0w5vaBr.Mn5Fr9aAMPoBoJ81.DvyYHyND4HC4WRml"
+      - _id: C6685685DOeMZlH4
+        name: Take Cover!
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Take Cover!
+              trigger: dialog
+              script: "[Script.Regimentalsxl30m]"
+              options:
+                hideScript: "[Script.Regimentalsxl30h]"
+                activateScript: "[Script.Regimentalsxl30a]"
+                targeter: true
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: RegimentalOrders
+        _key: "!actors.items.effects!YvyiPAKoC0w5vaBr.Mn5Fr9aAMPoBoJ81.C6685685DOeMZlH4"
     folder: null
     sort: 0
     ownership:

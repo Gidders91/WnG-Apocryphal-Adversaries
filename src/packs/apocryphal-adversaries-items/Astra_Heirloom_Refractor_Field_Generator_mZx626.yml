@@ -10,7 +10,38 @@ system:
   requirements: ""
   description: <p><em>MILITARUM TEMPESTUS Adversary only.</em> MILITARUM TEMPESTUS Threats within 6m of the bearer add +2 to their Resilience and may roll Determination against Mortal Wounds.</p>
   display: true
-effects: []
+effects:
+  - _id: bEi343J5c1vnenar
+    name: Refractor Field Generator
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "6"
+          aura:
+            transferred: true
+        filter: return !this.actor.hasKeyword("MILITARUM TEMPESTUS") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Determination against Mortal Wounds
+          trigger: preTakeDamage
+          script: "[Script.MortalDetermi2jU]"
+          options: {}
+      changes:
+        - key: system.combat.resilience.bonus
+          type: add
+          value: 2
+          phase: initial
+          priority: null
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: RefractorFieldGenerator
+    _key: "!items.effects!mZx626q00A11Rhof.bEi343J5c1vnenar"
 ownership:
   default: 0
 flags: {}

@@ -736,9 +736,31 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
-    effects: []
+        dn: 3
+        type: skill
+        self: true
+        specification: tech
+    effects:
+      - _id: Qme3tcD5gSxpdImO
+        name: Battlefield Repairs
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Item
+          scriptData:
+            - label: Restore a Wound
+              trigger: rollTest
+              script: "[Script.HealOneWound0000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TechRepairs
+        _key: "!actors.items.effects!tbKe0KpHfVpHDiR6.f8IZ8Ozka3gUQvif.Qme3tcD5gSxpdImO"
     folder: null
     sort: 0
     ownership:

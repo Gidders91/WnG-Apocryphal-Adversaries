@@ -574,7 +574,33 @@ items:
       requirements: ""
       description: <p>Select a single squad (up to 10) of CATACHAN VETERANS accompanying Harker. They add +2 to their Defence when attacked by an enemy 12m or more away.</p>
       display: true
-    effects: []
+    effects:
+      - _id: g2ZVNOtoc1SHCb65
+        name: Harker's Hellraisers
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "12"
+            filter: return !this.actor.hasKeyword("CATACHAN") || !this.actor.hasKeyword("VETERAN") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Attacker Is 12m or More Away
+              trigger: dialog
+              script: "[Script.HarkersHelQzF00m]"
+              options:
+                hideScript: "[Script.HarkersHelQzF00h]"
+                activateScript: "[Script.HarkersHelQzF00a]"
+                targeter: true
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: HarkersHellraisers
+        _key: "!actors.items.effects!pepQ8Rwums4RDlwP.f8bacC0a8NL6bvp2.g2ZVNOtoc1SHCb65"
     folder: null
     sort: 0
     ownership:
@@ -591,7 +617,33 @@ items:
       requirements: ""
       description: <p>When this Threat Charges, add +2 ED to the attack’s damage and add the Sustained quality to the attack.</p>
       display: true
-    effects: []
+    effects:
+      - _id: FaCRO4j8CYVExkWO
+        name: Jungle Fighters
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Jungle Fighters
+              trigger: dialog
+              script: "[Script.JungleFighicI00m]"
+              options:
+                hideScript: "[Script.JungleFighicI00h]"
+                activateScript: "[Script.JungleFighicI00a]"
+            - label: Jungle Fighters
+              trigger: rollTest
+              script: "[Script.JungleFighicI01m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: JungleFighters
+        _key: "!actors.items.effects!pepQ8Rwums4RDlwP.HMw9MBY7hkjJeETn.FaCRO4j8CYVExkWO"
     folder: null
     sort: 0
     ownership:
@@ -608,7 +660,33 @@ items:
       requirements: ""
       description: <p>This Threat may move at full speed while it has a Stealth Score. When they make a Surprise Attack, their attacks gain Inflict (Pinning).</p>
       display: true
-    effects: []
+    effects:
+      - _id: CoYy5xOnx3JAXQ38
+        name: Sudden Ambush
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Surprise Attack (Pinned)
+              trigger: dialog
+              script: ""
+              options:
+                hideScript: "[Script.SuddenAmbush000h]"
+                submissionScript: "[Script.SuddenAmbush000s]"
+            - label: Pinned
+              trigger: applyDamage
+              script: "[Script.SuddenAmbush001m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SuddenAmbush
+        _key: "!actors.items.effects!pepQ8Rwums4RDlwP.AfTB7cxRxyjyrpBD.CoYy5xOnx3JAXQ38"
     folder: null
     sort: 0
     ownership:
@@ -625,7 +703,118 @@ items:
       requirements: ""
       description: <p>Harker may issue orders as per Voice of Command, but only to other CATACHAN VETERANs.</p>
       display: true
-    effects: []
+    effects:
+      - _id: kbPUS3zN9AS1mwz8
+        name: First Rank, Fire! Second Rank, Fire!
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Sustained
+              trigger: prepareOwnedItemBaseData
+              script: "[Script.Regimentalsxl00m]"
+              options: {}
+            - label: First Rank, Fire! Second Rank, Fire!
+              trigger: rollTest
+              script: "[Script.Regimentalsxl01m]"
+              options: {}
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: RegimentalOrders
+        _key: "!actors.items.effects!pepQ8Rwums4RDlwP.YibRf8OYxw1CvOKq.kbPUS3zN9AS1mwz8"
+      - _id: Q1rYGWC4JpWP1U9W
+        name: Take Aim!
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Take Aim!
+              trigger: dialog
+              script: "[Script.Regimentalsxl10m]"
+              options:
+                hideScript: "[Script.Regimentalsxl10h]"
+                activateScript: "[Script.Regimentalsxl10a]"
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: RegimentalOrders
+        _key: "!actors.items.effects!pepQ8Rwums4RDlwP.YibRf8OYxw1CvOKq.Q1rYGWC4JpWP1U9W"
+      - _id: gleZxj8DTehvFVmv
+        name: Fix Bayonets!
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Fix Bayonets!
+              trigger: dialog
+              script: "[Script.Regimentalsxl20m]"
+              options:
+                hideScript: "[Script.Regimentalsxl20h]"
+                activateScript: "[Script.Regimentalsxl20a]"
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: RegimentalOrders
+        _key: "!actors.items.effects!pepQ8Rwums4RDlwP.YibRf8OYxw1CvOKq.gleZxj8DTehvFVmv"
+      - _id: A4rsoBTd0RoF1ixr
+        name: Take Cover!
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Take Cover!
+              trigger: dialog
+              script: "[Script.Regimentalsxl30m]"
+              options:
+                hideScript: "[Script.Regimentalsxl30h]"
+                activateScript: "[Script.Regimentalsxl30a]"
+                targeter: true
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: RegimentalOrders
+        _key: "!actors.items.effects!pepQ8Rwums4RDlwP.YibRf8OYxw1CvOKq.A4rsoBTd0RoF1ixr"
     folder: null
     sort: 0
     ownership:
@@ -707,7 +896,118 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: zfYjp3gys7yuYVTo
+        name: First Rank, Fire! Second Rank, Fire!
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Sustained
+              trigger: prepareOwnedItemBaseData
+              script: "[Script.Regimentalsxl00m]"
+              options: {}
+            - label: First Rank, Fire! Second Rank, Fire!
+              trigger: rollTest
+              script: "[Script.Regimentalsxl01m]"
+              options: {}
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: RegimentalOrders
+        _key: "!actors.items.effects!pepQ8Rwums4RDlwP.dIF8v9p1YyaJIiHc.zfYjp3gys7yuYVTo"
+      - _id: HMyLHBtU2rdSRO5w
+        name: Take Aim!
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Take Aim!
+              trigger: dialog
+              script: "[Script.Regimentalsxl10m]"
+              options:
+                hideScript: "[Script.Regimentalsxl10h]"
+                activateScript: "[Script.Regimentalsxl10a]"
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: RegimentalOrders
+        _key: "!actors.items.effects!pepQ8Rwums4RDlwP.dIF8v9p1YyaJIiHc.HMyLHBtU2rdSRO5w"
+      - _id: ia4B0np0UJL2Qzmr
+        name: Fix Bayonets!
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Fix Bayonets!
+              trigger: dialog
+              script: "[Script.Regimentalsxl20m]"
+              options:
+                hideScript: "[Script.Regimentalsxl20h]"
+                activateScript: "[Script.Regimentalsxl20a]"
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: RegimentalOrders
+        _key: "!actors.items.effects!pepQ8Rwums4RDlwP.dIF8v9p1YyaJIiHc.ia4B0np0UJL2Qzmr"
+      - _id: IkLw2A5CaDhSRjvv
+        name: Take Cover!
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Take Cover!
+              trigger: dialog
+              script: "[Script.Regimentalsxl30m]"
+              options:
+                hideScript: "[Script.Regimentalsxl30h]"
+                activateScript: "[Script.Regimentalsxl30a]"
+                targeter: true
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: RegimentalOrders
+        _key: "!actors.items.effects!pepQ8Rwums4RDlwP.dIF8v9p1YyaJIiHc.IkLw2A5CaDhSRjvv"
     folder: null
     sort: 0
     ownership:

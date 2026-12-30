@@ -198,9 +198,7 @@ rules:
         targeter: true
         hide: $NotRanged
         script: $TierDN
-        submission: |
-          let roll = await new Roll("1d3").evaluate();
-          await this.actor.applyDamage(0, { shock: roll.total });
+        submission: 'new Roll("1d3").evaluate().then(roll => this.actor.applyDamage(0, { shock: roll.total }));'
 
   # ---- Ruin and Wrath
   DeathFromAfar:

@@ -103,6 +103,24 @@ scripts:
     args.mortal = 0;
     args.wounds = left - 1;
 
+  SucceedOnCritical: |
+    // Resolve and Conviction tests: a 6 on the Wrath Die succeeds whatever the other dice show
+    let bonded = args.context.rollClass == "ResolveTest" || ["CorruptionTest", "MutationTest"].includes(args.context.rollClass);
+    if (!bonded || args.result.isSuccess || !args.result.isWrathCritical) return;
+    args.testData.icons += args.result.dn - args.result.success;
+    args.result.success = args.result.dn;
+    args.result.isSuccess = true;
+    args.result.text[this.effect.id] = { label: this.effect.name, description: "Automatic success on a Wrath Critical" };
+    // The system adds the condition while the test is rolled, so give it time to arrive
+    if (args.fear || args.terror) await new Promise(resolve => setTimeout(resolve, 500));
+    for (let condition of ["fear", "terror"]) if (this.actor.hasCondition(condition)) await this.actor.removeCondition(condition);
+  HealOneWound: |
+    if (!args.result.isSuccess) return;
+    let patient = args.targetTokens?.[0]?.actor || Array.from(game.user.targets)[0]?.actor;
+    if (!patient) return this.script.notification("No target selected.", "warning");
+    await patient.applyHealing({ wounds: Math.min(1, patient.system.combat.wounds.value) }, { messageData: this.script.getChatData() });
+    args.result.text[this.effect.id] = { label: this.effect.name, description: `${patient.name} regains 1 Wound, +1 for each Icon shifted` };
+
   # ---- Cover
   IgnoreCover: 'args.fields.difficulty -= args.target.statuses.has("fullCover") ? 2 : 1;'
   InCover: 'return ["halfCover", "fullCover"].some(c => args.target?.statuses.has(c));'
@@ -283,7 +301,7 @@ rules:
       - { condition: frenzied, transfer: self }
   DetRerollOnes:
     match: ^determination
-    text: (re-roll any (rolls of 1|dice which rolls? 1|die which rolls 1))|dice which roll 1s? may be re-rolled|may re-roll (all |any )?(rolls of 1|1s)
+    text: (re-?roll(ing)? any (rolls of 1|dice which rolls? 1|die which rolls 1))|dice which roll 1s? may be re-rolled|may re-roll (all |any )?(rolls of 1|1s)
     effects: [{ name: Re-roll 1s, scripts: [{ note: May re-roll 1s, when: determination }] }]
   GainRuinTest:
     # "Make a Tech test with a DN of 3. If successful, add 1 to Ruin"
@@ -298,6 +316,26 @@ rules:
             script: |
               if (!args.result.isSuccess) return;
               $GainRuin
+
+  TechRepairs:
+    # "Tech test (DN 3)" that restores 1 Wound, +1 for each Exalted Icon shifted
+    types: [ability]
+    text: Tech Test \(DN 3\) .*1 Wound,? \+1 per
+    set: { test: { self: true, dn: 3, type: skill, specification: tech } }
+    effects: [{ transfer: item, scripts: [{ trigger: rollTest, label: Restore a Wound, script: $HealOneWound }] }]
+  MedicaeTest:
+    types: [ability]
+    text: Medicae Test \(DN 3\) .*1 Wound,? \+1 per
+    set: { test: { self: true, dn: 3, type: skill, specification: medicae } }
+    effects: [{ transfer: item, scripts: [{ trigger: rollTest, label: Heal a Wound, script: $HealOneWound }] }]
+  LeadersPresence:
+    # "CADIAN allies within 6m may use the Officer's Conviction and Resolve scores instead of their own"
+    text: "^(\\S+(?: MILITARUM)?) allies within (\\d+)m may use (?:\\S+ ){1,4}(?:Conviction and Resolve|Resolve and Conviction) scores"
+    effects:
+      - transfer: { aura: "{2}", ally: "{1}" }
+        scripts:
+          - { trigger: dialog, label: "Use the Leader's Resolve", script: $UseLeaderResolve, hide: $HideLeaderResolve, activate: return true; }
+          - { trigger: dialog, label: "Use the Leader's Conviction", script: $UseLeaderConviction, hide: $HideLeaderConviction, activate: return true; }
 
   # ---- Printed in more than one book
   AvalancheOfMuscle:

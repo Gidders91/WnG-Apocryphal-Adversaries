@@ -10,7 +10,38 @@ system:
   requirements: ""
   description: <p>This Threat, and any allied ASTRA MILITARUM Threats within 3m, increase their Resilience by +2, and their Resilience is Invulnerable.</p>
   display: true
-effects: []
+effects:
+  - _id: THd53FjXibDcOyJI
+    name: Deathmask of Ollanius
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "3"
+          aura:
+            transferred: true
+        filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Ignore AP
+          trigger: preTakeDamage
+          script: "[Script.DeathmaskOvQI00m]"
+          options: {}
+      changes:
+        - key: system.combat.resilience.bonus
+          type: add
+          value: 2
+          phase: initial
+          priority: null
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: DeathmaskOfOllanius
+    _key: "!items.effects!x82R7WjHUnzT5eN6.THd53FjXibDcOyJI"
 ownership:
   default: 0
 flags: {}

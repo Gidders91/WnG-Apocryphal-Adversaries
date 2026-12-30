@@ -142,7 +142,8 @@ function condition(name) {
   return tests[kind] ?? [name, name];
 }
 
-const amount = (value) => String(value).replace(/\btier\b/g, TIER).replace(/\bsalvo\b/g, "(Number(args.weapon.system.salvo) || 0)");
+// Threats have no Rank, so theirs is the Tier
+const amount = (value) => String(value).replace(/\btier\b/g, TIER).replace(/\brank\b/g, `(args.actor.system.advances?.rank || ${TIER})`).replace(/\bsalvo\b/g, "(Number(args.weapon.system.salvo) || 0)");
 
 function longForm(s, name, key) {
   const label = s.label ?? name;

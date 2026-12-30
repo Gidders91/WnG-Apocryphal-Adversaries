@@ -576,7 +576,27 @@ items:
       requirements: ""
       description: <p>When this Threat makes a melee attack, or a ranged attack within short range, during the first round after landing via grav-chute, re-roll Tier dice on that attack.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 4xvk3dgaRET10IUj
+        name: Hot Drop
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Hot Drop
+              trigger: rollTest
+              script: "[Script.HotDrop00000000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: HotDrop
+        _key: "!actors.items.effects!uTnRESK55xosfHOA.SLSUukBzxocsyx8Q.4xvk3dgaRET10IUj"
     folder: null
     sort: 0
     ownership:
@@ -593,7 +613,27 @@ items:
       requirements: ""
       description: <p>Each time this Threat shifts an Exalted Icon for damage when making an attack, it adds +2 ED rather than +1.</p>
       display: true
-    effects: []
+    effects:
+      - _id: aQ8nvcVtwqMQlynj
+        name: Storm Trooper
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Extra Damage
+              trigger: preComputeDamage
+              script: "[Script.StormTrooper000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: StormTrooper
+        _key: "!actors.items.effects!uTnRESK55xosfHOA.oLWFJzyFs2aOutjJ.aQ8nvcVtwqMQlynj"
     folder: null
     sort: 0
     ownership:
@@ -610,7 +650,28 @@ items:
       requirements: ""
       description: <p>When this Threat makes a surprise attack with their Hot-Shot Long-las, the rating of the weapon’s Sniper (X) trait is increased by +Tier.</p>
       display: true
-    effects: []
+    effects:
+      - _id: hGFpOHO9HGm8y0TD
+        name: Alpha Strike
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Aimed Surprise Attack (Sniper +Tier)
+              trigger: dialog
+              script: "[Script.AlphaStrike0000m]"
+              options:
+                hideScript: "[Script.AlphaStrike0000h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AlphaStrike
+        _key: "!actors.items.effects!uTnRESK55xosfHOA.Q24ZYdghMzLHkjQh.hGFpOHO9HGm8y0TD"
     folder: null
     sort: 0
     ownership:
@@ -627,7 +688,28 @@ items:
       requirements: ""
       description: <p>Whenever this Threat makes a ranged attack against an enemy at a lower elevation, the attack inflicts +2ED.</p>
       display: true
-    effects: []
+    effects:
+      - _id: hO6SQHppdD10SQRY
+        name: Sniper's Vantage
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Target at a Lower Elevation
+              trigger: dialog
+              script: "[Script.SnipersVanUzO00m]"
+              options:
+                hideScript: "[Script.SnipersVanUzO00h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SnipersVantage
+        _key: "!actors.items.effects!uTnRESK55xosfHOA.xaSPyi0wdbkvqe7b.hO6SQHppdD10SQRY"
     folder: null
     sort: 0
     ownership:
@@ -709,7 +791,33 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: M5ZSyYWyCjdG05PY
+        name: "Ruin: Overcharged Las-Cells"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Overcharged Las-Cells (1 Ruin)
+              trigger: dialog
+              script: ""
+              options:
+                hideScript: "[Script.OverchargeP7c00h]"
+                submissionScript: "[Script.OverchargeP7c00s]"
+            - label: Mortal (1)
+              trigger: preApplyDamage
+              script: "[Script.OverchargeP7c01m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: OverchargedLasCells
+        _key: "!actors.items.effects!uTnRESK55xosfHOA.vwBYeEpyyPoi4yWR.M5ZSyYWyCjdG05PY"
     folder: null
     sort: 0
     ownership:

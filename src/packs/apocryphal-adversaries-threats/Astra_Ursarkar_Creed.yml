@@ -459,7 +459,40 @@ items:
       requirements: ""
       description: "<p>Creed has a unique order, For the Honour of Cadia!: the Threat makes a Charge action, adding +2ED to their damage; the Threat’s Resolve is increased by +2 until Creed’s next turn.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: AViqmCDJQVi44QFX
+        name: For the Honour of Cadia!
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("CADIAN") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: For the Honour of Cadia!
+              trigger: dialog
+              script: "[Script.CadiaStands0000m]"
+              options:
+                hideScript: "[Script.CadiaStands0000h]"
+                activateScript: "[Script.CadiaStands0000a]"
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+          changes:
+            - key: system.combat.resolve.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: CadiaStands
+        _key: "!actors.items.effects!68MfKnDHkKjcTjZA.ds92CeqZH9YqMdla.AViqmCDJQVi44QFX"
     folder: null
     sort: 0
     ownership:
@@ -493,7 +526,38 @@ items:
       requirements: ""
       description: <p>CADIAN allies within 12m may use the Officer’s Conviction and Resolve scores instead of their own.</p>
       display: true
-    effects: []
+    effects:
+      - _id: paOtrCnRr1cAZvKg
+        name: Senior Officer
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "12"
+            filter: return !this.actor.hasKeyword("CADIAN") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Use the Leader's Resolve
+              trigger: dialog
+              script: "[Script.UseLeaderResolve]"
+              options:
+                hideScript: "[Script.HideLeaderResjFJ]"
+                activateScript: "[Script.LeadersPre3Vc00a]"
+            - label: Use the Leader's Conviction
+              trigger: dialog
+              script: "[Script.UseLeaderConvWS4]"
+              options:
+                hideScript: "[Script.HideLeaderConWic]"
+                activateScript: "[Script.LeadersPre3Vc01a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: LeadersPresence
+        _key: "!actors.items.effects!68MfKnDHkKjcTjZA.ato4VoeaVTFNkpuL.paOtrCnRr1cAZvKg"
     folder: null
     sort: 0
     ownership:
@@ -534,7 +598,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: oKVJLHyjae17iPgY
+        name: "Battlecry: Tactical Genius"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Add 2 Ruin
+              trigger: manual
+              script: "[Script.TacticalGeV6O00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TacticalGenius
+        _key: "!actors.items.effects!68MfKnDHkKjcTjZA.NiwyOad3VhHg5WEB.oKVJLHyjae17iPgY"
     folder: null
     sort: 0
     ownership:
@@ -575,7 +659,118 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: TVOnedII5ZLfkiwT
+        name: First Rank, Fire! Second Rank, Fire!
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Sustained
+              trigger: prepareOwnedItemBaseData
+              script: "[Script.Regimentalsxl00m]"
+              options: {}
+            - label: First Rank, Fire! Second Rank, Fire!
+              trigger: rollTest
+              script: "[Script.Regimentalsxl01m]"
+              options: {}
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: RegimentalOrders
+        _key: "!actors.items.effects!68MfKnDHkKjcTjZA.OVknN0e4nv3Cb0M6.TVOnedII5ZLfkiwT"
+      - _id: 2rRYeMFFQlMgwEJa
+        name: Take Aim!
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Take Aim!
+              trigger: dialog
+              script: "[Script.Regimentalsxl10m]"
+              options:
+                hideScript: "[Script.Regimentalsxl10h]"
+                activateScript: "[Script.Regimentalsxl10a]"
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: RegimentalOrders
+        _key: "!actors.items.effects!68MfKnDHkKjcTjZA.OVknN0e4nv3Cb0M6.2rRYeMFFQlMgwEJa"
+      - _id: vI80dN5T23PekDd5
+        name: Fix Bayonets!
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Fix Bayonets!
+              trigger: dialog
+              script: "[Script.Regimentalsxl20m]"
+              options:
+                hideScript: "[Script.Regimentalsxl20h]"
+                activateScript: "[Script.Regimentalsxl20a]"
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: RegimentalOrders
+        _key: "!actors.items.effects!68MfKnDHkKjcTjZA.OVknN0e4nv3Cb0M6.vI80dN5T23PekDd5"
+      - _id: NcMncUyTUVn4y5kN
+        name: Take Cover!
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Take Cover!
+              trigger: dialog
+              script: "[Script.Regimentalsxl30m]"
+              options:
+                hideScript: "[Script.Regimentalsxl30h]"
+                activateScript: "[Script.Regimentalsxl30a]"
+                targeter: true
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: RegimentalOrders
+        _key: "!actors.items.effects!68MfKnDHkKjcTjZA.OVknN0e4nv3Cb0M6.NcMncUyTUVn4y5kN"
     folder: null
     sort: 0
     ownership:

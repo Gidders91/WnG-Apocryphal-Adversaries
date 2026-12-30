@@ -659,7 +659,32 @@ items:
       requirements: ""
       description: <p>When armed with a Ripper Gun, this Threat may make ranged attacks while Engaged, as if the weapon had the Pistol quality, adding +Tier bonus dice to the attack.</p>
       display: true
-    effects: []
+    effects:
+      - _id: pOj0oxFV4v9aUt3J
+        name: Point-Blank Barrage
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Fires in Engagement
+              trigger: prepareOwnedItemBaseData
+              script: "[Script.PointBlankgqW00m]"
+              options: {}
+            - label: Point-Blank Barrage (Engaged)
+              trigger: dialog
+              script: "[Script.PointBlankgqW01m]"
+              options:
+                hideScript: "[Script.PointBlankgqW01h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PointBlankBarrage
+        _key: "!actors.items.effects!qMXazruJODjaHRqg.MVFA4Q0kKQO3NLa8.pOj0oxFV4v9aUt3J"
     folder: null
     sort: 0
     ownership:
@@ -775,7 +800,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: GwcaCJ5rJKa8mdL5
+        name: Re-roll 1s
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Re-roll 1s
+              trigger: rollTest
+              script: "[Script.DetRerollOnes00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetRerollOnes
+        _key: "!actors.items.effects!qMXazruJODjaHRqg.wQ5AUJ2ACevpwvOB.GwcaCJ5rJKa8mdL5"
     folder: null
     sort: 0
     ownership:

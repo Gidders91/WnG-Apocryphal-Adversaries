@@ -594,7 +594,32 @@ items:
       requirements: ""
       description: <p>ASTRA MILITARUM allies within 3m of a Bullgryn add +2 to their Defence and Resilience if the Bullgryn is closer to the attacker.</p>
       display: true
-    effects: []
+    effects:
+      - _id: sXBEKG8UjXP5XhkJ
+        name: Shield of Flesh
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "3"
+            filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Shield of Flesh (Bullgryn Is Closer)
+              trigger: dialog
+              script: "[Script.ShieldOfFlesh00m]"
+              options:
+                hideScript: "[Script.ShieldOfFlesh00h]"
+                targeter: true
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ShieldOfFlesh
+        _key: "!actors.items.effects!hHMIDH2ribLA4Cr8.5eRuAYLmFvMp0yy9.sXBEKG8UjXP5XhkJ"
     folder: null
     sort: 0
     ownership:
@@ -652,7 +677,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: HuPzCEfcknAGJrfG
+        name: Re-roll 1s
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Re-roll 1s
+              trigger: rollTest
+              script: "[Script.DetRerollOnes00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetRerollOnes
+        _key: "!actors.items.effects!hHMIDH2ribLA4Cr8.nnw8DCyEEFvS2PHK.HuPzCEfcknAGJrfG"
     folder: null
     sort: 0
     ownership:

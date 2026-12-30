@@ -505,7 +505,34 @@ items:
       requirements: ""
       description: <p>Any [REGIMENT] allies within 6m of the Standard Bearer may re-roll any dice which roll 1s when making an attack or attempting a Resolve test.</p>
       display: true
-    effects: []
+    effects:
+      - _id: FIVQAoZ4EwnBWhCH
+        name: Regimental Standard
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "6"
+            filter: return !this.actor.hasKeyword("[REGIMENT]") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Regimental Standard
+              trigger: rollTest
+              script: "[Script.Regimental4Jw00m]"
+              options: {}
+            - label: Regimental Standard
+              trigger: rollTest
+              script: "[Script.Regimental4Jw01m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: RegimentalStandard
+        _key: "!actors.items.effects!p978bV0AzWVEPSvt.H5LgljXRhDtHYevs.FIVQAoZ4EwnBWhCH"
     folder: null
     sort: 0
     ownership:
@@ -587,7 +614,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: WvR5tb0QVSg34OoE
+        name: "Mob: Human Waves"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Failed Resolve
+              trigger: rollTest
+              script: "[Script.HumanWaves00000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: HumanWaves
+        _key: "!actors.items.effects!p978bV0AzWVEPSvt.WOzVLR6w9UuTHLzt.WvR5tb0QVSg34OoE"
     folder: null
     sort: 0
     ownership:
@@ -628,7 +675,29 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: HJs4VsoxOIIAFpLs
+        name: "Mob: Bring It Down!"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Bring It Down!
+              trigger: dialog
+              script: "[Script.BringItDown0000m]"
+              options:
+                hideScript: "[Script.BringItDown0000h]"
+                activateScript: "[Script.BringItDown0000a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: BringItDown
+        _key: "!actors.items.effects!p978bV0AzWVEPSvt.siRTQEMYN4pztuF5.HJs4VsoxOIIAFpLs"
     folder: null
     sort: 0
     ownership:

@@ -10,7 +10,48 @@ system:
   requirements: ""
   description: "<p><strong>XP Cost: 20.</strong> If this Prayer is successful, a single enemy lacking the IMPERIUM keyword within 12m of you suffers 1d3 Mortal Wounds. If the enemy has the CHAOS keyword, they instead suffer 2d3 Mortal Wounds. Increase the number of Mortal Wounds by +1 per Exalted Icon shifted.</p><p><em>Invoking a Prayer is a Simple Action requiring a DN 3 Persuasion test, and inflicts 1d3 Shock (no Shock if the Wrath die is a 6). Each Prayer lasts one round; each Exalted Icon shifted extends the duration by one round, to a maximum of your Persuasion rank. Only PRIESTS with the IMPERIUM and ADEPTUS MINISTORUM keywords (and without CHAOS) may know these.</em></p>"
   display: true
-effects: []
+effects:
+  - _id: NpkqwpZnnLdj8j1u
+    name: Mortal Wounds [1d3]
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+      scriptData:
+        - label: Mortal Wounds
+          trigger: immediate
+          script: "[Script.MortalFromName00]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: RefrainOfBlazingPiety
+    _key: "!items.effects!3RxLofbgRrtEti1v.NpkqwpZnnLdj8j1u"
+  - _id: oPxeGDJL7azWkaVu
+    name: Mortal Wounds [2d3]
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return !this.actor.hasKeyword("CHAOS") || this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Mortal Wounds
+          trigger: immediate
+          script: "[Script.MortalFromName00]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: RefrainOfBlazingPiety
+    _key: "!items.effects!3RxLofbgRrtEti1v.oPxeGDJL7azWkaVu"
 ownership:
   default: 0
 flags: {}

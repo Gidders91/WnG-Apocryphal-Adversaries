@@ -461,7 +461,30 @@ items:
       requirements: ""
       description: <p>Gain +1 bonus die to Stealth tests (included above) and +1 Defence while in cover or shadows.</p>
       display: true
-    effects: []
+    effects:
+      - _id: lco8Rtj8YElVEOUb
+        name: Camo Cloak
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Camo Cloak in Cover or Shadows
+              trigger: dialog
+              script: "[Script.CamoCloak000000m]"
+              options:
+                hideScript: "[Script.CamoCloak000000h]"
+                activateScript: "[Script.CamoCloak000000a]"
+                targeter: true
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: CamoCloak
+        _key: "!actors.items.effects!B73nqXx560p6XZzO.JbJcAHOUnQKcoWf2.lco8Rtj8YElVEOUb"
     folder: null
     sort: 0
     ownership:
@@ -495,7 +518,27 @@ items:
       requirements: ""
       description: <p>Each time this Threat shifts an Exalted Icon for damage when making an attack, it adds +2 ED rather than +1.</p>
       display: true
-    effects: []
+    effects:
+      - _id: G8aD0Mdj7bQClWvB
+        name: Storm Trooper
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Extra Damage
+              trigger: preComputeDamage
+              script: "[Script.StormTrooper000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: StormTrooper
+        _key: "!actors.items.effects!B73nqXx560p6XZzO.1GwGRtUlUm60qhvZ.G8aD0Mdj7bQClWvB"
     folder: null
     sort: 0
     ownership:
@@ -553,7 +596,33 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: Gnpc8ne0w9hEs1iT
+        name: "Ruin: Overcharged Las-Cells"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Overcharged Las-Cells (1 Ruin)
+              trigger: dialog
+              script: ""
+              options:
+                hideScript: "[Script.OverchargeP7c00h]"
+                submissionScript: "[Script.OverchargeP7c00s]"
+            - label: Mortal (1)
+              trigger: preApplyDamage
+              script: "[Script.OverchargeP7c01m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: OverchargedLasCells
+        _key: "!actors.items.effects!B73nqXx560p6XZzO.Sd6b6AtJuOi7c8EU.Gnpc8ne0w9hEs1iT"
     folder: null
     sort: 0
     ownership:
@@ -594,7 +663,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: NGJ8qHjrzXtDvo6C
+        name: "Wrath: Fire and Reposition"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Fire and Reposition
+              trigger: rollTest
+              script: "[Script.FireAndRepsF600m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: FireAndReposition
+        _key: "!actors.items.effects!B73nqXx560p6XZzO.RxPnj5yAG9UHcyh1.NGJ8qHjrzXtDvo6C"
     folder: null
     sort: 0
     ownership:

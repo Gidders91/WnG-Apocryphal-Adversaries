@@ -571,7 +571,27 @@ items:
       requirements: ""
       description: <p>Each time this Threat shifts an Exalted Icon for damage when making an attack, it adds +2 ED rather than +1.</p>
       display: true
-    effects: []
+    effects:
+      - _id: Vfs2Iu5OGJB5ue8f
+        name: Storm Trooper
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Extra Damage
+              trigger: preComputeDamage
+              script: "[Script.StormTrooper000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: StormTrooper
+        _key: "!actors.items.effects!rQSlZYFMdwCOHAGI.lTZ22N84ejgXv59Q.Vfs2Iu5OGJB5ue8f"
     folder: null
     sort: 0
     ownership:
@@ -627,9 +647,31 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
-    effects: []
+        dn: 3
+        type: skill
+        self: true
+        specification: medicae
+    effects:
+      - _id: LHrMJnH10PXfovZk
+        name: Medicae
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Item
+          scriptData:
+            - label: Heal a Wound
+              trigger: rollTest
+              script: "[Script.HealOneWound0000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MedicaeTest
+        _key: "!actors.items.effects!rQSlZYFMdwCOHAGI.4fg4NIN3a6K1eZGc.LHrMJnH10PXfovZk"
     folder: null
     sort: 0
     ownership:
@@ -668,9 +710,31 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
-    effects: []
+        dn: 5
+        type: skill
+        self: true
+        specification: medicae
+    effects:
+      - _id: uajj1gbbSgWa7zf8
+        name: "Reaction: Medic!"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Item
+          scriptData:
+            - label: Recover 1 Wound
+              trigger: rollTest
+              script: "[Script.HealOneWound0000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MedicReaction
+        _key: "!actors.items.effects!rQSlZYFMdwCOHAGI.cMX7pGCi7voRizqD.uajj1gbbSgWa7zf8"
     folder: null
     sort: 0
     ownership:
@@ -711,7 +775,33 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: fv0S6NmTya97sYxj
+        name: "Ruin: Overcharged Las-Cells"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Overcharged Las-Cells (1 Ruin)
+              trigger: dialog
+              script: ""
+              options:
+                hideScript: "[Script.OverchargeP7c00h]"
+                submissionScript: "[Script.OverchargeP7c00s]"
+            - label: Mortal (1)
+              trigger: preApplyDamage
+              script: "[Script.OverchargeP7c01m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: OverchargedLasCells
+        _key: "!actors.items.effects!rQSlZYFMdwCOHAGI.gwyHN4ejgMO71gna.fv0S6NmTya97sYxj"
     folder: null
     sort: 0
     ownership:

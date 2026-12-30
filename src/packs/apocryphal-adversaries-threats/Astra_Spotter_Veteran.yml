@@ -532,7 +532,40 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: XMKAVjqsAENjLo7t
+        name: Spotter
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("VETERAN") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Spotter's Target
+              trigger: dialog
+              script: "[Script.Spotter00000000m]"
+              options:
+                hideScript: "[Script.Spotter00000000h]"
+                activateScript: "[Script.Spotter00000000a]"
+            - label: Spotter (Ignore Cover)
+              trigger: dialog
+              script: "[Script.IgnoreCover00000]"
+              options:
+                hideScript: "[Script.RangedNotInCover]"
+                activateScript: "[Script.InCover000000000]"
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Spotter
+        _key: "!actors.items.effects!MACWPeWuNkYPCOWA.aA8flIGZPLGVFwn5.XMKAVjqsAENjLo7t"
     folder: null
     sort: 0
     ownership:
@@ -573,7 +606,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 5kgi8bdF4hMWHgBp
+        name: "Wrath: Veteran"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Gain Ruin on a Wrath Critical
+              trigger: rollWeaponTest
+              script: "[Script.VeteranRuin0000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: VeteranRuin
+        _key: "!actors.items.effects!MACWPeWuNkYPCOWA.TRHrYVG4vKlw317H.5kgi8bdF4hMWHgBp"
     folder: null
     sort: 0
     ownership:

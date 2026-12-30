@@ -527,9 +527,31 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
-    effects: []
+        dn: 3
+        type: skill
+        self: true
+        specification: medicae
+    effects:
+      - _id: 1wklF4h1TWIbynrK
+        name: Medicae
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Item
+          scriptData:
+            - label: Heal a Wound
+              trigger: rollTest
+              script: "[Script.HealOneWound0000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MedicaeTest
+        _key: "!actors.items.effects!FnKbCOLNvaRe3Le1.AJ6UsSdwPjjXbrRD.1wklF4h1TWIbynrK"
     folder: null
     sort: 0
     ownership:
@@ -568,9 +590,31 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
-    effects: []
+        dn: 5
+        type: skill
+        self: true
+        specification: medicae
+    effects:
+      - _id: Mu4tpk3QJ0BDYaKu
+        name: "Reaction: Medic!"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Item
+          scriptData:
+            - label: Recover 1 Wound
+              trigger: rollTest
+              script: "[Script.HealOneWound0000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MedicReaction
+        _key: "!actors.items.effects!FnKbCOLNvaRe3Le1.sQTXKGJUDGGHAkxN.Mu4tpk3QJ0BDYaKu"
     folder: null
     sort: 0
     ownership:
@@ -611,7 +655,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: FPPG7hM89bzP40EA
+        name: "Mob: Human Waves"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Failed Resolve
+              trigger: rollTest
+              script: "[Script.HumanWaves00000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: HumanWaves
+        _key: "!actors.items.effects!FnKbCOLNvaRe3Le1.slQDxQxOssj54zbN.FPPG7hM89bzP40EA"
     folder: null
     sort: 0
     ownership:
@@ -652,7 +716,29 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: Be4o97InaS7zsqlh
+        name: "Mob: Bring It Down!"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Bring It Down!
+              trigger: dialog
+              script: "[Script.BringItDown0000m]"
+              options:
+                hideScript: "[Script.BringItDown0000h]"
+                activateScript: "[Script.BringItDown0000a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: BringItDown
+        _key: "!actors.items.effects!FnKbCOLNvaRe3Le1.YRDuHYBYEwrKr7QZ.Be4o97InaS7zsqlh"
     folder: null
     sort: 0
     ownership:
