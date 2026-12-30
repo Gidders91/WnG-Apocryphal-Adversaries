@@ -40,10 +40,7 @@ scripts:
     $DealMortal
   PrayerCost: |
     if (args.result.isWrathComplication) await this.actor.applyDamage(0, { mortal: 1 });
-    if (args.result.isWrathCritical) return;
-    let roll = await new Roll("1d3").evaluate();
-    await this.actor.applyDamage(0, { shock: roll.total });
-    this.script.message(`Suffered ${roll.total} Shock`);
+    $SufferShock
 
 rules:
   # ---- Common rules
@@ -80,6 +77,10 @@ rules:
   TheDespoiler:
     rules: [The Despoiler]
     transfer: { aura: 6, ally: CHAOS }
+    scripts: [{ note: May re-roll 1s, when: attack }]
+  LegionPrinceOfChaos:
+    rules: [Prince of Chaos]
+    transfer: { aura: 6, ally: "[LEGION]" }
     scripts: [{ note: May re-roll 1s, when: attack }]
   EternalVendetta:
     rules: [Eternal Vendetta]
@@ -728,6 +729,7 @@ rules:
     heals: 1d3
   TheChirurgeon:
     rules: ["Ruin: The Chirurgeon"]
+    text: Medicae test
     set: { test: { self: true, dn: 3, type: skill, specification: medicae } }
     transfer: target
     scripts:

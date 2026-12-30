@@ -360,9 +360,10 @@ rules:
 
   # ---- Hymns of Battle
   HymnTest:
-    rules: [Hymns of Battle, Chorus of Spiritual Fortitude]
-    types: [ability]
+    rules: [Hymns of Battle]
     set: { test: { self: true, dn: 3, type: skill, specification: persuasion } }
+    transfer: item
+    scripts: [{ trigger: rollTest, label: Suffer Shock, script: $SufferShock }]
   PsalmOfRighteousSmiting:
     rules: [Psalm of Righteous Smiting]
     transfer: self

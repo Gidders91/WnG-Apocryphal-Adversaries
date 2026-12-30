@@ -118,6 +118,7 @@ rules:
     scripts: [{ note: "Once a turn, may re-roll failures", when: ranged }]
   LongstrikesBattlesuit:
     rules: [XV02 Pilot Battlesuit]
+    types: [talent]
     scripts: [{ label: Marked Target, add: { pool: 1 }, when: ranged, if: 'args.target?.effects.some(e => e.name == "Marked")' }]
 
   # ---- Ethereals
@@ -141,7 +142,6 @@ rules:
   # Threats have no Rank, so Power of Tides uses the Tier
   Invocations:
     rules: [Invocations of the Ethereals]
-    set: { test: { self: true, dn: 3, type: skill, specification: persuasion } }
     skip: perform one Invocation below
     effects:
       - &tides
@@ -176,8 +176,9 @@ rules:
         scripts: [{ label: Moved in Its Previous Turn, add: { dn: tier }, when: attack, ask: true, targeter: true }]
   InvocationTest:
     rules: [Invocations of the Ethereals]
-    text: perform one Invocation below
     set: { test: { self: true, dn: 3, type: skill, specification: persuasion } }
+    transfer: item
+    scripts: [{ trigger: rollTest, label: Suffer Shock, script: $SufferShock }]
   InvocationTides: { rules: ["Invocation: Power of Tides"], effects: [*tides] }
   InvocationStone: { rules: ["Invocation: Sense of Stone"], effects: [*stone] }
   InvocationFire: { rules: ["Invocation: Storm of Fire"], effects: [*fire] }
