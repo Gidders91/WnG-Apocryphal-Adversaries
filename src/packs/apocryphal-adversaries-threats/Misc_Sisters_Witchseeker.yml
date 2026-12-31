@@ -385,7 +385,42 @@ items:
         - name: inflict
           rating: Pinned 3
       upgrades: []
-    effects: []
+    effects:
+      - _id: xQZg2AExvCRinfVV
+        name: Pinned [3]
+        img: systems/wrath-and-glory/assets/icons/conditions/pinned.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+            filter: "if (args.documentName == \"Actor\") return args.addCondition(\"pinned\", {\"wrath-and-glory\": {value: 3}}).then(() => true);"
+          scriptData: []
+        disabled: false
+        transfer: true
+        statuses:
+          - pinned
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+        _key: "!actors.items.effects!kGmMmSHr7onyP0ZS.OYDSlicAJx03Z9xL.xQZg2AExvCRinfVV"
+      - _id: 0o7UHIjQ2CPzhY5G
+        name: On Fire
+        img: systems/wrath-and-glory/assets/icons/conditions/onfire.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData: []
+        disabled: false
+        transfer: true
+        statuses:
+          - onfire
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+        _key: "!actors.items.effects!kGmMmSHr7onyP0ZS.OYDSlicAJx03Z9xL.0o7UHIjQ2CPzhY5G"
     folder: null
     sort: 0
     ownership:
@@ -570,14 +605,20 @@ items:
             documentType: Actor
             area:
               radius: "5"
-            filter: return !this.actor.hasKeyword("PSYKER")
           scriptData:
-            - label: Untouchable
+            - label: Untouchable (+3 DN)
               trigger: dialog
-              script: "[Script.UntouchablNfW00m]"
+              script: "[Script.Untouchable30000]"
               options:
-                hideScript: "[Script.NotPsychic000000]"
-                activateScript: "[Script.IsPsychic0000000]"
+                hideScript: "[Script.NoPsykerPower000]"
+                activateScript: "[Script.UntouchablNfW00a]"
+            - label: Target near an Untouchable (+3 DN)
+              trigger: dialog
+              script: "[Script.Untouchable30000]"
+              options:
+                hideScript: "[Script.NoPsykerPower000]"
+                activateScript: "[Script.UntouchablNfW01a]"
+                targeter: true
         disabled: false
         transfer: true
         statuses: []
@@ -638,7 +679,7 @@ items:
           scriptData:
             - label: No Determination
               trigger: preTakeDamage
-              script: "[Script.DaughterOfY0110m]"
+              script: "[Script.Daughtero6MPdNah]"
               options: {}
         disabled: false
         transfer: true

@@ -75,7 +75,8 @@ rules:
     scripts: [{ add: { dn: 2 }, when: melee, targeter: true }]
   Shimmershield:
     rules: [Shimmershield]
-    transfer: { aura: 5, ally: ASURYANI, name: ^dire avenger, includeSelf: true }
+    # The Exarch's armour has the Power Field trait, which does the same for its wearer
+    transfer: { aura: 5, ally: ASURYANI, name: ^dire avenger }
     scripts: [{ trigger: preTakeDamage, label: Determination against Mortal Wounds, script: $MortalDetermination }]
   IronResolve:
     rules: [Iron Resolve]
@@ -84,8 +85,8 @@ rules:
       - trigger: startTurn
         label: Recover Shock
         script: |
-          let shock = Math.min(game.settings.get("wrath-and-glory", "tier"), this.actor.system.combat.shock.value);
-          if (shock) this.actor.applyHealing({ shock }, { messageData: this.script.getChatData() });
+          $Heal
+          await heal(this.actor, { shock: game.settings.get("wrath-and-glory", "tier") });
   ExpertLancers:
     rules: [Expert Lancers]
     transfer: { aura: 6, ally: ASURYANI, name: ^shining spear, includeSelf: true }

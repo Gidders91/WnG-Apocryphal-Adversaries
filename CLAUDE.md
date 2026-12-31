@@ -58,6 +58,10 @@ After changing a rule or a source, in this order:
 - **One effect, several scripts.** Everything an ability does to the same recipient is one effect, named after
   the ability. The script labels say what each part does. Use a second effect only for another recipient (the
   owner and an aura), or for a choice (Dark Pacts, orders, Combat Drugs). `npm run automate` joins them.
+- **Mirror the premium modules.** Where possible, build a rule the way `wng-core`, `wng-xenos` and the like build it.
+- **Inflict and Flamer.** The tool gives the weapon one effect for each Condition, transfer type "Damage", as `wng-daemons` does. Change the
+  trait, never the effect. It lands when the hit deals Wounds, Shock or Mortal Wounds. A weapon that deals no damage gets type "Target".
+- **Condition immunities.** `immune: [poisoned]` refuses the Condition before it is created.
 - **Invulnerable AR.** AR printed with a * is ticked on the armour itself, not set by a script.
 - **System features first.** If the system has a feature that does the job, use it instead of a script or effect:
   an armour trait, an armour item, ammo, a weapon upgrade.
@@ -84,7 +88,10 @@ After changing a rule or a source, in this order:
   term to its compendium entry instead. A test fails on a page reference or a broken link.
 - **Attack DN.** Never below 1: `scripts/module.js` sees to that. A rule that lowers the Multi-Attack penalty is written `{ penalty: 2 }`, and
   never takes off more than is left of the penalty.
-- **Auras.** The same aura from two sources counts once, unless print says otherwise. The tool adds the check.
+- **Auras.** The same aura from two sources counts once, unless print says otherwise. The tool adds the check, which compares the rule's name
+  and script. With `includeSelf`, the tool makes a second effect of the same name for the owner.
+- **Untouchable.** Only the highest DN counts, for a psyker in range or a target in range.
+- **As if in cover.** +2 DN in the attacker's dialog, less the cover the target already has. The sheet keeps the printed Defence.
 - **Icons.** 4 or 5 is an Icon and counts 1. 6 is an Exalted Icon and counts 2, not an Icon as well.
 - **Mortal Wounds.** Deal them with `$DealMortal` or `$Suffer`, so that a Mob loses members.
 - **Icons for new items.** In `modules/wng-core/assets/`: `icons/abilities/chaos.webp`, `aeldari.webp` or
@@ -100,7 +107,8 @@ After changing a rule or a source, in this order:
 - `this.actor` and `args.actor` differ in a `targeter` script: `this.actor` is the target.
 - Tier is `game.settings.get("wrath-and-glory", "tier")`. The dialog's own `args.tier` fails against vehicles.
 - Ruin is `game.wng.RuinGloryCounter.changeCounter(1, "ruin")`. `game.counter.change` throws.
-- `applyHealing` needs a second argument.
+- `applyHealing` needs a second argument, and fails on vehicles. `$Heal` works on both.
+- Vehicles have no Attributes, Resolve, Conviction, Shock or Mob. A script that can reach one checks first.
 - `actor.hasKeyword` is not ready in `prepareBaseData`. Use `prePrepareDerivedData`.
 
 ## Testing in Foundry

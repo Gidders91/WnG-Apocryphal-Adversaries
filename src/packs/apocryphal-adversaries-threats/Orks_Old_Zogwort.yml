@@ -650,7 +650,7 @@ items:
           scriptData:
             - label: Charging Squig
               trigger: dialog
-              script: "[Script.Snakebite000010m]"
+              script: "[Script.Snakebite000jwJE]"
               options:
                 hideScript: "[Script.NotMelee00000000]"
                 activateScript: "[Script.Snakebite000010a]"
@@ -1195,7 +1195,7 @@ items:
       potency:
         - description: +1 Mortal Wound.
           cost: 2
-          property: damage.other.mortalWounds.bonus
+          property: damage.bonus.mortal
           initial: ""
           value: 1
           single: false
@@ -1269,7 +1269,7 @@ items:
         - description: +1ED damage on melee attacks
           cost: 1
           property: melee
-          initial: 2
+          initial: 0
           value: 1
           single: false
         - description: Activation reduced to a Simple Action
@@ -1290,11 +1290,17 @@ items:
           transferData:
             type: target
             documentType: Actor
-          scriptData: []
+          scriptData:
+            - label: Fists of Gork
+              trigger: dialog
+              script: "[Script.FistsOfGork0000m]"
+              options:
+                hideScript: "[Script.FistsOfGork0000h]"
+                activateScript: "[Script.FistsOfGork0000a]"
           changes:
             - key: system.attributes.strength.bonus
               type: add
-              value: 4
+              value: "@test.result.str"
               phase: initial
               priority: null
             - key: system.skills.weaponSkill.bonus

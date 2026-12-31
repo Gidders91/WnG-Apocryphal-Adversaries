@@ -667,8 +667,12 @@ items:
               script: "[Script.DarkPacts000032m]"
               options: {}
             - label: Condition Immunity
-              trigger: updateDocument
+              trigger: preUpdateDocument
               script: "[Script.DarkPacts000033m]"
+              options: {}
+            - label: Condition Immunity
+              trigger: immediate
+              script: "[Script.DarkPacts000034m]"
               options: {}
         disabled: false
         transfer: true
@@ -742,30 +746,32 @@ items:
             documentType: Actor
             area:
               radius: "6"
-              aura:
-                transferred: true
             filter: return !this.actor.hasKeyword("CHAOS") || !this.actor.sameSideAs(this.effect.sourceActor);
           scriptData:
             - label: Tzeentch and Nurgle
               trigger: prepareOwnedItemBaseData
-              script: "[Script.LegionaryIokt00m]"
+              script: "[Script.ChaosIcon000CiM0]"
+              options: {}
+            - label: Tzeentch and Nurgle
+              trigger: applyDamage
+              script: "[Script.ChaosIcon0007USX]"
               options: {}
             - label: Chaos Icon
               trigger: rollTest
-              script: "[Script.LegionaryIokt01m]"
+              script: "[Script.ChaosIcon000OBS9]"
               options: {}
             - label: Icon of Chaos Undivided
               trigger: dialog
-              script: "[Script.LegionaryIokt02m]"
+              script: "[Script.ChaosIcon000E3LZ]"
               options:
-                hideScript: "[Script.LegionaryIokt02h]"
-                activateScript: "[Script.LegionaryIokt02a]"
+                hideScript: "[Script.LegionaryIokt03h]"
+                activateScript: "[Script.LegionaryIokt03a]"
             - label: Icon of Chaos Undivided (Wounded)
               trigger: dialog
               script: "[Script.IgnoreWounded000]"
               options:
                 hideScript: "[Script.NotWounded000000]"
-                activateScript: "[Script.LegionaryIokt03a]"
+                activateScript: "[Script.LegionaryIokt04a]"
         disabled: false
         transfer: true
         statuses: []
@@ -773,6 +779,46 @@ items:
           wng-apocryphal-adversaries:
             automation: LegionaryIconBearer
         _key: "!actors.items.effects!w1VuuuFmxyezd7p9.MvXyaSKWyegF3msa.39PGXWHSVjKWkVAc"
+      - _id: VIh3FqEDQOiQjeJN
+        name: Chaos Icon
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Tzeentch and Nurgle
+              trigger: prepareOwnedItemBaseData
+              script: "[Script.ChaosIcon000CiM0]"
+              options: {}
+            - label: Tzeentch and Nurgle
+              trigger: applyDamage
+              script: "[Script.ChaosIcon0007USX]"
+              options: {}
+            - label: Chaos Icon
+              trigger: rollTest
+              script: "[Script.ChaosIcon000OBS9]"
+              options: {}
+            - label: Icon of Chaos Undivided
+              trigger: dialog
+              script: "[Script.ChaosIcon000E3LZ]"
+              options:
+                hideScript: "[Script.LegionaryIokt03h]"
+                activateScript: "[Script.LegionaryIokt03a]"
+            - label: Icon of Chaos Undivided (Wounded)
+              trigger: dialog
+              script: "[Script.IgnoreWounded000]"
+              options:
+                hideScript: "[Script.NotWounded000000]"
+                activateScript: "[Script.LegionaryIokt04a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: LegionaryIconBearer
+        _key: "!actors.items.effects!w1VuuuFmxyezd7p9.MvXyaSKWyegF3msa.VIh3FqEDQOiQjeJN"
     folder: null
     sort: 0
     ownership:
@@ -879,6 +925,10 @@ items:
               options:
                 hideScript: "[Script.NotResolve000000]"
                 activateScript: "[Script.IsResolve0000000]"
+            - label: Condition Immunity
+              trigger: preUpdateDocument
+              script: "[Script.SpaceMarinYje01m]"
+              options: {}
         disabled: false
         transfer: true
         statuses: []

@@ -2,6 +2,10 @@
 folders: "^(Heretic|Death Guard|Thousand Sons|Emperor|World Eaters|Black Legion|Word Bearers|Night Lords|Iron Warriors|Alpha Legion|Red Corsairs|Creations of Bile|Renegade Warbands)"
 
 scripts:
+  IconInflicts: |
+    // The bearer's own effect has no source
+    let bearer = this.effect.sourceActor || this.actor;
+    let inflicts = bearer.hasKeyword("TZEENTCH") ? "On Fire" : bearer.hasKeyword("NURGLE") ? "Poisoned 3" : "";
   # Contagion Range is the GM's current Ruin in metres. A victim near several carriers suffers each Contagion once
   Carrier: |
     let near = [...this.actor.allApplicableEffects()].find(effect => {
@@ -106,7 +110,9 @@ rules:
     scripts: [{ note: Against the chosen enemy, may re-roll ED that roll a failure, when: attack }]
   SpaceMarineImplants:
     # The +1 Resolve that every Astartes prints. It is a die on the test, so the sheet shows Willpower - 1
+    # Immune to Bleeding, as the premium talent is
     rules: [Space Marine Implants]
+    immune: [bleeding]
     scripts: [{ trigger: dialog, label: Space Marine Implants, script: args.fields.pool += 1;, hide: $NotResolve, activate: $IsResolve }]
   DeathToTheFalseEmperor:
     rules: [Death to the False Emperor]
@@ -237,8 +243,8 @@ rules:
             script: |
               $DarkPactPrice
               if (!this.actor.hasKeyword("NURGLE")) return;
-              let healed = Math.min((await new Roll("1d3").evaluate()).total + game.settings.get("wrath-and-glory", "tier"), this.actor.system.combat.wounds.value);
-              if (healed) await this.actor.applyHealing({ wounds: healed }, { messageData: this.script.getChatData() });
+              $Heal
+              await heal(this.actor, { wounds: (await new Roll("1d3").evaluate()).total + game.settings.get("wrath-and-glory", "tier") });
           - { trigger: dialog, label: Ignore Wounded Penalty, script: $IgnoreWounded, hide: $NotWounded, activate: $IsWounded }
           - trigger: updateCombat
             label: Until the End of the Source's Next Turn
@@ -285,13 +291,19 @@ rules:
       - trigger: prepareOwnedItemBaseData
         label: Tzeentch and Nurgle
         script: |
-          let source = this.effect.sourceActor;
-          let inflicts = source?.hasKeyword("TZEENTCH") ? "On Fire" : source?.hasKeyword("NURGLE") ? "Poisoned 3" : "";
+          $IconInflicts
           if (args.item.type != "weapon" || !inflicts || args.item.system.traits.has("inflict")) return;
           args.item.system.traits.list.push({ name: "inflict", rating: inflicts });
-      - { note: May re-roll 1s, when: attack, if: 'this.effect.sourceActor?.hasKeyword("SLAANESH")' }
-      - { label: Icon of Chaos Undivided, add: { pool: 1 }, when: resolve, if: 'this.effect.sourceActor?.hasKeyword("UNDIVIDED")' }
-      - { trigger: dialog, label: Icon of Chaos Undivided (Wounded), script: $IgnoreWounded, hide: $NotWounded, activate: 'return args.actor.statuses.has("wounded") && this.effect.sourceActor?.hasKeyword("UNDIVIDED");' }
+      - trigger: applyDamage
+        label: Tzeentch and Nurgle
+        script: |
+          $IconInflicts
+          $InflictGiven
+          if (inflicts == "On Fire") await inflict(inflicts, "onfire");
+          if (inflicts == "Poisoned 3") await inflict(inflicts, "poisoned", 3);
+      - { note: May re-roll 1s, when: attack, if: '(this.effect.sourceActor || this.actor).hasKeyword("SLAANESH")' }
+      - { label: Icon of Chaos Undivided, add: { pool: 1 }, when: resolve, if: '(this.effect.sourceActor || this.actor).hasKeyword("UNDIVIDED")' }
+      - { trigger: dialog, label: Icon of Chaos Undivided (Wounded), script: $IgnoreWounded, hide: $NotWounded, activate: 'return args.actor.statuses.has("wounded") && (this.effect.sourceActor || this.actor).hasKeyword("UNDIVIDED");' }
   Iconarch:
     rules: [Chaos Icon]
     text: within 18m of the Iconarch
@@ -349,7 +361,7 @@ rules:
               // Its Inflict (Poisoned) weapons, and its Flamers, which poison instead of burning
               let traits = args.test?.item?.system.traits;
               let poisons = traits?.list.some(t => t.name == "inflict" && /poisoned/i.test(t.rating));
-              if ((!poisons && !traits?.has("flamer")) || args.wounds + args.mortal <= 0) return;
+              if ((!poisons && !traits?.has("flamer")) || args.wounds + args.shock + args.mortal <= 0) return;
               if (!poisons) await args.actor.addCondition("poisoned", { "wrath-and-glory": { value: 4 } });
               let rider = this.item.effects.find(e => e.system.transferData.type == "other");
               if (!args.actor.effects.find(e => e.name == rider.name)) await args.actor.applyEffect({ effects: [rider] });
@@ -871,8 +883,8 @@ rules:
         label: Heal 1d3 + Tier and Recover Shock
         script: |
           let roll = await new Roll("1d3").evaluate();
-          let { wounds, shock } = this.actor.system.combat;
-          await this.actor.applyHealing({ wounds: Math.min(roll.total + game.settings.get("wrath-and-glory", "tier"), wounds.value), shock: shock.value }, { messageData: this.script.getChatData() });
+          $Heal
+          await heal(this.actor, { wounds: roll.total + game.settings.get("wrath-and-glory", "tier"), shock: Infinity });
           return false;
   Chirurgeon:
     rules: [Chirurgeon]
@@ -1029,7 +1041,7 @@ rules:
           await this.actor.applyDamage(0, { shock: roll.total });
           let { shock, wounds } = this.actor.system.combat;
           $Suffer
-          if (shock.max && shock.value >= shock.max) await suffer(this.actor, this.actor.isMob ? 1 : wounds.max + 1);
+          if (shock?.max && shock.value >= shock.max) await suffer(this.actor, this.actor.isMob ? 1 : wounds.max + 1);
           return false;
   GazeOfHate:
     rules: [Gaze of Hate]
@@ -1153,8 +1165,8 @@ rules:
       - trigger: immediate
         label: "Regain the Psyker's Intellect in Wounds"
         script: |
-          let healed = Math.min(this.effect.sourceActor?.system.attributes.intellect.total || 0, this.actor.system.combat.wounds.value);
-          if (healed) await this.actor.applyHealing({ wounds: healed }, { messageData: this.script.getChatData() });
+          $Heal
+          await heal(this.actor, { wounds: this.effect.sourceActor?.system.attributes.intellect.total || 0 });
           return false;
 
   # ---- Adversary Traits
@@ -1740,6 +1752,6 @@ rules:
             label: Heal Wounds and All Shock
             script: |
               let roll = await new Roll(this.effect.specifier.replace("Tier", game.settings.get("wrath-and-glory", "tier"))).evaluate();
-              let { wounds, shock } = this.actor.system.combat;
-              await this.actor.applyHealing({ wounds: Math.min(roll.total, wounds.value), shock: shock.value }, { messageData: this.script.getChatData() });
+              $Heal
+              await heal(this.actor, { wounds: roll.total, shock: Infinity });
               return false;

@@ -225,7 +225,7 @@ rules:
     inflicts: 1d3 + Tier
   Immunity:
     rules: [Immunity]
-    scripts: [{ trigger: updateDocument, label: Condition Immunity, script: 'await this.actor.hasCondition("poisoned")?.delete();' }]
+    immune: [poisoned]
   SeersBones:
     rules: ["Seer's Bones"]
     scripts: [{ trigger: startTurn, label: Gain Ruin, script: $GainRuin }]
@@ -614,9 +614,9 @@ rules:
       - trigger: immediate
         label: Heal 1d3 Wounds and All Shock
         script: |
+          $Heal
           let roll = await new Roll("1d3").evaluate();
-          let { wounds, shock } = this.actor.system.combat;
-          await this.actor.applyHealing({ wounds: Math.min(roll.total, wounds.value), shock: shock.value }, { messageData: this.script.getChatData() });
+          await heal(this.actor, { wounds: roll.total, shock: Infinity });
           return false;
   CloneField:
     rules: [Clone Field]

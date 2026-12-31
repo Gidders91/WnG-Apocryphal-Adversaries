@@ -140,13 +140,14 @@ rules, and checks that `packs/` matches the sources. It needs nothing beyond
 | `docs/live-testing.md` | The plan for testing in Foundry, and its results. `tests/live.js` does the first round |
 | `src/automation/wargear.yml` | Rules that the books print on a single weapon or suit of armour |
 | `scripts/library.js` | Every script, loaded by the module. Generated, so do not edit it |
-| `scripts/TGInitialisation.js` | Weapon traits: *Abundance of Apocrypha* ones such as Fleshbane, faction ones such as Gauss and Markerlight, and Inflict, Flamer and dice Blast |
+| `scripts/TGInitialisation.js` | Weapon traits: *Abundance of Apocrypha* ones such as Fleshbane, faction ones such as Gauss and Markerlight, and Flamer and dice Blast |
 | `scripts/umbral-entities.js` | Umbral Entities: switches the Resilience of Mandrakes in an area of shadow on and off, from the scene's lighting |
 
 - `npm run automate` replaces only the effects it made. Effects added by hand are
   left alone.
-- Weapon traits need no effect. `scripts/TGInitialisation.js` defines what each trait
-  does, including Inflict, Flamer and dice Blast ratings, for every weapon in the
+- Weapon traits need no effect of yours. For Inflict and Flamer, `npm run automate` adds
+  the Damage effects from the trait. For the others, `scripts/TGInitialisation.js` defines what each trait
+  does, including Flamer and dice Blast ratings, for every weapon in the
   world.
 - A file's `folders` line limits its rules to that faction's compendium folders, so
   two factions can have different rules with the same name. `shared.yml` covers all.

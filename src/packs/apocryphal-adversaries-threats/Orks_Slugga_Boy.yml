@@ -729,6 +729,28 @@ items:
         specification: ballisticSkill
     effects:
       - _id: 38CcTNJFt6gqGabC
+        name: "Battlecry: Get Stuck In!"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Item
+          scriptData:
+            - label: DN Equal to the Target's Resolve
+              trigger: dialog
+              script: "[Script.AgainstResolve00]"
+              options:
+                hideScript: "[Script.NoResolve0000000]"
+                activateScript: "[Script.GetStuckIn00000a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: GetStuckIn
+        _key: "!actors.items.effects!v912zZDe8h0FtcDH.DLzcM3N7CkWRXJCz.38CcTNJFt6gqGabC"
+      - _id: TKih1YbINLkszSqF
         name: Vulnerable [1]
         img: systems/wrath-and-glory/assets/icons/conditions/vulnerable.svg
         type: base
@@ -736,12 +758,6 @@ items:
           transferData:
             type: target
             documentType: Actor
-            avoidTest:
-              value: custom
-              opposed: true
-              prevention: true
-              reversed: false
-              type: resolve
           scriptData:
             - label: Add Condition
               trigger: immediate
@@ -755,7 +771,7 @@ items:
         flags:
           wng-apocryphal-adversaries:
             automation: GetStuckIn
-        _key: "!actors.items.effects!v912zZDe8h0FtcDH.DLzcM3N7CkWRXJCz.38CcTNJFt6gqGabC"
+        _key: "!actors.items.effects!v912zZDe8h0FtcDH.DLzcM3N7CkWRXJCz.TKih1YbINLkszSqF"
     folder: null
     sort: 0
     ownership:

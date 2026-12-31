@@ -425,7 +425,25 @@ items:
         - name: inflict
           rating: Poisoned 4
       upgrades: []
-    effects: []
+    effects:
+      - _id: navdXTnYYJwg1RGI
+        name: Poisoned [4]
+        img: systems/wrath-and-glory/assets/icons/conditions/poisoned.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+            filter: "if (args.documentName == \"Actor\") return args.addCondition(\"poisoned\", {\"wrath-and-glory\": {value: 4}}).then(() => true);"
+          scriptData: []
+        disabled: false
+        transfer: true
+        statuses:
+          - poisoned
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+        _key: "!actors.items.effects!igwFb2an5TVuPill.ecIOthnDtERf27uc.navdXTnYYJwg1RGI"
     folder: null
     sort: 0
     ownership:
@@ -475,7 +493,25 @@ items:
         - name: unwieldy
           rating: 2
       upgrades: []
-    effects: []
+    effects:
+      - _id: lmKxu7mE12YFZxn7
+        name: Poisoned [5]
+        img: systems/wrath-and-glory/assets/icons/conditions/poisoned.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+            filter: "if (args.documentName == \"Actor\") return args.addCondition(\"poisoned\", {\"wrath-and-glory\": {value: 5}}).then(() => true);"
+          scriptData: []
+        disabled: false
+        transfer: true
+        statuses:
+          - poisoned
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+        _key: "!actors.items.effects!igwFb2an5TVuPill.TAEKOcOAIYchhzVe.lmKxu7mE12YFZxn7"
     folder: null
     sort: 0
     ownership:
@@ -524,7 +560,25 @@ items:
         - name: inflict
           rating: Poisoned 4
       upgrades: []
-    effects: []
+    effects:
+      - _id: 1nl4vYFSb4MPUORs
+        name: Poisoned [4]
+        img: systems/wrath-and-glory/assets/icons/conditions/poisoned.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+            filter: "if (args.documentName == \"Actor\") return args.addCondition(\"poisoned\", {\"wrath-and-glory\": {value: 4}}).then(() => true);"
+          scriptData: []
+        disabled: false
+        transfer: true
+        statuses:
+          - poisoned
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+        _key: "!actors.items.effects!igwFb2an5TVuPill.Kre17qucdicvh4IU.1nl4vYFSb4MPUORs"
     folder: null
     sort: 0
     ownership:
@@ -738,8 +792,12 @@ items:
               script: "[Script.DarkPacts000032m]"
               options: {}
             - label: Condition Immunity
-              trigger: updateDocument
+              trigger: preUpdateDocument
               script: "[Script.DarkPacts000033m]"
+              options: {}
+            - label: Condition Immunity
+              trigger: immediate
+              script: "[Script.DarkPacts000034m]"
               options: {}
         disabled: false
         transfer: true
@@ -821,7 +879,7 @@ items:
               options: {}
             - label: Nurgle's Gift
               trigger: dialog
-              script: "[Script.NurglesGift0001m]"
+              script: "[Script.ContagionBsgtbWE]"
               options:
                 hideScript: "[Script.NotDetermination]"
                 activateScript: "[Script.NurglesGift0001a]"
@@ -869,7 +927,7 @@ items:
                 hideScript: "[Script.NotDetermination]"
                 activateScript: "[Script.MarkOfNurgle001a]"
             - label: Condition Immunity
-              trigger: updateDocument
+              trigger: preUpdateDocument
               script: "[Script.MarkOfNurgle002m]"
               options: {}
         disabled: false
@@ -949,7 +1007,7 @@ items:
           scriptData:
             - label: Lord of the Death Guard
               trigger: dialog
-              script: "[Script.LordsOfChaos000m]"
+              script: "[Script.LordoftheyvS8oLU]"
               options:
                 hideScript: "[Script.LordsOfChaos000h]"
                 activateScript: "[Script.LordsOfChaos000a]"
@@ -1024,13 +1082,11 @@ items:
             documentType: Actor
             area:
               radius: "7"
-              aura:
-                transferred: true
             filter: return !this.actor.hasKeyword("DEATH GUARD") || !this.actor.sameSideAs(this.effect.sourceActor);
           scriptData:
             - label: Rending (1)
               trigger: prepareOwnedItemBaseData
-              script: "[Script.MasterOfDeofr00m]"
+              script: "[Script.MasterofDKPKHYvm]"
               options: {}
         disabled: false
         transfer: true
@@ -1039,6 +1095,26 @@ items:
           wng-apocryphal-adversaries:
             automation: MasterOfDestruction
         _key: "!actors.items.effects!igwFb2an5TVuPill.FqIDNYhH4kFf8tkb.M9lSza207vfCrwe0"
+      - _id: in1jOHsYLn3bOGvy
+        name: Master of Destruction
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Rending (1)
+              trigger: prepareOwnedItemBaseData
+              script: "[Script.MasterofDKPKHYvm]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MasterOfDestruction
+        _key: "!actors.items.effects!igwFb2an5TVuPill.FqIDNYhH4kFf8tkb.in1jOHsYLn3bOGvy"
     folder: null
     sort: 0
     ownership:
@@ -1165,6 +1241,10 @@ items:
               options:
                 hideScript: "[Script.NotResolve000000]"
                 activateScript: "[Script.IsResolve0000000]"
+            - label: Condition Immunity
+              trigger: preUpdateDocument
+              script: "[Script.SpaceMarinYje01m]"
+              options: {}
         disabled: false
         transfer: true
         statuses: []

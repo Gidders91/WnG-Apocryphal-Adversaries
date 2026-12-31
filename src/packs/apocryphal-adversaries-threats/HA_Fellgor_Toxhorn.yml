@@ -482,7 +482,25 @@ items:
         - name: mortal
           rating: 1
       upgrades: []
-    effects: []
+    effects:
+      - _id: 7K0fjaTb2EamCaKu
+        name: Hindered [2]
+        img: systems/wrath-and-glory/assets/icons/conditions/hindered.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+            filter: "if (args.documentName == \"Actor\") return args.addCondition(\"hindered\", {\"wrath-and-glory\": {value: 2}}).then(() => true);"
+          scriptData: []
+        disabled: false
+        transfer: true
+        statuses:
+          - hindered
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+        _key: "!actors.items.effects!kOEn1ew3uin8mnzV.s03JAq7UUNzj03PK.7K0fjaTb2EamCaKu"
     folder: null
     sort: 0
     ownership:
@@ -593,7 +611,7 @@ items:
                 hideScript: "[Script.NotWounded000000]"
                 activateScript: "[Script.IsWounded0000000]"
             - label: Condition Immunity
-              trigger: updateDocument
+              trigger: preUpdateDocument
               script: "[Script.ToxicBlessI5001m]"
               options: {}
         disabled: false

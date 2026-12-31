@@ -167,11 +167,15 @@ rules:
     rules: [Shrouding Spores]
     transfer: { aura: 15, ally: TYRANID, includeSelf: true }
     scripts:
-      - trigger: prePrepareDerivedData
-        label: As if in Cover
+      - trigger: dialog
+        label: Shrouding Spores
+        targeter: true
+        hide: $NotAttack
+        activate: return true;
         script: |
-          // +2 however many Venomthropes are nearby
-          if (this.actor.effects.find(e => e.name == this.effect.name) == this.effect) this.actor.system.combat.defence.bonus += 2;
+          // As if in full cover, so it does not add to the cover the Tyranid already has
+          let cover = this.actor.statuses.has("fullCover") ? 2 : this.actor.statuses.has("halfCover") ? 1 : 0;
+          args.fields.difficulty += 2 - cover;
   LivingBatteringRam:
     rules: [Living Battering Ram]
     transfer: target
@@ -287,6 +291,14 @@ rules:
           let inflict = args.item.system.traits.has("inflict");
           if (!inflict) args.item.system.traits.list.push({ name: "inflict", rating: `Poisoned ${tier}` });
           else inflict.rating = /poisoned/i.test(inflict.rating) ? inflict.rating.replace(/poisoned (\d+)/i, (_, x) => `Poisoned ${Number(x) + tier}`) : `${inflict.rating}, Poisoned ${tier}`;
+      - trigger: applyDamage
+        label: Poisoned (Tier)
+        script: |
+          // The weapon's own Damage effect lacks the Tier. This one comes first, and the system keeps the first
+          let weapon = args.test?.item;
+          if (weapon?.type != "weapon" || !weapon.system.isMelee || args.wounds + args.shock + args.mortal <= 0) return;
+          let [, value] = weapon.system.traits.has("inflict")?.rating.match(/poisoned (\d+)/i) || [];
+          if (value) await args.actor.addCondition("poisoned", { "wrath-and-glory": { value: Number(value) } });
   Hydra:
     rules: ["Hive Fleet: Hydra"]
     scripts: [{ add: { pool: tier }, when: melee, if: args.actor.isMob }]
@@ -348,7 +360,7 @@ rules:
         label: Synapse +10m
         script: |
           for (let effect of this.actor.items.contents.flatMap(i => i.effects.contents)) {
-              if (effect.name == "Synapse Creature") effect.system.transferData.area.radius = String(Number(effect._source.system.transferData.area.radius) + 10);
+              if (effect.name == "Synapse Creature" && effect.system.transferData.type == "aura") effect.system.transferData.area.radius = String(Number(effect._source.system.transferData.area.radius) + 10);
           }
   MindEater: { rules: [Mind Eater], scripts: [{ trigger: manual, label: Killed a Player Character or an Adversary, script: $GainRuin }] }
   InstinctiveKiller: { rules: [Instinctive Killer], scripts: [{ note: May re-roll failures against the chosen Keyword, when: attack }] }

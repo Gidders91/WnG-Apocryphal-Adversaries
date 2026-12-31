@@ -121,7 +121,7 @@ export function createWeapon(kind, name = "Weapon", traitList = []) {
       range: kind === "melee" ? { melee: 1 } : { short: 12, medium: 24, long: 36 },
     },
     get traitList() { return Object.fromEntries(traits.list.map((t) => [t.name, t])); },
-    hasKeyword: () => true,
+    hasKeyword: () => true, damageEffects: [],
   };
   weapon._source = { system: { traits: { list: structuredClone(traits.list) } } };
   return weapon;
@@ -264,10 +264,10 @@ export function createArgs(trigger, kind, { source, attacker, target, weapon, po
 }
 
 // "this" inside a script
-export function createContext(effect, item, actor, source, label) {
+export function createContext(effect, item, actor, source, { label, script: code } = {}) {
   const own = {
     name: effect.name, flags: effect.flags ?? {}, item, actor, sourceActor: source, sourceItem: item,
-    specifier: effect.name.match(/[[(](.*?)[\])]/)?.[1] ?? "", system: { transferData: {}, condition: {} },
+    specifier: effect.name.match(/[[(](.*?)[\])]/)?.[1] ?? "", system: { transferData: {}, scriptData: effect.system.scriptData, condition: {} },
     sourceTest: { result: { EDBonus: 2, potency: {}, potencyValue: 1 }, actor: source },
     toObject: () => structuredClone(effect),
     async delete() { log.push("effect ends"); }, async update(changes) { log.push(`effect update ${JSON.stringify(changes)}`); }, async setFlag() {}, async unsetFlag() {}, getFlag() {}, updateSource() {},
@@ -283,6 +283,6 @@ export function createContext(effect, item, actor, source, label) {
     if (/undefined|NaN|\[object/.test(text)) throw new Error(`bad text: ${text}`);
     log.push(text);
   };
-  const script = { label, actor, effect: own, message: say, notification: say, getChatData: () => ({}), async dialog() { return true; }, async roll() { return 3; } };
+  const script = { label, script: code, actor, effect: own, message: say, notification: say, getChatData: () => ({}), async dialog() { return true; }, async roll() { return 3; } };
   return { actor, item, effect: own, script };
 }

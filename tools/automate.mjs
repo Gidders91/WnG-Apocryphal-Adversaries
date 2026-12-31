@@ -119,7 +119,12 @@ const TIER = 'game.settings.get("wrath-and-glory", "tier")';
 const FIELDS = { pool: "pool", dn: "difficulty", ed: "ed.value", ap: "ap.value", damage: "damage", wrath: "wrath" };
 // "[LEGION]" and the like stand for a name the GM fills in, so any ally of that faction counts
 const PLACEHOLDERS = { "[LEGION]": "HERETIC ASTARTES", "[MARK OF CHAOS]": "CHAOS", "[REGIMENT]": "ASTRA MILITARUM", "[SEPT]": "T’AU EMPIRE", "[CRAFTWORLD]": "ASURYANI", "[DYNASTY]": "NECRON" };
-const keywords = (text) => JSON.stringify(text.includes(",") ? text.split(",").map((k) => k.trim()) : text.trim());
+// The premium modules write "T'AU" as well as "T'AU EMPIRE", and either kind of apostrophe
+const spellings = (keyword) => (keyword === "T’AU EMPIRE" ? [keyword, "T’AU"] : [keyword]).flatMap((k) => (k.includes("’") ? [k, k.replaceAll("’", "'")] : [k]));
+const keywords = (text) => {
+  const known = text.split(",").flatMap((k) => spellings(k.trim()));
+  return JSON.stringify(known.length > 1 ? known : known[0]);
+};
 
 // Each returns [test in a dialog, the same test on a finished roll]
 function when(name = "any") {
@@ -180,7 +185,7 @@ function longForm(s, name, key) {
     if (s.gain === "mortal") return [dialog, { trigger: "preApplyDamage", label: "Mortal (1)", script: `${gained}${named.ExaltedMortal}` }];
     if (rending) return [dialog, { trigger: "preApplyDamage", label: `Rending (${rending})`, script: `${gained}if (args.test.result.shifted.length > 0) args.modifiers.ap.push({ label: this.effect.name, value: ${rending} });` }];
     const c = parseCondition(s.gain);
-    return [dialog, { trigger: "applyDamage", label: c.name, script: `${gained}if (args.wounds + args.mortal > 0) await args.actor.addCondition("${c.id}"${c.value ? `, {"${SYSTEM}": {value: ${c.value}}}` : ""});` }];
+    return [dialog, { trigger: "applyDamage", label: c.name, script: `${gained}if (args.wounds + args.shock + args.mortal > 0) await args.actor.addCondition("${c.id}"${c.value ? `, {"${SYSTEM}": {value: ${c.value}}}` : ""});` }];
   }
   if (s.note) {
     const tests = [s.when && when(s.when)[1], s.if && condition(s.if)[1]].filter(Boolean);
@@ -192,10 +197,13 @@ function longForm(s, name, key) {
     const kind = { melee: " || !args.item.system.isMelee", ranged: " || !args.item.system.isRanged" }[s.when] ?? "";
     const named = s.weapon ? ` || !/${s.weapon}/i.test(args.item.name)` : "";
     const data = JSON.stringify(rating === undefined ? { name: trait } : { name: trait, rating: String(rating) });
-    return {
+    const gives = {
       trigger: "prepareOwnedItemBaseData", label,
       script: `if (args.item.type != "weapon"${kind}${named}) return;\nlet traits = args.item.system.traits;\n${s.stack ? `traits.add([${data}]);` : `if (!traits.has("${trait}")) traits.list.push(${data});`}`,
     };
+    if (trait !== "inflict") return gives;
+    const c = parseCondition(rating);
+    return [gives, { trigger: "applyDamage", label: c.name, script: `$InflictGiven\nawait inflict("${rating}", "${c.id}"${c.value ? `, ${c.value}` : ""});` }];
   }
   if (s.crit) {
     const lines = list(s.crit).map(parseCondition).map((c) => `    await token.actor?.addCondition("${c.id}"${c.value ? `, {"${SYSTEM}": {value: ${c.value}}}` : ""});`);
@@ -222,14 +230,16 @@ function changesAsScript(changes) {
   return { trigger: "prePrepareDerivedData", label: changes.map(([path]) => statistic(path)).join(" and "), script: lines.join("\n") };
 }
 
-// Named scripts that already count once keep their own check, and a script that ends its effect must always run
-function countOnce(s, key) {
+// Named scripts that already count once keep their own check, and a script that ends its effect must always run.
+// It is the same aura if the rule's name and the script are the same: a premium module can have an aura of that name with another rule
+function countOnce(s, rule) {
   const code = spelledOut(s.script);
   if (/args\.flags(?!\.penalty)|let leaders|allApplicableEffects|this\.effect\.delete/.test(code)) return s;
   const check = s.trigger === "dialog"
-    ? `let once = \`\${this.script.label} (${key})\`;\nif (args.flags[once]) return;\nargs.flags[once] = true;`
-    : "if ([...this.actor.allApplicableEffects()].find(e => e.name == this.effect.name && !e.disabled) != this.effect) return;";
-  return { ...s, script: `// The same aura from two sources counts once\n${check}\n${code}` };
+    ? `let once = "${s.label} (${hash(code).slice(0, 4)})";\nif (args.flags[once]) return;\nargs.flags[once] = true;`
+    : "let same = effect => !effect.disabled && effect.system.scriptData?.some(s => s.script == this.script.script);\nif ([...this.actor.allApplicableEffects()].find(same) != this.effect) return;";
+  const script = `// ${rule}: the same aura from two sources counts once\n${check}\n${code}`;
+  return { ...s, script, id: padded(rule.replace(/[^A-Za-z]/g, ""), hash(`${s.label} ${script}`).slice(0, 4)) };
 }
 
 // ---------------------------------------------------------------- Effects
@@ -258,7 +268,7 @@ function transferData(transfer = "document") {
   if (transfer.target) data.type = "target";
   if (transfer.equip) data.equipTransfer = true;
   if (transfer.filter) data.filter = transfer.filter;
-  if (transfer.includeSelf) data.area.aura = { transferred: true };
+  if (transfer.includeSelf && transfer.area) data.area.aura = { transferred: true };
   // "ally: NECRON & CANOPTEK" and "enemy: PSYKER": who it affects. "any" is everyone on that side
   // "name" narrows it to actors whose name matches a pattern
   const side = transfer.ally ?? transfer.enemy;
@@ -271,7 +281,11 @@ function transferData(transfer = "document") {
   return data;
 }
 
-function buildEffect(definition, item, key, index, groups) {
+// An aura does not reach its owner. If the text includes them, "own" makes the second effect that they need, with the same name, as
+// the premium modules do
+const includesOwner = (def) => Boolean(def.transfer?.aura && def.transfer.includeSelf);
+
+function buildEffect(definition, item, key, index, groups, own = false) {
   // {1} stands for what the first group in the rule's "text" matched
   const def = groups?.length > 1 ? JSON.parse(JSON.stringify(definition, (k, v) => (k !== "scripts" && typeof v === "string" ? v.replace(/\{(\d)\}/g, (_, n) => groups[n]) : v))) : definition;
   const conditions = list(def.condition ?? def.conditions).map(parseCondition);
@@ -280,16 +294,22 @@ function buildEffect(definition, item, key, index, groups) {
   const scripts = list(def.scripts).flat().flatMap((s, i) => longForm(s, definition.name?.replace(/\s*\[.*\]/, "") ?? plain(item.name).replace(/^[^:]*:\s*(?=\S)/, ""), `${key}${index}${i}`));
   if (def.inflicts) scripts.push({ trigger: "immediate", label: "Mortal Wounds", script: "$MortalFromName" });
   if (def.heals) scripts.push({ trigger: "immediate", label: "Heal", script: "$HealFromName" });
-  if (def.immune) scripts.push({ trigger: "updateDocument", label: "Condition Immunity", script: `for (let key of ${JSON.stringify(list(def.immune))}) {\n    let condition = this.actor.hasCondition(key);\n    if (!condition) continue;\n    await condition.delete();\n    this.script.notification(\`Removed \${condition.name}\`);\n}` });
+  if (def.immune) {
+    const immune = JSON.stringify(list(def.immune));
+    scripts.push({ trigger: "preUpdateDocument", label: "Condition Immunity", script: `if (args.type != "effect" || args.options.action != "create" || !${immune}.some(c => args.document.statuses.has(c))) return;\nthis.script.notification(\`Immune to \${args.document.name}\`);\nreturn false;` });
+    // An immunity that arrives later also ends what is already there
+    if (def.transfer) scripts.push({ trigger: "immediate", label: "Condition Immunity", script: `for (let condition of ${immune}) await this.actor.hasCondition(condition)?.delete();` });
+  }
   if (def.until) scripts.push({ trigger: "updateCombat", label: "Ends on the Source's Next Turn", script: "$UntilSourceTurn" });
   const aura = Boolean(def.transfer?.aura);
   if (aura && def.changes) scripts.unshift(changesAsScript(def.changes));
-  const scriptData = scripts.map((s, i) => (aura ? countOnce(s, `${key} ${i}`) : s)).map((s, i) => {
+  const rule = plain(def.name ?? item.name).replace(/ \((?:Aura|variant)\)$/, "");
+  const scriptData = scripts.map((s) => (aura ? countOnce(s, rule) : s)).map((s, i) => {
     const at = `${index}${i}`;
     const options = { hideScript: script(s.hide, key, `${at}h`), activateScript: script(s.activate, key, `${at}a`), submissionScript: script(s.submission, key, `${at}s`) };
     if (s.targeter) options.targeter = true;
     for (const name of Object.keys(options)) if (!options[name]) delete options[name];
-    return { label: s.label, trigger: s.trigger, script: script(s.script, key, `${at}m`), options };
+    return { label: s.label, trigger: s.trigger, script: s.id ? addScript(s.id, s.script, key) : script(s.script, key, `${at}m`), options };
   });
 
   // The system drops a condition's number when an effect applies it, so add the condition directly.
@@ -300,7 +320,8 @@ function buildEffect(definition, item, key, index, groups) {
     scriptData.unshift({ label: "Add Condition", trigger: "immediate", script: [...lines, ...(lasting ? [] : ["return false;"])].join("\n"), options: {} });
   }
 
-  const transfer = transferData(def.transfer);
+  const transfer = transferData(own ? "document" : def.transfer);
+  if (own && def.transfer.equip) transfer.equipTransfer = true;
   // A one-off effect must not be applied again each time a token moves inside its area
   if (!lasting && transfer.type === "area") transfer.area.duration = "instantaneous";
   if (!lasting && transfer.type === "aura") problems.push(`${key}: an aura needs a script other than "immediate", or it repeats`);
@@ -309,7 +330,7 @@ function buildEffect(definition, item, key, index, groups) {
   if (["armour", "gear", "talent"].includes(item.type) && ["target", "area"].includes(transfer.type) && def.transfer.button !== false) transfer.testIndependent = true;
 
   const effect = {
-    _id: hash(`${item._id}.${key}.${index}`),
+    _id: hash(`${item._id}.${key}.${index}${own ? ".own" : ""}`),
     name: def.name ?? (def.inflicts ? `Mortal Wounds [${def.inflicts}]` : def.heals ? `Heal [${def.heals}]` : conditions.length && !lasting ? conditions.map((c) => c.name).join(" and ") : item.name),
     img: conditions.length && !lasting ? `${ICONS}/${conditions[0].id}.svg` : item.img,
     type: "base",
@@ -391,10 +412,35 @@ function mergeEffects(made, item) {
     into.img = item.img;
     into.system.scriptData.push(...scriptData);
     if (changes.length) into.system.changes = [...(into.system.changes ?? []), ...changes];
-    into.flags[MODULE].automation += `, ${effect.flags[MODULE].automation}`;
+    if (into.flags[MODULE].automation !== effect.flags[MODULE].automation) into.flags[MODULE].automation += `, ${effect.flags[MODULE].automation}`;
     if (into.system.scriptData.some((s) => /effect\.specifier/.test(library[s.script.slice(8, 24)]))) problems.push(`${into.flags[MODULE].automation} on ${item.name}: a script reads the effect's name, so give these rules one effect`);
   }
   return merged;
+}
+
+// The Conditions of the Inflict trait, one effect each, as the premium modules build them. A Flamer counts as Inflict (On Fire)
+function inflictEffects(item, burns) {
+  const traits = Array.isArray(item.system.traits) ? item.system.traits : [];
+  const rating = (name) => traits.find((t) => t.name === name)?.rating ?? "";
+  const conditions = rating("inflict").split(",").filter((text) => text.trim()).map(parseCondition);
+  if (conditions.includes(null)) problems.push(`${item.name}: unknown condition in Inflict (${rating("inflict")})`);
+  if (burns && traits.some((t) => t.name === "flamer") && !conditions.some((c) => c.id === "onfire")) conditions.push(parseCondition("On Fire"));
+
+  // Damage effects follow damage. A weapon that deals none, such as a Webber, offers its Condition on a hit
+  const { base, dice, ed } = item.system.damage ?? {};
+  const type = item.type === "weapon" && !base && !dice && !ed?.base && !ed?.dice ? "target" : "damage";
+  return conditions.map((c, index) => ({
+    _id: hash(`${item._id}.Inflict.${index}`),
+    name: c.name,
+    img: `${ICONS}/${c.id}.svg`,
+    type: "base",
+    // The system drops the number of a Condition that an effect applies. The filter runs just before that, and what it returns replaces the effect
+    system: { transferData: { type, documentType: "Actor", ...(c.value && { filter: `if (args.documentName == "Actor") return args.addCondition("${c.id}", {"${SYSTEM}": {value: ${c.value}}}).then(() => true);` }) }, scriptData: [] },
+    disabled: false,
+    transfer: true,
+    statuses: [c.id],
+    flags: { [MODULE]: { automation: "Inflict" } },
+  }));
 }
 
 function automate(item, owner, folder, keyPrefix) {
@@ -409,7 +455,10 @@ function automate(item, owner, folder, keyPrefix) {
     if (rule.set) merge(item.system, structuredClone(rule.set));
     if (rule.mortal) merge(item.system, { damage: { enabled: true, otherDamage: { mortal: rule.mortal, wounds: "0", shock: "0" } } });
     const groups = rule.text ? text.match(new RegExp(rule.text, "i")) : null;
-    list(rule.effects).forEach((def, index) => made.push(buildEffect(def, item, rule.key, index, groups)));
+    list(rule.effects).forEach((def, index) => {
+      made.push(buildEffect(def, item, rule.key, index, groups));
+      if (includesOwner(def)) made.push(buildEffect(def, item, rule.key, index, groups, true));
+    });
   }
   ruinCost(item, name, text, made);
   printedDamage(item, name, text);
@@ -422,7 +471,9 @@ function automate(item, owner, folder, keyPrefix) {
   }
 
   const before = item.effects ?? [];
-  const merged = mergeEffects(made, item);
+  // Plague Weapons that are Flamers poison instead of burning
+  const burns = name !== "vomitryx" && !owner?.items.some((i) => i.name === "Plague Weapons");
+  const merged = [...mergeEffects(made, item), ...inflictEffects(item, burns)];
   item.effects = [...kept, ...merged.map((e) => ({ ...e, _key: `${keyPrefix}.${e._id}` }))];
   if (!before.length && !item.effects.length) return 0;
   return merged.length;

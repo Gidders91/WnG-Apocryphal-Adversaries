@@ -446,7 +446,25 @@ items:
         - name: inflict
           rating: Poisoned 3
       upgrades: []
-    effects: []
+    effects:
+      - _id: cTi9LziOdFaoygwQ
+        name: Poisoned [3]
+        img: systems/wrath-and-glory/assets/icons/conditions/poisoned.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+            filter: "if (args.documentName == \"Actor\") return args.addCondition(\"poisoned\", {\"wrath-and-glory\": {value: 3}}).then(() => true);"
+          scriptData: []
+        disabled: false
+        transfer: true
+        statuses:
+          - poisoned
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+        _key: "!actors.items.effects!ixZ3TXMHQsdcrY6v.XhdMs4D0bn0wz3kt.cTi9LziOdFaoygwQ"
     folder: null
     sort: 0
     ownership:
@@ -495,7 +513,25 @@ items:
         - name: inflict
           rating: Poisoned 4
       upgrades: []
-    effects: []
+    effects:
+      - _id: krtj4JYj28mi3W7r
+        name: Poisoned [4]
+        img: systems/wrath-and-glory/assets/icons/conditions/poisoned.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+            filter: "if (args.documentName == \"Actor\") return args.addCondition(\"poisoned\", {\"wrath-and-glory\": {value: 4}}).then(() => true);"
+          scriptData: []
+        disabled: false
+        transfer: true
+        statuses:
+          - poisoned
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+        _key: "!actors.items.effects!ixZ3TXMHQsdcrY6v.2Tbr6eN2U2BEZbGE.krtj4JYj28mi3W7r"
     folder: null
     sort: 0
     ownership:
@@ -672,8 +708,12 @@ items:
               script: "[Script.DarkPacts000032m]"
               options: {}
             - label: Condition Immunity
-              trigger: updateDocument
+              trigger: preUpdateDocument
               script: "[Script.DarkPacts000033m]"
+              options: {}
+            - label: Condition Immunity
+              trigger: immediate
+              script: "[Script.DarkPacts000034m]"
               options: {}
         disabled: false
         transfer: true
@@ -755,7 +795,7 @@ items:
               options: {}
             - label: Nurgle's Gift
               trigger: dialog
-              script: "[Script.NurglesGift0001m]"
+              script: "[Script.ContagionBsgtbWE]"
               options:
                 hideScript: "[Script.NotDetermination]"
                 activateScript: "[Script.NurglesGift0001a]"
@@ -803,7 +843,7 @@ items:
                 hideScript: "[Script.NotDetermination]"
                 activateScript: "[Script.MarkOfNurgle001a]"
             - label: Condition Immunity
-              trigger: updateDocument
+              trigger: preUpdateDocument
               script: "[Script.MarkOfNurgle002m]"
               options: {}
         disabled: false
@@ -883,7 +923,7 @@ items:
           scriptData:
             - label: Empyric Malaise
               trigger: dialog
-              script: "[Script.EmpyricMalFfY00m]"
+              script: "[Script.EmpyricMaFfYhOAb]"
               options:
                 hideScript: "[Script.EmpyricMalFfY00h]"
                 activateScript: "[Script.EmpyricMalFfY00a]"
@@ -1019,7 +1059,7 @@ items:
           scriptData:
             - label: Speed
               trigger: prePrepareDerivedData
-              script: "[Script.SickeningVTTQ00m]"
+              script: "[Script.SickeningTTQwXHy]"
               options: {}
         disabled: false
         transfer: true
@@ -1060,6 +1100,10 @@ items:
               options:
                 hideScript: "[Script.NotResolve000000]"
                 activateScript: "[Script.IsResolve0000000]"
+            - label: Condition Immunity
+              trigger: preUpdateDocument
+              script: "[Script.SpaceMarinYje01m]"
+              options: {}
         disabled: false
         transfer: true
         statuses: []
@@ -1098,7 +1142,7 @@ items:
           scriptData:
             - label: Tocsin of Misery
               trigger: dialog
-              script: "[Script.TocsinOfMibl600m]"
+              script: "[Script.TocsinofMNNRpTft]"
               options:
                 hideScript: "[Script.TocsinOfMibl600h]"
                 activateScript: "[Script.TocsinOfMibl600a]"

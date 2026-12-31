@@ -4,6 +4,19 @@ scripts:
   AnathemaMortal: |
     let exalted = args.damageRoll?.result.dice.filter(d => d.result == 6).length || 0;
     if (exalted && args.actor.hasKeyword(["PSYKER", "DAEMON"])) args.modifiers.mortal.push({ label: this.effect.name, value: exalted });
+  NoPsykerPower: return args.skill != "psychicMastery" || !args.actor.hasKeyword("PSYKER");
+  # Only the highest counts, whether the psyker or the target of the power is in range
+  Untouchable: |
+    let more = dn - (args.flags.untouchable || 0);
+    if (more <= 0) return;
+    args.fields.difficulty += more;
+    args.flags.untouchable = dn;
+  Untouchable3: |
+    let dn = 3;
+    $Untouchable
+  Untouchable4: |
+    let dn = 4;
+    $Untouchable
   VersusAnathema: return args.target?.hasKeyword(["PSYKER", "DAEMON"]);
 
 rules:
@@ -68,8 +81,9 @@ rules:
             label: Resolve Instead of Resilience
             script: |
               $FullResolve
-              args.modifiers.resilience.push({ label: this.effect.name, value: resolve(args.actor) - args.resilience.total });
               args.allowDetermination = false;
+              // A vehicle has no Resolve, so its Resilience stands
+              if (args.actor.system.combat.resolve) args.modifiers.resilience.push({ label: this.effect.name, value: resolve(args.actor) - args.resilience.total });
           - trigger: applyDamage
             label: Mortal Wounds
             script: |
@@ -101,36 +115,30 @@ rules:
     text: within 7m add \+4 DN
     effects:
       - name: Untouchable (Aura)
-        transfer: { aura: 7, filter: 'return !this.actor.hasKeyword("PSYKER")' }
+        transfer: { aura: 7 }
         scripts: &null4
-          - { trigger: dialog, label: Untouchable, script: args.fields.difficulty += 4;, hide: $NotPsychic, activate: $IsPsychic }
+          - { trigger: dialog, label: Untouchable (+4 DN), script: $Untouchable4, hide: $NoPsykerPower, activate: return true; }
+          - { trigger: dialog, label: Target near an Untouchable (+4 DN), script: $Untouchable4, hide: $NoPsykerPower, activate: return true;, targeter: true }
   UntouchableSisters:
     rules: [Untouchable]
     text: within 5m add \+3 DN
     effects:
       - name: Untouchable (Aura)
-        transfer: { aura: 5, filter: 'return !this.actor.hasKeyword("PSYKER")' }
+        transfer: { aura: 5 }
         scripts:
-          - { trigger: dialog, label: Untouchable, script: args.fields.difficulty += 3;, hide: $NotPsychic, activate: $IsPsychic }
+          - { trigger: dialog, label: Untouchable (+3 DN), script: $Untouchable3, hide: $NoPsykerPower, activate: return true; }
+          - { trigger: dialog, label: Target near an Untouchable (+3 DN), script: $Untouchable3, hide: $NoPsykerPower, activate: return true;, targeter: true }
   OblivionKnight:
     rules: [Oblivion Knight]
     effects:
       - name: Untouchable (Aura)
-        transfer: { aura: 10, filter: 'return !this.actor.hasKeyword("PSYKER")' }
+        transfer: { aura: 10 }
         scripts: *null4
   EmperorsChosen:
     rules: ["The Emperor's Chosen"]
     effects:
-      - scripts:
-          - trigger: updateDocument
-            label: Condition Immunity
-            script: |
-              for (let key of ["bleeding", "exhausted"]) {
-                  let condition = this.actor.hasCondition(key);
-                  if (!condition) continue;
-                  await condition.delete();
-                  this.script.notification(`Removed ${condition.name}`);
-              }
+      - immune: [bleeding, exhausted]
+        scripts:
           - { trigger: dialog, label: Ignore Wounded Penalty, script: $IgnoreWounded, hide: $NotWounded, activate: $IsWounded }
   ParalyticNeurotoxins:
     rules: [Neuro-gauntlet, Executioner Pistol (Needler)]
@@ -302,8 +310,8 @@ rules:
             script: |
               let roll = await new Roll("1d3").evaluate();
               if (this.actor.hasKeyword("PESTILENS")) {
-                  let healed = Math.min(roll.total, this.actor.system.combat.wounds.value);
-                  await this.actor.applyHealing({ wounds: healed }, {});
+                  $Heal
+                  await heal(this.actor, { wounds: roll.total });
               }
               else {
                   let mortal = roll.total;
@@ -413,14 +421,7 @@ rules:
     rules: [Ordered Cohort]
     effects:
       - transfer: { aura: 1, filter: 'return !this.actor.hasKeyword("SAURUS")' }
-        scripts:
-          - trigger: prePrepareDerivedData
-            label: Ordered Cohort
-            script: |
-              // +1 however many Saurus are nearby
-              if (this.actor.effects.find(e => e.name == this.effect.name) != this.effect) return;
-              this.actor.system.combat.defence.bonus += 1;
-              this.actor.system.combat.resilience.bonus += 1;
+        changes: [[system.combat.defence.bonus, add, 1], [system.combat.resilience.bonus, add, 1]]
   StarBuckler:
     # Switch on when the Skinks carry one
     rules: [Star-Buckler (option)]
@@ -468,24 +469,15 @@ rules:
     rules: [Undying]
     text: heal 1d3\+1 Wounds
     effects:
-      - scripts:
-          - &immune
-            trigger: updateDocument
-            label: Condition Immunity
-            script: |
-              for (let key of ["bleeding", "wounded"]) {
-                  let condition = this.actor.hasCondition(key);
-                  if (!condition) continue;
-                  await condition.delete();
-                  this.script.notification(`Removed ${condition.name}`);
-              }
+      - immune: [bleeding, wounded]
+        scripts:
           - { trigger: startTurn, label: Heal 1d3+1 Wounds, script: 'let roll = await new Roll("1d3 + 1").evaluate(); let healed = Math.min(roll.total, this.actor.system.combat.wounds.value); if (healed) this.actor.applyHealing({ wounds: healed }, { messageData: this.script.getChatData() });' }
   UndyingOverseer:
     rules: [Undying]
     text: heal 2d3\+2 Wounds
     effects:
-      - scripts:
-          - *immune
+      - immune: [bleeding, wounded]
+        scripts:
           - { trigger: startTurn, label: Heal 2d3+2 Wounds, script: 'let roll = await new Roll("2d3 + 2").evaluate(); let healed = Math.min(roll.total, this.actor.system.combat.wounds.value); if (healed) this.actor.applyHealing({ wounds: healed }, { messageData: this.script.getChatData() });' }
   NecroticGrasp:
     rules: [Necrotic Grasp]
@@ -525,7 +517,7 @@ rules:
     effects:
       - transfer: target
         scripts:
-          - { trigger: prepareDerivedData, label: Resolve 10, script: this.actor.system.combat.resolve.total = 10; }
+          - { trigger: prepareDerivedData, label: Resolve 10, script: if (this.actor.system.combat.resolve) this.actor.system.combat.resolve.total = 10; }
           - { trigger: updateCombat, label: Ends on the Psyker's Next Turn, script: $UntilSourceTurn }
   DeathFrenzy:
     rules: [Death Frenzy]
@@ -584,7 +576,7 @@ rules:
     effects:
       - transfer: target
         scripts:
-          - { trigger: prepareBaseData, label: Stealth Score, script: 'this.actor.system.combat.stealth = Math.max(this.actor.system.combat.stealth, this.effect.sourceActor?.system.attributes.intellect.total || 0);' }
+          - { trigger: prepareBaseData, label: Stealth Score, script: 'this.actor.system.combat.stealth = Math.max(this.actor.system.combat.stealth || 0, this.effect.sourceActor?.system.attributes.intellect.total || 0);' }
           - { trigger: updateCombat, label: Ends on the Psyker's Next Turn, script: $UntilSourceTurn }
   Scorch:
     rules: [Scorch]

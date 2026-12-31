@@ -502,11 +502,11 @@ items:
           scriptData:
             - label: No Glory or Ruin
               trigger: preRollPowerTest
-              script: "[Script.ShadowInThyHV00m]"
+              script: "[Script.ShadowintNDpr8MH]"
               options: {}
             - label: Wrath 6s Count as 1s
               trigger: rollPowerTest
-              script: "[Script.ShadowInThyHV01m]"
+              script: "[Script.ShadowintNDpFxbT]"
               options: {}
         disabled: false
         transfer: true
@@ -542,25 +542,23 @@ items:
             documentType: Actor
             area:
               radius: "35"
-              aura:
-                transferred: true
             filter: return !this.actor.hasKeyword("TYRANID") || !this.actor.sameSideAs(this.effect.sourceActor);
           scriptData:
             - label: Pass Resolve Tests
               trigger: dialog
-              script: "[Script.SynapseCreaH600m]"
+              script: "[Script.SynapseCrUWYdNDH]"
               options:
                 hideScript: "[Script.NotResolve000000]"
                 activateScript: "[Script.SynapseCreaH600a]"
             - label: Ignore Shock
               trigger: dialog
-              script: "[Script.SynapseCreaH601m]"
+              script: "[Script.SynapseCrUWYLMVm]"
               options:
                 hideScript: "[Script.NotDetermination]"
                 activateScript: "[Script.IsDetermination0]"
             - label: Cannot Suffer Shock
               trigger: takeDamage
-              script: "[Script.SynapseCreaH602m]"
+              script: "[Script.SynapseCrUWYlmh0]"
               options: {}
         disabled: false
         transfer: true
@@ -569,6 +567,38 @@ items:
           wng-apocryphal-adversaries:
             automation: SynapseCreatureHiveTyrant
         _key: "!actors.items.effects!klbjuXJfi84q35rl.AsphpDuITlTLc1lG.CGv4r8gUHVoj7sfi"
+      - _id: TQzq33K1kkNnvTBM
+        name: Synapse Creature
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Pass Resolve Tests
+              trigger: dialog
+              script: "[Script.SynapseCrUWYdNDH]"
+              options:
+                hideScript: "[Script.NotResolve000000]"
+                activateScript: "[Script.SynapseCreaH600a]"
+            - label: Ignore Shock
+              trigger: dialog
+              script: "[Script.SynapseCrUWYLMVm]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+            - label: Cannot Suffer Shock
+              trigger: takeDamage
+              script: "[Script.SynapseCrUWYlmh0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SynapseCreatureHiveTyrant
+        _key: "!actors.items.effects!klbjuXJfi84q35rl.AsphpDuITlTLc1lG.TQzq33K1kkNnvTBM"
     folder: null
     sort: 0
     ownership:
@@ -596,7 +626,7 @@ items:
             documentType: Actor
           scriptData:
             - label: Condition Immunity
-              trigger: updateDocument
+              trigger: preUpdateDocument
               script: "[Script.MonstrousTAZC00m]"
               options: {}
         disabled: false
@@ -756,6 +786,10 @@ items:
             - label: Toxin Sacs
               trigger: prepareOwnedItemBaseData
               script: "[Script.ToxinSacs000001m]"
+              options: {}
+            - label: Poisoned [3]
+              trigger: applyDamage
+              script: "[Script.ToxinSacs000002m]"
               options: {}
         disabled: true
         transfer: true

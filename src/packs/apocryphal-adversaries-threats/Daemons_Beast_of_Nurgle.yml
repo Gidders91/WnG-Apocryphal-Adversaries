@@ -418,7 +418,25 @@ items:
         - name: mortal
           rating: "1"
       upgrades: []
-    effects: []
+    effects:
+      - _id: 4CoVBNl1smD1obhP
+        name: Poisoned [5]
+        img: systems/wrath-and-glory/assets/icons/conditions/poisoned.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+            filter: "if (args.documentName == \"Actor\") return args.addCondition(\"poisoned\", {\"wrath-and-glory\": {value: 5}}).then(() => true);"
+          scriptData: []
+        disabled: false
+        transfer: true
+        statuses:
+          - poisoned
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+        _key: "!actors.items.effects!6NX7Q8EnqNtzmLfh.fxPcn7EVUiX1UKi7.4CoVBNl1smD1obhP"
     folder: null
     sort: 0
     ownership:

@@ -616,11 +616,12 @@ rules:
       - trigger: immediate
         label: Roll 6d6
         script: |
+          $Heal
           let roll = await new Roll("6dp").roll();
           let icons = roll.dice[0].results.reduce((total, die) => total + die.value, 0);
           await roll.toMessage(this.script.getChatData({ flavor: this.effect.name }));
           if (this.actor.isMob) await this.actor.update({ "system.mob.value": this.actor.system.mob.value + icons });
-          else await this.actor.applyHealing({ wounds: Math.min(icons, this.actor.system.combat.wounds.value) }, { messageData: this.script.getChatData() });
+          else await heal(this.actor, { wounds: icons });
           return false;
   FatalCaress:
     rules: [Fatal Caress]
@@ -752,9 +753,10 @@ rules:
       - trigger: immediate
         label: Regain Wounds
         script: |
+          $Heal
           let regained = game.settings.get("wrath-and-glory", "tier");
           if (this.actor.isMob) await this.actor.update({ "system.mob.value": this.actor.system.mob.value + regained });
-          else await this.actor.applyHealing({ wounds: Math.min(regained, this.actor.system.combat.wounds.value) }, { messageData: this.script.getChatData() });
+          else await heal(this.actor, { wounds: regained });
           return false;
   WarpDescendingShadow:
     rules: ["Warp Storm: Descending Shadow"]

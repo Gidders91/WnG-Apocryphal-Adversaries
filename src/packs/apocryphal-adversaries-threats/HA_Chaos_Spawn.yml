@@ -443,7 +443,24 @@ items:
         - name: inflict
           rating: Restrained
       upgrades: []
-    effects: []
+    effects:
+      - _id: zGZQmWeMhztdJn3K
+        name: Restrained
+        img: systems/wrath-and-glory/assets/icons/conditions/restrained.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData: []
+        disabled: false
+        transfer: true
+        statuses:
+          - restrained
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+        _key: "!actors.items.effects!5hTX3KYy7qgY4w7B.4Yx6epqrG9xuRPcS.zGZQmWeMhztdJn3K"
     folder: null
     sort: 0
     ownership:
@@ -491,7 +508,25 @@ items:
         - name: inflict
           rating: Poisoned 5
       upgrades: []
-    effects: []
+    effects:
+      - _id: zSfPLDHmiUDsn5at
+        name: Poisoned [5]
+        img: systems/wrath-and-glory/assets/icons/conditions/poisoned.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+            filter: "if (args.documentName == \"Actor\") return args.addCondition(\"poisoned\", {\"wrath-and-glory\": {value: 5}}).then(() => true);"
+          scriptData: []
+        disabled: false
+        transfer: true
+        statuses:
+          - poisoned
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+        _key: "!actors.items.effects!5hTX3KYy7qgY4w7B.SINe4DIvzxoznTHb.zSfPLDHmiUDsn5at"
     folder: null
     sort: 0
     ownership:
@@ -638,8 +673,12 @@ items:
               script: "[Script.DarkPacts000032m]"
               options: {}
             - label: Condition Immunity
-              trigger: updateDocument
+              trigger: preUpdateDocument
               script: "[Script.DarkPacts000033m]"
+              options: {}
+            - label: Condition Immunity
+              trigger: immediate
+              script: "[Script.DarkPacts000034m]"
               options: {}
         disabled: false
         transfer: true
@@ -754,7 +793,7 @@ items:
           scriptData:
             - label: Athletics or Prone
               trigger: startTurn
-              script: "[Script.LashingAndBbK00m]"
+              script: "[Script.Lashingan9MkxN8Y]"
               options: {}
         disabled: false
         transfer: true

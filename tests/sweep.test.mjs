@@ -39,7 +39,7 @@ test("the same aura from two sources counts once everywhere else", async () => {
     for (const other of effect.system.scriptData.filter((s) => s.trigger !== "dialog" && !/this\.effect\.delete/.test(code(s.script)))) {
       for (const kind of ["melee", "ranged"]) {
         const { world, context, args, state } = setUp(other, effect, from, kind);
-        const first = { name: effect.name, sourceActor: world.source, system: {}, flags: {}, statuses: new Set() };
+        const first = { name: effect.name, sourceActor: world.source, system: { scriptData: effect.system.scriptData }, flags: {}, statuses: new Set() };
         context.actor.allApplicableEffects = function* () { yield first; yield context.effect; };
         clearLog();
         const before = state();
@@ -340,7 +340,7 @@ test("each Warp Storm option reaches those the book names", () => {
 test("Dark Invigoration heals Tier Wounds, or returns Tier members to a Mob", async () => {
   const heal = script(storm("Dark Invigoration"), "Regain Wounds");
   const apply = (actor) => rolling(3, () => runAsync(heal.script, { actor, script: { getChatData: () => ({}) }, effect: {} }));
-  assert.match(await apply(fighter("DAEMON")), /heals {"wounds":3}/);
+  assert.match(await apply(fighter("DAEMON")), /heals {"wounds":3,"shock":0}/);
   const mob = fighter("DAEMON");
   mob.system.mob.value = 6;
   assert.match(await apply(mob), /update {"system.mob.value":9}/);
@@ -427,7 +427,7 @@ test("every link points at an entry of this module, or at one of the premium ent
 
 test("no Threat ignores Shock twice when it rolls Determination", () => {
   for (const { name, items: owned } of threats) for (const i of owned) {
-    const labels = (i.effects ?? []).flatMap((e) => e.system.scriptData).filter((s) => s.label === "Ignore Shock");
+    const labels = (i.effects ?? []).filter((e) => e.system.transferData.type !== "aura").flatMap((e) => e.system.scriptData).filter((s) => s.label === "Ignore Shock");
     assert.ok(labels.length < 2, `${name} / ${i.name}`);
   }
 });

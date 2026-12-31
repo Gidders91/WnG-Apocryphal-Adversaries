@@ -434,7 +434,25 @@ items:
         - name: inflict
           rating: Poisoned 3
       upgrades: []
-    effects: []
+    effects:
+      - _id: tTlXjSjZ19ZKBKxk
+        name: Poisoned [3]
+        img: systems/wrath-and-glory/assets/icons/conditions/poisoned.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+            filter: "if (args.documentName == \"Actor\") return args.addCondition(\"poisoned\", {\"wrath-and-glory\": {value: 3}}).then(() => true);"
+          scriptData: []
+        disabled: false
+        transfer: true
+        statuses:
+          - poisoned
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+        _key: "!actors.items.effects!EFsSOLwQuSpn462i.bQ0ia6gHAOLj2Jg0.tTlXjSjZ19ZKBKxk"
     folder: null
     sort: 0
     ownership:
@@ -482,7 +500,25 @@ items:
           rating: Poisoned 4
         - name: reaping
       upgrades: []
-    effects: []
+    effects:
+      - _id: jn679mTCLkmoRQXC
+        name: Poisoned [4]
+        img: systems/wrath-and-glory/assets/icons/conditions/poisoned.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+            filter: "if (args.documentName == \"Actor\") return args.addCondition(\"poisoned\", {\"wrath-and-glory\": {value: 4}}).then(() => true);"
+          scriptData: []
+        disabled: false
+        transfer: true
+        statuses:
+          - poisoned
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+        _key: "!actors.items.effects!EFsSOLwQuSpn462i.1vEZbtiDLDZoMcXb.jn679mTCLkmoRQXC"
     folder: null
     sort: 0
     ownership:
@@ -612,8 +648,12 @@ items:
               script: "[Script.DarkPacts000032m]"
               options: {}
             - label: Condition Immunity
-              trigger: updateDocument
+              trigger: preUpdateDocument
               script: "[Script.DarkPacts000033m]"
+              options: {}
+            - label: Condition Immunity
+              trigger: immediate
+              script: "[Script.DarkPacts000034m]"
               options: {}
         disabled: false
         transfer: true
@@ -695,7 +735,7 @@ items:
               options: {}
             - label: Nurgle's Gift
               trigger: dialog
-              script: "[Script.NurglesGift0001m]"
+              script: "[Script.ContagionBsgtbWE]"
               options:
                 hideScript: "[Script.NotDetermination]"
                 activateScript: "[Script.NurglesGift0001a]"
@@ -743,7 +783,7 @@ items:
                 hideScript: "[Script.NotDetermination]"
                 activateScript: "[Script.MarkOfNurgle001a]"
             - label: Condition Immunity
-              trigger: updateDocument
+              trigger: preUpdateDocument
               script: "[Script.MarkOfNurgle002m]"
               options: {}
         disabled: false
@@ -918,6 +958,10 @@ items:
               options:
                 hideScript: "[Script.NotResolve000000]"
                 activateScript: "[Script.IsResolve0000000]"
+            - label: Condition Immunity
+              trigger: preUpdateDocument
+              script: "[Script.SpaceMarinYje01m]"
+              options: {}
         disabled: false
         transfer: true
         statuses: []

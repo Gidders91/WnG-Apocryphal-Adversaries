@@ -59,8 +59,9 @@ rules:
       - trigger: prepareBaseData
         label: Resilience and Resolve
         script: |
-          this.actor.system.combat.resilience.bonus += game.settings.get("wrath-and-glory", "tier");
-          this.actor.system.combat.resolve.bonus += game.settings.get("wrath-and-glory", "tier");
+          let { resilience, resolve } = this.actor.system.combat;
+          resilience.bonus += game.settings.get("wrath-and-glory", "tier");
+          if (resolve) resolve.bonus += game.settings.get("wrath-and-glory", "tier"); // A vehicle has no Resolve
   StrategicConqueror:
     rules: ["Strategic Conqueror (Sa'cea)"]
     transfer: { target: true, ally: FIRE CASTE }
@@ -69,8 +70,9 @@ rules:
       - trigger: prepareBaseData
         label: Defence and Resolve
         script: |
-          this.actor.system.combat.defence.bonus += game.settings.get("wrath-and-glory", "tier");
-          this.actor.system.combat.resolve.bonus += game.settings.get("wrath-and-glory", "tier");
+          let { defence, resolve } = this.actor.system.combat;
+          defence.bonus += game.settings.get("wrath-and-glory", "tier");
+          if (resolve) resolve.bonus += game.settings.get("wrath-and-glory", "tier"); // A vehicle has no Resolve
   ThroughBoldnessVictory:
     rules: ["Through Boldness, Victory"]
     transfer: { target: true, ally: FIRE CASTE }
@@ -168,8 +170,10 @@ rules:
           - trigger: prepareBaseData
             label: Resolve and Conviction
             script: |
-              this.actor.system.combat.resolve.bonus += game.settings.get("wrath-and-glory", "tier");
-              this.actor.system.combat.conviction.bonus += game.settings.get("wrath-and-glory", "tier");
+              let { resolve, conviction } = this.actor.system.combat;
+              if (!resolve) return; // A vehicle has no Resolve
+              resolve.bonus += game.settings.get("wrath-and-glory", "tier");
+              conviction.bonus += game.settings.get("wrath-and-glory", "tier");
       - &grace
         name: "Zephyr's Grace"
         transfer: { target: true, ally: "T’AU EMPIRE" }

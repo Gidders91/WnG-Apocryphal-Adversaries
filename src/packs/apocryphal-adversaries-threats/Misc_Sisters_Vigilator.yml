@@ -522,14 +522,20 @@ items:
             documentType: Actor
             area:
               radius: "5"
-            filter: return !this.actor.hasKeyword("PSYKER")
           scriptData:
-            - label: Untouchable
+            - label: Untouchable (+3 DN)
               trigger: dialog
-              script: "[Script.UntouchablNfW00m]"
+              script: "[Script.Untouchable30000]"
               options:
-                hideScript: "[Script.NotPsychic000000]"
-                activateScript: "[Script.IsPsychic0000000]"
+                hideScript: "[Script.NoPsykerPower000]"
+                activateScript: "[Script.UntouchablNfW00a]"
+            - label: Target near an Untouchable (+3 DN)
+              trigger: dialog
+              script: "[Script.Untouchable30000]"
+              options:
+                hideScript: "[Script.NoPsykerPower000]"
+                activateScript: "[Script.UntouchablNfW01a]"
+                targeter: true
         disabled: false
         transfer: true
         statuses: []
@@ -590,7 +596,7 @@ items:
           scriptData:
             - label: No Determination
               trigger: preTakeDamage
-              script: "[Script.DaughterOfY0110m]"
+              script: "[Script.Daughtero6MPdNah]"
               options: {}
         disabled: false
         transfer: true

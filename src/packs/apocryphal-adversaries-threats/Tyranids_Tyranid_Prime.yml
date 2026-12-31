@@ -461,7 +461,7 @@ items:
           scriptData:
             - label: Alpha Warrior
               trigger: dialog
-              script: "[Script.AlphaWarrior000m]"
+              script: "[Script.AlphaWarrioroaf5]"
               options:
                 hideScript: "[Script.AlphaWarrior000h]"
                 activateScript: "[Script.AlphaWarrior000a]"
@@ -520,11 +520,11 @@ items:
           scriptData:
             - label: No Glory or Ruin
               trigger: preRollPowerTest
-              script: "[Script.ShadowInThyHV00m]"
+              script: "[Script.ShadowintNDpr8MH]"
               options: {}
             - label: Wrath 6s Count as 1s
               trigger: rollPowerTest
-              script: "[Script.ShadowInThyHV01m]"
+              script: "[Script.ShadowintNDpFxbT]"
               options: {}
         disabled: false
         transfer: true
@@ -560,25 +560,23 @@ items:
             documentType: Actor
             area:
               radius: "25"
-              aura:
-                transferred: true
             filter: return !this.actor.hasKeyword("TYRANID") || !this.actor.sameSideAs(this.effect.sourceActor);
           scriptData:
             - label: Pass Resolve Tests
               trigger: dialog
-              script: "[Script.SynapseCreUWY00m]"
+              script: "[Script.SynapseCrUWYdNDH]"
               options:
                 hideScript: "[Script.NotResolve000000]"
                 activateScript: "[Script.SynapseCreUWY00a]"
             - label: Ignore Shock
               trigger: dialog
-              script: "[Script.SynapseCreUWY01m]"
+              script: "[Script.SynapseCrUWYLMVm]"
               options:
                 hideScript: "[Script.NotDetermination]"
                 activateScript: "[Script.IsDetermination0]"
             - label: Cannot Suffer Shock
               trigger: takeDamage
-              script: "[Script.SynapseCreUWY02m]"
+              script: "[Script.SynapseCrUWYlmh0]"
               options: {}
         disabled: false
         transfer: true
@@ -587,6 +585,38 @@ items:
           wng-apocryphal-adversaries:
             automation: SynapseCreature
         _key: "!actors.items.effects!QA5olHN9eoXDm0uW.voRxU5ZeCrMHo4st.LwttFZoO43KmhWjp"
+      - _id: 1m6EBxIRzmCT3kyR
+        name: Synapse Creature
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Pass Resolve Tests
+              trigger: dialog
+              script: "[Script.SynapseCrUWYdNDH]"
+              options:
+                hideScript: "[Script.NotResolve000000]"
+                activateScript: "[Script.SynapseCreUWY00a]"
+            - label: Ignore Shock
+              trigger: dialog
+              script: "[Script.SynapseCrUWYLMVm]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+            - label: Cannot Suffer Shock
+              trigger: takeDamage
+              script: "[Script.SynapseCrUWYlmh0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SynapseCreature
+        _key: "!actors.items.effects!QA5olHN9eoXDm0uW.voRxU5ZeCrMHo4st.1m6EBxIRzmCT3kyR"
     folder: null
     sort: 0
     ownership:
@@ -700,6 +730,10 @@ items:
             - label: Toxin Sacs
               trigger: prepareOwnedItemBaseData
               script: "[Script.ToxinSacs000001m]"
+              options: {}
+            - label: Poisoned [3]
+              trigger: applyDamage
+              script: "[Script.ToxinSacs000002m]"
               options: {}
         disabled: true
         transfer: true

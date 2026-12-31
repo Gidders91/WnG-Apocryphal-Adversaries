@@ -456,7 +456,24 @@ items:
         - name: assault
         - name: flamer
       upgrades: []
-    effects: []
+    effects:
+      - _id: EzZ9XuA2Lqh4zDH7
+        name: On Fire
+        img: systems/wrath-and-glory/assets/icons/conditions/onfire.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData: []
+        disabled: false
+        transfer: true
+        statuses:
+          - onfire
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+        _key: "!actors.items.effects!VUjM3bzCRGIilRnd.b3ulzhVQJVwNAvCZ.EzZ9XuA2Lqh4zDH7"
     folder: null
     sort: 0
     ownership:
@@ -629,7 +646,7 @@ items:
           scriptData:
             - label: Lord of Chaos
               trigger: dialog
-              script: "[Script.LordsOfChaos000m]"
+              script: "[Script.LordofChaos0WD8S]"
               options:
                 hideScript: "[Script.LordsOfChaos000h]"
                 activateScript: "[Script.LordsOfChaos000a]"
@@ -769,8 +786,12 @@ items:
               script: "[Script.DarkPactsHFUe32m]"
               options: {}
             - label: Condition Immunity
-              trigger: updateDocument
+              trigger: preUpdateDocument
               script: "[Script.DarkPactsHFUe33m]"
+              options: {}
+            - label: Condition Immunity
+              trigger: immediate
+              script: "[Script.DarkPactsHFUe34m]"
               options: {}
         disabled: false
         transfer: true
@@ -977,6 +998,10 @@ items:
               options:
                 hideScript: "[Script.NotResolve000000]"
                 activateScript: "[Script.IsResolve0000000]"
+            - label: Condition Immunity
+              trigger: preUpdateDocument
+              script: "[Script.SpaceMarinYje01m]"
+              options: {}
         disabled: false
         transfer: true
         statuses: []

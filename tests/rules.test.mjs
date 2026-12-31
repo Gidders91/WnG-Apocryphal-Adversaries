@@ -259,9 +259,10 @@ test("Red Skull Kommandos are faster only while they have a Stealth Score", () =
   for (const [stealth, speed] of [[0, 6], [4, 8]]) {
     const actor = createActor("Kommando");
     actor.system.combat.stealth = stealth;
-    const effect = { name: "Red Skull Kommandos" };
+    const speedy = script(item("Red Skull Kommandos", "Boss Snikrot"));
+    const effect = { name: "Red Skull Kommandos", system: { scriptData: [speedy] } };
     actor.allApplicableEffects = () => [effect];
-    run(script(item("Red Skull Kommandos", "Boss Snikrot")).script, { actor, effect });
+    run(speedy.script, { actor, effect, script: speedy });
     assert.equal(actor.system.combat.speed, speed);
   }
 });

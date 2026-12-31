@@ -46,7 +46,25 @@ system:
     - name: rad
       rating: 2
   upgrades: []
-effects: []
+effects:
+  - _id: 2kilfyu6p433Dl7K
+    name: Poisoned [7]
+    img: systems/wrath-and-glory/assets/icons/conditions/poisoned.svg
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: "if (args.documentName == \"Actor\") return args.addCondition(\"poisoned\", {\"wrath-and-glory\": {value: 7}}).then(() => true);"
+      scriptData: []
+    disabled: false
+    transfer: true
+    statuses:
+      - poisoned
+    flags:
+      wng-apocryphal-adversaries:
+        automation: Inflict
+    _key: "!items.effects!59nEb1QlgPB5tunC.2kilfyu6p433Dl7K"
 ownership:
   default: 0
 flags: {}

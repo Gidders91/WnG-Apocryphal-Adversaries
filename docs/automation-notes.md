@@ -5,11 +5,11 @@ the README explains the format. Last updated for W&G 8.3.0 and Foundry 14.
 
 ## State
 
-- All ten factions are scripted: 1,294 rules, 1,972 scripts, 3,692 effects, 130 Fear or Terror tests.
+- All ten factions are scripted: 1,294 rules, 1,992 scripts, 4,059 effects, 130 Fear or Terror tests.
 - About 430 distinct rules stay as text. Most are movement, extra attacks or turns, summoning, Ruin refunds,
   lists of known powers, or options for the GM.
 - The seven rounds in `live-testing.md` were played in Foundry on 30 December 2026. `sweep-report.md` is the check of the whole
-  module that followed, with what became of each finding.
+  module that followed, with what became of each finding. `clash-report.md` is the review beside the premium modules.
 
 ## Open questions
 
@@ -48,6 +48,22 @@ the README explains the format. Last updated for W&G 8.3.0 and Foundry 14.
   *Church of Steel* need `wng-core` and `wng-cos`.
 - **Auras count once.** The same aura from two sources has its effect once, unless print says otherwise. `tools/automate.mjs` adds the
   check. Of several leaders, the best one lends their Resolve.
+- **Auras that include their owner** are two effects with one name: the live aura for the others, and one for the owner, like the Shimmershield of
+  `wng-xenos`. "Once" compares the rule and its script, not the name alone, so a premium aura with the same name does not silence ours.
+- **Inflict** lands when a hit deals Wounds, Shock or Mortal Wounds, as the maintainer ruled, because the system's Damage effects do. Core p.209 asks
+  for a Wound. The effects come from the traits (`inflictEffects` in the tool): one for each Condition, and On Fire for a Flamer. Weapons under
+  Plague Weapons and the Vomitryx do not burn. Five deal no damage, so theirs are Target effects, applied from the card: Thunderous Headbutt (Nork
+  Deddog), Webber (Arbites Gunner), Gloom Canister (Eshin Deathmaster and Gloom-Runners), Plague Skull of Glothila.
+- **Inflict on other weapons** by a rule (Toxin Sacs, the Icon Bearer's Chaos Icon, Icon of Flame, Hive Fleet: Gorgon) is a script on the wielder.
+- **Premium weapons** keep what their authors built. Where they have the Inflict trait and no Damage effect, as in `wng-core`, `wng-xenos` and
+  `wng-cos`, the Condition is applied by hand. A Flamer without an effect of its own still sets On Fire through the trait.
+- **Untouchable** (the Anathema Psykana, Culexus): the book does not say whether +3 and +4 add up. The highest counts, as the maintainer ruled. It
+  also counts when only the target of the power is in range, so everyone in range shows the effect.
+- **Space Marine Implants** make the owner immune to Bleeding, as in `wng-core`.
+- **Battlecries against Resolve** (DAKKA!, Get Stuck In!, Give it Sum Dakka!) are one Ballistic Skill test with the target's Resolve as its DN. A vehicle has no
+  Resolve: the DN is 0, and the GM decides. The Shoota Boy prints "a Pinning Attack", which uses the same test, as the maintainer ruled.
+- **Shrouding Spores** (Venomthrope) count as full cover, so they do not add to cover. The printed Defence 3 does not include them.
+- **T'AU EMPIRE** in a rule also finds `T’AU`, as `wng-xenos` writes it, and both apostrophes.
 - **Icons.** A 4 or 5 is one Icon, a 6 is an Exalted Icon and counts as 2. For Automated Armour Defences a 6 is not an Icon as well.
 - **Mortal Wounds to a Mob** outside an attack remove one member each.
 - **The Warp Storm** (Daemonic Legions p.7 to 8) is 18 abilities in the compendium. Give a Daemon the ones the scene allows. Using one costs its Ruin (from the
@@ -300,7 +316,7 @@ Willpower, Passive Awareness is half the Awareness pool, rounded up.
   not a function" error: damage failed for enemies near a Death Guard Threat.
 - A dialog runs its scripts before it adds the weapon's damage, ED and AP, the range and called shots. A script that
   compares the ED or AP starts with `$TotalED` or `$TotalAP`.
-- `applyHealing` fails on vehicles. The scripts change their Wounds directly.
+- `applyHealing` fails on vehicles. `$Heal` changes their Wounds directly.
 - `onCreate` runs when an item is added to an actor, not when the actor is imported.
 - A keyword only gets effects from a rule with `types: [keyword]`.
 - `testIndependent` puts an effect's button on the sheet. The tool sets it for gear and talents;
@@ -316,10 +332,10 @@ Willpower, Passive Awareness is half the Awareness pool, rounded up.
 
 Faults in W&G 8.3.0 itself:
 
-- A condition applied through an item effect loses its number (Poisoned 5 becomes 1). The scripts add the
-  condition directly.
+- A condition applied through an item effect loses its number (Poisoned 5 becomes 1). The effect's filter, which runs just before, adds the
+  condition with its number instead. Entry 14 in `system-faults.txt`.
 - The core Flamer trait asks for `onFire`, but the condition is `onfire`, so it never applies. This module's
-  Flamer does.
+  Flamer does. Entry 15.
 - Rolling Determination with global Ruin gives an error, and the Ruin is not deducted.
 - Mortal Wounds dealt to a Mob outside an attack are ignored. The scripts remove members directly.
 

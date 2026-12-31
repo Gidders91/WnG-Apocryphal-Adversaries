@@ -3,7 +3,7 @@ FAULTS OUTSIDE THIS MODULE
 
 Faults in the Wrath & Glory system, the premium modules (wng-core and the like) or the Warhammer Library,
 found while testing this module. They are to be picked up separately. This module does not work around the
-faults in this file.
+faults in this file, except 14 and 15.
 
 Older ones, which this module's scripts already allow for, are at the end of automation-notes.md.
 
@@ -229,3 +229,137 @@ Likely fix
         if (game.counter.ruin >= ability.system.cost)
         {
             game.wng.RuinGloryCounter.changeCounter(-ability.system.cost, "ruin");
+
+
+8. SUSTAINED POWERS: THE TEST HAS NO DN WHEN ONLY WOUNDS ARE TAKEN
+------------------------------------------------------------------
+
+Found:    31 December 2026, stress test (Old Zogwort, sustaining Roar of Mork)
+Where:    systems/wrath-and-glory/wrath-and-glory.js, line 5225, _onUpdate
+Status:   a test with a DN of NaN was seen in Foundry. The cause was read in the code. The fix has not been tried.
+
+What happens
+    A psyker who sustains a power takes Wounds but no Shock. The Willpower test to keep the power has "NaN" as its DN.
+
+Cause
+    let DN = (options.deltaWounds || 0) + (options.deltaShock);
+    deltaShock is undefined when Shock does not change.
+
+Fix
+    let DN = (options.deltaWounds || 0) + (options.deltaShock || 0);
+
+
+9. RULES THAT READ RANK FAIL ON THREATS
+---------------------------------------
+
+Found:    31 December 2026, premium items laid on Threats
+Where:    talents and abilities of the premium modules that read system.advances.rank
+Status:   seen in Foundry, on premium Threats as well. No fix tried.
+
+What happens
+    A Threat has a Tier but no Rank. The number becomes NaN, in the dice pool, the DN or the damage.
+
+Reach
+    wng-core: Consecrated Light, Divine Guidance, Hardy, Mob Rule, Righteous Wrath, The Passion, Storm of Death. Others in
+    wng-aeldari, wng-daemons, wng-darktide, wng-forsaken, wng-records2, wng-starter-set and wng-voa.
+
+Likely fix
+    Give ThreatModel a rank as well, next to the tier in "get advances()", or write (rank || 1) in the scripts.
+
+
+10. TOKENS WITHOUT AN ACTOR GIVE AN ERROR WHENEVER ANOTHER TOKEN IS PLACED
+--------------------------------------------------------------------------
+
+Found:    31 December 2026 (two leftover tokens whose actors had been deleted)
+Where:    modules/warhammer-lib/warhammer-lib.js, line 1491, ZoneHelpers.checkTokenZoneEffects
+Status:   seen in Foundry. The fix has not been tried.
+
+What happens
+    The console says "Cannot read properties of null (reading 'effects')".
+
+Likely fix
+    Begin the function with: if (!token.actor) return;
+
+
+11. VEHICLES CRASH TESTS THAT ONLY CREATURES CAN MAKE
+-----------------------------------------------------
+
+Found:    31 December 2026, effects and blasts on a vehicle
+Where:    systems/wrath-and-glory/wrath-and-glory.js: setupGenericTest (Resolve), computeInitialFields (an Attribute), the Dodge
+          question of an area of effect (Initiative), applyHealing
+Status:   seen in Foundry. No fix tried.
+
+What happens
+    A vehicle that must resist an effect with Resolve or Toughness, dodges a blast or is healed crashes, because it has no
+    Attributes, Resolve or Shock of its own.
+
+Likely fix
+    Ask the pilot, or skip the test, as computeDerived() of the vehicle already does for Defence.
+
+
+12. "UNDEFINED TEST" ON ABILITY CARDS
+-------------------------------------
+
+Found:    31 December 2026 (Traitor Enforcer, Annihilation)
+Where:    systems/wrath-and-glory/wrath-and-glory.js, lines 1526 to 1536, get testDisplay
+Status:   seen in Foundry. The fix has not been tried.
+
+What happens
+    A Resolve test without a further kind (Fear, Terror) shows as "DN 3 undefined Test".
+
+Likely fix
+    Fall back on the general name when resolveTests[specification] does not exist. The same for conviction.
+
+
+13. PREMIUM WEAPONS WITH A CONDITION THAT DOES NOT EXIST
+--------------------------------------------------------
+
+Found:    31 December 2026, all premium weapons with Inflict compared with the system's Conditions
+Where:    traits of 17 weapons in wng-core, wng-cos, wng-xenos and wng-apocrypha
+Status:   seen in the data
+
+What happens
+    Inflict names "Poison", "Blind", "Hinderd 2" or "Poisoned X". The Conditions are called Poisoned, Blinded and Hindered, so no
+    script can find them. "Marked" is not one of the system's Conditions.
+
+Fix
+    Correct the names in the modules, and add a Damage effect, as wng-daemons does.
+
+
+14. A CONDITION FROM AN EFFECT LOSES ITS NUMBER
+-----------------------------------------------
+
+Found:    31 December 2026, while building the Damage effects of Inflict
+Where:    modules/warhammer-lib/warhammer-lib.js, line 2608, _handleConditionCreation
+Status:   read in the code. The fix has not been tried. This module's Inflict effects add the number themselves.
+
+What happens
+    A weapon has a Damage effect "Poisoned [3]". The target becomes Poisoned, but with the value 1.
+
+Cause
+    The function calls addCondition(this.key, this.conditionValue, ...). Nothing in the library or the system defines
+    conditionValue, so it is undefined.
+
+Reach
+    Every premium effect that applies a Condition with a number, such as those of wng-daemons.
+
+Likely fix
+    Give WrathAndGloryEffect a getter that returns the number, from the flag "value" or from the brackets in the name
+    (the library's "specifier"), in the form that addCondition() of the system expects.
+
+
+15. THE FLAMER TRAIT NEVER SETS ANYONE ON FIRE
+----------------------------------------------
+
+Found:    before this file existed, see automation-notes.md
+Where:    systems/wrath-and-glory/wrath-and-glory.js, line 3035, traitEffects.flamer
+Status:   read in the code. This module replaces the script.
+
+What happens
+    A hit with a Flamer does not give the Condition.
+
+Cause
+    The script asks for "onFire". The Condition's id is "onfire".
+
+Fix
+    Write "onfire".

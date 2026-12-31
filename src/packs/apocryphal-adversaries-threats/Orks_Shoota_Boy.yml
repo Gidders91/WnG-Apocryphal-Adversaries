@@ -727,6 +727,28 @@ items:
         specification: ballisticSkill
     effects:
       - _id: lw7IuV05nFKMSOON
+        name: "Battlecry: Give it Sum Dakka!"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Item
+          scriptData:
+            - label: DN Equal to the Target's Resolve
+              trigger: dialog
+              script: "[Script.AgainstResolve00]"
+              options:
+                hideScript: "[Script.NoResolve0000000]"
+                activateScript: "[Script.PinningDakka000a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PinningDakka
+        _key: "!actors.items.effects!JQoReoeqzsMTz3N8.7wTV6A3aWMIVkrkl.lw7IuV05nFKMSOON"
+      - _id: y797s2jOx4YPu95s
         name: Pinned
         img: systems/wrath-and-glory/assets/icons/conditions/pinned.svg
         type: base
@@ -734,12 +756,6 @@ items:
           transferData:
             type: target
             documentType: Actor
-            avoidTest:
-              value: custom
-              opposed: true
-              prevention: true
-              reversed: false
-              type: resolve
           scriptData:
             - label: Add Condition
               trigger: immediate
@@ -753,7 +769,7 @@ items:
         flags:
           wng-apocryphal-adversaries:
             automation: PinningDakka
-        _key: "!actors.items.effects!JQoReoeqzsMTz3N8.7wTV6A3aWMIVkrkl.lw7IuV05nFKMSOON"
+        _key: "!actors.items.effects!JQoReoeqzsMTz3N8.7wTV6A3aWMIVkrkl.y797s2jOx4YPu95s"
     folder: null
     sort: 0
     ownership:

@@ -437,7 +437,25 @@ items:
         - name: brutal
         - name: reaping
       upgrades: []
-    effects: []
+    effects:
+      - _id: Hd2963CccGL1DF17
+        name: Poisoned [5]
+        img: systems/wrath-and-glory/assets/icons/conditions/poisoned.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+            filter: "if (args.documentName == \"Actor\") return args.addCondition(\"poisoned\", {\"wrath-and-glory\": {value: 5}}).then(() => true);"
+          scriptData: []
+        disabled: false
+        transfer: true
+        statuses:
+          - poisoned
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+        _key: "!actors.items.effects!yDokJdk27IErgnjh.hu4H3TakfIpWzyyW.Hd2963CccGL1DF17"
     folder: null
     sort: 0
     ownership:
@@ -486,7 +504,25 @@ items:
         - name: inflict
           rating: Poisoned 4
       upgrades: []
-    effects: []
+    effects:
+      - _id: IUcLlxAgl7Pcmoo9
+        name: Poisoned [4]
+        img: systems/wrath-and-glory/assets/icons/conditions/poisoned.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+            filter: "if (args.documentName == \"Actor\") return args.addCondition(\"poisoned\", {\"wrath-and-glory\": {value: 4}}).then(() => true);"
+          scriptData: []
+        disabled: false
+        transfer: true
+        statuses:
+          - poisoned
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+        _key: "!actors.items.effects!yDokJdk27IErgnjh.MFnzweRMOuUBg4PL.IUcLlxAgl7Pcmoo9"
     folder: null
     sort: 0
     ownership:
@@ -653,8 +689,12 @@ items:
               script: "[Script.DarkPacts000032m]"
               options: {}
             - label: Condition Immunity
-              trigger: updateDocument
+              trigger: preUpdateDocument
               script: "[Script.DarkPacts000033m]"
+              options: {}
+            - label: Condition Immunity
+              trigger: immediate
+              script: "[Script.DarkPacts000034m]"
               options: {}
         disabled: false
         transfer: true
@@ -736,7 +776,7 @@ items:
               options: {}
             - label: Nurgle's Gift
               trigger: dialog
-              script: "[Script.NurglesGift0001m]"
+              script: "[Script.ContagionBsgtbWE]"
               options:
                 hideScript: "[Script.NotDetermination]"
                 activateScript: "[Script.NurglesGift0001a]"
@@ -857,7 +897,7 @@ items:
           scriptData:
             - label: Lord of the Death Guard
               trigger: dialog
-              script: "[Script.LordsOfChaos000m]"
+              script: "[Script.LordoftheyvS8oLU]"
               options:
                 hideScript: "[Script.LordsOfChaos000h]"
                 activateScript: "[Script.LordsOfChaos000a]"
@@ -899,7 +939,7 @@ items:
           scriptData:
             - label: Master of the Dead Who Walk
               trigger: dialog
-              script: "[Script.MasterOfThzHJ00m]"
+              script: "[Script.MasteroftJ06AoKD]"
               options:
                 hideScript: "[Script.MasterOfThzHJ00h]"
                 activateScript: "[Script.MasterOfThzHJ00a]"
@@ -947,7 +987,7 @@ items:
                 hideScript: "[Script.NotDetermination]"
                 activateScript: "[Script.MarkOfNurgle001a]"
             - label: Condition Immunity
-              trigger: updateDocument
+              trigger: preUpdateDocument
               script: "[Script.MarkOfNurgle002m]"
               options: {}
         disabled: false
@@ -1100,6 +1140,10 @@ items:
               options:
                 hideScript: "[Script.NotResolve000000]"
                 activateScript: "[Script.IsResolve0000000]"
+            - label: Condition Immunity
+              trigger: preUpdateDocument
+              script: "[Script.SpaceMarinYje01m]"
+              options: {}
         disabled: false
         transfer: true
         statuses: []

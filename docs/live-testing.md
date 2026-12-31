@@ -146,3 +146,26 @@ The lowest DN and the Multi-Attack penalty (commit 53cbd0b), in `aoa-v9`, with f
 | Skarbrand, Slaughter & Carnage (Sweep) | No option. Print (Daemonic Legions p.19) gives the Tier reduction to both profiles, the sheet had it on Strike only | **Fault**, fixed. Not seen in Foundry yet |
 
 Not tested here: an ability with an attack DN of its own.
+
+After the clash review, in `aoa-v9` at Tier 1, 31 December 2026. The packs were not rebuilt yet, so the Threats were made from the new sources:
+
+| Test | Observed | Result |
+| --- | --- | --- |
+| The full check, Gerhart and the Hammerhead targeted | 0 problems in 601 Threats and 791 items. All 300 weapons with Inflict or Flamer have their effects | Pass, after the Venomthrope's Defence was corrected |
+| Plague Knife: Wounds, 1 Shock only, resisted | Poisoned 3, Poisoned 3, nothing. The Condition is ticked on the weapon's sheet | Pass |
+| Webber | Button on the card, Restrained 4 | Pass |
+| Tyranid Warrior and Termagant | Synapse Creature reaches the Termagant, ends 38m away and returns. Two Warriors: once | Pass |
+| Venomthrope | Defence 3, attack DN 5. With a second one 5. A Termagant in half cover: +2 DN in all | Pass |
+| Our Archon and the xenos Archon beside a Kabalite Warrior | Keeps "May re-roll 1s" | Pass |
+| Slaugth Infiltrator, Bleeding twice at once | Refused, no message | Pass |
+| Implants against Bleeding, Implacable against Hindered | Refused. Implacable also ends the Hindered he had | Pass |
+| Zoanthrope's power: nobody near, target beside a Prosecutor, himself beside a Culexus as well | DN 5, 8, 9 | Pass |
+| DAKKA!, Get Stuck In!, Give it Sum Dakka! | DN 4, Gerhart's Resolve. No Icons is a failure. A vehicle: DN 0, no crash | Pass |
+| Core Poxwalker and Plague Marine | Damage arrives, no Condition | Pass |
+| Burna, Plague Spewer, Warpflamer, core Flamer | On Fire once, Poisoned 4 only, On Fire, On Fire | Pass |
+| Neural Shredder, 20 damage, on a Devilfish and on Gerhart | 4 Mortal Wounds (Resilience 16), 16 (Resolve 4) | Pass |
+| Invocations and Harmonic Alignment on a Devilfish | No error, 9 Wounds became 3 | Pass |
+| Xenos Fire Warrior beside Aun’Va | Has the aura | Pass |
+| Fists of Gork | Strength 5 became 9. The Potency choices are in the list, not spent in this test | Pass |
+
+Not tested here: spending the Potency of the four Ork powers, and the new packs themselves.

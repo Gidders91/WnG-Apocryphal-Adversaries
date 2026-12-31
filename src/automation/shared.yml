@@ -144,7 +144,8 @@ scripts:
     if (!args.result.isSuccess) return;
     let patient = args.targetTokens?.[0]?.actor || Array.from(game.user.targets)[0]?.actor;
     if (!patient) return this.script.notification("No target selected.", "warning");
-    await patient.applyHealing({ wounds: Math.min(1, patient.system.combat.wounds.value) }, { messageData: this.script.getChatData() });
+    $Heal
+    await heal(patient, { wounds: 1 });
     args.result.text[this.effect.id] = { label: this.effect.name, description: `${patient.name} regains 1 Wound, +1 for each Exalted Icon shifted` };
 
   # ---- Cover
@@ -170,6 +171,17 @@ scripts:
     await suffer(this.actor, mortal);
   # An Icon is 1 and an Exalted Icon is 2, unless the text says what an Exalted Icon does
   CountIcons: let icons = roll.dice[0].results.reduce((total, die) => total + die.value, 0);
+  Heal: |
+    // Heals no more than there is. applyHealing fails on vehicles, because they have no Shock
+    let heal = async (actor, { wounds = 0, shock = 0 }) => {
+        let { combat } = actor.system;
+        wounds = Math.min(wounds, combat.wounds.value);
+        shock = Math.min(shock, combat.shock?.value || 0);
+        if (!wounds && !shock) return;
+        if (actor.type != "vehicle") return actor.applyHealing({ wounds, shock }, { messageData: this.script.getChatData() });
+        await actor.update({ "system.combat.wounds.value": combat.wounds.value - wounds });
+        this.script.message(`<strong>${actor.name}</strong> heals ${wounds} Wounds`);
+    };
   HealFromName: |
     // The Wounds healed are in this effect's name, e.g. Heal [1d3 + Tier]
     let roll = await new Roll(this.effect.specifier.replace("Tier", game.settings.get("wrath-and-glory", "tier"))).evaluate();
@@ -212,7 +224,7 @@ scripts:
   ApplyPoisonRider: |
     // When the attack's Inflict (Poisoned) takes hold, so does the other effect on this item
     let poisons = args.test?.item?.system.traits?.list.some(t => t.name == "inflict" && /poisoned/i.test(t.rating));
-    if (!poisons || args.wounds + args.mortal <= 0) return;
+    if (!poisons || args.wounds + args.shock + args.mortal <= 0) return;
     let rider = this.item.effects.find(e => e.system.transferData.type == "other");
     if (!args.actor.effects.find(e => e.name == rider.name)) await args.actor.applyEffect({ effects: [rider] });
   PoisonRider: |
@@ -257,6 +269,14 @@ scripts:
     this.script.message(`Suffered ${roll.total} Shock`);
 
   # ---- Weapons
+  InflictGiven: |
+    // The system applies the Damage effects of the weapon itself. This one has only the trait, from this rule
+    let weapon = args.test?.item;
+    let inflict = async (rating, id, value) => {
+        if (args.wounds + args.shock + args.mortal <= 0 || weapon?.type != "weapon") return;
+        if (weapon.system.traits.has("inflict")?.rating != rating || weapon.damageEffects.some(e => e.statuses.has(id))) return;
+        await args.actor.addCondition(id, value && { "wrath-and-glory": { value } });
+    };
   IgnoreHeavy: |
     if (args.item.type != "weapon") return;
     let heavy = args.item.system.traits.list.findIndex(t => t.name == "heavy");
@@ -353,30 +373,12 @@ rules:
     rules: [Monstrous Creature]
     text: immune to the Fear, Terror, Pinned,? and Staggered conditions
     effects:
-      - scripts:
-          - trigger: updateDocument
-            label: Condition Immunity
-            script: |
-              for (let key of ["fear", "terror", "pinned", "staggered"]) {
-                  let condition = this.actor.hasCondition(key);
-                  if (!condition) continue;
-                  await condition.delete();
-                  this.script.notification(`Removed ${condition.name}`);
-              }
+      - immune: [fear, terror, pinned, staggered]
   Monstrous:
     rules: [Monstrous Creature]
     text: immune to the Fear, Pinned,? and Staggered conditions
     effects:
-      - scripts:
-          - trigger: updateDocument
-            label: Condition Immunity
-            script: |
-              for (let key of ["fear", "pinned", "staggered"]) {
-                  let condition = this.actor.hasCondition(key);
-                  if (!condition) continue;
-                  await condition.delete();
-                  this.script.notification(`Removed ${condition.name}`);
-              }
+      - immune: [fear, pinned, staggered]
   SecondStrike:
     rules: [Second Strike]
     text: (reduces the DN of a melee Multi-Attack by 2|reduces? the Multi-Attack Penalty by 2)

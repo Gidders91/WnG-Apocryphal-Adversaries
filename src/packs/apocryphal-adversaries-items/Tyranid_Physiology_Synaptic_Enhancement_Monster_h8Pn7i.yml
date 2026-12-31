@@ -28,6 +28,22 @@ effects:
           trigger: prepareDerivedData
           script: "[Script.SynapticEnDy601m]"
           options: {}
+        - label: Pass Resolve Tests
+          trigger: dialog
+          script: "[Script.SynapseCrUWYdNDH]"
+          options:
+            hideScript: "[Script.NotResolve000000]"
+            activateScript: "[Script.SynapticEnDy610a]"
+        - label: Ignore Shock
+          trigger: dialog
+          script: "[Script.SynapseCrUWYLMVm]"
+          options:
+            hideScript: "[Script.NotDetermination]"
+            activateScript: "[Script.IsDetermination0]"
+        - label: Cannot Suffer Shock
+          trigger: takeDamage
+          script: "[Script.SynapseCrUWYlmh0]"
+          options: {}
     disabled: false
     transfer: true
     statuses: []
@@ -45,25 +61,23 @@ effects:
         documentType: Actor
         area:
           radius: "25"
-          aura:
-            transferred: true
         filter: return !this.actor.hasKeyword("TYRANID") || !this.actor.sameSideAs(this.effect.sourceActor);
       scriptData:
         - label: Pass Resolve Tests
           trigger: dialog
-          script: "[Script.SynapticEnDy610m]"
+          script: "[Script.SynapseCrUWYdNDH]"
           options:
             hideScript: "[Script.NotResolve000000]"
             activateScript: "[Script.SynapticEnDy610a]"
         - label: Ignore Shock
           trigger: dialog
-          script: "[Script.SynapticEnDy611m]"
+          script: "[Script.SynapseCrUWYLMVm]"
           options:
             hideScript: "[Script.NotDetermination]"
             activateScript: "[Script.IsDetermination0]"
         - label: Cannot Suffer Shock
           trigger: takeDamage
-          script: "[Script.SynapticEnDy612m]"
+          script: "[Script.SynapseCrUWYlmh0]"
           options: {}
     disabled: false
     transfer: true
@@ -86,11 +100,11 @@ effects:
       scriptData:
         - label: No Glory or Ruin
           trigger: preRollPowerTest
-          script: "[Script.SynapticEnDy620m]"
+          script: "[Script.ShadowintNDpr8MH]"
           options: {}
         - label: Wrath 6s Count as 1s
           trigger: rollPowerTest
-          script: "[Script.SynapticEnDy621m]"
+          script: "[Script.ShadowintNDpFxbT]"
           options: {}
     disabled: false
     transfer: true

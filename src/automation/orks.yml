@@ -11,6 +11,10 @@ scripts:
     let attacker = args.actor?.getActiveTokens()[0];
     if (!mek || !attacker) return false;
     return canvas.grid.measurePath([{ x: mek.document.x, y: mek.document.y }, { x: attacker.document.x, y: attacker.document.y }], { gridSpaces: true }).distance > 6;
+  AgainstResolve: |
+    $FullResolve
+    args.fields.difficulty = resolve(args.target);
+  NoResolve: return !args.target?.system.combat.resolve; // a vehicle has none
 
 rules:
   SquigHound:
@@ -45,9 +49,10 @@ rules:
     text: Vulnerable
     set: { test: { self: true, dn: null, type: skill, specification: ballisticSkill } }
     effects:
-      - condition: vulnerable 1
-        transfer: target
-        avoid: { value: custom, opposed: true, prevention: true, reversed: false, type: resolve }
+      - &againstResolve
+        transfer: item
+        scripts: [{ trigger: dialog, label: DN Equal to the Target's Resolve, script: $AgainstResolve, hide: $NoResolve, activate: return true; }]
+      - { condition: vulnerable 1, transfer: target }
   Beastboss:
     rules: [Beastboss]
     effects:
@@ -173,23 +178,13 @@ rules:
   Kan:
     rules: [Kan]
     effects:
-      - scripts:
-          - trigger: updateDocument
-            label: Condition Immunity
-            script: |
-              for (let key of ["bleeding", "exhausted", "poisoned"]) {
-                  let condition = this.actor.hasCondition(key);
-                  if (!condition) continue;
-                  await condition.delete();
-                  this.script.notification(`Removed ${condition.name}`);
-              }
+      - immune: [bleeding, exhausted, poisoned]
   PinningDakka:
     rules: ["DAKKA!", "Give it Sum Dakka!"]
     set: { test: { self: true, dn: null, type: skill, specification: ballisticSkill } }
     effects:
-      - condition: pinned
-        transfer: target
-        avoid: { value: custom, opposed: true, prevention: true, reversed: false, type: resolve }
+      - *againstResolve
+      - { condition: pinned, transfer: target }
   ProphetOfGorkAndMork:
     rules: [Prophet of Gork and Mork]
     effects: [{ name: "Prophet of Gork and Mork [7]", scripts: [{ trigger: takeDamage, label: Maximum Wounds a Round, script: $MaxWoundsPerRound }] }]
@@ -511,14 +506,16 @@ rules:
     rules: [Fists of Gork]
     effects:
       - transfer: target
-        changes: [[system.attributes.strength.bonus, add, 4], [system.skills.weaponSkill.bonus, add, 2]]
+        # Potency raises both the Strength and the ED
+        changes: [[system.attributes.strength.bonus, add, "@test.result.str"], [system.skills.weaponSkill.bonus, add, 2]]
+        scripts: [{ trigger: dialog, label: Fists of Gork, script: args.fields.ed.value += this.effect.sourceTest?.result.melee || 0;, hide: return !args.weapon?.isMelee || !this.effect.sourceTest?.result.melee;, activate: return true; }]
   RoarOfMorkResolve:
     rules: [Roar of Mork]
     text: all enemies within range add \+2 DN to all Resolve tests
     effects:
       - transfer: { area: 18, filter: return this.actor.sameSideAs(this.effect.sourceActor); }
         scripts:
-          - { trigger: dialog, label: Roar of Mork, script: args.fields.difficulty += 2;, hide: $NotResolve, activate: $IsResolve }
+          - { trigger: dialog, label: Roar of Mork, script: args.fields.difficulty += this.effect.sourceTest?.result.dif || 2;, hide: $NotResolve, activate: $IsResolve }
   RoarOfMorkSpeed:
     rules: [Roar of Mork]
     text: add \+1 to the DN of all Resolve tests
@@ -539,7 +536,7 @@ rules:
     effects:
       - transfer: target
         scripts:
-          - { trigger: dialog, label: Warpath, script: args.fields.pool += 2;, hide: $NotMelee, activate: $IsMelee }
+          - { trigger: dialog, label: Warpath, script: args.fields.pool += this.effect.sourceTest?.result.bon || 2;, hide: $NotMelee, activate: $IsMelee }
           - { trigger: updateCombat, label: Ends on the Caster's Next Turn, script: $UntilSourceTurn }
   Eadbanger:
     rules: ["'Eadbanger"]
