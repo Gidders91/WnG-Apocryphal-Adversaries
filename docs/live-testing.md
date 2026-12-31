@@ -221,3 +221,13 @@ Common rules, Orders, Ritual Effects and Infernal Pacts as items of their own. T
 | Shock and Awe! | A DN 3 Terror test on the card | Pass |
 | "Swear a Dark Pact" on the Aspiring Champion's sheet | Four boons. 1 personal Ruin and the price on a 1. A targeted Legionary shares it, an Agent does not | Pass |
 | Bladed Maelstrom and Fires of the Abyss, dragged onto the Infernal Master | Pinned 3 and On Fire, with the Mortal Wounds | Pass |
+
+The full live check on the rebuilt packs of `e4acff6`, in `aoa-v9` at Tier 5: 0 problems in 601 Threats and 883 items, against Gerhart and the Hammerhead.
+
+Ability names without their action type, as the maintainer ruled. 962 abilities lost the prefix. 150 of them had no type, or another one than print, and have it
+now. Checked in Foundry with sheets made from the sources, before the rebuild:
+
+| Test | Observed | Result |
+| --- | --- | --- |
+| Legionary Aspiring Champion | Ruin: Command the Damned, Dark Pacts. Wrath: Let the Galaxy Burn | Pass |
+| "Sly" Marbo | Battlecry: From the Shadows. Reaction: One Man Army. Ruin: Into the Shadows | Pass |

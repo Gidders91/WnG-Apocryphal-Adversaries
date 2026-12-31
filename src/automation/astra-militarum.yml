@@ -225,7 +225,7 @@ rules:
     until: true
     scripts: [{ note: "First attack: may re-roll dice up to the game's Tier", when: attack }]
   VeteranRuin:
-    rules: ["Wrath: Veteran"]
+    rules: [Veteran]
     scripts:
       - trigger: rollWeaponTest
         label: Gain Ruin on a Wrath Critical
@@ -233,7 +233,7 @@ rules:
           if (!args.result.isWrathCritical) return;
           $GainRuin
   Brutality:
-    rules: ["Wrath: Brutality"]
+    rules: [Brutality]
     scripts: [{ crit: staggered, when: melee, label: Staggered }]
   DeadeyeShot:
     rules: [Deadeye Shot]

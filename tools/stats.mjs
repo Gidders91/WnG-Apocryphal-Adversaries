@@ -83,7 +83,7 @@ export function calculateVehicle({ system, items }, crew) {
 }
 
 export const printedDetermination = (threat) =>
-  Number(threat.items.find((i) => /^determination/i.test(i.name))?.system.description.match(/roll (\d+)d6/i)?.[1]) || null;
+  Number(threat.items.find((i) => i.system.abilityType === "determination")?.system.description.match(/roll (\d+)d6/i)?.[1]) || null;
 
 if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const row = (...cells) => console.log(cells.map((cell, i) => String(cell).padEnd([44, 20, 9, 8, 8][i])).join("").trimEnd());

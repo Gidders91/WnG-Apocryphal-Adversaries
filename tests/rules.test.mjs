@@ -96,7 +96,7 @@ test("a Dark Pact goes to the Threat that swears it, and to targeted Legionaries
     assert.deepEqual(buttons.map((b) => b.label), ["Blood for the Blood God", "Graceful Killer", "Implacable", "Protected by Fate"]);
     return buttons[2].action;
   };
-  for (const [ability, shared] of [["Champion", false], ["Ruin: Command the Damned", true], ["Ruin: Exalted Pact", true]]) {
+  for (const [ability, shared] of [["Champion", false], ["Command the Damned", true], ["Exalted Pact", true]]) {
     clearLog();
     actor.items = { find: (wanted) => [{ name: ability }].find(wanted) };
     await runAsync(swear.script, { actor, effect });

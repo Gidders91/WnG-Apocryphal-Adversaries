@@ -249,7 +249,7 @@ test("the DN of an attack never drops below 1, as ruled", async () => {
 
 test("every Determination that may be re-rolled says so on the test card", () => {
   for (const { name, items: owned } of threats) {
-    const determination = owned.find((i) => /^determination/i.test(i.name) && /re-?\s?roll/i.test(i.system.description));
+    const determination = owned.find((i) => i.system.abilityType === "determination" && /re-?\s?roll/i.test(i.system.description));
     if (!determination) continue;
     const scripts = owned.flatMap((i) => i.effects ?? []).flatMap((e) => e.system.scriptData).filter((s) => s.trigger === "rollTest");
     assert.ok(scripts.some((s) => /args\.determination/.test(code(s.script)) && /re-roll/i.test(code(s.script))), name);
@@ -295,7 +295,7 @@ test("Speed Freeks have the Conviction and Resolve that the book prints, and add
 });
 
 test("Imotekh rolls 5d6 for Resurrection Protocols, as ruled", () => {
-  assert.equal(item("Annihilation: Resurrection Protocols", "Imotekh the Stormlord").effects[0].name, "Reanimation [5d6]");
+  assert.equal(item("Resurrection Protocols", "Imotekh the Stormlord").effects[0].name, "Reanimation [5d6]");
 });
 
 // ---------------------------------------------------------------- Daemon Ruin options (Daemonic Legions p.7-8)

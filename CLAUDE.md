@@ -98,6 +98,8 @@ After changing a rule or a source, in this order:
 - **Common rules.** A rule that a faction shares, such as Daemonic Aura, 'Ere We Go! or an Order, is an item of its own first: `<faction> / Abilities` in
   the items compendium, with the PDF's introduction, the rule and its effect, as in tg-aoa-orks. Each Threat that has the rule carries a copy. A test
   compares every copy with its item, so change both. Where a stat block prints the rule in its own words, the sheet keeps them, and the test counts it.
+- **Ability names.** Only the printed name: "Command the Damned", not "Ruin: Command the Damned". Battlecry, Action, Ruin, Wrath, Complication, Reaction,
+  Determination and Annihilation go into the ability's type (`abilityType`), which the sheet shows as a heading. A rule can ask for it: `ability: wrath`.
 - **Powers to choose from.** Each power is an item of its own, and the Threat's ability links to it: Powers of the C'Tan, Infernal Pacts, psychic
   disciplines. A Threat that may use the whole list carries all of it instead: Orders, Ritual Effects.
 - **Abilities that deal damage.** Use the ability's own damage (Enable Damage), with its Conditions as an effect of type "Damage". Such damage takes

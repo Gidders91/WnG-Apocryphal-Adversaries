@@ -9,9 +9,10 @@
 // A file's "folders" is a pattern for the compendium folders its rules cover.
 // Without it, as in shared.yml, they cover every faction.
 //
-// A rule matches items by name ("Battlecry: ", "Ruin: " and similar prefixes are
+// A rule matches items by name ("Mob: ", "Relic: " and similar prefixes are
 // ignored). It can be narrowed with:
 //   match       pattern for the full item name, instead of "rules"
+//   ability     action type of an ability: battlecry, ruin, wrath, reaction, determination, annihilation ...
 //   text        pattern the printed rule text must contain
 //   skip        pattern the printed rule text must not contain
 //   types       item types. Keywords only match a rule that names them here
@@ -51,7 +52,7 @@ const root = fileURLToPath(new URL("..", import.meta.url));
 const MODULE = "wng-apocryphal-adversaries";
 const SYSTEM = "wrath-and-glory";
 const ICONS = `systems/${SYSTEM}/assets/icons/conditions`;
-const PREFIX = /^(battlecry|ruin|reaction|determination|wrath|annihilation|complication|mob ability|mob|action|adversary trait|exalted greater daemon|relic)\s*:\s*/;
+const PREFIX = /^(mob ability|mob|adversary trait|exalted greater daemon|relic)\s*:\s*/;
 const CONDITIONS = ["bleeding", "blinded", "exhausted", "fear", "frenzied", "hindered", "onfire", "pinned", "poisoned", "prone", "restrained", "staggered", "terror", "vulnerable"];
 const AsyncFunction = (async () => {}).constructor;
 
@@ -360,6 +361,7 @@ function matches(rule, item, owner, folder, name, text) {
   if (rule.folders && !rule.folders.test(folder)) return false;
   if (rule.names.length && !rule.names.includes(name)) return false;
   if (rule.match && !new RegExp(rule.match, "i").test(plain(item.name))) return false;
+  if (rule.ability && item.system?.abilityType !== rule.ability) return false;
   if (rule.types ? !rule.types.includes(item.type) : item.type === "keyword") return false;
   if (rule.items && actor) return false;
   if (rule.only && !list(rule.only).includes(actor)) return false;
@@ -372,7 +374,7 @@ function matches(rule, item, owner, folder, name, text) {
 
 // Using one of these costs the Ruin its text asks for, unless one of its scripts already spends it
 function ruinCost(item, name, text, made) {
-  if (item.type !== "ability" || /^determination/i.test(item.name) || item.system.cost) return;
+  if (item.type !== "ability" || item.system.abilityType === "determination" || item.system.cost) return;
   if (made.some((e) => e.system.scriptData.some((s) => s.options.submissionScript))) return;
   const cost = text.match(/spend(?:s|ing)? (\d) Ruin/i)?.[1];
   if (cost) item.system.cost = Number(cost);
@@ -384,7 +386,7 @@ function printedDamage(item, name, text) {
   const plainText = text.replace(/[−–]/g, "-");
   const profile = "(\\d+) ?\\+ ?(\\d+) ?ED(?: damage)?(?:,? ?/? ?AP ?-?(\\d+))?";
   const printed = item.type === "psychicPower" ? plainText.match(new RegExp(`suffers? (?:a hit (?:of|dealing) )?${profile}`, "i"))
-    : item.type === "ability" && /^annihilation|explosion|artillery/i.test(`${item.name} ${text}`) && plainText.match(new RegExp(profile, "i"));
+    : item.type === "ability" && (item.system.abilityType === "annihilation" || /explosion|artillery/i.test(`${item.name} ${text}`)) && plainText.match(new RegExp(profile, "i"));
   if (!printed || item.system.damage?.base) return;
   merge(item.system, { damage: { enabled: true, base: Number(printed[1]), ed: { base: Number(printed[2]) }, ap: { base: 0 - Number(printed[3] ?? 0) } } });
   const traits = (item.system.traits ??= []);

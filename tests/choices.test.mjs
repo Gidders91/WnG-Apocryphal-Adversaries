@@ -37,14 +37,14 @@ test("the common rules of each faction are items in its own folder", () => {
   const print = {
     "Astra Militarum": ["Voice of Command", "Vox-Caster"],
     Asuryani: ["Ancient Doom", "Battle Focus", "The Witch Path"],
-    "Daemonic Legions": ["Battlecry: Daemonic Terror", "Daemonic Aura", "Daemonic Manifestation"],
-    Drukhari: ["Annihilation: Deathless Vendetta", "Blade Artist", "Power Through Pain"],
+    "Daemonic Legions": ["Daemonic Terror", "Daemonic Aura", "Daemonic Manifestation"],
+    Drukhari: ["Deathless Vendetta", "Blade Artist", "Power Through Pain"],
     "Heretic Astartes": ["Daemon Engine", "Dark Pacts", "Death to the False Emperor", "Malicious Volleys", "Mark of Khorne", "Mark of Nurgle", "Mark of Slaanesh", "Mark of Tzeentch", "Space Marine Implants"],
     "Heretic Astartes / Death Guard": ["Contagion: Nurgle’s Gift", "Disgustingly Resilient", "Plague Weapons", "Remorseless"],
     "Heretic Astartes / Emperor's Children": ["Emperor's Children [Legion]", "Sonic Weapons"],
     [SONS]: ["All is Dust", "Arcane Automata", "Cabbalistic Rituals", "Thousand Sons [Legion]"],
     "Heretic Astartes / World Eaters": ["The Blood Tithe", "World Eaters [Legion]"],
-    Necrons: ["Ancient Machines", "Annihilation: Reanimation Protocols", "Gauss Weaponry", "Living Metal"],
+    Necrons: ["Ancient Machines", "Reanimation Protocols", "Gauss Weaponry", "Living Metal"],
     Orks: ["'Ere We Go!", "Dakka! Dakka! Dakka!", "Mob Rule"],
     "T’au Empire": ["Battlesuit", "Jump Jets", "Ta’lissera Bonding Ritual"],
     Tyranids: ["Instinctive Behaviour (Feed)", "Instinctive Behaviour (Lurk)", "Shadow in the Warp", "Synapse Creature"],
@@ -55,7 +55,7 @@ test("the common rules of each faction are items in its own folder", () => {
 
 test("a copy on a sheet is the same as its item in the compendium, in text and in effects", () => {
   // Where a stat block prints the rule in its own words, the sheet keeps them
-  const own = { "Voice of Command": 18, "Vox-Caster": 1, "Battlecry: Daemonic Terror": 42, "Daemonic Manifestation": 26, "Annihilation: Reanimation Protocols": 11, "Cabbalistic Rituals": 7, "Daemonic Aura": 4, "Jump Jets": 4, Battlesuit: 2, "The Blood Tithe": 1 };
+  const own = { "Voice of Command": 18, "Vox-Caster": 1, "Daemonic Terror": 42, "Daemonic Manifestation": 26, "Reanimation Protocols": 11, "Cabbalistic Rituals": 7, "Daemonic Aura": 4, "Jump Jets": 4, Battlesuit: 2, "The Blood Tithe": 1 };
   const found = {};
   let copies = 0;
   for (const rule of COMMON) {
@@ -159,7 +159,7 @@ test("whoever is told to see Dark Pacts has them on the sheet, and can open them
   const have = threats.filter((t) => t.items.some((i) => i.name === "Dark Pacts")).map((t) => t.name);
   assert.deepEqual(sorted(have), sorted([...told.map((t) => t.name), "Huron Blackheart"]));
   for (const i of threats.flatMap((t) => t.items).filter((i) => i.name === "Champion")) assert.deepEqual(ours(i), []);
-  for (const [name, owner] of [["Ruin: Command the Damned", "Legionary Aspiring Champion"], ["Ruin: Exalted Pact", "Exalted Champion"]]) assert.ok(text(item(name, owner)).includes(link(pacts, "Dark Pact")), owner);
+  for (const [name, owner] of [["Command the Damned", "Legionary Aspiring Champion"], ["Exalted Pact", "Exalted Champion"]]) assert.ok(text(item(name, owner)).includes(link(pacts, "Dark Pact")), owner);
 });
 
 // ---------------------------------------------------------------- Lists to choose from
@@ -179,7 +179,7 @@ test("battlesuits link to each Support System that they may take", () => {
 test("Host of Plagues links to the seven Contagions", () => {
   const contagions = items.filter((i) => i.name.endsWith("[Contagion]"));
   assert.equal(contagions.length, 7);
-  for (const i of contagions) assert.ok(text(item("Battlecry: Host of Plagues", "Mortarion")).includes(`Item.${i._id}]`), i.name);
+  for (const i of contagions) assert.ok(text(item("Host of Plagues", "Mortarion")).includes(`Item.${i._id}]`), i.name);
 });
 
 test("a psyker who knows powers of a discipline in the compendium has them on the sheet, or a link to each", () => {
@@ -198,4 +198,19 @@ test("a psyker who knows powers of a discipline in the compendium has them on th
 
 test("no text points at a list that stood beside it in the book", () => {
   for (const [name, i] of threats.flatMap((t) => t.items.map((i) => [t.name, i]))) assert.doesNotMatch(read(i), /on the following page/, `${name} / ${i.name}`);
+});
+
+test("an ability's name leaves out its action type, which the sheet shows as a heading", () => {
+  const types = /^(battlecry|action|ruin|wrath|complication|reaction|determination|annihilation)\s*:/i;
+  const all = [...threats.flatMap((t) => t.items.map((i) => [t.name, i])), ...items.map((i) => ["compendium", i])];
+  assert.deepEqual(all.filter(([, i]) => types.test(i.name) || i.effects.some((e) => types.test(e.name))).map(([owner, i]) => `${owner}: ${i.name}`), []);
+  const type = (name, owner) => item(name, owner).system.abilityType;
+  assert.equal(type("Command the Damned", "Legionary Aspiring Champion"), "ruin");
+  assert.equal(type("Let the Galaxy Burn", "Legionary Aspiring Champion"), "wrath");
+  assert.equal(type("From the Shadows", "\"Sly\" Marbo"), "battlecry");
+  assert.equal(type("One Man Army", "\"Sly\" Marbo"), "reaction");
+  // These had the type in their name only, or another one than print
+  assert.equal(type("Surly Glare", "Warboss"), "reaction");
+  assert.equal(type("Extermination Protocols", "Skorpekh Destroyer"), "ruin");
+  assert.equal(type("A Death Befitting an Officer", "Knight-Commander Pask"), "annihilation");
 });

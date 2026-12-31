@@ -151,7 +151,7 @@ rules:
     rules: [Daemonforge]
     scripts: [{ add: { pool: tier }, when: attack, ruin: 1 }]
   Regenerates:
-    match: ^determination
+    ability: determination
     text: (Regain 1 Wound for each Exalted Icon|each Exalted Icon rolled heals 1 Wound)
     scripts:
       - trigger: rollTest
@@ -165,7 +165,7 @@ rules:
     scripts: [{ add: { dn: -99 }, when: resolve }]
   ReturnsLater:
     # Banishment, or an escape. Run it by hand from the effect when the Threat falls
-    match: ^Annihilation
+    ability: annihilation
     text: (Add|gains) 2 (to )?Ruin
     name: Add 2 Ruin
     scripts: [{ trigger: manual, label: Slain, script: 'game.wng.RuinGloryCounter.changeCounter(2, "ruin");' }]
@@ -875,7 +875,7 @@ rules:
           await patient.applyHealing({ wounds: Math.min(roll.total, patient.system.combat.wounds.value) }, { messageData: this.script.getChatData() });
           args.result.text[this.effect.id] = { label: this.effect.name, description: `${patient.name} regains ${roll.total} Wounds, +1 for each Exalted Icon shifted` };
   TheChirurgeon:
-    rules: ["Ruin: The Chirurgeon"]
+    rules: [The Chirurgeon]
     text: Medicae test
     set: { test: { self: true, dn: 3, type: skill, specification: medicae } }
     transfer: target
@@ -1732,7 +1732,7 @@ rules:
   # ---- Second pass
   AgoniseMachineSpirits: { rules: [Agonise Machine Spirits], transfer: { target: true, filter: 'return this.actor.type != "vehicle";' }, condition: restrained }
   Bloodscent: { rules: [Bloodscent], scripts: [{ note: May re-roll if an enemy is Wounded or Bleeding, when: skill awareness }] }
-  Betrayer: { rules: ["Complication: Betrayer"], scripts: [{ note: "Complication: strikes an ally within 2m instead", when: melee, if: args.result.isWrathComplication }] }
+  Betrayer: { rules: [Betrayer], scripts: [{ note: "Complication: strikes an ally within 2m instead", when: melee, if: args.result.isWrathComplication }] }
   Pounce:
     rules: [Pounce]
     scripts: [{ label: Pounce (Prone), gain: prone, when: melee, ask: true }]

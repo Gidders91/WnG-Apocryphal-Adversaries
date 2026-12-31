@@ -663,7 +663,7 @@ rules:
         label: Turbo-Penetrator
         script: 'if (args.test?.context.flags.turboPenetrator && args.test.result.shifted.length > 0) args.modifiers.ap.push({ label: "Turbo-Penetrator", value: 4 });'
   Emboldened:
-    match: ^determination
+    ability: determination
     text: Emboldened
     effects: [{ name: Emboldened, scripts: [{ note: "If it charged on its last turn, may re-roll failures", when: determination }] }]
 
@@ -696,7 +696,7 @@ rules:
     scripts:
       - { note: May re-roll failures, if: '["ResolveTest", "CorruptionTest", "MutationTest"].includes(args.context.rollClass)' }
   HeavyScaledSkin:
-    match: ^determination
+    ability: determination
     text: Heavy-scaled Skin
     effects:
       - name: Heavy-scaled Skin
@@ -722,7 +722,7 @@ rules:
 
   # ---- More Slaugth rules
   NecroticDetermination:
-    match: ^determination
+    ability: determination
     text: Necrotic\..*Each Exalted Icon inflicts 1 Mortal Wound
     effects: [{ name: Necrotic, scripts: [{ note: Each Exalted Icon inflicts 1 Mortal Wound on an enemy within 2m, when: determination }] }]
   ShroudCloak:

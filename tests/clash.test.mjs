@@ -227,7 +227,7 @@ test("auras with one name and different rules do not silence each other", () => 
 // ---------------------------------------------------------------- Ork Battlecries
 
 test("DAKKA!, Get Stuck In! and Give it Sum Dakka! are one test against the target's Resolve", () => {
-  for (const [owner, name] of [["Flash Git", "Battlecry: DAKKA!"], ["Kaptin Badrukk", "Battlecry: DAKKA!"], ["Beast Snagga Boy", "Battlecry: Get Stuck In!"], ["Slugga Boy", "Battlecry: Get Stuck In!"], ["Shoota Boy", "Battlecry: Give it Sum Dakka!"]]) {
+  for (const [owner, name] of [["Flash Git", "DAKKA!"], ["Kaptin Badrukk", "DAKKA!"], ["Beast Snagga Boy", "Get Stuck In!"], ["Slugga Boy", "Get Stuck In!"], ["Shoota Boy", "Give it Sum Dakka!"]]) {
     const cry = item(name, owner);
     const option = cry.effects.flatMap((e) => (type(e) === "document" && e.system.transferData.documentType === "Item" ? e.system.scriptData : [])).find((s) => s.trigger === "dialog");
     const target = createActor("Target");
@@ -586,7 +586,7 @@ test("the powers of the C'Tan add the Tier and their Conditions to the damage", 
 });
 
 test("Burning Omen deals its Mortal Wounds, and an Agility test keeps the fire off", async () => {
-  const omen = effectOf(item("Annihilation: Burning Omen", "Avatar of Kaela Mensha Khaine"), "Burning Omen [1d3]");
+  const omen = effectOf(item("Burning Omen", "Avatar of Kaela Mensha Khaine"), "Burning Omen [1d3]");
   assert.equal(omen.system.transferData.area.radius, "6");
   const avatar = createActor("Avatar", { side: 2 });
   assert.ok(skips(omen, avatar, avatar), "the slain Avatar is not a victim");
