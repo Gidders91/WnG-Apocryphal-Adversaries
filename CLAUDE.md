@@ -1,6 +1,6 @@
 # An Abundance of Apocryphal Adversaries, automated fork
 
-A Foundry VTT 14 module for the Wrath & Glory system: 601 Threats and 791 items from Nathan
+A Foundry VTT 14 module for the Wrath & Glory system: 601 Threats and 797 items from Nathan
 Dowdell's fan bestiary. This fork (Gidders91) adds scripts for their rules.
 Upstream is flippelt/WnG-Apocryphal-Adversaries.
 
@@ -93,7 +93,12 @@ After changing a rule or a source, in this order:
 - **Untouchable.** Only the highest DN counts, for a psyker in range or a target in range.
 - **As if in cover.** +2 DN in the attacker's dialog, less the cover the target already has. The sheet keeps the printed Defence.
 - **Icons.** 4 or 5 is an Icon and counts 1. 6 is an Exalted Icon and counts 2, not an Icon as well.
-- **Mortal Wounds.** Deal them with `$DealMortal` or `$Suffer`, so that a Mob loses members.
+- **Item folders.** One folder for each faction, with the name and order of the Threats compendium, and the subjects inside it. A Legion has its
+  own folder in Heretic Astartes. The `folders` line of a rule file sees the faction only.
+- **Powers to choose from.** Each power is an item of its own, and the Threat's ability links to it: Powers of the C'Tan.
+- **Abilities that deal damage.** Use the ability's own damage (Enable Damage), with its Conditions as an effect of type "Damage". Such damage takes
+  no members from a Mob, see fault 16 in `docs/system-faults.txt`.
+- **Mortal Wounds.** In a script, deal them with `$DealMortal` or `$Suffer`, so that a Mob loses members.
 - **Icons for new items.** In `modules/wng-core/assets/`: `icons/abilities/chaos.webp`, `aeldari.webp` or
   `orks.webp`; `icons/weapons/ranged-weapon.webp` or `melee-weapon.webp`; keywords use `factions/`.
 

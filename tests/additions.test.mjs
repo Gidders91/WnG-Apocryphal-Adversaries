@@ -1,7 +1,7 @@
 // The printed content that the fork lacked, added on the maintainer's word (30 December 2026)
 import assert from "node:assert/strict";
 import { beforeEach, test } from "node:test";
-import { item, items, run, runAsync, script, threat, threats } from "./packs.mjs";
+import { code, folders, item, items, run, runAsync, script, threat, threats } from "./packs.mjs";
 import { clearLog, createActor, createWeapon, createWorld, installFoundry, log, token } from "./world.mjs";
 
 beforeEach(() => {
@@ -23,6 +23,34 @@ test("every printed trait, artefact, relic and upgrade is an item", () => {
   assert.equal(folder("Drone Dock"), 4);
   assert.equal(folder("Star Engines"), 6);
   for (const name of ["Splintered Genius (Archon)", "Master Succubus (Succubus)", "Alchemical Maestro (Haemonculus)", "Soul Thirst (Archon)", "Ancient Evil (Archon)", "Armoured Tracks", "Mutation"]) assert.ok(item(name));
+});
+
+test("every item is in a folder of its faction, and the factions are those of the Threats", () => {
+  const all = folders("items");
+  const factions = Object.fromEntries(folders("threats").map((f) => [f.name, f.sort]));
+  const top = all.filter((f) => !f.folder);
+  for (const faction of top) {
+    assert.equal(faction.sort, factions[faction.name], `${faction.name} stands where the Threats have it`);
+    assert.ok(all.some((f) => f.folder === faction._id), `${faction.name} has folders`);
+  }
+  assert.deepEqual(items.filter((i) => !all.some((f) => f._id === i.folder && f.folder)).map((i) => i.name), [], "no item stands beside the folders");
+  assert.equal(new Set(all.map((f) => f.path)).size, all.length, "no two folders have the same place and name");
+  for (const { path } of all) {
+    const names = path.split(" / ");
+    assert.ok(names.length <= 3, path);
+    // "Necrons / Necron Adversary Traits" says it twice
+    const faction = names[0].replace(/s$| Empire$/, "");
+    assert.ok(!names.slice(1).some((name) => name.includes("—") || name.startsWith(faction)), path);
+  }
+  const has = (path) => assert.ok(all.some((f) => f.path === path), path);
+  for (const path of ["Heretic Astartes / Chaos Cults", "Heretic Astartes / Chaos Prayers", "Heretic Astartes / Death Guard / Relics of Decay", "Necrons / Cryptek Arcana", "Orks / Shiny Gubbinz", "Daemonic Legions / Daemonic Gifts / Khorne", "The Seraphon / Celestial Discipline"]) has(path);
+});
+
+test("Warrior Elites finds the folder of the Regimental Doctrines", async () => {
+  const [, name] = code(script(item("Warrior Elites", "Sergeant Lukas Bastonne")).script).match(/getName\("([^"]+)"\)/);
+  const found = folders("items").filter((f) => f.name === name);
+  assert.deepEqual(found.map((f) => f.path), ["Astra Militarum / Regimental Doctrines"]);
+  assert.ok(items.some((i) => i.folder === found[0]._id && i.name === "Born Soldiers"));
 });
 
 test("the added stat blocks show the printed numbers", () => {

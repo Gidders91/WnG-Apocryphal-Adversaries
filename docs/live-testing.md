@@ -198,3 +198,16 @@ from the sources before the rebuild, on an Agent, a Mob of 10 Termagants, a Devi
 | Roadkilla | Prone, 1d3 Mortal Wounds, 1 Ruin from its owner | Pass |
 
 Two faults showed in Foundry only, and are corrected: Terror stayed beside Frenzied, and Roadkilla's effect stayed on the victim.
+
+The six Powers of the C'Tan as items of their own. Tested in `aoa-v9` at Tier 5, made from the sources before the rebuild, on an Agent, a Mob of 10
+Termagants and a Devilfish, with real chat cards:
+
+| Test | Observed | Result |
+| --- | --- | --- |
+| Using each of the six | 1 Ruin each. Roll Damage on every card, Blast on three, the effect on Time's Arrow and Transdimensional Thunderbolt | Pass |
+| Antimatter Meteor, 1d3 = 1 | 6 Mortal Wounds: 1 + Tier | Pass |
+| Cosmic Fire, Seismic Assault, Sky of Falling Stars | Mortal Wounds with On Fire; Prone and Restrained; Blinded | Pass |
+| The last two in combat | Restrained and Blinded end with the victim's next turn, Prone stays | Pass |
+| Time's Arrow, 1d6 = 1 and 6 | 11 and 16 against 11 Wounds: does not exceed, ceases to exist | Pass |
+| Transdimensional Thunderbolt, others within 5m, 1d6 = 1 and 6 | Nothing, 1 Mortal Wound. The Mob loses a member | Pass |
+| Roll Damage of any of them on a Mob | The Conditions arrive, but nobody dies | System fault 16 |

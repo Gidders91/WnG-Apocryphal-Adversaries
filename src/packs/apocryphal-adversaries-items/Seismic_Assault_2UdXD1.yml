@@ -1,0 +1,64 @@
+name: Seismic Assault
+type: ability
+_id: 2UdXD1UF2QFaPFIZ
+img: modules/wng-core/assets/icons/abilities/ability.webp
+folder: oROiIc0Rr0s10QLq
+sort: 0
+system:
+  dn: 0
+  type: ""
+  specification: ""
+  effect: ""
+  cost: 1
+  requirements: ""
+  description: <p>Stone fractures and ores melt as the C’Tan Shard drags up tides of magma from deep below.</p><p>As an action, spend 1 Ruin to use this power. This ability affects all enemies within a Blast (10) within 18m. All within the blast suffer 1d3+2 Mortal Wounds, and they are knocked prone and restrained until the end of their next turn.</p>
+  display: true
+  abilityType: ruin
+  traits:
+    - name: blast
+      rating: "10"
+  damage:
+    base: 0
+    bonus: 0
+    rank: none
+    enabled: true
+    otherDamage:
+      mortal: 1d3+2
+      wounds: "0"
+      shock: "0"
+  test:
+    dn: null
+    type: ""
+effects:
+  - _id: pwyRv0NAXx5dTknf
+    name: Seismic Assault
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    type: base
+    system:
+      transferData:
+        type: damage
+        documentType: Actor
+      scriptData:
+        - label: Prone and Restrained
+          trigger: immediate
+          script: "[Script.SeismicAssnsj00m]"
+          options: {}
+        - label: No Longer Restrained
+          trigger: deleteEffect
+          script: "[Script.SeismicAssnsj01m]"
+          options: {}
+        - label: Until the End of Its Next Turn
+          trigger: endTurn
+          script: "[Script.SeismicAssnsj02m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: SeismicAssault
+    _key: "!items.effects!2UdXD1UF2QFaPFIZ.pwyRv0NAXx5dTknf"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!2UdXD1UF2QFaPFIZ"

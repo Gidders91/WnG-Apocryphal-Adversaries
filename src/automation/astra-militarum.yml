@@ -483,7 +483,7 @@ rules:
         label: Choose a Regimental Doctrine
         script: |
           let pack = game.packs.get("wng-apocryphal-adversaries.apocryphal-adversaries-items");
-          let folder = pack.folders.getName("Astra Militarum — Regimental Doctrines").id;
+          let folder = pack.folders.getName("Regimental Doctrines").id;
           let doctrines = pack.index.filter(i => i.folder == folder && i.type == "talent" && i.name != "Born Soldiers");
           let [doctrine] = await ItemDialog.create(doctrines, 1, { title: this.actor.name, text: "Choose a Regimental Doctrine", indexed: true });
           if (doctrine) await this.actor.addEffectItems(doctrine.uuid, this.effect);

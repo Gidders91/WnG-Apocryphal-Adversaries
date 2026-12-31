@@ -5,7 +5,7 @@ the README explains the format. Last updated for W&G 8.3.0 and Foundry 14.
 
 ## State
 
-- All ten factions are scripted: 1,303 rules, 2,004 scripts, 4,078 effects, 130 Fear or Terror tests.
+- All ten factions are scripted: 1,308 rules, 2,007 scripts, 4,075 effects, 130 Fear or Terror tests.
 - About 430 distinct rules stay as text. Most are movement, extra attacks or turns, summoning, Ruin refunds,
   lists of known powers, or options for the GM.
 - The seven rounds in `live-testing.md` were played in Foundry on 30 December 2026. `sweep-report.md` is the check of the whole
@@ -124,9 +124,14 @@ the README explains the format. Last updated for W&G 8.3.0 and Foundry 14.
   choose on the weapon's sheet.
 - Ghostplate (4/*2 AR) and Da Krushin' Armour: AP cannot reduce the armour below 2 and 4. This is counted after Rending.
 - Potency is chosen on the chat card. A choice for damage counts by itself. Most others are applied by hand.
-- Powers of the C'Tan and Infernal Pacts offer an effect for each choice that names a Condition: Cosmic Fire, Seismic Assault and
-  Sky of Falling Stars; Bladed Maelstrom and Fires of the Abyss. The other choices are text. The Restrained and Blinded of the C'Tan
-  end with the victim's next turn. Whoever was already Restrained or Blinded stays so.
+- Infernal Pacts offers an effect for each Pact that names a Condition: Bladed Maelstrom and Fires of the Abyss. The others are text.
+- **Powers of the C'Tan** are six items. The ability on the Shards links to them: drag the one that the Shard knows onto its sheet. Each costs 1 Ruin.
+  - Roll Damage gives the Mortal Wounds, one roll for all targets. The Conditions come with the damage. Restrained and Blinded end with the victim's
+    next turn. Whoever was already Restrained or Blinded stays so.
+  - Time's Arrow: its effect compares 1d6 + twice the Tier with the target's maximum Wounds and says what happens. The GM removes the target. Roll
+    Damage is for a player who spends 1 Wrath instead.
+  - Transdimensional Thunderbolt: Roll Damage is for the enemy selected. Target the others within 5m and apply the effect, which rolls the 1d6 for each.
+  - A Mob loses no members to Roll Damage (fault 16 in `system-faults.txt`). Take them off by hand.
 - Some effects wait for the GM. Burning Omen: apply it if the Avatar's 1d6 is an Exalted Icon. Desecration of Worlds: apply it to each
   enemy who enters the area or begins a move in it, and it rolls the 1d6. Agonise Machine Spirits: apply it after a successful test.
   Da Krunch: apply it again when the power repeats, and whoever is Prone becomes Staggered.

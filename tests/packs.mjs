@@ -15,6 +15,13 @@ const read = (pack) => {
     .filter((file) => file.endsWith(".yml") && !file.startsWith("_"))
     .map((file) => yaml.load(readFileSync(join(dir, file), "utf8")));
 };
+// The folders of a compendium, each with the path that leads to it: "Necrons / Cryptek Arcana"
+export function folders(pack) {
+  const dir = join(root, "src", "packs", `apocryphal-adversaries-${pack}`);
+  const all = readdirSync(dir).filter((file) => file.startsWith("_Folder_")).map((file) => yaml.load(readFileSync(join(dir, file), "utf8")));
+  const path = ({ name, folder }) => (folder ? `${path(all.find((f) => f._id === folder))} / ${name}` : name);
+  return all.map((f) => ({ ...f, path: path(f) }));
+}
 export const threats = read("threats");
 export const items = read("items");
 

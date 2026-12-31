@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { beforeEach, test } from "node:test";
-import { MODULE, code, item, items, root, run, runAsync, script, threat, threats } from "./packs.mjs";
+import { MODULE, code, folders, item, items, root, run, runAsync, script, threat, threats } from "./packs.mjs";
 import { everyEffect, setUp } from "./run-scripts.mjs";
 import { clearLog, createActor, createFields, createTraits, createWorld, installFoundry, log, token } from "./world.mjs";
 
@@ -518,26 +518,73 @@ test("Infernal Pacts offers the two Pacts that name a Condition", async () => {
   assert.deepEqual((await apply(fires, { rolls: [3] })).log, ["Victim gains onfire", mortal(3)]);
 });
 
-test("Powers of the C'Tan offers the three powers that name a Condition", async () => {
+const POWERS = ["Antimatter Meteor", "Cosmic Fire", "Seismic Assault", "Sky of Falling Stars", "Time’s Arrow", "Transdimensional Thunderbolt"];
+
+test("each of the six powers of the C'Tan is an ability that costs 1 Ruin and deals its Mortal Wounds as damage", () => {
+  const print = [["1d3", "20"], ["1d3+3", null], ["1d3+2", "10"], ["1d3+2", "6"], ["1d3+5", null], ["1d3+5", null]];
+  const home = folders("items").find((f) => f.path === "Necrons / Powers of the C’Tan")._id;
+  assert.deepEqual(items.filter((i) => i.folder === home).map((i) => i.name).sort(), POWERS);
+  for (const [index, [mortal, blast]] of print.entries()) {
+    const { type, system } = item(POWERS[index]);
+    assert.deepEqual([type, system.abilityType, system.cost], ["ability", "ruin", 1], POWERS[index]);
+    assert.deepEqual([system.damage.enabled, system.damage.base, system.damage.otherDamage], [true, 0, { mortal, wounds: "0", shock: "0" }], POWERS[index]);
+    assert.deepEqual(system.traits, blast ? [{ name: "blast", rating: blast }] : [], POWERS[index]);
+    assert.match(system.description, /^<p>[^<]+\.<\/p><p>As an action, spend 1 Ruin to use this [Pp]ower\. /);
+  }
+});
+
+test("the Shards link to the six powers, which carry the cost and the rules", () => {
   for (const shard of ["Deceiver", "Nightbringer", "Void Dragon"]) {
     const powers = threats.find((t) => t.name.endsWith(`Shard of the ${shard}`)).items.find((i) => /^Powers of the C.Tan$/.test(i.name));
-    assert.deepEqual(ours(powers).map((e) => e.name), ["Cosmic Fire [1d3 + 3]", "Seismic Assault [1d3 + 2]", "Sky of Falling Stars [1d3 + 2]"]);
-    const [fire, quake, stars] = ours(powers);
-    assert.equal(fire.system.transferData.area.radius, "9");
-    assert.ok(skips(fire, createActor("Friend", { side: 2 })) && !skips(fire, createActor("Victim")));
-    assert.deepEqual(await apply(fire, { rolls: [5] }), { asked: [], log: ["Victim gains onfire", mortal(5)], stays: false });
+    const links = [...powers.system.description.matchAll(/<p>(\d): @UUID\[Compendium\.wng-apocryphal-adversaries\.apocryphal-adversaries-items\.Item\.(\w{16})\]\{([^}]+)\}<\/p>/g)];
+    assert.deepEqual(links.map(([, number, id, name]) => [number, id, name]), POWERS.map((name, index) => [String(index + 1), item(name)._id, name]));
+    assert.match(powers.system.description, /^<p>Each C’Tan Shard knows one power which is unique/);
+    assert.deepEqual([ours(powers), powers.system.cost ?? 0, powers.system.damage.enabled ?? false], [[], 0, false]);
+  }
+});
 
-    // Restrained and Blinded last until the end of the victim's next turn, Prone does not end by itself
-    for (const [effect, id, gains] of [[quake, "restrained", ["Victim gains prone", "Victim gains restrained"]], [stars, "blinded", ["Victim gains blinded"]]]) {
-      assert.equal(type(effect), "target");
-      const first = await apply(effect, { rolls: [4] });
-      assert.deepEqual([first.log, first.stays], [[mortal(4), ...gains], true]);
-      assert.deepEqual((await apply(effect, { has: [id, "prone"], trigger: "endTurn" })).log, ["ends"]);
-      assert.deepEqual((await apply(effect, { has: [id, "prone"], trigger: "deleteEffect" })).log, [`Victim loses ${id}`]);
-      // A longer one that the victim already has is not cut short
-      const again = await apply(effect, { rolls: [4], has: [id, "prone"] });
-      assert.deepEqual([again.log, again.stays], [[mortal(4)], false]);
-    }
+test("the powers of the C'Tan add the Tier and their Conditions to the damage", async () => {
+  const [meteor, fire, quake, stars, arrow, bolt] = POWERS.map((name) => item(name));
+  const args = { modifiers: { mortal: [] } };
+  run(script(meteor).script, {}, args);
+  assert.equal(type(ours(meteor)[0]), "document");
+  assert.equal(ours(meteor)[0].system.transferData.documentType, "Item");
+  assert.deepEqual(args.modifiers.mortal, [{ label: "Tier", value: 3 }]);
+
+  const burns = effectOf(fire, "On Fire");
+  assert.equal(type(burns), "damage");
+  assert.deepEqual(await apply(burns), { asked: [], log: ["Victim gains onfire"], stays: false });
+
+  // Restrained and Blinded last until the end of the victim's next turn, Prone does not end by itself
+  for (const [power, id, gains] of [[quake, "restrained", ["Victim gains prone", "Victim gains restrained"]], [stars, "blinded", ["Victim gains blinded"]]]) {
+    assert.equal(ours(power).length, 1);
+    const effect = effectOf(power);
+    assert.equal(type(effect), "damage");
+    assert.deepEqual(await apply(effect), { asked: [], log: gains, stays: true });
+    assert.deepEqual((await apply(effect, { has: [id, "prone"], trigger: "endTurn" })).log, ["ends"]);
+    assert.deepEqual((await apply(effect, { has: [id, "prone"], trigger: "deleteEffect" })).log, [`Victim loses ${id}`]);
+    // A longer one that the victim already has is not cut short
+    assert.deepEqual(await apply(effect, { has: [id, "prone"] }), { asked: [], log: [], stays: false });
+  }
+
+  // Everyone else within 5m
+  assert.equal(type(effectOf(bolt)), "target");
+  assert.deepEqual(await apply(effectOf(bolt), { rolls: [4] }), { asked: [], log: [mortal(1)], stays: false });
+  assert.deepEqual(await apply(effectOf(bolt), { rolls: [3] }), { asked: [], log: [], stays: false });
+
+  // Time's Arrow only says what happens: the GM removes the target, or rolls the damage if a player spends Wrath
+  assert.equal(type(effectOf(arrow)), "target");
+  for (const [total, says] of [[10, /does not exceed/], [11, /ceases to exist/]]) {
+    const said = [];
+    const RealRoll = globalThis.Roll;
+    globalThis.Roll = class { constructor(formula) { assert.equal(formula, "1d6 + 6"); } async evaluate() { return { total }; } };
+    const victim = createActor("Victim");
+    victim.system.combat.wounds.max = 10;
+    try {
+      assert.equal(await runAsync(script(arrow).script, { actor: victim, effect: {}, script: { message: (text) => said.push(text) } }), false);
+    } finally { globalThis.Roll = RealRoll; }
+    assert.equal(said.length, 1);
+    assert.match(said[0], says);
   }
 });
 

@@ -916,9 +916,9 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 1
+      cost: 0
       requirements: ""
-      description: "<p>Each C’Tan Shard knows one power which is unique to the C’Tan it came from (The Deceiver, The Nightbringer, or The Void Dragon), and one additional power chosen or randomly selected from the remaining powers.</p><p>1: Antimatter Meteor. As an action, spend 1 Ruin to use this power. This ability affects the closest enemies within a Blast (20) within 24m. Each enemy within the blast suffers d3+Tier Mortal Wounds.</p><p>2: Cosmic Fire. As an action, spend 1 Ruin to use this power. All enemies within 9m of the C’Tan Shard suffer 1d3+3 Mortal Wounds and are burning.</p><p>3: Seismic Assault. As an action, spend 1 Ruin to use this power. This ability affects all enemies within a Blast (10) within 18m. All within the blast suffer 1d3+2 Mortal Wounds, and they are knocked prone and restrained until the end of their next turn.</p><p>4: Sky of Falling Stars. As an action, spend 1 Ruin to use this power. Place three Blast (6) within 18m. Each enemy within one of the blasts suffers 1d3+2 Mortal Wounds and is blinded until the end of their next turn.</p><p>5: Time’s Arrow. As an action, spend 1 Ruin to use this power. Select a single enemy within 18m and roll 1d6, adding twice the Tier to the total. If the total exceeds the maximum Wounds of the target, the target ceases to exist. A Player Character may spend 1 Wrath to resist this, suffering 1d3+5 Mortal Wounds instead.</p><p>6: Transdimensional Thunderbolt. As an action, spend 1 Ruin to use this Power. Select a single enemy within 24m. That enemy suffers 1d3+5 Mortal Wounds. Then, roll 1d6 for every other target within 5m of the selected enemy; on a 4+, they suffer 1 Mortal Wound.</p>"
+      description: "<p>Each C’Tan Shard knows one power which is unique to the C’Tan it came from (The Deceiver, The Nightbringer, or The Void Dragon), and one additional power chosen or randomly selected from the remaining powers.</p><p>1: @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.Ml6Pqw3SWPoe3686]{Antimatter Meteor}</p><p>2: @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.bjeLrV4FNjnDSYRS]{Cosmic Fire}</p><p>3: @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.2UdXD1UF2QFaPFIZ]{Seismic Assault}</p><p>4: @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.4DWXKnEV4TidiPQh]{Sky of Falling Stars}</p><p>5: @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.zfvy42WHrib2uQse]{Time’s Arrow}</p><p>6: @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.WuDghzzUqDoqNIFc]{Transdimensional Thunderbolt}</p>"
       display: true
       abilityType: ""
       traits: []
@@ -941,96 +941,7 @@ items:
       test:
         dn: null
         type: ""
-    effects:
-      - _id: Gkw1Aad1jdgj81At
-        name: Cosmic Fire [1d3 + 3]
-        img: systems/wrath-and-glory/assets/icons/conditions/onfire.svg
-        type: base
-        system:
-          transferData:
-            type: area
-            documentType: Actor
-            area:
-              radius: "9"
-              duration: instantaneous
-            filter: return this.actor.sameSideAs(this.effect.sourceActor);
-          scriptData:
-            - label: Add Condition
-              trigger: immediate
-              script: |-
-                await this.actor.addCondition("onfire");
-                return false;
-              options: {}
-            - label: Mortal Wounds
-              trigger: immediate
-              script: "[Script.MortalFromName00]"
-              options: {}
-        disabled: false
-        transfer: true
-        statuses: []
-        flags:
-          wng-apocryphal-adversaries:
-            automation: PowersOfTheCTan
-        description: <p>All enemies within 9m of the C’Tan Shard suffer 1d3+3 Mortal Wounds and are burning.</p>
-        _key: "!actors.items.effects!WUGjCz6zVtviaos8.ZMzTDqj7WlYhQy05.Gkw1Aad1jdgj81At"
-      - _id: lfJAXZML2IdRW73f
-        name: Seismic Assault [1d3 + 2]
-        img: modules/wng-core/assets/icons/abilities/ability.webp
-        type: base
-        system:
-          transferData:
-            type: target
-            documentType: Actor
-          scriptData:
-            - label: Mortal Wounds, Prone and Restrained
-              trigger: immediate
-              script: "[Script.PowersOfThWDM10m]"
-              options: {}
-            - label: No Longer Restrained
-              trigger: deleteEffect
-              script: "[Script.PowersOfThWDM11m]"
-              options: {}
-            - label: Until the End of Its Next Turn
-              trigger: endTurn
-              script: "[Script.PowersOfThWDM12m]"
-              options: {}
-        disabled: false
-        transfer: true
-        statuses: []
-        flags:
-          wng-apocryphal-adversaries:
-            automation: PowersOfTheCTan
-        description: <p>This ability affects all enemies within a Blast (10) within 18m. All within the blast suffer 1d3+2 Mortal Wounds, and they are knocked prone and restrained until the end of their next turn.</p>
-        _key: "!actors.items.effects!WUGjCz6zVtviaos8.ZMzTDqj7WlYhQy05.lfJAXZML2IdRW73f"
-      - _id: sVBmWvLRXfzKVNtv
-        name: Sky of Falling Stars [1d3 + 2]
-        img: modules/wng-core/assets/icons/abilities/ability.webp
-        type: base
-        system:
-          transferData:
-            type: target
-            documentType: Actor
-          scriptData:
-            - label: Mortal Wounds and Blinded
-              trigger: immediate
-              script: "[Script.PowersOfThWDM20m]"
-              options: {}
-            - label: No Longer Blinded
-              trigger: deleteEffect
-              script: "[Script.PowersOfThWDM21m]"
-              options: {}
-            - label: Until the End of Its Next Turn
-              trigger: endTurn
-              script: "[Script.PowersOfThWDM22m]"
-              options: {}
-        disabled: false
-        transfer: true
-        statuses: []
-        flags:
-          wng-apocryphal-adversaries:
-            automation: PowersOfTheCTan
-        description: <p>Place three Blast (6) within 18m. Each enemy within one of the blasts suffers 1d3+2 Mortal Wounds and is blinded until the end of their next turn.</p>
-        _key: "!actors.items.effects!WUGjCz6zVtviaos8.ZMzTDqj7WlYhQy05.sVBmWvLRXfzKVNtv"
+    effects: []
     folder: null
     sort: 0
     ownership:

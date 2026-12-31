@@ -1,0 +1,64 @@
+name: Sky of Falling Stars
+type: ability
+_id: 4DWXKnEV4TidiPQh
+img: modules/wng-core/assets/icons/abilities/ability.webp
+folder: oROiIc0Rr0s10QLq
+sort: 0
+system:
+  dn: 0
+  type: ""
+  specification: ""
+  effect: ""
+  cost: 1
+  requirements: ""
+  description: <p>Savagely beautiful orbs of coruscating light plummet from the cold depths of space, growing to roaring bale-stars as they approach.</p><p>As an action, spend 1 Ruin to use this power. Place three Blast (6) within 18m. Each enemy within one of the blasts suffers 1d3+2 Mortal Wounds and is blinded until the end of their next turn.</p>
+  display: true
+  abilityType: ruin
+  traits:
+    - name: blast
+      rating: "6"
+  damage:
+    base: 0
+    bonus: 0
+    rank: none
+    enabled: true
+    otherDamage:
+      mortal: 1d3+2
+      wounds: "0"
+      shock: "0"
+  test:
+    dn: null
+    type: ""
+effects:
+  - _id: YeDvPLOVsaQ7HF0B
+    name: Sky of Falling Stars
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    type: base
+    system:
+      transferData:
+        type: damage
+        documentType: Actor
+      scriptData:
+        - label: Blinded
+          trigger: immediate
+          script: "[Script.SkyOfFalligGj00m]"
+          options: {}
+        - label: No Longer Blinded
+          trigger: deleteEffect
+          script: "[Script.SkyOfFalligGj01m]"
+          options: {}
+        - label: Until the End of Its Next Turn
+          trigger: endTurn
+          script: "[Script.SkyOfFalligGj02m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: SkyOfFallingStars
+    _key: "!items.effects!4DWXKnEV4TidiPQh.YeDvPLOVsaQ7HF0B"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!4DWXKnEV4TidiPQh"
