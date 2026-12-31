@@ -133,3 +133,16 @@ After the rebuild, from the packs, in `aoa-v9` at Tier 1 with no other modules t
 | The round ends | All three effects are gone | Pass |
 | Drazhar, two Dual Blades, two and three targets | DN 5 became 3, and 6 became 4. The single blade gets nothing | Pass. Two targets were easier than one (DN 4), since ruled out and changed |
 | Imotekh dies, Resurrection Protocols | 5 dice. Five 4s heal 5, five 6s heal 10, five 2s leave him dead | Pass |
+
+The lowest DN and the Multi-Attack penalty (commit 53cbd0b), in `aoa-v9`, with fresh Threats from the packs:
+
+| Test | Observed | Result |
+| --- | --- | --- |
+| The full check, Gerhart and the Hammerhead targeted | 0 problems, missing pictures and a DN below 1 included | Pass |
+| 12 attackers with every rule of this kind ticked, on one, two and three targets, Tier 1 and 4 | More targets are never easier than one, and never cost more than the penalty | Pass |
+| Infectious Rage and Dual Strike together, Exalted Eightbound with a Reaping weapon | DN 9 with one, two and three targets | Pass |
+| Melee on a Prone Poxwalker (Defence 1), by a Wych and by Gerhart | DN 1. The tooltip shows Defence 1, Prone −2, "Never below 1" +2. No Icons is a failure | Pass |
+| Smite on a Poxwalker, with a test option of −9 DN | DN 1 | Pass |
+| Skarbrand, Slaughter & Carnage (Sweep) | No option. Print (Daemonic Legions p.19) gives the Tier reduction to both profiles, the sheet had it on Strike only | **Fault**, fixed. Not seen in Foundry yet |
+
+Not tested here: an ability with an attack DN of its own.

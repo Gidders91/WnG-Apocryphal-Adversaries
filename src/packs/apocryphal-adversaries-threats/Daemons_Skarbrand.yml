@@ -443,7 +443,7 @@ items:
     system:
       quantity: 1
       rarity: common
-      description: <p>Range 2.</p>
+      description: <p>Range 2. Multi-Attack with Slaughter &amp; Carnage reduces the DN penalty by the game’s Tier.</p>
       value: 0
       keywords: ""
       equipped: true
@@ -475,7 +475,29 @@ items:
       traits:
         - name: reaping
       upgrades: []
-    effects: []
+    effects:
+      - _id: RHShFLigCdBPd58h
+        name: Slaughter & Carnage (Sweep)
+        img: modules/wng-core/assets/icons/weapons/melee-weapon.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Item
+          scriptData:
+            - label: Slaughter & Carnage
+              trigger: dialog
+              script: "[Script.WeaponMultVO500m]"
+              options:
+                hideScript: "[Script.WeaponMultVO500h]"
+                activateScript: "[Script.WeaponMultVO500a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: WeaponMultiAttackLessTier
+        _key: "!actors.items.effects!eCSS9TdhDuapOM8y.HYUsTupjQ7u9qpKU.RHShFLigCdBPd58h"
     folder: null
     sort: 0
     ownership:

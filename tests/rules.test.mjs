@@ -389,10 +389,11 @@ const damaging = (target, roll = []) => ({
 });
 
 test("Dual Pistols and the like reduce the penalty of a Multi-Attack only", () => {
-  for (const [name, owner, less] of [["Hot-Shot Laspistols (paired)", "Aquilon Gunfighter", 2], ["Dissecting Claws", "Fiend of Slaanesh", 2], ["Slaughter & Carnage (Strike)", "Skarbrand, The Exiled One", 3]]) {
+  for (const [name, owner, less] of [["Hot-Shot Laspistols (paired)", "Aquilon Gunfighter", 2], ["Dissecting Claws", "Fiend of Slaanesh", 2], ["Slaughter & Carnage (Strike)", "Skarbrand, The Exiled One", 3], ["Slaughter & Carnage (Sweep)", "Skarbrand, The Exiled One", 2]]) {
     const option = script(item(name, owner));
     assert.ok(offer(option, { context: { flags: {}, multi: 1 } }).hidden, name);
-    const { ticked, fields } = offer(option, { flags: {}, fields: { difficulty: 7 }, context: { flags: {}, multi: 3 } });
+    const traitList = Object.fromEntries(item(name, owner).system.traits.map((trait) => [trait.name, trait]));
+    const { ticked, fields } = offer(option, { flags: {}, weapon: { traitList }, fields: { difficulty: 7 }, context: { flags: {}, multi: 3 } });
     assert.deepEqual([ticked, fields.difficulty], [true, 7 - less], name);
   }
 });
