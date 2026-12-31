@@ -168,23 +168,83 @@ test("Second Strike of Drazhar and the Klaivex needs two Dual Blades", () => {
   }
 });
 
-test("Second Strike never lowers the Multi-Attack penalty below 0, as ruled", () => {
-  let reaping = 0;
-  for (const { name, items: owned = [] } of threats.filter((t) => t.items?.some((i) => i.name === "Second Strike"))) {
-    const strike = script(owned.find((i) => i.name === "Second Strike"));
-    for (const weapon of owned.filter((i) => i.type === "weapon" && i.system.category === "melee")) {
-      const traitList = Object.fromEntries(weapon.system.traits.map((trait) => [trait.name, trait]));
-      if (traitList.reaping) reaping++;
-      for (const multi of [2, 3, 4]) {
-        const penalty = (multi - 1) * (traitList.reaping ? 1 : 2);
-        const args = dialog({}, { weapon: { name: weapon.name, isMelee: true, traitList }, context: { multi, flags: {} } });
-        const before = args.fields.difficulty;
-        run(strike.script, { script: strike }, args);
-        assert.equal(before - args.fields.difficulty, Math.min(2, penalty), `${name}, ${weapon.name}, ${multi} targets`);
+// ---------------------------------------------------------------- The DN of an attack
+
+// An attack on "targets" enemies: what the penalty is, and what a dialog option takes off it
+function multiAttack({ kind, targets, reaping, tier }) {
+  const attack = { taken: (options) => {
+    let args;
+    const before = 50;
+    for (const { option, effect, from } of options) {
+      const set = setUp(option, effect, from, kind);
+      if (!args) {
+        ({ args } = set);
+        args.context.multi = targets;
+        args.fields.difficulty = before;
+        if (reaping) args.weapon.system.traits.list.push({ name: "reaping" });
       }
+      game.settings.get = (scope, key) => (key === "tier" ? tier : 0);
+      if (!run(option.options.hideScript, set.context, args)) run(option.script, set.context, args);
     }
+    return before - args.fields.difficulty;
+  } };
+  return { ...attack, penalty: (targets - 1) * (reaping ? 1 : 2), text: `${kind}, ${targets} targets, Tier ${tier}${reaping ? ", Reaping" : ""}` };
+}
+const attacks = ["melee", "ranged"].flatMap((kind) => [2, 3].flatMap((targets) => [true, false].flatMap((reaping) => [1, 2, 3, 4].map((tier) => multiAttack({ kind, targets, reaping, tier })))));
+
+// The options that lower the DN of a Multi-Attack, and do nothing on an attack on one target
+const lowersPenalty = ({ option, effect, from }) => ["melee", "ranged"].some((kind) => {
+  const single = setUp(option, effect, from, kind);
+  single.args.context.multi = 1;
+  return run(option.options.hideScript, single.context, single.args) && multiAttack({ kind, targets: 3, tier: 4 }).taken([{ option, effect, from }]) > 0;
+});
+const penaltyRules = [...threats, { name: "compendium", items }].flatMap(({ name, items: owned }) => owned.flatMap((from) => (from.effects ?? []).flatMap((effect) => effect.system.scriptData
+  .filter((option) => option.trigger === "dialog" && /multi/.test(code(option.options?.hideScript)) && /difficulty/.test(code(option.script)))
+  .map((option) => ({ option, effect, from, owner: name }))))).filter(lowersPenalty);
+
+test("no rule takes more off the DN of a Multi-Attack than its penalty, as ruled", () => {
+  assert.ok(penaltyRules.length > 60, String(penaltyRules.length));
+  for (const rule of penaltyRules) for (const { taken, penalty, text } of attacks) {
+    assert.ok(taken([rule]) <= penalty, `${rule.owner}, ${rule.from.name}, ${text}: ${taken([rule])} off a penalty of ${penalty}`);
   }
-  assert.ok(reaping >= 9);
+});
+
+test("nor do several of them together", () => {
+  const owners = Map.groupBy(penaltyRules, ({ owner }) => owner);
+  owners.delete("compendium");
+  for (const [owner, rules] of owners) if (rules.length > 1) for (const { taken, penalty, text } of attacks) {
+    assert.ok(taken(rules) <= penalty, `${owner}, ${text}: ${taken(rules)} off a penalty of ${penalty}`);
+  }
+});
+
+test("a Multi-Attack still gets all of a rule that fits in its penalty", () => {
+  const off = (owner, name, attack) => multiAttack({ kind: "melee", ...attack }).taken(penaltyRules.filter((rule) => rule.owner === owner && rule.from.name === name));
+  assert.equal(off("Wych", "Dual Wield", { targets: 2, tier: 1 }), 2);
+  assert.equal(off("Wych", "Dual Wield", { targets: 2, tier: 1, reaping: true }), 1);
+  assert.equal(off("Wych", "Dual Wield", { targets: 3, tier: 1, reaping: true }), 2);
+  assert.equal(off("Abaddon the Despoiler", "Paragon of Hatred", { targets: 3, tier: 3 }), 3);
+  assert.equal(off("Skarbrand, The Exiled One", "Slaughter & Carnage (Strike)", { targets: 2, tier: 3 }), 2);
+  assert.equal(off("Karandras, The Shadow Hunter", "Second Strike", { targets: 2, tier: 1, reaping: true }), 1);
+});
+
+test("the DN of an attack never drops below 1, as ruled", async () => {
+  const hooks = {};
+  globalThis.Hooks = { once() {}, on: (hook, callback) => { hooks[hook] = callback; } };
+  await import("../scripts/module.js");
+  const prepared = async (test, difficulty) => {
+    const notes = [];
+    const opened = { ...test, fields: { difficulty: 3 }, tooltips: { add: (...note) => notes.push(note) }, computeFields() { this.fields.difficulty = difficulty; } };
+    hooks["wrath-and-glory:createRollDialog"](opened);
+    await opened.computeFields();
+    return [opened.fields.difficulty, notes.length];
+  };
+  for (const kind of ["weapon", "power", "ability"]) {
+    assert.deepEqual(await prepared({ [kind]: {} }, -1), [1, 1], kind);
+    assert.deepEqual(await prepared({ [kind]: {} }, 0), [1, 1], kind);
+    assert.deepEqual(await prepared({ [kind]: {} }, 4), [4, 0], kind);
+  }
+  assert.deepEqual(await prepared({ power: {} }, null), [null, 0], "a power without a DN");
+  assert.deepEqual(await prepared({}, -96), [-96, 0], "a Resolve test that passes by itself");
 });
 
 test("every Determination that may be re-rolled says so on the test card", () => {

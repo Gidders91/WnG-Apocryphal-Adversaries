@@ -13,13 +13,13 @@ rules:
     match: .
     text: Dual Pistols|On a Multi-Attack with Dissecting Claws|Multi-Attack with the Rokkit Launcha and Rokkit Rack
     transfer: item
-    scripts: [{ add: { dn: -2 }, when: multi }]
+    scripts: [{ penalty: 2 }]
   WeaponMultiAttackLessTier:
     types: [weapon]
     match: .
     text: Multi-Attack with Slaughter & Carnage reduces the DN penalty by the game's Tier
     transfer: item
-    scripts: [{ trigger: dialog, label: Slaughter & Carnage, script: 'args.fields.difficulty -= game.settings.get("wrath-and-glory", "tier");', hide: $NotMulti, activate: $IsMulti }]
+    scripts: [{ label: Slaughter & Carnage, penalty: tier }]
   WeaponDoubleShiftedED:
     types: [weapon]
     match: .

@@ -461,7 +461,7 @@ rules:
     scripts: [{ add: { ed: tier }, gain: prone, when: melee, ruin: 1 }]
   FreneticBloodlust:
     rules: [Frenetic Bloodlust]
-    scripts: [{ add: { dn: -2 }, when: multi, ruin: 1 }]
+    scripts: [{ penalty: 2, ruin: 1 }]
   AncientEnmity:
     rules: [Ancient Enmity]
     scripts: [{ note: May re-roll failures, when: attack, if: target SLAANESH }]
@@ -570,21 +570,21 @@ rules:
   DanceOfDeath2:
     rules: [Dance of Death]
     text: reducing the DN penalty by 2
-    scripts: [{ add: { dn: -2 }, when: multi }]
+    scripts: [{ penalty: 2 }]
   DanceOfDeath4:
     rules: [Dance of Death]
     text: reducing the DN penalty by 4
-    scripts: [{ add: { dn: "-Math.min(4, (args.context.multi - 1) * 2)" }, when: multi }]
+    scripts: [{ penalty: 4 }]
   EndlessDance:
     rules: [The Endless Dance]
-    scripts: [{ add: { dn: "-Math.min(4, (args.context.multi - 1) * 2)" }, when: multi, ruin: 1 }]
+    scripts: [{ penalty: 4, ruin: 1 }]
   TheMurderdance:
     rules: [The Murderdance]
-    scripts: [{ add: { dn: "-Math.min(2 * tier, (args.context.multi - 1) * 2)" }, when: multi, if: charging }]
+    scripts: [{ penalty: 2 * tier, if: charging }]
   TheDanceEternal:
     rules: [The Dance Eternal]
     scripts:
-      - { add: { dn: -2 }, when: multi }
+      - { penalty: 2 }
       - { label: Dance Eternal - Vulnerable, gain: vulnerable, when: melee, ask: true }
       - { label: Dance Eternal - Hindered, gain: hindered, when: melee, ask: true }
   ImpossibleElegance:

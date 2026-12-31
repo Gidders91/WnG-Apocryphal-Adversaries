@@ -693,7 +693,8 @@ rules:
         script: |
           let ranged = args.weapon.isRanged;
           let weapons = args.actor.itemTypes.weapon.filter(w => w.system.isEquipped && (ranged ? w.isRanged : /dread klaw/i.test(w.name)));
-          args.fields.difficulty -= Math.min(2 + weapons.length, (args.context.multi - 1) * 2);
+          let off = 2 + weapons.length;
+          $TakeOffPenalty
   DrillBoss:
     rules: [Drill Boss]
     transfer: { aura: 9, filter: 'return !/^stormboy/i.test(this.actor.name);' }
@@ -775,7 +776,7 @@ rules:
   KillsawRampage:
     rules: [Killsaw Rampage]
     scripts:
-      - { label: Two Killsaws, add: { dn: -2 }, when: multi, ask: true }
+      - { label: Two Killsaws, penalty: 2, ask: true }
       - { label: Two Killsaws (Single Target), add: { ed: 6 }, when: melee, ask: true }
   Kompetitive: { rules: [Kompetitive], scripts: [{ trigger: manual, label: Hit Another Wrecka's Target, script: $GainRuin }] }
   RampageAgain: { rules: [Rampage], scripts: [{ note: "Wrath Critical: move up to 2d3m and attack again with a different weapon", when: attack, if: args.result.isWrathCritical }] }

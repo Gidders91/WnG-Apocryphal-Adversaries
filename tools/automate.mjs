@@ -24,6 +24,7 @@
 // A rule holds "effects", or one effect's fields directly. Scripts can be written
 // out (trigger, label, script, hide, activate), or in one of these short forms:
 //   { add: { pool: 2, ed: tier }, when: melee, if: charging }   a dialog modifier
+//   { penalty: 2, when: melee }                                 up to 2 less DN on a Multi-Attack, see $TakeOffPenalty
 //   { note: May re-roll 1s, when: attack }                      a line on the test card
 //   { trait: [mortal, 1], when: melee }                         a trait for the actor's weapons
 //   { crit: bleeding, when: melee }                             a condition on a Wrath Critical
@@ -156,7 +157,11 @@ const amount = (value) => String(value).replace(/\btier\b/g, TIER).replace(/\bra
 
 function longForm(s, name, key) {
   const label = s.label ?? name;
-  if (s.add || s.gain) {
+  if (s.penalty) {
+    const attack = [s.when && when(s.when)[0], when("multi")[0]].filter(Boolean).join(" && ");
+    s = { ...s, script: `let off = ${amount(s.penalty)};\n$TakeOffPenalty`, attack };
+  }
+  if (s.add || s.gain || s.penalty) {
     const flag = `args.context.flags.gain${key} = true;`;
     const lines = Object.entries(s.add ?? {}).map(([field, value]) => {
       if (!FIELDS[field]) problems.push(`${name}: cannot add to "${field}"`);
@@ -164,8 +169,8 @@ function longForm(s, name, key) {
     });
     const dialog = {
       trigger: "dialog", label: s.ruin ? `${label} (${s.ruin} Ruin)` : label, targeter: s.targeter,
-      script: lines.join("\n"),
-      hide: s.when === "determination" ? "$NotDetermination" : s.when ? `return !(${when(s.when)[0]});` : "",
+      script: s.script ?? lines.join("\n"),
+      hide: s.attack ? `return !(${s.attack});` : s.when === "determination" ? "$NotDetermination" : s.when ? `return !(${when(s.when)[0]});` : "",
       activate: s.ask || s.ruin ? "" : s.when === "determination" && !s.if ? "$IsDetermination" : `return ${[s.when && s.if && when(s.when)[0], s.if && `(${condition(s.if)[0]})`].filter(Boolean).join(" && ") || "true"};`,
       submission: [s.gain && flag, s.ruin && (s.ruin === 1 && !s.gain ? "$SpendRuin" : named.SpendRuin.replaceAll("1", s.ruin))].filter(Boolean).join("\n"),
     };
@@ -220,7 +225,7 @@ function changesAsScript(changes) {
 // Named scripts that already count once keep their own check, and a script that ends its effect must always run
 function countOnce(s, key) {
   const code = spelledOut(s.script);
-  if (/args\.flags|let leaders|allApplicableEffects|this\.effect\.delete/.test(code)) return s;
+  if (/args\.flags(?!\.penalty)|let leaders|allApplicableEffects|this\.effect\.delete/.test(code)) return s;
   const check = s.trigger === "dialog"
     ? `let once = \`\${this.script.label} (${key})\`;\nif (args.flags[once]) return;\nargs.flags[once] = true;`
     : "if ([...this.actor.allApplicableEffects()].find(e => e.name == this.effect.name && !e.disabled) != this.effect) return;";

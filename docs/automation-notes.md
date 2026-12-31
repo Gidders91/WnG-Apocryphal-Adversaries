@@ -5,7 +5,7 @@ the README explains the format. Last updated for W&G 8.3.0 and Foundry 14.
 
 ## State
 
-- All ten factions are scripted: 1,294 rules, 1,971 scripts, 3,691 effects, 130 Fear or Terror tests.
+- All ten factions are scripted: 1,294 rules, 1,972 scripts, 3,691 effects, 130 Fear or Terror tests.
 - About 430 distinct rules stay as text. Most are movement, extra attacks or turns, summoning, Ruin refunds,
   lists of known powers, or options for the GM.
 - The seven rounds in `live-testing.md` were played in Foundry on 30 December 2026. `sweep-report.md` is the check of the whole
@@ -25,8 +25,6 @@ the README explains the format. Last updated for W&G 8.3.0 and Foundry 14.
   option for it. It could become an armour trait in `TGInitialisation.js`, beside the weapon traits.
 - **Legion rules.** The rules that a Legion or warband keyword grants (PDF p.9 to 11) are not items, unlike the
   Craftworld, Sept and Regiment ones. Only Abaddon, Haarken and some cult Legion Threats have theirs on the sheet.
-- **Reaping with other rules like Second Strike.** Dual Wield (Wych, Hekatrix Bloodbrides), Wrathful Presence (Angron) and Dual Strike
-  (Exalted Eightbound) still take the full 2 off a penalty of 1. The ruling below was asked for Second Strike only.
 - **Pull request to flippelt.** After live testing, and only when the maintainer says so.
 
 ## Sources
@@ -58,8 +56,11 @@ the README explains the format. Last updated for W&G 8.3.0 and Foundry 14.
 - **Pictures.** Nine entries pointed at files that do not exist. The Farseer and Eldrad Ulthran have the Farseer and Warlock token of `wng-xenos`,
   Be’Lakor the picture of the Daemon Prince of Chaos. The Annihilation Barge, Night Scythe, Monolith and the three C’Tan Shards have Foundry's
   target icon, because the premium modules have no picture of them.
-- **Second Strike** never lowers the Multi-Attack penalty below 0, as the maintainer ruled. With a Reaping weapon the penalty for two targets
-  is only 1, so Second Strike takes 1 off.
+- **The DN of an attack** never drops below 1, as the maintainer ruled. `scripts/module.js` sees to that in every attack dialog, after range and
+  called shots. It holds for weapons, powers and abilities, for every actor in the world. Resolve tests that pass by themselves are not attacks.
+- **The penalty of a Multi-Attack** never drops below 0, as the maintainer ruled: 2 DN for each extra target, 1 with a Reaping weapon. The rules that
+  lower it (Second Strike, Dual Wield, The Murderdance and the like) take off no more than is left, also when a Threat has several. Spray Shot is the
+  system's own and comes after them, so with one of those rules it can still go further, down to DN 1.
 - **Speed Freeks** (Warbiker, Speedboss, Wazdakka) show the printed Conviction and Resolve. Their +2 while mounted is an option that ticks itself, +3 at
   Breakneck Speed is a second one.
 - **Inspirational Defiance** (Aun'Shi, T'au p.46). The book breaks off: "are charged, they may". The sheet keeps upstream's ending, as the

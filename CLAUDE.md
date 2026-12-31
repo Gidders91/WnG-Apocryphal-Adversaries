@@ -82,6 +82,8 @@ After changing a rule or a source, in this order:
 - **Regimental Doctrines.** Talents, linked to the regiment keywords. The printed Threats do not have them.
 - **Text.** Copy the PDF's wording. Add no italics or other formatting that it does not have. Leave page references out and link the
   term to its compendium entry instead. A test fails on a page reference or a broken link.
+- **Attack DN.** Never below 1: `scripts/module.js` sees to that. A rule that lowers the Multi-Attack penalty is written `{ penalty: 2 }`, and
+  never takes off more than is left of the penalty.
 - **Auras.** The same aura from two sources counts once, unless print says otherwise. The tool adds the check.
 - **Icons.** 4 or 5 is an Icon and counts 1. 6 is an Exalted Icon and counts 2, not an Icon as well.
 - **Mortal Wounds.** Deal them with `$DealMortal` or `$Suffer`, so that a Mob loses members.

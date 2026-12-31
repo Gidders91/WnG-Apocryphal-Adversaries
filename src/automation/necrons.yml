@@ -108,10 +108,10 @@ rules:
         script: $IgnoreCover
   MultiThreatEliminator:
     rules: [Multi-Threat Eliminator]
-    scripts: [{ trigger: dialog, label: Multi-Threat Eliminator, script: "args.fields.difficulty -= Math.min(6, (args.context.multi - 1) * 2);", hide: "return !args.weapon?.isRanged || !(args.context.multi > 1);", activate: return true; }]
+    scripts: [{ penalty: 6, when: ranged }]
   TwinAtomiserBeams:
     rules: [Twin Atomiser Beams]
-    scripts: [{ add: { dn: -2 }, when: ranged, if: args.context.multi > 1 }]
+    scripts: [{ penalty: 2, when: ranged }]
   SystematicVigour:
     rules: [Systematic Vigour]
     scripts: [{ label: Cryptek within 6m, add: { pool: tier }, when: attack, ask: true }]

@@ -37,7 +37,7 @@ test("the library is ready before Foundry prepares the world's actors, which hap
   const hooks = {};
   const module = readFileSync(join(root, "scripts", "module.js"), "utf8").replace(/^import .*$/m, "");
   new Function("Hooks", "foundry", "game", "library", module)(
-    { once: (hook, callback) => (hooks[hook] = callback) }, { utils: { mergeObject: Object.assign } }, { wng: { config } }, { added: "" });
+    { once: (hook, callback) => (hooks[hook] = callback), on() {} }, { utils: { mergeObject: Object.assign } }, { wng: { config } }, { added: "" });
   hooks.init?.();
   assert.deepEqual(Object.keys(config.effectScripts), ["existing", "added"]);
 });

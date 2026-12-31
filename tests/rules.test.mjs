@@ -392,7 +392,7 @@ test("Dual Pistols and the like reduce the penalty of a Multi-Attack only", () =
   for (const [name, owner, less] of [["Hot-Shot Laspistols (paired)", "Aquilon Gunfighter", 2], ["Dissecting Claws", "Fiend of Slaanesh", 2], ["Slaughter & Carnage (Strike)", "Skarbrand, The Exiled One", 3]]) {
     const option = script(item(name, owner));
     assert.ok(offer(option, { context: { flags: {}, multi: 1 } }).hidden, name);
-    const { ticked, fields } = offer(option, { fields: { difficulty: 7 }, context: { flags: {}, multi: 2 } });
+    const { ticked, fields } = offer(option, { flags: {}, fields: { difficulty: 7 }, context: { flags: {}, multi: 3 } });
     assert.deepEqual([ticked, fields.difficulty], [true, 7 - less], name);
   }
 });

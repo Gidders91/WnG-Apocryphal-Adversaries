@@ -95,6 +95,11 @@ export default async function check(only = "") {
     ]));
   }
 
+  function checkFields({ fields, weapon }) {
+    for (const field of broken(fields)) report(`${field} is not a number`);
+    if (weapon && fields.difficulty < 1) report(`the DN is ${fields.difficulty}`);
+  }
+
   // Each test is its name, how to open it, and what to check in the dialog as it opens
   async function checkTests(actor, title, tests) {
     // Stop where the system would open the dialog, and hand it over instead
@@ -107,7 +112,7 @@ export default async function check(only = "") {
       try {
         const dialog = await open();
         await dialog._prepareContext({});
-        for (const field of broken(dialog.fields)) report(`${field} is not a number`);
+        checkFields(dialog);
         verify?.(dialog);
 
         const offered = dialog.data.scripts.flatMap((s, index) => (s.isHidden || s.isActive ? [] : [index]));
@@ -115,7 +120,7 @@ export default async function check(only = "") {
           where = `${title}, ${name}, ${dialog.data.scripts[index].Label}`;
           dialog.selectedScripts = [index];
           await dialog._prepareContext({});
-          for (const field of broken(dialog.fields)) report(`${field} is not a number`);
+          checkFields(dialog);
         }
       } catch (problem) {
         report(problem.message);

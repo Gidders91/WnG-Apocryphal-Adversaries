@@ -21,7 +21,9 @@ scripts:
   NotInContagion: |
     $Carrier
     return !near;
-  MultiAttackLessTier: args.fields.difficulty -= Math.min(game.settings.get("wrath-and-glory", "tier"), (args.context.multi - 1) * 2);
+  MultiAttackLessTier: |
+    let off = game.settings.get("wrath-and-glory", "tier");
+    $TakeOffPenalty
   PlagueWeapon: |
     // The upgraded weapon is named in this effect's name. Until it is, the first plague weapon is used
     let plague = w => w.type == "weapon" && w.system.traits.list.some(t => t.name == "inflict" && /poisoned/i.test(t.rating));
@@ -678,7 +680,7 @@ rules:
     # Switch on the one Angron chooses
     rules: [Wrathful Presence]
     effects:
-      - { name: Infectious Rage, disabled: true, transfer: { aura: 8, ally: WORLD EATERS }, scripts: [{ add: { dn: -2 }, when: multi }] }
+      - { name: Infectious Rage, disabled: true, transfer: { aura: 8, ally: WORLD EATERS }, scripts: [{ penalty: 2 }] }
       - { name: Glorious Bloodletting, disabled: true, transfer: { aura: 8, ally: WORLD EATERS }, scripts: [{ note: May re-roll 1s, when: melee }] }
   LegendaryKiller: { rules: [Legendary Killer], transfer: { aura: 8, ally: WORLD EATERS }, scripts: [{ note: "May re-roll 1s, on the attack or damage roll", when: melee }] }
   LeadingTheCharge: { rules: [Leading the Charge], transfer: { aura: 8, ally: WORLD EATERS }, changes: [[system.combat.speed, add, 2]] }
@@ -695,7 +697,7 @@ rules:
           args.fields.pool += canvas.tokens.placeables.filter(t => t.actor && !t.actor.sameSideAs(args.actor) && canvas.grid.measurePath([self, t.document]).distance <= 2).length;
   DualStrike:
     rules: [Dual Strike, Rend and Tear]
-    scripts: [{ add: { dn: -2 }, when: multi }]
+    scripts: [{ penalty: 2 }]
   JakhalStimms:
     rules: [Jakhal Stimms]
     transfer: self
@@ -1185,7 +1187,7 @@ rules:
           if (!args.determination) return;
           let shock = Math.min(args.result.dice.filter(d => d.result == 6).length, this.actor.system.combat.shock.value);
           if (shock) await this.actor.applyHealing({ shock }, { messageData: this.script.getChatData() });
-  GrandSchemer: { rules: [Grand Schemer], transfer: { aura: 3, ally: THOUSAND SONS }, scripts: [{ add: { dn: -2 }, when: multi }] }
+  GrandSchemer: { rules: [Grand Schemer], transfer: { aura: 3, ally: THOUSAND SONS }, scripts: [{ penalty: 2 }] }
   HulkingPhysique:
     rules: [Hulking Physique]
     scripts:
@@ -1277,7 +1279,7 @@ rules:
   RaimentRevulsive:
     rules: [Raiment Revulsive]
     effects:
-      - { transfer: { aura: 6, ally: "EMPEROR'S CHILDREN, CULTIST", includeSelf: true }, scripts: [{ add: { dn: -2 }, when: multi }] }
+      - { transfer: { aura: 6, ally: "EMPEROR'S CHILDREN, CULTIST", includeSelf: true }, scripts: [{ penalty: 2 }] }
       - { name: Raiment Revulsive (Hindered), transfer: { aura: 6, enemy: any }, scripts: [{ trigger: startTurn, label: Hindered (2), script: 'await this.actor.addCondition("hindered", { "wrath-and-glory": { value: 2 } });' }] }
   RemnantOfTheMaraviglia: { rules: [Remnant of the Maraviglia], transfer: { area: 6, ally: "EMPEROR'S CHILDREN", includeSelf: true }, until: true, scripts: [{ add: { pool: tier }, when: melee }] }
   TalismanOfRage:

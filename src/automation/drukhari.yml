@@ -155,7 +155,7 @@ rules:
       - { trigger: takeDamage, label: Shadow Field Fails, script: $ShadowFieldFails }
   DualWieldDrukhari:
     rules: [Dual Wield]
-    scripts: [{ add: { dn: -2 }, when: multi }]
+    scripts: [{ penalty: 2 }]
   PreyOnTheWeakMob:
     rules: [Prey on the Weak]
     scripts: [{ label: Target has Fear, Terror or Pinned, add: { pool: tier }, when: attack, ruin: 1 }]
@@ -536,7 +536,7 @@ rules:
     rules: ["Haemonculi Coven: The Coven of Twelve"]
     scripts:
       - { add: { ap: -1 }, when: melee }
-      - { label: Multi-Action, add: { dn: "-Math.min(tier, (args.context.multi - 1) * 2)" }, when: multi }
+      - { label: Multi-Action, penalty: tier }
   DarkCreed:
     rules: ["Haemonculi Coven: The Dark Creed"]
     effects:

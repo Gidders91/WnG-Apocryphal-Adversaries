@@ -19,7 +19,7 @@ rules:
   SecondStrikeArmed:
     rules: [Second Strike]
     text: "[Ii]f armed with two"
-    scripts: [{ label: Armed with Two Weapons, add: { dn: -2 }, when: multi, ask: true }]
+    scripts: [{ label: Armed with Two Weapons, penalty: 2, ask: true }]
   StoicEndurance:
     rules: ["Iyanden — Stoic Endurance", "Craftworld: Iyanden"]
     text: has an AP of -1 or -2
@@ -98,7 +98,7 @@ rules:
     scripts: [{ add: { ed: tier }, when: melee, if: "!(args.context.multi > 1)" }]
   WhirlingBlades:
     rules: [Whirling Blades]
-    scripts: [{ add: { dn: "-Math.min(2 * tier, (args.context.multi - 1) * 2)" }, when: multi }]
+    scripts: [{ penalty: 2 * tier }]
   BansheeMask: { rules: [Banshee Mask], conditions: [hindered 2, vulnerable 2], transfer: target }
   WarShout: { rules: [War Shout], conditions: [hindered 4, vulnerable 2], transfer: target }
   TerrorsLament: { rules: ["Terror's Lament"], conditions: [fear, hindered 4, vulnerable 2], transfer: target }
