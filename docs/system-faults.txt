@@ -193,3 +193,39 @@ Cause
 Likely fix
     In _onDropActor (line 12470), import an actor from a compendium into the world first, or refuse it. In computeDerived(),
     read pilot?.system?.attributes?.initiative?.total, so that the vehicle still prepares.
+
+
+7. AN ABILITY TAKES 1 RUIN FROM THE COUNTER, WHATEVER IT COSTS
+--------------------------------------------------------------
+
+Found:    31 December 2026, while the Warp Storm abilities were rolled (Fury of Khorne, 3 Ruin)
+Where:    systems/wrath-and-glory/wrath-and-glory.js, line 9036, setupAbilityRoll
+Status:   seen in Foundry. The fix below has not been tried.
+
+What happens
+    A Threat without personal Ruin uses an ability that costs 3 Ruin. The message says "Spent 3 Ruin (Counter)", but the
+    counter goes from 6 to 5. With 1 Ruin on the counter, the ability works as well, and leaves 0. Paid from personal
+    Ruin, the cost is right: 5 became 2.
+
+Reach
+    Abilities that cost more than 1. In this module's compendiums: 11 of the 18 Warp Storm options, and Blight
+    Bombardment.
+
+Until it is fixed
+    Take the rest of the cost from the counter by hand.
+
+Cause
+    The code asks for game.counter.ruin > 0 and then calls changeCounter(-1, "ruin"). Neither looks at the cost.
+
+Likely fix
+    Replace
+
+        if (game.counter.ruin > 0)
+        {
+            game.wng.RuinGloryCounter.changeCounter(-1, "ruin");
+
+    with
+
+        if (game.counter.ruin >= ability.system.cost)
+        {
+            game.wng.RuinGloryCounter.changeCounter(-ability.system.cost, "ruin");

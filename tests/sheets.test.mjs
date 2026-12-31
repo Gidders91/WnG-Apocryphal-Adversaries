@@ -1,8 +1,10 @@
 // The rulings about what a Threat's sheet and token show.
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { test } from "node:test";
 import { STATISTICS, calculate, printedDetermination } from "../tools/stats.mjs";
-import { code, item, items, threat, threats } from "./packs.mjs";
+import { code, item, items, pictures, root, threat, threats } from "./packs.mjs";
 
 const strength = (actor) => {
   const { base, rating, bonus } = actor.system.attributes.strength;
@@ -18,6 +20,16 @@ test("tokens are scale 1, and their size follows the Threat's", () => {
     assert.deepEqual([token.width, token.height, token.depth], [size, size, size], name);
     assert.deepEqual([token.texture.scaleX, token.texture.scaleY], [1, 1], name);
   }
+});
+
+// Foundry's own icons are not in this folder: tests/live.js checks those
+test("every picture from a module exists", () => {
+  const users = new Map([...threats, ...items].flatMap((entry) => pictures(entry).map((path) => [path, entry.name])));
+  const missing = [...users].filter(([path]) => {
+    const [folder, module] = path.split("/");
+    return folder === "modules" && existsSync(join(root, "..", module)) && !existsSync(join(root, "..", "..", path));
+  });
+  assert.deepEqual(missing, []);
 });
 
 test("melee damage shows the printed total", () => {

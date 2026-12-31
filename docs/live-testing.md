@@ -119,4 +119,17 @@ Tested in `aoa-v9` at Tier 1, with Threats created from the sources, because the
 | The round ends | Every "this round" effect is gone | Pass |
 | Links to the core rules and *Church of Steel* | All 11 open | Pass |
 
-Not rolled in Foundry: Fury of Khorne, Deluge of Fire and Insidious Whispers.
+After the rebuild, from the packs, in `aoa-v9` at Tier 1 with no other modules than the six of the setup:
+
+| Test | Observed | Result |
+| --- | --- | --- |
+| The full check, Gerhart targeted | 0 problems in 601 Threats and 791 items | Pass |
+| The full check, the Hammerhead targeted | 0 problems | Pass |
+| Links | All 767 lead to an existing entry | Pass |
+| Pictures | 8 of 158 did not exist, on 9 Threats, all from upstream. Replaced, see the notes | **Fault**, fixed |
+| Fury of Khorne, on a Flesh Hound, a Plaguebearer, a Flamer and an enemy | Only the Flesh Hound gets it. Re-roll on melee attacks, not on ranged | Pass |
+| Deluge of Fire, on the same four | Only the Flamer gets it. Re-roll on ranged attacks, not on melee | Pass |
+| Insidious Whispers, Wrath die forced | Psychic Mastery and Doombolt: Complication on 1, 2 and 3, none on 4 and 6. None on Awareness | Pass |
+| The round ends | All three effects are gone | Pass |
+| Drazhar, two Dual Blades, two and three targets | DN 5 became 3, and 6 became 4. The single blade gets nothing | Pass, see the open question in the notes |
+| Imotekh dies, Resurrection Protocols | 5 dice. Five 4s heal 5, five 6s heal 10, five 2s leave him dead | Pass |

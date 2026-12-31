@@ -25,6 +25,10 @@ the README explains the format. Last updated for W&G 8.3.0 and Foundry 14.
   option for it. It could become an armour trait in `TGInitialisation.js`, beside the weapon traits.
 - **Legion rules.** The rules that a Legion or warband keyword grants (PDF p.9 to 11) are not items, unlike the
   Craftworld, Sept and Regiment ones. Only Abaddon, Haarken and some cult Legion Threats have theirs on the sheet.
+- **Reaping and Second Strike.** Reaping makes each extra target of a Multi-Attack +1 DN instead of +2. Second Strike takes 2 off the
+  penalty. With two targets that is 1 less than the penalty, so two targets are easier to hit than one (Drazhar: DN 3 instead of 4). Print
+  does not say whether the penalty can go below 0. It concerns Karandras, the Striking Scorpion Exarch, Drazhar, the Klaivex, the
+  Haemonculus, the Talos Pain Engine, the Fellgor Fluxbray, the Ophydian Destroyer and the Carnifex.
 - **Pull request to flippelt.** After live testing, and only when the maintainer says so.
 
 ## Sources
@@ -50,9 +54,12 @@ the README explains the format. Last updated for W&G 8.3.0 and Foundry 14.
   check. Of several leaders, the best one lends their Resolve.
 - **Icons.** A 4 or 5 is one Icon, a 6 is an Exalted Icon and counts as 2. For Automated Armour Defences a 6 is not an Icon as well.
 - **Mortal Wounds to a Mob** outside an attack remove one member each.
-- **The Warp Storm** (Daemonic Legions p.7 to 8) is 18 abilities in the compendium. Give a Daemon the ones the scene allows. Using one costs its Ruin and
-  offers its effect, to apply to the tokens it covers. Effects for "this round" end with the round. Descending Shadow counts as full cover, so it does
+- **The Warp Storm** (Daemonic Legions p.7 to 8) is 18 abilities in the compendium. Give a Daemon the ones the scene allows. Using one costs its Ruin (from the
+  counter the system takes only 1, see `system-faults.txt`) and offers its effect, to apply to the tokens it covers. Effects for "this round" end with the round. Descending Shadow counts as full cover, so it does
   not add to cover. Lightning Speed, Mesmerising Dance, Otherworldly Tread and Primeval Terror have nothing to apply.
+- **Pictures.** Nine entries pointed at files that do not exist. The Farseer and Eldrad Ulthran have the Farseer and Warlock token of `wng-xenos`,
+  Be’Lakor the picture of the Daemon Prince of Chaos. The Annihilation Barge, Night Scythe, Monolith and the three C’Tan Shards have Foundry's
+  target icon, because the premium modules have no picture of them.
 - **Speed Freeks** (Warbiker, Speedboss, Wazdakka) show the printed Conviction and Resolve. Their +2 while mounted is an option that ticks itself, +3 at
   Breakneck Speed is a second one.
 - **Inspirational Defiance** (Aun'Shi, T'au p.46). The book breaks off: "are charged, they may". The sheet keeps upstream's ending, as the

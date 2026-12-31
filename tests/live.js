@@ -1,6 +1,6 @@
 // The same check as "npm run report", but in Foundry: loads every Threat and prepares each of its tests, first
 // as the dialog opens and then with each option ticked. A printed Threat fires the weapons of every vehicle.
-// It rolls nothing, saves nothing and opens no window.
+// It also looks for pictures that do not exist. It rolls nothing, saves nothing and opens no window.
 //
 //   1. npm run report      writes tests/expected.json, the numbers to compare with
 //   2. In a test world, target a token that is not a Threat's own, and run in the browser console:
@@ -12,10 +12,15 @@ const STATISTICS = ["defence", "resilience", "resolve", "conviction", "passiveAw
 const broken = (fields, path = "") => Object.entries(fields ?? {}).flatMap(([key, value]) =>
   value && typeof value === "object" ? broken(value, `${path}${key}.`) : Number.isNaN(value) ? [path + key] : []);
 
+// Every picture of an entry: its own, its token's, and those of its items and effects
+const pictures = ({ img, prototypeToken, items = [], effects = [] }) =>
+  [img, prototypeToken?.texture?.src, ...[...items, ...effects].flatMap(pictures)].filter(Boolean);
+
 // "only" limits the check to Threats with that text in their name
 export default async function check(only = "") {
   const expected = await (await fetch(`/modules/${MODULE}/tests/expected.json`)).json();
   const problems = new Set();
+  const found = {}; // the pictures already looked for
   let where = "loading";
   const report = (text) => problems.add(`${where}: ${text}`);
 
@@ -36,6 +41,10 @@ export default async function check(only = "") {
         if (!document.name.includes(only)) continue;
         for (const [, id] of JSON.stringify(document.toObject()).matchAll(/\[Script\.(\w{16})\]/g)) {
           if (!game.wng.config.effectScripts[id]) report(`script ${id} does not exist`);
+        }
+        for (const path of new Set(pictures(document.toObject()))) {
+          found[path] ??= (await fetch(foundry.utils.getRoute(path), { method: "HEAD" })).ok;
+          if (!found[path]) report(`picture ${path} does not exist`);
         }
         if (document.type === "threat") await checkThreat(document, expected.threats[document.id]);
         if (document.type === "vehicle") await checkVehicle(document, expected.vehicles[document.id]);

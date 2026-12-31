@@ -26,6 +26,10 @@ const find = (list, name, what) => {
 export const threat = (name) => find(threats, name, "threat");
 export const item = (name, owner) => find(owner ? threat(owner).items : items, name, "item");
 
+// Every picture of an entry: its own, its token's, and those of its items and effects
+export const pictures = ({ img, prototypeToken, items = [], effects = [] }) =>
+  [img, prototypeToken?.texture?.src, ...[...items, ...effects].flatMap(pictures)].filter(Boolean);
+
 // "[Script.id]" stands for a script in the library. The system's own scripts are not known here
 export const code = (script) =>
   (script ?? "").replace(/^\[Script\.(\w{16})\]$/, (whole, id) => library[id] ?? `/* system script ${id} */`);
