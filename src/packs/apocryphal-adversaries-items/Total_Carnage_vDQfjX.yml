@@ -1,0 +1,66 @@
+name: Total Carnage
+type: ability
+_id: vDQfjXkn2Yb9tsf6
+img: modules/wng-core/assets/icons/abilities/ability.webp
+folder: 35E5UpehGBJP81kw
+sort: 0
+system:
+  dn: 0
+  type: ""
+  specification: ""
+  effect: ""
+  cost: 0
+  requirements: ""
+  description: <p>6 Blood Tithe Points.</p><p>During this round, when a WORLD EATERS Threat makes a melee attack, the attack inflicts a minimum of 1 Wound as long as at least one Exalted Icon is rolled on the attack.</p>
+  display: true
+  abilityType: ""
+  traits: []
+  damage:
+    base: 0
+    bonus: 0
+    rank: none
+  ed:
+    base: 0
+    bonus: 0
+    rank: none
+  ap:
+    base: 0
+    bonus: 0
+    rank: none
+  otherDamage:
+    mortalWounds: ""
+    wounds: ""
+    shock: ""
+  test:
+    dn: null
+    type: ""
+effects:
+  - _id: Pdz7sgHkUm4jY9Jx
+    name: Total Carnage
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return !this.actor.hasKeyword("WORLD EATERS") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Minimum 1 Wound
+          trigger: applyDamage
+          script: "[Script.TotalCarnage000m]"
+          options: {}
+        - label: Until the End of the Round
+          trigger: endRound
+          script: "[Script.TotalCarnage001m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: TotalCarnage
+    _key: "!items.effects!vDQfjXkn2Yb9tsf6.Pdz7sgHkUm4jY9Jx"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!vDQfjXkn2Yb9tsf6"

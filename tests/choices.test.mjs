@@ -31,7 +31,7 @@ const [rituals, infernal] = [from(`${SONS} / Cabbalistic Rituals`, RITUALS), fro
 
 // ---------------------------------------------------------------- Common rules
 
-const COMMON = tree.filter((f) => / \/ (Abilities|Biomorphs|Orders \/ .+|Cabbalistic Rituals)$/.test(f.path)).flatMap((f) => inFolder(f.path));
+const COMMON = tree.filter((f) => / \/ (Abilities|Biomorphs|Orders \/ .+|Cabbalistic Rituals|The Blood Tithe|Invocations of the Ethereals)$/.test(f.path)).flatMap((f) => inFolder(f.path));
 
 test("the common rules of each faction are items in its own folder", () => {
   const print = {
@@ -46,7 +46,7 @@ test("the common rules of each faction are items in its own folder", () => {
     "Heretic Astartes / World Eaters": ["The Blood Tithe", "World Eaters [Legion]"],
     Necrons: ["Ancient Machines", "Reanimation Protocols", "Gauss Weaponry", "Living Metal"],
     Orks: ["'Ere We Go!", "Dakka! Dakka! Dakka!", "Mob Rule"],
-    "T’au Empire": ["Battlesuit", "Jump Jets", "Ta’lissera Bonding Ritual"],
+    "T’au Empire": ["Battlesuit", "Invocations of the Ethereals", "Jump Jets", "Ta’lissera Bonding Ritual"],
     Tyranids: ["Instinctive Behaviour (Feed)", "Instinctive Behaviour (Lurk)", "Shadow in the Warp", "Synapse Creature"],
   };
   for (const [faction, names] of Object.entries(print)) assert.deepEqual(sorted(inFolder(`${faction} / Abilities`).map((i) => i.name)), sorted(names), faction);
@@ -144,6 +144,53 @@ test("the Infernal Master chooses two of six Infernal Pacts, so they are links",
   assert.deepEqual(known.effects, []);
   for (const i of infernal) assert.deepEqual([i.type, i.system.abilityType, i.system.cost, read(i).startsWith("When this is Invoked, ")], ["ability", "ruin", 0, true], i.name);
   assert.deepEqual(infernal.flatMap(ours).map((e) => e.name), ["Bladed Maelstrom [1d3]", "Fires of the Abyss [1d3]"]);
+});
+
+// ---------------------------------------------------------------- World Eaters
+
+const tithe = from("Heretic Astartes / World Eaters / The Blood Tithe", ["Spiteful Nullification", "Warp Blades", "Rage-Fuelled Invigoration", "Martial Excellence", "Savage Guidance", "Wrathful Devotion", "Total Carnage"]);
+
+test("whoever has The Blood Tithe has the seven effects that its points buy", () => {
+  const names = tithe.map((i) => i.name);
+  const owners = threats.filter((t) => t.items.some((i) => i.name === "The Blood Tithe"));
+  assert.equal(owners.length, 8);
+  for (const t of owners) assert.deepEqual(t.items.filter((i) => names.includes(i.name)).map((i) => i.name), names, t.name);
+  const rule = item("The Blood Tithe");
+  assert.ok(text(rule).endsWith(`Effects apply to the entire battlefield.</p>${list("Effects", tithe)}`));
+  assert.ok(text(item("The Blood Tithe", "Angron")).startsWith(`<p>See ${link(rule)}. If Angron has been slain, `));
+  assert.deepEqual(tithe.map((i) => Number(read(i).match(/^(\d) Blood Tithe Points\. During this round, /)?.[1])), [2, 4, 3, 5, 5, 4, 6]);
+});
+
+test("each effect of The Blood Tithe reaches those it names, and ends with the round", () => {
+  const actor = (...keywords) => createActor("Someone", { keywords });
+  for (const i of tithe) {
+    const [effect, ...more] = ours(i);
+    assert.deepEqual([more, effect.name, effect.system.transferData.type], [[], i.name, "target"]);
+    assert.ok(effect.system.scriptData.some((s) => s.trigger === "endRound" && /this\.effect\.delete/.test(code(s.script))), i.name);
+    const refused = (who) => new Function(effect.system.transferData.filter).call({ actor: who, effect: { sourceActor: actor("WORLD EATERS") } });
+    const psykers = i.name === "Spiteful Nullification";
+    assert.deepEqual([refused(actor("WORLD EATERS")), refused(actor("PSYKER"))], [psykers, !psykers], i.name);
+  }
+});
+
+// ---------------------------------------------------------------- Ethereals
+
+const invocations = from("T’au Empire / Invocations of the Ethereals", ["Storm of Fire", "Sense of Stone", "Power of Tides", "Unifying Mantra", "Zephyr’s Grace"]);
+
+test("an Ethereal has the five Invocations, each with its own Persuasion test", () => {
+  const names = invocations.map((i) => i.name);
+  const owners = threats.filter((t) => t.items.some((i) => i.name === "Invocations of the Ethereals"));
+  assert.deepEqual(sorted(owners.map((t) => t.name)), ["Aun’Shi", "Aun’Va", "Ethereal Caste Advisor"]);
+  for (const t of owners) assert.deepEqual(t.items.filter((i) => names.includes(i.name) || /^Invocation:/.test(i.name)).map((i) => i.name), names, t.name);
+  const rule = item("Invocations of the Ethereals");
+  assert.ok(text(rule).endsWith(`the Ethereal suffers no Shock.</p>${list("Invocations", invocations)}`));
+  assert.deepEqual([rule.effects, rule.system.test.type], [[], ""]);
+  for (const i of invocations) {
+    assert.deepEqual(i.system.test, { self: true, dn: 3, type: "skill", specification: "persuasion" }, i.name);
+    assert.equal(i.system.abilityType, "action", i.name);
+    assert.match(read(i), / Effect: If this Prayer is successful, then while the Prayer remains in effect, /, i.name);
+    assert.deepEqual(ours(i).map((e) => [e.name, e.system.transferData.type, e.system.transferData.documentType]), [["Suffer Shock", "document", "Item"], [i.name, "target", "Actor"]]);
+  }
 });
 
 // ---------------------------------------------------------------- Dark Pacts

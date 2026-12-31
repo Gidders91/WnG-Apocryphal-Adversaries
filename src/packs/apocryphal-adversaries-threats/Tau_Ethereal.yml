@@ -494,7 +494,48 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>The following Invocations can be attempted by an Ethereal as a combat action, requiring a DN 3 Persuasion Test to perform successfully. Attempting an Invocation inflicts 1d3 Shock on the Ethereal. The invocations remain in effect until the start of the Ethereal’s next turn, but for each Exalted Icon rolled on this test, this duration is extended by one round. If a Wrath Critical is scored on an Invocation, the Ethereal suffers no Shock.</p>
+      description: "<p>The following Invocations can be attempted by an Ethereal as a combat action, requiring a DN 3 Persuasion Test to perform successfully. Attempting an Invocation inflicts 1d3 Shock on the Ethereal. The invocations remain in effect until the start of the Ethereal’s next turn, but for each Exalted Icon rolled on this test, this duration is extended by one round. If a Wrath Critical is scored on an Invocation, the Ethereal suffers no Shock.</p><p>Invocations: @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.gWSdxyQP9Y2iM0DR]{Storm of Fire}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.lbbUEg39n9hofADD]{Sense of Stone}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.na1uRvJJuq2oHH2J]{Power of Tides}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.46A9VXNfrPWqipKF]{Unifying Mantra}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.DS0zzI0x8LAiJl46]{Zephyr’s Grace}</p>"
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 0
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!6raIfmC9BQbKxb1P.EYa4MsVDJ6iGwn4N"
+  - name: Storm of Fire
+    type: ability
+    _id: lvlhh8f2xPatNINe
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: "<p>The steady gaze of the Ethereal reminds those of the Fire Caste that there lies within the heart of every storm a zone of silence that remains serene even as fury rages all about it. So inspired, they apply themselves to their assigned tasks with hard-eyed calm even as they continue to hammer the foe with unrelenting firepower.</p><p>Effect: If this Prayer is successful, then while the Prayer remains in effect, a single group of allied T’au numbering no more than your Fellowship score, within 12m of you may ignore up to Tier DN penalties when taking a Multi-Action.</p>"
       display: true
       abilityType: action
       traits: []
@@ -520,8 +561,8 @@ items:
         self: true
         specification: persuasion
     effects:
-      - _id: QjC3u9T4hFuqQFDY
-        name: Invocations of the Ethereals
+      - _id: X3664yahUnAqrhri
+        name: Suffer Shock
         img: modules/wng-core/assets/icons/abilities/ability.webp
         type: base
         system:
@@ -538,50 +579,9 @@ items:
         statuses: []
         flags:
           wng-apocryphal-adversaries:
-            automation: InvocationTest
-        _key: "!actors.items.effects!6raIfmC9BQbKxb1P.EYa4MsVDJ6iGwn4N.QjC3u9T4hFuqQFDY"
-    folder: null
-    sort: 0
-    ownership:
-      default: 0
-    flags: {}
-    _key: "!actors.items!6raIfmC9BQbKxb1P.EYa4MsVDJ6iGwn4N"
-  - name: "Invocation: Storm of Fire"
-    type: ability
-    _id: lvlhh8f2xPatNINe
-    img: modules/wng-core/assets/icons/abilities/ability.webp
-    system:
-      dn: 0
-      type: ""
-      specification: ""
-      effect: ""
-      cost: 0
-      requirements: ""
-      description: <p>If this Prayer is successful, then while the Prayer remains in effect, a single group of allied T’au numbering no more than your Fellowship score, within 12m of you may ignore up to Tier DN penalties when taking a Multi-Action.</p>
-      display: true
-      abilityType: ""
-      traits: []
-      damage:
-        base: 0
-        bonus: 0
-        rank: none
-      ed:
-        base: 0
-        bonus: 0
-        rank: none
-      ap:
-        base: 0
-        bonus: 0
-        rank: none
-      otherDamage:
-        mortalWounds: ""
-        wounds: ""
-        shock: ""
-      test:
-        dn: null
-        type: ""
-    effects:
-      - _id: 0nAcsydLaJeLuDZX
+            automation: Invocations
+        _key: "!actors.items.effects!6raIfmC9BQbKxb1P.lvlhh8f2xPatNINe.X3664yahUnAqrhri"
+      - _id: ywVP9UnVT2VxQY91
         name: Storm of Fire
         img: modules/wng-core/assets/icons/abilities/ability.webp
         type: base
@@ -593,9 +593,9 @@ items:
           scriptData:
             - label: Multi-Action
               trigger: dialog
-              script: "[Script.Invocation2MM00m]"
+              script: "[Script.StormOfFire0000m]"
               options:
-                hideScript: "[Script.Invocation2MM00h]"
+                hideScript: "[Script.StormOfFire0000h]"
             - label: Ends on the Source's Next Turn
               trigger: updateCombat
               script: "[Script.UntilSourceTurn0]"
@@ -605,15 +605,15 @@ items:
         statuses: []
         flags:
           wng-apocryphal-adversaries:
-            automation: InvocationFire
-        _key: "!actors.items.effects!6raIfmC9BQbKxb1P.lvlhh8f2xPatNINe.0nAcsydLaJeLuDZX"
+            automation: StormOfFire
+        _key: "!actors.items.effects!6raIfmC9BQbKxb1P.lvlhh8f2xPatNINe.ywVP9UnVT2VxQY91"
     folder: null
-    sort: 0
+    sort: 1
     ownership:
       default: 0
     flags: {}
     _key: "!actors.items!6raIfmC9BQbKxb1P.lvlhh8f2xPatNINe"
-  - name: "Invocation: Sense of Stone"
+  - name: Sense of Stone
     type: ability
     _id: IcPIVZMzoRrVtIAG
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -624,9 +624,9 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>If this Prayer is successful, then while the Prayer remains in effect, a single group of allied T’au numbering no more than your Fellowship score, may ignore all Shock suffered when rolling Determination.</p>
+      description: "<p>As stone resists the onslaught of the other elements in their endless quest to wear it away, so do the T’au exhibit that same unbending resilience. The result is a nigh-supernatural fortitude that sees them shrug off even the most punishing blows.</p><p>Effect: If this Prayer is successful, then while the Prayer remains in effect, a single group of allied T’au numbering no more than your Fellowship score, may ignore all Shock suffered when rolling Determination.</p>"
       display: true
-      abilityType: ""
+      abilityType: action
       traits: []
       damage:
         base: 0
@@ -645,10 +645,32 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        dn: 3
+        type: skill
+        self: true
+        specification: persuasion
     effects:
-      - _id: 5SADN7tfa7OxVBXr
+      - _id: StdCQDXZu3degghg
+        name: Suffer Shock
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Item
+          scriptData:
+            - label: Suffer Shock
+              trigger: rollTest
+              script: "[Script.SufferShock00000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Invocations
+        _key: "!actors.items.effects!6raIfmC9BQbKxb1P.IcPIVZMzoRrVtIAG.StdCQDXZu3degghg"
+      - _id: sfEUzn2oxCufyP6f
         name: Sense of Stone
         img: modules/wng-core/assets/icons/abilities/ability.webp
         type: base
@@ -673,83 +695,15 @@ items:
         statuses: []
         flags:
           wng-apocryphal-adversaries:
-            automation: InvocationStone
-        _key: "!actors.items.effects!6raIfmC9BQbKxb1P.IcPIVZMzoRrVtIAG.5SADN7tfa7OxVBXr"
+            automation: SenseOfStone
+        _key: "!actors.items.effects!6raIfmC9BQbKxb1P.IcPIVZMzoRrVtIAG.sfEUzn2oxCufyP6f"
     folder: null
-    sort: 0
+    sort: 2
     ownership:
       default: 0
     flags: {}
     _key: "!actors.items!6raIfmC9BQbKxb1P.IcPIVZMzoRrVtIAG"
-  - name: "Invocation: Zephyr’s Grace"
-    type: ability
-    _id: ejzLqhqRzaCm4iLa
-    img: modules/wng-core/assets/icons/abilities/ability.webp
-    system:
-      dn: 0
-      type: ""
-      specification: ""
-      effect: ""
-      cost: 0
-      requirements: ""
-      description: <p>If this Prayer is successful, then while the Prayer remains in effect, a single group of allied T’au numbering no more than your Fellowship score, may add +Tier to their Defence so long as they moved in their previous turn.</p>
-      display: true
-      abilityType: ""
-      traits: []
-      damage:
-        base: 0
-        bonus: 0
-        rank: none
-      ed:
-        base: 0
-        bonus: 0
-        rank: none
-      ap:
-        base: 0
-        bonus: 0
-        rank: none
-      otherDamage:
-        mortalWounds: ""
-        wounds: ""
-        shock: ""
-      test:
-        dn: null
-        type: ""
-    effects:
-      - _id: VDGUnqBi7gmxMqGX
-        name: Zephyr's Grace
-        img: modules/wng-core/assets/icons/abilities/ability.webp
-        type: base
-        system:
-          transferData:
-            type: target
-            documentType: Actor
-            filter: return !this.actor.hasKeyword(["T’AU EMPIRE","T'AU EMPIRE","T’AU","T'AU"]) || !this.actor.sameSideAs(this.effect.sourceActor);
-          scriptData:
-            - label: Moved in Its Previous Turn
-              trigger: dialog
-              script: "[Script.Invocationv6Q00m]"
-              options:
-                hideScript: "[Script.Invocationv6Q00h]"
-                targeter: true
-            - label: Ends on the Source's Next Turn
-              trigger: updateCombat
-              script: "[Script.UntilSourceTurn0]"
-              options: {}
-        disabled: false
-        transfer: true
-        statuses: []
-        flags:
-          wng-apocryphal-adversaries:
-            automation: InvocationGrace
-        _key: "!actors.items.effects!6raIfmC9BQbKxb1P.ejzLqhqRzaCm4iLa.VDGUnqBi7gmxMqGX"
-    folder: null
-    sort: 0
-    ownership:
-      default: 0
-    flags: {}
-    _key: "!actors.items!6raIfmC9BQbKxb1P.ejzLqhqRzaCm4iLa"
-  - name: "Invocation: Power of Tides"
+  - name: Power of Tides
     type: ability
     _id: RXrL41wdveI8hFfh
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -760,9 +714,9 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>If this Prayer is successful, then while the Prayer remains in effect, a single group of non-T’au allies with the T’AU AUXILIARIES keyword, numbering no more than your Fellowship score, may add +Rank ED to the damage their attacks inflict.</p>
+      description: "<p>It is not only the T’au who are inspired by the presence of the Ethereals. As surely as a world’s moons govern the tides of its oceans, so are even the strangest alien auxiliaries given fresh heart by such a serene presence.</p><p>Effect: If this Prayer is successful, then while the Prayer remains in effect, a single group of non-T’au allies with the T’AU AUXILIARIES keyword, numbering no more than your Fellowship score, may add +Rank ED to the damage their attacks inflict.</p>"
       display: true
-      abilityType: ""
+      abilityType: action
       traits: []
       damage:
         base: 0
@@ -781,10 +735,32 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        dn: 3
+        type: skill
+        self: true
+        specification: persuasion
     effects:
-      - _id: wiICkMuWHkGGjP2f
+      - _id: E6vOl4WSoKP1ULeI
+        name: Suffer Shock
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Item
+          scriptData:
+            - label: Suffer Shock
+              trigger: rollTest
+              script: "[Script.SufferShock00000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Invocations
+        _key: "!actors.items.effects!6raIfmC9BQbKxb1P.RXrL41wdveI8hFfh.E6vOl4WSoKP1ULeI"
+      - _id: RGZxv6FzbDd0vJhr
         name: Power of Tides
         img: modules/wng-core/assets/icons/abilities/ability.webp
         type: base
@@ -796,10 +772,10 @@ items:
           scriptData:
             - label: Power of Tides
               trigger: dialog
-              script: "[Script.InvocationVcl00m]"
+              script: "[Script.PowerOfTides000m]"
               options:
-                hideScript: "[Script.InvocationVcl00h]"
-                activateScript: "[Script.InvocationVcl00a]"
+                hideScript: "[Script.PowerOfTides000h]"
+                activateScript: "[Script.PowerOfTides000a]"
             - label: Ends on the Source's Next Turn
               trigger: updateCombat
               script: "[Script.UntilSourceTurn0]"
@@ -809,15 +785,15 @@ items:
         statuses: []
         flags:
           wng-apocryphal-adversaries:
-            automation: InvocationTides
-        _key: "!actors.items.effects!6raIfmC9BQbKxb1P.RXrL41wdveI8hFfh.wiICkMuWHkGGjP2f"
+            automation: PowerOfTides
+        _key: "!actors.items.effects!6raIfmC9BQbKxb1P.RXrL41wdveI8hFfh.RGZxv6FzbDd0vJhr"
     folder: null
-    sort: 0
+    sort: 3
     ownership:
       default: 0
     flags: {}
     _key: "!actors.items!6raIfmC9BQbKxb1P.RXrL41wdveI8hFfh"
-  - name: "Invocation: Unifying Mantra"
+  - name: Unifying Mantra
     type: ability
     _id: LyDorBArwt5ujQ2N
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -828,9 +804,9 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>If this Prayer is successful, then while the Prayer remains in effect, a single group of allied T’au numbering no more than your Fellowship score, may add +Tier to their Resolve and Conviction.</p>
+      description: "<p>With simple eloquence does the chanting of the Ethereal remind their comrades of their place within the Greater Good, and of how those of all castes are stronger when they stand shoulder to shoulder against adversity than when they strive alone.</p><p>Effect: If this Prayer is successful, then while the Prayer remains in effect, a single group of allied T’au numbering no more than your Fellowship score, may add +Tier to their Resolve and Conviction.</p>"
       display: true
-      abilityType: ""
+      abilityType: action
       traits: []
       damage:
         base: 0
@@ -849,10 +825,32 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        dn: 3
+        type: skill
+        self: true
+        specification: persuasion
     effects:
-      - _id: SRQYYj7PtGpuTWO0
+      - _id: lY6N1jvZXrw0gbMc
+        name: Suffer Shock
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Item
+          scriptData:
+            - label: Suffer Shock
+              trigger: rollTest
+              script: "[Script.SufferShock00000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Invocations
+        _key: "!actors.items.effects!6raIfmC9BQbKxb1P.LyDorBArwt5ujQ2N.lY6N1jvZXrw0gbMc"
+      - _id: jXzNE4kylgBiIHIF
         name: Unifying Mantra
         img: modules/wng-core/assets/icons/abilities/ability.webp
         type: base
@@ -864,7 +862,7 @@ items:
           scriptData:
             - label: Resolve and Conviction
               trigger: prepareBaseData
-              script: "[Script.Invocationvdv00m]"
+              script: "[Script.UnifyingMava900m]"
               options: {}
             - label: Ends on the Source's Next Turn
               trigger: updateCombat
@@ -875,14 +873,104 @@ items:
         statuses: []
         flags:
           wng-apocryphal-adversaries:
-            automation: InvocationMantra
-        _key: "!actors.items.effects!6raIfmC9BQbKxb1P.LyDorBArwt5ujQ2N.SRQYYj7PtGpuTWO0"
+            automation: UnifyingMantra
+        _key: "!actors.items.effects!6raIfmC9BQbKxb1P.LyDorBArwt5ujQ2N.jXzNE4kylgBiIHIF"
     folder: null
-    sort: 0
+    sort: 4
     ownership:
       default: 0
     flags: {}
     _key: "!actors.items!6raIfmC9BQbKxb1P.LyDorBArwt5ujQ2N"
+  - name: Zephyr’s Grace
+    type: ability
+    _id: ejzLqhqRzaCm4iLa
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: "<p>As a breath of air slips unseen and unheard through blades of grass in a night-time forest, so do the T’au filter swift and silent across the battlefield.</p><p>Effect: If this Prayer is successful, then while the Prayer remains in effect, a single group of allied T’au numbering no more than your Fellowship score, may add +Tier to their Defence so long as they moved in their previous turn.</p>"
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: 3
+        type: skill
+        self: true
+        specification: persuasion
+    effects:
+      - _id: fNL4mpOxiWw2XjZS
+        name: Suffer Shock
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Item
+          scriptData:
+            - label: Suffer Shock
+              trigger: rollTest
+              script: "[Script.SufferShock00000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Invocations
+        _key: "!actors.items.effects!6raIfmC9BQbKxb1P.ejzLqhqRzaCm4iLa.fNL4mpOxiWw2XjZS"
+      - _id: 0mro6ayy2pjhFke9
+        name: Zephyr’s Grace
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword(["T’AU EMPIRE","T'AU EMPIRE","T’AU","T'AU"]) || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Moved in Its Previous Turn
+              trigger: dialog
+              script: "[Script.ZephyrsGrace000m]"
+              options:
+                hideScript: "[Script.ZephyrsGrace000h]"
+                targeter: true
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ZephyrsGrace
+        _key: "!actors.items.effects!6raIfmC9BQbKxb1P.ejzLqhqRzaCm4iLa.0mro6ayy2pjhFke9"
+    folder: null
+    sort: 5
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!6raIfmC9BQbKxb1P.ejzLqhqRzaCm4iLa"
   - name: Determination
     type: ability
     _id: fTcFDaR38a6utxoj

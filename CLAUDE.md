@@ -1,6 +1,6 @@
 # An Abundance of Apocryphal Adversaries, automated fork
 
-A Foundry VTT 14 module for the Wrath & Glory system: 601 Threats and 883 items from Nathan
+A Foundry VTT 14 module for the Wrath & Glory system: 601 Threats and 896 items from Nathan
 Dowdell's fan bestiary. This fork (Gidders91) adds scripts for their rules.
 Upstream is flippelt/WnG-Apocryphal-Adversaries.
 
@@ -101,7 +101,8 @@ After changing a rule or a source, in this order:
 - **Ability names.** Only the printed name: "Command the Damned", not "Ruin: Command the Damned". Battlecry, Action, Ruin, Wrath, Complication, Reaction,
   Determination and Annihilation go into the ability's type (`abilityType`), which the sheet shows as a heading. A rule can ask for it: `ability: wrath`.
 - **Powers to choose from.** Each power is an item of its own, and the Threat's ability links to it: Powers of the C'Tan, Infernal Pacts, psychic
-  disciplines. A Threat that may use the whole list carries all of it instead: Orders, Ritual Effects.
+  disciplines. A Threat that may use the whole list carries all of it instead: Orders, Ritual Effects, The Blood Tithe,
+  Invocations of the Ethereals.
 - **Abilities that deal damage.** Use the ability's own damage (Enable Damage), with its Conditions as an effect of type "Damage". Such damage takes
   no members from a Mob, see fault 16 in `docs/system-faults.txt`.
 - **Mortal Wounds.** In a script, deal them with `$DealMortal` or `$Suffer`, so that a Mob loses members.

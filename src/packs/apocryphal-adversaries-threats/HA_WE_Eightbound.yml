@@ -494,7 +494,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Khorne is the god of warfare and slaughter and provides mighty boons to those who consecrate the battlefield in his name.</p><p>Each time a creature or character is killed in battle with WORLD EATERS forces, they contribute one or more points to the Blood Tithe, as shown on the table below:</p><p>Troop Threats: 1</p><p>Elite Threats: 2</p><p>Adversary Threats or Player Characters: 3</p><p>MONSTERS: 3</p><p>PSYKER Threats: +1</p><p>This applies to both sides, and the WORLD EATERS gain Blood Tithe points as much for their own dead as for the enemies they slay: Khorne cares not from whence the blood flows!</p><p>At the start of each round after the first, the Blood Tithe points may be spent to gain one of the following effects, with any remaining points carried over to the next turn. Effects apply to the entire battlefield.</p><p>Spiteful Nullification 2 Blood Tithe Points. During this round, any PSYKER attempting to activate a psychic power adds +2 to the power’s DN.</p><p>Warp Blades 4 Blood Tithe Points. During this round, the melee attacks of all WORLD EATERS Threats improve their AP by 1 (i.e., from AP -1 to -2).</p><p>Rage-Fuelled Invigoration 3 Blood Tithe Points. During this round, WORLD EATERS Threats increase their Speed by +1 when they Charge.</p><p>Martial Excellence 5 Blood Tithe Points. During this round, the melee attacks made by WORLD EATERS Threats gain the Sustained quality.</p><p>Savage Guidance 5 Blood Tithe Points. During this round, WORLD EATERS add +2 bonus dice to all melee attacks they attempt.</p><p>Wrathful Devotion 4 Blood Tithe Points. During this round, WORLD EATERS may re-roll a number of dice on their Determination rolls equal to the game’s Tier.</p><p>Total Carnage 6 Blood Tithe Points. During this round, when a WORLD EATERS Threat makes a melee attack, the attack inflicts a minimum of 1 Wound as long as at least one Exalted Icon is rolled on the attack.</p>"
+      description: "<p>Khorne is the god of warfare and slaughter and provides mighty boons to those who consecrate the battlefield in his name.</p><p>Each time a creature or character is killed in battle with WORLD EATERS forces, they contribute one or more points to the Blood Tithe, as shown on the table below:</p><p>Troop Threats: 1</p><p>Elite Threats: 2</p><p>Adversary Threats or Player Characters: 3</p><p>MONSTERS: 3</p><p>PSYKER Threats: +1</p><p>This applies to both sides, and the WORLD EATERS gain Blood Tithe points as much for their own dead as for the enemies they slay: Khorne cares not from whence the blood flows!</p><p>At the start of each round after the first, the Blood Tithe points may be spent to gain one of the following effects, with any remaining points carried over to the next turn. Effects apply to the entire battlefield.</p><p>Effects: @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.cP72ZTO9oDd56hIz]{Spiteful Nullification}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.aG6P5O2tP0WNu8zx]{Warp Blades}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.tWBFeHoDPoxNoLHU]{Rage-Fuelled Invigoration}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.TRJvgkZSIXl3Usr7]{Martial Excellence}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.haWd3Pv6zuLzeKSE]{Savage Guidance}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.Tm3cgqOwVFjj8rx5]{Wrathful Devotion}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.vDQfjXkn2Yb9tsf6]{Total Carnage}</p>"
       display: true
     effects: []
     folder: null
@@ -1145,6 +1145,471 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!BMlmXIvCt1aphT7H.CbXtnFNDgX5g6mA5"
+  - name: Spiteful Nullification
+    type: ability
+    _id: E57O4jV9asxtdZWq
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>2 Blood Tithe Points.</p><p>During this round, any PSYKER attempting to activate a psychic power adds +2 to the power’s DN.</p>
+      display: true
+      abilityType: ""
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects:
+      - _id: ieufNY92yhfomUij
+        name: Spiteful Nullification
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("PSYKER");
+          scriptData:
+            - label: Spiteful Nullification
+              trigger: dialog
+              script: "[Script.SpitefulNuZft00m]"
+              options:
+                hideScript: "[Script.SpitefulNuZft00h]"
+                activateScript: "[Script.SpitefulNuZft00a]"
+            - label: Until the End of the Round
+              trigger: endRound
+              script: "[Script.SpitefulNuZft01m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SpitefulNullification
+        _key: "!actors.items.effects!BMlmXIvCt1aphT7H.E57O4jV9asxtdZWq.ieufNY92yhfomUij"
+    folder: null
+    sort: 1
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!BMlmXIvCt1aphT7H.E57O4jV9asxtdZWq"
+  - name: Warp Blades
+    type: ability
+    _id: F9jAK4nKG3A16hir
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>4 Blood Tithe Points.</p><p>During this round, the melee attacks of all WORLD EATERS Threats improve their AP by 1 (i.e., from AP -1 to -2).</p>
+      display: true
+      abilityType: ""
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects:
+      - _id: 1ZMjd4SmL4RTqD30
+        name: Warp Blades
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("WORLD EATERS") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Warp Blades
+              trigger: dialog
+              script: "[Script.WarpBlades00000m]"
+              options:
+                hideScript: "[Script.WarpBlades00000h]"
+                activateScript: "[Script.WarpBlades00000a]"
+            - label: Until the End of the Round
+              trigger: endRound
+              script: "[Script.WarpBlades00001m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: WarpBlades
+        _key: "!actors.items.effects!BMlmXIvCt1aphT7H.F9jAK4nKG3A16hir.1ZMjd4SmL4RTqD30"
+    folder: null
+    sort: 2
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!BMlmXIvCt1aphT7H.F9jAK4nKG3A16hir"
+  - name: Rage-Fuelled Invigoration
+    type: ability
+    _id: l0LgZ0XB751bdJ5d
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>3 Blood Tithe Points.</p><p>During this round, WORLD EATERS Threats increase their Speed by +1 when they Charge.</p>
+      display: true
+      abilityType: ""
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects:
+      - _id: ReMRUy0ABc4tAjIN
+        name: Rage-Fuelled Invigoration
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("WORLD EATERS") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Until the End of the Round
+              trigger: endRound
+              script: "[Script.RageFuelleRei00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: RageFuelledInvigoration
+        description: During this round, WORLD EATERS Threats increase their Speed by +1 when they Charge.
+        _key: "!actors.items.effects!BMlmXIvCt1aphT7H.l0LgZ0XB751bdJ5d.ReMRUy0ABc4tAjIN"
+    folder: null
+    sort: 3
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!BMlmXIvCt1aphT7H.l0LgZ0XB751bdJ5d"
+  - name: Martial Excellence
+    type: ability
+    _id: T8MhwTUr16opxgOV
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>5 Blood Tithe Points.</p><p>During this round, the melee attacks made by WORLD EATERS Threats gain the Sustained quality.</p>
+      display: true
+      abilityType: ""
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects:
+      - _id: eVMInXofvlQly1DJ
+        name: Martial Excellence
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("WORLD EATERS") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Sustained
+              trigger: prepareOwnedItemBaseData
+              script: "[Script.MartialExc8CW00m]"
+              options: {}
+            - label: Until the End of the Round
+              trigger: endRound
+              script: "[Script.MartialExc8CW01m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MartialExcellence
+        _key: "!actors.items.effects!BMlmXIvCt1aphT7H.T8MhwTUr16opxgOV.eVMInXofvlQly1DJ"
+    folder: null
+    sort: 4
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!BMlmXIvCt1aphT7H.T8MhwTUr16opxgOV"
+  - name: Savage Guidance
+    type: ability
+    _id: 5VbfXGT429bo8cIX
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>5 Blood Tithe Points.</p><p>During this round, WORLD EATERS add +2 bonus dice to all melee attacks they attempt.</p>
+      display: true
+      abilityType: ""
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects:
+      - _id: WFxOwv4cj5rVwIUQ
+        name: Savage Guidance
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("WORLD EATERS") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Savage Guidance
+              trigger: dialog
+              script: "[Script.SavageGuidwkb00m]"
+              options:
+                hideScript: "[Script.SavageGuidwkb00h]"
+                activateScript: "[Script.SavageGuidwkb00a]"
+            - label: Until the End of the Round
+              trigger: endRound
+              script: "[Script.SavageGuidwkb01m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SavageGuidance
+        _key: "!actors.items.effects!BMlmXIvCt1aphT7H.5VbfXGT429bo8cIX.WFxOwv4cj5rVwIUQ"
+    folder: null
+    sort: 5
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!BMlmXIvCt1aphT7H.5VbfXGT429bo8cIX"
+  - name: Wrathful Devotion
+    type: ability
+    _id: FarqvqMThkHTn6oq
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>4 Blood Tithe Points.</p><p>During this round, WORLD EATERS may re-roll a number of dice on their Determination rolls equal to the game’s Tier.</p>
+      display: true
+      abilityType: ""
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects:
+      - _id: zFtyDyg6FoJgvqVe
+        name: Wrathful Devotion
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("WORLD EATERS") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Wrathful Devotion
+              trigger: rollTest
+              script: "[Script.WrathfulDetYd00m]"
+              options: {}
+            - label: Until the End of the Round
+              trigger: endRound
+              script: "[Script.WrathfulDetYd01m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: WrathfulDevotion
+        _key: "!actors.items.effects!BMlmXIvCt1aphT7H.FarqvqMThkHTn6oq.zFtyDyg6FoJgvqVe"
+    folder: null
+    sort: 6
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!BMlmXIvCt1aphT7H.FarqvqMThkHTn6oq"
+  - name: Total Carnage
+    type: ability
+    _id: oJgFRtWcGjOcc1iP
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>6 Blood Tithe Points.</p><p>During this round, when a WORLD EATERS Threat makes a melee attack, the attack inflicts a minimum of 1 Wound as long as at least one Exalted Icon is rolled on the attack.</p>
+      display: true
+      abilityType: ""
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects:
+      - _id: dosA8dBUaV0jGlJX
+        name: Total Carnage
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("WORLD EATERS") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Minimum 1 Wound
+              trigger: applyDamage
+              script: "[Script.TotalCarnage000m]"
+              options: {}
+            - label: Until the End of the Round
+              trigger: endRound
+              script: "[Script.TotalCarnage001m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TotalCarnage
+        _key: "!actors.items.effects!BMlmXIvCt1aphT7H.oJgFRtWcGjOcc1iP.dosA8dBUaV0jGlJX"
+    folder: null
+    sort: 7
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!BMlmXIvCt1aphT7H.oJgFRtWcGjOcc1iP"
 effects: []
 sort: 0
 ownership:

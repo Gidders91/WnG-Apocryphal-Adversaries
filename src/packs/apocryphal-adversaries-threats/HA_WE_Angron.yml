@@ -526,7 +526,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>If Angron has been slain, spend 6 Blood Tithe Points to return Angron to the battlefield, reappearing anywhere more than 9m from an enemy.</p>
+      description: <p>See @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.XRgMaeCzTogmK4ZL]{The Blood Tithe}. If Angron has been slain, spend 6 Blood Tithe Points to return Angron to the battlefield, reappearing anywhere more than 9m from an enemy.</p>
       display: true
     effects: []
     folder: null
@@ -1232,6 +1232,471 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!heNoOBUVfp7FavOt.HOupTe63709d521U"
+  - name: Spiteful Nullification
+    type: ability
+    _id: NX4zjBUpxTK4jBEi
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>2 Blood Tithe Points.</p><p>During this round, any PSYKER attempting to activate a psychic power adds +2 to the power’s DN.</p>
+      display: true
+      abilityType: ""
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects:
+      - _id: ce9tisYA5hgXt9U2
+        name: Spiteful Nullification
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("PSYKER");
+          scriptData:
+            - label: Spiteful Nullification
+              trigger: dialog
+              script: "[Script.SpitefulNuZft00m]"
+              options:
+                hideScript: "[Script.SpitefulNuZft00h]"
+                activateScript: "[Script.SpitefulNuZft00a]"
+            - label: Until the End of the Round
+              trigger: endRound
+              script: "[Script.SpitefulNuZft01m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SpitefulNullification
+        _key: "!actors.items.effects!heNoOBUVfp7FavOt.NX4zjBUpxTK4jBEi.ce9tisYA5hgXt9U2"
+    folder: null
+    sort: 1
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!heNoOBUVfp7FavOt.NX4zjBUpxTK4jBEi"
+  - name: Warp Blades
+    type: ability
+    _id: eoSeH1ZZVlcmgspZ
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>4 Blood Tithe Points.</p><p>During this round, the melee attacks of all WORLD EATERS Threats improve their AP by 1 (i.e., from AP -1 to -2).</p>
+      display: true
+      abilityType: ""
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects:
+      - _id: 8tv9lHdyqyW6k6fF
+        name: Warp Blades
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("WORLD EATERS") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Warp Blades
+              trigger: dialog
+              script: "[Script.WarpBlades00000m]"
+              options:
+                hideScript: "[Script.WarpBlades00000h]"
+                activateScript: "[Script.WarpBlades00000a]"
+            - label: Until the End of the Round
+              trigger: endRound
+              script: "[Script.WarpBlades00001m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: WarpBlades
+        _key: "!actors.items.effects!heNoOBUVfp7FavOt.eoSeH1ZZVlcmgspZ.8tv9lHdyqyW6k6fF"
+    folder: null
+    sort: 2
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!heNoOBUVfp7FavOt.eoSeH1ZZVlcmgspZ"
+  - name: Rage-Fuelled Invigoration
+    type: ability
+    _id: mnz0MAWBxO65ibxm
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>3 Blood Tithe Points.</p><p>During this round, WORLD EATERS Threats increase their Speed by +1 when they Charge.</p>
+      display: true
+      abilityType: ""
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects:
+      - _id: PMEubqoo476B84nG
+        name: Rage-Fuelled Invigoration
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("WORLD EATERS") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Until the End of the Round
+              trigger: endRound
+              script: "[Script.RageFuelleRei00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: RageFuelledInvigoration
+        description: During this round, WORLD EATERS Threats increase their Speed by +1 when they Charge.
+        _key: "!actors.items.effects!heNoOBUVfp7FavOt.mnz0MAWBxO65ibxm.PMEubqoo476B84nG"
+    folder: null
+    sort: 3
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!heNoOBUVfp7FavOt.mnz0MAWBxO65ibxm"
+  - name: Martial Excellence
+    type: ability
+    _id: DukQ8MECzDaw0KdT
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>5 Blood Tithe Points.</p><p>During this round, the melee attacks made by WORLD EATERS Threats gain the Sustained quality.</p>
+      display: true
+      abilityType: ""
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects:
+      - _id: QV8wsLTJ3rFAFP8G
+        name: Martial Excellence
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("WORLD EATERS") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Sustained
+              trigger: prepareOwnedItemBaseData
+              script: "[Script.MartialExc8CW00m]"
+              options: {}
+            - label: Until the End of the Round
+              trigger: endRound
+              script: "[Script.MartialExc8CW01m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MartialExcellence
+        _key: "!actors.items.effects!heNoOBUVfp7FavOt.DukQ8MECzDaw0KdT.QV8wsLTJ3rFAFP8G"
+    folder: null
+    sort: 4
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!heNoOBUVfp7FavOt.DukQ8MECzDaw0KdT"
+  - name: Savage Guidance
+    type: ability
+    _id: 6pdOpd2dS0GPHJjM
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>5 Blood Tithe Points.</p><p>During this round, WORLD EATERS add +2 bonus dice to all melee attacks they attempt.</p>
+      display: true
+      abilityType: ""
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects:
+      - _id: PytjbsSAeU24emJh
+        name: Savage Guidance
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("WORLD EATERS") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Savage Guidance
+              trigger: dialog
+              script: "[Script.SavageGuidwkb00m]"
+              options:
+                hideScript: "[Script.SavageGuidwkb00h]"
+                activateScript: "[Script.SavageGuidwkb00a]"
+            - label: Until the End of the Round
+              trigger: endRound
+              script: "[Script.SavageGuidwkb01m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SavageGuidance
+        _key: "!actors.items.effects!heNoOBUVfp7FavOt.6pdOpd2dS0GPHJjM.PytjbsSAeU24emJh"
+    folder: null
+    sort: 5
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!heNoOBUVfp7FavOt.6pdOpd2dS0GPHJjM"
+  - name: Wrathful Devotion
+    type: ability
+    _id: HimfxVooVOvviDCh
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>4 Blood Tithe Points.</p><p>During this round, WORLD EATERS may re-roll a number of dice on their Determination rolls equal to the game’s Tier.</p>
+      display: true
+      abilityType: ""
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects:
+      - _id: zKdHlAFjh3rUgMF0
+        name: Wrathful Devotion
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("WORLD EATERS") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Wrathful Devotion
+              trigger: rollTest
+              script: "[Script.WrathfulDetYd00m]"
+              options: {}
+            - label: Until the End of the Round
+              trigger: endRound
+              script: "[Script.WrathfulDetYd01m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: WrathfulDevotion
+        _key: "!actors.items.effects!heNoOBUVfp7FavOt.HimfxVooVOvviDCh.zKdHlAFjh3rUgMF0"
+    folder: null
+    sort: 6
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!heNoOBUVfp7FavOt.HimfxVooVOvviDCh"
+  - name: Total Carnage
+    type: ability
+    _id: uG2QIKRtkKLeMjwd
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>6 Blood Tithe Points.</p><p>During this round, when a WORLD EATERS Threat makes a melee attack, the attack inflicts a minimum of 1 Wound as long as at least one Exalted Icon is rolled on the attack.</p>
+      display: true
+      abilityType: ""
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects:
+      - _id: JtQAekkNzLmVtwyz
+        name: Total Carnage
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("WORLD EATERS") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Minimum 1 Wound
+              trigger: applyDamage
+              script: "[Script.TotalCarnage000m]"
+              options: {}
+            - label: Until the End of the Round
+              trigger: endRound
+              script: "[Script.TotalCarnage001m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TotalCarnage
+        _key: "!actors.items.effects!heNoOBUVfp7FavOt.uG2QIKRtkKLeMjwd.JtQAekkNzLmVtwyz"
+    folder: null
+    sort: 7
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!heNoOBUVfp7FavOt.uG2QIKRtkKLeMjwd"
 effects: []
 sort: 0
 ownership:

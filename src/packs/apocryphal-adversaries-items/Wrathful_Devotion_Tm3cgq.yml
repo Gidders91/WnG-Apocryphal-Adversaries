@@ -1,0 +1,66 @@
+name: Wrathful Devotion
+type: ability
+_id: Tm3cgqOwVFjj8rx5
+img: modules/wng-core/assets/icons/abilities/ability.webp
+folder: 35E5UpehGBJP81kw
+sort: 0
+system:
+  dn: 0
+  type: ""
+  specification: ""
+  effect: ""
+  cost: 0
+  requirements: ""
+  description: <p>4 Blood Tithe Points.</p><p>During this round, WORLD EATERS may re-roll a number of dice on their Determination rolls equal to the game’s Tier.</p>
+  display: true
+  abilityType: ""
+  traits: []
+  damage:
+    base: 0
+    bonus: 0
+    rank: none
+  ed:
+    base: 0
+    bonus: 0
+    rank: none
+  ap:
+    base: 0
+    bonus: 0
+    rank: none
+  otherDamage:
+    mortalWounds: ""
+    wounds: ""
+    shock: ""
+  test:
+    dn: null
+    type: ""
+effects:
+  - _id: 673KPTVYu5VeKm6Z
+    name: Wrathful Devotion
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return !this.actor.hasKeyword("WORLD EATERS") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Wrathful Devotion
+          trigger: rollTest
+          script: "[Script.WrathfulDetYd00m]"
+          options: {}
+        - label: Until the End of the Round
+          trigger: endRound
+          script: "[Script.WrathfulDetYd01m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: WrathfulDevotion
+    _key: "!items.effects!Tm3cgqOwVFjj8rx5.673KPTVYu5VeKm6Z"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!Tm3cgqOwVFjj8rx5"

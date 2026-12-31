@@ -1,0 +1,90 @@
+name: Zephyr’s Grace
+type: ability
+_id: DS0zzI0x8LAiJl46
+img: modules/wng-core/assets/icons/abilities/ability.webp
+folder: umn4kvpLgbyJxf9e
+sort: 0
+system:
+  dn: 0
+  type: ""
+  specification: ""
+  effect: ""
+  cost: 0
+  requirements: ""
+  description: "<p>As a breath of air slips unseen and unheard through blades of grass in a night-time forest, so do the T’au filter swift and silent across the battlefield.</p><p>Effect: If this Prayer is successful, then while the Prayer remains in effect, a single group of allied T’au numbering no more than your Fellowship score, may add +Tier to their Defence so long as they moved in their previous turn.</p>"
+  display: true
+  abilityType: action
+  traits: []
+  damage:
+    base: 0
+    bonus: 0
+    rank: none
+  ed:
+    base: 0
+    bonus: 0
+    rank: none
+  ap:
+    base: 0
+    bonus: 0
+    rank: none
+  otherDamage:
+    mortalWounds: ""
+    wounds: ""
+    shock: ""
+  test:
+    dn: 3
+    type: skill
+    self: true
+    specification: persuasion
+effects:
+  - _id: GiI1YsXddk2NmwuU
+    name: Suffer Shock
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Item
+      scriptData:
+        - label: Suffer Shock
+          trigger: rollTest
+          script: "[Script.SufferShock00000]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: Invocations
+    _key: "!items.effects!DS0zzI0x8LAiJl46.GiI1YsXddk2NmwuU"
+  - _id: jjq8AhhnTBFhAgde
+    name: Zephyr’s Grace
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return !this.actor.hasKeyword(["T’AU EMPIRE","T'AU EMPIRE","T’AU","T'AU"]) || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Moved in Its Previous Turn
+          trigger: dialog
+          script: "[Script.ZephyrsGrace000m]"
+          options:
+            hideScript: "[Script.ZephyrsGrace000h]"
+            targeter: true
+        - label: Ends on the Source's Next Turn
+          trigger: updateCombat
+          script: "[Script.UntilSourceTurn0]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: ZephyrsGrace
+    _key: "!items.effects!DS0zzI0x8LAiJl46.jjq8AhhnTBFhAgde"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!DS0zzI0x8LAiJl46"

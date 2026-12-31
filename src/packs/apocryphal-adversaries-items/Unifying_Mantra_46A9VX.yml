@@ -1,0 +1,88 @@
+name: Unifying Mantra
+type: ability
+_id: 46A9VXNfrPWqipKF
+img: modules/wng-core/assets/icons/abilities/ability.webp
+folder: umn4kvpLgbyJxf9e
+sort: 0
+system:
+  dn: 0
+  type: ""
+  specification: ""
+  effect: ""
+  cost: 0
+  requirements: ""
+  description: "<p>With simple eloquence does the chanting of the Ethereal remind their comrades of their place within the Greater Good, and of how those of all castes are stronger when they stand shoulder to shoulder against adversity than when they strive alone.</p><p>Effect: If this Prayer is successful, then while the Prayer remains in effect, a single group of allied T’au numbering no more than your Fellowship score, may add +Tier to their Resolve and Conviction.</p>"
+  display: true
+  abilityType: action
+  traits: []
+  damage:
+    base: 0
+    bonus: 0
+    rank: none
+  ed:
+    base: 0
+    bonus: 0
+    rank: none
+  ap:
+    base: 0
+    bonus: 0
+    rank: none
+  otherDamage:
+    mortalWounds: ""
+    wounds: ""
+    shock: ""
+  test:
+    dn: 3
+    type: skill
+    self: true
+    specification: persuasion
+effects:
+  - _id: s0RjtTg7OSzKharj
+    name: Suffer Shock
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Item
+      scriptData:
+        - label: Suffer Shock
+          trigger: rollTest
+          script: "[Script.SufferShock00000]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: Invocations
+    _key: "!items.effects!46A9VXNfrPWqipKF.s0RjtTg7OSzKharj"
+  - _id: iZDYflLbM8SFR4wn
+    name: Unifying Mantra
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return !this.actor.hasKeyword(["T’AU EMPIRE","T'AU EMPIRE","T’AU","T'AU"]) || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Resolve and Conviction
+          trigger: prepareBaseData
+          script: "[Script.UnifyingMava900m]"
+          options: {}
+        - label: Ends on the Source's Next Turn
+          trigger: updateCombat
+          script: "[Script.UntilSourceTurn0]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: UnifyingMantra
+    _key: "!items.effects!46A9VXNfrPWqipKF.iZDYflLbM8SFR4wn"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!46A9VXNfrPWqipKF"

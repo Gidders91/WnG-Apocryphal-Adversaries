@@ -231,3 +231,23 @@ now. Checked in Foundry with sheets made from the sources, before the rebuild:
 | --- | --- | --- |
 | Legionary Aspiring Champion | Ruin: Command the Damned, Dark Pacts. Wrath: Let the Galaxy Burn | Pass |
 | "Sly" Marbo | Battlecry: From the Shadows. Reaction: One Man Army. Ruin: Into the Shadows | Pass |
+
+The full live check on the rebuilt packs of `b6371ca`, at Tier 5: 0 problems, against Gerhart and the Hammerhead. No ability name on the 601 Threats or in the items
+compendium starts with an action type.
+
+The Blood Tithe and the Invocations of the Ethereals as items of their own. Tested in `aoa-v9` at Tier 5, made from the sources before the rebuild, with real
+chat cards:
+
+| Test | Observed | Result |
+| --- | --- | --- |
+| Each of the five Invocations, by the Ethereal Caste Advisor | A DN 3 Persuasion test, 1d3 Shock, a button on the card. No Shock on a Wrath Critical | Pass |
+| Their effects on Breachers, a Devilfish, Kroot and Berzerkers | T'AU EMPIRE get four, the Kroot get Power of Tides, the Berzerkers none | Pass |
+| Unifying Mantra on Breachers | Resolve 1 becomes 6: + Tier | Pass |
+| The seven effects of The Blood Tithe | Six reach WORLD EATERS only, Spiteful Nullification the PSYKER only | Pass |
+| Warp Blades and Savage Guidance, Khornate Chainaxe and Bolt Pistol | Chainaxe: AP 0 becomes -1, 10 dice become 12. Pistol: no change | Pass |
+| Martial Excellence on Lord Invocatus | Coward's Bane gains Sustained, the pistol and the grenades do not | Pass |
+| Spiteful Nullification on a Weirdboy | Smite: DN 7 becomes 9. Hidden for a weapon | Pass |
+| Total Carnage against Resilience 212, all dice 6, then all 5 | 1 Wound, 0 Wounds | Pass |
+| Wrathful Devotion | A line on the card of a Determination roll, none on that of an attack | Pass |
+| A combat | The Blood Tithe ends with the round, the Invocations at the Ethereal's next turn | Pass |
+| Sheets of the three Ethereals, Angron, Exalted Eightbound and Invocatus | All entries, in the printed order | Pass |

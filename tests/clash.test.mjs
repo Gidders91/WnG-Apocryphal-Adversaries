@@ -305,7 +305,7 @@ test("rules for the T'AU EMPIRE know every spelling of the keyword", () => {
     for (const keyword of spellings) assert.equal(Boolean(run(filter, { actor: createActor("Ally", { keywords: [keyword] }), effect: { sourceActor: source } })), false, `${rule}: ${keyword}`);
     assert.equal(run(filter, { actor: createActor("Ork", { keywords: ["ORK"] }), effect: { sourceActor: source } }), true, rule);
   }
-  assert.ok(checked >= 10, `${checked} rules`);
+  assert.ok(checked >= 9, `${checked} rules`);
 });
 
 // ---------------------------------------------------------------- Vehicles

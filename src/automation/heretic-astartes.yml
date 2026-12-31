@@ -684,6 +684,30 @@ rules:
           if (!args.test?.weapon?.isMelee) return;
           $GainRuin
 
+  # ---- The Blood Tithe. Its points are counted by hand. What they buy lasts for the round
+  SpitefulNullification:
+    rules: [Spiteful Nullification]
+    transfer: { target: true, filter: 'return !this.actor.hasKeyword("PSYKER");' }
+    scripts: [{ add: { dn: 2 }, when: psychic }, &thisRound { trigger: endRound, label: Until the End of the Round, script: this.effect.delete(); }]
+  WarpBlades: { rules: [Warp Blades], transfer: &eaters { target: true, ally: WORLD EATERS }, scripts: [{ add: { ap: -1 }, when: melee }, *thisRound] }
+  RageFuelledInvigoration:
+    # Speed when charging is moved by hand, so this only marks the token
+    rules: [Rage-Fuelled Invigoration]
+    transfer: *eaters
+    description: During this round, WORLD EATERS Threats increase their Speed by +1 when they Charge.
+    scripts: [*thisRound]
+  MartialExcellence: { rules: [Martial Excellence], transfer: *eaters, scripts: [{ trait: [sustained], when: melee, label: Sustained }, *thisRound] }
+  SavageGuidance: { rules: [Savage Guidance], transfer: *eaters, scripts: [{ add: { pool: 2 }, when: melee }, *thisRound] }
+  WrathfulDevotion: { rules: [Wrathful Devotion], transfer: *eaters, scripts: [{ note: "May re-roll dice equal to the game's Tier", when: determination }, *thisRound] }
+  TotalCarnage:
+    rules: [Total Carnage]
+    transfer: *eaters
+    scripts:
+      - trigger: applyDamage
+        label: Minimum 1 Wound
+        script: 'if (args.test?.weapon?.isMelee && args.test.result.dice.some(d => d.result == 6) && !args.report.determination) args.wounds = Math.max(1, args.wounds);'
+      - *thisRound
+
   # ---- World Eaters
   TheRedAngel:
     rules: [The Red Angel]

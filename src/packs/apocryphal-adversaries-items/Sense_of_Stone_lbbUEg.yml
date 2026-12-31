@@ -1,0 +1,90 @@
+name: Sense of Stone
+type: ability
+_id: lbbUEg39n9hofADD
+img: modules/wng-core/assets/icons/abilities/ability.webp
+folder: umn4kvpLgbyJxf9e
+sort: 0
+system:
+  dn: 0
+  type: ""
+  specification: ""
+  effect: ""
+  cost: 0
+  requirements: ""
+  description: "<p>As stone resists the onslaught of the other elements in their endless quest to wear it away, so do the T’au exhibit that same unbending resilience. The result is a nigh-supernatural fortitude that sees them shrug off even the most punishing blows.</p><p>Effect: If this Prayer is successful, then while the Prayer remains in effect, a single group of allied T’au numbering no more than your Fellowship score, may ignore all Shock suffered when rolling Determination.</p>"
+  display: true
+  abilityType: action
+  traits: []
+  damage:
+    base: 0
+    bonus: 0
+    rank: none
+  ed:
+    base: 0
+    bonus: 0
+    rank: none
+  ap:
+    base: 0
+    bonus: 0
+    rank: none
+  otherDamage:
+    mortalWounds: ""
+    wounds: ""
+    shock: ""
+  test:
+    dn: 3
+    type: skill
+    self: true
+    specification: persuasion
+effects:
+  - _id: yQuhfCA7RX8rtfn2
+    name: Suffer Shock
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Item
+      scriptData:
+        - label: Suffer Shock
+          trigger: rollTest
+          script: "[Script.SufferShock00000]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: Invocations
+    _key: "!items.effects!lbbUEg39n9hofADD.yQuhfCA7RX8rtfn2"
+  - _id: zFL5c7TyNxLt0800
+    name: Sense of Stone
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return !this.actor.hasKeyword(["T’AU EMPIRE","T'AU EMPIRE","T’AU","T'AU"]) || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Ignore Shock
+          trigger: dialog
+          script: "[Script.IgnoreShock00000]"
+          options:
+            hideScript: "[Script.NotDetermination]"
+            activateScript: "[Script.IsDetermination0]"
+        - label: Ends on the Source's Next Turn
+          trigger: updateCombat
+          script: "[Script.UntilSourceTurn0]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: SenseOfStone
+    _key: "!items.effects!lbbUEg39n9hofADD.zFL5c7TyNxLt0800"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!lbbUEg39n9hofADD"

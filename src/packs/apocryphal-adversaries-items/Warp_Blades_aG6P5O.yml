@@ -1,0 +1,68 @@
+name: Warp Blades
+type: ability
+_id: aG6P5O2tP0WNu8zx
+img: modules/wng-core/assets/icons/abilities/ability.webp
+folder: 35E5UpehGBJP81kw
+sort: 0
+system:
+  dn: 0
+  type: ""
+  specification: ""
+  effect: ""
+  cost: 0
+  requirements: ""
+  description: <p>4 Blood Tithe Points.</p><p>During this round, the melee attacks of all WORLD EATERS Threats improve their AP by 1 (i.e., from AP -1 to -2).</p>
+  display: true
+  abilityType: ""
+  traits: []
+  damage:
+    base: 0
+    bonus: 0
+    rank: none
+  ed:
+    base: 0
+    bonus: 0
+    rank: none
+  ap:
+    base: 0
+    bonus: 0
+    rank: none
+  otherDamage:
+    mortalWounds: ""
+    wounds: ""
+    shock: ""
+  test:
+    dn: null
+    type: ""
+effects:
+  - _id: YIjhIkajlFoTF7Tb
+    name: Warp Blades
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return !this.actor.hasKeyword("WORLD EATERS") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Warp Blades
+          trigger: dialog
+          script: "[Script.WarpBlades00000m]"
+          options:
+            hideScript: "[Script.WarpBlades00000h]"
+            activateScript: "[Script.WarpBlades00000a]"
+        - label: Until the End of the Round
+          trigger: endRound
+          script: "[Script.WarpBlades00001m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: WarpBlades
+    _key: "!items.effects!aG6P5O2tP0WNu8zx.YIjhIkajlFoTF7Tb"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!aG6P5O2tP0WNu8zx"

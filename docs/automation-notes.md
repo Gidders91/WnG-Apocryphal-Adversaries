@@ -5,7 +5,7 @@ the README explains the format. Last updated for W&G 8.3.0 and Foundry 14.
 
 ## State
 
-- All ten factions are scripted: 1,313 rules, 1,994 scripts, 4,116 effects, 135 Fear or Terror tests.
+- All ten factions are scripted: 1,319 rules, 2,005 scripts, 4,201 effects, 135 Fear or Terror tests.
 - About 430 distinct rules stay as text. Most are movement, extra attacks or turns, summoning, Ruin refunds,
   lists of known powers, or options for the GM.
 - The seven rounds in `live-testing.md` were played in Foundry on 30 December 2026. `sweep-report.md` is the check of the whole
@@ -13,8 +13,7 @@ the README explains the format. Last updated for W&G 8.3.0 and Foundry 14.
 
 ## Open questions
 
-- **Printed content that is not an item.** The rituals of the Thousand Sons (p.123), the Blood Tithe of the World Eaters
-  (p.153), and Mont'ka and Kauyon of the T'au are text on their Threats. The Vehicle AI (T'au p.52, a crew member with
+- **Printed content that is not an item.** Mont'ka and Kauyon of the T'au are text on their Threats. The Vehicle AI (T'au p.52, a crew member with
   Default 3, Awareness 4, Ballistic Skill 4 and Pilot 4) is in the notes of the vehicles.
 - **Warbike ov da Aporkalypse.** The book prints its Wounds as "17 (12)" and does not explain the bracket. The sheet has 17.
 - **Aspect Armour and Ghostplate without Power Field.** Crimson Hunter, Nuadhu, Shining Spears and their Exarch,
@@ -128,6 +127,11 @@ the README explains the format. Last updated for W&G 8.3.0 and Foundry 14.
   the others are text.
 - The nine Ritual Effects (p.123 and 124) are items, and each of the seven Threats with Cabbalistic Rituals has them all. They are text: the points are
   counted by hand.
+- **The Blood Tithe** (p.153): its seven effects are items, and each of the eight World Eaters has them all. The points are counted by hand. The GM uses the
+  effect, targets everyone it reaches and applies it from the card. It ends with the round.
+  - Rage-Fuelled Invigoration only marks the token: neither this module nor the premium ones automate Speed on a Charge.
+  - Total Carnage: a melee attack with a 6 deals at least 1 Wound. If the target rolled Determination, its result stands.
+- **Invocations of the Ethereals** (T'au p.34): five items, on all three Ethereals. Each has its own DN 3 Persuasion test and its 1d3 Shock.
 - **Powers of the C'Tan** are six items. The ability on the Shards links to them: drag the one that the Shard knows onto its sheet. Each costs 1 Ruin.
   - Roll Damage gives the Mortal Wounds, one roll for all targets. The Conditions come with the damage. Restrained and Blinded end with the victim's
     next turn. Whoever was already Restrained or Blinded stays so.

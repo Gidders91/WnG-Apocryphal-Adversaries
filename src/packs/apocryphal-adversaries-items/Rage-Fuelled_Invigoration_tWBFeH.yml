@@ -1,0 +1,63 @@
+name: Rage-Fuelled Invigoration
+type: ability
+_id: tWBFeHoDPoxNoLHU
+img: modules/wng-core/assets/icons/abilities/ability.webp
+folder: 35E5UpehGBJP81kw
+sort: 0
+system:
+  dn: 0
+  type: ""
+  specification: ""
+  effect: ""
+  cost: 0
+  requirements: ""
+  description: <p>3 Blood Tithe Points.</p><p>During this round, WORLD EATERS Threats increase their Speed by +1 when they Charge.</p>
+  display: true
+  abilityType: ""
+  traits: []
+  damage:
+    base: 0
+    bonus: 0
+    rank: none
+  ed:
+    base: 0
+    bonus: 0
+    rank: none
+  ap:
+    base: 0
+    bonus: 0
+    rank: none
+  otherDamage:
+    mortalWounds: ""
+    wounds: ""
+    shock: ""
+  test:
+    dn: null
+    type: ""
+effects:
+  - _id: RTJSZVloL6uTQbv8
+    name: Rage-Fuelled Invigoration
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return !this.actor.hasKeyword("WORLD EATERS") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Until the End of the Round
+          trigger: endRound
+          script: "[Script.RageFuelleRei00m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: RageFuelledInvigoration
+    description: During this round, WORLD EATERS Threats increase their Speed by +1 when they Charge.
+    _key: "!items.effects!tWBFeHoDPoxNoLHU.RTJSZVloL6uTQbv8"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!tWBFeHoDPoxNoLHU"

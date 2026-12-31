@@ -142,53 +142,46 @@ rules:
     scripts:
       - { note: "May re-roll dice equal to the game's Tier", when: skill }
       - { trigger: endTurn, label: Until the End of Its Turn, script: this.effect.delete(); }
-  # Threats have no Rank, so Power of Tides uses the Tier
+  # The Ethereal tests Persuasion, then applies the Invocation's effect
   Invocations:
-    rules: [Invocations of the Ethereals]
-    skipActors: [Ethereal Caste Advisor] # has an item for each
-    effects:
-      - &tides
-        name: Power of Tides
-        transfer: { target: true, ally: "T’AU AUXILIARIES" }
-        until: true
-        scripts: [{ add: { ed: tier }, when: attack }]
-      - &stone
-        name: Sense of Stone
-        transfer: { target: true, ally: "T’AU EMPIRE" }
-        until: true
-        scripts: [{ trigger: dialog, label: Ignore Shock, script: $IgnoreShock, hide: $NotDetermination, activate: $IsDetermination }]
-      - &fire
-        name: Storm of Fire
-        transfer: { target: true, ally: "T’AU EMPIRE" }
-        until: true
-        scripts: [{ label: Multi-Action, add: { dn: -tier }, when: attack, ask: true }]
-      - &mantra
-        name: Unifying Mantra
-        transfer: { target: true, ally: "T’AU EMPIRE" }
-        until: true
-        scripts:
-          - trigger: prepareBaseData
-            label: Resolve and Conviction
-            script: |
-              let { resolve, conviction } = this.actor.system.combat;
-              if (!resolve) return; // A vehicle has no Resolve
-              resolve.bonus += game.settings.get("wrath-and-glory", "tier");
-              conviction.bonus += game.settings.get("wrath-and-glory", "tier");
-      - &grace
-        name: "Zephyr's Grace"
-        transfer: { target: true, ally: "T’AU EMPIRE" }
-        until: true
-        scripts: [{ label: Moved in Its Previous Turn, add: { dn: tier }, when: attack, ask: true, targeter: true }]
-  InvocationTest:
-    rules: [Invocations of the Ethereals]
+    rules: [Storm of Fire, Sense of Stone, Power of Tides, Unifying Mantra, "Zephyr's Grace"]
     set: { test: { self: true, dn: 3, type: skill, specification: persuasion } }
+    name: Suffer Shock
     transfer: item
     scripts: [{ trigger: rollTest, label: Suffer Shock, script: $SufferShock }]
-  InvocationTides: { rules: ["Invocation: Power of Tides"], effects: [*tides] }
-  InvocationStone: { rules: ["Invocation: Sense of Stone"], effects: [*stone] }
-  InvocationFire: { rules: ["Invocation: Storm of Fire"], effects: [*fire] }
-  InvocationMantra: { rules: ["Invocation: Unifying Mantra"], effects: [*mantra] }
-  InvocationGrace: { rules: ["Invocation: Zephyr's Grace"], effects: [*grace] }
+  StormOfFire:
+    rules: [Storm of Fire]
+    transfer: { target: true, ally: "T’AU EMPIRE" }
+    until: true
+    scripts: [{ label: Multi-Action, add: { dn: -tier }, when: attack, ask: true }]
+  SenseOfStone:
+    rules: [Sense of Stone]
+    transfer: { target: true, ally: "T’AU EMPIRE" }
+    until: true
+    scripts: [{ trigger: dialog, label: Ignore Shock, script: $IgnoreShock, hide: $NotDetermination, activate: $IsDetermination }]
+  PowerOfTides:
+    # Threats have no Rank, so it uses the Tier
+    rules: [Power of Tides]
+    transfer: { target: true, ally: "T’AU AUXILIARIES" }
+    until: true
+    scripts: [{ add: { ed: tier }, when: attack }]
+  UnifyingMantra:
+    rules: [Unifying Mantra]
+    transfer: { target: true, ally: "T’AU EMPIRE" }
+    until: true
+    scripts:
+      - trigger: prepareBaseData
+        label: Resolve and Conviction
+        script: |
+          let { resolve, conviction } = this.actor.system.combat;
+          if (!resolve) return; // A vehicle has no Resolve
+          resolve.bonus += game.settings.get("wrath-and-glory", "tier");
+          conviction.bonus += game.settings.get("wrath-and-glory", "tier");
+  ZephyrsGrace:
+    rules: ["Zephyr's Grace"]
+    transfer: { target: true, ally: "T’AU EMPIRE" }
+    until: true
+    scripts: [{ label: Moved in Its Previous Turn, add: { dn: tier }, when: attack, ask: true, targeter: true }]
   ParadoxOfDuality:
     rules: [Paradox of Duality]
     scripts:

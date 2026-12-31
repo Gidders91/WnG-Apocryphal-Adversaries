@@ -23,6 +23,28 @@ function offer(option, { fields, ...args }, context = {}) {
 const ranged = (...traits) => createWeapon("ranged", "Lasgun", traits);
 const targeting = (...actors) => (game.user.targets = new Set(actors.map(token)));
 
+// ---------------------------------------------------------------- The Blood Tithe
+
+test("the effects of The Blood Tithe change what they print, and only that", async () => {
+  const world = createWorld("melee");
+  const changes = (name, args, label = name) => offer(script(item(name), label), { actor: world.attacker, ...args });
+  const [melee, shooting] = [{ weapon: createWeapon("melee", "Chainaxe") }, { weapon: ranged() }];
+  const before = createFields();
+  assert.equal(changes("Warp Blades", melee).fields.ap.value, before.ap.value - 1);
+  assert.equal(changes("Savage Guidance", melee).fields.pool, before.pool + 2);
+  for (const name of ["Warp Blades", "Savage Guidance"]) assert.deepEqual([changes(name, melee).ticked, changes(name, shooting).hidden], [true, true], name);
+  assert.equal(changes("Spiteful Nullification", { skill: "psychicMastery" }).fields.difficulty, before.difficulty + 2);
+  assert.ok(changes("Spiteful Nullification", melee).hidden);
+
+  const carnage = script(item("Total Carnage"), "Minimum 1 Wound").script;
+  const wounds = (kind, dice, given = 0, determination = null) => {
+    const args = { wounds: given, report: { determination }, test: { weapon: createWeapon(kind, "Weapon"), result: { dice: dice.map((result) => ({ result })) } } };
+    run(carnage, {}, args);
+    return args.wounds;
+  };
+  assert.deepEqual([wounds("melee", [2, 6]), wounds("melee", [2, 5]), wounds("ranged", [6]), wounds("melee", [6], 4), wounds("melee", [6], 0, {})], [1, 0, 0, 4, 0]);
+});
+
 // ---------------------------------------------------------------- Weapon traits
 
 test("Marked is ticked for T'au attackers only, and T'AU EMPIRE uses one up", async () => {

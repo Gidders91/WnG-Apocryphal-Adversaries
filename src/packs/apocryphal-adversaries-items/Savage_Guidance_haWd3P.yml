@@ -1,0 +1,68 @@
+name: Savage Guidance
+type: ability
+_id: haWd3Pv6zuLzeKSE
+img: modules/wng-core/assets/icons/abilities/ability.webp
+folder: 35E5UpehGBJP81kw
+sort: 0
+system:
+  dn: 0
+  type: ""
+  specification: ""
+  effect: ""
+  cost: 0
+  requirements: ""
+  description: <p>5 Blood Tithe Points.</p><p>During this round, WORLD EATERS add +2 bonus dice to all melee attacks they attempt.</p>
+  display: true
+  abilityType: ""
+  traits: []
+  damage:
+    base: 0
+    bonus: 0
+    rank: none
+  ed:
+    base: 0
+    bonus: 0
+    rank: none
+  ap:
+    base: 0
+    bonus: 0
+    rank: none
+  otherDamage:
+    mortalWounds: ""
+    wounds: ""
+    shock: ""
+  test:
+    dn: null
+    type: ""
+effects:
+  - _id: DmgLLi7bHDvppHO9
+    name: Savage Guidance
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return !this.actor.hasKeyword("WORLD EATERS") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Savage Guidance
+          trigger: dialog
+          script: "[Script.SavageGuidwkb00m]"
+          options:
+            hideScript: "[Script.SavageGuidwkb00h]"
+            activateScript: "[Script.SavageGuidwkb00a]"
+        - label: Until the End of the Round
+          trigger: endRound
+          script: "[Script.SavageGuidwkb01m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: SavageGuidance
+    _key: "!items.effects!haWd3Pv6zuLzeKSE.DmgLLi7bHDvppHO9"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!haWd3Pv6zuLzeKSE"
