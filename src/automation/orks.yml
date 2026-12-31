@@ -556,6 +556,16 @@ rules:
     # The old "mortalWounds" field stops the item loading in W&G 8, so use the current one
     rules: [Da Krunch, "Bitin' Jaws"]
     set: { damage: { enabled: true, otherDamage: { mortal: 1d3, wounds: "0", shock: "0" } } }
+  DaKrunch:
+    # The Mortal Wounds are the power's damage
+    rules: [Da Krunch]
+    transfer: target
+    scripts:
+      - trigger: immediate
+        label: Prone, or Staggered if Already Prone
+        script: |
+          await this.actor.addCondition(this.actor.hasCondition("prone") ? "staggered" : "prone");
+          return false;
   SquigglyCurse:
     rules: [Squiggly Curse]
     set: { damage: { enabled: true, otherDamage: { mortal: 1d3, wounds: "0", shock: "0" } } }
@@ -565,6 +575,20 @@ rules:
           - { trigger: preComputeDamage, label: Add Tier, script: 'args.modifiers.mortal.push({ label: "Tier", value: this.actor.system.advances.tier });' }
 
   # ---- Adversary Traits and Shiny Gubbinz (compendium items)
+  Roadkilla:
+    rules: [Roadkilla]
+    name: "Roadkilla [1d3]"
+    transfer: target
+    condition: prone
+    inflicts: 1d3
+    scripts:
+      - trigger: immediate
+        label: 1 Ruin
+        script: |
+          // Paid by the Ork, not by the victim
+          let source = this.effect.sourceActor;
+          if (source) await source.spend("system.resources.ruin", 1) || game.wng.RuinGloryCounter.changeCounter(-1, "ruin");
+          return false;
   Beastgob:
     rules: [Beastgob]
     effects:

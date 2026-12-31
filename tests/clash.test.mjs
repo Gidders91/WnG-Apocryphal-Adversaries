@@ -431,3 +431,163 @@ test("only the highest Untouchable counts, whether the psyker or the target of t
   assert.equal(cast([culexus.own, culexus.target], { skill: "ballisticSkill" }), 0);
   assert.equal(cast([culexus.own, culexus.target], { psyker: false }), 0);
 });
+
+// ---------------------------------------------------------------- Rules that name a Condition but offered no effect for it
+
+const ours = (i) => (i.effects ?? []).filter((e) => e.flags?.[MODULE]?.automation && e.flags[MODULE].automation !== "Inflict");
+const effectOf = (i, name = i.name) => ours(i).find((e) => e.name === name) ?? assert.fail(`${i.name} has no effect ${name}`);
+const mortal = (n) => `Victim takes 0 damage {"mortal":${n}}`;
+
+test("an effect that does its work at once does not stay on whoever it is applied to", () => {
+  // The Warhammer Library keeps an effect unless every "immediate" script of it returns false
+  for (const entry of all) {
+    for (const effect of ours(entry.item)) {
+      const immediate = effect.system.scriptData.filter((s) => s.trigger === "immediate");
+      if (immediate.length < 2 || immediate.length < effect.system.scriptData.length || effect.system.changes?.length) continue;
+      const ends = immediate.map((s) => /return false;$/.test(code(s.script).trim()));
+      assert.ok(ends.every((e) => e === ends[0]), `${named(entry)}: ${effect.name}`);
+    }
+  }
+});
+
+// Rolls come from the list, in order. "log" gets what happens to the victim, without messages and rolls
+async function apply(effect, { rolls = [], passes = false, victim = createActor("Victim"), has = [], trigger = "immediate" } = {}) {
+  const RealRoll = globalThis.Roll;
+  globalThis.Roll = class {
+    constructor(formula) { this.formula = String(formula); }
+    async evaluate() {
+      assert.ok(rolls.length, `${effect.name} rolls ${this.formula} as well`);
+      this.total = rolls.shift();
+      this.dice = [{ results: [{ result: this.total, value: this.total === 6 ? 2 : this.total > 3 ? 1 : 0 }], total: this.total }];
+      return this;
+    }
+    async roll() { return this.evaluate(); }
+    async toMessage() {}
+  };
+  for (const id of has) victim.statuses.add(id);
+  let late = null;
+  const arrive = async () => { const id = late; late = null; if (id) await victim.addCondition(id); };
+  const add = victim.addCondition;
+  victim.addCondition = async (id, ...more) => { await arrive(); if (!victim.statuses.has(id)) await add(id, ...more); victim.statuses.add(id); };
+  const remove = victim.removeCondition;
+  victim.removeCondition = async (id) => { if (victim.statuses.has(id)) await remove(id); victim.statuses.delete(id); };
+  const suffer = victim.applyDamage;
+  victim.applyDamage = async (...a) => { await arrive(); return suffer(...a); };
+  const asked = [];
+  for (const kind of ["setupAttributeTest", "setupGenericTest"]) victim[kind] = async (what, { fields }) => {
+    asked.push(`${what} DN ${fields.difficulty}`);
+    // The system adds Terror without waiting for it, so it arrives with the next change to the victim
+    if (what === "terror" && !passes && !victim.statuses.has("terror")) late = "terror";
+    return { result: { isSuccess: passes } };
+  };
+  clearLog();
+  const returned = [];
+  try {
+    const source = createActor("Source", { side: 2 });
+    const [, specifier] = effect.name.match(/\[(.*)\]$/) ?? [];
+    const self = { name: effect.name, specifier, sourceActor: source, async delete() { log.push("ends"); } };
+    for (const s of effect.system.scriptData.filter((s) => s.trigger === trigger)) {
+      returned.push(await runAsync(s.script, { actor: victim, effect: self, script: { message() {}, notification() {}, getChatData: () => ({}) } }));
+    }
+  } finally { globalThis.Roll = RealRoll; }
+  await arrive();
+  assert.deepEqual(rolls, [], `${effect.name} does not roll everything`);
+  return { asked, log: log.filter((l) => /^(Victim|ends)/.test(l)), stays: !returned.every((v) => v === false) }; // as the Warhammer Library decides it
+}
+
+const skips = (effect, victim, source = createActor("Source", { side: 2 })) => Boolean(effect.system.transferData.filter && run(effect.system.transferData.filter, { actor: victim, effect: { sourceActor: source } }));
+
+test("Da Krunch knocks prone, and staggers whoever was already prone", async () => {
+  for (const owner of ["Old Zogwort", "Weirdboy"]) {
+    const krunch = effectOf(item("Da Krunch", owner));
+    assert.equal(type(krunch), "target");
+    assert.deepEqual((await apply(krunch)).log, ["Victim gains prone"]);
+    assert.deepEqual(await apply(krunch, { has: ["prone"] }), { asked: [], log: ["Victim gains staggered"], stays: false });
+  }
+});
+
+test("Infernal Pacts offers the two Pacts that name a Condition", async () => {
+  const pacts = item("Infernal Pacts", "Infernal Master");
+  assert.deepEqual(ours(pacts).map((e) => e.name), ["Bladed Maelstrom [1d3]", "Fires of the Abyss [1d3]"]);
+  const [maelstrom, fires] = ours(pacts);
+  assert.equal(maelstrom.system.transferData.area.radius, "9");
+  assert.ok(skips(maelstrom, createActor("Friend", { side: 2 })) && !skips(maelstrom, createActor("Victim")));
+  assert.equal(type(fires), "target");
+  assert.ok(ours(pacts).every((e) => e.system.transferData.testIndependent && e.description), "a talent needs its button, and each Pact its text");
+  assert.deepEqual((await apply(maelstrom, { rolls: [2] })).log, ['Victim gains pinned {"wrath-and-glory":{"value":3}}', mortal(2)]);
+  assert.deepEqual((await apply(fires, { rolls: [3] })).log, ["Victim gains onfire", mortal(3)]);
+});
+
+test("Powers of the C'Tan offers the three powers that name a Condition", async () => {
+  for (const shard of ["Deceiver", "Nightbringer", "Void Dragon"]) {
+    const powers = threats.find((t) => t.name.endsWith(`Shard of the ${shard}`)).items.find((i) => /^Powers of the C.Tan$/.test(i.name));
+    assert.deepEqual(ours(powers).map((e) => e.name), ["Cosmic Fire [1d3 + 3]", "Seismic Assault [1d3 + 2]", "Sky of Falling Stars [1d3 + 2]"]);
+    const [fire, quake, stars] = ours(powers);
+    assert.equal(fire.system.transferData.area.radius, "9");
+    assert.ok(skips(fire, createActor("Friend", { side: 2 })) && !skips(fire, createActor("Victim")));
+    assert.deepEqual(await apply(fire, { rolls: [5] }), { asked: [], log: ["Victim gains onfire", mortal(5)], stays: false });
+
+    // Restrained and Blinded last until the end of the victim's next turn, Prone does not end by itself
+    for (const [effect, id, gains] of [[quake, "restrained", ["Victim gains prone", "Victim gains restrained"]], [stars, "blinded", ["Victim gains blinded"]]]) {
+      assert.equal(type(effect), "target");
+      const first = await apply(effect, { rolls: [4] });
+      assert.deepEqual([first.log, first.stays], [[mortal(4), ...gains], true]);
+      assert.deepEqual((await apply(effect, { has: [id, "prone"], trigger: "endTurn" })).log, ["ends"]);
+      assert.deepEqual((await apply(effect, { has: [id, "prone"], trigger: "deleteEffect" })).log, [`Victim loses ${id}`]);
+      // A longer one that the victim already has is not cut short
+      const again = await apply(effect, { rolls: [4], has: [id, "prone"] });
+      assert.deepEqual([again.log, again.stays], [[mortal(4)], false]);
+    }
+  }
+});
+
+test("Burning Omen deals its Mortal Wounds, and an Agility test keeps the fire off", async () => {
+  const omen = effectOf(item("Annihilation: Burning Omen", "Avatar of Kaela Mensha Khaine"), "Burning Omen [1d3]");
+  assert.equal(omen.system.transferData.area.radius, "6");
+  const avatar = createActor("Avatar", { side: 2 });
+  assert.ok(skips(omen, avatar, avatar), "the slain Avatar is not a victim");
+  assert.ok(!skips(omen, createActor("Friend", { side: 2 }), avatar), "all creatures, so friends as well");
+  assert.deepEqual(await apply(omen, { rolls: [2] }), { asked: ["agility DN 3"], log: [mortal(2), "Victim gains onfire"], stays: false });
+  assert.deepEqual((await apply(omen, { rolls: [2], passes: true })).log, [mortal(2)]);
+  assert.deepEqual(await apply(omen, { rolls: [2], victim: createActor("Victim", { type: "vehicle" }) }), { asked: [], log: [mortal(2)], stays: false });
+});
+
+test("Agonise Machine Spirits restrains vehicles only", async () => {
+  const agonise = effectOf(item("Agonise Machine Spirits", "Vashtorr the Arkifane"), "Restrained");
+  assert.ok(skips(agonise, createActor("Victim")) && !skips(agonise, createActor("Victim", { type: "vehicle" })));
+  assert.deepEqual((await apply(agonise)).log, ["Victim gains restrained"]);
+});
+
+test("Desecration of Worlds rolls 1d6 for whoever it is applied to", async () => {
+  const desecration = effectOf(item("Desecration of Worlds"));
+  assert.equal(type(desecration), "target");
+  assert.deepEqual(await apply(desecration, { rolls: [6] }), { asked: [], log: [mortal(1), "Victim gains staggered"], stays: false });
+  for (const face of [1, 5]) assert.deepEqual(await apply(desecration, { rolls: [face] }), { asked: [], log: [], stays: false });
+});
+
+test("Psychic Maelstrom throws whoever fails the Strength test", async () => {
+  const maelstrom = effectOf(item("Psychic Maelstrom"));
+  assert.equal(maelstrom.system.transferData.area.radius, "6");
+  assert.ok(skips(maelstrom, createActor("Friend", { side: 2 })) && skips(maelstrom, createActor("Tank", { type: "vehicle" })) && !skips(maelstrom, createActor("Victim")));
+  assert.deepEqual(await apply(maelstrom, { rolls: [3] }), { asked: ["strength DN 4"], log: ["Victim gains prone", mortal(3)], stays: false });
+  assert.deepEqual((await apply(maelstrom, { passes: true })).log, []);
+});
+
+test("Phantasmagoria rolls 1d6 for whoever fails the Terror test", async () => {
+  const visions = effectOf(item("Phantasmagoria"));
+  assert.equal(visions.system.transferData.area.radius, "10");
+  assert.ok(skips(visions, createActor("Friend", { side: 2 })) && skips(visions, createActor("Tank", { type: "vehicle" })) && !skips(visions, createActor("Victim")));
+  const asked = ["terror DN 5"];
+  assert.deepEqual(await apply(visions, { passes: true }), { asked, log: [], stays: false });
+  for (const face of [1, 2]) assert.deepEqual(await apply(visions, { rolls: [face, 3] }), { asked, log: ["Victim gains terror", mortal(3)], stays: false });
+  for (const face of [3, 4]) assert.deepEqual((await apply(visions, { rolls: [face] })).log, ["Victim gains terror", "Victim gains restrained"]);
+  for (const face of [5, 6]) assert.deepEqual((await apply(visions, { rolls: [face] })).log, ["Victim gains terror", "Victim gains frenzied", "Victim loses terror"]);
+  assert.deepEqual((await apply(visions, { rolls: [6], has: ["terror"] })).log, ["Victim gains frenzied"], "Terror from something else stays");
+});
+
+test("Roadkilla costs its owner 1 Ruin", async () => {
+  const roadkilla = effectOf(item("Roadkilla"), "Roadkilla [1d3]");
+  assert.ok(type(roadkilla) === "target" && roadkilla.system.transferData.testIndependent);
+  assert.ok(roadkilla.system.scriptData.some((s) => /sourceActor/.test(code(s.script)) && /spend\("system\.resources\.ruin", 1\)/.test(code(s.script))));
+  assert.deepEqual(await apply(roadkilla, { rolls: [2] }), { asked: [], log: ["Victim gains prone", mortal(2)], stays: false });
+});

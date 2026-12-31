@@ -339,6 +339,21 @@ rules:
     scripts: [{ note: May re-roll failures, when: attack, if: charging }]
 
   # ---- Psykana discipline
+  PsychicMaelstrom:
+    # A vehicle has no Strength
+    rules: [Psychic Maelstrom]
+    transfer: { area: 6, filter: 'return this.actor.type == "vehicle" || this.actor.sameSideAs(this.effect.sourceActor);' }
+    scripts:
+      - trigger: immediate
+        label: DN 4 Strength Test
+        script: |
+          let test = await this.actor.setupAttributeTest("strength", { fields: { difficulty: 4 }, appendTitle: ` - ${this.effect.name}` });
+          if (!test || test.result.isSuccess) return false;
+          let mortal = (await new Roll("1d3").evaluate()).total;
+          this.script.message(`<strong>${this.actor.name}</strong> is flung ${mortal} metres in a random direction and suffers ${mortal} Mortal Wounds`);
+          await this.actor.addCondition("prone");
+          $DealMortal
+          return false;
   GazeOfTheEmperor:
     rules: [Gaze of the Emperor]
     transfer: target

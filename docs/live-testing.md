@@ -168,4 +168,33 @@ After the clash review, in `aoa-v9` at Tier 1, 31 December 2026. The packs were 
 | Xenos Fire Warrior beside Aun’Va | Has the aura | Pass |
 | Fists of Gork | Strength 5 became 9. The Potency choices are in the list, not spent in this test | Pass |
 
-Not tested here: spending the Potency of the four Ork powers, and the new packs themselves.
+After the rebuild (commit 9bb0906), from the packs, in `aoa-v9` at Tier 5:
+
+| Test | Observed | Result |
+| --- | --- | --- |
+| The full check, Gerhart and the Hammerhead targeted | 0 problems in 601 Threats and 791 items | Pass |
+| Every test of the table above | The same results as at Tier 1 | Pass |
+| Fists of Gork, 3 Potency: twice Strength, once ED | Strength 5 became 11 instead of 9. ED 3 became 4 in melee, a Slugga keeps its own | Pass |
+| Da Krunch, no Potency, 2 and 4, every die a 6 | 3, 4 and 5 Mortal Wounds | Pass |
+| Warpath, no Potency and 2 | +2 dice, +4 dice | Pass |
+| Roar of Mork, no Potency and 2, on an enemy | Fear test DN 3 became 5, and 7 | Pass |
+| Hive Fleet: Gorgon | Claws give Poisoned 5, Toxic Lashes 10 instead of 5, a Fleshborer nothing | Pass |
+| Every weapon of 74 Threats, which cover the 114 combat scripts that use the Tier, on an Agent, a Mob, a vehicle, two targets and none | 630 attacks, no fault of this module | Pass |
+
+Found: nine rules name a Condition and offered no effect for it, such as Da Krunch. They have one now. Tested in `aoa-v9` at Tier 5, made
+from the sources before the rebuild, on an Agent, a Mob of 10 Termagants, a Devilfish and an ally of the attacker:
+
+| Test | Observed | Result |
+| --- | --- | --- |
+| Da Krunch (Old Zogwort, Weirdboy), once and twice | On the card. Prone, then Staggered as well | Pass |
+| Infernal Pacts | A button on the sheet for each. Pinned 3 and On Fire, 1d3 Mortal Wounds, a Mob loses members. The ally is spared | Pass |
+| Powers of the C'Tan, all three Shards | Cosmic Fire: On Fire. Seismic Assault: Prone, Restrained. Sky of Falling Stars: Blinded | Pass |
+| The same in combat | Restrained and Blinded end with the victim's next turn, Prone stays. An older Restrained stays | Pass |
+| Burning Omen, Agility test failed and passed | On Fire, nothing. Mortal Wounds for all but the Avatar, the ally included | Pass |
+| Agonise Machine Spirits on an Agent and a Devilfish | Nothing, Restrained | Pass |
+| Desecration of Worlds, 1d6 = 6 and 5 | 1 Mortal Wound and Staggered, nothing | Pass |
+| Psychic Maelstrom, Strength test failed and passed | Prone and 2 Mortal Wounds for 2 metres, nothing | Pass |
+| Phantasmagoria, test failed, 1d6 = 2, 4 and 6 | Terror and Mortal Wounds, Terror and Restrained, Frenzied without Terror | Pass |
+| Roadkilla | Prone, 1d3 Mortal Wounds, 1 Ruin from its owner | Pass |
+
+Two faults showed in Foundry only, and are corrected: Terror stayed beside Frenzied, and Roadkilla's effect stayed on the victim.

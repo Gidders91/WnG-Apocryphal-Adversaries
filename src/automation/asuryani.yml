@@ -207,6 +207,21 @@ rules:
         script: $TierDN
         submission: 'new Roll("1d3").evaluate().then(roll => this.actor.applyDamage(0, { shock: roll.total }));'
 
+  BurningOmen:
+    # Use it if the Avatar's 1d6 is an Exalted Icon. A vehicle has no Agility, so the GM decides whether it burns
+    rules: [Burning Omen]
+    name: "Burning Omen [1d3]"
+    transfer: { area: 6, filter: return this.actor.uuid == this.effect.sourceActor?.uuid; }
+    scripts:
+      - trigger: immediate
+        label: Mortal Wounds, then a DN 3 Agility Test
+        script: |
+          $MortalThenStay
+          if (this.actor.type == "vehicle") return false;
+          let test = await this.actor.setupAttributeTest("agility", { fields: { difficulty: 3 }, appendTitle: ` - ${this.effect.name}` });
+          if (test && !test.result.isSuccess) await this.actor.addCondition("onfire");
+          return false;
+
   # ---- Ruin and Wrath
   DeathFromAfar:
     rules: [Death from Afar]

@@ -254,6 +254,40 @@ rules:
     rules: [Gaze of Death (unique power)]
     transfer: target
     inflicts: 1d3 + 2 * Tier
+  # The powers that name a Condition. Restrained and Blinded end with the effect that brought them
+  PowersOfTheCTan:
+    rules: ["Powers of the C'Tan"]
+    effects:
+      - name: "Cosmic Fire [1d3 + 3]"
+        description: "<p>All enemies within 9m of the C’Tan Shard suffer 1d3+3 Mortal Wounds and are burning.</p>"
+        transfer: { area: 9, enemy: any }
+        condition: onfire
+        inflicts: 1d3 + 3
+      - name: "Seismic Assault [1d3 + 2]"
+        description: "<p>This ability affects all enemies within a Blast (10) within 18m. All within the blast suffer 1d3+2 Mortal Wounds, and they are knocked prone and restrained until the end of their next turn.</p>"
+        transfer: target
+        scripts:
+          - trigger: immediate
+            label: Mortal Wounds, Prone and Restrained
+            script: |
+              $MortalThenStay
+              await this.actor.addCondition("prone");
+              if (this.actor.hasCondition("restrained")) return false; // It already lasts longer
+              await this.actor.addCondition("restrained");
+          - { trigger: deleteEffect, label: No Longer Restrained, script: 'await this.actor.removeCondition("restrained");' }
+          - &nextTurn { trigger: endTurn, label: Until the End of Its Next Turn, script: await this.effect.delete(); }
+      - name: "Sky of Falling Stars [1d3 + 2]"
+        description: "<p>Place three Blast (6) within 18m. Each enemy within one of the blasts suffers 1d3+2 Mortal Wounds and is blinded until the end of their next turn.</p>"
+        transfer: target
+        scripts:
+          - trigger: immediate
+            label: Mortal Wounds and Blinded
+            script: |
+              $MortalThenStay
+              if (this.actor.hasCondition("blinded")) return false; // It already lasts longer
+              await this.actor.addCondition("blinded");
+          - { trigger: deleteEffect, label: No Longer Blinded, script: 'await this.actor.removeCondition("blinded");' }
+          - *nextTurn
   VoltaicStorm:
     rules: [Voltaic Storm (unique power)]
     transfer: target

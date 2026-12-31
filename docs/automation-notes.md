@@ -5,7 +5,7 @@ the README explains the format. Last updated for W&G 8.3.0 and Foundry 14.
 
 ## State
 
-- All ten factions are scripted: 1,294 rules, 1,992 scripts, 4,059 effects, 130 Fear or Terror tests.
+- All ten factions are scripted: 1,303 rules, 2,004 scripts, 4,078 effects, 130 Fear or Terror tests.
 - About 430 distinct rules stay as text. Most are movement, extra attacks or turns, summoning, Ruin refunds,
   lists of known powers, or options for the GM.
 - The seven rounds in `live-testing.md` were played in Foundry on 30 December 2026. `sweep-report.md` is the check of the whole
@@ -124,6 +124,15 @@ the README explains the format. Last updated for W&G 8.3.0 and Foundry 14.
   choose on the weapon's sheet.
 - Ghostplate (4/*2 AR) and Da Krushin' Armour: AP cannot reduce the armour below 2 and 4. This is counted after Rending.
 - Potency is chosen on the chat card. A choice for damage counts by itself. Most others are applied by hand.
+- Powers of the C'Tan and Infernal Pacts offer an effect for each choice that names a Condition: Cosmic Fire, Seismic Assault and
+  Sky of Falling Stars; Bladed Maelstrom and Fires of the Abyss. The other choices are text. The Restrained and Blinded of the C'Tan
+  end with the victim's next turn. Whoever was already Restrained or Blinded stays so.
+- Some effects wait for the GM. Burning Omen: apply it if the Avatar's 1d6 is an Exalted Icon. Desecration of Worlds: apply it to each
+  enemy who enters the area or begins a move in it, and it rolls the 1d6. Agonise Machine Spirits: apply it after a successful test.
+  Da Krunch: apply it again when the power repeats, and whoever is Prone becomes Staggered.
+- A vehicle has no Attributes and no Resolve. Psychic Maelstrom and Phantasmagoria pass it by. Burning Omen deals its Mortal Wounds, and
+  the GM decides whether the vehicle burns.
+- Phantasmagoria and Desecration of Worlds in `wng-daemons` are other rules under the same names. Ours follow our own PDFs.
 - Full Auto adds the roll of a dice Salvo. Spray Shot does not.
 - "May replace X with Y" is mostly not on the sheets, but Y is, unequipped.
 - The Beast Boss on Squigosaur keeps the combined profile. The Squigosaur and Big Chompa have sheets of their own as well.

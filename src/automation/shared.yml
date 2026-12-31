@@ -214,12 +214,14 @@ scripts:
         await this.actor.update({ "system.combat.wounds.value": Math.max(0, this.actor.system.combat.wounds.max - icons) });
     }
     return false;
-  MortalFromName: |
+  MortalThenStay: |
     // The Mortal Wounds are in this effect's name, e.g. Mortal Wounds [1d3 + Tier]
     let roll = await new Roll(this.effect.specifier.replace("Tier", game.settings.get("wrath-and-glory", "tier"))).evaluate();
     let mortal = roll.total;
     $DealMortal
     this.script.message(`<strong>${this.actor.name}</strong> suffers ${roll.total} Mortal Wounds`);
+  MortalFromName: |
+    $MortalThenStay
     return false;
   ApplyPoisonRider: |
     // When the attack's Inflict (Poisoned) takes hold, so does the other effect on this item

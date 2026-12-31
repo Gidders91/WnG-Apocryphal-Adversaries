@@ -104,6 +104,7 @@ After changing a rule or a source, in this order:
   `Data/systems/wrath-and-glory` and `Data/modules/warhammer-lib`. The source is at
   moo-man/WrathAndGlory-FoundryVTT and moo-man/WarhammerLibrary-FVTT.
 - No `await` in dialog or data preparation scripts.
+- An effect that does its work at once stays on the target unless every `immediate` script of it returns `false`.
 - `this.actor` and `args.actor` differ in a `targeter` script: `this.actor` is the target.
 - Tier is `game.settings.get("wrath-and-glory", "tier")`. The dialog's own `args.tier` fails against vehicles.
 - Ruin is `game.wng.RuinGloryCounter.changeCounter(1, "ruin")`. `game.counter.change` throws.

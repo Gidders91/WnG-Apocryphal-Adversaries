@@ -188,5 +188,6 @@ The maintainer accepted all seven proposals of section 5, and ruled that Untouch
 Found on the way:
 
 - The Venomthrope's Shrouding Spores raised its own Defence on the sheet from the printed 3 to 5, once the aura worked. They are cover now, +2 DN in the attacker's dialog.
+- Nine rules name a Condition and offered no effect for it: Da Krunch, Infernal Pacts, Powers of the C'Tan, Burning Omen, Agonise Machine Spirits, Psychic Maelstrom, Desecration of Worlds, Phantasmagoria and Roadkilla. They have one now.
 
 Still open: the other Potency choices (section 5, question 6), and entries 8 to 15 in `system-faults.txt`.

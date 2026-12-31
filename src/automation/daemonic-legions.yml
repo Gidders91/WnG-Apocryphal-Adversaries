@@ -268,6 +268,31 @@ rules:
           - { trigger: dialog, label: Prey on the Weak, script: args.fields.ed.value += 2;, hide: $NotAttack, activate: $FrightenedTarget }
 
   # ---- Psychic powers
+  Phantasmagoria:
+    # A vehicle has no Resolve
+    rules: [Phantasmagoria]
+    transfer: { area: 10, filter: 'return this.actor.type == "vehicle" || this.actor.sameSideAs(this.effect.sourceActor);' }
+    scripts:
+      - trigger: immediate
+        label: DN 5 Terror Test
+        script: |
+          // Whoever fails gains Terror from the system, which does not wait for it. So Frenzied comes first, and Terror goes after it
+          let before = this.actor.hasCondition("terror");
+          let test = await this.actor.setupGenericTest("terror", { fields: { difficulty: 5 }, appendTitle: ` - ${this.effect.name}` });
+          if (!test || test.result.isSuccess) return false;
+          let roll = await new Roll("1d6").evaluate();
+          await roll.toMessage(this.script.getChatData({ flavor: `${this.effect.name}: ${this.actor.name}` }));
+          if (roll.total > 4) {
+              await this.actor.addCondition("frenzied");
+              if (!before) await this.actor.removeCondition("terror");
+          }
+          else if (roll.total > 2) await this.actor.addCondition("restrained");
+          else {
+              let mortal = (await new Roll("1d3").evaluate()).total;
+              $DealMortal
+              this.script.message(`<strong>${this.actor.name}</strong> suffers ${mortal} Mortal Wounds`);
+          }
+          return false;
   PallOfDespair:
     rules: [Pall of Despair]
     effects:

@@ -894,7 +894,30 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: oSG0r9xNjPBGvssM
+        name: Restrained
+        img: systems/wrath-and-glory/assets/icons/conditions/restrained.svg
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return this.actor.type != "vehicle";
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("restrained");
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AgoniseMachineSpirits
+        _key: "!actors.items.effects!LvJ1M2xkli1RStNb.OyU7B0cx1r1K4HIP.oSG0r9xNjPBGvssM"
     folder: null
     sort: 0
     ownership:

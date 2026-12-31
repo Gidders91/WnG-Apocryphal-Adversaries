@@ -885,7 +885,31 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 0Va8oTTNj5fTfRDT
+        name: Burning Omen [1d3]
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: area
+            documentType: Actor
+            area:
+              radius: "6"
+              duration: instantaneous
+            filter: return this.actor.uuid == this.effect.sourceActor?.uuid;
+          scriptData:
+            - label: Mortal Wounds, then a DN 3 Agility Test
+              trigger: immediate
+              script: "[Script.BurningOmen0000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: BurningOmen
+        _key: "!actors.items.effects!nzu1hkYl3955FTwN.tHSDH70MDWo083qH.0Va8oTTNj5fTfRDT"
     folder: null
     sort: 0
     ownership:

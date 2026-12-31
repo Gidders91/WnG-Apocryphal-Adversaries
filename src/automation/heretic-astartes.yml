@@ -655,6 +655,20 @@ rules:
   GuidedByFate:
     rules: [Guided by Fate]
     scripts: [{ trigger: preComputeDamage, label: Extra Damage, script: "if (args.test?.weapon) {\n    $DoubleShiftedED\n}" }]
+  # The Pacts that name a Condition. Whoever invokes one chooses it
+  InfernalPacts:
+    rules: [Infernal Pacts]
+    effects:
+      - name: "Bladed Maelstrom [1d3]"
+        description: "<p>When this is Invoked, place a Blast (9) within 30m. All enemies within the blast suffer 1d3 Mortal Wounds and are Pinned (DN 3 to remove).</p>"
+        transfer: { area: 9, enemy: any }
+        condition: pinned 3
+        inflicts: 1d3
+      - name: "Fires of the Abyss [1d3]"
+        description: "<p>When this is Invoked, select an enemy within 15m. They take 1d3 Mortal Wounds and are On Fire.</p>"
+        transfer: target
+        condition: onfire
+        inflicts: 1d3
   UnearthlyPower: { rules: [Unearthly Power], scripts: [{ note: "May re-roll failures, and spend 1 Ruin for Tier more Exalted Icons", when: psychic }] }
   RelicHunters:
     rules: [Relic Hunters]
@@ -1094,6 +1108,21 @@ rules:
   Dysmanifestation: { rules: [Dysmanifestation], condition: hindered 2, transfer: target }
   HeinousDeluge: { rules: [Heinous Deluge], effects: [{ condition: hindered 2, transfer: target }, { condition: vulnerable 2, transfer: target }] }
   WarpReality: { rules: [Warp Reality], effects: [{ condition: staggered, transfer: target }, { condition: restrained, transfer: target }] }
+  DesecrationOfWorlds:
+    # Apply it to each enemy who enters the area, or begins a move within it
+    rules: [Desecration of Worlds]
+    transfer: target
+    scripts:
+      - trigger: immediate
+        label: Roll 1d6
+        script: |
+          let roll = await new Roll("1dp").roll();
+          await roll.toMessage(this.script.getChatData({ flavor: `${this.effect.name}: ${this.actor.name}` }));
+          if (roll.dice[0].results[0].value < 2) return false;
+          let mortal = 1;
+          $DealMortal
+          await this.actor.addCondition("staggered");
+          return false;
   MaleficVortex:
     rules: [Malefic Vortex]
     transfer: { area: 4, enemy: any }
@@ -1714,6 +1743,7 @@ rules:
         scripts: [{ trigger: startTurn, label: Mortal Wounds and Staggered, script: "$PoisonRider\nawait this.actor.addCondition(\"staggered\");" }]
 
   # ---- Second pass
+  AgoniseMachineSpirits: { rules: [Agonise Machine Spirits], transfer: { target: true, filter: 'return this.actor.type != "vehicle";' }, condition: restrained }
   Bloodscent: { rules: [Bloodscent], scripts: [{ note: May re-roll if an enemy is Wounded or Bleeding, when: skill awareness }] }
   Betrayer: { rules: ["Complication: Betrayer"], scripts: [{ note: "Complication: strikes an ally within 2m instead", when: melee, if: args.result.isWrathComplication }] }
   Pounce:

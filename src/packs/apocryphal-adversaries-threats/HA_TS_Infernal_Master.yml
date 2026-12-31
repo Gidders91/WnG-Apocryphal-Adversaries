@@ -988,7 +988,67 @@ items:
       requirements: ""
       description: <p>Each Infernal Master knows two of the following Infernal Pacts. Whenever an Infernal Master invokes an Infernal Pact, choose the effect from one of the Pacts he knows.</p><p>Bladed Maelstrom When this is Invoked, place a Blast (9) within 30m. All enemies within the blast suffer 1d3 Mortal Wounds and are Pinned (DN 3 to remove).</p><p>Fires of the Abyss When this is Invoked, select an enemy within 15m. They take 1d3 Mortal Wounds and are On Fire.</p><p>Capering Imps When this is Invoked, place a Blast (9) within 24m. Enemies affected cannot benefit from cover, and may not take Reflexive Actions until after the Infernal Master’s next turn.</p><p>Diabolic Savant When this is Invoked, if the Infernal Master performs a ritual on his next turn, he generates 3 Ritual Points instead of 2. If he attempts a Psychic Mastery test on his next turn, he may re-roll any dice which roll failures.</p><p>Glimpse of Eternity When this is Invoked, until the end of the Infernal Master’s next turn, he may re-roll any dice which roll a 1.</p><p>Malefic Maelstrom When this is Invoked, choose a single THOUSAND SONS mob or up to 5 THOUSAND SONS Elites within 24m; on their next ranged attack, the affected allies add +2ED to their damage.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 0liX9xwtQC6tWyV7
+        name: Bladed Maelstrom [1d3]
+        img: systems/wrath-and-glory/assets/icons/conditions/pinned.svg
+        type: base
+        system:
+          transferData:
+            type: area
+            documentType: Actor
+            area:
+              radius: "9"
+              duration: instantaneous
+            filter: return this.actor.sameSideAs(this.effect.sourceActor);
+            testIndependent: true
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("pinned", {"wrath-and-glory": {value: 3}});
+                return false;
+              options: {}
+            - label: Mortal Wounds
+              trigger: immediate
+              script: "[Script.MortalFromName00]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: InfernalPacts
+        description: <p>When this is Invoked, place a Blast (9) within 30m. All enemies within the blast suffer 1d3 Mortal Wounds and are Pinned (DN 3 to remove).</p>
+        _key: "!actors.items.effects!uIUIO473kAfu6anY.DwLP5VkUm2UFnIul.0liX9xwtQC6tWyV7"
+      - _id: 9kvXZSIh4RyBIe8m
+        name: Fires of the Abyss [1d3]
+        img: systems/wrath-and-glory/assets/icons/conditions/onfire.svg
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            testIndependent: true
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("onfire");
+                return false;
+              options: {}
+            - label: Mortal Wounds
+              trigger: immediate
+              script: "[Script.MortalFromName00]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: InfernalPacts
+        description: <p>When this is Invoked, select an enemy within 15m. They take 1d3 Mortal Wounds and are On Fire.</p>
+        _key: "!actors.items.effects!uIUIO473kAfu6anY.DwLP5VkUm2UFnIul.9kvXZSIh4RyBIe8m"
     folder: null
     sort: 0
     ownership:
