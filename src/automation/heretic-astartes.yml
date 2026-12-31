@@ -181,14 +181,13 @@ rules:
     rules: [Red Butcher]
     scripts: [{ gain: mortal, when: melee, ruin: 1 }]
 
-  # ---- Dark Pacts, on every Champion. The button on the sheet offers the four boons. The Threat that swears the Pact
+  # ---- Dark Pacts, an item on every Champion. The button on the sheet offers the four boons. The Threat that swears the Pact
   # pays the Ruin and rolls for the price. Only Command the Damned and Exalted Pact share the boon, with targeted allies.
   # Every boon lasts until the next turn of the Threat that swore it, as the maintainer ruled, and Implacable until that
   # turn ends, as printed
   DarkPacts:
-    rules: [Champion]
-    text: see Dark Pacts
-    effects: &pacts
+    rules: [Dark Pacts]
+    effects:
       - name: Dark Pacts
         description: "<p>Beseeching the Chaos Gods with fanatical fervour, the vile Heretic Astartes pray for diabolic boons, promising the vilest of offerings in return for their power.</p><p>HERETIC ASTARTES Threats may invoke a Dark Pact as a Ruin Action. Choose one of the Pact Boons listed below, and roll 1d6: if the roll is a 1, the Threat suffers 1d3+Tier Mortal Wounds, as the Gods’ favours exact a deadly price. Determination may not be rolled against Mortal Wounds suffered in this way, even if the Threat could normally roll Determination against Mortal Wounds.</p><p>Some of the Boons below grant additional benefits if the Threat possesses a particular [MARK OF CHAOS].</p>"
         scripts:
@@ -265,7 +264,6 @@ rules:
               // Any failure on the attacker's Wrath Die is a Complication
               if (!args.test.weapon?.isRanged || !this.actor.hasKeyword("TZEENTCH")) return;
               if (args.test.result.dice.some(d => d.isWrath && d.result <= 3)) this.script.message(`<strong>${this.effect.name}</strong>: the attack against ${this.actor.name} suffers a Complication`);
-  DarkPactsHuron: { rules: [Champion], only: [Huron Blackheart], effects: *pacts } # HERETIC ASTARTES, so p.13 covers him as well
 
   # ---- Marks of Chaos
   MarkOfKhorne:
@@ -655,20 +653,9 @@ rules:
   GuidedByFate:
     rules: [Guided by Fate]
     scripts: [{ trigger: preComputeDamage, label: Extra Damage, script: "if (args.test?.weapon) {\n    $DoubleShiftedED\n}" }]
-  # The Pacts that name a Condition. Whoever invokes one chooses it
-  InfernalPacts:
-    rules: [Infernal Pacts]
-    effects:
-      - name: "Bladed Maelstrom [1d3]"
-        description: "<p>When this is Invoked, place a Blast (9) within 30m. All enemies within the blast suffer 1d3 Mortal Wounds and are Pinned (DN 3 to remove).</p>"
-        transfer: { area: 9, enemy: any }
-        condition: pinned 3
-        inflicts: 1d3
-      - name: "Fires of the Abyss [1d3]"
-        description: "<p>When this is Invoked, select an enemy within 15m. They take 1d3 Mortal Wounds and are On Fire.</p>"
-        transfer: target
-        condition: onfire
-        inflicts: 1d3
+  # The Infernal Pacts that name a Condition. Their Mortal Wounds are the effect's, so that a Mob loses members
+  BladedMaelstrom: { rules: [Bladed Maelstrom], transfer: { area: 9, enemy: any }, condition: pinned 3, inflicts: 1d3, name: "Bladed Maelstrom [1d3]" }
+  FiresOfTheAbyss: { rules: [Fires of the Abyss], transfer: target, condition: onfire, inflicts: 1d3, name: "Fires of the Abyss [1d3]" }
   UnearthlyPower: { rules: [Unearthly Power], scripts: [{ note: "May re-roll failures, and spend 1 Ruin for Tier more Exalted Icons", when: psychic }] }
   RelicHunters:
     rules: [Relic Hunters]

@@ -598,252 +598,7 @@ items:
       test:
         dn: null
         type: ""
-    effects:
-      - _id: tg80p5PibApcLwMq
-        name: First Rank, Fire! Second Rank, Fire!
-        img: modules/wng-core/assets/icons/abilities/ability.webp
-        type: base
-        system:
-          transferData:
-            type: target
-            documentType: Actor
-            filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.sameSideAs(this.effect.sourceActor);
-          scriptData:
-            - label: Sustained
-              trigger: prepareOwnedItemBaseData
-              script: "[Script.Regimentalsxl00m]"
-              options: {}
-            - label: First Rank, Fire! Second Rank, Fire!
-              trigger: rollTest
-              script: "[Script.Regimentalsxl01m]"
-              options: {}
-            - label: Ends on the Source's Next Turn
-              trigger: updateCombat
-              script: "[Script.UntilSourceTurn0]"
-              options: {}
-        disabled: false
-        transfer: true
-        statuses: []
-        flags:
-          wng-apocryphal-adversaries:
-            automation: RegimentalOrders
-        _key: "!actors.items.effects!A4aWHY7XanuSNWaj.0r5GnD41KD2QM7Mj.tg80p5PibApcLwMq"
-      - _id: x7ywMVqhaeArEr3w
-        name: Take Aim!
-        img: modules/wng-core/assets/icons/abilities/ability.webp
-        type: base
-        system:
-          transferData:
-            type: target
-            documentType: Actor
-            filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.sameSideAs(this.effect.sourceActor);
-          scriptData:
-            - label: Take Aim!
-              trigger: dialog
-              script: "[Script.Regimentalsxl10m]"
-              options:
-                hideScript: "[Script.Regimentalsxl10h]"
-                activateScript: "[Script.Regimentalsxl10a]"
-            - label: Ends on the Source's Next Turn
-              trigger: updateCombat
-              script: "[Script.UntilSourceTurn0]"
-              options: {}
-        disabled: false
-        transfer: true
-        statuses: []
-        flags:
-          wng-apocryphal-adversaries:
-            automation: RegimentalOrders
-        _key: "!actors.items.effects!A4aWHY7XanuSNWaj.0r5GnD41KD2QM7Mj.x7ywMVqhaeArEr3w"
-      - _id: UmFiuSkkb2vrFCa6
-        name: Fix Bayonets!
-        img: modules/wng-core/assets/icons/abilities/ability.webp
-        type: base
-        system:
-          transferData:
-            type: target
-            documentType: Actor
-            filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.sameSideAs(this.effect.sourceActor);
-          scriptData:
-            - label: Fix Bayonets!
-              trigger: dialog
-              script: "[Script.Regimentalsxl20m]"
-              options:
-                hideScript: "[Script.Regimentalsxl20h]"
-                activateScript: "[Script.Regimentalsxl20a]"
-            - label: Ends on the Source's Next Turn
-              trigger: updateCombat
-              script: "[Script.UntilSourceTurn0]"
-              options: {}
-        disabled: false
-        transfer: true
-        statuses: []
-        flags:
-          wng-apocryphal-adversaries:
-            automation: RegimentalOrders
-        _key: "!actors.items.effects!A4aWHY7XanuSNWaj.0r5GnD41KD2QM7Mj.UmFiuSkkb2vrFCa6"
-      - _id: jUavTTMjsA9tBGQA
-        name: Take Cover!
-        img: modules/wng-core/assets/icons/abilities/ability.webp
-        type: base
-        system:
-          transferData:
-            type: target
-            documentType: Actor
-            filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.sameSideAs(this.effect.sourceActor);
-          scriptData:
-            - label: Take Cover!
-              trigger: dialog
-              script: "[Script.Regimentalsxl30m]"
-              options:
-                hideScript: "[Script.Regimentalsxl30h]"
-                activateScript: "[Script.Regimentalsxl30a]"
-                targeter: true
-            - label: Ends on the Source's Next Turn
-              trigger: updateCombat
-              script: "[Script.UntilSourceTurn0]"
-              options: {}
-        disabled: false
-        transfer: true
-        statuses: []
-        flags:
-          wng-apocryphal-adversaries:
-            automation: RegimentalOrders
-        _key: "!actors.items.effects!A4aWHY7XanuSNWaj.0r5GnD41KD2QM7Mj.jUavTTMjsA9tBGQA"
-      - _id: eT1apIOmGJCzrEmk
-        name: At All Costs!
-        img: modules/wng-core/assets/icons/abilities/ability.webp
-        type: base
-        system:
-          transferData:
-            type: target
-            documentType: Actor
-            filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.sameSideAs(this.effect.sourceActor);
-          scriptData:
-            - label: Ends on the Source's Next Turn
-              trigger: updateCombat
-              script: "[Script.UntilSourceTurn0]"
-              options: {}
-          changes:
-            - key: system.combat.resilience.bonus
-              type: add
-              value: 2
-              phase: initial
-              priority: null
-            - key: system.combat.determination.bonus
-              type: add
-              value: 2
-              phase: initial
-              priority: null
-        disabled: false
-        transfer: true
-        statuses: []
-        flags:
-          wng-apocryphal-adversaries:
-            automation: PrefectusOrders
-        _key: "!actors.items.effects!A4aWHY7XanuSNWaj.0r5GnD41KD2QM7Mj.eT1apIOmGJCzrEmk"
-      - _id: kdlT8hE4valSb5m5
-        name: Show Them Steel, Show Them Contempt!
-        img: modules/wng-core/assets/icons/abilities/ability.webp
-        type: base
-        system:
-          transferData:
-            type: target
-            documentType: Actor
-            filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.sameSideAs(this.effect.sourceActor);
-          scriptData:
-            - label: Ends on the Source's Next Turn
-              trigger: updateCombat
-              script: "[Script.UntilSourceTurn0]"
-              options: {}
-          changes:
-            - key: system.combat.resolve.bonus
-              type: add
-              value: 2
-              phase: initial
-              priority: null
-            - key: system.combat.conviction.bonus
-              type: add
-              value: 2
-              phase: initial
-              priority: null
-        disabled: false
-        transfer: true
-        statuses: []
-        flags:
-          wng-apocryphal-adversaries:
-            automation: PrefectusOrders
-        _key: "!actors.items.effects!A4aWHY7XanuSNWaj.0r5GnD41KD2QM7Mj.kdlT8hE4valSb5m5"
-      - _id: tRoJOle3UzJ2uSUQ
-        name: Gunners, Kill on Sight!
-        img: modules/wng-core/assets/icons/abilities/ability.webp
-        type: base
-        system:
-          transferData:
-            type: target
-            documentType: Actor
-            filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.sameSideAs(this.effect.sourceActor);
-          scriptData:
-            - label: Gunners, Kill on Sight!
-              trigger: dialog
-              script: "[Script.MechanisedFra00m]"
-              options:
-                hideScript: "[Script.MechanisedFra00h]"
-                activateScript: "[Script.MechanisedFra00a]"
-            - label: Ends on the Source's Next Turn
-              trigger: updateCombat
-              script: "[Script.UntilSourceTurn0]"
-              options: {}
-        disabled: false
-        transfer: true
-        statuses: []
-        flags:
-          wng-apocryphal-adversaries:
-            automation: MechanisedOrders
-        _key: "!actors.items.effects!A4aWHY7XanuSNWaj.0r5GnD41KD2QM7Mj.tRoJOle3UzJ2uSUQ"
-      - _id: 0ZE3giGiNqQpXzAM
-        name: Pinning Fire!
-        img: modules/wng-core/assets/icons/abilities/ability.webp
-        type: base
-        system:
-          transferData:
-            type: target
-            documentType: Actor
-            filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.sameSideAs(this.effect.sourceActor);
-          scriptData:
-            - label: Pinning Fire! (Pinned)
-              trigger: dialog
-              script: ""
-              options:
-                hideScript: "[Script.MechanisedFra10h]"
-                activateScript: "[Script.MechanisedFra10a]"
-                submissionScript: "[Script.MechanisedFra10s]"
-            - label: Pinned
-              trigger: applyDamage
-              script: "[Script.MechanisedFra11m]"
-              options: {}
-            - label: Pinning Fire! (Staggered)
-              trigger: dialog
-              script: ""
-              options:
-                hideScript: "[Script.MechanisedFra12h]"
-                activateScript: "[Script.MechanisedFra12a]"
-                submissionScript: "[Script.MechanisedFra12s]"
-            - label: Staggered
-              trigger: applyDamage
-              script: "[Script.MechanisedFra13m]"
-              options: {}
-            - label: Ends on the Source's Next Turn
-              trigger: updateCombat
-              script: "[Script.UntilSourceTurn0]"
-              options: {}
-        disabled: false
-        transfer: true
-        statuses: []
-        flags:
-          wng-apocryphal-adversaries:
-            automation: MechanisedOrders
-        _key: "!actors.items.effects!A4aWHY7XanuSNWaj.0r5GnD41KD2QM7Mj.0ZE3giGiNqQpXzAM"
+    effects: []
     folder: null
     sort: 0
     ownership:
@@ -1018,6 +773,991 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!A4aWHY7XanuSNWaj.pF1MqhA5yg5kFJwj"
+  - name: First Rank, Fire! Second Rank, Fire!
+    type: ability
+    _id: N1u43m9dAz6hE9jh
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The target Threat immediately makes a ranged attack, but they may only make these attacks with lasguns, lascarbines, or hot-shot lasguns. These attacks are counted as a Salvo attack, gain one of the benefits of having spent ammunition, and they gain the Sustained quality (each Exalted Icon rolled on the attack grants the attack one additional die; extra dice may not themselves generate bonus dice).</p>
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects:
+      - _id: W2BjsnIueqQZtaAQ
+        name: First Rank, Fire! Second Rank, Fire!
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Sustained
+              trigger: prepareOwnedItemBaseData
+              script: "[Script.FirstRankFire00m]"
+              options: {}
+            - label: First Rank, Fire! Second Rank, Fire!
+              trigger: rollTest
+              script: "[Script.FirstRankFire01m]"
+              options: {}
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: FirstRankFire
+        _key: "!actors.items.effects!A4aWHY7XanuSNWaj.N1u43m9dAz6hE9jh.W2BjsnIueqQZtaAQ"
+    folder: null
+    sort: 1
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!A4aWHY7XanuSNWaj.N1u43m9dAz6hE9jh"
+  - name: Take Aim!
+    type: ability
+    _id: IjAv5f4PUa3p2o1Z
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The target Threat immediately makes a ranged attack, which counts as being aimed. In addition, the attack’s AP is improved by 1 (i.e., from AP -1 to AP -2).</p>
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects:
+      - _id: 34Ivjn7kzjYFbh7p
+        name: Take Aim!
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Take Aim!
+              trigger: dialog
+              script: "[Script.TakeAim00000000m]"
+              options:
+                hideScript: "[Script.TakeAim00000000h]"
+                activateScript: "[Script.TakeAim00000000a]"
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TakeAim
+        _key: "!actors.items.effects!A4aWHY7XanuSNWaj.IjAv5f4PUa3p2o1Z.34Ivjn7kzjYFbh7p"
+    folder: null
+    sort: 2
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!A4aWHY7XanuSNWaj.IjAv5f4PUa3p2o1Z"
+  - name: Fix Bayonets!
+    type: ability
+    _id: vEkPC4DShIbgxMME
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The target Threat immediately makes a Charge action. The attack made during this action gains +2ED and improves its AP by 1 (i.e., from AP -1 to AP -2).</p>
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects:
+      - _id: NMjTkAQcr3D84gpN
+        name: Fix Bayonets!
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Fix Bayonets!
+              trigger: dialog
+              script: "[Script.FixBayonets0000m]"
+              options:
+                hideScript: "[Script.FixBayonets0000h]"
+                activateScript: "[Script.FixBayonets0000a]"
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: FixBayonets
+        _key: "!actors.items.effects!A4aWHY7XanuSNWaj.vEkPC4DShIbgxMME.NMjTkAQcr3D84gpN"
+    folder: null
+    sort: 3
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!A4aWHY7XanuSNWaj.vEkPC4DShIbgxMME"
+  - name: Take Cover!
+    type: ability
+    _id: 0dRFBzeISJCn2huQ
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The target Threat makes a normal move towards cover. Once in cover, the Threat’s Defence is increased by an additional +1 (over and above the normal benefits of cover) until the start of that Threat’s next turn.</p>
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects:
+      - _id: ErpHVZcIVHMJlsux
+        name: Take Cover!
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Take Cover!
+              trigger: dialog
+              script: "[Script.TakeCover000000m]"
+              options:
+                hideScript: "[Script.TakeCover000000h]"
+                activateScript: "[Script.TakeCover000000a]"
+                targeter: true
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TakeCover
+        _key: "!actors.items.effects!A4aWHY7XanuSNWaj.0dRFBzeISJCn2huQ.ErpHVZcIVHMJlsux"
+    folder: null
+    sort: 4
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!A4aWHY7XanuSNWaj.0dRFBzeISJCn2huQ"
+  - name: Move! Move! Move!
+    type: ability
+    _id: puoQN0FAeGb7SJHJ
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The Threat makes an immediate Run move, increasing their Speed by +1d3 for this action.</p>
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 5
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!A4aWHY7XanuSNWaj.puoQN0FAeGb7SJHJ"
+  - name: Suppression Fire!
+    type: ability
+    _id: 3cMXLdy40Hu1piue
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The Threat makes an Interaction Attack using Ballistic Skill using one of its ranged weapons, against the enemy’s Resolve. The weapon’s normal range, and range modifiers apply. If the attack is successful, the enemy is Pinned as well as either Hindered or Vulnerable.</p>
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 6
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!A4aWHY7XanuSNWaj.3cMXLdy40Hu1piue"
+  - name: Forwards, for the Emperor!
+    type: ability
+    _id: TVNSAmrLtC9wlCGb
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The Threat makes a normal move and then makes a ranged attack.</p>
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 7
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!A4aWHY7XanuSNWaj.TVNSAmrLtC9wlCGb"
+  - name: Duty and Honour!
+    type: ability
+    _id: Xu0ivXIq2rq4lt8k
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The Threat attempts a single skill test which isn’t an attack.</p>
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 8
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!A4aWHY7XanuSNWaj.Xu0ivXIq2rq4lt8k"
+  - name: Get Back in the Fight!
+    type: ability
+    _id: 68Z2CfVfiPtLcWwC
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The Threat immediately Falls Back and makes a normal move.</p>
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 9
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!A4aWHY7XanuSNWaj.68Z2CfVfiPtLcWwC"
+  - name: At All Costs!
+    type: ability
+    _id: VhjmbERsbfehHnGz
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The Threat immediately makes a normal move, towards an objective chosen when this order was issued. Until the start of the Threat’s next turn, add +2 to Resilience and +2 dice to Determination.</p>
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects:
+      - _id: rsigs9dNIanLt8Lx
+        name: At All Costs!
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+          changes:
+            - key: system.combat.resilience.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+            - key: system.combat.determination.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AtAllCosts
+        _key: "!actors.items.effects!A4aWHY7XanuSNWaj.VhjmbERsbfehHnGz.rsigs9dNIanLt8Lx"
+    folder: null
+    sort: 10
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!A4aWHY7XanuSNWaj.VhjmbERsbfehHnGz"
+  - name: Show Them Steel, Show Them Contempt!
+    type: ability
+    _id: t9OHbd7x9ZZmgPoq
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The Threat immediately makes a normal move. Until the start of the Threat’s next turn, add +2 to Resolve and Conviction.</p>
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects:
+      - _id: keWKJwROEUVyEHGI
+        name: Show Them Steel, Show Them Contempt!
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+          changes:
+            - key: system.combat.resolve.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+            - key: system.combat.conviction.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ShowThemSteel
+        _key: "!actors.items.effects!A4aWHY7XanuSNWaj.t9OHbd7x9ZZmgPoq.keWKJwROEUVyEHGI"
+    folder: null
+    sort: 11
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!A4aWHY7XanuSNWaj.t9OHbd7x9ZZmgPoq"
+  - name: Remain Vigilant!
+    type: ability
+    _id: ecz9IJogRsZxpRkx
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The Threat immediately makes an Awareness test. Until the start of their next turn, the Threat’s Passive Awareness is increased by +Tier.</p>
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 12
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!A4aWHY7XanuSNWaj.ecz9IJogRsZxpRkx"
+  - name: Pound Them to Dust!
+    type: ability
+    _id: HpbUMOOiBMBchNJ9
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The vehicle makes a ranged attack with a weapon with the Blast (X) quality. The weapon’s Blast rating is increased by +Tier.</p>
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 13
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!A4aWHY7XanuSNWaj.HpbUMOOiBMBchNJ9"
+  - name: Full Throttle!
+    type: ability
+    _id: w08WU1qWXaDQNQ58
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The vehicle makes a single Breakneck Speed move and makes a ranged attack.</p>
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 14
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!A4aWHY7XanuSNWaj.w08WU1qWXaDQNQ58"
+  - name: Gunners, Kill on Sight!
+    type: ability
+    _id: QswmGiPvFSkSvpvy
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The vehicle makes a ranged attack with a weapon. This attack counts as aimed.</p>
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects:
+      - _id: 1GvnLP67Yo85ZCwh
+        name: Gunners, Kill on Sight!
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Gunners, Kill on Sight!
+              trigger: dialog
+              script: "[Script.GunnersKilVKl00m]"
+              options:
+                hideScript: "[Script.GunnersKilVKl00h]"
+                activateScript: "[Script.GunnersKilVKl00a]"
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: GunnersKillOnSight
+        _key: "!actors.items.effects!A4aWHY7XanuSNWaj.QswmGiPvFSkSvpvy.1GvnLP67Yo85ZCwh"
+    folder: null
+    sort: 15
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!A4aWHY7XanuSNWaj.QswmGiPvFSkSvpvy"
+  - name: Blitz Them!
+    type: ability
+    _id: lzxcREXQU9J4hJYG
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The vehicle makes a single Breakneck Speed move and takes the Ram action.</p>
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 16
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!A4aWHY7XanuSNWaj.lzxcREXQU9J4hJYG"
+  - name: Shock and Awe!
+    type: ability
+    _id: 6CHD0LSr0vAY3qZD
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The vehicle makes a normal move, and all enemies within 6m must pass a DN3 Terror test.</p>
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        self: false
+        dn: 3
+        type: resolve
+        specification: terror
+    effects: []
+    folder: null
+    sort: 17
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!A4aWHY7XanuSNWaj.6CHD0LSr0vAY3qZD"
+  - name: Pinning Fire!
+    type: ability
+    _id: M5bK7hAw3OeTSubV
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The vehicle makes a ranged attack. For this attack, the weapon gains the Inflict (Pinned) and Inflict (Staggered) qualities.</p>
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects:
+      - _id: zAtamWbFLSZuDQ8R
+        name: Pinning Fire!
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Pinning Fire! (Pinned)
+              trigger: dialog
+              script: ""
+              options:
+                hideScript: "[Script.PinningFire0000h]"
+                activateScript: "[Script.PinningFire0000a]"
+                submissionScript: "[Script.PinningFire0000s]"
+            - label: Pinned
+              trigger: applyDamage
+              script: "[Script.PinningFire0001m]"
+              options: {}
+            - label: Pinning Fire! (Staggered)
+              trigger: dialog
+              script: ""
+              options:
+                hideScript: "[Script.PinningFire0002h]"
+                activateScript: "[Script.PinningFire0002a]"
+                submissionScript: "[Script.PinningFire0002s]"
+            - label: Staggered
+              trigger: applyDamage
+              script: "[Script.PinningFire0003m]"
+              options: {}
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PinningFire
+        _key: "!actors.items.effects!A4aWHY7XanuSNWaj.M5bK7hAw3OeTSubV.zAtamWbFLSZuDQ8R"
+    folder: null
+    sort: 18
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!A4aWHY7XanuSNWaj.M5bK7hAw3OeTSubV"
 effects: []
 sort: 0
 ownership:

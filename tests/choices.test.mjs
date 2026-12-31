@@ -1,0 +1,201 @@
+// Common rules, and abilities that let the GM choose from a list: each is an item in the compendium. A Threat that has
+// the rule carries a copy, and a Threat that chooses from a list has links to it
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { threats, items, folders, item, code, MODULE } from "./packs.mjs";
+import { createActor } from "./world.mjs";
+
+const tree = folders("items");
+const inFolder = (path) => items.filter((i) => tree.find((f) => f._id === i.folder)?.path === path);
+const link = (i, label = i.name) => `@UUID[Compendium.${MODULE}.apocryphal-adversaries-items.Item.${i._id}]{${label}}`;
+const text = (i) => i.system?.description ?? "";
+const read = (i) => text(i).replace(/@UUID\[[^\]]*\]\{([^}]*)\}/g, "$1").replace(/<[^>]+>/g, " ").replace(/’/g, "'").replace(/\s+/g, " ").trim();
+const rules = (t) => t.items.filter((i) => ["ability", "talent"].includes(i.type));
+const linksTo = (t, i) => t.items.some((owned) => text(owned).includes(`Item.${i._id}]`));
+const ours = (i) => i.effects.filter((e) => e.flags?.[MODULE]?.automation);
+const shape = (i) => ours(i).map((e) => [e.name, e.description, e.system.transferData, e.system.changes, e.system.scriptData.map((s) => [s.trigger, s.label, code(s.script), s.options])]);
+const sorted = (names) => [...names].sort();
+const list = (heading, group) => `<p>${heading}: ${group.map((i) => link(i)).join(", ")}</p>`;
+
+const ORDERS = {
+  Regimental: ["First Rank, Fire! Second Rank, Fire!", "Take Aim!", "Fix Bayonets!", "Take Cover!", "Move! Move! Move!", "Suppression Fire!"],
+  Prefectus: ["Forwards, for the Emperor!", "Duty and Honour!", "Get Back in the Fight!", "At All Costs!", "Show Them Steel, Show Them Contempt!", "Remain Vigilant!"],
+  Mechanised: ["Pound Them to Dust!", "Full Throttle!", "Gunners, Kill on Sight!", "Blitz Them!", "Shock and Awe!", "Pinning Fire!"],
+};
+const RITUALS = ["Imbued Manifestation", "Malevolent Charge", "Kindred Sorcerers", "Warp Sight", "Echoes from the Warp", "Pact from Beyond", "Cabbalistic Focus", "Psychic Maelstrom", "Wrath of the Immaterium"];
+const PACTS = ["Bladed Maelstrom", "Fires of the Abyss", "Capering Imps", "Diabolic Savant", "Glimpse of Eternity", "Malefic Maelstrom"];
+const SONS = "Heretic Astartes / Thousand Sons";
+const from = (path, names) => names.map((name) => inFolder(path).find((i) => i.name === name) ?? assert.fail(`${path} has no ${name}`));
+const orders = Object.fromEntries(Object.entries(ORDERS).map(([group, names]) => [group, from(`Astra Militarum / Orders / ${group} Orders`, names)]));
+const [rituals, infernal] = [from(`${SONS} / Cabbalistic Rituals`, RITUALS), from(`${SONS} / Infernal Pacts`, PACTS)];
+
+// ---------------------------------------------------------------- Common rules
+
+const COMMON = tree.filter((f) => / \/ (Abilities|Biomorphs|Orders \/ .+|Cabbalistic Rituals)$/.test(f.path)).flatMap((f) => inFolder(f.path));
+
+test("the common rules of each faction are items in its own folder", () => {
+  const print = {
+    "Astra Militarum": ["Voice of Command", "Vox-Caster"],
+    Asuryani: ["Ancient Doom", "Battle Focus", "The Witch Path"],
+    "Daemonic Legions": ["Battlecry: Daemonic Terror", "Daemonic Aura", "Daemonic Manifestation"],
+    Drukhari: ["Annihilation: Deathless Vendetta", "Blade Artist", "Power Through Pain"],
+    "Heretic Astartes": ["Daemon Engine", "Dark Pacts", "Death to the False Emperor", "Malicious Volleys", "Mark of Khorne", "Mark of Nurgle", "Mark of Slaanesh", "Mark of Tzeentch", "Space Marine Implants"],
+    "Heretic Astartes / Death Guard": ["Contagion: Nurgle’s Gift", "Disgustingly Resilient", "Plague Weapons", "Remorseless"],
+    "Heretic Astartes / Emperor's Children": ["Emperor's Children [Legion]", "Sonic Weapons"],
+    [SONS]: ["All is Dust", "Arcane Automata", "Cabbalistic Rituals", "Thousand Sons [Legion]"],
+    "Heretic Astartes / World Eaters": ["The Blood Tithe", "World Eaters [Legion]"],
+    Necrons: ["Ancient Machines", "Annihilation: Reanimation Protocols", "Gauss Weaponry", "Living Metal"],
+    Orks: ["'Ere We Go!", "Dakka! Dakka! Dakka!", "Mob Rule"],
+    "T’au Empire": ["Battlesuit", "Jump Jets", "Ta’lissera Bonding Ritual"],
+    Tyranids: ["Instinctive Behaviour (Feed)", "Instinctive Behaviour (Lurk)", "Shadow in the Warp", "Synapse Creature"],
+  };
+  for (const [faction, names] of Object.entries(print)) assert.deepEqual(sorted(inFolder(`${faction} / Abilities`).map((i) => i.name)), sorted(names), faction);
+  assert.equal(inFolder("Tyranids / Biomorphs").length, 7);
+});
+
+test("a copy on a sheet is the same as its item in the compendium, in text and in effects", () => {
+  // Where a stat block prints the rule in its own words, the sheet keeps them
+  const own = { "Voice of Command": 18, "Vox-Caster": 1, "Battlecry: Daemonic Terror": 42, "Daemonic Manifestation": 26, "Annihilation: Reanimation Protocols": 11, "Cabbalistic Rituals": 7, "Daemonic Aura": 4, "Jump Jets": 4, Battlesuit: 2, "The Blood Tithe": 1 };
+  const found = {};
+  let copies = 0;
+  for (const rule of COMMON) {
+    const on = threats.flatMap((t) => t.items.filter((i) => i.name === rule.name && i.type === rule.type).map((i) => [t.name, i]));
+    assert.ok(on.length, `${rule.name} is on no sheet`);
+    for (const [owner, copy] of on) {
+      if (text(copy) !== text(rule)) {
+        found[rule.name] = (found[rule.name] ?? 0) + 1;
+        continue;
+      }
+      copies++;
+      assert.deepEqual([copy.img, copy.system], [rule.img, rule.system], `${owner}: ${rule.name}`);
+      // "The Will of the Hive Mind" widens the Hive Tyrant's own aura to 35m
+      if (owner === "Hive Tyrant" && rule.name === "Synapse Creature") assert.equal(copy.effects[0].system.transferData.area.radius, "35");
+      else assert.deepEqual(shape(copy), shape(rule), `${owner}: ${rule.name}`);
+    }
+  }
+  assert.deepEqual(found, own);
+  assert.ok(copies > 1000, String(copies));
+});
+
+test("a link to a common rule leads to the sheet's own copy, or to the compendium", () => {
+  const names = new Set(COMMON.map((i) => i.name));
+  const where = new Map(threats.flatMap((t) => t.items.map((i) => [i._id, [t, i]])));
+  for (const [t, i] of [...threats.flatMap((t) => t.items.map((i) => [t, i])), ...items.map((i) => [null, i])])
+    for (const [, id] of text(i).matchAll(/apocryphal-adversaries-threats\.Actor\.\w+\.Item\.(\w+)\]/g)) {
+      const [owner, target] = where.get(id);
+      assert.ok(owner === t || !names.has(target.name), `${t?.name ?? "(compendium)"} / ${i.name}: ${target.name} of ${owner.name}`);
+    }
+});
+
+// ---------------------------------------------------------------- Orders
+
+test("an officer carries each Order of the groups that the officer may give", () => {
+  const officers = threats.filter((t) => rules(t).some((i) => /^(Voice of Command|Taskmaster)$/.test(i.name) || (i.name === "Sniper" && /orders/.test(read(i)))));
+  assert.equal(officers.length, 20);
+  for (const t of threats) {
+    const says = officers.includes(t) ? rules(t).filter((i) => /^(Voice of Command|Taskmaster)$/.test(i.name)).map(read).join(" ") || "Regimental Orders" : "";
+    for (const [group, names] of Object.entries(ORDERS)) {
+      const carried = t.items.filter((i) => names.includes(i.name)).map((i) => i.name);
+      assert.deepEqual(carried, says.includes(`${group} Orders`) ? names : [], `${t.name}: ${group}`);
+    }
+    assert.ok(!says || /(Regimental|Prefectus|Mechanised) Orders/.test(says), t.name);
+  }
+  // The rod is an option, so its Orders wait in the compendium
+  assert.ok(text(item("Command Rod (option)", "Tempestor Prime")).endsWith(list("Prefectus Orders", orders.Prefectus)));
+  for (const [group, of] of Object.entries(orders)) assert.ok(text(item("Voice of Command")).includes(list(`${group} Orders`, of)), group);
+});
+
+test("an Order that changes the numbers has one effect, for a chosen ally of the ASTRA MILITARUM", () => {
+  const all = Object.values(orders).flat();
+  const effective = all.filter((i) => ours(i).length);
+  assert.deepEqual(sorted(effective.map((i) => i.name)), sorted(["First Rank, Fire! Second Rank, Fire!", "Take Aim!", "Fix Bayonets!", "Take Cover!", "At All Costs!", "Show Them Steel, Show Them Contempt!", "Gunners, Kill on Sight!", "Pinning Fire!"]));
+  for (const i of effective) {
+    const [effect, ...more] = ours(i);
+    assert.deepEqual([more, effect.name, effect.system.transferData.type], [[], i.name, "target"]);
+    const refused = (actor) => new Function(effect.system.transferData.filter).call({ actor, effect: { sourceActor: createActor("Officer", { keywords: ["ASTRA MILITARUM"] }) } });
+    assert.equal(refused(createActor("Guardsman", { keywords: ["ASTRA MILITARUM"] })), false, i.name);
+    assert.equal(refused(createActor("Sister", { keywords: ["ADEPTA SORORITAS"] })), true, i.name);
+  }
+  // Nobody gives an Order twice: the talents that name Voice of Command have no effects of their own
+  for (const i of threats.flatMap((t) => t.items).filter((i) => /^(Voice of Command|Taskmaster|Squad Leader|It's Up to Us, Lads|Command Rod \(option\))$/.test(i.name))) assert.deepEqual(ours(i), [], i.name);
+  assert.deepEqual([item("Shock and Awe!").system.test.dn, item("Shock and Awe!").system.test.specification], [3, "terror"]);
+});
+
+test("Laurels of Command links to the Orders that it allows", () => {
+  for (const name of ["Fix Bayonets!", "Take Cover!", "At All Costs!", "Show Them Steel, Show Them Contempt!", "Remain Vigilant!", "Shock and Awe!"])
+    assert.ok(text(item("Laurels of Command")).includes(link(item(name), name.slice(0, -1))), name);
+});
+
+// ---------------------------------------------------------------- Thousand Sons
+
+test("whoever performs Cabbalistic Rituals has the nine Ritual Effects", () => {
+  const owners = threats.filter((t) => t.items.some((i) => i.name === "Cabbalistic Rituals"));
+  assert.equal(owners.length, 7);
+  for (const t of owners) {
+    assert.ok(text(t.items.find((i) => i.name === "Cabbalistic Rituals")).endsWith(`on the following Ritual Effects.</p>${list("Ritual Effects", rituals)}`), t.name);
+    assert.deepEqual(t.items.filter((i) => RITUALS.includes(i.name)).map((i) => i.name), RITUALS, t.name);
+  }
+  for (const i of rituals) assert.match(read(i), / Use this Ritual Effect by spending \d Ritual Points /, i.name);
+});
+
+test("the Infernal Master chooses two of six Infernal Pacts, so they are links", () => {
+  const known = item("Infernal Pacts", "Infernal Master");
+  assert.ok(text(known).endsWith(`one of the Pacts he knows.</p>${list("Infernal Pacts", infernal)}`));
+  assert.deepEqual(known.effects, []);
+  for (const i of infernal) assert.deepEqual([i.type, i.system.abilityType, i.system.cost, read(i).startsWith("When this is Invoked, ")], ["ability", "ruin", 0, true], i.name);
+  assert.deepEqual(infernal.flatMap(ours).map((e) => e.name), ["Bladed Maelstrom [1d3]", "Fires of the Abyss [1d3]"]);
+});
+
+// ---------------------------------------------------------------- Dark Pacts
+
+test("whoever is told to see Dark Pacts has them on the sheet, and can open them", () => {
+  const pacts = item("Dark Pacts");
+  for (const boon of ["Blood for the Blood God", "Graceful Killer", "Implacable", "Protected by Fate"]) assert.ok(read(pacts).includes(`${boon}: The Threat makes`), boon);
+  assert.equal(ours(pacts).length, 5);
+  const told = threats.filter((t) => t.items.some((i) => /see Dark Pacts/i.test(read(i))));
+  assert.equal(told.length, 60);
+  for (const t of told) assert.ok(text(t.items.find((i) => i.name === "Champion")).includes(`see ${link(pacts)}`), t.name);
+  // Huron's stat block does not send the reader there, but the rule is for every HERETIC ASTARTES Threat
+  const have = threats.filter((t) => t.items.some((i) => i.name === "Dark Pacts")).map((t) => t.name);
+  assert.deepEqual(sorted(have), sorted([...told.map((t) => t.name), "Huron Blackheart"]));
+  for (const i of threats.flatMap((t) => t.items).filter((i) => i.name === "Champion")) assert.deepEqual(ours(i), []);
+  for (const [name, owner] of [["Ruin: Command the Damned", "Legionary Aspiring Champion"], ["Ruin: Exalted Pact", "Exalted Champion"]]) assert.ok(text(item(name, owner)).includes(link(pacts, "Dark Pact")), owner);
+});
+
+// ---------------------------------------------------------------- Lists to choose from
+
+test("battlesuits link to each Support System that they may take", () => {
+  const systems = inFolder("T’au Empire / Battlesuit Support Systems");
+  const suits = threats.filter((t) => t.items.some((i) => i.name === "Support Systems" && /following Support Systems/.test(read(i))));
+  assert.equal(suits.length, 7);
+  for (const t of suits) {
+    const i = t.items.find((i) => i.name === "Support Systems");
+    const named = systems.filter((s) => read(i).includes(s.name));
+    assert.ok(named.length >= 5, t.name);
+    for (const s of named) assert.ok(text(i).includes(link(s)), `${t.name} / ${s.name}`);
+  }
+});
+
+test("Host of Plagues links to the seven Contagions", () => {
+  const contagions = items.filter((i) => i.name.endsWith("[Contagion]"));
+  assert.equal(contagions.length, 7);
+  for (const i of contagions) assert.ok(text(item("Battlecry: Host of Plagues", "Mortarion")).includes(`Item.${i._id}]`), i.name);
+});
+
+test("a psyker who knows powers of a discipline in the compendium has them on the sheet, or a link to each", () => {
+  const disciplines = tree.filter((f) => /Discipline/.test(f.name)).map((f) => ({ ...f, title: f.name.replace(/ \(.*/, ""), powers: inFolder(f.path) }));
+  assert.ok(disciplines.length > 10);
+  for (const t of threats) {
+    if (t.items.some((i) => i.type === "psychicPower")) continue;
+    const said = rules(t).map(read).join(" ");
+    for (const { title, powers } of disciplines) {
+      const called = title.startsWith("Discipline of") ? title : `${title.replace(" Discipline", "")} (discipline|psychic power|powers)`;
+      if (!new RegExp(called, "i").test(said)) continue;
+      assert.ok(powers.length && powers.every((p) => linksTo(t, p)), `${t.name}: ${title}`);
+    }
+  }
+});
+
+test("no text points at a list that stood beside it in the book", () => {
+  for (const [name, i] of threats.flatMap((t) => t.items.map((i) => [t.name, i]))) assert.doesNotMatch(read(i), /on the following page/, `${name} / ${i.name}`);
+});

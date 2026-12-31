@@ -1,0 +1,71 @@
+name: Bladed Maelstrom
+type: ability
+_id: SZGNttHZHyR4Jchy
+img: modules/wng-core/assets/icons/abilities/ability.webp
+folder: Rb0LVGO1fFAf7K8I
+sort: 0
+system:
+  dn: 0
+  type: ""
+  specification: ""
+  effect: ""
+  cost: 0
+  requirements: ""
+  description: <p>When this is Invoked, place a Blast (9) within 30m. All enemies within the blast suffer 1d3 Mortal Wounds and are Pinned (DN 3 to remove).</p>
+  display: true
+  abilityType: ruin
+  traits: []
+  damage:
+    base: 0
+    bonus: 0
+    rank: none
+  ed:
+    base: 0
+    bonus: 0
+    rank: none
+  ap:
+    base: 0
+    bonus: 0
+    rank: none
+  otherDamage:
+    mortalWounds: ""
+    wounds: ""
+    shock: ""
+  test:
+    dn: null
+    type: ""
+effects:
+  - _id: s6rlFSgOWpYgG9fl
+    name: Bladed Maelstrom [1d3]
+    img: systems/wrath-and-glory/assets/icons/conditions/pinned.svg
+    type: base
+    system:
+      transferData:
+        type: area
+        documentType: Actor
+        area:
+          radius: "9"
+          duration: instantaneous
+        filter: return this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Add Condition
+          trigger: immediate
+          script: |-
+            await this.actor.addCondition("pinned", {"wrath-and-glory": {value: 3}});
+            return false;
+          options: {}
+        - label: Mortal Wounds
+          trigger: immediate
+          script: "[Script.MortalFromName00]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: BladedMaelstrom
+    _key: "!items.effects!SZGNttHZHyR4Jchy.s6rlFSgOWpYgG9fl"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!SZGNttHZHyR4Jchy"

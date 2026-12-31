@@ -591,7 +591,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>This Threat generates 2 Ritual Points each time it performs a ritual.</p><p>Any THOUSAND SONS PSYKER Threat can spend a full action performing arcane rites and rituals and will generate one or more Ritual Points by doing so; the number will be listed in each Threat’s profile. Any TZEENTCH PSYKER may spend Ritual Points on the following Ritual Effects.</p>
+      description: "<p>This Threat generates 2 Ritual Points each time it performs a ritual.</p><p>Any THOUSAND SONS PSYKER Threat can spend a full action performing arcane rites and rituals and will generate one or more Ritual Points by doing so; the number will be listed in each Threat’s profile. Any TZEENTCH PSYKER may spend Ritual Points on the following Ritual Effects.</p><p>Ritual Effects: @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.S5PNW4nQPpG54ZLp]{Imbued Manifestation}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.t2aRoKdTaD37xPxo]{Malevolent Charge}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.zsyXEruOEsFnVAFD]{Kindred Sorcerers}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.VwsK6AWVU5q052tz]{Warp Sight}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.QSkUDqWNV0zZDAxa]{Echoes from the Warp}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.S7InmaNHLVJh3Yx1]{Pact from Beyond}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.j3QuJ02BmCzVSRPl]{Cabbalistic Focus}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.dAYCJDLoU2p7Cuwb]{Psychic Maelstrom}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.4oKvTsIsrtBuVFKz]{Wrath of the Immaterium}</p>"
       display: true
     effects: []
     folder: null
@@ -608,173 +608,9 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>The Threat may use Ruin Actions and has 3 personal Ruin. Also, see Dark Pacts.</p>
+      description: <p>The Threat may use Ruin Actions and has 3 personal Ruin. Also, see @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.ODFLcR2IorotSapl]{Dark Pacts}.</p>
       display: true
-    effects:
-      - _id: 0qxP4ATQ4F0GHzca
-        name: Dark Pacts
-        img: modules/wng-core/assets/icons/talents/talent.webp
-        type: base
-        system:
-          transferData:
-            type: document
-            documentType: Actor
-          scriptData:
-            - label: Swear a Dark Pact
-              trigger: manual
-              script: "[Script.DarkPacts000000m]"
-              options: {}
-        disabled: false
-        transfer: true
-        statuses: []
-        flags:
-          wng-apocryphal-adversaries:
-            automation: DarkPacts
-        description: "<p>Beseeching the Chaos Gods with fanatical fervour, the vile Heretic Astartes pray for diabolic boons, promising the vilest of offerings in return for their power.</p><p>HERETIC ASTARTES Threats may invoke a Dark Pact as a Ruin Action. Choose one of the Pact Boons listed below, and roll 1d6: if the roll is a 1, the Threat suffers 1d3+Tier Mortal Wounds, as the Gods’ favours exact a deadly price. Determination may not be rolled against Mortal Wounds suffered in this way, even if the Threat could normally roll Determination against Mortal Wounds.</p><p>Some of the Boons below grant additional benefits if the Threat possesses a particular [MARK OF CHAOS].</p>"
-        _key: "!actors.items.effects!uIUIO473kAfu6anY.m1UIbaVwTtYFtWc0.0qxP4ATQ4F0GHzca"
-      - _id: R1MJ0p7k66fsz21f
-        name: "Dark Pact: Blood for the Blood God"
-        img: modules/wng-core/assets/icons/talents/talent.webp
-        type: base
-        system:
-          transferData:
-            type: target
-            documentType: Actor
-            filter: return !this.actor.hasKeyword("HERETIC ASTARTES") || !this.actor.sameSideAs(this.effect.sourceActor);
-          scriptData:
-            - label: The Price
-              trigger: immediate
-              script: "[Script.DarkPactPrice000]"
-              options: {}
-            - label: Dark Pact (KHORNE)
-              trigger: dialog
-              script: "[Script.TierDice00000000]"
-              options:
-                hideScript: "[Script.DarkPacts000011h]"
-                activateScript: "[Script.DarkPacts000011a]"
-            - label: Ends on the Source's Next Turn
-              trigger: updateCombat
-              script: "[Script.UntilSourceTurn0]"
-              options: {}
-        disabled: false
-        transfer: true
-        statuses: []
-        flags:
-          wng-apocryphal-adversaries:
-            automation: DarkPacts
-        description: <p>The Threat makes a Charge action. KHORNE Threats also add +Tier dice to the attack.</p>
-        _key: "!actors.items.effects!uIUIO473kAfu6anY.m1UIbaVwTtYFtWc0.R1MJ0p7k66fsz21f"
-      - _id: 34kFPRb2JHKxqRpG
-        name: "Dark Pact: Graceful Killer"
-        img: modules/wng-core/assets/icons/talents/talent.webp
-        type: base
-        system:
-          transferData:
-            type: target
-            documentType: Actor
-            filter: return !this.actor.hasKeyword("HERETIC ASTARTES") || !this.actor.sameSideAs(this.effect.sourceActor);
-          scriptData:
-            - label: The Price
-              trigger: immediate
-              script: "[Script.DarkPactPrice000]"
-              options: {}
-            - label: Rending (2)
-              trigger: prepareOwnedItemBaseData
-              script: "[Script.DarkPacts000021m]"
-              options: {}
-            - label: Extra Damage (SLAANESH)
-              trigger: preComputeDamage
-              script: "[Script.DarkPacts000022m]"
-              options: {}
-            - label: Ends on the Source's Next Turn
-              trigger: updateCombat
-              script: "[Script.UntilSourceTurn0]"
-              options: {}
-        disabled: false
-        transfer: true
-        statuses: []
-        flags:
-          wng-apocryphal-adversaries:
-            automation: DarkPacts
-        description: <p>The Threat makes a melee attack, and the weapon used gains the Rending (2) trait for this attack. SLAANESH Threats add +2ED to the attack’s damage for each Exalted Icon shifted to increase damage.</p>
-        _key: "!actors.items.effects!uIUIO473kAfu6anY.m1UIbaVwTtYFtWc0.34kFPRb2JHKxqRpG"
-      - _id: jttU8mPzcWQWMwNz
-        name: "Dark Pact: Implacable"
-        img: modules/wng-core/assets/icons/talents/talent.webp
-        type: base
-        system:
-          transferData:
-            type: target
-            documentType: Actor
-            filter: return !this.actor.hasKeyword("HERETIC ASTARTES") || !this.actor.sameSideAs(this.effect.sourceActor);
-          scriptData:
-            - label: The Price
-              trigger: immediate
-              script: "[Script.DarkPacts000030m]"
-              options: {}
-            - label: Ignore Wounded Penalty
-              trigger: dialog
-              script: "[Script.IgnoreWounded000]"
-              options:
-                hideScript: "[Script.NotWounded000000]"
-                activateScript: "[Script.IsWounded0000000]"
-            - label: Until the End of the Source's Next Turn
-              trigger: updateCombat
-              script: "[Script.DarkPacts000032m]"
-              options: {}
-            - label: Condition Immunity
-              trigger: preUpdateDocument
-              script: "[Script.DarkPacts000033m]"
-              options: {}
-            - label: Condition Immunity
-              trigger: immediate
-              script: "[Script.DarkPacts000034m]"
-              options: {}
-        disabled: false
-        transfer: true
-        statuses: []
-        flags:
-          wng-apocryphal-adversaries:
-            automation: DarkPacts
-        description: <p>The Threat makes a normal move. Until the end of the Threat’s next turn, they ignore the effects of being Wounded, and cannot suffer the Hindered or Vulnerable conditions. NURGLE Threats also recover 1d3+Tier Wounds.</p>
-        _key: "!actors.items.effects!uIUIO473kAfu6anY.m1UIbaVwTtYFtWc0.jttU8mPzcWQWMwNz"
-      - _id: gV3NZMEepKYb0lsG
-        name: "Dark Pact: Protected by Fate"
-        img: modules/wng-core/assets/icons/talents/talent.webp
-        type: base
-        system:
-          transferData:
-            type: target
-            documentType: Actor
-            filter: return !this.actor.hasKeyword("HERETIC ASTARTES") || !this.actor.sameSideAs(this.effect.sourceActor);
-          scriptData:
-            - label: The Price
-              trigger: immediate
-              script: "[Script.DarkPactPrice000]"
-              options: {}
-            - label: Protected by Fate
-              trigger: dialog
-              script: "[Script.DarkPacts000041m]"
-              options:
-                hideScript: "[Script.DarkPacts000041h]"
-                activateScript: "[Script.DarkPacts000041a]"
-                targeter: true
-            - label: Complication (TZEENTCH)
-              trigger: targeted
-              script: "[Script.DarkPacts000042m]"
-              options: {}
-            - label: Ends on the Source's Next Turn
-              trigger: updateCombat
-              script: "[Script.UntilSourceTurn0]"
-              options: {}
-        disabled: false
-        transfer: true
-        statuses: []
-        flags:
-          wng-apocryphal-adversaries:
-            automation: DarkPacts
-        description: <p>The Threat makes a normal move. Their Defence is increased by +1 against ranged attacks until the start of their next turn. Ranged attacks against TZEENTCH Threats suffer a Complication if the Wrath Die rolls any Failure.</p>
-        _key: "!actors.items.effects!uIUIO473kAfu6anY.m1UIbaVwTtYFtWc0.gV3NZMEepKYb0lsG"
+    effects: []
     folder: null
     sort: 0
     ownership:
@@ -789,7 +625,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Each time this Threat rolls an Exalted Icon on an attack against an enemy with the IMPERIUM keyword, it may immediately roll one additional die on that attack. These additional dice may not themselves grant extra dice.</p>
+      description: <p>The seething hatred that Chaos Space Marines harbour for the Corpse Emperor and his weakling Imperium is a weapon unto itself.</p><p>Each time this Threat rolls an Exalted Icon on an attack against an enemy with the IMPERIUM keyword, it may immediately roll one additional die on that attack. These additional dice may not themselves grant extra dice.</p>
       display: true
     effects:
       - _id: VpRDZjJlpHiLBah3
@@ -826,7 +662,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>When making a ranged attack with a BOLT weapon with the Rapid Fire (X) trait, the Threat increases the trait’s rating by +Tier.</p>
+      description: <p>To a Chaos Space Marine, the boltgun is more than a weapon—it is an instrument of his anger and the bringer of death to his foes.</p><p>When making a ranged attack with a BOLT weapon with the Rapid Fire (X) trait, the Threat increases the trait’s rating by +Tier.</p>
       display: true
     effects:
       - _id: U0kG0co11PoldmP1
@@ -863,7 +699,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Once per scene, when rolling Determination, a TZEENTCH Threat may instantly reduce an attack’s damage to 0 without rolling. TZEENTCH PSYKERS know one additional psychic power.</p>
+      description: <p>The duplicitous worshippers of Tzeentch may bear multitudinous eyes, multi-hued avian mutations, sentient serpentine tattoos or glittering crystalline flesh.</p><p>Once per scene, when rolling Determination, a TZEENTCH Threat may instantly reduce an attack’s damage to 0 without rolling. TZEENTCH PSYKERS know one additional psychic power.</p>
       display: true
     effects:
       - _id: 8h6CS7lhCbudPwyG
@@ -900,7 +736,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>A THOUSAND SONS Threat adds +2 to its Psychic Mastery skill, +2 dice to its Determination, and it may roll Determination against Mortal Wounds. Must have the Mark of TZEENTCH.</p>
+      description: <p>The Thousand Sons have spent countless years honing their psychic abilities to sublime perfection and deepening their sorcerous wisdom. Such favoured warriors enjoy a measure of Tzeentch’s mystical protection.</p><p>A THOUSAND SONS Threat adds +2 to its Psychic Mastery skill, +2 dice to its Determination, and it may roll Determination against Mortal Wounds. Must have the Mark of TZEENTCH.</p>
       display: true
     effects:
       - _id: SucgkEStCKIYDERs
@@ -943,7 +779,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>As described in the Wrath &amp; Glory core rulebook, the @UUID[Compendium.wng-core.items.Item.aj0A4AgbByfcYXld]{Implants of a Space Marine} may allow them to take unusual actions or gain a bonus die on certain actions.</p>
+      description: <p>Space Marines have an assortment of additional bioengineered implants and transgenic modifications which enable their superhuman feats.</p><p>As described in the Wrath &amp; Glory core rulebook, the @UUID[Compendium.wng-core.items.Item.aj0A4AgbByfcYXld]{Implants of a Space Marine} may allow them to take unusual actions or gain a bonus die on certain actions.</p>
       display: true
     effects:
       - _id: 1Er6fXiZ3UWNUhgF
@@ -986,69 +822,9 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Each Infernal Master knows two of the following Infernal Pacts. Whenever an Infernal Master invokes an Infernal Pact, choose the effect from one of the Pacts he knows.</p><p>Bladed Maelstrom When this is Invoked, place a Blast (9) within 30m. All enemies within the blast suffer 1d3 Mortal Wounds and are Pinned (DN 3 to remove).</p><p>Fires of the Abyss When this is Invoked, select an enemy within 15m. They take 1d3 Mortal Wounds and are On Fire.</p><p>Capering Imps When this is Invoked, place a Blast (9) within 24m. Enemies affected cannot benefit from cover, and may not take Reflexive Actions until after the Infernal Master’s next turn.</p><p>Diabolic Savant When this is Invoked, if the Infernal Master performs a ritual on his next turn, he generates 3 Ritual Points instead of 2. If he attempts a Psychic Mastery test on his next turn, he may re-roll any dice which roll failures.</p><p>Glimpse of Eternity When this is Invoked, until the end of the Infernal Master’s next turn, he may re-roll any dice which roll a 1.</p><p>Malefic Maelstrom When this is Invoked, choose a single THOUSAND SONS mob or up to 5 THOUSAND SONS Elites within 24m; on their next ranged attack, the affected allies add +2ED to their damage.</p>
+      description: "<p>Each Infernal Master knows two of the following Infernal Pacts. Whenever an Infernal Master invokes an Infernal Pact, choose the effect from one of the Pacts he knows.</p><p>Infernal Pacts: @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.SZGNttHZHyR4Jchy]{Bladed Maelstrom}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.yVJWiNZd1pGPhECm]{Fires of the Abyss}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.OSyO9GH2mNmjwqjV]{Capering Imps}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.RstFr4Gkb5rIAhtg]{Diabolic Savant}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.ZK2kswpPUN87UJuI]{Glimpse of Eternity}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.vPgCbUiLQ9q9IkPW]{Malefic Maelstrom}</p>"
       display: true
-    effects:
-      - _id: 0liX9xwtQC6tWyV7
-        name: Bladed Maelstrom [1d3]
-        img: systems/wrath-and-glory/assets/icons/conditions/pinned.svg
-        type: base
-        system:
-          transferData:
-            type: area
-            documentType: Actor
-            area:
-              radius: "9"
-              duration: instantaneous
-            filter: return this.actor.sameSideAs(this.effect.sourceActor);
-            testIndependent: true
-          scriptData:
-            - label: Add Condition
-              trigger: immediate
-              script: |-
-                await this.actor.addCondition("pinned", {"wrath-and-glory": {value: 3}});
-                return false;
-              options: {}
-            - label: Mortal Wounds
-              trigger: immediate
-              script: "[Script.MortalFromName00]"
-              options: {}
-        disabled: false
-        transfer: true
-        statuses: []
-        flags:
-          wng-apocryphal-adversaries:
-            automation: InfernalPacts
-        description: <p>When this is Invoked, place a Blast (9) within 30m. All enemies within the blast suffer 1d3 Mortal Wounds and are Pinned (DN 3 to remove).</p>
-        _key: "!actors.items.effects!uIUIO473kAfu6anY.DwLP5VkUm2UFnIul.0liX9xwtQC6tWyV7"
-      - _id: 9kvXZSIh4RyBIe8m
-        name: Fires of the Abyss [1d3]
-        img: systems/wrath-and-glory/assets/icons/conditions/onfire.svg
-        type: base
-        system:
-          transferData:
-            type: target
-            documentType: Actor
-            testIndependent: true
-          scriptData:
-            - label: Add Condition
-              trigger: immediate
-              script: |-
-                await this.actor.addCondition("onfire");
-                return false;
-              options: {}
-            - label: Mortal Wounds
-              trigger: immediate
-              script: "[Script.MortalFromName00]"
-              options: {}
-        disabled: false
-        transfer: true
-        statuses: []
-        flags:
-          wng-apocryphal-adversaries:
-            automation: InfernalPacts
-        description: <p>When this is Invoked, select an enemy within 15m. They take 1d3 Mortal Wounds and are On Fire.</p>
-        _key: "!actors.items.effects!uIUIO473kAfu6anY.DwLP5VkUm2UFnIul.9kvXZSIh4RyBIe8m"
+    effects: []
     folder: null
     sort: 0
     ownership:
@@ -1239,6 +1015,580 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!uIUIO473kAfu6anY.Rra52CYK7H15RBch"
+  - name: Imbued Manifestation
+    type: ability
+    _id: f0FcuETXY7K5Aca8
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>Like flame leaping along a trail of spilled promethium, the Thousand Sons’ magicks feed upon the latent energies clouding the air and race hungrily away through them towards the foe.</p><p>Use this Ritual Effect by spending 4 Ritual Points when a Psychic Power is successfully activated. Add 6m to the range of that power’s effect.</p>
+      display: true
+      abilityType: ""
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 1
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!uIUIO473kAfu6anY.f0FcuETXY7K5Aca8"
+  - name: Malevolent Charge
+    type: ability
+    _id: nH32tTaJLUGpwq9j
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The malefic energies of dark sorcery flow together in ever more lethal combinations into fiery, mutating storms.</p><p>Use this Ritual Effect by spending 4 Ritual Points when a Psychic Power is successfully activated. If the power inflicts one or more Mortal Wounds, it inflicts an additional 1d3 Mortal Wounds.</p>
+      display: true
+      abilityType: ""
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 2
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!uIUIO473kAfu6anY.nH32tTaJLUGpwq9j"
+  - name: Kindred Sorcerers
+    type: ability
+    _id: dFzuImNrvE9Rz2r4
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>For an instant, the chanting voices of the Thousand Sons’ champions achieve perfect synchronisation, words of malign incantation rolling out like the peal of some cursed bell.</p><p>Use this Ritual Effect by spending 5 Ritual Points when a TZEENTCH PSYKER attempts to activate a psychic power. Add +2 dice to that Psychic Mastery test.</p>
+      display: true
+      abilityType: ""
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 3
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!uIUIO473kAfu6anY.dFzuImNrvE9Rz2r4"
+  - name: Warp Sight
+    type: ability
+    _id: ePLMHKpkY2A6WJht
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>With their tainted souls melded as one amidst the empyrean, what one champion of the cabal sees, all their fellows see also.</p><p>Use this Ritual Effect by spending 3 Ritual Points when a Psychic Power is successfully activated. When targeting a power that requires the target be visible to the PSYKER, you may select a target visible to any allied TZEENTCH PSYKER.</p>
+      display: true
+      abilityType: ""
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 4
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!uIUIO473kAfu6anY.ePLMHKpkY2A6WJht"
+  - name: Echoes from the Warp
+    type: ability
+    _id: vnKaEQOvggUMoZtS
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: "<p>Plucked from amidst the howling winds of the immaterium and the gibbering of countless damned voices come whispers of invaluable daemonic prophecy.</p><p>Use this Ritual Effect by spending 4 Ritual Points at the start of a PSYKER’s turn; that Psyker may attempt a DN 3 Psychic Mastery test as an action: if successful, they add 1 to Ruin.</p>"
+      display: true
+      abilityType: ""
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 5
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!uIUIO473kAfu6anY.vnKaEQOvggUMoZtS"
+  - name: Pact from Beyond
+    type: ability
+    _id: QqGuwfhEe69QKsRJ
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>Though it is always perilous to make deals with the entities of the warp, the support of one’s cabal ameliorates the risks somewhat.</p><p>Use this Ritual Effect by spending 7 Ritual Points when attempting to activate a Psychic Power. The Psychic Power is activated successfully, without rolling.</p>
+      display: true
+      abilityType: ""
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 6
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!uIUIO473kAfu6anY.QqGuwfhEe69QKsRJ"
+  - name: Cabbalistic Focus
+    type: ability
+    _id: BHx5tssqvRQjBS23
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>With the champions of the cabal incanting as one, their sorceries become an unstoppable tidal wave.</p><p>Use this Ritual Effect by spending 8 Ritual Points after activating a psychic power. That power cannot be blocked or prevented by Deny the Witch.</p>
+      display: true
+      abilityType: ""
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 7
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!uIUIO473kAfu6anY.BHx5tssqvRQjBS23"
+  - name: Psychic Maelstrom
+    type: ability
+    _id: ZtdmnDpjmp4MOL5Q
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>By establishing a recursive temporal loop, the cabal are able to lash the enemy with the same terrible moment of loss over and over again.</p><p>Use this Ritual Effect by spending 8 Ritual Points after resolving the effects of an activated psychic power. The PSYKER can immediately attempt to activate an additional psychic power.</p>
+      display: true
+      abilityType: ""
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 8
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!uIUIO473kAfu6anY.ZtdmnDpjmp4MOL5Q"
+  - name: Wrath of the Immaterium
+    type: ability
+    _id: kOTq7K0doHKG3IYu
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>Such is the aura of latent energy roiling at the cabal’s command, it is as though the daemons of the warp lend their own unnatural power to the champions’ conjurations.</p><p>Use this Ritual Effect by spending 9 Ritual Points when a TZEENTCH PSYKER attempts to activate a psychic power. Add +5 dice to that Psychic Mastery test.</p>
+      display: true
+      abilityType: ""
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 9
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!uIUIO473kAfu6anY.kOTq7K0doHKG3IYu"
+  - name: Dark Pacts
+    type: ability
+    _id: HoegdR9Cq5RAVhn9
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: "<p>Beseeching the Chaos Gods with fanatical fervour, the vile Heretic Astartes pray for diabolic boons, promising the vilest of offerings in return for their power.</p><p>HERETIC ASTARTES Threats may invoke a Dark Pact as a Ruin Action. Choose one of the Pact Boons listed below, and roll 1d6: if the roll is a 1, the Threat suffers 1d3+Tier Mortal Wounds, as the Gods’ favours exact a deadly price. Determination may not be rolled against Mortal Wounds suffered in this way, even if the Threat could normally roll Determination against Mortal Wounds.</p><p>Some of the Boons below grant additional benefits if the Threat possesses a particular [MARK OF CHAOS].</p><p>Blood for the Blood God: The Threat makes a Charge action. KHORNE Threats also add +Tier dice to the attack.</p><p>Graceful Killer: The Threat makes a melee attack, and the weapon used gains the Rending (2) trait for this attack. SLAANESH Threats add +2ED to the attack’s damage for each Exalted Icon shifted to increase damage.</p><p>Implacable: The Threat makes a normal move. Until the end of the Threat’s next turn, they ignore the effects of being Wounded, and cannot suffer the Hindered or Vulnerable conditions. NURGLE Threats also recover 1d3+Tier Wounds.</p><p>Protected by Fate: The Threat makes a normal move. Their Defence is increased by +1 against ranged attacks until the start of their next turn. Ranged attacks against TZEENTCH Threats suffer a Complication if the Wrath Die rolls any Failure.</p>"
+      display: true
+      abilityType: ruin
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects:
+      - _id: CgUNg3K8jkckLHkI
+        name: Dark Pacts
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Swear a Dark Pact
+              trigger: manual
+              script: "[Script.DarkPacts000000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DarkPacts
+        description: "<p>Beseeching the Chaos Gods with fanatical fervour, the vile Heretic Astartes pray for diabolic boons, promising the vilest of offerings in return for their power.</p><p>HERETIC ASTARTES Threats may invoke a Dark Pact as a Ruin Action. Choose one of the Pact Boons listed below, and roll 1d6: if the roll is a 1, the Threat suffers 1d3+Tier Mortal Wounds, as the Gods’ favours exact a deadly price. Determination may not be rolled against Mortal Wounds suffered in this way, even if the Threat could normally roll Determination against Mortal Wounds.</p><p>Some of the Boons below grant additional benefits if the Threat possesses a particular [MARK OF CHAOS].</p>"
+        _key: "!actors.items.effects!uIUIO473kAfu6anY.HoegdR9Cq5RAVhn9.CgUNg3K8jkckLHkI"
+      - _id: JFAWkh3qurddV5qL
+        name: "Dark Pact: Blood for the Blood God"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("HERETIC ASTARTES") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: The Price
+              trigger: immediate
+              script: "[Script.DarkPactPrice000]"
+              options: {}
+            - label: Dark Pact (KHORNE)
+              trigger: dialog
+              script: "[Script.TierDice00000000]"
+              options:
+                hideScript: "[Script.DarkPacts000011h]"
+                activateScript: "[Script.DarkPacts000011a]"
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DarkPacts
+        description: <p>The Threat makes a Charge action. KHORNE Threats also add +Tier dice to the attack.</p>
+        _key: "!actors.items.effects!uIUIO473kAfu6anY.HoegdR9Cq5RAVhn9.JFAWkh3qurddV5qL"
+      - _id: dj6qU6nLtfTQ4z0p
+        name: "Dark Pact: Graceful Killer"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("HERETIC ASTARTES") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: The Price
+              trigger: immediate
+              script: "[Script.DarkPactPrice000]"
+              options: {}
+            - label: Rending (2)
+              trigger: prepareOwnedItemBaseData
+              script: "[Script.DarkPacts000021m]"
+              options: {}
+            - label: Extra Damage (SLAANESH)
+              trigger: preComputeDamage
+              script: "[Script.DarkPacts000022m]"
+              options: {}
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DarkPacts
+        description: <p>The Threat makes a melee attack, and the weapon used gains the Rending (2) trait for this attack. SLAANESH Threats add +2ED to the attack’s damage for each Exalted Icon shifted to increase damage.</p>
+        _key: "!actors.items.effects!uIUIO473kAfu6anY.HoegdR9Cq5RAVhn9.dj6qU6nLtfTQ4z0p"
+      - _id: E9YpF0tmqIUsb70q
+        name: "Dark Pact: Implacable"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("HERETIC ASTARTES") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: The Price
+              trigger: immediate
+              script: "[Script.DarkPacts000030m]"
+              options: {}
+            - label: Ignore Wounded Penalty
+              trigger: dialog
+              script: "[Script.IgnoreWounded000]"
+              options:
+                hideScript: "[Script.NotWounded000000]"
+                activateScript: "[Script.IsWounded0000000]"
+            - label: Until the End of the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.DarkPacts000032m]"
+              options: {}
+            - label: Condition Immunity
+              trigger: preUpdateDocument
+              script: "[Script.DarkPacts000033m]"
+              options: {}
+            - label: Condition Immunity
+              trigger: immediate
+              script: "[Script.DarkPacts000034m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DarkPacts
+        description: <p>The Threat makes a normal move. Until the end of the Threat’s next turn, they ignore the effects of being Wounded, and cannot suffer the Hindered or Vulnerable conditions. NURGLE Threats also recover 1d3+Tier Wounds.</p>
+        _key: "!actors.items.effects!uIUIO473kAfu6anY.HoegdR9Cq5RAVhn9.E9YpF0tmqIUsb70q"
+      - _id: fPwEJciWo0MEaiyj
+        name: "Dark Pact: Protected by Fate"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("HERETIC ASTARTES") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: The Price
+              trigger: immediate
+              script: "[Script.DarkPactPrice000]"
+              options: {}
+            - label: Protected by Fate
+              trigger: dialog
+              script: "[Script.DarkPacts000041m]"
+              options:
+                hideScript: "[Script.DarkPacts000041h]"
+                activateScript: "[Script.DarkPacts000041a]"
+                targeter: true
+            - label: Complication (TZEENTCH)
+              trigger: targeted
+              script: "[Script.DarkPacts000042m]"
+              options: {}
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DarkPacts
+        description: <p>The Threat makes a normal move. Their Defence is increased by +1 against ranged attacks until the start of their next turn. Ranged attacks against TZEENTCH Threats suffer a Complication if the Wrath Die rolls any Failure.</p>
+        _key: "!actors.items.effects!uIUIO473kAfu6anY.HoegdR9Cq5RAVhn9.fPwEJciWo0MEaiyj"
+    folder: null
+    sort: 1
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!uIUIO473kAfu6anY.HoegdR9Cq5RAVhn9"
 effects: []
 sort: 0
 ownership:

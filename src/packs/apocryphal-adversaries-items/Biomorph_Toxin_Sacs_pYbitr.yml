@@ -1,0 +1,47 @@
+name: "Biomorph: Toxin Sacs"
+type: talent
+_id: pYbitrdRM9ihrYCT
+img: modules/wng-core/assets/icons/talents/talent.webp
+folder: uhe4lbdrfYPmxnmA
+sort: 0
+system:
+  effect: ""
+  cost: 0
+  requirements: ""
+  description: <p>Add +1ED and Inflict (Poisoned 3) to melee attacks.</p>
+  display: true
+effects:
+  - _id: NUs9nr3xKDUG6lEz
+    name: "Biomorph: Toxin Sacs"
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Toxin Sacs
+          trigger: dialog
+          script: "[Script.ToxinSacs000000m]"
+          options:
+            hideScript: "[Script.ToxinSacs000000h]"
+            activateScript: "[Script.ToxinSacs000000a]"
+        - label: Toxin Sacs
+          trigger: prepareOwnedItemBaseData
+          script: "[Script.ToxinSacs000001m]"
+          options: {}
+        - label: Poisoned [3]
+          trigger: applyDamage
+          script: "[Script.ToxinSacs000002m]"
+          options: {}
+    disabled: true
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: ToxinSacs
+    _key: "!items.effects!pYbitrdRM9ihrYCT.NUs9nr3xKDUG6lEz"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!pYbitrdRM9ihrYCT"

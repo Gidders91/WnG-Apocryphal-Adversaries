@@ -1,0 +1,68 @@
+name: Fix Bayonets!
+type: ability
+_id: Law9aXoZ23QX8svT
+img: modules/wng-core/assets/icons/abilities/ability.webp
+folder: gr7Lam6B8zEfcnpx
+sort: 0
+system:
+  dn: 0
+  type: ""
+  specification: ""
+  effect: ""
+  cost: 0
+  requirements: ""
+  description: <p>The target Threat immediately makes a Charge action. The attack made during this action gains +2ED and improves its AP by 1 (i.e., from AP -1 to AP -2).</p>
+  display: true
+  abilityType: action
+  traits: []
+  damage:
+    base: 0
+    bonus: 0
+    rank: none
+  ed:
+    base: 0
+    bonus: 0
+    rank: none
+  ap:
+    base: 0
+    bonus: 0
+    rank: none
+  otherDamage:
+    mortalWounds: ""
+    wounds: ""
+    shock: ""
+  test:
+    dn: null
+    type: ""
+effects:
+  - _id: 4AKVpPUsDCco7Mm7
+    name: Fix Bayonets!
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Fix Bayonets!
+          trigger: dialog
+          script: "[Script.FixBayonets0000m]"
+          options:
+            hideScript: "[Script.FixBayonets0000h]"
+            activateScript: "[Script.FixBayonets0000a]"
+        - label: Ends on the Source's Next Turn
+          trigger: updateCombat
+          script: "[Script.UntilSourceTurn0]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: FixBayonets
+    _key: "!items.effects!Law9aXoZ23QX8svT.4AKVpPUsDCco7Mm7"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!Law9aXoZ23QX8svT"

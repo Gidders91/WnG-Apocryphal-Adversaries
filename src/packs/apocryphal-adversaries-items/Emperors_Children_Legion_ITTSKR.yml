@@ -1,0 +1,42 @@
+name: Emperor's Children [Legion]
+type: talent
+_id: ITTSKRocCUAvP7ae
+img: modules/wng-core/assets/icons/talents/talent.webp
+folder: LgYsFArjvKsD6UzE
+sort: 0
+system:
+  effect: ""
+  cost: 0
+  requirements: ""
+  description: <p>Inured to ordinary sensations by several lifetimes of indulgence, the Emperor’s Children find stimulation only in excess, be it brutally shocking acts of violence or gratuitous displays of martial prowess.</p><p>An EMPEROR’S CHILDREN Threat may ignore up to 2DN worth of penalties to any attack made. Further, if any Exalted Icons are rolled on the damage roll of an attack they make, the attack’s AP is improved by 1 (i.e., from AP -1 to AP -2). Must have the Mark of SLAANESH.</p>
+  display: true
+effects:
+  - _id: fYv5iPCJZBjHnmWM
+    name: Emperor's Children [Legion]
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Ignore up to 2 DN of Penalties
+          trigger: dialog
+          script: "[Script.EmperorsChKlu00m]"
+          options:
+            hideScript: "[Script.EmperorsChKlu00h]"
+        - label: Improve AP
+          trigger: preApplyDamage
+          script: "[Script.EmperorsChKlu01m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: EmperorsChildren
+    _key: "!items.effects!ITTSKRocCUAvP7ae.fYv5iPCJZBjHnmWM"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!ITTSKRocCUAvP7ae"

@@ -1,0 +1,43 @@
+name: Ancient Machines
+type: talent
+_id: fLHtajj3gDPn0D1U
+img: modules/wng-core/assets/icons/talents/talent.webp
+folder: q2NbRLSW4kKRGoBk
+sort: 0
+system:
+  effect: ""
+  cost: 0
+  requirements: ""
+  description: <p>The frailties of flesh are a distant memory at best for the Necrons.</p><p>Necrons cannot suffer Shock. When a Necron rolls Determination, negated Wounds are ignored, rather than causing Shock.</p>
+  display: true
+effects:
+  - _id: LbVVld8lJPaQgbaD
+    name: Ancient Machines
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Ancient Machines
+          trigger: dialog
+          script: "[Script.IgnoreShock00000]"
+          options:
+            hideScript: "[Script.NotDetermination]"
+            activateScript: "[Script.IsDetermination0]"
+        - label: Cannot Suffer Shock
+          trigger: takeDamage
+          script: "[Script.NoShock000000000]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: AncientMachines
+    _key: "!items.effects!fLHtajj3gDPn0D1U.LbVVld8lJPaQgbaD"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!fLHtajj3gDPn0D1U"

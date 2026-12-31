@@ -574,173 +574,9 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>The Threat may use Ruin Actions and has 7 personal Ruin. Also, see Dark Pacts.</p>
+      description: <p>The Threat may use Ruin Actions and has 7 personal Ruin. Also, see @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.ODFLcR2IorotSapl]{Dark Pacts}.</p>
       display: true
-    effects:
-      - _id: tZ1zTqxJmv0E0FeR
-        name: Dark Pacts
-        img: modules/wng-core/assets/icons/talents/talent.webp
-        type: base
-        system:
-          transferData:
-            type: document
-            documentType: Actor
-          scriptData:
-            - label: Swear a Dark Pact
-              trigger: manual
-              script: "[Script.DarkPacts000000m]"
-              options: {}
-        disabled: false
-        transfer: true
-        statuses: []
-        flags:
-          wng-apocryphal-adversaries:
-            automation: DarkPacts
-        description: "<p>Beseeching the Chaos Gods with fanatical fervour, the vile Heretic Astartes pray for diabolic boons, promising the vilest of offerings in return for their power.</p><p>HERETIC ASTARTES Threats may invoke a Dark Pact as a Ruin Action. Choose one of the Pact Boons listed below, and roll 1d6: if the roll is a 1, the Threat suffers 1d3+Tier Mortal Wounds, as the Gods’ favours exact a deadly price. Determination may not be rolled against Mortal Wounds suffered in this way, even if the Threat could normally roll Determination against Mortal Wounds.</p><p>Some of the Boons below grant additional benefits if the Threat possesses a particular [MARK OF CHAOS].</p>"
-        _key: "!actors.items.effects!yDokJdk27IErgnjh.wmkCfACFmTVrFaT0.tZ1zTqxJmv0E0FeR"
-      - _id: QaxXGj4TixsRtVUQ
-        name: "Dark Pact: Blood for the Blood God"
-        img: modules/wng-core/assets/icons/talents/talent.webp
-        type: base
-        system:
-          transferData:
-            type: target
-            documentType: Actor
-            filter: return !this.actor.hasKeyword("HERETIC ASTARTES") || !this.actor.sameSideAs(this.effect.sourceActor);
-          scriptData:
-            - label: The Price
-              trigger: immediate
-              script: "[Script.DarkPactPrice000]"
-              options: {}
-            - label: Dark Pact (KHORNE)
-              trigger: dialog
-              script: "[Script.TierDice00000000]"
-              options:
-                hideScript: "[Script.DarkPacts000011h]"
-                activateScript: "[Script.DarkPacts000011a]"
-            - label: Ends on the Source's Next Turn
-              trigger: updateCombat
-              script: "[Script.UntilSourceTurn0]"
-              options: {}
-        disabled: false
-        transfer: true
-        statuses: []
-        flags:
-          wng-apocryphal-adversaries:
-            automation: DarkPacts
-        description: <p>The Threat makes a Charge action. KHORNE Threats also add +Tier dice to the attack.</p>
-        _key: "!actors.items.effects!yDokJdk27IErgnjh.wmkCfACFmTVrFaT0.QaxXGj4TixsRtVUQ"
-      - _id: KNK9oL6rf2JMufdn
-        name: "Dark Pact: Graceful Killer"
-        img: modules/wng-core/assets/icons/talents/talent.webp
-        type: base
-        system:
-          transferData:
-            type: target
-            documentType: Actor
-            filter: return !this.actor.hasKeyword("HERETIC ASTARTES") || !this.actor.sameSideAs(this.effect.sourceActor);
-          scriptData:
-            - label: The Price
-              trigger: immediate
-              script: "[Script.DarkPactPrice000]"
-              options: {}
-            - label: Rending (2)
-              trigger: prepareOwnedItemBaseData
-              script: "[Script.DarkPacts000021m]"
-              options: {}
-            - label: Extra Damage (SLAANESH)
-              trigger: preComputeDamage
-              script: "[Script.DarkPacts000022m]"
-              options: {}
-            - label: Ends on the Source's Next Turn
-              trigger: updateCombat
-              script: "[Script.UntilSourceTurn0]"
-              options: {}
-        disabled: false
-        transfer: true
-        statuses: []
-        flags:
-          wng-apocryphal-adversaries:
-            automation: DarkPacts
-        description: <p>The Threat makes a melee attack, and the weapon used gains the Rending (2) trait for this attack. SLAANESH Threats add +2ED to the attack’s damage for each Exalted Icon shifted to increase damage.</p>
-        _key: "!actors.items.effects!yDokJdk27IErgnjh.wmkCfACFmTVrFaT0.KNK9oL6rf2JMufdn"
-      - _id: nC4fiSHBGPViBroO
-        name: "Dark Pact: Implacable"
-        img: modules/wng-core/assets/icons/talents/talent.webp
-        type: base
-        system:
-          transferData:
-            type: target
-            documentType: Actor
-            filter: return !this.actor.hasKeyword("HERETIC ASTARTES") || !this.actor.sameSideAs(this.effect.sourceActor);
-          scriptData:
-            - label: The Price
-              trigger: immediate
-              script: "[Script.DarkPacts000030m]"
-              options: {}
-            - label: Ignore Wounded Penalty
-              trigger: dialog
-              script: "[Script.IgnoreWounded000]"
-              options:
-                hideScript: "[Script.NotWounded000000]"
-                activateScript: "[Script.IsWounded0000000]"
-            - label: Until the End of the Source's Next Turn
-              trigger: updateCombat
-              script: "[Script.DarkPacts000032m]"
-              options: {}
-            - label: Condition Immunity
-              trigger: preUpdateDocument
-              script: "[Script.DarkPacts000033m]"
-              options: {}
-            - label: Condition Immunity
-              trigger: immediate
-              script: "[Script.DarkPacts000034m]"
-              options: {}
-        disabled: false
-        transfer: true
-        statuses: []
-        flags:
-          wng-apocryphal-adversaries:
-            automation: DarkPacts
-        description: <p>The Threat makes a normal move. Until the end of the Threat’s next turn, they ignore the effects of being Wounded, and cannot suffer the Hindered or Vulnerable conditions. NURGLE Threats also recover 1d3+Tier Wounds.</p>
-        _key: "!actors.items.effects!yDokJdk27IErgnjh.wmkCfACFmTVrFaT0.nC4fiSHBGPViBroO"
-      - _id: QUwjgd6wOr8BXk6Y
-        name: "Dark Pact: Protected by Fate"
-        img: modules/wng-core/assets/icons/talents/talent.webp
-        type: base
-        system:
-          transferData:
-            type: target
-            documentType: Actor
-            filter: return !this.actor.hasKeyword("HERETIC ASTARTES") || !this.actor.sameSideAs(this.effect.sourceActor);
-          scriptData:
-            - label: The Price
-              trigger: immediate
-              script: "[Script.DarkPactPrice000]"
-              options: {}
-            - label: Protected by Fate
-              trigger: dialog
-              script: "[Script.DarkPacts000041m]"
-              options:
-                hideScript: "[Script.DarkPacts000041h]"
-                activateScript: "[Script.DarkPacts000041a]"
-                targeter: true
-            - label: Complication (TZEENTCH)
-              trigger: targeted
-              script: "[Script.DarkPacts000042m]"
-              options: {}
-            - label: Ends on the Source's Next Turn
-              trigger: updateCombat
-              script: "[Script.UntilSourceTurn0]"
-              options: {}
-        disabled: false
-        transfer: true
-        statuses: []
-        flags:
-          wng-apocryphal-adversaries:
-            automation: DarkPacts
-        description: <p>The Threat makes a normal move. Their Defence is increased by +1 against ranged attacks until the start of their next turn. Ranged attacks against TZEENTCH Threats suffer a Complication if the Wrath Die rolls any Failure.</p>
-        _key: "!actors.items.effects!yDokJdk27IErgnjh.wmkCfACFmTVrFaT0.QUwjgd6wOr8BXk6Y"
+    effects: []
     folder: null
     sort: 0
     ownership:
@@ -841,7 +677,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>When a Threat with this rule rolls Determination, wounds are negated rather than being converted into Shock.</p>
+      description: <p>Those favoured by Nurgle are inured to pain, their rotting bodies shrugging off all but the most traumatic damage with ease.</p><p>When a Threat with this rule rolls Determination, wounds are negated rather than being converted into Shock.</p>
       display: true
     effects:
       - _id: pX72lAYGbvViIcP6
@@ -964,7 +800,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>A NURGLE Threat does not need to spend Ruin to roll Determination, and gains bonus dice on the Determination roll equal to the attack’s ED.</p>
+      description: <p>Some pledged to Nurgle bear insectile appendages or boils in the shape of his sigil; others are swollen with corruption.</p><p>A NURGLE Threat does not need to spend Ruin to roll Determination, and gains bonus dice on the Determination roll equal to the attack’s ED.</p>
       display: true
     effects:
       - _id: BVhbMtPNnYgtZsSC
@@ -1011,7 +847,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Any Weapon wielded by a NURGLE Threat which has the Inflict (Poisoned X) Trait is coated in a mixture of virulent diseases and deadly warp-toxins. Weapons with the Flamer trait wielded by NURGLE Threats do not inflict the On Fire condition. Rather, they inflict the Poisoned 4 condition. A character Poisoned by an attack or effect from a NURGLE threat suffers 1d3 Mortal Wounds at the start of each of their turns.</p>
+      description: <p>Revolting toxins and infectious slime weeps from this weapon in a ceaseless stream. Even shallow cuts or glancing blows will leave the enemy’s flesh seething with incurable diseases.</p><p>Any Weapon wielded by a NURGLE Threat which has the Inflict (Poisoned X) Trait is coated in a mixture of virulent diseases and deadly warp-toxins. Weapons with the Flamer trait wielded by NURGLE Threats do not inflict the On Fire condition. Rather, they inflict the Poisoned 4 condition. A character Poisoned by an attack or effect from a NURGLE threat suffers 1d3 Mortal Wounds at the start of each of their turns.</p>
       display: true
     effects:
       - _id: jn1KMfb4CK5epEMH
@@ -1068,7 +904,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>DEATH GUARD Threats may re-roll any failures on Resolve tests.</p>
+      description: <p>The Death Guard are never perturbed, for there are few things more horrifying than they, and they know the Plague God smiles down upon them.</p><p>DEATH GUARD Threats may re-roll any failures on Resolve tests.</p>
       display: true
     effects:
       - _id: pVCwuLlMPDqU58a7
@@ -1122,7 +958,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>As described in the Wrath &amp; Glory core rulebook, the @UUID[Compendium.wng-core.items.Item.aj0A4AgbByfcYXld]{Implants of a Space Marine} may allow them to take unusual actions or gain a bonus die on certain actions.</p>
+      description: <p>Space Marines have an assortment of additional bioengineered implants and transgenic modifications which enable their superhuman feats.</p><p>As described in the Wrath &amp; Glory core rulebook, the @UUID[Compendium.wng-core.items.Item.aj0A4AgbByfcYXld]{Implants of a Space Marine} may allow them to take unusual actions or gain a bonus die on certain actions.</p>
       display: true
     effects:
       - _id: 1Ib5cbN9sevQT8p1
@@ -1168,7 +1004,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Typhus attempts to activate a psychic power he knows. Typhus knows Smite, Deny the Witch, Psyniscience, and two powers from the Contagion discipline.</p>
+      description: "<p>Typhus attempts to activate a psychic power he knows. Typhus knows Smite, Deny the Witch, Psyniscience, and two powers from the Contagion discipline.</p><p>Contagion discipline: @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.f6LCVjbjAX8rMxm3]{Curse of the Leper}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.Mseg2yQXoIHQEgAi]{Gift of Contagion}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.v1ZTyBahtSbqahSE]{Plague Wind}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.n0SKJuLrUwZi1u50]{Putrescent Vitality}</p>"
       display: true
       abilityType: action
       traits: []
@@ -1451,6 +1287,211 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!yDokJdk27IErgnjh.KVmYRGn112AQSTGA"
+  - name: Dark Pacts
+    type: ability
+    _id: LSeTXizART7ZHTkO
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: "<p>Beseeching the Chaos Gods with fanatical fervour, the vile Heretic Astartes pray for diabolic boons, promising the vilest of offerings in return for their power.</p><p>HERETIC ASTARTES Threats may invoke a Dark Pact as a Ruin Action. Choose one of the Pact Boons listed below, and roll 1d6: if the roll is a 1, the Threat suffers 1d3+Tier Mortal Wounds, as the Gods’ favours exact a deadly price. Determination may not be rolled against Mortal Wounds suffered in this way, even if the Threat could normally roll Determination against Mortal Wounds.</p><p>Some of the Boons below grant additional benefits if the Threat possesses a particular [MARK OF CHAOS].</p><p>Blood for the Blood God: The Threat makes a Charge action. KHORNE Threats also add +Tier dice to the attack.</p><p>Graceful Killer: The Threat makes a melee attack, and the weapon used gains the Rending (2) trait for this attack. SLAANESH Threats add +2ED to the attack’s damage for each Exalted Icon shifted to increase damage.</p><p>Implacable: The Threat makes a normal move. Until the end of the Threat’s next turn, they ignore the effects of being Wounded, and cannot suffer the Hindered or Vulnerable conditions. NURGLE Threats also recover 1d3+Tier Wounds.</p><p>Protected by Fate: The Threat makes a normal move. Their Defence is increased by +1 against ranged attacks until the start of their next turn. Ranged attacks against TZEENTCH Threats suffer a Complication if the Wrath Die rolls any Failure.</p>"
+      display: true
+      abilityType: ruin
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects:
+      - _id: KW8fmMvWpUYzp6Wi
+        name: Dark Pacts
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Swear a Dark Pact
+              trigger: manual
+              script: "[Script.DarkPacts000000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DarkPacts
+        description: "<p>Beseeching the Chaos Gods with fanatical fervour, the vile Heretic Astartes pray for diabolic boons, promising the vilest of offerings in return for their power.</p><p>HERETIC ASTARTES Threats may invoke a Dark Pact as a Ruin Action. Choose one of the Pact Boons listed below, and roll 1d6: if the roll is a 1, the Threat suffers 1d3+Tier Mortal Wounds, as the Gods’ favours exact a deadly price. Determination may not be rolled against Mortal Wounds suffered in this way, even if the Threat could normally roll Determination against Mortal Wounds.</p><p>Some of the Boons below grant additional benefits if the Threat possesses a particular [MARK OF CHAOS].</p>"
+        _key: "!actors.items.effects!yDokJdk27IErgnjh.LSeTXizART7ZHTkO.KW8fmMvWpUYzp6Wi"
+      - _id: PQG94z7E1HQM3Bfo
+        name: "Dark Pact: Blood for the Blood God"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("HERETIC ASTARTES") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: The Price
+              trigger: immediate
+              script: "[Script.DarkPactPrice000]"
+              options: {}
+            - label: Dark Pact (KHORNE)
+              trigger: dialog
+              script: "[Script.TierDice00000000]"
+              options:
+                hideScript: "[Script.DarkPacts000011h]"
+                activateScript: "[Script.DarkPacts000011a]"
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DarkPacts
+        description: <p>The Threat makes a Charge action. KHORNE Threats also add +Tier dice to the attack.</p>
+        _key: "!actors.items.effects!yDokJdk27IErgnjh.LSeTXizART7ZHTkO.PQG94z7E1HQM3Bfo"
+      - _id: Mf00WWQuP7KGOzj8
+        name: "Dark Pact: Graceful Killer"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("HERETIC ASTARTES") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: The Price
+              trigger: immediate
+              script: "[Script.DarkPactPrice000]"
+              options: {}
+            - label: Rending (2)
+              trigger: prepareOwnedItemBaseData
+              script: "[Script.DarkPacts000021m]"
+              options: {}
+            - label: Extra Damage (SLAANESH)
+              trigger: preComputeDamage
+              script: "[Script.DarkPacts000022m]"
+              options: {}
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DarkPacts
+        description: <p>The Threat makes a melee attack, and the weapon used gains the Rending (2) trait for this attack. SLAANESH Threats add +2ED to the attack’s damage for each Exalted Icon shifted to increase damage.</p>
+        _key: "!actors.items.effects!yDokJdk27IErgnjh.LSeTXizART7ZHTkO.Mf00WWQuP7KGOzj8"
+      - _id: 65d0D9a7maAkAzIY
+        name: "Dark Pact: Implacable"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("HERETIC ASTARTES") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: The Price
+              trigger: immediate
+              script: "[Script.DarkPacts000030m]"
+              options: {}
+            - label: Ignore Wounded Penalty
+              trigger: dialog
+              script: "[Script.IgnoreWounded000]"
+              options:
+                hideScript: "[Script.NotWounded000000]"
+                activateScript: "[Script.IsWounded0000000]"
+            - label: Until the End of the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.DarkPacts000032m]"
+              options: {}
+            - label: Condition Immunity
+              trigger: preUpdateDocument
+              script: "[Script.DarkPacts000033m]"
+              options: {}
+            - label: Condition Immunity
+              trigger: immediate
+              script: "[Script.DarkPacts000034m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DarkPacts
+        description: <p>The Threat makes a normal move. Until the end of the Threat’s next turn, they ignore the effects of being Wounded, and cannot suffer the Hindered or Vulnerable conditions. NURGLE Threats also recover 1d3+Tier Wounds.</p>
+        _key: "!actors.items.effects!yDokJdk27IErgnjh.LSeTXizART7ZHTkO.65d0D9a7maAkAzIY"
+      - _id: onlzrOlQQUzyOyKV
+        name: "Dark Pact: Protected by Fate"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("HERETIC ASTARTES") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: The Price
+              trigger: immediate
+              script: "[Script.DarkPactPrice000]"
+              options: {}
+            - label: Protected by Fate
+              trigger: dialog
+              script: "[Script.DarkPacts000041m]"
+              options:
+                hideScript: "[Script.DarkPacts000041h]"
+                activateScript: "[Script.DarkPacts000041a]"
+                targeter: true
+            - label: Complication (TZEENTCH)
+              trigger: targeted
+              script: "[Script.DarkPacts000042m]"
+              options: {}
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DarkPacts
+        description: <p>The Threat makes a normal move. Their Defence is increased by +1 against ranged attacks until the start of their next turn. Ranged attacks against TZEENTCH Threats suffer a Complication if the Wrath Die rolls any Failure.</p>
+        _key: "!actors.items.effects!yDokJdk27IErgnjh.LSeTXizART7ZHTkO.onlzrOlQQUzyOyKV"
+    folder: null
+    sort: 1
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!yDokJdk27IErgnjh.LSeTXizART7ZHTkO"
 effects: []
 sort: 0
 ownership:

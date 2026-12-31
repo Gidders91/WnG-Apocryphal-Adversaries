@@ -1,6 +1,6 @@
 # An Abundance of Apocryphal Adversaries, automated fork
 
-A Foundry VTT 14 module for the Wrath & Glory system: 601 Threats and 797 items from Nathan
+A Foundry VTT 14 module for the Wrath & Glory system: 601 Threats and 883 items from Nathan
 Dowdell's fan bestiary. This fork (Gidders91) adds scripts for their rules.
 Upstream is flippelt/WnG-Apocryphal-Adversaries.
 
@@ -95,7 +95,11 @@ After changing a rule or a source, in this order:
 - **Icons.** 4 or 5 is an Icon and counts 1. 6 is an Exalted Icon and counts 2, not an Icon as well.
 - **Item folders.** One folder for each faction, with the name and order of the Threats compendium, and the subjects inside it. A Legion has its
   own folder in Heretic Astartes. The `folders` line of a rule file sees the faction only.
-- **Powers to choose from.** Each power is an item of its own, and the Threat's ability links to it: Powers of the C'Tan.
+- **Common rules.** A rule that a faction shares, such as Daemonic Aura, 'Ere We Go! or an Order, is an item of its own first: `<faction> / Abilities` in
+  the items compendium, with the PDF's introduction, the rule and its effect, as in tg-aoa-orks. Each Threat that has the rule carries a copy. A test
+  compares every copy with its item, so change both. Where a stat block prints the rule in its own words, the sheet keeps them, and the test counts it.
+- **Powers to choose from.** Each power is an item of its own, and the Threat's ability links to it: Powers of the C'Tan, Infernal Pacts, psychic
+  disciplines. A Threat that may use the whole list carries all of it instead: Orders, Ritual Effects.
 - **Abilities that deal damage.** Use the ability's own damage (Enable Damage), with its Conditions as an effect of type "Damage". Such damage takes
   no members from a Mob, see fault 16 in `docs/system-faults.txt`.
 - **Mortal Wounds.** In a script, deal them with `$DealMortal` or `$Suffer`, so that a Mob loses members.

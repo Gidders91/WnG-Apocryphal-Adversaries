@@ -1,0 +1,63 @@
+name: Mark of Khorne
+type: talent
+_id: Ez8yzLUBgNtW8VOg
+img: modules/wng-core/assets/icons/talents/talent.webp
+folder: uBQOv2M9ixke6svh
+sort: 0
+system:
+  effect: ""
+  cost: 0
+  requirements: ""
+  description: <p>The mark of the Blood God may manifest as a skull-shaped brand of black fire, the visage of a snarling canine, blood-red eyes that weep ichor or a brazen halo erupting from the skull.</p><p>A KHORNE Threat adds +1ED to damage when making an All-Out Attack and may become Frenzied as a simple action. This cannot be selected if the Threat is a PSYKER.</p>
+  display: true
+effects:
+  - _id: 83QgT4wk0TGfPTIu
+    name: Mark of Khorne
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Mark of Khorne (All-Out Attack)
+          trigger: dialog
+          script: "[Script.MarkOfKhorne000m]"
+          options:
+            hideScript: "[Script.MarkOfKhorne000h]"
+            activateScript: "[Script.MarkOfKhorne000a]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: MarkOfKhorne
+    _key: "!items.effects!Ez8yzLUBgNtW8VOg.83QgT4wk0TGfPTIu"
+  - _id: H6GZALU3yBt4eJnh
+    name: Frenzied
+    img: systems/wrath-and-glory/assets/icons/conditions/frenzied.svg
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        selfOnly: true
+        testIndependent: true
+      scriptData:
+        - label: Add Condition
+          trigger: immediate
+          script: |-
+            await this.actor.addCondition("frenzied");
+            return false;
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: MarkOfKhorne
+    _key: "!items.effects!Ez8yzLUBgNtW8VOg.H6GZALU3yBt4eJnh"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!Ez8yzLUBgNtW8VOg"

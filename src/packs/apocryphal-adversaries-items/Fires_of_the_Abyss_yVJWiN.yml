@@ -1,0 +1,67 @@
+name: Fires of the Abyss
+type: ability
+_id: yVJWiNZd1pGPhECm
+img: modules/wng-core/assets/icons/abilities/ability.webp
+folder: Rb0LVGO1fFAf7K8I
+sort: 0
+system:
+  dn: 0
+  type: ""
+  specification: ""
+  effect: ""
+  cost: 0
+  requirements: ""
+  description: <p>When this is Invoked, select an enemy within 15m. They take 1d3 Mortal Wounds and are On Fire.</p>
+  display: true
+  abilityType: ruin
+  traits: []
+  damage:
+    base: 0
+    bonus: 0
+    rank: none
+  ed:
+    base: 0
+    bonus: 0
+    rank: none
+  ap:
+    base: 0
+    bonus: 0
+    rank: none
+  otherDamage:
+    mortalWounds: ""
+    wounds: ""
+    shock: ""
+  test:
+    dn: null
+    type: ""
+effects:
+  - _id: N73HR4r3hVp2xWhW
+    name: Fires of the Abyss [1d3]
+    img: systems/wrath-and-glory/assets/icons/conditions/onfire.svg
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+      scriptData:
+        - label: Add Condition
+          trigger: immediate
+          script: |-
+            await this.actor.addCondition("onfire");
+            return false;
+          options: {}
+        - label: Mortal Wounds
+          trigger: immediate
+          script: "[Script.MortalFromName00]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: FiresOfTheAbyss
+    _key: "!items.effects!yVJWiNZd1pGPhECm.N73HR4r3hVp2xWhW"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!yVJWiNZd1pGPhECm"

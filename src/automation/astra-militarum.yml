@@ -19,52 +19,32 @@ scripts:
   IsMonster: |
     return !!args.target && (args.target.hasKeyword(["MONSTER", "MONSTROUS CREATURE"]) || args.target.items.some(i => i.name == "Monstrous Creature"));
 rules:
-  # ---- Orders. Each is an effect to apply to the Threat or Mob that receives it.
-  # Those that only grant a move or a test have nothing to apply
-  RegimentalOrders:
-    rules: [Voice of Command, "It's Up to Us, Lads", Squad Leader, Sniper, Taskmaster]
-    text: Regimental|as per Voice of Command|^The Threat issues a single Order as an Action\.$
-    effects:
-      - name: "First Rank, Fire! Second Rank, Fire!"
-        transfer: &ordered { target: true, ally: ASTRA MILITARUM }
-        until: true
-        scripts: [{ trait: [sustained], when: ranged, weapon: lasgun|lascarbine, label: Sustained }, { note: Counts as a Salvo attack, when: ranged, if: "/lasgun|lascarbine/i.test(args.item.name)" }]
-      - name: Take Aim!
-        transfer: *ordered
-        until: true
-        scripts: [{ add: { pool: 1, ap: -1 }, when: ranged }]
-      - name: Fix Bayonets!
-        transfer: *ordered
-        until: true
-        scripts: [{ add: { ed: 2, ap: -1 }, when: melee, if: charging }]
-      - name: Take Cover!
-        transfer: *ordered
-        until: true
-        scripts: [{ add: { dn: 1 }, when: attack, if: 'this.actor.statuses.has("halfCover") || this.actor.statuses.has("fullCover")', targeter: true }]
-  PrefectusOrders:
-    rules: [Voice of Command, Command Rod (option), Taskmaster]
-    text: Prefectus
-    effects:
-      - name: At All Costs!
-        transfer: *ordered
-        until: true
-        changes: [[system.combat.resilience.bonus, add, 2], [system.combat.determination.bonus, add, 2]]
-      - name: Show Them Steel, Show Them Contempt!
-        transfer: *ordered
-        until: true
-        changes: [[system.combat.resolve.bonus, add, 2], [system.combat.conviction.bonus, add, 2]]
-  MechanisedOrders:
-    rules: [Voice of Command]
-    text: Mechanised
-    effects:
-      - name: Gunners, Kill on Sight!
-        transfer: *ordered
-        until: true
-        scripts: [{ add: { pool: 1 }, when: ranged }]
-      - name: Pinning Fire!
-        transfer: *ordered
-        until: true
-        scripts: [{ gain: pinned, when: ranged, label: Pinning Fire! (Pinned) }, { gain: staggered, when: ranged, label: Pinning Fire! (Staggered) }]
+  # ---- Orders. Each is an item of its own, with a copy for every officer who may give it, and an effect for the Threat
+  # or Mob that receives it. Those that only grant a move, an attack or a test have nothing to apply
+  FirstRankFire:
+    rules: ["First Rank, Fire! Second Rank, Fire!"]
+    transfer: &ordered { target: true, ally: ASTRA MILITARUM }
+    until: true
+    scripts: [{ trait: [sustained], when: ranged, weapon: lasgun|lascarbine, label: Sustained }, { note: Counts as a Salvo attack, when: ranged, if: "/lasgun|lascarbine/i.test(args.item.name)" }]
+  TakeAim: { rules: [Take Aim!], transfer: *ordered, until: true, scripts: [{ add: { pool: 1, ap: -1 }, when: ranged }] }
+  FixBayonets: { rules: [Fix Bayonets!], transfer: *ordered, until: true, scripts: [{ add: { ed: 2, ap: -1 }, when: melee, if: charging }] }
+  TakeCover:
+    rules: [Take Cover!]
+    transfer: *ordered
+    until: true
+    scripts: [{ add: { dn: 1 }, when: attack, if: 'this.actor.statuses.has("halfCover") || this.actor.statuses.has("fullCover")', targeter: true }]
+  AtAllCosts: { rules: [At All Costs!], transfer: *ordered, until: true, changes: [[system.combat.resilience.bonus, add, 2], [system.combat.determination.bonus, add, 2]] }
+  ShowThemSteel:
+    rules: ["Show Them Steel, Show Them Contempt!"]
+    transfer: *ordered
+    until: true
+    changes: [[system.combat.resolve.bonus, add, 2], [system.combat.conviction.bonus, add, 2]]
+  GunnersKillOnSight: { rules: ["Gunners, Kill on Sight!"], transfer: *ordered, until: true, scripts: [{ add: { pool: 1 }, when: ranged }] }
+  PinningFire:
+    rules: [Pinning Fire!]
+    transfer: *ordered
+    until: true
+    scripts: [{ gain: pinned, when: ranged, label: Pinning Fire! (Pinned) }, { gain: staggered, when: ranged, label: Pinning Fire! (Staggered) }]
   CadiaStands:
     rules: [Cadia Stands!]
     name: For the Honour of Cadia!

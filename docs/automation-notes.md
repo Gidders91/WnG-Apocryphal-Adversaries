@@ -5,7 +5,7 @@ the README explains the format. Last updated for W&G 8.3.0 and Foundry 14.
 
 ## State
 
-- All ten factions are scripted: 1,308 rules, 2,007 scripts, 4,075 effects, 130 Fear or Terror tests.
+- All ten factions are scripted: 1,313 rules, 1,994 scripts, 4,116 effects, 135 Fear or Terror tests.
 - About 430 distinct rules stay as text. Most are movement, extra attacks or turns, summoning, Ruin refunds,
   lists of known powers, or options for the GM.
 - The seven rounds in `live-testing.md` were played in Foundry on 30 December 2026. `sweep-report.md` is the check of the whole
@@ -124,7 +124,10 @@ the README explains the format. Last updated for W&G 8.3.0 and Foundry 14.
   choose on the weapon's sheet.
 - Ghostplate (4/*2 AR) and Da Krushin' Armour: AP cannot reduce the armour below 2 and 4. This is counted after Rending.
 - Potency is chosen on the chat card. A choice for damage counts by itself. Most others are applied by hand.
-- Infernal Pacts offers an effect for each Pact that names a Condition: Bladed Maelstrom and Fires of the Abyss. The others are text.
+- The six Infernal Pacts are items. The Master knows two of them, so his sheet links to all six. Bladed Maelstrom and Fires of the Abyss have an effect,
+  the others are text.
+- The nine Ritual Effects (p.123 and 124) are items, and each of the seven Threats with Cabbalistic Rituals has them all. They are text: the points are
+  counted by hand.
 - **Powers of the C'Tan** are six items. The ability on the Shards links to them: drag the one that the Shard knows onto its sheet. Each costs 1 Ruin.
   - Roll Damage gives the Mortal Wounds, one roll for all targets. The Conditions come with the damage. Restrained and Blinded end with the victim's
     next turn. Whoever was already Restrained or Blinded stays so.

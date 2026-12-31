@@ -62,7 +62,7 @@ test("Marked is ticked for T'au attackers only, and T'AU EMPIRE uses one up", as
 // ---------------------------------------------------------------- Heretic Astartes
 
 test("a Dark Pact lasts until the next turn of the Threat that swore it, and Implacable until that turn ends", async () => {
-  const champion = threats.flatMap((t) => t.items).find((i) => i.name === "Champion" && i.effects.some((e) => e.name === "Dark Pacts"));
+  const champion = item("Dark Pacts");
   const pacts = champion.effects.filter((e) => e.name.startsWith("Dark Pact: "));
   assert.equal(pacts.length, 4);
   for (const effect of champion.effects.filter((e) => /^Dark Pact/.test(e.name))) assert.match(effect.description ?? "", /Threat/, `${effect.name} prints its text`);
@@ -85,7 +85,7 @@ test("a Dark Pact lasts until the next turn of the Threat that swore it, and Imp
 });
 
 test("a Dark Pact goes to the Threat that swears it, and to targeted Legionaries only with Command the Damned or Exalted Pact", async () => {
-  const champion = threats.flatMap((t) => t.items).find((i) => i.name === "Champion" && i.effects.some((e) => e.name === "Dark Pacts"));
+  const champion = item("Dark Pacts");
   const swear = script(champion, "Swear a Dark Pact");
   const legion = { keywords: ["HERETIC ASTARTES"] };
   const actor = createActor("Champion", legion);

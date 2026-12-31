@@ -70,7 +70,7 @@ One Threat stands for each mechanism. If it works there, it should work for all 
 | 4.4 | Dark Apostle | Hit him with an AP -3 weapon | Resilience 13. AP is ignored, because the Sigil is invulnerable | Pass. Without the Sigil, AP -3 counts |
 | **5** | **Effects on others** | | | |
 | 5.1 | Legionary Aspiring Champion | Target a Legionary, use "Swear a Dark Pact" | Four boons to choose from. Both get it, until the Champion's next turn | Pass. Duration changed after the test, and tested again. Sharing is now limited to Command the Damned and Exalted Pact: a Dark Apostle keeps his to himself |
-| 5.2 | Castellan | Click the icon of Voice of Command, give Take Aim! to Cadian Shock Troops | They have the effect until the Castellan's next turn | Pass. +1 die and AP -1. A Legionary is refused |
+| 5.2 | Castellan | Click the icon of Take Aim!, give it to Cadian Shock Troops | They have the effect until the Castellan's next turn | Pass. +1 die and AP -1. A Legionary is refused |
 | 5.3 | Pathfinder Shas'la | Hit with the Markerlight, then open the attack dialog of a Legionary and of a Breacher Shas'la | Marked: +2 dice, offered to the Legionary, ticked for the Breacher. His attack uses it up | Pass |
 | 5.4 | Archon with Ancient Evil (items compendium) | In combat, start an enemy's turn beside him | A DN 3 Fear test for the enemy | Pass. None at 6m |
 | 5.5 | Veteran Guardsman | Add the CADIAN keyword, then remove it | Asks to add Born Soldiers. The talent goes with the keyword | Pass |
@@ -211,3 +211,13 @@ Termagants and a Devilfish, with real chat cards:
 | Time's Arrow, 1d6 = 1 and 6 | 11 and 16 against 11 Wounds: does not exceed, ceases to exist | Pass |
 | Transdimensional Thunderbolt, others within 5m, 1d6 = 1 and 6 | Nothing, 1 Mortal Wound. The Mob loses a member | Pass |
 | Roll Damage of any of them on a Mob | The Conditions arrive, but nobody dies | System fault 16 |
+
+Common rules, Orders, Ritual Effects and Infernal Pacts as items of their own. Tested in `aoa-v9` at Tier 5, made from the sources before the rebuild:
+
+| Test | Observed | Result |
+| --- | --- | --- |
+| Castellan and Leontus, sheet | Voice of Command, then their 6 and 18 Orders as Actions, in the printed order | Pass |
+| Take Aim! and At All Costs! on Cadian Shock Troops | A button on the card. The effect arrives, Resilience 7 becomes 9. A Legionary is refused | Pass |
+| Shock and Awe! | A DN 3 Terror test on the card | Pass |
+| "Swear a Dark Pact" on the Aspiring Champion's sheet | Four boons. 1 personal Ruin and the price on a 1. A targeted Legionary shares it, an Agent does not | Pass |
+| Bladed Maelstrom and Fires of the Abyss, dragged onto the Infernal Master | Pinned 3 and On Fire, with the Mortal Wounds | Pass |

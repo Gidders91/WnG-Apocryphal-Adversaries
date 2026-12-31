@@ -1,0 +1,73 @@
+name: Show Them Steel, Show Them Contempt!
+type: ability
+_id: wWJ2QDDP79AtZFhC
+img: modules/wng-core/assets/icons/abilities/ability.webp
+folder: N170b8X9TrdRgb1k
+sort: 0
+system:
+  dn: 0
+  type: ""
+  specification: ""
+  effect: ""
+  cost: 0
+  requirements: ""
+  description: <p>The Threat immediately makes a normal move. Until the start of the Threat’s next turn, add +2 to Resolve and Conviction.</p>
+  display: true
+  abilityType: action
+  traits: []
+  damage:
+    base: 0
+    bonus: 0
+    rank: none
+  ed:
+    base: 0
+    bonus: 0
+    rank: none
+  ap:
+    base: 0
+    bonus: 0
+    rank: none
+  otherDamage:
+    mortalWounds: ""
+    wounds: ""
+    shock: ""
+  test:
+    dn: null
+    type: ""
+effects:
+  - _id: dl9SBLktS6YKCkca
+    name: Show Them Steel, Show Them Contempt!
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Ends on the Source's Next Turn
+          trigger: updateCombat
+          script: "[Script.UntilSourceTurn0]"
+          options: {}
+      changes:
+        - key: system.combat.resolve.bonus
+          type: add
+          value: 2
+          phase: initial
+          priority: null
+        - key: system.combat.conviction.bonus
+          type: add
+          value: 2
+          phase: initial
+          priority: null
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: ShowThemSteel
+    _key: "!items.effects!wWJ2QDDP79AtZFhC.dl9SBLktS6YKCkca"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!wWJ2QDDP79AtZFhC"

@@ -176,7 +176,7 @@ test("an aura works without being applied by hand, and one that includes its own
     return aura && i.effects.some((e) => type(e) === "document" && e.system.transferData.documentType === "Actor" && labels(aura).every((label) => labels(e).includes(label)));
   });
   assert.equal(both.filter(({ owner }) => owner).length, 24);
-  assert.equal(both.filter(({ owner }) => !owner).length, 11);
+  assert.equal(both.filter(({ owner }) => !owner).length, 12);
   for (const [name, owner] of [["Synapse Creature", "Tyranid Warrior"], ["Kustom Force Field", "Big Mek"], ["The Norn Crown"], ["Shrouding Spores", "Venomthrope"]]) {
     assert.ok(both.some((entry) => entry.item.name.startsWith(name) && entry.owner?.name === owner), `${owner}: ${name}`);
   }
@@ -506,14 +506,11 @@ test("Da Krunch knocks prone, and staggers whoever was already prone", async () 
   }
 });
 
-test("Infernal Pacts offers the two Pacts that name a Condition", async () => {
-  const pacts = item("Infernal Pacts", "Infernal Master");
-  assert.deepEqual(ours(pacts).map((e) => e.name), ["Bladed Maelstrom [1d3]", "Fires of the Abyss [1d3]"]);
-  const [maelstrom, fires] = ours(pacts);
+test("two of the Infernal Pacts deal Mortal Wounds and a Condition", async () => {
+  const [[maelstrom], [fires]] = ["Bladed Maelstrom", "Fires of the Abyss"].map((name) => ours(item(name)));
   assert.equal(maelstrom.system.transferData.area.radius, "9");
   assert.ok(skips(maelstrom, createActor("Friend", { side: 2 })) && !skips(maelstrom, createActor("Victim")));
   assert.equal(type(fires), "target");
-  assert.ok(ours(pacts).every((e) => e.system.transferData.testIndependent && e.description), "a talent needs its button, and each Pact its text");
   assert.deepEqual((await apply(maelstrom, { rolls: [2] })).log, ['Victim gains pinned {"wrath-and-glory":{"value":3}}', mortal(2)]);
   assert.deepEqual((await apply(fires, { rolls: [3] })).log, ["Victim gains onfire", mortal(3)]);
 });

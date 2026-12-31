@@ -1,0 +1,47 @@
+name: Mark of Nurgle
+type: talent
+_id: iuPkrKQt5qqTwd6a
+img: modules/wng-core/assets/icons/talents/talent.webp
+folder: uBQOv2M9ixke6svh
+sort: 0
+system:
+  effect: ""
+  cost: 0
+  requirements: ""
+  description: <p>Some pledged to Nurgle bear insectile appendages or boils in the shape of his sigil; others are swollen with corruption.</p><p>A NURGLE Threat does not need to spend Ruin to roll Determination, and gains bonus dice on the Determination roll equal to the attack’s ED.</p>
+  display: true
+effects:
+  - _id: xkWA43HAyIlQuSgi
+    name: Mark of Nurgle
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Remember the ED
+          trigger: preTakeDamage
+          script: "[Script.MarkOfNurgle000m]"
+          options: {}
+        - label: Mark of Nurgle (the Attack's ED)
+          trigger: dialog
+          script: "[Script.MarkOfNurgle001m]"
+          options:
+            hideScript: "[Script.NotDetermination]"
+            activateScript: "[Script.MarkOfNurgle001a]"
+        - label: Condition Immunity
+          trigger: preUpdateDocument
+          script: "[Script.MarkOfNurgle002m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: MarkOfNurgle
+    _key: "!items.effects!iuPkrKQt5qqTwd6a.xkWA43HAyIlQuSgi"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!iuPkrKQt5qqTwd6a"

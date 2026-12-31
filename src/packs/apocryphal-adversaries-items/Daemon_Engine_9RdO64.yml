@@ -1,0 +1,41 @@
+name: Daemon Engine
+type: talent
+_id: 9RdO64aqwhQHTnmE
+img: modules/wng-core/assets/icons/talents/talent.webp
+folder: uBQOv2M9ixke6svh
+sort: 0
+system:
+  effect: ""
+  cost: 0
+  requirements: ""
+  description: <p>Ensorcelled war machines animated through the malevolent sentience of a possessing daemon, these iron-wrought abominations resist the most powerful attacks, and their sigil-inscribed hulls can regenerate as if they were living flesh.</p><p>This Threat heals 1d3 Wounds at the start of each of its turns unless it is already dead. Additionally, it may roll Determination against Mortal Wounds. It counts as a Vehicle for the purposes of Arc and Melta weapons.</p>
+  display: true
+effects:
+  - _id: cXs8ngexOKvZDHj0
+    name: Daemon Engine [1d3]
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Heal 1d3 Wounds
+          trigger: startTurn
+          script: "[Script.HealAtTurnStart0]"
+          options: {}
+        - label: Determination against Mortal Wounds
+          trigger: preTakeDamage
+          script: "[Script.MortalDetermi2jU]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: DaemonEngine
+    _key: "!items.effects!9RdO64aqwhQHTnmE.cXs8ngexOKvZDHj0"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!9RdO64aqwhQHTnmE"

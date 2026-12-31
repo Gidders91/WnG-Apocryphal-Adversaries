@@ -1,0 +1,37 @@
+name: Ta’lissera Bonding Ritual
+type: talent
+_id: HydJPc0TzOeTiVbe
+img: modules/wng-core/assets/icons/talents/talent.webp
+folder: bKOda8mrWWgtf2d4
+sort: 0
+system:
+  effect: ""
+  cost: 0
+  requirements: ""
+  description: <p>The Ta’lissera is a T’au ceremony which bonds teams of colleagues or comrades together, whereby unity and loyalty are pledged to one another. This is commonly performed by Fire caste warriors and Earth caste work teams.</p><p>Whenever a T’AU EMPIRE Threat with this ability attempts a Resolve or Conviction test, and rolls a 6 on their Wrath die, then the test is automatically successful, regardless of how many icons were rolled.</p>
+  display: true
+effects:
+  - _id: FvBCjgzS0bYSrXgT
+    name: Ta’lissera Bonding Ritual
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Succeeds on a Wrath Critical
+          trigger: rollTest
+          script: "[Script.SucceedOnCritv5t]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: TalisseraBondingRitual
+    _key: "!items.effects!HydJPc0TzOeTiVbe.FvBCjgzS0bYSrXgT"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!HydJPc0TzOeTiVbe"
