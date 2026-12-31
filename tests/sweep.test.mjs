@@ -159,13 +159,32 @@ test("Second Strike of Drazhar and the Klaivex needs two Dual Blades", () => {
     const owner = threat(name);
     const strike = script(item("Second Strike", name));
     for (const weapon of owner.items.filter((i) => /Demiklaive/.test(i.name))) {
-      const args = dialog({}, { weapon: { name: weapon.name, isMelee: true }, context: { multi: 2, flags: {} } });
+      const args = dialog({}, { weapon: { name: weapon.name, isMelee: true, traitList: {} }, context: { multi: 2, flags: {} } });
       const ticked = !run(strike.options.hideScript, {}, args) && Boolean(run(strike.options.activateScript, {}, args));
       assert.equal(ticked, /2 Dual Blades/.test(weapon.name), `${name}, ${weapon.name}`);
       run(strike.script, { script: strike }, args);
       assert.equal(args.fields.difficulty, 1);
     }
   }
+});
+
+test("Second Strike never lowers the Multi-Attack penalty below 0, as ruled", () => {
+  let reaping = 0;
+  for (const { name, items: owned = [] } of threats.filter((t) => t.items?.some((i) => i.name === "Second Strike"))) {
+    const strike = script(owned.find((i) => i.name === "Second Strike"));
+    for (const weapon of owned.filter((i) => i.type === "weapon" && i.system.category === "melee")) {
+      const traitList = Object.fromEntries(weapon.system.traits.map((trait) => [trait.name, trait]));
+      if (traitList.reaping) reaping++;
+      for (const multi of [2, 3, 4]) {
+        const penalty = (multi - 1) * (traitList.reaping ? 1 : 2);
+        const args = dialog({}, { weapon: { name: weapon.name, isMelee: true, traitList }, context: { multi, flags: {} } });
+        const before = args.fields.difficulty;
+        run(strike.script, { script: strike }, args);
+        assert.equal(before - args.fields.difficulty, Math.min(2, penalty), `${name}, ${weapon.name}, ${multi} targets`);
+      }
+    }
+  }
+  assert.ok(reaping >= 9);
 });
 
 test("every Determination that may be re-rolled says so on the test card", () => {

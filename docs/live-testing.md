@@ -131,5 +131,5 @@ After the rebuild, from the packs, in `aoa-v9` at Tier 1 with no other modules t
 | Deluge of Fire, on the same four | Only the Flamer gets it. Re-roll on ranged attacks, not on melee | Pass |
 | Insidious Whispers, Wrath die forced | Psychic Mastery and Doombolt: Complication on 1, 2 and 3, none on 4 and 6. None on Awareness | Pass |
 | The round ends | All three effects are gone | Pass |
-| Drazhar, two Dual Blades, two and three targets | DN 5 became 3, and 6 became 4. The single blade gets nothing | Pass, see the open question in the notes |
+| Drazhar, two Dual Blades, two and three targets | DN 5 became 3, and 6 became 4. The single blade gets nothing | Pass. Two targets were easier than one (DN 4), since ruled out and changed |
 | Imotekh dies, Resurrection Protocols | 5 dice. Five 4s heal 5, five 6s heal 10, five 2s leave him dead | Pass |

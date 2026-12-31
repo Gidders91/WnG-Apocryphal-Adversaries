@@ -75,6 +75,10 @@ scripts:
     args.fields.pool += tier;
     args.fields.ed.value += tier;
   MultiAttackLess2: args.fields.difficulty -= 2;
+  LessMultiPenalty: |
+    // The penalty is 2 for each extra target, 1 with a Reaping weapon, and never drops below 0
+    let penalty = (args.context.multi - 1) * (args.weapon.traitList.reaping ? 1 : 2);
+    args.fields.difficulty -= Math.min(2, penalty);
   BrutalAttack: args.fields.damageDice.values.threes += 1; args.fields.damageDice.values.fives += 1;
   StealthPool: args.fields.pool = args.actor.system.skills.stealth.total;
   AfterFirstRound: return game.combat?.round >= 2;
@@ -375,7 +379,7 @@ rules:
     skip: two Dual Blades|If armed with two
     effects:
       - scripts:
-          - { trigger: dialog, label: Multi-Attack, script: $MultiAttackLess2, hide: return !args.weapon?.isMelee || !(args.context.multi > 1);, activate: return true; }
+          - { trigger: dialog, label: Multi-Attack, script: $LessMultiPenalty, hide: return !args.weapon?.isMelee || !(args.context.multi > 1);, activate: return true; }
   UnbridledViolence:
     rules: [Unbridled Violence, Slasha]
     effects:
@@ -385,7 +389,7 @@ rules:
     # Drazhar and the Klaivex, "when wielding two Dual Blades". The profile is named after them
     rules: [Second Strike]
     text: two Dual Blades
-    scripts: [{ trigger: dialog, label: Multi-Attack, script: $MultiAttackLess2, hide: return !args.weapon?.isMelee || !(args.context.multi > 1);, activate: return args.weapon.name.includes("2 Dual Blades"); }]
+    scripts: [{ trigger: dialog, label: Multi-Attack, script: $LessMultiPenalty, hide: return !args.weapon?.isMelee || !(args.context.multi > 1);, activate: return args.weapon.name.includes("2 Dual Blades"); }]
   BloodForTheBloodGod:
     rules: [Blood for the Blood God]
     text: ^The Threat becomes Frenzied when within 8m of an enemy who is Bleeding
