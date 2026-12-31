@@ -495,7 +495,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>This Threat may use Ruin Actions and has 1 personal Ruin.</p>
+      description: <p>The Threat may use Ruin Actions and has 1 personal Ruin.</p>
       display: true
     effects: []
     folder: null
@@ -600,7 +600,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>As an Action, attempt a Medicae Test (DN 3) to heal an ally. On success, heal 1d3 Wounds, +1 per Exalted Icon shifted.</p>
+      description: <p>As an Action, the Corpseman attempts a Medicae Test (DN3) to heal an ally. On success, heal 1d3 Wounds, +1 per Exalted Icon shifted.</p>
       display: true
       abilityType: action
       traits: []
@@ -627,17 +627,17 @@ items:
         specification: medicae
     effects:
       - _id: ERrNevTwEFNzfMhm
-        name: Heal [1d3]
+        name: Medicae
         img: modules/wng-core/assets/icons/abilities/ability.webp
         type: base
         system:
           transferData:
-            type: target
-            documentType: Actor
+            type: document
+            documentType: Item
           scriptData:
-            - label: Heal
-              trigger: immediate
-              script: "[Script.HealFromName0000]"
+            - label: Heal 1d3 Wounds
+              trigger: rollTest
+              script: "[Script.TraitorMed4Eg00m]"
               options: {}
         disabled: false
         transfer: true
@@ -663,7 +663,7 @@ items:
       effect: ""
       cost: 1
       requirements: ""
-      description: <p>As a Ruin Action, spend 1 Ruin to move to a Wounded MILITARUM TRAITORIS ally and attempt the Medicae action; on success, the patient heals twice as many Wounds and either becomes Frenzied or adds +2 dice to Determination for the rest of the battle.</p>
+      description: <p>As a Ruin Action, spend 1 Ruin to move to a Wounded MILITARUM TRAITORIS ally and attempt the Medicae action (above). If the action succeeds, the patient heals twice as many Wounds, and either become Frenzied or add +2 dice to their Determination for the rest of the battle.</p>
       display: true
       abilityType: ruin
       traits: []

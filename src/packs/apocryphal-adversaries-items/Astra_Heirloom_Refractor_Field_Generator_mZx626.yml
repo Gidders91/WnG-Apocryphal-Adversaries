@@ -25,16 +25,14 @@ effects:
             transferred: true
         filter: return !this.actor.hasKeyword("MILITARUM TEMPESTUS") || !this.actor.sameSideAs(this.effect.sourceActor);
       scriptData:
+        - label: Resilience
+          trigger: prePrepareDerivedData
+          script: "[Script.RefractorFmzX00m]"
+          options: {}
         - label: Determination against Mortal Wounds
           trigger: preTakeDamage
-          script: "[Script.MortalDetermi2jU]"
+          script: "[Script.RefractorFmzX01m]"
           options: {}
-      changes:
-        - key: system.combat.resilience.bonus
-          type: add
-          value: 2
-          phase: initial
-          priority: null
     disabled: false
     transfer: true
     statuses: []

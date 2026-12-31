@@ -94,7 +94,7 @@ rules:
   ChitinThorns:
     rules: ["Biomorph: Chitin Thorns"]
     disabled: true
-    scripts: [{ trigger: targeted, label: Complication in Melee, script: 'if (args.test.weapon?.isMelee && args.test.result.isWrathComplication) await args.test.actor.applyDamage(0, { mortal: 1 });' }]
+    scripts: [{ trigger: targeted, label: Complication in Melee, script: "$Suffer\nif (args.test.weapon?.isMelee && args.test.result.isWrathComplication) await suffer(args.test.actor, 1);" }]
 
   # ---- Mobs
   EndlessTide:
@@ -125,7 +125,8 @@ rules:
           if (!args.test?.weapon?.isMelee || args.wounds <= 0) return;
           let roll = await new Roll("1d6").evaluate();
           await roll.toMessage(this.script.getChatData({ flavor: this.effect.name }));
-          if (roll.total <= args.wounds) await args.test.actor.applyDamage(0, { mortal: 1 });
+          $Suffer
+          if (roll.total <= args.wounds) await suffer(args.test.actor, 1);
   AlphaWarrior:
     rules: [Alpha Warrior]
     transfer: { aura: 6, ally: TYRANID, name: ^tyranid warrior }
@@ -154,7 +155,7 @@ rules:
       - { name: "Toxin [{1}]", transfer: other, scripts: [{ trigger: startTurn, label: Toxin, script: $PoisonRider }] }
   Miasma:
     rules: [Toxic Miasma, Hypertoxic Miasma]
-    text: within (\d)m
+    text: within (\d) metres
     transfer: { aura: "{1}", filter: 'return this.actor.hasKeyword("TYRANID");' }
     scripts:
       - trigger: startTurn
@@ -363,9 +364,10 @@ rules:
           let self = this.actor.getActiveTokens()[0]?.document;
           if (!self) return;
           let near = canvas.tokens.placeables.filter(t => t.actor && !t.actor.sameSideAs(this.actor) && !t.actor.hasCondition("dead") && canvas.grid.measurePath([self, t.document]).distance <= 2);
+          $Suffer
           for (let enemy of near) {
               if ((await new Roll("1d6").evaluate()).total < 4) continue;
-              await enemy.actor.applyDamage(0, { mortal: 1 });
+              await suffer(enemy.actor, 1);
               this.script.message(`<strong>${enemy.name}</strong> suffers 1 Mortal Wound`);
           }
   InsidiousThreat:

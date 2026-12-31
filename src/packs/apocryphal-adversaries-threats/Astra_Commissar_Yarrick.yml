@@ -646,7 +646,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Any ASTRA MILITARUM Threat within 6m of Yarrick may re-roll 1s when they make an attack. If the attack is against an ORK, they may re-roll any failures.</p>
+      description: <p>Any ASTRA MILITARUM Threat within 6m of Yarrick may re-roll 1s when they make an attack. If the attack is against an ORK, then they may re-roll any failures.</p>
       display: true
     effects:
       - _id: mDdFrpiKa4TzobUu
@@ -733,7 +733,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>The Threat issues one or two Orders as an Action (Regimental Orders or Prefectus Orders).</p>
+      description: <p>The Threat issues one or two Orders as an Action. The Threat may give Regimental Orders or Prefectus Orders.</p>
       display: true
       abilityType: action
       traits: []
@@ -1080,7 +1080,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 6BO7AkEfZnmxIwRn
+        name: Determination
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination
+              trigger: rollTest
+              script: "[Script.DetRerollFyLj00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetRerollFailures
+        _key: "!actors.items.effects!3ZRyK43YPX6JNnFs.PgfIB4jJTlp06jJg.6BO7AkEfZnmxIwRn"
     folder: null
     sort: 0
     ownership:

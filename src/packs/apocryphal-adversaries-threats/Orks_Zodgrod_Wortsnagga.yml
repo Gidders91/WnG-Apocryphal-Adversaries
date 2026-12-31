@@ -529,7 +529,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>When the Threat makes a ranged attack at an enemy within Short range, add bonus dice equal to the weapon's Salvo rating to the attack.</p>
+      description: <p>Nothing aids accuracy like the simple expedient of firing so many shots that you just can’t miss. When the Threat makes a ranged attack at an enemy within Short range, add bonus dice equal to the weapon’s Salvo rating to the attack.</p>
       display: true
     effects:
       - _id: fjyTqXpYupho6iRD
@@ -568,7 +568,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>The Threat adds +1 to its Speed when it takes the Charge action. Further, if the Threat begins its turn Engaged, then it adds +2 damage to its melee attacks.</p>
+      description: <p>Once a mob of Orks builds up a good head of steam, their sheer momentum carries them into the fight like a green avalanche. The Threat adds +1 to its Speed when it takes the Charge action. Further, if the Threat begins its turn Engaged, then it adds +2 damage to its melee attacks.</p>
       display: true
     effects:
       - _id: a3VgTNtxa1UnN44S
@@ -621,18 +621,16 @@ items:
               radius: "3"
             filter: return !this.actor.hasKeyword(["SQUIG", "RUNTS", "RUNT"])
           scriptData:
+            - label: Speed
+              trigger: prePrepareDerivedData
+              script: "[Script.Runtboss0000000m]"
+              options: {}
             - label: Use Zodgrod's Resolve
               trigger: dialog
               script: "[Script.UseLeaderResolve]"
               options:
                 hideScript: "[Script.HideLeaderResjFJ]"
-                activateScript: "[Script.Runtboss0000000a]"
-          changes:
-            - key: system.combat.speed
-              type: add
-              value: 1
-              phase: initial
-              priority: null
+                activateScript: "[Script.Runtboss0000001a]"
         disabled: false
         transfer: true
         statuses: []
@@ -693,7 +691,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>This Threat increases its Determination by +Tier dice. In addition, SQUIGS within 6m add +Tier ED to damage rolls for melee attacks after charging.</p>
+      description: <p>Zodgrod increases his Determination by +Tier dice. In addition, SQUIGS within 6m add +Tier ED to damage rolls for melee attacks after charging.</p>
       display: true
     effects:
       - _id: OFsTdpQohkaz0yzY
@@ -730,7 +728,7 @@ items:
           scriptData:
             - label: Charging Squig
               trigger: dialog
-              script: "[Script.TierED0000000000]"
+              script: "[Script.Snakebite000010m]"
               options:
                 hideScript: "[Script.NotMelee00000000]"
                 activateScript: "[Script.Snakebite000010a]"

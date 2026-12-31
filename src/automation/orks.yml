@@ -381,7 +381,9 @@ rules:
   SpeedFreek:
     rules: [Speed Freek]
     effects:
-      - changes: [[system.combat.conviction.bonus, add, 2], [system.combat.resolve.bonus, add, 2]]
+      - scripts:
+          - { trigger: dialog, label: Mounted (+2), script: args.fields.pool += 2;, hide: return !args.context.resolve && !args.context.conviction;, activate: return true; }
+          - { trigger: dialog, label: Breakneck Speed (+3 instead), script: args.fields.pool += 1;, hide: return !args.context.resolve && !args.context.conviction; }
   CrashinThrough:
     rules: ["Crashin' Through"]
     effects:
@@ -433,10 +435,10 @@ rules:
     # Switch on when the Mek is using this option
     rules: [Kustom Force Field]
     effects:
-      - name: Kustom Force Field (Aura)
+      - name: Kustom Force Field
         disabled: true
-        transfer: { aura: 6, filter: 'return !this.actor.hasKeyword("ORK")' }
-        scripts: &field
+        transfer: { aura: 6, filter: 'return !this.actor.hasKeyword("ORK")', includeSelf: true }
+        scripts:
           - trigger: dialog
             label: Kustom Force Field
             targeter: true
@@ -451,9 +453,6 @@ rules:
               if (!mek || !attacker) return;
               let distance = canvas.grid.measurePath([{ x: mek.document.x, y: mek.document.y }, { x: attacker.document.x, y: attacker.document.y }], { gridSpaces: true }).distance;
               if (distance > 6) args.modifiers.resilience.push({ label: this.effect.name, value: 2 });
-      - name: Kustom Force Field (Self)
-        disabled: true
-        scripts: *field
   ShokkAttackGun:
     rules: [Shokk Attack Gun]
     effects:
@@ -472,7 +471,8 @@ rules:
                   let destroyed = mishap.total <= 2;
                   let damage = await new Roll(destroyed ? "3d3" : "1d3").evaluate();
                   await damage.toMessage({ flavor: "Mortal Wounds to the Mek", speaker });
-                  await mek.applyDamage(0, { mortal: damage.total });
+                  $Suffer
+                  await suffer(mek, damage.total);
                   this.script.message(destroyed ? "<strong>The gun is destroyed!</strong> The Snotlings are lost in the Warp." : "The Snotlings are lost in the Warp, but the gun still works.");
                   return;
               }
@@ -551,7 +551,8 @@ rules:
             label: Head Explodes
             script: |
               let wounds = this.actor.system.combat.wounds;
-              await this.actor.applyDamage(0, { mortal: wounds.max + 1 - wounds.value });
+              $Suffer
+              await suffer(this.actor, this.actor.isMob ? 1 : wounds.max + 1 - wounds.value);
               this.script.message(`<strong>${this.actor.name}</strong>'s head explodes in a shower of brains and gore!`);
               return false;
   MortalWoundPowers:
@@ -731,7 +732,8 @@ rules:
           let exalted = args.result.dice.filter(d => d.result == 6).length;
           let roll = await new Roll(args.result.isSuccess ? `1d3 + ${game.settings.get("wrath-and-glory", "tier")} + ${exalted}` : "1d3").evaluate();
           if (args.result.isSuccess) await patient.applyHealing({ wounds: Math.min(roll.total, patient.system.combat.wounds.value) }, { messageData: this.script.getChatData() });
-          else await patient.applyDamage(0, { mortal: roll.total });
+          $Suffer
+          if (!args.result.isSuccess) await suffer(patient, roll.total);
           args.result.text[this.effect.id] = { label: this.effect.name, description: `${patient.name} ${args.result.isSuccess ? "heals" : "suffers"} ${roll.total} ${args.result.isSuccess ? "Wounds" : "Mortal Wounds"}` };
   SurlyAsASquiggoth:
     rules: [Surly as a Squiggoth]

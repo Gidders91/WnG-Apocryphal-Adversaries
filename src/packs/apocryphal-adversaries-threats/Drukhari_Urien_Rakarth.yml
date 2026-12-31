@@ -423,7 +423,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Blade Artist: when this Drukhari makes a melee attack, increase the weapon’s AP by 1 (e.g. −1 to −2) if they shift one or more Icons on the attack. Stacks with Rending. See page 6.</p>"
+      description: <p>When a Drukhari threat makes an attack with a melee weapon, increase the weapon’s AP by 1 (i.e., from -1 to -2) if they shift one or more Icons on the attack. This stacks with effects such as the Rending weapon trait.</p>
       display: true
     effects:
       - _id: vC88Ld8NgHLObhNf
@@ -477,7 +477,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Whenever Urien Rakarth is attacked, roll a d6; on an Icon, the attack is considered to have missed. No effect against Blasts or area attacks.</p>
+      description: <p>Whenever Urien Rakarth is attacked, roll a d6. On an Icon, the attack is considered to have missed. This has no effect against Blasts or area effect attacks.</p>
       display: true
     effects:
       - _id: zNdRUX4PPnpYdRmO
@@ -514,7 +514,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>As Power Through Pain (page 7). Due to Rakarth’s mastery of torment and fleshcrafting, gain 1 free Pain Token on each of his turns.</p>
+      description: <p>See the @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-threats.Actor.a695K8JYD3OyhHa2.Item.tkT7r8qaKFR9YEZW]{Power Through Pain} rule. Due to Rakarth’s mastery of torment and fleshcrafting, gain 1 free Pain Token on each of Rakarth’s turns.</p>
       display: true
     effects:
       - _id: gG96BBspY5z2M42v
@@ -601,7 +601,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>At the start of Urien’s turn, roll 1d6 for each enemy in engagement range; for each Exalted Icon, that enemy suffers 1 Mortal Wound.</p>
+      description: <p>At the start of Urien’s turn, roll 1d6 for each enemy in engagement range. For each Exalted Icon rolled, that enemy suffers 1 Mortal Wound.</p>
       display: true
     effects:
       - _id: VXeIbfoGkr4p1a29
@@ -694,18 +694,11 @@ items:
             area:
               radius: "6"
             filter: return !this.actor.hasKeyword("PROPHETS OF FLESH") || !this.actor.sameSideAs(this.effect.sourceActor);
-          scriptData: []
-          changes:
-            - key: system.attributes.strength.bonus
-              type: add
-              value: 1
-              phase: initial
-              priority: null
-            - key: system.combat.resolve.bonus
-              type: add
-              value: 1
-              phase: initial
-              priority: null
+          scriptData:
+            - label: Strength and Resolve
+              trigger: prePrepareDerivedData
+              script: "[Script.SculptorOfoE500m]"
+              options: {}
         disabled: false
         transfer: true
         statuses: []
@@ -730,7 +723,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>When the battle begins, Urien selects one: (a) +1 Toughness (also +1 Resilience, +1 Wounds, +1d Determination); or (b) +1 Speed, +1 Defence, +1d to all melee attacks.</p>"
+      description: <p>When the battle begins, Urien Rakarth selects one of the following options:</p><p>• The Haemonculus increases their Toughness by +1. This also adds +1 to Resilience and Wounds, and +1d to Determination.</p><p>• The Haemonculus adds +1 to Speed, +1 to Defence, and +1d to all melee attacks.</p>
       display: true
       abilityType: battlecry
       traits: []
@@ -826,7 +819,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Make a single melee attack (not part of a Multi-Attack). If it succeeds, it inflicts 1d3 Mortal Wounds.</p>
+      description: <p>Make a single melee attack, which cannot be part of a Multi-Attack. If the attack succeeds, it inflicts 1d3 Mortal Wounds.</p>
       display: true
       abilityType: action
       traits: []
@@ -887,7 +880,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Select a single PROPHETS OF FLESH Threat within 3m and make a DN 3 Medicae test. On success, that Threat heals 1d3 Wounds, +1 per Icon shifted.</p>
+      description: <p>Select a single PROPHETS OF FLESH Threat within 3m and make a DN 3 Medicae test. If successful, that Threat heals 1d3 Wounds, +1 per Icon shifted.</p>
       display: true
       abilityType: action
       traits: []
@@ -1012,7 +1005,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Contempt for Death: You do not need to spend Ruin to roll Determination. Roll 7d6 and re-roll any failures. This Threat can roll Determination against Mortal Wounds; wounds negated are ignored instead of converted to Shock.</p>"
+      description: "<p>Contempt for Death: You do not need to spend Ruin to roll Determination for this Threat. Roll 7d6 and re-roll any failures. This Threat can roll Determination against Mortal Wounds. Wounds negated by Determination are ignored instead of converted to Shock.</p>"
       display: true
       abilityType: determination
       traits: []
@@ -1055,12 +1048,16 @@ items:
               options:
                 hideScript: "[Script.NotDetermination]"
                 activateScript: "[Script.IsDetermination0]"
+            - label: Determination
+              trigger: rollTest
+              script: "[Script.DetRerollFyLj00m]"
+              options: {}
         disabled: false
         transfer: true
         statuses: []
         flags:
           wng-apocryphal-adversaries:
-            automation: DetMortalWounds, DetIgnoreShock
+            automation: DetMortalWounds, DetIgnoreShock, DetRerollFailures
         _key: "!actors.items.effects!mc6BbIK5Q6pi398A.HJ8CXr3kC5R6RwH7.UlUfTFKljKv2VtFH"
     folder: null
     sort: 0

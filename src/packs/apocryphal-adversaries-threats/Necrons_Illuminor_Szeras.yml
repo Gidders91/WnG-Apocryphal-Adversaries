@@ -443,7 +443,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Ancient Machines: Necrons cannot suffer Shock. When a Necron rolls Determination, negated Wounds are ignored rather than causing Shock.</p>"
+      description: <p>Necrons cannot suffer Shock. When a Necron rolls Determination, negated Wounds are ignored, rather than causing Shock.</p>
       display: true
     effects:
       - _id: qpMpZCrnPDVntwCa
@@ -486,7 +486,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Living Metal: when rolling Determination, if this Threat rolls more Icons than needed to negate the damage, it heals one previously lost Wound for each surplus Icon, up to its maximum Wounds.</p>"
+      description: <p>When rolling Determination, if this Threat rolls more Icons than are needed to negate the damage dealt, the Threat heals one previously lost Wound for each surplus Icon, up to their normal maximum Wounds.</p>
       display: true
     effects:
       - _id: tVZ9Hnx29rgbg9bv
@@ -523,7 +523,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Champion: This Threat may take Ruin Actions and has 7 Personal Ruin.</p>"
+      description: <p>This Threat may take Ruin actions, and has 7 personal Ruin.</p>
       display: true
     effects: []
     folder: null
@@ -557,7 +557,7 @@ items:
           scriptData:
             - label: Complications on 1 and 6
               trigger: rollTest
-              script: "[Script.ComplicationO6DE]"
+              script: "[Script.EmpyricOvenFV00m]"
               options: {}
         disabled: false
         transfer: true
@@ -772,7 +772,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Enduring Will. Roll 10d6, and re-roll up to Tier dice. This Threat may roll Determination against Mortal Wounds. Ancient Machines. Living Metal. Excess Icons heal previously suffered Wounds.</p>
+      description: <p>Enduring Will. Roll 10d6, and re-roll up to Tier dice. @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-threats.Actor.fZStk23GP9Dr248y.Item.J04Vho6maBuNQus4]{Ancient Machines}. @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-threats.Actor.fZStk23GP9Dr248y.Item.VUFr5pucsTN5GcaM]{Living Metal}. Excess Icons rolled heal previously suffered Wounds.</p>
       display: true
       abilityType: determination
       traits: []
@@ -796,7 +796,7 @@ items:
         dn: null
         type: ""
     effects:
-      - _id: 5R6GBZzSeEfF6rzo
+      - _id: yFcrCNAfgKG3OEaj
         name: Determination
         img: modules/wng-core/assets/icons/abilities/ability.webp
         type: base
@@ -805,17 +805,17 @@ items:
             type: document
             documentType: Actor
           scriptData:
-            - label: Determination against Mortal Wounds
-              trigger: preTakeDamage
-              script: "[Script.MortalDetermi2jU]"
+            - label: Determination
+              trigger: rollTest
+              script: "[Script.DetRerollTier00m]"
               options: {}
         disabled: false
         transfer: true
         statuses: []
         flags:
           wng-apocryphal-adversaries:
-            automation: DetMortalWounds
-        _key: "!actors.items.effects!fZStk23GP9Dr248y.CW1VYgnYJSY91SZV.5R6GBZzSeEfF6rzo"
+            automation: DetRerollTier
+        _key: "!actors.items.effects!fZStk23GP9Dr248y.CW1VYgnYJSY91SZV.yFcrCNAfgKG3OEaj"
     folder: null
     sort: 0
     ownership:
@@ -833,7 +833,7 @@ items:
       effect: ""
       cost: 1
       requirements: ""
-      description: "<p>Resurrection Protocols: Spend 1 Ruin to roll 4d6 when this Threat dies; it heals 1 Wound for each Icon rolled. Once per scene.</p>"
+      description: <p>Spend 1 Ruin to roll 4d6 when this Threat dies; it heals 1 Wound for each Icon rolled. This ability may only be used once per scene.</p>
       display: true
       abilityType: ""
       traits: []

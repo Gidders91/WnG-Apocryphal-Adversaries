@@ -563,7 +563,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>ASTRA MILITARUM allies within 12m may use Lord Solar Macharius’ Conviction and Resolve scores instead of their own. Each affected ally may re-roll all 1s rolled on attacks and damage rolls.</p>
+      description: <p>ASTRA MILITARUM allies within 12m may use Lord Solar Macharius’ Conviction and Resolve scores instead of their own. Further, each affected ally may re-roll all 1s rolled on attacks and damage rolls.</p>
       display: true
     effects:
       - _id: hdjSvyex7qrD1AIY
@@ -618,7 +618,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>The Threat issues one, two, or three Orders as an Action (Regimental, Prefectus, and Mechanised Orders).</p>
+      description: <p>The Threat issues one, two, or three Orders as an Action. The Threat may give Regimental Orders, Prefectus Orders, and Mechanised Orders.</p>
       display: true
       abilityType: action
       traits: []
@@ -904,7 +904,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>As a simple action, choose a single ASTRA MILITARUM mob or vehicle within 6m. That mob or vehicle may re-roll all failures on its attacks in its next turn.</p>
+      description: <p>As a simple action, the Threat chooses a single ASTRA MILITARUM mob or vehicle within 6m. That mob or vehicle may re-roll all failures on its attacks in its next turn.</p>
       display: true
       abilityType: action
       traits: []
@@ -970,7 +970,7 @@ items:
       effect: ""
       cost: 1
       requirements: ""
-      description: <p>Spend 1 Ruin and issue a single Order as a Ruin Action. The Threat may give Regimental Orders.</p>
+      description: <p>The Threat spends 1 Ruin and issues a single Order as a Ruin Action. The Threat may give @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-threats.Actor.d1KmRdN2C7zz2KP6.Item.EdkWKD1CEAomP6QR]{Regimental Orders}.</p>
       display: true
       abilityType: ruin
       traits: []
@@ -1050,12 +1050,16 @@ items:
               options:
                 hideScript: "[Script.NotDetermination]"
                 activateScript: "[Script.IsDetermination0]"
+            - label: Determination
+              trigger: rollTest
+              script: "[Script.DetRerollFyLj00m]"
+              options: {}
         disabled: false
         transfer: true
         statuses: []
         flags:
           wng-apocryphal-adversaries:
-            automation: HelmOfMacharius
+            automation: HelmOfMacharius, DetRerollFailures
         _key: "!actors.items.effects!d1KmRdN2C7zz2KP6.PyFZv08KpJleiKSJ.T2JY1AlAIbIcyM5I"
     folder: null
     sort: 0

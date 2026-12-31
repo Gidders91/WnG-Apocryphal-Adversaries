@@ -35,7 +35,7 @@ rules:
   WeaponNoDetermination:
     types: [weapon]
     match: .
-    text: Enemies (cannot|may not) roll Determination against|enemies struck may not roll Determination|Targets of attacks from this weapon may not roll Determination|may not roll Determination against (?:the )?damage
+    text: Enemies (cannot|may not) roll Determination against|enemies struck may not roll Determination|Targets of attacks from this weapon may not roll Determination|may not (?:attempt to )?roll Determination against (?:the )?(?:damage|attack)
     skip: If any Exalted Icons|NIGHT LORDS
     transfer: item
     scripts: [{ trigger: preApplyDamage, label: No Determination, script: $NoDetermination }]
@@ -126,9 +126,10 @@ rules:
           let token = slain.getActiveTokens()[0];
           if (!token) return;
           let near = canvas.tokens.placeables.filter((t) => t != token && t.actor?.sameSideAs(slain) && !t.actor.hasCondition("dead") && canvas.grid.measurePath([token.center, t.center]).distance <= 6);
+          $Suffer
           for (let enemy of near) {
               let roll = await new Roll("1d3").evaluate();
-              await enemy.actor.applyDamage(0, { mortal: roll.total });
+              await suffer(enemy.actor, roll.total);
               this.script.message(`<strong>${enemy.name}</strong> suffers ${roll.total} Mortal Wounds`);
           }
   RitualBlade:
@@ -199,7 +200,8 @@ rules:
         script: |
           if (!args.result.isWrathComplication) return;
           let roll = await new Roll(this.effect.specifier).evaluate();
-          await this.actor.applyDamage(0, { mortal: roll.total });
+          $Suffer
+          await suffer(this.actor, roll.total);
           this.script.message(`<strong>${this.actor.name}</strong> suffers ${roll.total} Mortal Wounds`);
   FlensingBlade:
     match: ^The Flensing Blade
@@ -226,7 +228,7 @@ rules:
       - trigger: preRollWeaponTest
         label: Salvo for Orks within 20m
         script: |
-          let times = Number(args.testData.salvo == "fullAuto") + Number(args.testData.range == "short" && !!this.actor.items.getName("Dakka! Dakka! Dakka!"));
+          let times = Number(args.testData.salvo == "fullAuto") + Number(args.testData.range == "short" && !!args.actor.items.getName("Dakka! Dakka! Dakka!"));
           let self = this.actor.getActiveTokens()[0];
           if (!times || !self) return;
           let orks = canvas.tokens.placeables

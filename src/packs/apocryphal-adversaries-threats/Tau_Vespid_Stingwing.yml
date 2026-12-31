@@ -433,7 +433,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Vespid cannot speak or understand any languages other than their own, and so cannot be affected by abilities that rely on a common language.</p>
+      description: <p>Vespid cannot speak or understand any languages other than their own, and thus cannot be affected by any abilities which rely on a common language.</p>
       display: true
     effects: []
     folder: null
@@ -487,7 +487,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>One Vespid in any group is a Strain Leader: COMMUNION HELM — the wearer understands and conveys T’au speech, and the wearer plus all Vespid within 12m add +3 to their Conviction and Resolve. TEAM LEADER — when the Strain Leader uses Rain of Fire, all other Vespid within 12m may benefit as if they had used it.</p>"
+      description: "<p>The Wearer, and all Vespid within 12m, add +3 to their Conviction and Resolve. TEAM LEADER: When the Strain Leader uses the Rain of Fire ability, all other Vespid within 12m may benefit from that ability as if they had used it.</p>"
       display: true
     effects:
       - _id: f449rzmUjfsgQCnN
@@ -503,18 +503,11 @@ items:
               aura:
                 transferred: true
             filter: return !this.actor.hasKeyword("VESPID") || !this.actor.sameSideAs(this.effect.sourceActor);
-          scriptData: []
-          changes:
-            - key: system.combat.resolve.bonus
-              type: add
-              value: 3
-              phase: initial
-              priority: null
-            - key: system.combat.conviction.bonus
-              type: add
-              value: 3
-              phase: initial
-              priority: null
+          scriptData:
+            - label: Resolve and Conviction
+              trigger: prePrepareDerivedData
+              script: "[Script.StrainLeader000m]"
+              options: {}
         disabled: true
         transfer: true
         statuses: []
@@ -539,7 +532,7 @@ items:
       effect: ""
       cost: 1
       requirements: ""
-      description: <p>When this Threat fires its Neutron Blaster as part of a Sprint move, spend 1 Ruin to ignore the normal DN increase and re-roll any failed dice on the attack.</p>
+      description: <p>When this Threat fires its Neutron Blaster as part of a Sprint move, spend 1 Ruin to ignore the normal DN increase, and re-roll any dice on the attack which are failures.</p>
       display: true
       abilityType: ruin
       traits: []

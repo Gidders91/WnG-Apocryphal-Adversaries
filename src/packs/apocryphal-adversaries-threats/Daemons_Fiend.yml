@@ -500,7 +500,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>This Threat may re-roll any dice which roll Failures on attacks and ED against targets of the AELDARI or DRUKHARI species.</p>
+      description: <p>The Threat may re-roll any dice which roll Failures on attacks and ED against targets of the AELDARI or DRUKHARI species.</p>
       display: true
     effects:
       - _id: b6t29cdNR2BDjpJU
@@ -577,7 +577,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>DAEMON Threats with this ability have two Resilience values — one against melee attacks, one against ranged — neither modified by an attack's AP (they may be replaced by other armour). DAEMONS may roll Determination against Mortal Wounds; wounds negated by Determination are ignored instead of being converted to Shock. See page 7.</p>
+      description: <p>All DAEMON Threats with this ability have two Resilience values, one which applies against melee attacks, the other of which applies against shooting attacks. These Resilience values are not modified by an attack’s AP but may be replaced by other armour. In addition, DAEMONS may roll Determination against Mortal Wounds, and any Wounds negated by Determination are ignored instead of being converted to Shock.</p>
       display: true
     effects: []
     folder: null
@@ -597,7 +597,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Anyone who can see this Threat must make a DN 3 Fear Test. After this is resolved, the Daemon makes a normal move. See page 7.</p>
+      description: "<p>Anyone who can see this Threat must make a DN3 Fear Test. After this is resolved, the Daemon makes a normal move.</p><p>Where multiple Daemons are present, do not roll once for each DAEMON. Rather, take the highest Fear or Terror DN from amongst all the Daemons present, and increase it by +1 for each of the following: Each DAEMON Adversary or Elite after the first. Every 10 DAEMON Troops within Mobs. Characters must take a Fear Test, with that adjusted DN at the start of the scene. If any DAEMON present in the scene causes Terror, then the characters must take a Terror test instead.</p>"
       display: true
       abilityType: battlecry
       traits: []
@@ -706,7 +706,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Daemonic Aura. Spend 1 Ruin to roll 6d6. This Threat may roll Determination against Mortal Wounds; wounds negated are ignored instead of being converted to Shock.</p>
+      description: <p>@UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-threats.Actor.deVjNOhZw9lkvbSd.Item.VekXt0ojMVayFkVP]{Daemonic Aura}. Spend 1 Ruin to roll 6d6.</p>
       display: true
       abilityType: determination
       traits: []
@@ -730,7 +730,7 @@ items:
         dn: null
         type: ""
     effects:
-      - _id: AenSUXe6eGKEVCJl
+      - _id: 2qznwWQ5oSE8q24k
         name: Determination
         img: modules/wng-core/assets/icons/abilities/ability.webp
         type: base
@@ -739,23 +739,23 @@ items:
             type: document
             documentType: Actor
           scriptData:
-            - label: Determination against Mortal Wounds
-              trigger: preTakeDamage
-              script: "[Script.MortalDetermi2jU]"
-              options: {}
             - label: Ignore Shock
               trigger: dialog
               script: "[Script.IgnoreShock00000]"
               options:
                 hideScript: "[Script.NotDetermination]"
                 activateScript: "[Script.IsDetermination0]"
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDetermi2jU]"
+              options: {}
         disabled: false
         transfer: true
         statuses: []
         flags:
           wng-apocryphal-adversaries:
-            automation: DetMortalWounds, DetIgnoreShock
-        _key: "!actors.items.effects!deVjNOhZw9lkvbSd.ELqglwo2ucCLPwhN.AenSUXe6eGKEVCJl"
+            automation: DaemonicAuraShock, DetMortalWounds
+        _key: "!actors.items.effects!deVjNOhZw9lkvbSd.ELqglwo2ucCLPwhN.2qznwWQ5oSE8q24k"
     folder: null
     sort: 0
     ownership:

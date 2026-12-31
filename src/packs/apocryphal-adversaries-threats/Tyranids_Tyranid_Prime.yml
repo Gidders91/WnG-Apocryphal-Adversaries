@@ -486,7 +486,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>This Threat may use Ruin Actions and has 4 Personal Ruin.</p>
+      description: <p>The Threat may use Ruin Actions and has 4 personal Ruin.</p>
       display: true
     effects: []
     folder: null
@@ -503,7 +503,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Shadow in the Warp: whenever a Psyker uses a psychic power within 35m of this Threat, they must count all 6s on their Wrath dice as 1s. Psykers with the TYRANID keyword are unaffected. See page 5.</p>"
+      description: <p>Whenever a Psyker uses a psychic power while within 35m of a Tyranid with this ability, they must count all 6s on their Wrath dice as 1s. Psykers with the TYRANID keyword are not affected.</p>
       display: true
     effects:
       - _id: RhkbefUiaqaEheRX
@@ -547,7 +547,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Synapse Creature: Tyranids within 25m auto-pass Resolve tests and cannot suffer Shock; when they roll Determination, negated Wounds are ignored rather than converted to Shock. The Synapse Creature itself counts as in range. See page 5.</p>"
+      description: <p>Tyranids automatically pass Resolve tests if they are within 25m of a friendly Synapse Creature. Further, Tyranids within range of a Synapse Creature cannot suffer Shock, as they are driven to action without regard for fear, pain, fatigue, or the limits of their own bodies. When a Tyranid within range of a Synapse Creature rolls Determination, Wounds negated are ignored rather than being converted into Shock. Naturally, a Synapse Creature also receives these benefits, as they are always considered to be “within range of a Synapse Creature”.</p>
       display: true
     effects:
       - _id: LwttFZoO43KmhWjp
@@ -572,13 +572,13 @@ items:
                 activateScript: "[Script.SynapseCreUWY00a]"
             - label: Ignore Shock
               trigger: dialog
-              script: "[Script.IgnoreShock00000]"
+              script: "[Script.SynapseCreUWY01m]"
               options:
                 hideScript: "[Script.NotDetermination]"
                 activateScript: "[Script.IsDetermination0]"
             - label: Cannot Suffer Shock
               trigger: takeDamage
-              script: "[Script.NoShock000000000]"
+              script: "[Script.SynapseCreUWY02m]"
               options: {}
         disabled: false
         transfer: true
@@ -601,7 +601,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Second Strike: this Threat reduces the Multi-Attack penalty by 2 DN, as though it had the Dual Wield Talent.</p>"
+      description: <p>This Threat reduces the Multi-Attack penalty by 2 DN, as though it had the Dual Wield Talent.</p>
       display: true
     effects:
       - _id: c1SLDFFirPuusBQN
@@ -640,7 +640,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Optional biomorph: +1 Speed.</p>"
+      description: <p>+1 Speed</p>
       display: true
     effects:
       - _id: qa5D4SYqyDfutnWl
@@ -679,7 +679,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Optional biomorph: add +1ED and Inflict (Poisoned 3) to melee attacks.</p>"
+      description: <p>Add +1ED and Inflict (Poisoned 3) to melee attacks.</p>
       display: true
     effects:
       - _id: wmL5t0lLQHBT36iz
@@ -725,7 +725,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Anyone that can see this Threat must make a DN3 Fear test.</p>
+      description: <p>Anyone that can see this Threat must make a DN 3 Fear Test.</p>
       display: true
       abilityType: battlecry
       traits: []

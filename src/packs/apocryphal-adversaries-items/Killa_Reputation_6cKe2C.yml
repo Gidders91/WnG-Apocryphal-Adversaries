@@ -8,7 +8,7 @@ system:
   effect: ""
   cost: 0
   requirements: ""
-  description: <p>(Freebooterz.) Enemies within 3m of this Adversary add +1 to the DN to all Resolve tests. FREEBOOTER ORKS within 6m of the Adversary add +1 to their Resolve.</p>
+  description: <p>Enemies within 3m of this Adversary add +1 to the DN to all Resolve tests. FREEBOOTER ORKS within 6m of the Adversary add +1 to their Resolve.</p>
   display: true
 effects:
   - _id: A9x2ThQtDAjgpGNg
@@ -47,13 +47,11 @@ effects:
         area:
           radius: "6"
         filter: return !this.actor.hasKeyword(["FREEBOOTER", "FREEBOOTERZ"])
-      scriptData: []
-      changes:
-        - key: system.combat.resolve.bonus
-          type: add
-          value: 1
-          phase: initial
-          priority: null
+      scriptData:
+        - label: Resolve
+          trigger: prePrepareDerivedData
+          script: "[Script.KillerRepuFtj10m]"
+          options: {}
     disabled: false
     transfer: true
     statuses: []

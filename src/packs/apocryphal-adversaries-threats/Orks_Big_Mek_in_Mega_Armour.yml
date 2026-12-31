@@ -735,13 +735,13 @@ items:
     system:
       quantity: 1
       rarity: rare
-      description: <p>Kontrapshunz option (one only). The generator produces a bubble covering everything within 6m of the MEK. Any ORK within the bubble receives +2 Defence and +2 Resilience against any attack from outside the bubble.</p>
+      description: <p>The generator produces a bubble of which covers everything within 6m of the MEK. Any ORK within the bubble receives +2 Defence and +2 Resilience against any attack from outside the bubble.</p>
       value: 0
       keywords: ""
       effect: ""
     effects:
       - _id: CilAeGL0hJPZV9n4
-        name: Kustom Force Field (Aura)
+        name: Kustom Force Field
         img: modules/wng-core/assets/icons/gear/gear.webp
         type: base
         system:
@@ -750,6 +750,8 @@ items:
             documentType: Actor
             area:
               radius: "6"
+              aura:
+                transferred: true
             filter: return !this.actor.hasKeyword("ORK")
           scriptData:
             - label: Kustom Force Field
@@ -770,33 +772,6 @@ items:
           wng-apocryphal-adversaries:
             automation: KustomForceField
         _key: "!actors.items.effects!iAQ5YeE1WH5344xQ.rBQ6iXs0VQkBgPou.CilAeGL0hJPZV9n4"
-      - _id: nRdGbN2Q5AoAwieM
-        name: Kustom Force Field (Self)
-        img: modules/wng-core/assets/icons/gear/gear.webp
-        type: base
-        system:
-          transferData:
-            type: document
-            documentType: Actor
-          scriptData:
-            - label: Kustom Force Field
-              trigger: dialog
-              script: "[Script.KustomForcPoI10m]"
-              options:
-                hideScript: "[Script.KustomForcPoI10h]"
-                activateScript: "[Script.OutsideForceFVuf]"
-                targeter: true
-            - label: Kustom Force Field
-              trigger: preTakeDamage
-              script: "[Script.KustomForcPoI11m]"
-              options: {}
-        disabled: true
-        transfer: true
-        statuses: []
-        flags:
-          wng-apocryphal-adversaries:
-            automation: KustomForceField
-        _key: "!actors.items.effects!iAQ5YeE1WH5344xQ.rBQ6iXs0VQkBgPou.nRdGbN2Q5AoAwieM"
     folder: null
     sort: 0
     ownership:
@@ -810,7 +785,7 @@ items:
     system:
       quantity: 1
       rarity: rare
-      description: "<p>Kontrapshunz option (one only). The MEK may activate a Personal Tellyporta instead of moving: attempt a Tech test at DN 3; on a success the MEK vanishes and reappears anywhere within 100m. The DN increases by +1 each time it is used in a scene. On a Complication the MEK scatters Xd6 metres in a random direction (X = the test's DN).</p>"
+      description: <p>The MEK may activate a Personal Tellyporta instead of moving. When they do so, the MEK attempts a Tech test with a DN of 3. If this is successful, the MEK vanishes and reappears anywhere within 100m. Failure means the Tellyporta doesn’t work this time. The DN of this test increases by +1 each time during a scene it is used. If a Complication is rolled, the MEK deviates from their intended destination, scattering Xd6 metres in a random direction, where X is the DN of the test.</p>
       value: 0
       keywords: ""
       effect: ""
@@ -829,7 +804,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>The Threat adds +1 to its Speed when it takes the Charge action. Further, if the Threat begins its turn Engaged, then it adds +2 damage to its melee attacks.</p>
+      description: <p>Once a mob of Orks builds up a good head of steam, their sheer momentum carries them into the fight like a green avalanche. The Threat adds +1 to its Speed when it takes the Charge action. Further, if the Threat begins its turn Engaged, then it adds +2 damage to its melee attacks.</p>
       display: true
     effects:
       - _id: pmRnQikkwDvIvPes
@@ -884,7 +859,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>When the Threat makes a ranged attack at an enemy within Short range, add bonus dice equal to the weapon's Salvo rating to the attack.</p>
+      description: <p>Nothing aids accuracy like the simple expedient of firing so many shots that you just can’t miss. When the Threat makes a ranged attack at an enemy within Short range, add bonus dice equal to the weapon’s Salvo rating to the attack.</p>
       display: true
     effects:
       - _id: at8uY9dUtEsF6Prr

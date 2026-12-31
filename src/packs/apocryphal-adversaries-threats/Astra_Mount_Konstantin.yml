@@ -398,7 +398,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Konstantin is ridden by Lord Solar Leontus. The Horse and rider take a single shared turn (one set of actions). The rider may be targeted with a Called Shot (+2 DN). If the rider is slain, Konstantin becomes Pinned and remains near its fallen rider.</p>
+      description: <p>Konstantin is ridden by @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-threats.Actor.A4aWHY7XanuSNWaj]{Lord Solar Leontus}. The Horse and rider take a single shared turn in combat, with one set of actions between them. The rider may be targeted separately with a Called Shot, requiring +2 DN. If the rider is slain, Konstantin becomes Pinned and will remain near its fallen rider.</p>
       display: true
     effects: []
     folder: null
@@ -504,12 +504,16 @@ items:
               options:
                 hideScript: "[Script.NotDetermination]"
                 activateScript: "[Script.IsDetermination0]"
+            - label: Determination
+              trigger: rollTest
+              script: "[Script.DetRerollOnes00m]"
+              options: {}
         disabled: false
         transfer: true
         statuses: []
         flags:
           wng-apocryphal-adversaries:
-            automation: CyberHorse, DetIgnoreShock
+            automation: CyberHorse, DetIgnoreShock, DetRerollOnes
         _key: "!actors.items.effects!XkOYhR92LCmM8yMb.TowPJU2XCQsE67Iu.9RU18iKgPbYmwfSd"
     folder: null
     sort: 0

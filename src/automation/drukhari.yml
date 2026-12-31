@@ -569,7 +569,8 @@ rules:
         label: Mortal Wounds to the Attacker
         script: |
           let exalted = args.report.determination?.result.dice.filter(d => d.result == 6).length || 0;
-          if (exalted && args.test?.weapon?.isMelee) await args.test.actor.applyDamage(0, { mortal: exalted });
+          $Suffer
+          if (exalted && args.test?.weapon?.isMelee) await suffer(args.test.actor, exalted);
 
   # ---- Second pass
   DeathlessVendetta: { rules: [Deathless Vendetta], scripts: [{ trigger: manual, label: Slain (2 Ruin), script: 'game.wng.RuinGloryCounter.changeCounter(2, "ruin");' }] }
@@ -637,10 +638,11 @@ rules:
         script: |
           let self = this.actor.getActiveTokens()[0]?.document;
           if (!self) return;
-          let near = canvas.tokens.placeables.filter(t => t.actor && !t.actor.sameSideAs(this.actor) && canvas.grid.measurePath([self, t.document]).distance <= 2);
+          let near = canvas.tokens.placeables.filter(t => t.actor && !t.actor.sameSideAs(this.actor) && !t.actor.hasCondition("dead") && canvas.grid.measurePath([self, t.document]).distance <= 2);
+          $Suffer
           for (let enemy of near) {
               if ((await new Roll("1d6").evaluate()).total < 6) continue;
-              await enemy.actor.applyDamage(0, { mortal: 1 });
+              await suffer(enemy.actor, 1);
               this.script.message(`<strong>${enemy.name}</strong> suffers 1 Mortal Wound`);
           }
   SustainedByDarkScience:

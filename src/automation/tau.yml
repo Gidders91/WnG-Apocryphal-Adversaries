@@ -143,7 +143,7 @@ rules:
   # Threats have no Rank, so Power of Tides uses the Tier
   Invocations:
     rules: [Invocations of the Ethereals]
-    skip: perform one Invocation below
+    skipActors: [Ethereal Caste Advisor] # has an item for each
     effects:
       - &tides
         name: Power of Tides
@@ -205,11 +205,11 @@ rules:
     scripts: [{ trigger: takeDamage, label: Survives on a 5, script: $SurviveOnA5 }]
   ShieldedMissileDrone:
     rules: [Shield Generator]
-    text: on a 5 it has 1 Wound
+    text: on a 5, the Shield Drone has 1 Wound
     scripts: [{ trigger: takeDamage, label: Survives on a 5, script: $SurviveOnA5 }]
   ShieldDroneWounds:
     rules: [Shield Generator]
-    text: its maximum Wounds are increased
+    text: maximum Wounds are increased
     scripts: [{ trigger: prepareDerivedData, label: Maximum Wounds, script: 'this.actor.system.combat.wounds.max += game.settings.get("wrath-and-glory", "tier");' }]
   GuardianField:
     rules: [Guardian Field]
@@ -364,12 +364,12 @@ rules:
   # ---- Adversary Traits
   AGhostWalksAmongUs:
     rules: [A Ghost Walks Among Us]
-    skip: all included
+    skipActors: [Darkstrider]
     changes: [[system.combat.defence.bonus, add, 2], [system.combat.speed, add, 1]]
   AGhostWalksAmongUsDarkstrider:
     # Speed is typed on the sheet, so only the Defence needs an effect
     rules: [A Ghost Walks Among Us]
-    text: all included
+    only: [Darkstrider]
     changes: [[system.combat.defence.bonus, add, 2]]
   MasterOfTheHunt:
     rules: [Master of the Hunt (Kroot)]
@@ -493,7 +493,7 @@ rules:
   TurretDetermination: { rules: [No Determination], scripts: [{ trigger: preTakeDamage, label: No Determination, script: $NoDetermination }] }
   VoidDweller:
     rules: [Void-Dweller]
-    scripts: [{ trigger: rollTest, label: Mortal Wound on a Complication, script: 'if (args.testData.skill == "athletics" && args.result.isWrathComplication) await this.actor.applyDamage(0, { mortal: 1 });' }]
+    scripts: [{ trigger: rollTest, label: Mortal Wound on a Complication, script: "if (args.testData.skill != \"athletics\" || !args.result.isWrathComplication) return;\nlet mortal = 1;\n$DealMortal" }]
 
   # ---- Signature systems (p.61)
   PuretideNeurochip: { rules: [Puretide Engram Neurochip], scripts: [{ trigger: startTurn, label: Gain Ruin, script: $GainRuin }] }
@@ -541,15 +541,16 @@ rules:
           let roll = await new Roll(`${game.settings.get("wrath-and-glory", "tier")}d6`).evaluate();
           await roll.toMessage(this.script.getChatData({ flavor: this.effect.name }));
           let dice = roll.dice[0].results.map(die => die.result);
-          // An Icon hits the targeted enemy, or else the closest. An Exalted Icon hits the closest
+          // An Icon (4 or 5) hits the targeted enemy, or else the closest. An Exalted Icon (6) hits the closest
           let chosen = [...game.user.targets].find(t => distance(t) <= 18) || enemies.find(t => distance(t) <= 18);
           let closest = enemies.find(t => distance(t) <= 12);
-          let icons = dice.filter(die => die >= 4).length;
+          let icons = dice.filter(die => die == 4 || die == 5).length;
           let exalted = dice.filter(die => die == 6).length;
           let hits = [[chosen, icons], [closest, exalted && (await new Roll(`${exalted}d3`).evaluate()).total]];
+          $Suffer
           for (let [enemy, mortal] of hits) {
               if (!enemy || !mortal) continue;
-              await enemy.actor.applyDamage(0, { mortal });
+              await suffer(enemy.actor, mortal);
               this.script.message(`<strong>${enemy.name}</strong> suffers ${mortal} Mortal Wounds`);
           }
   GravInhibitorField: { rules: ["Grav-Inhibitor Field (Sa'cea)"], scripts: [{ add: { dn: 2 }, when: melee, targeter: true }] }

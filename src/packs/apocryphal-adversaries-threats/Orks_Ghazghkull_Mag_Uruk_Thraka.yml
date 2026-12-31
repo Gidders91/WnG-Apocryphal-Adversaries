@@ -496,7 +496,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>The Threat adds +1 to its Speed when it takes the Charge action. Further, if the Threat begins its turn Engaged, then it adds +2 damage to its melee attacks.</p>
+      description: <p>Once a mob of Orks builds up a good head of steam, their sheer momentum carries them into the fight like a green avalanche. The Threat adds +1 to its Speed when it takes the Charge action. Further, if the Threat begins its turn Engaged, then it adds +2 damage to its melee attacks.</p>
       display: true
     effects:
       - _id: tabu9zg6iAugMZ79
@@ -551,7 +551,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>When the Threat makes a ranged attack at an enemy within Short range, add bonus dice equal to the weapon's Salvo rating to the attack.</p>
+      description: <p>Nothing aids accuracy like the simple expedient of firing so many shots that you just can’t miss. When the Threat makes a ranged attack at an enemy within Short range, add bonus dice equal to the weapon’s Salvo rating to the attack.</p>
       display: true
     effects:
       - _id: XSzTxeAF1tKtM4WG
@@ -667,7 +667,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Allied ORKS within 6m of Ghazghkull add +2 dice on all melee attacks.</p>
+      description: <p>Allied ORKS within 6m of the Warboss add +2 dice on all melee attacks.</p>
       display: true
     effects:
       - _id: zjCaoBXTdBzLQLZu
@@ -681,13 +681,11 @@ items:
             area:
               radius: "6"
             filter: return !this.actor.hasKeyword("ORK") || !this.actor.sameSideAs(this.effect.sourceActor);
-          scriptData: []
-          changes:
-            - key: system.skills.weaponSkill.bonus
-              type: add
-              value: 2
-              phase: initial
-              priority: null
+          scriptData:
+            - label: Weapon Skill
+              trigger: prePrepareDerivedData
+              script: "[Script.GrandWarlord000m]"
+              options: {}
         disabled: false
         transfer: true
         statuses: []
@@ -850,7 +848,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Ghazghkull bellows. Any non-ORK who can see the Threat must pass a DN 3 Fear test. ORKS who can see and hear him instead add +2 to their Speed and Resolve during the first round of combat.</p>
+      description: <p>Ghazghkull bellows, and any non-ORK who can see the Threat must pass a DN 3 Fear test. ORKS Who can see and hear the Warboss instead add +2 to their Speed and Resolve during the first round of combat.</p>
       display: true
       abilityType: ""
       traits: []
@@ -888,21 +886,14 @@ items:
               radius: "99"
             filter: return !this.actor.hasKeyword(["ORK", "SQUIG"])
           scriptData:
-            - label: First Round Only
-              trigger: startRound
+            - label: Speed and Resolve
+              trigger: prePrepareDerivedData
               script: "[Script.Waaagh000000000m]"
               options: {}
-          changes:
-            - key: system.combat.speed
-              type: add
-              value: 2
-              phase: initial
-              priority: null
-            - key: system.combat.resolve.bonus
-              type: add
-              value: 2
-              phase: initial
-              priority: null
+            - label: First Round Only
+              trigger: startRound
+              script: "[Script.Waaagh000000001m]"
+              options: {}
         disabled: false
         transfer: true
         statuses: []
@@ -968,7 +959,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Cybork Body. Roll 12d6. Ghazghkull may roll Determination against Mortal Wounds. He does not suffer Shock when rolling Determination; Wounds are simply ignored.</p>
+      description: <p>Roll 12d6. Ghazghkull may roll Determination against Mortal Wounds. Ghazghkull does not suffer Shock when rolling Determination; Wounds are simply ignored.</p>
       display: true
       abilityType: determination
       traits: []
@@ -1035,7 +1026,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Ghazghkull makes an immediate melee attack if possible.</p>
+      description: <p>The Warboss makes an immediate melee attack if possible.</p>
       display: true
       abilityType: ""
       traits: []

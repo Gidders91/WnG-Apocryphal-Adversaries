@@ -3,7 +3,7 @@ folders: "^(Heretic|Death Guard|Thousand Sons|Emperor|World Eaters|Black Legion|
 
 scripts:
   # Contagion Range is the GM's current Ruin in metres. A victim near several carriers suffers each Contagion once
-  Contagion: |
+  Carrier: |
     let near = [...this.actor.allApplicableEffects()].find(effect => {
         if (effect.name != this.effect.name) return false;
         let source = effect.sourceActor;
@@ -15,13 +15,12 @@ scripts:
         if (source.itemTypes.talent.some(t => t.name == "Toxic Presence")) range = Math.max(range, 2 * tier);
         return canvas.grid.measurePath([from, to]).distance <= range;
     });
+  Contagion: |
+    $Carrier
     if (near != this.effect) return;
   NotInContagion: |
-    let applies = () => {
-        $Contagion
-        return true;
-    };
-    return !applies();
+    $Carrier
+    return !near;
   MultiAttackLessTier: args.fields.difficulty -= Math.min(game.settings.get("wrath-and-glory", "tier"), (args.context.multi - 1) * 2);
   PlagueWeapon: |
     // The upgraded weapon is named in this effect's name. Until it is, the first plague weapon is used
@@ -35,12 +34,14 @@ scripts:
   RollForMortal: |
     // One Mortal Wound for each Icon. The dice are in this effect's name
     let roll = await new Roll(`${this.effect.specifier.replace("Tier", game.settings.get("wrath-and-glory", "tier"))}p`.replace("d6p", "dp")).roll();
-    let mortal = roll.dice[0].results.reduce((total, die) => total + die.value, 0);
+    $CountIcons
     await roll.toMessage(this.script.getChatData({ flavor: this.effect.name }));
-    if (!mortal) return false;
+    if (!icons) return false;
+    let mortal = icons;
     $DealMortal
   PrayerCost: |
-    if (args.result.isWrathComplication) await this.actor.applyDamage(0, { mortal: 1 });
+    $Suffer
+    if (args.result.isWrathComplication) await suffer(this.actor, 1);
     $SufferShock
 
   DarkPactPrice: |
@@ -50,7 +51,8 @@ scripts:
         await price.toMessage(this.script.getChatData({ flavor: `${this.effect.name}: the price on a 1` }));
         if (price.total == 1) {
             let mortal = (await new Roll("1d3").evaluate()).total + game.settings.get("wrath-and-glory", "tier");
-            await this.actor.applyDamage(0, { mortal }, { allowDetermination: false });
+            $Suffer
+            await suffer(this.actor, mortal, { allowDetermination: false });
             this.script.message(`The Gods exact ${mortal} Mortal Wounds from <strong>${this.actor.name}</strong>`);
         }
     }
@@ -97,6 +99,7 @@ rules:
     scripts: [{ note: May re-roll 1s, when: attack }]
   EternalVendetta:
     rules: [Eternal Vendetta]
+    name: Eternal Vendetta
     transfer: { aura: 6, ally: "[LEGION]" }
     scripts: [{ note: Against the chosen enemy, may re-roll ED that roll a failure, when: attack }]
   SpaceMarineImplants:
@@ -177,7 +180,7 @@ rules:
   DarkPacts:
     rules: [Champion]
     text: see Dark Pacts
-    effects:
+    effects: &pacts
       - name: Dark Pacts
         description: "<p>Beseeching the Chaos Gods with fanatical fervour, the vile Heretic Astartes pray for diabolic boons, promising the vilest of offerings in return for their power.</p><p>HERETIC ASTARTES Threats may invoke a Dark Pact as a Ruin Action. Choose one of the Pact Boons listed below, and roll 1d6: if the roll is a 1, the Threat suffers 1d3+Tier Mortal Wounds, as the Gods’ favours exact a deadly price. Determination may not be rolled against Mortal Wounds suffered in this way, even if the Threat could normally roll Determination against Mortal Wounds.</p><p>Some of the Boons below grant additional benefits if the Threat possesses a particular [MARK OF CHAOS].</p>"
         scripts:
@@ -254,6 +257,7 @@ rules:
               // Any failure on the attacker's Wrath Die is a Complication
               if (!args.test.weapon?.isRanged || !this.actor.hasKeyword("TZEENTCH")) return;
               if (args.test.result.dice.some(d => d.isWrath && d.result <= 3)) this.script.message(`<strong>${this.effect.name}</strong>: the attack against ${this.actor.name} suffers a Complication`);
+  DarkPactsHuron: { rules: [Champion], only: [Huron Blackheart], effects: *pacts } # HERETIC ASTARTES, so p.13 covers him as well
 
   # ---- Marks of Chaos
   MarkOfKhorne:
@@ -273,7 +277,7 @@ rules:
   LegionaryIconBearer:
     # The Icon Bearer's own Mark decides what the icon grants
     rules: [Chaos Icon]
-    text: by the Icon Bearer's own Mark
+    text: the Icon Bearer's own Mark
     transfer: { aura: 6, ally: CHAOS, includeSelf: true }
     scripts:
       - trigger: prepareOwnedItemBaseData
@@ -844,8 +848,17 @@ rules:
     rules: ["Medicae"]
     text: heal 1d3 Wounds
     set: { test: { self: true, dn: 3, type: skill, specification: medicae } }
-    transfer: target
-    heals: 1d3
+    transfer: item
+    scripts:
+      - trigger: rollTest
+        label: Heal 1d3 Wounds
+        script: |
+          if (!args.result.isSuccess) return;
+          let patient = args.targetTokens?.[0]?.actor || Array.from(game.user.targets)[0]?.actor;
+          if (!patient) return this.script.notification("No target selected.", "warning");
+          let roll = await new Roll("1d3").evaluate();
+          await patient.applyHealing({ wounds: Math.min(roll.total, patient.system.combat.wounds.value) }, { messageData: this.script.getChatData() });
+          args.result.text[this.effect.id] = { label: this.effect.name, description: `${patient.name} regains ${roll.total} Wounds, +1 for each Exalted Icon shifted` };
   TheChirurgeon:
     rules: ["Ruin: The Chirurgeon"]
     text: Medicae test
@@ -930,7 +943,7 @@ rules:
           await this.actor.applyDamage(0, { shock: roll.total });
           return false;
   DarkCravings: { rules: [Dark Cravings], transfer: self, heals: Tier }
-  DiscAura: { rules: [Daemonic Aura], text: 11 vs shooting attacks, name: "Daemonic Aura [+3 vs ranged]", scripts: [{ trigger: preTakeDamage, label: Daemonic Aura, script: $RangedResilience }] }
+  DiscAura: { rules: [Daemonic Aura], types: [talent], only: [Disc of Tzeentch], name: "Daemonic Aura [+3 vs ranged]", scripts: [{ trigger: preTakeDamage, label: Daemonic Aura, script: $RangedResilience }] }
 
   # ---- Chaos Prayers. The Priest tests Persuasion, then applies the Prayer's effect
   PrayerTest:
@@ -1013,7 +1026,8 @@ rules:
           let roll = await new Roll("2d3").evaluate();
           await this.actor.applyDamage(0, { shock: roll.total });
           let { shock, wounds } = this.actor.system.combat;
-          if (shock.max && shock.value >= shock.max) await this.actor.applyDamage(0, { mortal: wounds.max + 1 });
+          $Suffer
+          if (shock.max && shock.value >= shock.max) await suffer(this.actor, this.actor.isMob ? 1 : wounds.max + 1);
           return false;
   GazeOfHate:
     rules: [Gaze of Hate]
@@ -1023,9 +1037,10 @@ rules:
         label: Roll 3d6
         script: |
           let roll = await new Roll("3dp").roll();
-          let mortal = roll.dice[0].results.filter(die => die.value).length;
+          $CountIcons
           await roll.toMessage(this.script.getChatData({ flavor: this.effect.name }));
-          if (!mortal) return false;
+          if (!icons) return false;
+          let mortal = icons;
           $DealMortal
           await this.actor.addCondition("onfire");
           return false;
@@ -1051,7 +1066,7 @@ rules:
         label: Roll 7d6
         script: |
           let roll = await new Roll("7dp").roll();
-          let icons = roll.dice[0].results.filter(die => die.value).length;
+          $CountIcons
           await roll.toMessage(this.script.getChatData({ flavor: this.effect.name }));
           if (!icons) return false;
           await this.actor.applyDamage(0, { shock: icons });
@@ -1210,9 +1225,10 @@ rules:
           let dice = Number(args.damageRoll?.result.ed) || 0;
           if (!attacker?.isOwner || !dice || args.wounds + args.mortal <= 0) return;
           let roll = await new Roll(`${dice}dp`).roll();
-          let mortal = roll.dice[0].results.filter(die => die.value).length;
+          $CountIcons
           await roll.toMessage(this.script.getChatData({ flavor: this.effect.name }));
-          if (mortal) await attacker.applyDamage(0, { mortal });
+          $Suffer
+          if (icons) await suffer(attacker, icons);
   GorgetOfEternalHate:
     rules: [Gorget of Eternal Hate]
     effects:
@@ -1567,7 +1583,8 @@ rules:
           let attacker = args.test?.actor;
           let mortal = args.report.determination?.result.dice.filter(d => d.result == 6).length;
           if (!attacker?.isOwner || !mortal) return;
-          await attacker.applyDamage(0, { mortal });
+          $Suffer
+          await suffer(attacker, mortal);
           this.script.message(`<strong>${attacker.name}</strong> suffers ${mortal} Mortal Wounds`);
   BalefulIcon:
     rules: ["Baleful Icon [Word Bearers]"]

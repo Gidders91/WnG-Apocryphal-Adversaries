@@ -98,7 +98,7 @@ rules:
           - { trigger: dialog, label: Targeting an Untouchable, script: args.fields.difficulty += 99;, hide: $NotPsychic, activate: $IsPsychic, targeter: true }
   UntouchableCulexus:
     rules: [Untouchable]
-    text: within 7m adds \+4 DN
+    text: within 7m add \+4 DN
     effects:
       - name: Untouchable (Aura)
         transfer: { aura: 7, filter: 'return !this.actor.hasKeyword("PSYKER")' }
@@ -106,7 +106,7 @@ rules:
           - { trigger: dialog, label: Untouchable, script: args.fields.difficulty += 4;, hide: $NotPsychic, activate: $IsPsychic }
   UntouchableSisters:
     rules: [Untouchable]
-    text: within 5m adds \+3 DN
+    text: within 5m add \+3 DN
     effects:
       - name: Untouchable (Aura)
         transfer: { aura: 5, filter: 'return !this.actor.hasKeyword("PSYKER")' }
@@ -148,7 +148,8 @@ rules:
                   return this.effect.delete();
               }
               let roll = await new Roll("1d3").evaluate();
-              let report = await this.actor.applyDamage(0, { mortal: roll.total });
+              $Suffer
+              let report = await suffer(this.actor, roll.total);
               this.script.message(`Received ${report.wounds} Mortal Wounds`);
   StealthSuit:
     rules: [Stealth Suit]
@@ -651,7 +652,7 @@ rules:
   SpecialAmmunition:
     # Vindicare Assassin
     rules: [Special Ammunition]
-    text: Hellfire \(add Fleshbane and Mortal \(d3\)\); Turbo-Penetrator
+    text: "Hellfire: add Fleshbane and Mortal \\(d3\\)"
     scripts:
       - trigger: dialog
         label: Hellfire (Fleshbane and Mortal (1d3))
@@ -749,7 +750,8 @@ rules:
         label: Criticals and Complications
         script: |
           if (args.result.isWrathCritical) args.result.text[this.effect.id] = { label: this.effect.name, description: "+1 Mortal Wound for each Wrath Critical" };
-          if (args.result.isWrathComplication) await this.actor.applyDamage(0, { mortal: 1 });
+          $Suffer
+          if (args.result.isWrathComplication) await suffer(this.actor, 1);
   Dominate:
     rules: [Dominate]
     condition: exhausted

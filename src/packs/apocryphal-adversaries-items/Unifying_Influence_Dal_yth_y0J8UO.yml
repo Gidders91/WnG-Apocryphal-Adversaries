@@ -8,7 +8,7 @@ system:
   effect: ""
   cost: 0
   requirements: ""
-  description: <p>Friendly DAL’YTH and T’AU AUXILIARY Threats within 6m add +1 to their Resolve. T’AU AUXILIARY Threats within 6m count as using T’AU EMPIRE weapons for the purposes of the Marked condition.</p>
+  description: <p>Friendly DAL’YTH and T’AU AUXILIARY Threats within 6m add +1 to their Resolve. In addition, T’AU AUXILIARY Threats within 6m count as using T’AU EMPIRE weapons for the purposes of the Marked condition.</p>
   display: true
 effects:
   - _id: x6nwNWlRQU2dgI9x
@@ -22,13 +22,11 @@ effects:
         area:
           radius: "6"
         filter: return !this.actor.hasKeyword(["DAL’YTH","T’AU AUXILIARIES"]) || !this.actor.sameSideAs(this.effect.sourceActor);
-      scriptData: []
-      changes:
-        - key: system.combat.resolve.bonus
-          type: add
-          value: 1
-          phase: initial
-          priority: null
+      scriptData:
+        - label: Resolve
+          trigger: prePrepareDerivedData
+          script: "[Script.UnifyingInKcc00m]"
+          options: {}
     disabled: false
     transfer: true
     statuses: []

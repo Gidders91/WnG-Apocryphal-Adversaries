@@ -551,7 +551,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>A Squigosaur is ridden by a Mounted Beastboss. The Squigosaur and rider take a single shared turn in combat, with one set of actions between them. The rider may be targeted separately with a Called Shot (+2 DN). If the rider is slain, the Squigosaur becomes Frenzied and can only be calmed by another BEAST SNAGGA BOSS.</p>
+      description: <p>A Squigosaur is ridden by a Mounted Beastboss (across). The Squigosaur and rider take a single shared turn in combat, with one set of actions between them. The rider may be targeted separately with a Called Shot, requiring +2 DN. If the rider is slain, the Squigosaur becomes Frenzied, and can only be calmed by another BEAST SNAGGA BOSS.</p>
       display: true
     effects: []
     folder: null
@@ -568,7 +568,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>The Threat adds +1 to its Speed when it takes the Charge action. Further, if the Threat begins its turn Engaged, then it adds +2 damage to its melee attacks.</p>
+      description: <p>Once a mob of Orks builds up a good head of steam, their sheer momentum carries them into the fight like a green avalanche. The Threat adds +1 to its Speed when it takes the Charge action. Further, if the Threat begins its turn Engaged, then it adds +2 damage to its melee attacks.</p>
       display: true
     effects:
       - _id: x3eM8FeLSjaF0XpK
@@ -620,13 +620,11 @@ items:
             area:
               radius: "6"
             filter: return !this.actor.hasKeyword("BEAST SNAGGA") || !this.actor.sharesKeywordGroup(this.effect.sourceActor, "CLAN");
-          scriptData: []
-          changes:
-            - key: system.skills.weaponSkill.bonus
-              type: add
-              value: 2
-              phase: initial
-              priority: null
+          scriptData:
+            - label: Weapon Skill
+              trigger: prePrepareDerivedData
+              script: "[Script.Beastboss000000m]"
+              options: {}
         disabled: false
         transfer: true
         statuses: []
@@ -703,7 +701,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>When the Threat makes a ranged attack at an enemy within Short range, add bonus dice equal to the weapon's Salvo rating to the attack.</p>
+      description: <p>Nothing aids accuracy like the simple expedient of firing so many shots that you just can’t miss. When the Threat makes a ranged attack at an enemy within Short range, add bonus dice equal to the weapon’s Salvo rating to the attack.</p>
       display: true
     effects:
       - _id: sqWPRV1qGiiCap9D
@@ -784,7 +782,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>The Squigosaur and rider make a Charge move towards the nearest enemy.</p>
+      description: <p>The Squigosaur and rider makes a Charge move towards the nearest enemy.</p>
       display: true
       abilityType: ""
       traits: []
@@ -825,7 +823,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>The Warboss bellows. Any non-ORK who can see the Threat must pass a DN 3 Fear test. ORKS and SQUIGS who can see and hear the Warboss instead add +2 to their Speed and Resolve during the first round of combat.</p>
+      description: <p>The Warboss bellows, and any non-ORK who can see the Threat must pass a DN 3 Fear test. ORKS and SQUIGS who can see and hear the Warboss instead add +2 to their Speed and Resolve during the first round of combat.</p>
       display: true
       abilityType: ""
       traits: []
@@ -863,21 +861,14 @@ items:
               radius: "99"
             filter: return !this.actor.hasKeyword(["ORK", "SQUIG"])
           scriptData:
-            - label: First Round Only
-              trigger: startRound
+            - label: Speed and Resolve
+              trigger: prePrepareDerivedData
               script: "[Script.Waaagh000000000m]"
               options: {}
-          changes:
-            - key: system.combat.speed
-              type: add
-              value: 2
-              phase: initial
-              priority: null
-            - key: system.combat.resolve.bonus
-              type: add
-              value: 2
-              phase: initial
-              priority: null
+            - label: First Round Only
+              trigger: startRound
+              script: "[Script.Waaagh000000001m]"
+              options: {}
         disabled: false
         transfer: true
         statuses: []
@@ -943,7 +934,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Tough As Squig-Hide. Roll 10d6, plus additional dice equal to the ED of the attack. The Beastboss may roll Determination against Mortal Wounds, regaining 1 Shock for every Exalted Icon rolled.</p>
+      description: <p>Roll 10d6, plus additional dice equal to the ED of the attack. The Beastboss may roll Determination against Mortal Wounds. The Beastboss regains 1 Shock for every Exalted Icon rolled when rolling Determination.</p>
       display: true
       abilityType: determination
       traits: []

@@ -1,6 +1,6 @@
 # An Abundance of Apocryphal Adversaries, automated fork
 
-A Foundry VTT 14 module for the Wrath & Glory system: 601 Threats and 773 items from Nathan
+A Foundry VTT 14 module for the Wrath & Glory system: 601 Threats and 791 items from Nathan
 Dowdell's fan bestiary. This fork (Gidders91) adds scripts for their rules.
 Upstream is flippelt/WnG-Apocryphal-Adversaries.
 
@@ -80,7 +80,11 @@ After changing a rule or a source, in this order:
 - **Marked.** The +2 dice are ticked for T'au attackers only.
 - **Repression Baton.** Damage 3, as printed.
 - **Regimental Doctrines.** Talents, linked to the regiment keywords. The printed Threats do not have them.
-- **Text.** Copy the PDF's wording. Add no italics or other formatting that it does not have.
+- **Text.** Copy the PDF's wording. Add no italics or other formatting that it does not have. Leave page references out and link the
+  term to its compendium entry instead. A test fails on a page reference or a broken link.
+- **Auras.** The same aura from two sources counts once, unless print says otherwise. The tool adds the check.
+- **Icons.** 4 or 5 is an Icon and counts 1. 6 is an Exalted Icon and counts 2, not an Icon as well.
+- **Mortal Wounds.** Deal them with `$DealMortal` or `$Suffer`, so that a Mob loses members.
 - **Icons for new items.** In `modules/wng-core/assets/`: `icons/abilities/chaos.webp`, `aeldari.webp` or
   `orks.webp`; `icons/weapons/ranged-weapon.webp` or `melee-weapon.webp`; keywords use `factions/`.
 

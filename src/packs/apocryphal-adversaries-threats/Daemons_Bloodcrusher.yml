@@ -521,7 +521,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>A Juggernaut is ridden by a Bloodletter or a Skullmaster. The Juggernaut and rider take a single shared turn (one set of actions). The rider may be targeted with a Called Shot (+2 DN). If the rider is slain, the Juggernaut becomes Frenzied and can only be calmed by another KHORNE DAEMON.</p>
+      description: <p>A Juggernaut is ridden by a @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-threats.Actor.B1on9TPUg7E2po2K]{Bloodletter} or a @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-threats.Actor.AFSvxvfkHfwZ37DD]{Skullmaster}. The Juggernaut and rider take a single shared turn in combat, with one set of actions between them. The rider may be targeted separately with a Called Shot, requiring +2 DN. If the rider is slain, the Juggernaut becomes Frenzied, and can only be calmed by another KHORNE DAEMON.</p>
       display: true
     effects: []
     folder: null
@@ -538,7 +538,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>DAEMON Threats with this ability have two Resilience values — one against melee attacks, one against ranged — neither modified by an attack's AP (they may be replaced by other armour). DAEMONS may roll Determination against Mortal Wounds; wounds negated by Determination are ignored instead of being converted to Shock. See page 7.</p>
+      description: <p>All DAEMON Threats with this ability have two Resilience values, one which applies against melee attacks, the other of which applies against shooting attacks. These Resilience values are not modified by an attack’s AP but may be replaced by other armour. In addition, DAEMONS may roll Determination against Mortal Wounds, and any Wounds negated by Determination are ignored instead of being converted to Shock.</p>
       display: true
     effects: []
     folder: null
@@ -558,7 +558,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Anyone who can see this Threat must make a DN 4 Fear Test. See page 7.</p>
+      description: "<p>Anyone who can see this Threat must make a DN4 Fear Test.</p><p>Where multiple Daemons are present, do not roll once for each DAEMON. Rather, take the highest Fear or Terror DN from amongst all the Daemons present, and increase it by +1 for each of the following: Each DAEMON Adversary or Elite after the first. Every 10 DAEMON Troops within Mobs. Characters must take a Fear Test, with that adjusted DN at the start of the scene. If any DAEMON present in the scene causes Terror, then the characters must take a Terror test instead.</p>"
       display: true
       abilityType: battlecry
       traits: []
@@ -601,7 +601,7 @@ items:
       effect: ""
       cost: 1
       requirements: ""
-      description: "<p>When the Juggernaut makes a Charge action, it may spend 1 Ruin: its Bladed Horn gains the Mortal (1) quality, and the rider (if any) may make an attack as well.</p>"
+      description: <p>When the Juggernaut makes a Charge action, it may spend 1 Ruin to perform a Brass Stampede. The Juggernaut’s Bladed Horn gains the Mortal (1) quality, and the rider (if any) may make an attack as well.</p>
       display: true
       abilityType: ruin
       traits: []
@@ -668,7 +668,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Daemonic Aura. Spend 1 Ruin to roll 8d6. This Threat may roll Determination against Mortal Wounds; wounds negated are ignored instead of being converted to Shock.</p>
+      description: <p>@UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-threats.Actor.0fLMOTpAHxxx81WG.Item.nOB9jhfy4fqrRrA2]{Daemonic Aura}. Spend 1 Ruin to roll 8d6.</p>
       display: true
       abilityType: determination
       traits: []
@@ -692,7 +692,7 @@ items:
         dn: null
         type: ""
     effects:
-      - _id: iPp3sxDuaMsR4rBa
+      - _id: f9GhNDpfsMAK7AOZ
         name: Determination
         img: modules/wng-core/assets/icons/abilities/ability.webp
         type: base
@@ -701,23 +701,23 @@ items:
             type: document
             documentType: Actor
           scriptData:
-            - label: Determination against Mortal Wounds
-              trigger: preTakeDamage
-              script: "[Script.MortalDetermi2jU]"
-              options: {}
             - label: Ignore Shock
               trigger: dialog
               script: "[Script.IgnoreShock00000]"
               options:
                 hideScript: "[Script.NotDetermination]"
                 activateScript: "[Script.IsDetermination0]"
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDetermi2jU]"
+              options: {}
         disabled: false
         transfer: true
         statuses: []
         flags:
           wng-apocryphal-adversaries:
-            automation: DetMortalWounds, DetIgnoreShock
-        _key: "!actors.items.effects!0fLMOTpAHxxx81WG.NZdRGNFiA4bp2VhZ.iPp3sxDuaMsR4rBa"
+            automation: DaemonicAuraShock, DetMortalWounds
+        _key: "!actors.items.effects!0fLMOTpAHxxx81WG.NZdRGNFiA4bp2VhZ.f9GhNDpfsMAK7AOZ"
     folder: null
     sort: 0
     ownership:

@@ -509,7 +509,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>When making a melee attack against a SLAANESH enemy, re-roll failures; but the DN of all Resolve tests within 6m of a SLAANESH enemy is +1. See page 7.</p>
+      description: <p>When making a melee attack against an enemy with the SLAANESH keyword, the Threat may re-roll any failures. However, the DN of all Resolve tests attempted within 6 metres of an enemy with the SLAANESH keyword is increased by +1.</p>
       display: true
     effects:
       - _id: bC1D8f8CtQUV2LwJ
@@ -551,7 +551,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>On a Sprint action, fire any non-Heavy ranged weapon as if Assault (ignoring the DN increase) and need not move in a straight line. See page 7.</p>
+      description: <p>When this Threat takes a Sprint action, they may fire any non-Heavy ranged weapon as if it had the Assault trait, ignoring the DN increase. In addition, when this Threat takes the Sprint action, it is not required to move in a straight line.</p>
       display: true
     effects: []
     folder: null
@@ -585,7 +585,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>This Threat can suffer a maximum of 5 Wounds in any single Round of combat, and does not suffer Shock damage.</p>
+      description: <p>Karandras can suffer a maximum of 5 Wounds in any single Round of combat and does not suffer Shock damage.</p>
       display: true
     effects:
       - _id: 7A3Q86zopbPQIBuO
@@ -643,7 +643,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Karandras reduces the Multi-Attack Penalty by 2 DN, as though he had the Dual Wield Talent.</p>
+      description: <p>Karandras reduces the Multi-Attack Penalty by 2DN, as though they had the Dual Wield Talent.</p>
       display: true
     effects:
       - _id: sftDw9xbbP144aRY
@@ -682,7 +682,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>When Karandras Charges, and at the start of each turn he is Engaged, roll 6d6; for each Icon rolled, one enemy within 2m suffers 3 Mortal Wounds.</p>
+      description: <p>When Karandras Charges, and at the start of each turn they are Engaged, roll 6d6. For each Icon rolled, one enemy within 2m suffers 3 Mortal Wounds.</p>
       display: true
     effects:
       - _id: OEF8nmHhZHChT2Ac
@@ -734,18 +734,11 @@ items:
             area:
               radius: "6"
             filter: return !/^Striking Scorpion/i.test(this.actor.name) || !this.actor.hasKeyword("ASURYANI") || !this.actor.sameSideAs(this.effect.sourceActor);
-          scriptData: []
-          changes:
-            - key: system.combat.resolve.bonus
-              type: add
-              value: 2
-              phase: initial
-              priority: null
-            - key: system.combat.conviction.bonus
-              type: add
-              value: 2
-              phase: initial
-              priority: null
+          scriptData:
+            - label: Resolve and Conviction
+              trigger: prePrepareDerivedData
+              script: "[Script.PhoenixLor2WE00m]"
+              options: {}
         disabled: false
         transfer: true
         statuses: []
@@ -787,7 +780,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>If the Threat begins the battle hidden, make a single ranged attack; if visible, move up to Speed and make a Stealth Test to hide.</p>
+      description: <p>If the Threat begins the battle hidden, make a single ranged attack. If the Threat begins the battle visible, they move up to their Speed and make a Stealth Test to hide.</p>
       display: true
       abilityType: battlecry
       traits: []
@@ -891,7 +884,7 @@ items:
       effect: ""
       cost: 1
       requirements: ""
-      description: <p>You may spend 1 Ruin when this Phoenix Lord is slain. On an Icon, they are restored to life, healing 1d3+2 Wounds. Otherwise their armour falls dormant, waiting for them to be restored to life.</p>
+      description: <p>You may spend 1 Ruin when Karandras is slain. On an Icon, Karandras is restored to life, healing 1d3+2 Wounds. Otherwise, Karandras’ armour falls dormant, waiting for him to be restored to life.</p>
       display: true
       abilityType: annihilation
       traits: []
@@ -953,7 +946,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Fade into Shadow: Roll 6d6 without spending Determination. Karandras may roll Determination against Mortal Wounds, and Wounds are negated instead of converted to Shock. If in cover, he may then attempt a Stealth test to hide.</p>"
+      description: "<p>Fade into Shadow: Roll 6d6 without spending Determination. Karandras may roll Determination against Mortal Wounds, and Wounds are negated instead of being converted to Shock. If Karandras is in cover, he may then attempt a Stealth test to hide.</p>"
       display: true
       abilityType: determination
       traits: []

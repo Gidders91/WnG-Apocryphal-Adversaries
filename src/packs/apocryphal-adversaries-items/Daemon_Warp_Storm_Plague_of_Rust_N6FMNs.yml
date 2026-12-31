@@ -1,0 +1,68 @@
+name: "Warp Storm: Plague of Rust"
+type: ability
+_id: N6FMNsFVTKaaf3tL
+img: modules/wng-core/assets/icons/abilities/chaos.webp
+folder: 19MazvvVQ7wJBfLt
+sort: 0
+system:
+  dn: 0
+  type: ""
+  specification: ""
+  effect: ""
+  cost: 1
+  requirements: ""
+  description: <p>(1 Ruin) All NURGLE DAEMONS improve the AP of their melee attacks by 1 against vehicles this round.</p><p>If all the DAEMONS present in a scene are aligned to NURGLE, then this option may be purchased during a Warp Storm. One or more of these options may be purchased by spending the listed Ruin at the start of each round.</p>
+  display: true
+  abilityType: ruin
+  traits: []
+  damage:
+    base: 0
+    bonus: 0
+    rank: none
+  ed:
+    base: 0
+    bonus: 0
+    rank: none
+  ap:
+    base: 0
+    bonus: 0
+    rank: none
+  otherDamage:
+    mortalWounds: ""
+    wounds: ""
+    shock: ""
+  test:
+    dn: null
+    type: ""
+effects:
+  - _id: Pi7CjwjZwiXnTsOT
+    name: "Warp Storm: Plague of Rust"
+    img: modules/wng-core/assets/icons/abilities/chaos.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return !this.actor.hasKeyword("NURGLE") || !this.actor.hasKeyword("DAEMON") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Plague of Rust
+          trigger: dialog
+          script: "[Script.WarpPlaguepfP00m]"
+          options:
+            hideScript: "[Script.WarpPlaguepfP00h]"
+            activateScript: "[Script.WarpPlaguepfP00a]"
+        - label: Until the End of the Round
+          trigger: endRound
+          script: "[Script.WarpPlaguepfP01m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: WarpPlagueOfRust
+    _key: "!items.effects!N6FMNsFVTKaaf3tL.Pi7CjwjZwiXnTsOT"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!N6FMNsFVTKaaf3tL"

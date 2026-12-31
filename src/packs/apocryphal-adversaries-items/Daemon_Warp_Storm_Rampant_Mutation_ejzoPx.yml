@@ -1,0 +1,70 @@
+name: "Warp Storm: Rampant Mutation"
+type: ability
+_id: ejzoPxIKlRVqMD45
+img: modules/wng-core/assets/icons/abilities/chaos.webp
+folder: 19MazvvVQ7wJBfLt
+sort: 0
+system:
+  dn: 0
+  type: ""
+  specification: ""
+  effect: ""
+  cost: 2
+  requirements: ""
+  description: <p>(2 Ruin) This round, all melee attacks from TZEENTCH DAEMONS gain the Mortal (1) and Corrupting qualities.</p><p>If all the DAEMONS present in a scene are aligned to TZEENTCH, then this option may be purchased during a Warp Storm. One or more of these options may be purchased by spending the listed Ruin at the start of each round.</p>
+  display: true
+  abilityType: ruin
+  traits: []
+  damage:
+    base: 0
+    bonus: 0
+    rank: none
+  ed:
+    base: 0
+    bonus: 0
+    rank: none
+  ap:
+    base: 0
+    bonus: 0
+    rank: none
+  otherDamage:
+    mortalWounds: ""
+    wounds: ""
+    shock: ""
+  test:
+    dn: null
+    type: ""
+effects:
+  - _id: LIVV4EasDm9Kcdnq
+    name: "Warp Storm: Rampant Mutation"
+    img: modules/wng-core/assets/icons/abilities/chaos.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return !this.actor.hasKeyword("TZEENTCH") || !this.actor.hasKeyword("DAEMON") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Rampant Mutation
+          trigger: prepareOwnedItemBaseData
+          script: "[Script.WarpRampanxOJ00m]"
+          options: {}
+        - label: Rampant Mutation
+          trigger: prepareOwnedItemBaseData
+          script: "[Script.WarpRampanxOJ01m]"
+          options: {}
+        - label: Until the End of the Round
+          trigger: endRound
+          script: "[Script.WarpRampanxOJ02m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: WarpRampantMutation
+    _key: "!items.effects!ejzoPxIKlRVqMD45.LIVV4EasDm9Kcdnq"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!ejzoPxIKlRVqMD45"

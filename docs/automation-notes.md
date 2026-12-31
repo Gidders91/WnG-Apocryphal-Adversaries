@@ -5,11 +5,11 @@ the README explains the format. Last updated for W&G 8.3.0 and Foundry 14.
 
 ## State
 
-- All ten factions are scripted: 1,276 rules, 1,879 scripts, 3,687 effects, 130 Fear or Terror tests.
+- All ten factions are scripted: 1,294 rules, 1,970 scripts, 3,691 effects, 130 Fear or Terror tests.
 - About 430 distinct rules stay as text. Most are movement, extra attacks or turns, summoning, Ruin refunds,
   lists of known powers, or options for the GM.
-- The first live test (30 December 2026) confirmed that On Fire and Marked apply. The faults it found are
-  fixed, but nothing since then has been tested in Foundry. The plan is in `live-testing.md`.
+- The seven rounds in `live-testing.md` were played in Foundry on 30 December 2026. `sweep-report.md` is the check of the whole
+  module that followed, with what became of each finding.
 
 ## Open questions
 
@@ -39,6 +39,30 @@ the README explains the format. Last updated for W&G 8.3.0 and Foundry 14.
 
 ## Judgement calls to confirm in play
 
+- **Texts.** Rules texts have the PDF's wording. About 45 have no usable printed text and stay as they were. General rules that the
+  book prints once ("see page 7") stand in full on each sheet. Plain misprints are corrected (cannont, Tenacles, "One of more"),
+  and so are lines that name the wrong Threat (Karandras on Maugan Ra's sheet), unless the book means the class.
+- **Page references** are links. Where the page holds the rule and there is no entry to link to, its text is on the sheet instead:
+  Daemonic Terror, Daemonic Manifestation, Vox-Caster, Battlesuit, Marked, Vehicle AI. A discipline, Mark or other list is a line of links, one for
+  each entry, because a link to a folder only opens the folder's settings. The Mk I Heavy Plasma Gun has no entry. Links to the core rules and to
+  *Church of Steel* need `wng-core` and `wng-cos`.
+- **Auras count once.** The same aura from two sources has its effect once, unless print says otherwise. `tools/automate.mjs` adds the
+  check. Of several leaders, the best one lends their Resolve.
+- **Icons.** A 4 or 5 is one Icon, a 6 is an Exalted Icon and counts as 2. For Automated Armour Defences a 6 is not an Icon as well.
+- **Mortal Wounds to a Mob** outside an attack remove one member each.
+- **The Warp Storm** (Daemonic Legions p.7 to 8) is 18 abilities in the compendium. Give a Daemon the ones the scene allows. Using one costs its Ruin and
+  offers its effect, to apply to the tokens it covers. Effects for "this round" end with the round. Descending Shadow counts as full cover, so it does
+  not add to cover. Lightning Speed, Mesmerising Dance, Otherworldly Tread and Primeval Terror have nothing to apply.
+- **Speed Freeks** (Warbiker, Speedboss, Wazdakka) show the printed Conviction and Resolve. Their +2 while mounted is an option that ticks itself, +3 at
+  Breakneck Speed is a second one.
+- **Inspirational Defiance** (Aun'Shi, T'au p.46). The book breaks off: "are charged, they may". The sheet keeps upstream's ending, as the
+  maintainer ruled. It has no script.
+- **Imotekh** rolls 5d6 for Resurrection Protocols, as the maintainer ruled. The book prints "d6" without a number (Necrons p.38). His
+  Determination text is the maintainer's as well.
+- **Differences that came with the PDF's wording.** Illuminor Szeras and Typhus print no Determination against Mortal Wounds, so they do not roll it.
+  Slaangor Fiendbloods, Tzaangor Enlightened and Tzaangor Shaman have no Dark Pacts: no HERETIC ASTARTES, and no mention in print. Huron
+  Blackheart keeps his, because p.13 gives them to every HERETIC ASTARTES. Death Guard sheets say "Spend 1 Ruin to roll", as printed, and Mark of Nurgle
+  says they need not.
 - Threats have no Rank, so "+Rank" uses the Tier (Power of Tides).
 - The Fellgor Chaos Icon prints no range. It uses 18m, like the Iconarch.
 - Auras for `[LEGION]`, `[REGIMENT]`, `[SEPT]`, `[CRAFTWORLD]` and `[DYNASTY]` reach any ally of that
@@ -211,8 +235,6 @@ Found by comparing every sheet again. These also show what the system calculates
 | Abyssal, Nightfiend, Dirgemaw, Chooser of the Flesh, Shadeweaver | Conviction, Resolve | 3, 2 | 4, 3 |
 | Technomancer, Chronomancer, Plasmancer, Psychomancer | Conviction, Resolve | 6, 5 | 7, 6 |
 | Fellgor Shaman | Conviction, Resolve | 4, 3 | 2, 1 |
-| Speedboss on Deffkilla Wartrike | Conviction, Resolve | 8, 7 | 6, 5 |
-| Wazdakka Gutzmek | Conviction, Resolve | 7, 6 | 5, 4 |
 | Squigosaur, Big Chompa | Conviction, Resolve | 6, 5 | 5, 4 |
 | Snotling | Conviction | 1 | 0 |
 | Krootox | Defence | 3 | 4 |

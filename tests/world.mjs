@@ -40,7 +40,7 @@ export const token = (actor) => ({
 export function createActor(name, { type = "threat", keywords = [], side = 1 } = {}) {
   const say = (text) => log.push(`${name} ${text}`);
   const actor = {
-    name, type, side, id: name, uuid: `Actor.${name}`, flags: {}, statuses: new Set(),
+    name, type, side, isOwner: true, id: name, uuid: `Actor.${name}`, flags: {}, statuses: new Set(),
     items: collection([]), effects: collection([]),
     itemTypes: { weapon: [], armour: [], talent: [], ability: [], keyword: keywords.map((k) => ({ name: k, system: { group: "" } })) },
     system: {
@@ -60,6 +60,7 @@ export function createActor(name, { type = "threat", keywords = [], side = 1 } =
     sharesKeywordGroup: () => true,
     sameSideAs: (other) => other?.side === side,
     getActiveTokens: () => [token(actor)],
+    getScripts: () => [],
     hasCondition: (id) => (actor.statuses.has(id) ? { name: id, async delete() { say(`loses ${id}`); }, system: { condition: {} } } : null),
     async addCondition(id, flags) { say(`gains ${id}${flags ? ` ${JSON.stringify(flags)}` : ""}`); },
     async removeCondition(id) { say(`loses ${id}`); },
@@ -263,7 +264,7 @@ export function createArgs(trigger, kind, { source, attacker, target, weapon, po
 }
 
 // "this" inside a script
-export function createContext(effect, item, actor, source) {
+export function createContext(effect, item, actor, source, label) {
   const own = {
     name: effect.name, flags: effect.flags ?? {}, item, actor, sourceActor: source, sourceItem: item,
     specifier: effect.name.match(/[[(](.*?)[\])]/)?.[1] ?? "", system: { transferData: {}, condition: {} },
@@ -277,10 +278,11 @@ export function createContext(effect, item, actor, source) {
     yield { name: "Another Effect", sourceActor: source, system: {}, flags: {}, statuses: new Set() };
     yield own;
   };
+  actor.getScripts = (trigger) => effect.system.scriptData.filter((s) => s.trigger === trigger).map((s) => ({ label: s.label, effect: own }));
   const say = (text) => {
     if (/undefined|NaN|\[object/.test(text)) throw new Error(`bad text: ${text}`);
     log.push(text);
   };
-  const script = { actor, effect: own, message: say, notification: say, getChatData: () => ({}), async dialog() { return true; }, async roll() { return 3; } };
+  const script = { label, actor, effect: own, message: say, notification: say, getChatData: () => ({}), async dialog() { return true; }, async roll() { return 3; } };
   return { actor, item, effect: own, script };
 }

@@ -10,7 +10,7 @@ Drop ready-to-play enemies onto the map: infantry, walkers, grav-tanks, psykers,
 C'tan, daemon primarchs and named warlords, each with weapons, talents, abilities
 and threat-tier options.
 
-**Ten factions.** 601 actors and 773 items in two compendia. The only
+**Ten factions.** 601 actors and 791 items in two compendia. The only
 outstanding supplement is the work-in-progress Adeptus Astartes, which will be
 added once Nathan finalises it.
 
@@ -72,11 +72,11 @@ Install them for the full, linked experience.
 | Drukhari | 55 | 55 | Kabals, Wych Cults, Covens, Mandrakes; Pain Tokens |
 | T'au Empire | 59 | 65 | Battlesuits, drones, Kroot and Vespid; grav-tanks |
 | Asuryani | 46 | 39 | Aspect shrines, Phoenix Lords, Engines of Vaul |
-| Daemonic Legions | 52 | 86 | Four gods and Be'Lakor; four psychic disciplines |
+| Daemonic Legions | 52 | 104 | Four gods and Be'Lakor; four psychic disciplines; the Warp Storm |
 | Astra Militarum | 88 | 81 | Cadia, Catachan, Krieg; Tempestus; named heroes; Regimental Doctrines |
 | Malicious Miscellany | 63 | 27 | Slaugth, Hrud, Seraphon, Agents of the Imperium |
 | Heretic Astartes | 111 | 268 | Base legion plus Death Guard, Emperor's Children, Thousand Sons, World Eaters; traits and relics of every Legion |
-| **Total** | **601** | **773** | |
+| **Total** | **601** | **791** | |
 
 Source PDF revisions and per-faction conversion notes live in
 [CONVERSION-STATUS.md](CONVERSION-STATUS.md).

@@ -749,7 +749,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>When the Threat makes a ranged attack at an enemy within Short range, add bonus dice equal to the weapon's Salvo rating to the attack.</p>
+      description: <p>Nothing aids accuracy like the simple expedient of firing so many shots that you just can’t miss. When the Threat makes a ranged attack at an enemy within Short range, add bonus dice equal to the weapon’s Salvo rating to the attack.</p>
       display: true
     effects:
       - _id: XX4cZT4WJGaDVVUv
@@ -788,7 +788,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>The Threat adds +1 to its Speed when it takes the Charge action. Further, if the Threat begins its turn Engaged, then it adds +2 damage to its melee attacks.</p>
+      description: <p>Once a mob of Orks builds up a good head of steam, their sheer momentum carries them into the fight like a green avalanche. The Threat adds +1 to its Speed when it takes the Charge action. Further, if the Threat begins its turn Engaged, then it adds +2 damage to its melee attacks.</p>
       display: true
     effects:
       - _id: 9czJYjoip9xh3Rv6
@@ -918,13 +918,11 @@ items:
             area:
               radius: "6"
             filter: return !this.actor.hasKeyword("ORK") || !this.actor.sharesKeywordGroup(this.effect.sourceActor, "CLAN");
-          scriptData: []
-          changes:
-            - key: system.skills.weaponSkill.bonus
-              type: add
-              value: 2
-              phase: initial
-              priority: null
+          scriptData:
+            - label: Weapon Skill
+              trigger: prePrepareDerivedData
+              script: "[Script.Warboss00000000m]"
+              options: {}
         disabled: false
         transfer: true
         statuses: []
@@ -949,7 +947,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>The Warboss bellows. Any non-ORK who can see the Threat must pass a DN 3 Fear test. ORKS who can see and hear the Warboss instead add +2 to their Speed and Resolve during the first round of combat.</p>
+      description: <p>The Warboss bellows, and any non-ORK who can see the Threat must pass a DN 3 Fear test. ORKS Who can see and hear the Warboss instead add +2 to their Speed and Resolve during the first round of combat.</p>
       display: true
       abilityType: ""
       traits: []
@@ -987,21 +985,14 @@ items:
               radius: "99"
             filter: return !this.actor.hasKeyword(["ORK", "SQUIG"])
           scriptData:
-            - label: First Round Only
-              trigger: startRound
+            - label: Speed and Resolve
+              trigger: prePrepareDerivedData
               script: "[Script.Waaagh000000000m]"
               options: {}
-          changes:
-            - key: system.combat.speed
-              type: add
-              value: 2
-              phase: initial
-              priority: null
-            - key: system.combat.resolve.bonus
-              type: add
-              value: 2
-              phase: initial
-              priority: null
+            - label: First Round Only
+              trigger: startRound
+              script: "[Script.Waaagh000000001m]"
+              options: {}
         disabled: false
         transfer: true
         statuses: []
@@ -1067,7 +1058,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Dead 'Ard. Roll 10d6. The Warboss may roll Determination against Mortal Wounds. The Warboss regains 1 Shock for every Exalted Icon rolled when rolling Determination.</p>
+      description: <p>Roll 10d6. The Warboss may roll Determination against Mortal Wounds. The Warboss regains 1 Shock for every Exalted Icon rolled when rolling Determination.</p>
       display: true
       abilityType: determination
       traits: []

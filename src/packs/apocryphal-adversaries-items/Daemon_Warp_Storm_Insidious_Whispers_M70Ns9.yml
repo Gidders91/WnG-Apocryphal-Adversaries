@@ -1,0 +1,66 @@
+name: "Warp Storm: Insidious Whispers"
+type: ability
+_id: M70Ns9zIFz2AFCty
+img: modules/wng-core/assets/icons/abilities/chaos.webp
+folder: 19MazvvVQ7wJBfLt
+sort: 0
+system:
+  dn: 0
+  type: ""
+  specification: ""
+  effect: ""
+  cost: 1
+  requirements: ""
+  description: <p>(1 Ruin) All PSYKERS within 12m of a DAEMON suffer Complications on any Wrath die which rolls 1, 2, or 3 when making Psychic Mastery tests this round.</p><p>One or more of these options may be purchased by spending the listed Ruin at the start of each round.</p>
+  display: true
+  abilityType: ruin
+  traits: []
+  damage:
+    base: 0
+    bonus: 0
+    rank: none
+  ed:
+    base: 0
+    bonus: 0
+    rank: none
+  ap:
+    base: 0
+    bonus: 0
+    rank: none
+  otherDamage:
+    mortalWounds: ""
+    wounds: ""
+    shock: ""
+  test:
+    dn: null
+    type: ""
+effects:
+  - _id: xLdm94f8DKVlQoZh
+    name: "Warp Storm: Insidious Whispers"
+    img: modules/wng-core/assets/icons/abilities/chaos.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return !this.actor.hasKeyword("PSYKER");
+      scriptData:
+        - label: Complication on 1, 2 or 3
+          trigger: rollTest
+          script: "[Script.WarpInsidibnc00m]"
+          options: {}
+        - label: Until the End of the Round
+          trigger: endRound
+          script: "[Script.WarpInsidibnc01m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: WarpInsidiousWhispers
+    _key: "!items.effects!M70Ns9zIFz2AFCty.xLdm94f8DKVlQoZh"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!M70Ns9zIFz2AFCty"

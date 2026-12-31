@@ -515,7 +515,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>This Threat may use Ruin Actions and has 1 personal Ruin.</p>
+      description: <p>The Threat may use Ruin Actions and has 1 personal Ruin.</p>
       display: true
     effects: []
     folder: null
@@ -547,16 +547,14 @@ items:
               radius: "18"
             filter: return !this.actor.hasKeyword("HERETIC") || !this.actor.sameSideAs(this.effect.sourceActor);
           scriptData:
-            - label: Chaos Icon
-              trigger: rollTest
+            - label: Resolve
+              trigger: prePrepareDerivedData
               script: "[Script.Iconarch0000000m]"
               options: {}
-          changes:
-            - key: system.combat.resolve.bonus
-              type: add
-              value: 2
-              phase: initial
-              priority: null
+            - label: Chaos Icon
+              trigger: rollTest
+              script: "[Script.Iconarch0000001m]"
+              options: {}
         disabled: false
         transfer: true
         statuses: []

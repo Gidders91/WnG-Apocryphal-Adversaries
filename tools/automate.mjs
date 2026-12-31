@@ -36,6 +36,8 @@
 // effect ends it on its source's next turn. "transfer: { aura: 6, ally: NECRON }" or
 // "enemy: PSYKER" limits who it affects ("&" is and, "," is or), and "button: false" keeps it off the sheet.
 // {1} in a name is the first group in "text". "description" is the text the effect shows on its own sheet.
+// The same aura from two sources counts once: the tool adds that check to every script of an aura, and turns
+// an aura's "changes" into a script, because Foundry would add them up.
 // Everything an ability does to the same recipient becomes one effect with several scripts, so only write
 // a second effect for another recipient (its owner and an aura), or for a choice between effects.
 import { readFile, writeFile, readdir } from "node:fs/promises";
@@ -54,7 +56,7 @@ const AsyncFunction = (async () => {}).constructor;
 
 const problems = [];
 const list = (value) => (value === undefined ? [] : [value].flat());
-const plain = (text) => String(text ?? "").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&rsquo;|[’‘]/g, "'").replace(/&amp;/g, "&").replace(/&minus;/g, "-").replace(/\s+/g, " ").trim();
+const plain = (text) => String(text ?? "").replace(/@UUID\[[^\]]*\]\{([^}]*)\}/g, "$1").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&rsquo;|[’‘]/g, "'").replace(/&amp;/g, "&").replace(/&minus;/g, "-").replace(/\s+/g, " ").trim();
 const simple = (name) => plain(name).toLowerCase().replace(PREFIX, "");
 const hash = (text) => createHash("sha256").update(text).digest("base64").replace(/[^A-Za-z0-9]/g, "").slice(0, 16);
 
@@ -200,6 +202,31 @@ function longForm(s, name, key) {
   return s;
 }
 
+// ---------------------------------------------------------------- Auras that count once
+
+const statistic = (path) => path.replace(/\.(bonus|base)$/, "").split(".").pop().replace(/([A-Z])/g, " $1").replace(/^./, (letter) => letter.toUpperCase());
+
+// Vehicles lack some of these statistics
+function changesAsScript(changes) {
+  const lines = changes.map(([path, type, value]) => {
+    if (type !== "add") problems.push(`an aura cannot "${type}" ${path}`);
+    const parent = `this.actor.${path.replace(/\.\w+$/, "")}`;
+    const guard = path === "system.combat.speed" ? "" : `if (${parent.replace(/\.(?=\w+$)/, "?.")}) `;
+    return `${guard}this.actor.${path} ${value < 0 ? "-" : "+"}= ${Math.abs(value)};`;
+  });
+  return { trigger: "prePrepareDerivedData", label: changes.map(([path]) => statistic(path)).join(" and "), script: lines.join("\n") };
+}
+
+// Named scripts that already count once keep their own check, and a script that ends its effect must always run
+function countOnce(s, key) {
+  const code = spelledOut(s.script);
+  if (/args\.flags|let leaders|allApplicableEffects|this\.effect\.delete/.test(code)) return s;
+  const check = s.trigger === "dialog"
+    ? `let once = \`\${this.script.label} (${key})\`;\nif (args.flags[once]) return;\nargs.flags[once] = true;`
+    : "if ([...this.actor.allApplicableEffects()].find(e => e.name == this.effect.name && !e.disabled) != this.effect) return;";
+  return { ...s, script: `// The same aura from two sources counts once\n${check}\n${code}` };
+}
+
 // ---------------------------------------------------------------- Effects
 
 const titleCase = { onfire: "On Fire" };
@@ -250,7 +277,9 @@ function buildEffect(definition, item, key, index, groups) {
   if (def.heals) scripts.push({ trigger: "immediate", label: "Heal", script: "$HealFromName" });
   if (def.immune) scripts.push({ trigger: "updateDocument", label: "Condition Immunity", script: `for (let key of ${JSON.stringify(list(def.immune))}) {\n    let condition = this.actor.hasCondition(key);\n    if (!condition) continue;\n    await condition.delete();\n    this.script.notification(\`Removed \${condition.name}\`);\n}` });
   if (def.until) scripts.push({ trigger: "updateCombat", label: "Ends on the Source's Next Turn", script: "$UntilSourceTurn" });
-  const scriptData = scripts.map((s, i) => {
+  const aura = Boolean(def.transfer?.aura);
+  if (aura && def.changes) scripts.unshift(changesAsScript(def.changes));
+  const scriptData = scripts.map((s, i) => (aura ? countOnce(s, `${key} ${i}`) : s)).map((s, i) => {
     const at = `${index}${i}`;
     const options = { hideScript: script(s.hide, key, `${at}h`), activateScript: script(s.activate, key, `${at}a`), submissionScript: script(s.submission, key, `${at}s`) };
     if (s.targeter) options.targeter = true;
@@ -286,7 +315,7 @@ function buildEffect(definition, item, key, index, groups) {
     flags: { [MODULE]: { automation: key } },
   };
   if (def.description) effect.description = def.description;
-  if (def.changes) effect.system.changes = def.changes.map(([path, type, value]) => ({ key: path, type, value, phase: "initial", priority: null }));
+  if (def.changes && !aura) effect.system.changes = def.changes.map(([path, type, value]) => ({ key: path, type, value, phase: "initial", priority: null }));
   return effect;
 }
 

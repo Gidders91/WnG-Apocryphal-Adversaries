@@ -530,7 +530,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>This Threat may not be affected by Psychic Powers, and any PSYKER attempting or targeting a psychic power within 10m adds +4 DN.</p>
+      description: <p>This Threat may not be affected by Psychic Powers, and any PSYKER attempting or targeting a psychic power within 10m add +4 DN.</p>
       display: true
     effects:
       - _id: euRe8XJvjaIhEKXs
@@ -634,7 +634,7 @@ items:
           scriptData:
             - label: No Determination
               trigger: preTakeDamage
-              script: "[Script.NoDetermination0]"
+              script: "[Script.CenturaAbyss010m]"
               options: {}
         disabled: false
         transfer: true
@@ -671,13 +671,11 @@ items:
             area:
               radius: "6"
             filter: return !this.actor.hasKeyword("ANATHEMA PSYKANA")
-          scriptData: []
-          changes:
-            - key: system.combat.speed
-              type: add
-              value: 2
-              phase: initial
-              priority: null
+          scriptData:
+            - label: Speed
+              trigger: prePrepareDerivedData
+              script: "[Script.SeekersInsn3v00m]"
+              options: {}
         disabled: false
         transfer: true
         statuses: []
@@ -782,7 +780,7 @@ items:
       effect: ""
       cost: 1
       requirements: ""
-      description: <p>When an enemy makes an attack while within 8m, the Threat may spend 1 Ruin to inflict the Hindered (2) condition on the attacker as a Reflexive Action.</p>
+      description: <p>When an enemy makes an attack while within 8 metres, the Threat may spend 1 Ruin to inflict the Hindered (2) condition on the attacker as a Reflexive Action.</p>
       display: true
       abilityType: reaction
       traits: []

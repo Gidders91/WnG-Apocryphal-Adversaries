@@ -213,7 +213,9 @@ test("Space Marine Implants add a die to Resolve tests by themselves, and to no 
 test("an ally may use a leader's Resolve, with the +1 that implants give", () => {
   const lent = item("Demagogue", "Dark Apostle").effects.flatMap((e) => e.system.scriptData).find((s) => /Resolve/.test(s.label));
   const someone = (resolve, implants) => ({ system: { combat: { resolve: { total: resolve } } }, itemTypes: { talent: implants ? [{ name: "Space Marine Implants" }] : [] } });
-  const pool = (ally) => offer(lent, { actor: ally, fields: { pool: ally.system.combat.resolve.total }, context: { resolve: true, flags: {} } }, { effect: { sourceActor: someone(6, true) } }).fields.pool;
+  const effect = { sourceActor: someone(6, true) };
+  const lender = (ally) => ({ effect, script: { label: lent.label }, actor: { ...ally, getScripts: () => [{ label: lent.label, effect }] } });
+  const pool = (ally) => offer(lent, { actor: ally, flags: {}, fields: { pool: ally.system.combat.resolve.total }, context: { resolve: true, flags: {} } }, lender(ally)).fields.pool;
   assert.equal(pool(someone(3, false)), 7);
   assert.equal(pool(someone(3, true)), 6); // and 1 more from the ally's own implants
   assert.equal(pool(someone(9, false)), 9);
@@ -257,7 +259,9 @@ test("Red Skull Kommandos are faster only while they have a Stealth Score", () =
   for (const [stealth, speed] of [[0, 6], [4, 8]]) {
     const actor = createActor("Kommando");
     actor.system.combat.stealth = stealth;
-    run(script(item("Red Skull Kommandos", "Boss Snikrot")).script, { actor });
+    const effect = { name: "Red Skull Kommandos" };
+    actor.allApplicableEffects = () => [effect];
+    run(script(item("Red Skull Kommandos", "Boss Snikrot")).script, { actor, effect });
     assert.equal(actor.system.combat.speed, speed);
   }
 });

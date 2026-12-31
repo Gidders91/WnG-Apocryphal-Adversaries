@@ -703,7 +703,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>At the start of each of this Threat’s turns, add 1d3 to Ruin.</p>
+      description: <p>At the start of each of the Bloodthirster’s turns, add 1d3 to Ruin.</p>
       display: true
     effects:
       - _id: 0CtPMmns4EXY4sZA
@@ -798,7 +798,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>DAEMON Threats with this ability have two Resilience values — one against melee attacks, one against ranged — neither modified by an attack's AP (they may be replaced by other armour). DAEMONS may roll Determination against Mortal Wounds; wounds negated by Determination are ignored instead of being converted to Shock. See page 7.</p>
+      description: <p>All DAEMON Threats with this ability have two Resilience values, one which applies against melee attacks, the other of which applies against shooting attacks. These Resilience values are not modified by an attack’s AP but may be replaced by other armour. In addition, DAEMONS may roll Determination against Mortal Wounds, and any Wounds negated by Determination are ignored instead of being converted to Shock.</p>
       display: true
     effects: []
     folder: null
@@ -815,7 +815,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>While friendly KHORNE DAEMON Troops are within 6m, they may re-roll any die which rolls a 1 on any attack.</p>
+      description: <p>While friendly KHORNE DAEMON Troops are within 6m, they may re-roll any die which rolls a 1 on any attack they attempt.</p>
       display: true
     effects:
       - _id: ndaa7UKI1H2fQOeA
@@ -892,7 +892,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>At the end of the Bloodthirster’s turn, anyone within 3m suffers a hit dealing 13 +3ED damage.</p>
+      description: <p>At the end of the Bloodthirster’s turn, anyone within 3m of it suffers a hit dealing 13 +3ED damage.</p>
       display: true
     effects:
       - _id: nGn8PvUxOoTlriwE
@@ -936,7 +936,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Anyone who can see this Threat must make a DN 5 Terror Test. See page 7.</p>
+      description: "<p>Anyone who can see this Threat must make a DN5 Terror Test.</p><p>Where multiple Daemons are present, do not roll once for each DAEMON. Rather, take the highest Fear or Terror DN from amongst all the Daemons present, and increase it by +1 for each of the following: Each DAEMON Adversary or Elite after the first. Every 10 DAEMON Troops within Mobs. Characters must take a Fear Test, with that adjusted DN at the start of the scene. If any DAEMON present in the scene causes Terror, then the characters must take a Terror test instead.</p>"
       display: true
       abilityType: battlecry
       traits: []
@@ -979,7 +979,7 @@ items:
       effect: ""
       cost: 1
       requirements: ""
-      description: <p>The Bloodthirster may spend 1 Ruin as a Simple Action to summon a mob of 10 Bloodletters, a mob of 5 Flesh Hounds, or 3 Bloodcrushers. See page 7.</p>
+      description: <p>The Bloodthirster may spend 1 Ruin as a Simple Action to summon a mob of 10 @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-threats.Actor.B1on9TPUg7E2po2K]{Bloodletters}, a mob of 5 @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-threats.Actor.Lvab3B43WPyCcEWu]{Flesh Hounds}, or 3 @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-threats.Actor.0fLMOTpAHxxx81WG]{Bloodcrushers}.</p><p>Whenever a scene contains at least one HERALD, or GREATER DAEMON, (or a unique named DAEMON) you may spend Ruin to have additional DAEMONS manifest in the battle. Manifesting DAEMONS may appear anywhere on the battlefield, but they cannot manifest within 3+Resolve meters of an enemy. The number and type of DAEMONs which can manifest, and how much Ruin they cost to summon, is described in the statblocks of DAEMONs with this ability.</p>
       display: true
       abilityType: action
       traits: []
@@ -1020,7 +1020,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>If this Threat is targeted by a Psychic Power, or a Psychic Power is used within 16m, it may attempt to Deny the Witch as a Reflexive Action. Its dice pool equals its Willpower plus the game’s Tier.</p>
+      description: <p>If this Threat is targeted by a Psychic Power, or a Psychic Power is used within 16m of the Threat, it may attempt to Deny the Witch as a Reflexive Action. Its dice pool is equal to its Willpower plus the game’s Tier.</p>
       display: true
       abilityType: reaction
       traits: []
@@ -1061,7 +1061,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Daemonic Aura. Spend 1 Ruin to roll 13d6. This Threat may roll Determination against Mortal Wounds; wounds negated are ignored instead of being converted to Shock.</p>
+      description: <p>@UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-threats.Actor.VhASUYWmRvYM6NxV.Item.kJDpFluGhYulGDMu]{Daemonic Aura}. Spend 1 Ruin to roll 13d6.</p>
       display: true
       abilityType: determination
       traits: []
@@ -1085,7 +1085,7 @@ items:
         dn: null
         type: ""
     effects:
-      - _id: w41m34FSvMIeCedM
+      - _id: tZ45m1vVLrPBx676
         name: Determination
         img: modules/wng-core/assets/icons/abilities/ability.webp
         type: base
@@ -1094,23 +1094,23 @@ items:
             type: document
             documentType: Actor
           scriptData:
-            - label: Determination against Mortal Wounds
-              trigger: preTakeDamage
-              script: "[Script.MortalDetermi2jU]"
-              options: {}
             - label: Ignore Shock
               trigger: dialog
               script: "[Script.IgnoreShock00000]"
               options:
                 hideScript: "[Script.NotDetermination]"
                 activateScript: "[Script.IsDetermination0]"
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDetermi2jU]"
+              options: {}
         disabled: false
         transfer: true
         statuses: []
         flags:
           wng-apocryphal-adversaries:
-            automation: DetMortalWounds, DetIgnoreShock
-        _key: "!actors.items.effects!VhASUYWmRvYM6NxV.Zvlt38sMfAVzZMHb.w41m34FSvMIeCedM"
+            automation: DaemonicAuraShock, DetMortalWounds
+        _key: "!actors.items.effects!VhASUYWmRvYM6NxV.Zvlt38sMfAVzZMHb.tZ45m1vVLrPBx676"
     folder: null
     sort: 0
     ownership:

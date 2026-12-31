@@ -502,7 +502,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>The Threat adds +1 to its Speed when it takes the Charge action. Further, if the Threat begins its turn Engaged, then it adds +2 damage to its melee attacks.</p>
+      description: <p>Once a mob of Orks builds up a good head of steam, their sheer momentum carries them into the fight like a green avalanche. The Threat adds +1 to its Speed when it takes the Charge action. Further, if the Threat begins its turn Engaged, then it adds +2 damage to its melee attacks.</p>
       display: true
     effects:
       - _id: TX2xUduNnEJXS41E
@@ -540,7 +540,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Whenever this Threat makes a ranged attack, the attack's short range is increased by +3, medium by +6, and long by +9, and it gains the Rending (1) trait. These effects are included.</p>
+      description: <p>Whenever this Threat makes a ranged attack, the attack’s short range is increased by +3, the medium range by +6, and the long range by +9. In addition, the Threat’s ranged attacks gain the Rending (1) trait. These effects are included.</p>
       display: true
     effects: []
     folder: null
@@ -588,18 +588,11 @@ items:
             area:
               radius: "6"
             filter: return !this.actor.hasKeyword("ORK") || !this.actor.sharesKeywordGroup(this.effect.sourceActor, "CLAN");
-          scriptData: []
-          changes:
-            - key: system.skills.weaponSkill.bonus
-              type: add
-              value: 2
-              phase: initial
-              priority: null
-            - key: system.skills.ballisticSkill.bonus
-              type: add
-              value: 2
-              phase: initial
-              priority: null
+          scriptData:
+            - label: Weapon Skill and Ballistic Skill
+              trigger: prePrepareDerivedData
+              script: "[Script.DaClevvaBoss000m]"
+              options: {}
         disabled: false
         transfer: true
         statuses: []
@@ -621,7 +614,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>When the Threat makes a ranged attack at an enemy within Short range, add bonus dice equal to the weapon's Salvo rating to the attack.</p>
+      description: <p>Nothing aids accuracy like the simple expedient of firing so many shots that you just can’t miss. When the Threat makes a ranged attack at an enemy within Short range, add bonus dice equal to the weapon’s Salvo rating to the attack.</p>
       display: true
     effects:
       - _id: qmLzjZdV3SFcjP7R
@@ -780,7 +773,7 @@ items:
       effect: ""
       cost: 1
       requirements: ""
-      description: <p>Nazdreg may spend 1 Ruin to have a BAD MOON ORK Threat or Mob within 25m take either the Move or Attack Ruin action.</p>
+      description: <p>Nazdreg may spend 1 Ruin to have a BAD MOON ORK Threat or Mob within 25m of Nazdreg to take either the Move or Attack ruin actions.</p>
       display: true
       abilityType: ""
       traits: []
@@ -821,7 +814,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Dead 'Ard. Roll 10d6. The Warboss may roll Determination against Mortal Wounds, regaining 1 Shock for every Exalted Icon rolled.</p>
+      description: <p>Roll 10d6. The Warboss may roll Determination against Mortal Wounds. The Warboss regains 1 Shock for every Exalted Icon rolled when rolling Determination.</p>
       display: true
       abilityType: determination
       traits: []

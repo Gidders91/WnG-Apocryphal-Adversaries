@@ -792,7 +792,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Ancient Machines: Necrons cannot suffer Shock. When a Necron rolls Determination, negated Wounds are ignored rather than causing Shock.</p>"
+      description: <p>Necrons cannot suffer Shock. When a Necron rolls Determination, negated Wounds are ignored, rather than causing Shock.</p>
       display: true
     effects:
       - _id: 2rfJcmK8vJ9hG7lE
@@ -835,7 +835,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Living Metal: when rolling Determination, if this Threat rolls more Icons than needed to negate the damage, it heals one previously lost Wound for each surplus Icon, up to its maximum Wounds.</p>"
+      description: <p>When rolling Determination, if this Threat rolls more Icons than are needed to negate the damage dealt, the Threat heals one previously lost Wound for each surplus Icon, up to their normal maximum Wounds.</p>
       display: true
     effects:
       - _id: 7P5YaaQKQWuUYd9F
@@ -920,13 +920,11 @@ items:
             area:
               radius: "12"
             filter: return !this.actor.hasKeyword("NECRON") || !this.actor.sameSideAs(this.effect.sourceActor);
-          scriptData: []
-          changes:
-            - key: system.combat.speed
-              type: add
-              value: 1
-              phase: initial
-              priority: null
+          scriptData:
+            - label: Speed
+              trigger: prePrepareDerivedData
+              script: "[Script.Relentless7kn00m]"
+              options: {}
         disabled: false
         transfer: true
         statuses: []
@@ -993,7 +991,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>The GM gains 1 point of Ruin at the start of each of this Threat's turns.</p>
+      description: <p>The GM gains 1 point of Ruin at the start of each of this Threat’s turn.</p>
       display: true
     effects:
       - _id: VyKoAuN3efvcJc0T
@@ -1033,7 +1031,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Once per scene, as a Simple Action, all [DYNASTY] NECRONS within 12m may immediately make a Reanimation Protocols roll, if they have that rule.</p>
+      description: <p>Once per scene, this Threat may use its Resurrection Orb as a Simple Action. All [DYNASTY] NECRONS within 12m may immediately make a Reanimation Protocols roll if they have that rule.</p>
       display: true
       abilityType: ""
       traits: []
@@ -1074,7 +1072,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Roll 8d6. This Threat may roll Determination against Mortal Wounds. Ancient Machines. Living Metal.</p>
+      description: <p>Roll 8d6. This Threat may roll Determination against Mortal Wounds. @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-threats.Actor.M6j4ZDY1WMHlQPoL.Item.F6hJA15VtxGGSDk1]{Ancient Machines}. @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-threats.Actor.M6j4ZDY1WMHlQPoL.Item.bZVunZaww06BXXmp]{Living Metal}. Excess Icons rolled heal previously suffered Wounds.</p>
       display: true
       abilityType: determination
       traits: []
@@ -1135,7 +1133,7 @@ items:
       effect: ""
       cost: 1
       requirements: ""
-      description: <p>Resurrection Protocols. Spend 1 Ruin to roll 5d6 when this Threat dies; it heals 1 Wound for each Icon rolled. Once per scene.</p>
+      description: <p>Spend 1 Ruin to roll 5d6 when this Threat dies; it heals 1 Wound for each Icon rolled. This ability may only be used once per scene.</p>
       display: true
       abilityType: ""
       traits: []

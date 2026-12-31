@@ -25,16 +25,14 @@ effects:
             transferred: true
         filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.sameSideAs(this.effect.sourceActor);
       scriptData:
-        - label: Ignore AP
-          trigger: preTakeDamage
+        - label: Resilience
+          trigger: prePrepareDerivedData
           script: "[Script.DeathmaskOvQI00m]"
           options: {}
-      changes:
-        - key: system.combat.resilience.bonus
-          type: add
-          value: 2
-          phase: initial
-          priority: null
+        - label: Ignore AP
+          trigger: preTakeDamage
+          script: "[Script.DeathmaskOvQI01m]"
+          options: {}
     disabled: false
     transfer: true
     statuses: []

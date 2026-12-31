@@ -554,7 +554,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>DAEMON Threats with this ability have two Resilience values — one against melee attacks, one against ranged — neither modified by an attack's AP (they may be replaced by other armour). DAEMONS may roll Determination against Mortal Wounds; wounds negated by Determination are ignored instead of being converted to Shock. See page 7.</p>
+      description: <p>All DAEMON Threats with this ability have two Resilience values, one which applies against melee attacks, the other of which applies against shooting attacks. These Resilience values are not modified by an attack’s AP but may be replaced by other armour. In addition, DAEMONS may roll Determination against Mortal Wounds, and any Wounds negated by Determination are ignored instead of being converted to Shock.</p>
       display: true
     effects: []
     folder: null
@@ -571,7 +571,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>While friendly Flesh Hounds are within 6m, they may re-roll any ED which roll a 1; if attacking a PSYKER, they may instead re-roll any ED which roll a failure.</p>
+      description: <p>While friendly Flesh Hound are within 6m, they may re-roll any ED which roll a 1. If they are attacking a PSYKER, they may instead re-roll any ED which roll a failure.</p>
       display: true
     effects:
       - _id: 5sbuohfwdRuAxPN2
@@ -651,7 +651,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Anyone who can see this Threat must make a DN 5 Fear Test. In addition, nominate a Player Character or Adversary as Karanak’s prey. See page 7.</p>
+      description: "<p>Anyone who can see this Threat must make a DN5 Fear Test. In addition, nominate a Player Character or Adversary on the battlefield as Karanak’s prey.</p><p>Where multiple Daemons are present, do not roll once for each DAEMON. Rather, take the highest Fear or Terror DN from amongst all the Daemons present, and increase it by +1 for each of the following: Each DAEMON Adversary or Elite after the first. Every 10 DAEMON Troops within Mobs. Characters must take a Fear Test, with that adjusted DN at the start of the scene. If any DAEMON present in the scene causes Terror, then the characters must take a Terror test instead.</p>"
       display: true
       abilityType: battlecry
       traits: []
@@ -694,7 +694,7 @@ items:
       effect: ""
       cost: 1
       requirements: ""
-      description: <p>Karanak may spend 1 Ruin as a Simple Action to summon 1d3 Flesh Hounds. See page 7.</p>
+      description: <p>Karanak may spend 1 Ruin as a Simple Action to summon 1d3 @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-threats.Actor.Lvab3B43WPyCcEWu]{Flesh Hounds}.</p><p>Whenever a scene contains at least one HERALD, or GREATER DAEMON, (or a unique named DAEMON) you may spend Ruin to have additional DAEMONS manifest in the battle. Manifesting DAEMONS may appear anywhere on the battlefield, but they cannot manifest within 3+Resolve meters of an enemy. The number and type of DAEMONs which can manifest, and how much Ruin they cost to summon, is described in the statblocks of DAEMONs with this ability.</p>
       display: true
       abilityType: action
       traits: []
@@ -735,7 +735,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>If targeted by a Psychic Power, or a Psychic Power is used within 16m, Karanak may attempt to Deny the Witch as a Reflexive Action. Its dice pool equals its Willpower plus twice the game’s Tier.</p>
+      description: <p>If this Threat is targeted by a Psychic Power, or a Psychic Power is used within 16m of the Threat, it may attempt to Deny the Witch as a Reflexive Action. Its dice pool is equal to its Willpower plus twice the game’s Tier.</p>
       display: true
       abilityType: reaction
       traits: []
@@ -776,7 +776,7 @@ items:
       effect: ""
       cost: 1
       requirements: ""
-      description: "<p>When Karanak makes a Charge action, it may spend 1 Ruin to Pounce: the attack inflicts additional ED equal to the game’s Tier, and enemies hit are knocked Prone unless larger than Karanak.</p>"
+      description: <p>When the Flesh Hound makes a Charge action, it may spend 1 Ruin to Pounce. The attack inflicts additional ED equal to the game’s Tier and enemies hit are knocked Prone unless they are larger than the Flesh Hound.</p>
       display: true
       abilityType: ruin
       traits: []
@@ -843,7 +843,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Daemonic Aura. Spend 1 Ruin to roll 8d6. This Threat may roll Determination against Mortal Wounds; wounds negated are ignored instead of being converted to Shock.</p>
+      description: <p>@UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-threats.Actor.tEFFvlLxl3qeFEdg.Item.zW8RvSXVuJY5VDJV]{Daemonic Aura}. Spend 1 Ruin to roll 8d6.</p>
       display: true
       abilityType: determination
       traits: []
@@ -867,7 +867,7 @@ items:
         dn: null
         type: ""
     effects:
-      - _id: AwV9p9OPNtQqHFHL
+      - _id: I2tVPHZM1tMh39qi
         name: Determination
         img: modules/wng-core/assets/icons/abilities/ability.webp
         type: base
@@ -876,23 +876,23 @@ items:
             type: document
             documentType: Actor
           scriptData:
-            - label: Determination against Mortal Wounds
-              trigger: preTakeDamage
-              script: "[Script.MortalDetermi2jU]"
-              options: {}
             - label: Ignore Shock
               trigger: dialog
               script: "[Script.IgnoreShock00000]"
               options:
                 hideScript: "[Script.NotDetermination]"
                 activateScript: "[Script.IsDetermination0]"
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDetermi2jU]"
+              options: {}
         disabled: false
         transfer: true
         statuses: []
         flags:
           wng-apocryphal-adversaries:
-            automation: DetMortalWounds, DetIgnoreShock
-        _key: "!actors.items.effects!tEFFvlLxl3qeFEdg.PResuc5qMnZlOzED.AwV9p9OPNtQqHFHL"
+            automation: DaemonicAuraShock, DetMortalWounds
+        _key: "!actors.items.effects!tEFFvlLxl3qeFEdg.PResuc5qMnZlOzED.I2tVPHZM1tMh39qi"
     folder: null
     sort: 0
     ownership:

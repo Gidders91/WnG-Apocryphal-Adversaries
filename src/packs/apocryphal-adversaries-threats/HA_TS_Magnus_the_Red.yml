@@ -477,7 +477,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>This Threat may use Ruin Actions and has 9 Personal Ruin. Also see Dark Pacts.</p>
+      description: <p>The Threat may use Ruin Actions and has 9 personal Ruin. Also, see Dark Pacts.</p>
       display: true
     effects:
       - _id: aQIPNBiKbuNmsYYZ
@@ -671,7 +671,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>This Threat may spend a full action performing arcane rituals, generating 4 Ritual Point(s) each time. TZEENTCH PSYKERS may spend Ritual Points on Ritual Effects (see common rules).</p>
+      description: <p>This Threat generates 4 Ritual Points each time it performs a ritual.</p><p>Any THOUSAND SONS PSYKER Threat can spend a full action performing arcane rites and rituals and will generate one or more Ritual Points by doing so; the number will be listed in each Threat’s profile. Any TZEENTCH PSYKER may spend Ritual Points on the following Ritual Effects.</p>
       display: true
     effects: []
     folder: null
@@ -908,7 +908,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Magnus attempts to activate a psychic power. He knows Smite, Deny the Witch, Psyniscience, and all powers from the Discipline of Change or the Discipline of Vengeance.</p>
+      description: "<p>Magnus attempts to activate a psychic power he knows. Magnus knows Smite, Deny the Witch, Psyniscience, and all powers from the Discipline of Change or Discipline of Vengeance.</p><p>Discipline of Change: @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.HfqfDcxOA9keHbnf]{Baleful Devolution}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.273SOVnJvGUxKJBP]{Cacodaemonic Curse}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.vmPIjFKjpQyEDU7d]{Doombolt}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.I4d7r03SjoRBsSBC]{Glamour of Tzeentch}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.79fpdVQNxpB1xzU8]{Perplex}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.NLgPkSItm1iGs3YE]{Pyric Flux}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.RF6WOwuKinWTTcl9]{Temporal Manipulation}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.Cjfjiot7JZupH7Ou]{Tzeentch's Firestorm}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.HX0AAeni9TsplBk8]{Weaver of Fates}</p><p>Discipline of Vengeance: @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.VEi7NmagICRgAsZN]{Dark Blessing}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.P8Skyv8BSxzSvbiI]{Desecration of Worlds}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.kklD9y9rKIQqUaly]{Empyric Guidance}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.jh2N7beqzncJG9A8]{Gaze of Hate}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.3iylaBMAEXqMnk6P]{Presage}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.40rQj5JmmNDlMY3Q]{Psychic Stalk}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.iPEn0EN7zqCIJ55L]{Swelled by the Warp}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.VG9uwxUXEiyyf3qZ]{Temporal Surge}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.HpihL8HviU1Gt76s]{Twist of Fate}</p>"
       display: true
       abilityType: action
       traits: []
@@ -1051,7 +1051,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Undying Form (page 91). Spend 1 Ruin to roll 14d6 and re-roll a number of dice equal to the game’s Tier. Magnus may roll Determination against Mortal Wounds.</p>
+      description: <p>@UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.9pcFTyHuu3owMd17]{Undying Form}. Spend 1 Ruin to roll 14d6 and may re-roll a number of dice equal to the game’s Tier. Magnus may roll Determination against Mortal Wounds.</p>
       display: true
       abilityType: determination
       traits: []
@@ -1094,12 +1094,16 @@ items:
               trigger: preTakeDamage
               script: "[Script.MortalDetermi2jU]"
               options: {}
+            - label: Determination
+              trigger: rollTest
+              script: "[Script.DetRerollTier00m]"
+              options: {}
         disabled: false
         transfer: true
         statuses: []
         flags:
           wng-apocryphal-adversaries:
-            automation: UndyingFormDice, DetMortalWounds
+            automation: UndyingFormDice, DetMortalWounds, DetRerollTier
         _key: "!actors.items.effects!6FrU12ttlgkpYGaO.Pzx91OGVDP9iYSN7.pWQb1CpcylieIIcu"
     folder: null
     sort: 0

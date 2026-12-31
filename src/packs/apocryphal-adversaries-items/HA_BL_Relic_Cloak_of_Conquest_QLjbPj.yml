@@ -24,13 +24,11 @@ effects:
         area:
           radius: "6"
         filter: return !this.actor.hasKeyword("BLACK LEGION") || !this.actor.sameSideAs(this.effect.sourceActor);
-      scriptData: []
-      changes:
-        - key: system.combat.resolve.bonus
-          type: add
-          value: 2
-          phase: initial
-          priority: null
+      scriptData:
+        - label: Resolve
+          trigger: prePrepareDerivedData
+          script: "[Script.CloakOfConTA500m]"
+          options: {}
     disabled: false
     transfer: true
     statuses: []

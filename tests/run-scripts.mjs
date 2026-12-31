@@ -8,10 +8,10 @@ import { calculate, calculateVehicle, tierDice } from "../tools/stats.mjs";
 import { MODULE, items, runAsync, threat, threats } from "./packs.mjs";
 import { clearLog, createArgs, createContext, createTraits, createWorld, installFoundry, log } from "./world.mjs";
 
-const DIALOGS = ["melee", "ranged", "vehicle", "power", "resolve", "conviction", "determination", "skill", "attribute", "strength", "intimidation", "awareness", "pilot"];
+export const DIALOGS = ["melee", "ranged", "vehicle", "power", "resolve", "conviction", "determination", "skill", "attribute", "strength", "intimidation", "awareness", "pilot"];
 
 // Many threats share a rule, so run each of its forms once
-function everyEffect() {
+export function everyEffect() {
   const seen = new Map();
   for (const owner of [...threats, ...items]) {
     for (const item of owner.items ?? [owner]) {
@@ -25,16 +25,17 @@ function everyEffect() {
   return seen.values();
 }
 
-function flatten(object, path = "", found = {}) {
+export function flatten(object, path = "", found = {}) {
   for (const [key, value] of Object.entries(object ?? {})) {
     if (value && typeof value === "object" && !(value instanceof Set) && !value.uuid) flatten(value, `${path}${key}.`, found);
     else if (typeof value !== "function") found[path + key] = value;
   }
   return found;
 }
-const changes = (before, after) => Object.keys(after).filter((k) => before[k] !== after[k]).map((k) => `${k}: ${before[k]} -> ${after[k]}`);
+export const changes = (before, after) => Object.keys(after).filter((k) => before[k] !== after[k]).map((k) => `${k}: ${before[k]} -> ${after[k]}`);
 
-async function runOne(script, effect, item, kind) {
+// The world, "this" and "args" for one script
+export function setUp(script, effect, item, kind) {
   const world = createWorld(kind);
   installFoundry(world);
   if (kind === "skill") game.combat.round = 1;
@@ -47,10 +48,15 @@ async function runOne(script, effect, item, kind) {
   own.update = async (changes) => { log.push(`item update ${JSON.stringify(changes)}`); };
   own.effects = (item.effects ?? []).map((e) => ({ ...e, id: e._id, async update() {}, convertToApplied: () => e }));
 
-  const context = createContext(effect, own, actor, world.source);
+  const context = createContext(effect, own, actor, world.source, script.label);
   const args = createArgs(script.trigger, kind, world);
-  const { hideScript, activateScript, submissionScript } = script.options ?? {};
   const state = () => flatten({ fields: args.fields, damage: { wounds: args.wounds, shock: args.shock, mortal: args.mortal, update: args.updateObj, modifiers: args.modifiers }, actor: actor.system, item: args.item?.system });
+  return { world, context, args, state };
+}
+
+async function runOne(script, effect, item, kind) {
+  const { context, args, state } = setUp(script, effect, item, kind);
+  const { hideScript, activateScript, submissionScript } = script.options ?? {};
 
   clearLog();
   if (hideScript && (await runAsync(hideScript, context, args))) return null;

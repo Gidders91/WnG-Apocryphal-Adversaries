@@ -433,7 +433,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Ancient Machines: Necrons cannot suffer Shock. When a Necron rolls Determination, negated Wounds are ignored rather than causing Shock.</p>"
+      description: <p>Necrons cannot suffer Shock. When a Necron rolls Determination, negated Wounds are ignored, rather than causing Shock.</p>
       display: true
     effects:
       - _id: jH1ZKtcZqYtqYCo8
@@ -476,7 +476,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Gauss Weaponry: for each Exalted Icon rolled on an ED with a Gauss weapon, roll one additional ED (these cannot themselves generate more).</p>"
+      description: <p>For each Exalted Icon rolled on an ED with a Gauss weapon, roll one additional ED. These additional ED may not themselves generate additional ED.</p>
       display: true
     effects: []
     folder: null
@@ -493,7 +493,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Living Metal: when rolling Determination, if this Threat rolls more Icons than needed to negate the damage, it heals one previously lost Wound for each surplus Icon, up to its maximum Wounds.</p>"
+      description: <p>When rolling Determination, if this Threat rolls more Icons than are needed to negate the damage dealt, the Threat heals one previously lost Wound for each surplus Icon, up to their normal maximum Wounds.</p>
       display: true
     effects:
       - _id: zU37S1H89y3vmJii
@@ -561,13 +561,11 @@ items:
             area:
               radius: "12"
             filter: return !this.actor.hasKeyword("NECRON") || !this.actor.sameSideAs(this.effect.sourceActor);
-          scriptData: []
-          changes:
-            - key: system.combat.speed
-              type: add
-              value: 1
-              phase: initial
-              priority: null
+          scriptData:
+            - label: Speed
+              trigger: prePrepareDerivedData
+              script: "[Script.Relentless7kn00m]"
+              options: {}
         disabled: false
         transfer: true
         statuses: []
@@ -739,7 +737,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Spend 1 Ruin to roll 7d6. Ancient Machines. Living Metal.</p>
+      description: <p>Spend 1 Ruin to roll 7d6. @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-threats.Actor.M5TiXWxHnk21hTaP.Item.zl6tmLzekkrEzxzi]{Ancient Machines}. @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-threats.Actor.M5TiXWxHnk21hTaP.Item.ExWfflhuH4gvJvBF]{Living Metal}. Excess Icons rolled heal previously suffered Wounds.</p>
       display: true
       abilityType: determination
       traits: []

@@ -622,7 +622,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Allied DEATH GUARD within 7m may re-roll any failures on ED with any weapon that has the Inflict (Poisoned X) quality.</p>
+      description: <p>Allied DEATH GUARD within 7m may re-roll any failures on ED with any weapon which has the Inflict (Poisoned X) quality.</p>
       display: true
     effects:
       - _id: bgpU2YiKxFT7R24q
@@ -662,7 +662,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>This Threat may use Ruin Actions and has 7 Personal Ruin. Also see Dark Pacts.</p>
+      description: <p>The Threat may use Ruin Actions and has 7 personal Ruin. Also, see Dark Pacts.</p>
       display: true
     effects:
       - _id: vjteN6j8rYPsqV68
@@ -839,7 +839,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>While an enemy is within Contagion Range (metres = the GM’s current Ruin) of a Threat with this Contagion, they reduce their Resilience by 1 and roll 1 fewer die when rolling Determination.</p>
+      description: <p>While an enemy is within Contagion Range of one or more Threats with this Contagion, they reduce their Resilience by 1, and roll 1 fewer dice when rolling Determination.</p>
       display: true
     effects:
       - _id: TllTBYcTbyoWpbl1
@@ -885,7 +885,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Enemies within 3m of Mortarion cannot benefit from any bonuses granted by other characters, other than psychic powers.</p>
+      description: <p>Enemies within 3m of Mortarion cannot benefit from any bonuses granted to them by other characters, other than psychic powers.</p>
       display: true
     effects: []
     folder: null
@@ -939,7 +939,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Any weapon this Threat wields with the Inflict (Poisoned X) trait is coated in virulent disease — a Poisoned character suffers 1d3 Mortal Wounds at the start of each turn. Flamer weapons inflict Poisoned 4 instead of On Fire.</p>
+      description: <p>Any Weapon wielded by a NURGLE Threat which has the Inflict (Poisoned X) Trait is coated in a mixture of virulent diseases and deadly warp-toxins. Weapons with the Flamer trait wielded by NURGLE Threats do not inflict the On Fire condition. Rather, they inflict the Poisoned 4 condition. A character Poisoned by an attack or effect from a NURGLE threat suffers 1d3 Mortal Wounds at the start of each of their turns.</p>
       display: true
     effects:
       - _id: 9zcXM5YvrHwtTeaT
@@ -1099,7 +1099,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Mortarion selects one Contagion for the entire scene (Shamblerot, Ferric Blight, Gloaming Bloat, Eater Plague, Sanguous Flux, The Droning, or Nurgle’s Fruit). Anyone that can see Mortarion must make a DN 7 Terror Test.</p>
+      description: "<p>Mortarion selects one of the following Contagions, which applies for the entire scene: Shamblerot, Ferric Blight, Gloaming Bloat, Eater Plague, Sanguous Flux, The Droning, or Nurgle’s Fruit. Anyone that can see Mortarion must make a DN 7 Terror Test.</p>"
       display: true
       abilityType: battlecry
       traits: []
@@ -1315,7 +1315,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Mortarion attempts to activate a psychic power. He knows Smite, Deny the Witch, Psyniscience, and three powers from the Contagion discipline.</p>
+      description: <p>Mortarion attempts to activate a psychic power he knows. Mortarion knows Smite, Deny the Witch, Psyniscience, and three powers from the Contagion discipline.</p>
       display: true
       abilityType: action
       traits: []
@@ -1356,7 +1356,7 @@ items:
       effect: ""
       cost: 1
       requirements: ""
-      description: <p>Spend 1 Ruin as a free action at the start of Mortarion’s turn. Until the start of his next turn, all DEATH GUARD allies on the battlefield add the Sustained quality to any weapon with the Inflict (Poisoned X) quality.</p>
+      description: <p>Spend 1 Ruin as a free action at the start of Mortarion’s turn. Until the start of Mortarion’s next turn, all DEATH GUARD allies on the battlefield add the Sustained quality to any weapon with the Inflict (Poisoned X) quality.</p>
       display: true
       abilityType: ruin
       traits: []
@@ -1424,7 +1424,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>If Mortarion would be slain, he is banished to the Warp as his form explodes (13 +4ED / Blast (14) / Inflict (Poisoned 4)). Add 2 to Ruin.</p>
+      description: "<p>If Mortarion would be slain, he is banished to the Warp as his physical form explodes. Add 2 to Ruin. Mortarion: 13 +4ED / Blast (14), Inflict (Poisoned 4)</p>"
       display: true
       abilityType: annihilation
       traits:
@@ -1494,7 +1494,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Disgustingly Resilient. Roll 14d6 (no Ruin needed) and may re-roll any dice which roll a 1. Wounds are negated rather than converted to Shock. Mortarion may roll Determination against Mortal Wounds.</p>
+      description: <p>@UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-threats.Actor.Crm3xxd38yGLraJF.Item.MQKShQ30MiPEljG0]{Disgustingly Resilient}. Spend 1 Ruin to roll 14d6 and may re-roll any dice which roll a 1. Mortarion may roll Determination against Mortal Wounds.</p>
       display: true
       abilityType: determination
       traits: []
@@ -1537,12 +1537,16 @@ items:
               options:
                 hideScript: "[Script.NotDetermination]"
                 activateScript: "[Script.IsDetermination0]"
+            - label: Determination
+              trigger: rollTest
+              script: "[Script.DetRerollOnes00m]"
+              options: {}
         disabled: false
         transfer: true
         statuses: []
         flags:
           wng-apocryphal-adversaries:
-            automation: DetMortalWounds, DetIgnoreShock
+            automation: DetMortalWounds, DetIgnoreShock, DetRerollOnes
         _key: "!actors.items.effects!bj4EWd7k5nCVUPWA.kWi6JS7EItzdUPZg.EYz5gR3XALtnezPI"
     folder: null
     sort: 0

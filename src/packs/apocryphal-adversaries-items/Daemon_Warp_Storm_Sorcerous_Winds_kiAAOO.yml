@@ -1,0 +1,68 @@
+name: "Warp Storm: Sorcerous Winds"
+type: ability
+_id: kiAAOOn5rUSVif1o
+img: modules/wng-core/assets/icons/abilities/chaos.webp
+folder: 19MazvvVQ7wJBfLt
+sort: 0
+system:
+  dn: 0
+  type: ""
+  specification: ""
+  effect: ""
+  cost: 2
+  requirements: ""
+  description: <p>(2 Ruin) This round, all TZEENTCH DAEMON PSYKERS add +Tier bonus dice to Psychic Mastery tests.</p><p>If all the DAEMONS present in a scene are aligned to TZEENTCH, then this option may be purchased during a Warp Storm. One or more of these options may be purchased by spending the listed Ruin at the start of each round.</p>
+  display: true
+  abilityType: ruin
+  traits: []
+  damage:
+    base: 0
+    bonus: 0
+    rank: none
+  ed:
+    base: 0
+    bonus: 0
+    rank: none
+  ap:
+    base: 0
+    bonus: 0
+    rank: none
+  otherDamage:
+    mortalWounds: ""
+    wounds: ""
+    shock: ""
+  test:
+    dn: null
+    type: ""
+effects:
+  - _id: 3982RWtM5psd4kCD
+    name: "Warp Storm: Sorcerous Winds"
+    img: modules/wng-core/assets/icons/abilities/chaos.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return !this.actor.hasKeyword("TZEENTCH") || !this.actor.hasKeyword("DAEMON") || !this.actor.hasKeyword("PSYKER") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Sorcerous Winds
+          trigger: dialog
+          script: "[Script.WarpSorcermS400m]"
+          options:
+            hideScript: "[Script.WarpSorcermS400h]"
+            activateScript: "[Script.WarpSorcermS400a]"
+        - label: Until the End of the Round
+          trigger: endRound
+          script: "[Script.WarpSorcermS401m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: WarpSorcerousWinds
+    _key: "!items.effects!kiAAOOn5rUSVif1o.3982RWtM5psd4kCD"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!kiAAOOn5rUSVif1o"

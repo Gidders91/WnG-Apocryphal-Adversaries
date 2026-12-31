@@ -491,7 +491,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>This Threat uses Psychic Mastery instead of Ballistic Skill when making ranged attacks.</p>
+      description: <p>The Threat uses Psychic Mastery instead of Ballistic Skill when making ranged attacks.</p>
       display: true
     effects:
       - _id: PWKr2JSvx2auxLLE
@@ -530,7 +530,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>DAEMON Threats with this ability have two Resilience values — one against melee attacks, one against ranged — neither modified by an attack's AP (they may be replaced by other armour). DAEMONS may roll Determination against Mortal Wounds; wounds negated by Determination are ignored instead of being converted to Shock. See page 7.</p>
+      description: <p>All DAEMON Threats with this ability have two Resilience values, one which applies against melee attacks, the other of which applies against shooting attacks. These Resilience values are not modified by an attack’s AP but may be replaced by other armour. In addition, DAEMONS may roll Determination against Mortal Wounds, and any Wounds negated by Determination are ignored instead of being converted to Shock.</p>
       display: true
     effects: []
     folder: null
@@ -550,7 +550,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Anyone who can see this Threat must make a DN 3 Fear Test. See page 7.</p>
+      description: "<p>Anyone who can see this Threat must make a DN3 Fear Test.</p><p>Where multiple Daemons are present, do not roll once for each DAEMON. Rather, take the highest Fear or Terror DN from amongst all the Daemons present, and increase it by +1 for each of the following: Each DAEMON Adversary or Elite after the first. Every 10 DAEMON Troops within Mobs. Characters must take a Fear Test, with that adjusted DN at the start of the scene. If any DAEMON present in the scene causes Terror, then the characters must take a Terror test instead.</p>"
       display: true
       abilityType: battlecry
       traits: []
@@ -593,7 +593,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>This Threat attempts to use Psyniscience.</p>
+      description: <p>The Blue Horror attempts to use Psyniscience.</p>
       display: true
       abilityType: action
       traits: []
@@ -701,7 +701,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>When this Threat is defeated, roll 1d6: on an Icon, two Brimstone Horrors appear in its place; on an Exalted Icon, an Engaged enemy suffers 1 Mortal Wound and then two Brimstone Horrors appear.</p>"
+      description: "<p>When this Threat is defeated, roll 1d6: if an Icon is rolled, two Brimstone Horrors appear in its place. If an Exalted Icon is rolled, an Engaged enemy suffers 1 Mortal Wound, and then two Brimstone Horrors appear.</p>"
       display: true
       abilityType: annihilation
       traits: []
@@ -742,7 +742,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Daemonic Aura. Spend 1 Ruin to roll 3d6. This Threat may roll Determination against Mortal Wounds; wounds negated are ignored instead of being converted to Shock.</p>
+      description: <p>@UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-threats.Actor.2bvrE8kJeeDEvMCk.Item.0ktIerd3JgsPOMnC]{Daemonic Aura}. Spend 1 Ruin to roll 3d6.</p>
       display: true
       abilityType: determination
       traits: []
@@ -766,7 +766,7 @@ items:
         dn: null
         type: ""
     effects:
-      - _id: VjOLwIxdKWfIdjbL
+      - _id: 88EcijB6zW6yb45M
         name: Determination
         img: modules/wng-core/assets/icons/abilities/ability.webp
         type: base
@@ -775,23 +775,23 @@ items:
             type: document
             documentType: Actor
           scriptData:
-            - label: Determination against Mortal Wounds
-              trigger: preTakeDamage
-              script: "[Script.MortalDetermi2jU]"
-              options: {}
             - label: Ignore Shock
               trigger: dialog
               script: "[Script.IgnoreShock00000]"
               options:
                 hideScript: "[Script.NotDetermination]"
                 activateScript: "[Script.IsDetermination0]"
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDetermi2jU]"
+              options: {}
         disabled: false
         transfer: true
         statuses: []
         flags:
           wng-apocryphal-adversaries:
-            automation: DetMortalWounds, DetIgnoreShock
-        _key: "!actors.items.effects!2bvrE8kJeeDEvMCk.PR6neLPeNXY1Gfd1.VjOLwIxdKWfIdjbL"
+            automation: DaemonicAuraShock, DetMortalWounds
+        _key: "!actors.items.effects!2bvrE8kJeeDEvMCk.PR6neLPeNXY1Gfd1.88EcijB6zW6yb45M"
     folder: null
     sort: 0
     ownership:

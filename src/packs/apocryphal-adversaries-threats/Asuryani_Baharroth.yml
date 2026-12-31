@@ -546,7 +546,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>When making a melee attack against a SLAANESH enemy, re-roll failures; but the DN of all Resolve tests within 6m of a SLAANESH enemy is +1. See page 7.</p>
+      description: <p>When making a melee attack against an enemy with the SLAANESH keyword, the Threat may re-roll any failures. However, the DN of all Resolve tests attempted within 6 metres of an enemy with the SLAANESH keyword is increased by +1.</p>
       display: true
     effects:
       - _id: qX2i9RG2eOEcQsUq
@@ -588,7 +588,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>On a Sprint action, fire any non-Heavy ranged weapon as if Assault (ignoring the DN increase) and need not move in a straight line. See page 7.</p>
+      description: <p>When this Threat takes a Sprint action, they may fire any non-Heavy ranged weapon as if it had the Assault trait, ignoring the DN increase. In addition, when this Threat takes the Sprint action, it is not required to move in a straight line.</p>
       display: true
     effects: []
     folder: null
@@ -636,18 +636,11 @@ items:
             area:
               radius: "6"
             filter: return !/^Swooping Hawk/i.test(this.actor.name) || !this.actor.hasKeyword("ASURYANI") || !this.actor.sameSideAs(this.effect.sourceActor);
-          scriptData: []
-          changes:
-            - key: system.combat.resolve.bonus
-              type: add
-              value: 2
-              phase: initial
-              priority: null
-            - key: system.combat.conviction.bonus
-              type: add
-              value: 2
-              phase: initial
-              priority: null
+          scriptData:
+            - label: Resolve and Conviction
+              trigger: prePrepareDerivedData
+              script: "[Script.PhoenixLor2WE00m]"
+              options: {}
         disabled: false
         transfer: true
         statuses: []
@@ -669,7 +662,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>This Threat can suffer a maximum of 5 Wounds in any single Round of combat, and does not suffer Shock damage.</p>
+      description: <p>Baharroth can suffer a maximum of 5 Wounds in any single Round of combat and does not suffer Shock damage.</p>
       display: true
     effects:
       - _id: MDRgTHhKdgR4NOp4
@@ -750,7 +743,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Baharroth moves his Speed upwards into the air and adds +2 Defence (as cover) until the start of his next turn.</p>
+      description: <p>Baharroth moves their Speed upwards into the air and adds +2 to their Defence as if they were in cover until the start of their next turn.</p>
       display: true
       abilityType: battlecry
       traits: []
@@ -818,7 +811,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>When Baharroth takes a Full Defence action, he immediately moves up to twice his Speed into the air, rather than halving his Speed.</p>
+      description: <p>When Baharroth takes a Full Defence action, they immediately move up to twice their Speed into the air, rather than halving their Speed.</p>
       display: true
       abilityType: action
       traits: []
@@ -859,7 +852,7 @@ items:
       effect: ""
       cost: 1
       requirements: ""
-      description: <p>When flying over an enemy, Baharroth may spend 1 Ruin to attack with the Swooping Hawk Grenade Pack against an enemy below.</p>
+      description: <p>When Flying over an enemy, the Threat may spend 1 Ruin as a Ruin Action to make an attack with their Swooping Hawk Grenade Pack against an enemy below.</p>
       display: true
       abilityType: ruin
       traits: []
@@ -900,7 +893,7 @@ items:
       effect: ""
       cost: 1
       requirements: ""
-      description: <p>You may spend 1 Ruin when this Phoenix Lord is slain. On an Icon, they are restored to life, healing 1d3+2 Wounds. Otherwise their armour falls dormant, waiting for them to be restored to life.</p>
+      description: <p>You may spend 1 Ruin when Baharroth is slain. On an Icon, Baharroth is restored to life, healing 1d3+2 Wounds. Otherwise, Baharroth’s armour falls dormant, waiting for him to be restored to life.</p>
       display: true
       abilityType: annihilation
       traits: []
@@ -962,7 +955,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Cloudstrider: Roll 6d6 without spending Determination. Baharroth may roll Determination against Mortal Wounds, and Wounds are negated instead of converted to Shock. After rolling, he may make a normal move without provoking Reflexive attacks.</p>"
+      description: "<p>Cloudstrider: Roll 6d6 without spending Determination. Baharroth may roll Determination against Mortal Wounds, and Wounds are negated instead of being converted to Shock. After rolling Determination, Baharroth may make a normal move, without provoking Reflexive attacks.</p>"
       display: true
       abilityType: determination
       traits: []

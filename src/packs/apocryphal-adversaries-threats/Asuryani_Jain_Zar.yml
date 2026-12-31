@@ -567,7 +567,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>When making a melee attack against a SLAANESH enemy, re-roll failures; but the DN of all Resolve tests within 6m of a SLAANESH enemy is +1. See page 7.</p>
+      description: <p>When making a melee attack against an enemy with the SLAANESH keyword, the Threat may re-roll any failures. However, the DN of all Resolve tests attempted within 6 metres of an enemy with the SLAANESH keyword is increased by +1.</p>
       display: true
     effects:
       - _id: 2wxwjO5ClvSZzhp6
@@ -609,7 +609,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>On a Sprint action, fire any non-Heavy ranged weapon as if Assault (ignoring the DN increase) and need not move in a straight line. See page 7.</p>
+      description: <p>When this Threat takes a Sprint action, they may fire any non-Heavy ranged weapon as if it had the Assault trait, ignoring the DN increase. In addition, when this Threat takes the Sprint action, it is not required to move in a straight line.</p>
       display: true
     effects: []
     folder: null
@@ -643,7 +643,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>This Threat can suffer a maximum of 5 Wounds in any single Round of combat, and does not suffer Shock damage.</p>
+      description: <p>Jain Zar can suffer a maximum of 5 Wounds in any single Round of combat and does not suffer Shock damage.</p>
       display: true
     effects:
       - _id: SkyzAHdIzRUh0hb6
@@ -737,18 +737,11 @@ items:
             area:
               radius: "6"
             filter: return !/^Howling Banshee/i.test(this.actor.name) || !this.actor.hasKeyword("ASURYANI") || !this.actor.sameSideAs(this.effect.sourceActor);
-          scriptData: []
-          changes:
-            - key: system.combat.resolve.bonus
-              type: add
-              value: 2
-              phase: initial
-              priority: null
-            - key: system.combat.conviction.bonus
-              type: add
-              value: 2
-              phase: initial
-              priority: null
+          scriptData:
+            - label: Resolve and Conviction
+              trigger: prePrepareDerivedData
+              script: "[Script.PhoenixLor2WE00m]"
+              options: {}
         disabled: false
         transfer: true
         statuses: []
@@ -770,7 +763,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>When Jain Zar Charges, the target and all enemies within 3m cannot take Reflexive Actions and suffer the Fear, Hindered (4), and Vulnerable (2) conditions until the end of their next turn.</p>
+      description: <p>When Jain Zar Charges, the target, and all enemies within 3m of the target, are unable to take Reflexive Actions and suffer the Fear, Hindered (4) and Vulnerable (2) conditions until the end of their next turn.</p>
       display: true
     effects:
       - _id: 9JgJcpigfB9yGZdB
@@ -897,7 +890,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>When Jain Zar scores a Wrath Critical on a melee attack, she may move up to half her Speed without provoking Reflexive Attacks.</p>
+      description: <p>When the Howling Banshee Exarch scores a Wrath Critical on a melee attack, she may move up to half her Speed without provoking Reflexive Attacks.</p>
       display: true
       abilityType: wrath
       traits: []
@@ -958,7 +951,7 @@ items:
       effect: ""
       cost: 1
       requirements: ""
-      description: <p>You may spend 1 Ruin when this Phoenix Lord is slain. On an Icon, they are restored to life, healing 1d3+2 Wounds. Otherwise their armour falls dormant, waiting for them to be restored to life.</p>
+      description: <p>You may spend 1 Ruin when Jain Zar is slain. On an Icon, Jain Zar is restored to life, healing 1d3+2 Wounds. Otherwise, Jain Zar’s armour falls dormant, waiting for her to be restored to life.</p>
       display: true
       abilityType: annihilation
       traits: []
@@ -1020,7 +1013,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Graceful Avoidance: Spend 1 Ruin to roll 9d6. Jain Zar may roll Determination against Mortal Wounds, and Wounds are negated instead of converted to Shock. She then moves up to half her Speed without provoking Reflexive Attacks.</p>"
+      description: <p>Graceful Avoidance Spend 1 Ruin to roll 9d6. Jain Zar may roll Determination against Mortal Wounds, and Wounds are negated instead of being converted to Shock. Jain Zar then moves up to half her Speed, without provoking Reflexive Attacks.</p>
       display: true
       abilityType: determination
       traits: []

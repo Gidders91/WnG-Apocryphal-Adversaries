@@ -247,7 +247,7 @@ system:
     ruin: 5
   corruption:
     current: 0
-  notes: "<p>Fast-moving fighting platforms favoured by some Speed Freek Warbosses, Deffkilla Wartrikes make little concession to armour: scythe-wheeled, with an enormous rokkit-engine afterburner, they move at a vulgar pace and pack enough firepower to be extra killy. The Speedboss and driver alike are completely exposed, but happy to prove their toughness by ploughing headlong into the biggest enemy formation they can find.</p><p><em>The Speedboss is mounted on a Deffkilla Wartrike (Church of Steel, p.104 &mdash; use that vehicle, e.g. from the wng-cos module, if available).</em></p>"
+  notes: "<p>Fast-moving fighting platforms favoured by some Speed Freek Warbosses, Deffkilla Wartrikes make little concession to armour: scythe-wheeled, with an enormous rokkit-engine afterburner, they move at a vulgar pace and pack enough firepower to be extra killy. The Speedboss and driver alike are completely exposed, but happy to prove their toughness by ploughing headlong into the biggest enemy formation they can find.</p><p>The Speedboss is mounted on a @UUID[Compendium.wng-cos.actors.Actor.2KROcerG8IfYX2Fg]{Deffkilla Wartrike}, which can be found in Church of Steel.</p>"
 prototypeToken:
   name: Speedboss on Deffkilla Wartrike
   displayName: 20
@@ -574,7 +574,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>When the Threat makes a ranged attack at an enemy within Short range, add bonus dice equal to the weapon's Salvo rating to the attack.</p>
+      description: <p>Nothing aids accuracy like the simple expedient of firing so many shots that you just can’t miss. When the Threat makes a ranged attack at an enemy within Short range, add bonus dice equal to the weapon’s Salvo rating to the attack.</p>
       display: true
     effects:
       - _id: HDCzNv0Xdy54DfZO
@@ -613,7 +613,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>The Threat adds +1 to its Speed when it takes the Charge action. Further, if the Threat begins its turn Engaged, then it adds +2 damage to its melee attacks.</p>
+      description: <p>Once a mob of Orks builds up a good head of steam, their sheer momentum carries them into the fight like a green avalanche. The Threat adds +1 to its Speed when it takes the Charge action. Further, if the Threat begins its turn Engaged, then it adds +2 damage to its melee attacks.</p>
       display: true
     effects:
       - _id: 7KbZVh2MqejhOgI7
@@ -701,18 +701,18 @@ items:
           transferData:
             type: document
             documentType: Actor
-          scriptData: []
-          changes:
-            - key: system.combat.conviction.bonus
-              type: add
-              value: 2
-              phase: initial
-              priority: null
-            - key: system.combat.resolve.bonus
-              type: add
-              value: 2
-              phase: initial
-              priority: null
+          scriptData:
+            - label: Mounted (+2)
+              trigger: dialog
+              script: "[Script.SpeedFreek00000m]"
+              options:
+                hideScript: "[Script.SpeedFreek00000h]"
+                activateScript: "[Script.SpeedFreek00000a]"
+            - label: Breakneck Speed (+3 instead)
+              trigger: dialog
+              script: "[Script.SpeedFreek00001m]"
+              options:
+                hideScript: "[Script.SpeedFreek00001h]"
         disabled: false
         transfer: true
         statuses: []
@@ -748,18 +748,11 @@ items:
             area:
               radius: "6"
             filter: return !this.actor.hasKeyword("SPEED FREEK") || !this.actor.sharesKeywordGroup(this.effect.sourceActor, "CLAN");
-          scriptData: []
-          changes:
-            - key: system.skills.ballisticSkill.bonus
-              type: add
-              value: 2
-              phase: initial
-              priority: null
-            - key: system.skills.pilot.bonus
-              type: add
-              value: 2
-              phase: initial
-              priority: null
+          scriptData:
+            - label: Ballistic Skill and Pilot
+              trigger: prePrepareDerivedData
+              script: "[Script.Speedboss000000m]"
+              options: {}
         disabled: false
         transfer: true
         statuses: []
@@ -825,7 +818,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>When the Speedboss makes a melee attack from their Wartrike, they may spend 1 Ruin to add +3ED to the attack's damage and increase the AP by 1. If they take the Ram action at Breakneck Speed against an enemy smaller than their Wartrike, they may spend 1 Ruin to knock the enemy out of the way, inflicting 1 Mortal Wound and allowing the Wartrike to continue its move.</p>
+      description: <p>When the Speedboss makes a melee attack from their Wartrike, they may spend 1 Ruin to add +3ED to the attack’s damage and increase the AP by 1 (i.e., from -1 to - 2). If the Speedboss takes the Ram action at Breakneck Speed against an enemy smaller than their Wartrike, they may spend 1 Ruin to knock the enemy out of the way, inflicting 1 Mortal Wound and allowing the Wartrike to continue its move.</p>
       display: true
       abilityType: ""
       traits: []
@@ -888,7 +881,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Dead 'Ard. Roll 10d6. The Warboss may roll Determination against Mortal Wounds, regaining 1 Shock for every Exalted Icon rolled.</p>
+      description: <p>Roll 10d6. The Warboss may roll Determination against Mortal Wounds. The Warboss regains 1 Shock for every Exalted Icon rolled when rolling Determination.</p>
       display: true
       abilityType: determination
       traits: []

@@ -22,13 +22,11 @@ effects:
         area:
           radius: "6"
         filter: return !this.actor.hasKeyword("IRON WARRIORS") || !this.actor.sameSideAs(this.effect.sourceActor);
-      scriptData: []
-      changes:
-        - key: system.combat.resolve.bonus
-          type: add
-          value: 2
-          phase: initial
-          priority: null
+      scriptData:
+        - label: Resolve
+          trigger: prePrepareDerivedData
+          script: "[Script.Bastion00000000m]"
+          options: {}
     disabled: false
     transfer: true
     statuses: []

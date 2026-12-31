@@ -26,12 +26,8 @@ rules:
   Reanimation:
     rules: [Reanimation Protocols, Resurrection Protocols]
     text: roll (\d)d6 (when|;)
-    effects: &reanimate
+    effects:
       - { name: "Reanimation [{1}d6]", transfer: self, scripts: [{ trigger: immediate, label: Reanimate, script: $Reanimate }] }
-  ReanimationOnDeath:
-    rules: [Reanimation Protocols]
-    text: When this Threat dies, roll (\d)d6
-    effects: *reanimate
   Explodes:
     rules: [Explodes, Reality Unravels]
     text: each creature within 6m suffers (1d3(?:\+3)?) Mortal Wounds
@@ -329,11 +325,12 @@ rules:
           let enemy = canvas.tokens.placeables.filter(t => t.actor && !t.actor.sameSideAs(this.actor) && !t.actor.hasCondition("dead") && distance(t) <= 24).sort((a, b) => distance(a) - distance(b))[0];
           if (!enemy) return;
           let roll = await new Roll("3dp").roll();
-          let mortal = roll.dice[0].results.filter(die => die.value).length;
+          $CountIcons
           await roll.toMessage(this.script.getChatData({ flavor: this.effect.name }));
-          if (!mortal) return;
-          await enemy.actor.applyDamage(0, { mortal });
-          this.script.message(`<strong>${enemy.name}</strong> suffers ${mortal} Mortal Wounds`);
+          if (!icons) return;
+          $Suffer
+          await suffer(enemy.actor, icons);
+          this.script.message(`<strong>${enemy.name}</strong> suffers ${icons} Mortal Wounds`);
   TransientMadness:
     # The mob chooses one if it passes a DN 3 Conviction test. Otherwise roll 1d3
     rules: [Transient Madness]

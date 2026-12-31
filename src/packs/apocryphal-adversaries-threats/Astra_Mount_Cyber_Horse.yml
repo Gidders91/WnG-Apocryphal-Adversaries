@@ -398,7 +398,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>The Cyber-Horse is ridden by Mogul Kamir. The Horse and rider take a single shared turn (one set of actions). The rider may be targeted with a Called Shot (+2 DN). If the rider is slain, the Cyber-Horse becomes Pinned and remains near its fallen rider.</p>
+      description: <p>The Cyber-Horse is ridden by @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-threats.Actor.qcLhx4MBJkM5dZ4F]{Mogul Kamir}. The Horse and rider take a single shared turn in combat, with one set of actions between them. The rider may be targeted separately with a Called Shot, requiring +2 DN. If the rider is slain, the Cyber-Horse becomes Pinned and will remain near its fallen rider.</p>
       display: true
     effects: []
     folder: null
@@ -504,12 +504,16 @@ items:
               options:
                 hideScript: "[Script.NotDetermination]"
                 activateScript: "[Script.IsDetermination0]"
+            - label: Determination
+              trigger: rollTest
+              script: "[Script.DetRerollOnes00m]"
+              options: {}
         disabled: false
         transfer: true
         statuses: []
         flags:
           wng-apocryphal-adversaries:
-            automation: CyberHorse, DetIgnoreShock
+            automation: CyberHorse, DetIgnoreShock, DetRerollOnes
         _key: "!actors.items.effects!EUsip6r79mGNMNX4.7DLdgomOQAOyuzPg.qvqKcnGbt87sjqHN"
     folder: null
     sort: 0

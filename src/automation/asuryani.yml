@@ -117,7 +117,7 @@ rules:
         label: Roll 6d6
         script: |
           let roll = await new Roll("6dp").roll();
-          let icons = roll.dice[0].results.filter(die => die.value > 0).length;
+          $CountIcons
           await roll.toMessage(this.script.getChatData({ flavor: this.effect.name }));
           if (!icons) return false;
           let mortal = 3 * icons;

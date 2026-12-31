@@ -411,7 +411,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Instinctive Behaviour (Feed): unless within range of a Synapse Creature, at the start of its turn the creature must pass a DN3 Resolve test or become Frenzied and rampage toward the nearest prey. See page 5.</p>"
+      description: <p>At the start of the creature’s turn, it must pass a Resolve test (DN 3) or act according to that instinct; if the Resolve test is passed, the creature may act freely. If the creature is part of a mob, then the whole mob makes a single Resolve test.</p><p>Tyranids with the Feed instinct are driven by a voracious need to attack and consume, and they will rampage towards the nearest prey without thought for anything but sating appetites that will never be satisfied. A Tyranid with the Feed instinct becomes Frenzied.</p>
       display: true
     effects:
       - _id: PWTj17WsuUh6TYaT
@@ -448,7 +448,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Monstrous Creature: This Threat is immune to the Fear, Terror, Pinned, and Staggered conditions.</p>"
+      description: <p>This Threat is immune to the Fear, Terror, Pinned, and Staggered conditions.</p>
       display: true
     effects:
       - _id: tNpWkAy2A8ofUBxP
@@ -485,7 +485,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Synapse Creature: Tyranids within 25m auto-pass Resolve tests and cannot suffer Shock; when they roll Determination, negated Wounds are ignored rather than converted to Shock. See page 5.</p>"
+      description: <p>Tyranids automatically pass Resolve tests if they are within 25m of a friendly Synapse Creature. Further, Tyranids within range of a Synapse Creature cannot suffer Shock, as they are driven to action without regard for fear, pain, fatigue, or the limits of their own bodies. When a Tyranid within range of a Synapse Creature rolls Determination, Wounds negated are ignored rather than being converted into Shock. Naturally, a Synapse Creature also receives these benefits, as they are always considered to be “within range of a Synapse Creature”.</p>
       display: true
     effects:
       - _id: RyHhsITXfNg1DDnU
@@ -510,13 +510,13 @@ items:
                 activateScript: "[Script.SynapseCreUWY00a]"
             - label: Ignore Shock
               trigger: dialog
-              script: "[Script.IgnoreShock00000]"
+              script: "[Script.SynapseCreUWY01m]"
               options:
                 hideScript: "[Script.NotDetermination]"
                 activateScript: "[Script.IsDetermination0]"
             - label: Cannot Suffer Shock
               trigger: takeDamage
-              script: "[Script.NoShock000000000]"
+              script: "[Script.SynapseCreUWY02m]"
               options: {}
         disabled: false
         transfer: true
@@ -539,7 +539,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>The Venomthrope, and all Tyranids within 15m, add +2 to their Defence as if in cover. Each additional Venomthrope within 15m increases the range by +5m.</p>
+      description: <p>The Venomthrope, and all Tyranids within 15 metres of it, add +2 to their Defence as if in cover. Each Venomthrope within 15 metres increases the range by +5m.</p>
       display: true
     effects:
       - _id: ZO9tK3hlzJnYSSqE
@@ -581,7 +581,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Every creature lacking the TYRANID keyword within 3m of a Venomthrope must, at the start of its turn, pass a Toughness Test (TN 5) or suffer the Poisoned condition. Objects/abilities that resist poisons and gases help this test.</p>
+      description: <p>Every creature which lacks the TYRANID keyword within 3 metres of a Venomthrope must, at the start of their turn, must pass a Toughness Test (TN 5) or suffer the Poisoned condition. Objects and abilities which resist poisons and gases help this Toughness test.</p>
       display: true
     effects:
       - _id: wC0R6hsX9jICyOnT
@@ -621,7 +621,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Any creature that gains the Poisoned condition from a Venomthrope suffers 1 Mortal Wound at the start of each of its turns while so Poisoned.</p>
+      description: <p>Any creature which gains the Poisoned condition from a Venomthrope suffers 1 Mortal Wound at the start of each of their turns while so Poisoned.</p>
       display: true
     effects:
       - _id: Rbr5VBtTVticgXWB
@@ -681,7 +681,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Enemies who can see the Venomthrope must make a DN3 Fear test.</p>
+      description: <p>Enemies who can see the Venomthrope must make a DN 3 Fear Test.</p>
       display: true
       abilityType: battlecry
       traits: []
@@ -724,7 +724,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Spend 1 Ruin to roll 6d6.</p>
+      description: <p>Spend Ruin to roll 6d6.</p>
       display: true
       abilityType: determination
       traits: []

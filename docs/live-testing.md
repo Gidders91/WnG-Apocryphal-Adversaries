@@ -5,6 +5,7 @@ against a stand-in. Foundry decides.
 
 **Confirmed in play so far:** On Fire and Marked apply. Rounds 1 to 7 passed on 30 December 2026 (Foundry 14.370,
 W&G 8.3.0, Tier 1). The other fixes from the first session have not been tested live.
+The fixes from the sweep were tested on 31 December 2026, see the end of this file.
 
 ## Set up
 
@@ -98,3 +99,24 @@ If the same mechanism is used by other Threats, check the stand-in too: a fault 
 
 Faults of W&G 8.3.0 itself are listed at the end of `automation-notes.md`, and those to be fixed elsewhere in `system-faults.txt`. Do not chase those: Determination paid with
 global Ruin gives an error, and Mortal Wounds outside an attack do nothing to a Mob.
+
+## After the sweep, 31 December 2026
+
+Tested in `aoa-v9` at Tier 1, with Threats created from the sources, because the packs were not rebuilt yet.
+
+| Test | Observed | Result |
+| --- | --- | --- |
+| Infantry between two Castellans, Fear | 5 dice with one Castellan and with two, 1 without | Pass |
+| Nurgle's Gift, two Plague Marines | Resilience −1 and 1 die less, once. The same with the first one out of range. Nothing with both away | Pass |
+| Two Kustom Force Fields | DN +2 and Resilience +2, once | Pass |
+| Warbiker | Conviction 2, Resolve 1. The +2 is ticked: 4 and 3 dice | Pass |
+| Dark Invigoration | 3 Wounds became 2, a Mob of 5 became 6 | Pass |
+| Descending Shadow, Swarming Insects | DN +2 for ranged attacks only, DN −2 for melee attacks only | Pass |
+| Burning Terror | Nothing on a 2. On a 1: 1 Mortal Wound and On Fire. A Mob of 5 became 4 | Pass |
+| Wave of Sickness | Failed Toughness test: Mortal Wounds and Poisoned 5. Passed: nothing | Pass |
+| Dark Hallucinations, with a Complication | Pinned, and the Mob lost a member | Pass |
+| Rampant Mutation, Sorcerous Winds, Plague of Rust, Musk of the Warp | Mortal (1) and Corrupting, +1 die, AP −2 became −3 against a vehicle, Resolve −1 | Pass |
+| The round ends | Every "this round" effect is gone | Pass |
+| Links to the core rules and *Church of Steel* | All 11 open | Pass |
+
+Not rolled in Foundry: Fury of Khorne, Deluge of Fire and Insidious Whispers.
