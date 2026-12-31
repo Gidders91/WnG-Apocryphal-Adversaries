@@ -5,7 +5,7 @@ the README explains the format. Last updated for W&G 8.3.0 and Foundry 14.
 
 ## State
 
-- All ten factions are scripted: 1,294 rules, 1,972 scripts, 3,691 effects, 130 Fear or Terror tests.
+- All ten factions are scripted: 1,294 rules, 1,972 scripts, 3,692 effects, 130 Fear or Terror tests.
 - About 430 distinct rules stay as text. Most are movement, extra attacks or turns, summoning, Ruin refunds,
   lists of known powers, or options for the GM.
 - The seven rounds in `live-testing.md` were played in Foundry on 30 December 2026. `sweep-report.md` is the check of the whole
