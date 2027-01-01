@@ -222,10 +222,6 @@ rules:
     rules: [Lord of the Pyrrhian Legions]
     transfer: { aura: 12, ally: NECRON }
     scripts: [{ add: { pool: tier }, when: melee }]
-  MediumAsShort:
-    rules: [Nemesor of Sautekh, Phaeron of Sautekh, Sautekh]
-    changes: [[system.combat.resolve.bonus, add, 1]]
-    scripts: [{ label: Medium Range Counts as Short, add: { pool: 1 }, when: ranged, if: args.fields.range == "medium" }]
   CounterTactics:
     rules: [Counter Tactics]
     scripts: [{ trigger: manual, label: A Player Spent Wrath, script: $GainRuin }]
@@ -240,9 +236,17 @@ rules:
     rules: [Royal Armouries]
     effects: [{ name: Phylactery, disabled: true, scripts: [{ add: { pool: tier }, when: determination }] }]
 
-  # ---- Dynasties. Sautekh is MediumAsShort. Nihilakh's Ruin is for the GM to add
+  # ---- Dynasties, on the keyword. "Phaeron of Sautekh" and "Nemesor of Sautekh" only repeat what SAUTEKH does
+  DynastySautekh:
+    types: [keyword]
+    rules: [SAUTEKH]
+    scripts: [{ label: Medium Range Counts as Short, add: { pool: 1 }, when: ranged, if: args.fields.range == "medium" }]
+  DynastySautekhResolve: { types: [keyword], rules: [SAUTEKH], skipActors: [Vargard Obyron], changes: [[system.combat.resolve.bonus, add, 1]] }
+  # Obyron prints Willpower - 1
+  DynastySautekhObyron: { types: [keyword], rules: [SAUTEKH], only: [Vargard Obyron], scripts: [{ label: Resolve +1, add: { pool: 1 }, when: resolve }] }
   DynastyMephrit:
-    rules: [Mephrit]
+    types: [keyword]
+    rules: [MEPHRIT]
     scripts:
       - trigger: prepareOwnedItemBaseData
         label: Longer Ranges
@@ -250,9 +254,10 @@ rules:
           if (args.item.type != "weapon" || !args.item.system.isRanged || args.item.system.traits.has("pistol")) return;
           for (let [band, extra] of Object.entries({ short: 2, medium: 4, long: 6 })) if (Number(args.item.system.range[band])) args.item.system.range[band] = Number(args.item.system.range[band]) + extra;
       - { label: Target within Close Range, add: { ap: -1 }, when: ranged, if: short }
-  DynastyNephrekh: { rules: [Nephrekh], scripts: [{ add: { pool: 1 }, when: determination }] }
+  DynastyNephrekh: { types: [keyword], rules: [NEPHREKH], scripts: [{ add: { pool: 1 }, when: determination }] }
   DynastyNihilakh:
-    rules: [Nihilakh]
+    types: [keyword]
+    rules: [NIHILAKH]
     scripts:
       - { note: May re-roll 1s if it did not move this turn, when: ranged }
       - trigger: updateCombat
@@ -265,9 +270,10 @@ rules:
           let first = args.combat.combatants.find(c => !c.isDefeated && c.actor?.appliedEffects.some(e => e.name == this.effect.name));
           if (first?.actor.uuid != this.actor.uuid) return;
           $GainRuin
-  DynastyNovokh: { rules: [Novokh], scripts: [{ add: { ap: -1 }, when: melee, if: charging }] }
+  DynastyNovokh: { types: [keyword], rules: [NOVOKH], scripts: [{ add: { ap: -1 }, when: melee, if: charging }, { speed: 1, label: Charge }] }
   DynastySzarekhan:
-    rules: [Szarekhan]
+    types: [keyword]
+    rules: [SZAREKHAN]
     scripts:
       - trigger: preTakeDamage
         label: One Mortal Wound Less

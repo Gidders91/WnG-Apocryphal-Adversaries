@@ -1,0 +1,50 @@
+name: DEATHSKULLZ
+type: keyword
+_id: xGDTdoIj3nv9KISU
+img: modules/wng-core/assets/factions/orks.svg
+folder: qFLMnfmr0GQmdXda
+sort: 0
+system:
+  description: <p>All Orks believe blue to be a lucky colour, but the notoriously superstitious Deathskulls are fervent in that belief. The clan’s members are in the habit of daubing themselves liberally with blue warpaint before every battle, making sure to mark their vehicles with the colour, too. Of course, this habit doubles as a great way of rapidly covering up any marks of previous ownership on wagons, wargear and other loot the light-fingered Deathskulls have ‘acquired’ from their fellow Orks.</p><p>The Threat’s Resilience is increased by +1, and it rolls +1 die for Determination. Further, the Threat may re-roll a single die on any attack, skill test, or damage roll.</p>
+  group: CLAN
+effects:
+  - _id: FMSsUxvodU8kpQH1
+    name: Deathskullz
+    img: modules/wng-core/assets/factions/orks.svg
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Deathskullz
+          trigger: dialog
+          script: "[Script.ClanDeathsn0M00m]"
+          options:
+            hideScript: "[Script.NotDetermination]"
+            activateScript: "[Script.IsDetermination0]"
+        - label: Deathskullz
+          trigger: rollTest
+          script: "[Script.ClanDeathsn0M01m]"
+          options: {}
+        - label: Deathskullz
+          trigger: rollTest
+          script: "[Script.ClanDeathsn0M02m]"
+          options: {}
+      changes:
+        - key: system.combat.resilience.bonus
+          type: add
+          value: 1
+          phase: initial
+          priority: null
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: ClanDeathskulls
+    _key: "!items.effects!xGDTdoIj3nv9KISU.FMSsUxvodU8kpQH1"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!xGDTdoIj3nv9KISU"

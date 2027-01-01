@@ -301,6 +301,7 @@ items:
     img: icons/svg/eye.svg
     system:
       description: <p>Bears the Mark of Slaanesh.</p>
+      group: MARK OF CHAOS
     effects: []
     folder: null
     sort: 0
@@ -324,10 +325,36 @@ items:
   - name: EMPEROR'S CHILDREN
     type: keyword
     _id: IEnOrvahR8WKaFIi
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
-      description: <p>Of the Emperor's Children Legion.</p>
-    effects: []
+      description: <p>Inured to ordinary sensations by several lifetimes of indulgence, the Emperor’s Children find stimulation only in excess, be it brutally shocking acts of violence or gratuitous displays of martial prowess.</p><p>An EMPEROR’S CHILDREN Threat may ignore up to 2DN worth of penalties to any attack made. Further, if any Exalted Icons are rolled on the damage roll of an attack they make, the attack’s AP is improved by 1 (i.e., from AP -1 to AP -2). Must have the Mark of SLAANESH.</p>
+      group: LEGION
+    effects:
+      - _id: Am1IQAHPmGGiyOU8
+        name: Emperor's Children
+        img: modules/wng-core/assets/factions/chaos.svg
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ignore up to 2 DN of Penalties
+              trigger: dialog
+              script: "[Script.EmperorsChKlu00m]"
+              options:
+                hideScript: "[Script.EmperorsChKlu00h]"
+            - label: Improve AP
+              trigger: preApplyDamage
+              script: "[Script.EmperorsChKlu01m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: EmperorsChildren
+        _key: "!actors.items.effects!YC89ZgyGmRbOuLTk.IEnOrvahR8WKaFIi.Am1IQAHPmGGiyOU8"
     folder: null
     sort: 0
     ownership:

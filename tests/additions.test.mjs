@@ -69,7 +69,8 @@ test("the added stat blocks show the printed numbers", () => {
     for (const [key, score] of Object.entries(skills)) assert.equal(skill(system, key), score, `${name}: ${key}`);
   }
   const { combat, mnvr } = threat("Warbike ov da Aporkalypse").system;
-  assert.deepEqual([combat.speed, mnvr, combat.resilience.total, combat.wounds.max, combat.size], [67, 5, 12, 17, "huge"]);
+  // 2 of the printed 67 come from EVIL SUNZ
+  assert.deepEqual([combat.speed + 2, mnvr, combat.resilience.total, combat.wounds.max, combat.size], [67, 5, 12, 17, "huge"]);
   for (const [name, weapon, total] of [["Kabalite Agent", "Many Blades", 6], ["Squigosaur", "Squigosaur Jaws", 16], ["Big Chompa", "Squigosaur Jaws", 16]]) {
     assert.equal(item(weapon, name).system.damage.base + sum(threat(name).system.attributes.strength), total, `${name}: ${weapon}`);
   }

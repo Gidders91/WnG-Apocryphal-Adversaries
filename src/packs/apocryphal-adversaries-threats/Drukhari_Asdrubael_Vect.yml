@@ -311,10 +311,39 @@ items:
   - name: KABAL OF THE BLACK HEART
     type: keyword
     _id: qjsEKo5F3c7JMs93
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/aeldari.svg
     system:
-      description: <p>The premier Kabal of Commorragh, ruled by Vect.</p>
-    effects: []
+      description: <p>The enforcers of Asdrubael Vect’s iron rule of Commorragh, the Kabal of the Black Heart are ruthless and cruel.</p><p>Increase the character’s Resolve and Determination by +Tier.</p>
+      group: KABAL
+    effects:
+      - _id: O8Ie9evJHt5LCGuW
+        name: Kabal of the Black Heart
+        img: modules/wng-core/assets/factions/aeldari.svg
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Kabal of the Black Heart
+              trigger: dialog
+              script: "[Script.KabalBlackKZj00m]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+            - label: Resolve +Tier
+              trigger: dialog
+              script: "[Script.KabalBlackXUr00m]"
+              options:
+                hideScript: "[Script.KabalBlackXUr00h]"
+                activateScript: "[Script.KabalBlackXUr00a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: KabalBlackHeart, KabalBlackHeartVect
+        _key: "!actors.items.effects!c4SgufplLayDMzhz.qjsEKo5F3c7JMs93.O8Ie9evJHt5LCGuW"
     folder: null
     sort: 0
     ownership:

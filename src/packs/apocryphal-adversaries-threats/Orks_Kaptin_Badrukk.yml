@@ -300,9 +300,33 @@ items:
     _id: L9kNHmdFCo4inuYx
     img: modules/wng-core/assets/factions/orks.svg
     system:
-      description: <p>Ork mercenaries and pirates who sell their guns to the highest bidder and live for loot and carnage.</p>
+      description: <p>When Badrukk kills an enemy, all other FREEBOOTER ORKS within 25 metres add +Tier dice to their attacks for the rest of the round.</p>
       group: CLAN
-    effects: []
+    effects:
+      - _id: BmCV3Pir0tE4aMjD
+        name: Freebooter
+        img: modules/wng-core/assets/factions/orks.svg
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "25"
+            filter: return !this.actor.hasKeyword(["FREEBOOTER", "FREEBOOTERZ"])
+          scriptData:
+            - label: Leader Killed an Enemy This Round
+              trigger: dialog
+              script: "[Script.Freebooter00J4WI]"
+              options:
+                hideScript: "[Script.NotAttack0000000]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Freebooter
+        _key: "!actors.items.effects!g2pZDWvyfUr3www0.L9kNHmdFCo4inuYx.BmCV3Pir0tE4aMjD"
     folder: null
     sort: 0
     ownership:
@@ -667,47 +691,6 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!g2pZDWvyfUr3www0.YBmr1VZj6tMhuuZT"
-  - name: Freebooter
-    type: talent
-    _id: lqmLrCbHgXbFl336
-    img: modules/wng-core/assets/icons/talents/talent.webp
-    system:
-      effect: ""
-      cost: 0
-      requirements: ""
-      description: <p>When Badrukk kills an enemy, all other FREEBOOTER ORKS within 25 metres add +Tier dice to their attacks for the rest of the round.</p>
-      display: true
-    effects:
-      - _id: r3HuaddUorvdoYWA
-        name: Freebooter
-        img: modules/wng-core/assets/icons/talents/talent.webp
-        type: base
-        system:
-          transferData:
-            type: aura
-            documentType: Actor
-            area:
-              radius: "25"
-            filter: return !this.actor.hasKeyword(["FREEBOOTER", "FREEBOOTERZ"])
-          scriptData:
-            - label: Leader Killed an Enemy This Round
-              trigger: dialog
-              script: "[Script.Freebooter00J4WI]"
-              options:
-                hideScript: "[Script.NotAttack0000000]"
-        disabled: false
-        transfer: true
-        statuses: []
-        flags:
-          wng-apocryphal-adversaries:
-            automation: Freebooter
-        _key: "!actors.items.effects!g2pZDWvyfUr3www0.lqmLrCbHgXbFl336.r3HuaddUorvdoYWA"
-    folder: null
-    sort: 0
-    ownership:
-      default: 0
-    flags: {}
-    _key: "!actors.items!g2pZDWvyfUr3www0.lqmLrCbHgXbFl336"
   - name: Killer Reputation
     type: talent
     _id: ZqpAiBJc6LTOmvXj

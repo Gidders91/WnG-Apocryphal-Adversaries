@@ -313,8 +313,43 @@ items:
     _id: rMFn7dCr2TcRZA0j
     img: icons/svg/target.svg
     system:
-      description: <p>Of the hot-blooded, martial Vior’la Sept.</p>
-    effects: []
+      description: "<p>Vior’la means “hot-blooded” in the T’au language, and its people live up to that moniker, for they are passionate, quick to anger, and even aggressive.</p><p>Air caste T’au from Vior’la have a knack for high-speed manoeuvres that other T’au might balk at: they ignore the additional Wrath Dice that comes piloting a vehicle at Breakneck speed.</p><p>Earth caste T’au from Vior’la are quick to experiment and jury-rig the devices they use: they may add a second Wrath die to any Tech test they attempt, and thus have the potential for two criticals, two complications, or one of each.</p><p>Fire caste T’au advance and redeploy quickly, adding +1 to their Speed during the first round of each combat, and +1 Speed when they Run or Sprint.</p><p>Water caste T’au from Vior’la are fast-talking and effusive: they may add a second Wrath die to any Persuasion test they attempt, and thus have the potential for two criticals, two complications, or one of each.</p>"
+      group: SEPT
+    effects:
+      - _id: Q6CH77y8qHLe19Zl
+        name: Vior’la
+        img: icons/svg/target.svg
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Vior'la Earth Caste (Second Wrath Die)
+              trigger: dialog
+              script: "[Script.SeptViorla00000m]"
+              options:
+                hideScript: "[Script.SeptViorla00000h]"
+            - label: Vior'la Water Caste (Second Wrath Die)
+              trigger: dialog
+              script: "[Script.SeptViorla00001m]"
+              options:
+                hideScript: "[Script.SeptViorla00001h]"
+            - label: "Fire Caste: Run or Sprint (+1 Speed)"
+              trigger: manual
+              script: "[Script.SeptViorla00002m]"
+              options: {}
+            - label: Speed Back to Normal
+              trigger: endTurn
+              script: "[Script.SeptViorla00003m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SeptViorla
+        _key: "!actors.items.effects!NupbD5J6lKk5mdxL.rMFn7dCr2TcRZA0j.Q6CH77y8qHLe19Zl"
     folder: null
     sort: 0
     ownership:

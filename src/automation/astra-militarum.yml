@@ -32,14 +32,16 @@ rules:
   TakeCover:
     rules: [Take Cover!]
     transfer: *ordered
-    until: true
-    scripts: [{ add: { dn: 1 }, when: attack, if: 'this.actor.statuses.has("halfCover") || this.actor.statuses.has("fullCover")', targeter: true }]
-  AtAllCosts: { rules: [At All Costs!], transfer: *ordered, until: true, changes: [[system.combat.resilience.bonus, add, 2], [system.combat.determination.bonus, add, 2]] }
+    # Printed: until the start of the next turn of the Threat that received the Order. So are the next two, and Remain Vigilant!
+    scripts:
+      - { add: { dn: 1 }, when: attack, if: 'this.actor.statuses.has("halfCover") || this.actor.statuses.has("fullCover")', targeter: true }
+      - &itsNextTurn { trigger: startTurn, label: Until the Start of Its Next Turn, script: await this.effect.delete(); }
+  AtAllCosts: { rules: [At All Costs!], transfer: *ordered, changes: [[system.combat.resilience.bonus, add, 2], [system.combat.determination.bonus, add, 2]], scripts: [*itsNextTurn] }
   ShowThemSteel:
     rules: ["Show Them Steel, Show Them Contempt!"]
     transfer: *ordered
-    until: true
     changes: [[system.combat.resolve.bonus, add, 2], [system.combat.conviction.bonus, add, 2]]
+    scripts: [*itsNextTurn]
   GunnersKillOnSight: { rules: ["Gunners, Kill on Sight!"], transfer: *ordered, until: true, scripts: [{ add: { pool: 1 }, when: ranged }] }
   PinningFire:
     rules: [Pinning Fire!]
@@ -68,7 +70,7 @@ rules:
         script: |
           let { passiveAwareness } = this.actor.system.combat;
           if (passiveAwareness) passiveAwareness.bonus += game.settings.get("wrath-and-glory", "tier");
-      - { trigger: startTurn, label: Until the Start of Its Next Turn, script: await this.effect.delete(); }
+      - *itsNextTurn
   PoundThemToDust:
     rules: [Pound Them to Dust!]
     transfer: *ordered
@@ -94,7 +96,7 @@ rules:
     scripts:
       - trigger: dialog
         label: Suppression Fire!
-        hide: return !args.weapon?.isRanged || args.context.multi > 1 || !args.target?.system.combat.resolve; // one enemy, and a vehicle has no Resolve
+        hide: return !args.weapon?.isRanged || args.context.multi > 1 || !args.target?.system.combat.resolve?.total; // one enemy, and a vehicle has no Resolve
         activate: return true;
         submission: args.context.flags.suppressionFire = true;
         script: |

@@ -300,9 +300,29 @@ items:
     _id: 6nStWYNZj1nXisZz
     img: modules/wng-core/assets/factions/orks.svg
     system:
-      description: <p>The most warlike and traditional Ork clan, who favour brutal melee and getting stuck in.</p>
+      description: <p>When Ghazghkull makes a melee attack and rolls 1 or more Exalted Icons on the test, roll an additional die for each Exalted Icon rolled. These extra dice cannot themselves generate more dice.</p>
       group: CLAN
-    effects: []
+    effects:
+      - _id: kflfEf5W0zbD7Mdy
+        name: Goff
+        img: modules/wng-core/assets/factions/orks.svg
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Roll Again on 6
+              trigger: rollWeaponTest
+              script: "[Script.ExaltedMeleeDice]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ClanGoffs
+        _key: "!actors.items.effects!FtStK4S0ejZC5X5j.6nStWYNZj1nXisZz.kflfEf5W0zbD7Mdy"
     folder: null
     sort: 0
     ownership:
@@ -582,43 +602,6 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!FtStK4S0ejZC5X5j.03jbyfslsF8XKeK1"
-  - name: Goff
-    type: talent
-    _id: T4I17SULo4lCXKNg
-    img: modules/wng-core/assets/icons/talents/talent.webp
-    system:
-      effect: ""
-      cost: 0
-      requirements: ""
-      description: <p>When Ghazghkull makes a melee attack and rolls 1 or more Exalted Icons on the test, roll an additional die for each Exalted Icon rolled. These extra dice cannot themselves generate more dice.</p>
-      display: true
-    effects:
-      - _id: 86xqzvCco7st3C6P
-        name: Goff
-        img: modules/wng-core/assets/icons/talents/talent.webp
-        type: base
-        system:
-          transferData:
-            type: document
-            documentType: Actor
-          scriptData:
-            - label: Roll Again on 6
-              trigger: rollWeaponTest
-              script: "[Script.ExaltedMeleeDice]"
-              options: {}
-        disabled: false
-        transfer: true
-        statuses: []
-        flags:
-          wng-apocryphal-adversaries:
-            automation: Goff
-        _key: "!actors.items.effects!FtStK4S0ejZC5X5j.T4I17SULo4lCXKNg.86xqzvCco7st3C6P"
-    folder: null
-    sort: 0
-    ownership:
-      default: 0
-    flags: {}
-    _key: "!actors.items!FtStK4S0ejZC5X5j.T4I17SULo4lCXKNg"
   - name: Goffs Iz Da Best
     type: talent
     _id: 9xqUt6R8Kjc3pNrL

@@ -1,0 +1,40 @@
+name: THOUSAND SONS
+type: keyword
+_id: C94aRKIOnQuzeYT4
+img: modules/wng-core/assets/factions/chaos.svg
+folder: OxRhRkDtdsvNylmf
+sort: 0
+system:
+  description: <p>The Thousand Sons have spent countless years honing their psychic abilities to sublime perfection and deepening their sorcerous wisdom. Such favoured warriors enjoy a measure of Tzeentch’s mystical protection.</p><p>A THOUSAND SONS Threat adds +2 to its Psychic Mastery skill, +2 dice to its Determination, and it may roll Determination against Mortal Wounds. Must have the Mark of TZEENTCH.</p>
+  group: LEGION
+effects:
+  - _id: a7mrFIJo4UIS9UN2
+    name: Thousand Sons
+    img: modules/wng-core/assets/factions/chaos.svg
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Determination against Mortal Wounds
+          trigger: preTakeDamage
+          script: "[Script.MortalDetermi2jU]"
+          options: {}
+        - label: Thousand Sons
+          trigger: dialog
+          script: "[Script.ThousandSons001m]"
+          options:
+            hideScript: "[Script.NotDetermination]"
+            activateScript: "[Script.IsDetermination0]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: ThousandSons
+    _key: "!items.effects!C94aRKIOnQuzeYT4.a7mrFIJo4UIS9UN2"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!C94aRKIOnQuzeYT4"

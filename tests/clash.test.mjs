@@ -126,7 +126,7 @@ test("a rule that gives other weapons Inflict applies the Condition itself, and 
   assert.deepEqual(await strike(sacs, { melee: false }), []);
   assert.deepEqual(await strike(sacs, ownPoison), []);
 
-  const gorgon = items.find((i) => i.name === "Gorgon").effects[0]; // Tier 3
+  const gorgon = items.find((i) => i.name === "GORGON").effects[0]; // Tier 3
   assert.deepEqual(await strike(gorgon), poisoned(3));
   assert.deepEqual(await strike(gorgon, ownPoison), poisoned(6));
   assert.deepEqual(await strike(gorgon, { damage: {} }), []);

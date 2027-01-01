@@ -300,9 +300,54 @@ items:
     _id: jE8Z1BRHEIWYL8wy
     img: modules/wng-core/assets/factions/orks.svg
     system:
-      description: <p>The old-ways Ork clan of beast-hunters who shun high technology and favour squig mounts.</p>
+      description: <p>Zodgrod increases his Determination by +Tier dice. In addition, SQUIGS within 6m add +Tier ED to damage rolls for melee attacks after charging.</p>
       group: CLAN
-    effects: []
+    effects:
+      - _id: OrCYZsGbfDu5beOJ
+        name: Snakebite
+        img: modules/wng-core/assets/factions/orks.svg
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination
+              trigger: prepareBaseData
+              script: "[Script.Snakebite000000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Snakebite
+        _key: "!actors.items.effects!NdiJjE3HWfdqGDH2.jE8Z1BRHEIWYL8wy.OrCYZsGbfDu5beOJ"
+      - _id: CpnVoVaSvM4FFO7m
+        name: Snakebite (Aura)
+        img: modules/wng-core/assets/factions/orks.svg
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "6"
+            filter: return !this.actor.hasKeyword("SQUIG")
+          scriptData:
+            - label: Charging Squig
+              trigger: dialog
+              script: "[Script.Snakebite000jwJE]"
+              options:
+                hideScript: "[Script.NotMelee00000000]"
+                activateScript: "[Script.Snakebite000010a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Snakebite
+        _key: "!actors.items.effects!NdiJjE3HWfdqGDH2.jE8Z1BRHEIWYL8wy.CpnVoVaSvM4FFO7m"
     folder: null
     sort: 0
     ownership:
@@ -700,68 +745,6 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!NdiJjE3HWfdqGDH2.u0X1XuQROMVmCBo0"
-  - name: Snakebite
-    type: talent
-    _id: LV2Dp6Ngn0fstL8E
-    img: modules/wng-core/assets/icons/talents/talent.webp
-    system:
-      effect: ""
-      cost: 0
-      requirements: ""
-      description: <p>Zodgrod increases his Determination by +Tier dice. In addition, SQUIGS within 6m add +Tier ED to damage rolls for melee attacks after charging.</p>
-      display: true
-    effects:
-      - _id: OFsTdpQohkaz0yzY
-        name: Snakebite
-        img: modules/wng-core/assets/icons/talents/talent.webp
-        type: base
-        system:
-          transferData:
-            type: document
-            documentType: Actor
-          scriptData:
-            - label: Determination
-              trigger: prepareBaseData
-              script: "[Script.Snakebite000000m]"
-              options: {}
-        disabled: false
-        transfer: true
-        statuses: []
-        flags:
-          wng-apocryphal-adversaries:
-            automation: Snakebite
-        _key: "!actors.items.effects!NdiJjE3HWfdqGDH2.LV2Dp6Ngn0fstL8E.OFsTdpQohkaz0yzY"
-      - _id: cR3id2EkzUTFlOWp
-        name: Snakebite (Aura)
-        img: modules/wng-core/assets/icons/talents/talent.webp
-        type: base
-        system:
-          transferData:
-            type: aura
-            documentType: Actor
-            area:
-              radius: "6"
-            filter: return !this.actor.hasKeyword("SQUIG")
-          scriptData:
-            - label: Charging Squig
-              trigger: dialog
-              script: "[Script.Snakebite000jwJE]"
-              options:
-                hideScript: "[Script.NotMelee00000000]"
-                activateScript: "[Script.Snakebite000010a]"
-        disabled: false
-        transfer: true
-        statuses: []
-        flags:
-          wng-apocryphal-adversaries:
-            automation: Snakebite
-        _key: "!actors.items.effects!NdiJjE3HWfdqGDH2.LV2Dp6Ngn0fstL8E.cR3id2EkzUTFlOWp"
-    folder: null
-    sort: 0
-    ownership:
-      default: 0
-    flags: {}
-    _key: "!actors.items!NdiJjE3HWfdqGDH2.LV2Dp6Ngn0fstL8E"
   - name: Super Runts
     type: ability
     _id: fmkUaQJ1fJNUUY7w

@@ -1,0 +1,38 @@
+name: CULT OF THE RED GRIEF
+type: keyword
+_id: KO0iyP1312EzU7wM
+img: modules/wng-core/assets/factions/aeldari.svg
+folder: 0TcNl4fhEIsaMbTo
+sort: 0
+system:
+  description: <p>The Cult of the Red Grief seek to attack so swiftly that few even know an attack has begun before the first drops of blood are shed. They are lethally fast and compete amongst themselves to be the first into battle.</p><p>The character’s Speed is increased by +Tier when they Advance or Charge.</p>
+  group: WYCH
+effects:
+  - _id: 7vXiPp5t6swTIsEO
+    name: Cult of the Red Grief
+    img: modules/wng-core/assets/factions/aeldari.svg
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Advance or Charge (+Tier Speed)
+          trigger: manual
+          script: "[Script.CultRedGrief000m]"
+          options: {}
+        - label: Speed Back to Normal
+          trigger: endTurn
+          script: "[Script.CultRedGrief001m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: CultRedGrief
+    _key: "!items.effects!KO0iyP1312EzU7wM.7vXiPp5t6swTIsEO"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!KO0iyP1312EzU7wM"

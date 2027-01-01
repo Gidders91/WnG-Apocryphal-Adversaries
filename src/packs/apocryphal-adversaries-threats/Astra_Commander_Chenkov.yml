@@ -990,9 +990,9 @@ items:
                 hideScript: "[Script.TakeCover000000h]"
                 activateScript: "[Script.TakeCover000000a]"
                 targeter: true
-            - label: Ends on the Source's Next Turn
-              trigger: updateCombat
-              script: "[Script.UntilSourceTurn0]"
+            - label: Until the Start of Its Next Turn
+              trigger: startTurn
+              script: "[Script.TakeCover000001m]"
               options: {}
         disabled: false
         transfer: true
@@ -1318,9 +1318,9 @@ items:
             documentType: Actor
             filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.sameSideAs(this.effect.sourceActor);
           scriptData:
-            - label: Ends on the Source's Next Turn
-              trigger: updateCombat
-              script: "[Script.UntilSourceTurn0]"
+            - label: Until the Start of Its Next Turn
+              trigger: startTurn
+              script: "[Script.AtAllCosts00000m]"
               options: {}
           changes:
             - key: system.combat.resilience.bonus
@@ -1391,9 +1391,9 @@ items:
             documentType: Actor
             filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.sameSideAs(this.effect.sourceActor);
           scriptData:
-            - label: Ends on the Source's Next Turn
-              trigger: updateCombat
-              script: "[Script.UntilSourceTurn0]"
+            - label: Until the Start of Its Next Turn
+              trigger: startTurn
+              script: "[Script.ShowThemSteel00m]"
               options: {}
           changes:
             - key: system.combat.resolve.bonus

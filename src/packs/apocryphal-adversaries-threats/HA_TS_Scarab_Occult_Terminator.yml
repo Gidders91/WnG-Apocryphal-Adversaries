@@ -301,6 +301,7 @@ items:
     img: icons/svg/eye.svg
     system:
       description: <p>Bears the Mark of Tzeentch.</p>
+      group: MARK OF CHAOS
     effects: []
     folder: null
     sort: 0
@@ -324,10 +325,37 @@ items:
   - name: THOUSAND SONS
     type: keyword
     _id: tRJeFCkYeYVbMeKJ
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
-      description: <p>Of the Thousand Sons Legion.</p>
-    effects: []
+      description: <p>The Thousand Sons have spent countless years honing their psychic abilities to sublime perfection and deepening their sorcerous wisdom. Such favoured warriors enjoy a measure of Tzeentch’s mystical protection.</p><p>A THOUSAND SONS Threat adds +2 to its Psychic Mastery skill, +2 dice to its Determination, and it may roll Determination against Mortal Wounds. Must have the Mark of TZEENTCH.</p>
+      group: LEGION
+    effects:
+      - _id: gv0cIaKE3Tf3APX1
+        name: Thousand Sons
+        img: modules/wng-core/assets/factions/chaos.svg
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDetermi2jU]"
+              options: {}
+            - label: Thousand Sons
+              trigger: dialog
+              script: "[Script.ThousandSons001m]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ThousandSons
+        _key: "!actors.items.effects!a7quceEAjUGUBrBJ.tRJeFCkYeYVbMeKJ.gv0cIaKE3Tf3APX1"
     folder: null
     sort: 0
     ownership:
@@ -895,7 +923,7 @@ items:
         dn: null
         type: ""
     effects:
-      - _id: Izjyl1ObT6mYfreI
+      - _id: gP1rshyMs1PfpUMA
         name: Determination
         img: modules/wng-core/assets/icons/abilities/ability.webp
         type: base
@@ -904,12 +932,6 @@ items:
             type: document
             documentType: Actor
           scriptData:
-            - label: Thousand Sons
-              trigger: dialog
-              script: "[Script.ThousandSoMIY00m]"
-              options:
-                hideScript: "[Script.NotDetermination]"
-                activateScript: "[Script.IsDetermination0]"
             - label: All is Dust
               trigger: dialog
               script: "[Script.AllIsDustDice00m]"
@@ -929,8 +951,8 @@ items:
         statuses: []
         flags:
           wng-apocryphal-adversaries:
-            automation: ThousandSonsDice, AllIsDustDice, DetMortalWounds, DetRerollOnes
-        _key: "!actors.items.effects!a7quceEAjUGUBrBJ.kqXdyZEg24dwfZNr.Izjyl1ObT6mYfreI"
+            automation: AllIsDustDice, DetMortalWounds, DetRerollOnes
+        _key: "!actors.items.effects!a7quceEAjUGUBrBJ.kqXdyZEg24dwfZNr.gP1rshyMs1PfpUMA"
     folder: null
     sort: 0
     ownership:

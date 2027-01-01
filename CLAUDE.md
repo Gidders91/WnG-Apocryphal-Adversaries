@@ -100,8 +100,11 @@ After changing a rule or a source, in this order:
   compares every copy with its item, so change both. Where a stat block prints the rule in its own words, the sheet keeps them, and the test counts it.
 - **Separate entries.** What a PDF prints outside the stat blocks, with a heading or a table row of its own, is an item of its own: Dynasties, Clans, Legions,
   Philosophies of War, disciplines, weapon tables. The item follows that entry, a sheet follows its own stat block, and the notes list where the two differ.
-- **Rules of a keyword.** DEATH GUARD is a keyword in the keyword group LEGION, and the rule of the Death Guard is on that keyword: text, group and effect, as
-  the premium modules build a Chapter. It is never a talent. Every sheet with the keyword carries the rule.
+- **Rules of a keyword.** The rule that a keyword gives is on the keyword: text, effect and keyword group, as the premium modules build a Chapter. It is never
+  a talent. Every sheet with the keyword carries all three, and where the stat block prints the rule in its own words, the sheet has those. Groups: LEGION (Renegade
+  Warbands too), CLAN, DYNASTY, CRAFTWORLD, SEPT, KABAL, WYCH, COVEN, HIVE FLEET. Placeholders such as [LEGION] have the group as well. The name is the one the
+  stat blocks print, because `hasKeyword` compares it letter by letter: GOFF, not GOFFS. The tool names the effect "Goff".
+- **Orders.** "Until the start of its next turn" is the turn of the Threat that received the Order, as printed.
 - **Names.** Only the printed name: "Command the Damned", not "Ruin: Command the Damned", and "Toxin Sacs", not "Biomorph: Toxin Sacs". The folder says what
   an item is. A test fails on a name that begins with "Xxx:". Battlecry, Action, Ruin, Wrath, Complication, Reaction,
   Determination and Annihilation go into the ability's type (`abilityType`), which the sheet shows as a heading. A rule can ask for it: `ability: wrath`.

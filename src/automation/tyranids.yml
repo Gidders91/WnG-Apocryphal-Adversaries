@@ -280,8 +280,11 @@ rules:
     scripts: [{ add: { ed: 2 }, when: melee }]
 
   # ---- Hive Fleets
+  Behemoth: { types: [keyword], rules: [BEHEMOTH], scripts: [{ speed: tier, label: Charge }] }
+  Kraken: { types: [keyword], rules: [KRAKEN], scripts: [{ speed: tier, label: Run or Sprint }] }
   Gorgon:
-    rules: ["Gorgon"]
+    types: [keyword]
+    rules: [GORGON]
     scripts:
       - trigger: prepareOwnedItemBaseData
         label: Inflict (Poisoned Tier)
@@ -300,16 +303,20 @@ rules:
           let [, value] = weapon.system.traits.has("inflict")?.rating.match(/poisoned (\d+)/i) || [];
           if (value) await args.actor.addCondition("poisoned", { "wrath-and-glory": { value: Number(value) } });
   Hydra:
-    rules: ["Hydra"]
+    types: [keyword]
+    rules: [HYDRA]
     scripts: [{ add: { pool: tier }, when: melee, if: args.actor.isMob }]
   Jormungandr:
-    rules: ["Jormungandr"]
+    types: [keyword]
+    rules: [JORMUNGANDR]
     scripts: [{ trigger: prepareBaseData, label: Defence, script: 'this.actor.system.combat.defence.bonus += game.settings.get("wrath-and-glory", "tier");' }]
   Kronos:
-    rules: ["Kronos"]
+    types: [keyword]
+    rules: [KRONOS]
     scripts: [{ add: { pool: tier }, when: ranged, if: args.fields.aim }]
   Leviathan:
-    rules: ["Leviathan"]
+    types: [keyword]
+    rules: [LEVIATHAN]
     scripts:
       - { add: { pool: tier }, when: determination }
       - trigger: preTakeDamage

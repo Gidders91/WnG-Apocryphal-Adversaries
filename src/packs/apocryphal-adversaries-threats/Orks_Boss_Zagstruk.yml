@@ -300,9 +300,29 @@ items:
     _id: ytfo3a4DQurAanIf
     img: modules/wng-core/assets/factions/orks.svg
     system:
-      description: <p>The most warlike and traditional Ork clan, who favour brutal melee and getting stuck in.</p>
+      description: <p>When Zagstruk makes a melee attack and rolls 1 or more Exalted Icons on the test, roll an additional die for each Exalted Icon rolled. These extra dice cannot themselves generate more dice.</p>
       group: CLAN
-    effects: []
+    effects:
+      - _id: 5SZz7l4POA6atVng
+        name: Goff
+        img: modules/wng-core/assets/factions/orks.svg
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Roll Again on 6
+              trigger: rollWeaponTest
+              script: "[Script.ExaltedMeleeDice]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ClanGoffs
+        _key: "!actors.items.effects!G0OonDojZ48F6F5O.ytfo3a4DQurAanIf.5SZz7l4POA6atVng"
     folder: null
     sort: 0
     ownership:
@@ -682,43 +702,6 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!G0OonDojZ48F6F5O.xt5C1uRjB8X2FvUj"
-  - name: Goff
-    type: talent
-    _id: RFuxPRbahwnRRXQD
-    img: modules/wng-core/assets/icons/talents/talent.webp
-    system:
-      effect: ""
-      cost: 0
-      requirements: ""
-      description: <p>When Zagstruk makes a melee attack and rolls 1 or more Exalted Icons on the test, roll an additional die for each Exalted Icon rolled. These extra dice cannot themselves generate more dice.</p>
-      display: true
-    effects:
-      - _id: 1qKhsrzYUgt7dRke
-        name: Goff
-        img: modules/wng-core/assets/icons/talents/talent.webp
-        type: base
-        system:
-          transferData:
-            type: document
-            documentType: Actor
-          scriptData:
-            - label: Roll Again on 6
-              trigger: rollWeaponTest
-              script: "[Script.ExaltedMeleeDice]"
-              options: {}
-        disabled: false
-        transfer: true
-        statuses: []
-        flags:
-          wng-apocryphal-adversaries:
-            automation: Goff
-        _key: "!actors.items.effects!G0OonDojZ48F6F5O.RFuxPRbahwnRRXQD.1qKhsrzYUgt7dRke"
-    folder: null
-    sort: 0
-    ownership:
-      default: 0
-    flags: {}
-    _key: "!actors.items!G0OonDojZ48F6F5O.RFuxPRbahwnRRXQD"
   - name: Mob Rule
     type: talent
     _id: bETEbAfUED7qKnsn

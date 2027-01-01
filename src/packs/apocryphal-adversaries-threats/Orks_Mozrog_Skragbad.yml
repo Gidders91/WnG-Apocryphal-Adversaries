@@ -300,9 +300,54 @@ items:
     _id: x6JutBnNqFsNoAgz
     img: modules/wng-core/assets/factions/orks.svg
     system:
-      description: <p>The old-ways Ork clan of beast-hunters who shun high technology and favour squig mounts.</p>
+      description: <p>Mozrog increases his Determination by +Tier dice. In addition, Big Chompa adds +Tier ED to damage rolls for melee attacks after charging.</p>
       group: CLAN
-    effects: []
+    effects:
+      - _id: y0m8RrzpBCGJl4Y4
+        name: Snakebite
+        img: modules/wng-core/assets/factions/orks.svg
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination
+              trigger: prepareBaseData
+              script: "[Script.SnakebiteMC6T00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SnakebiteMozrog
+        _key: "!actors.items.effects!o4l2wkHvtHjO1VLE.x6JutBnNqFsNoAgz.y0m8RrzpBCGJl4Y4"
+      - _id: NOV9DUJf63XEKfFw
+        name: Snakebite (Big Chompa)
+        img: modules/wng-core/assets/factions/orks.svg
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "6"
+            filter: return !/chompa/i.test(this.actor.name)
+          scriptData:
+            - label: Charging Big Chompa
+              trigger: dialog
+              script: "[Script.SnakebiteeSTJGHd]"
+              options:
+                hideScript: "[Script.NotMelee00000000]"
+                activateScript: "[Script.SnakebiteMC6T10a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SnakebiteMozrog
+        _key: "!actors.items.effects!o4l2wkHvtHjO1VLE.x6JutBnNqFsNoAgz.NOV9DUJf63XEKfFw"
     folder: null
     sort: 0
     ownership:
@@ -623,68 +668,6 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!o4l2wkHvtHjO1VLE.XNXMvQ3pXJyzgUT4"
-  - name: Snakebite
-    type: talent
-    _id: tNIqVam0QlX6II5p
-    img: modules/wng-core/assets/icons/talents/talent.webp
-    system:
-      effect: ""
-      cost: 0
-      requirements: ""
-      description: <p>Mozrog increases his Determination by +Tier dice. In addition, Big Chompa adds +Tier ED to damage rolls for melee attacks after charging.</p>
-      display: true
-    effects:
-      - _id: iOU94ZoLkcQTErs7
-        name: Snakebite
-        img: modules/wng-core/assets/icons/talents/talent.webp
-        type: base
-        system:
-          transferData:
-            type: document
-            documentType: Actor
-          scriptData:
-            - label: Determination
-              trigger: prepareBaseData
-              script: "[Script.SnakebiteMC6T00m]"
-              options: {}
-        disabled: false
-        transfer: true
-        statuses: []
-        flags:
-          wng-apocryphal-adversaries:
-            automation: SnakebiteMozrog
-        _key: "!actors.items.effects!o4l2wkHvtHjO1VLE.tNIqVam0QlX6II5p.iOU94ZoLkcQTErs7"
-      - _id: 9QcELvUXEc6LfZHo
-        name: Snakebite (Big Chompa)
-        img: modules/wng-core/assets/icons/talents/talent.webp
-        type: base
-        system:
-          transferData:
-            type: aura
-            documentType: Actor
-            area:
-              radius: "6"
-            filter: return !/chompa/i.test(this.actor.name)
-          scriptData:
-            - label: Charging Big Chompa
-              trigger: dialog
-              script: "[Script.SnakebiteeSTJGHd]"
-              options:
-                hideScript: "[Script.NotMelee00000000]"
-                activateScript: "[Script.SnakebiteMC6T10a]"
-        disabled: false
-        transfer: true
-        statuses: []
-        flags:
-          wng-apocryphal-adversaries:
-            automation: SnakebiteMozrog
-        _key: "!actors.items.effects!o4l2wkHvtHjO1VLE.tNIqVam0QlX6II5p.9QcELvUXEc6LfZHo"
-    folder: null
-    sort: 0
-    ownership:
-      default: 0
-    flags: {}
-    _key: "!actors.items!o4l2wkHvtHjO1VLE.tNIqVam0QlX6II5p"
   - name: Big Chompa
     type: talent
     _id: olMdNkF0YJzhWOI6

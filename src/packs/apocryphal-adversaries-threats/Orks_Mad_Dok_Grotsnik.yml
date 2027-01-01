@@ -300,9 +300,45 @@ items:
     _id: rQmJvzZpJFXyzNyb
     img: modules/wng-core/assets/factions/orks.svg
     system:
-      description: <p>The looting, superstitious Ork clan who daub themselves blue for luck and scavenge the best gear from the battlefield.</p>
+      description: <p>Grotsnik's Resilience is increased by +1, and he rolls +1 die for Determination (both included). Further, the Threat may re-roll a single die on any attack, skill test, or damage roll.</p>
       group: CLAN
-    effects: []
+    effects:
+      - _id: 9yIFVrLXA74LLJE2
+        name: Deathskullz
+        img: modules/wng-core/assets/factions/orks.svg
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Deathskullz
+              trigger: dialog
+              script: "[Script.ClanDeathsn0M00m]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+            - label: Deathskullz
+              trigger: rollTest
+              script: "[Script.ClanDeathsn0M01m]"
+              options: {}
+            - label: Deathskullz
+              trigger: rollTest
+              script: "[Script.ClanDeathsn0M02m]"
+              options: {}
+          changes:
+            - key: system.combat.resilience.bonus
+              type: add
+              value: 1
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ClanDeathskulls
+        _key: "!actors.items.effects!well3ozbjt4VRwwB.rQmJvzZpJFXyzNyb.9yIFVrLXA74LLJE2"
     folder: null
     sort: 0
     ownership:
@@ -604,55 +640,6 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!well3ozbjt4VRwwB.YlNSDjvsqKjPplki"
-  - name: Deathskullz
-    type: talent
-    _id: 9rQz2NUvPiLc1OmM
-    img: modules/wng-core/assets/icons/talents/talent.webp
-    system:
-      effect: ""
-      cost: 0
-      requirements: ""
-      description: <p>Grotsnik's Resilience is increased by +1, and he rolls +1 die for Determination (both included). Further, the Threat may re-roll a single die on any attack, skill test, or damage roll.</p>
-      display: true
-    effects:
-      - _id: uW8Sn3swAYwzsZA5
-        name: Deathskullz
-        img: modules/wng-core/assets/icons/talents/talent.webp
-        type: base
-        system:
-          transferData:
-            type: document
-            documentType: Actor
-          scriptData:
-            - label: Deathskullz
-              trigger: rollTest
-              script: "[Script.Deathskull6NH00m]"
-              options: {}
-            - label: Deathskullz
-              trigger: dialog
-              script: "[Script.Deathskullrz400m]"
-              options:
-                hideScript: "[Script.NotDetermination]"
-                activateScript: "[Script.IsDetermination0]"
-          changes:
-            - key: system.combat.resilience.bonus
-              type: add
-              value: 1
-              phase: initial
-              priority: null
-        disabled: false
-        transfer: true
-        statuses: []
-        flags:
-          wng-apocryphal-adversaries:
-            automation: DeathskullzReroll, DeathskullzGrotsnik
-        _key: "!actors.items.effects!well3ozbjt4VRwwB.9rQz2NUvPiLc1OmM.uW8Sn3swAYwzsZA5"
-    folder: null
-    sort: 0
-    ownership:
-      default: 0
-    flags: {}
-    _key: "!actors.items!well3ozbjt4VRwwB.9rQz2NUvPiLc1OmM"
   - name: "'Ere We Go!"
     type: talent
     _id: getlpkwQsB0pjR2V

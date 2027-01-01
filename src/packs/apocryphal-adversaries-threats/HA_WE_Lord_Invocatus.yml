@@ -301,6 +301,7 @@ items:
     img: icons/svg/eye.svg
     system:
       description: <p>Bears the Mark of Khorne.</p>
+      group: MARK OF CHAOS
     effects: []
     folder: null
     sort: 0
@@ -324,10 +325,33 @@ items:
   - name: WORLD EATERS
     type: keyword
     _id: yzKEIumSrmJbJ4Ba
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
-      description: <p>Of the World Eaters Legion.</p>
-    effects: []
+      description: <p>Angron’s sons hurl themselves towards their foe, intent on tearing them apart in a brutal whirlwind of violence.</p><p>When a WORLD EATERS Threat takes the Charge action, add +1 ED to the attack’s damage. Must have the Mark of KHORNE.</p>
+      group: LEGION
+    effects:
+      - _id: lNePDyKFF7yV62xs
+        name: World Eaters
+        img: modules/wng-core/assets/factions/chaos.svg
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: World Eaters
+              trigger: dialog
+              script: "[Script.WorldEaters0000m]"
+              options:
+                hideScript: "[Script.WorldEaters0000h]"
+                activateScript: "[Script.WorldEaters0000a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: WorldEaters
+        _key: "!actors.items.effects!eZkENVgZr83JXwtv.yzKEIumSrmJbJ4Ba.lNePDyKFF7yV62xs"
     folder: null
     sort: 0
     ownership:
@@ -853,45 +877,6 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!eZkENVgZr83JXwtv.hAtSah5MphdhaD0x"
-  - name: World Eaters [Legion]
-    type: talent
-    _id: Ha6gyOqVHqYmyiGE
-    img: modules/wng-core/assets/icons/talents/talent.webp
-    system:
-      effect: ""
-      cost: 0
-      requirements: ""
-      description: <p>Angron’s sons hurl themselves towards their foe, intent on tearing them apart in a brutal whirlwind of violence.</p><p>When a WORLD EATERS Threat takes the Charge action, add +1 ED to the attack’s damage. Must have the Mark of KHORNE.</p>
-      display: true
-    effects:
-      - _id: HFGRY3zRoEpR8Zdk
-        name: World Eaters [Legion]
-        img: modules/wng-core/assets/icons/talents/talent.webp
-        type: base
-        system:
-          transferData:
-            type: document
-            documentType: Actor
-          scriptData:
-            - label: World Eaters [Legion]
-              trigger: dialog
-              script: "[Script.WorldEaters0000m]"
-              options:
-                hideScript: "[Script.WorldEaters0000h]"
-                activateScript: "[Script.WorldEaters0000a]"
-        disabled: false
-        transfer: true
-        statuses: []
-        flags:
-          wng-apocryphal-adversaries:
-            automation: WorldEaters
-        _key: "!actors.items.effects!eZkENVgZr83JXwtv.Ha6gyOqVHqYmyiGE.HFGRY3zRoEpR8Zdk"
-    folder: null
-    sort: 0
-    ownership:
-      default: 0
-    flags: {}
-    _key: "!actors.items!eZkENVgZr83JXwtv.Ha6gyOqVHqYmyiGE"
   - name: Road of Eight Bloody Steps
     type: ability
     _id: d2sbOFsMJK7g0L0g

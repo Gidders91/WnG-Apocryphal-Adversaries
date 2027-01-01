@@ -14,7 +14,7 @@ scripts:
   AgainstResolve: |
     $FullResolve
     args.fields.difficulty = resolve(args.target);
-  NoResolve: return !args.target?.system.combat.resolve; // a vehicle has none
+  NoResolve: return !args.target?.system.combat.resolve?.total; // a vehicle has none
   ExaltedMeleeDice: |
     let exalted = args.result.dice.filter(d => d.result == 6).length;
     if (!args.weapon?.isMelee || !exalted || args.testData.edit.pool > 0) return;
@@ -161,16 +161,19 @@ rules:
           - { trigger: dialog, label: Use Stealth Pool, script: $StealthPool, hide: $AfterFirstRound }
   BloodAxe:
     # As if in Heavy Cover, so it does not add to the cover the Ork already has
-    rules: [Blood Axe, Blood Axes]
+    types: [keyword]
+    rules: [BLOOD AXE]
     scripts:
       - label: Ranged Attack from 18m or More
         add: { dn: 'this.actor.statuses.has("fullCover") ? 0 : this.actor.statuses.has("halfCover") ? 1 : 2' }
         when: ranged
         if: args.fields.distance >= 18
         targeter: true
-  # The other Clans, as the book prints them for a Threat of your own. The named Orks have theirs on the sheet
+  # The other Clans. Where a named Ork prints the rule in words of its own, "text" tells the two apart
   ClanBadMoons:
-    rules: [Bad Moons]
+    types: [keyword]
+    rules: [BAD MOON]
+    skipActors: [Nazdreg Ug Urdgrub]
     scripts:
       - trigger: prepareOwnedItemBaseData
         label: Longer Ranges
@@ -178,27 +181,42 @@ rules:
           if (args.item.type != "weapon" || !args.item.system.isRanged) return;
           $ExtendRange
       - { trait: [rending, 1], when: ranged, label: Rending (1) }
+  # His Stikkbomb prints neither
+  ClanBadMoonsNazdreg:
+    types: [keyword]
+    rules: [BAD MOON]
+    only: [Nazdreg Ug Urdgrub]
+    scripts:
+      - trigger: prepareOwnedItemBaseData
+        label: Longer Ranges
+        script: |
+          if (args.item.type != "weapon" || !args.item.system.isRanged || args.item.system.category == "grenade-missile") return;
+          $ExtendRange
+      - { trait: [rending, 1], when: ranged, weapon: Blast-X, label: Rending (1) }
   ClanDeathskulls:
-    rules: [Deathskulls]
+    types: [keyword]
+    rules: [DEATHSKULLZ]
     changes: [[system.combat.resilience.bonus, add, 1]]
     scripts:
       - { add: { pool: 1 }, when: determination }
       - { note: "May re-roll one die, on the test or on the damage roll", when: attack }
       - { note: May re-roll one die, when: skill, if: "!args.weapon" }
   ClanEvilSunz:
-    # Wazdakka's sheet has the Speed included
-    rules: [Evil Sunz]
-    items: true
+    types: [keyword]
+    rules: [EVIL SUNZ]
     changes: [[system.combat.speed, add, 2]]
   ClanGoffs:
-    rules: [Goffs]
-    changes: [[system.attributes.strength.bonus, add, 1]]
+    types: [keyword]
+    rules: [GOFF]
     scripts: [{ trigger: rollWeaponTest, label: Roll Again on 6, script: $ExaltedMeleeDice }]
+  ClanGoffsStrength: { types: [keyword], rules: [GOFF], text: "adds \\+1 to its Strength", changes: [[system.attributes.strength.bonus, add, 1]] }
   ClanSnakebites:
-    rules: [Snakebites]
+    types: [keyword]
+    rules: [SNAKEBITE]
+    text: owned, ridden
     effects:
       - scripts: [{ add: { pool: tier }, when: determination }]
-      - name: Snakebites (Squigs)
+      - name: Snakebite (Squigs)
         transfer: { target: true, ally: SQUIG }
         scripts: [{ add: { ed: tier }, when: melee, if: charging }]
   ThunderousImpact:
@@ -206,11 +224,6 @@ rules:
     set: { test: { self: true, dn: null, type: skill, specification: pilot } }
     effects:
       - { condition: prone, transfer: target }
-  Goff:
-    rules: [Goff]
-    effects:
-      - scripts:
-          - { trigger: rollWeaponTest, label: Roll Again on 6, script: $ExaltedMeleeDice }
   Kan:
     rules: [Kan]
     effects:
@@ -260,7 +273,8 @@ rules:
         scripts:
           - { note: May re-roll 1s, when: attack }
   Freebooter:
-    rules: [Freebooter, Freebooterz]
+    types: [keyword]
+    rules: [FREEBOOTER]
     effects:
       - transfer: { aura: 25, filter: 'return !this.actor.hasKeyword(["FREEBOOTER", "FREEBOOTERZ"])' }
         scripts:
@@ -328,7 +342,8 @@ rules:
           - { trigger: dialog, label: Two Killsaws - Single Target, script: args.fields.ed.value += 6;, hide: $IsMulti }
           - { trigger: dialog, label: Two Killsaws - Multi-Attack, script: $MultiAttackLess2, hide: $NotMulti, activate: $IsMulti }
   SnakebiteMozrog:
-    rules: [Snakebite]
+    types: [keyword]
+    rules: [SNAKEBITE]
     text: Big Chompa
     effects:
       - scripts:
@@ -339,7 +354,8 @@ rules:
         scripts:
           - { trigger: dialog, label: Charging Big Chompa, script: $TierED, hide: $NotMelee, activate: return args.fields.charging; }
   Snakebite:
-    rules: [Snakebite]
+    types: [keyword]
+    rules: [SNAKEBITE]
     text: SQUIGS within
     effects:
       - scripts:
@@ -829,7 +845,6 @@ rules:
           if (args.context.rollClass != "ResolveTest" || args.result.isSuccess) return;
           if ((await new Roll("1d6").evaluate()).total >= 4) await this.actor.addCondition("frenzied");
   BadInfluence: { rules: [Bad Influence], condition: frenzied, transfer: { target: true, ally: ORK } }
-  DeathskullzReroll: { rules: [Deathskullz], text: may re-roll a single die, scripts: [{ note: May re-roll one die, when: skill }] }
   KillsawRampage:
     rules: [Killsaw Rampage]
     scripts:
@@ -839,11 +854,6 @@ rules:
   RampageAgain: { rules: [Rampage], scripts: [{ note: "Wrath Critical: move up to 2d3m and attack again with a different weapon", when: attack, if: args.result.isWrathCritical }] }
 
   # ---- Bonuses the stat block already includes
-  DeathskullzGrotsnik:
-    rules: [Deathskullz]
-    text: Resilience is increased by \+1
-    changes: [[system.combat.resilience.bonus, add, 1]]
-    scripts: [{ add: { pool: 1 }, when: determination }]
   Reluctant: { rules: [Reluctant], changes: [[system.combat.resolve.bonus, add, -2]] }
   EasilyTerrified: { rules: [Easily Terrified], text: have a Resolve of 0, changes: [[system.combat.resolve.bonus, add, -1]] }
 

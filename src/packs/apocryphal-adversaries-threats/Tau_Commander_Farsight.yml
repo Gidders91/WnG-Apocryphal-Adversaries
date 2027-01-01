@@ -313,8 +313,37 @@ items:
     _id: jAfMdta6WRZpRbsP
     img: icons/svg/target.svg
     system:
-      description: <p>Of the breakaway Farsight Enclaves.</p>
-    effects: []
+      description: "<p>The Farsight Enclaves are a series of heavily fortified T'au colony worlds that are independent and indeed opposed to the rule of the T'au Empire. They are led or ruled by the legendary T'au Fire Caste Commander Farsight and lie on the far side of the Damocles Gulf region of the Segmentum Ultima in the Eastern Fringe of the Milky Way Galaxy.</p><p>All T’au from the Farsight Enclaves are rebels, free from the dogma and deceptions of the Ethereals, and add +2 to their Conviction.</p><p>Fire caste T’au from the Farsight Enclaves are drilled to engage enemies at close range: they add an extra +2 to all attacks made against enemies within 9m.</p>"
+      group: SEPT
+    effects:
+      - _id: uREK7b5nGaVd7G5X
+        name: Farsight Enclaves
+        img: icons/svg/target.svg
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Farsight Enclaves within 9m
+              trigger: dialog
+              script: "[Script.SeptFarsight000m]"
+              options:
+                hideScript: "[Script.SeptFarsight000h]"
+                activateScript: "[Script.SeptFarsight000a]"
+            - label: Conviction +2
+              trigger: dialog
+              script: "[Script.SeptFarsigvQ800m]"
+              options:
+                hideScript: "[Script.SeptFarsigvQ800h]"
+                activateScript: "[Script.SeptFarsigvQ800a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SeptFarsight, SeptFarsightCommander
+        _key: "!actors.items.effects!vD8nw3slh8e0MUd3.jAfMdta6WRZpRbsP.uREK7b5nGaVd7G5X"
     folder: null
     sort: 0
     ownership:

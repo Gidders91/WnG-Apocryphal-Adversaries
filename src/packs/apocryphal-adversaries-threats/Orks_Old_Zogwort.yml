@@ -300,9 +300,54 @@ items:
     _id: qHX0yLrMFakprYup
     img: modules/wng-core/assets/factions/orks.svg
     system:
-      description: <p>The old-ways Ork clan of beast-hunters who shun high technology and favour squig mounts.</p>
+      description: <p>Zogwort increases his Determination by +Tier dice. In addition, SQUIGS within 6m add +Tier ED to damage rolls for melee attacks after charging.</p>
       group: CLAN
-    effects: []
+    effects:
+      - _id: rWhOX7b4yVHHzCPR
+        name: Snakebite
+        img: modules/wng-core/assets/factions/orks.svg
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination
+              trigger: prepareBaseData
+              script: "[Script.Snakebite000000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Snakebite
+        _key: "!actors.items.effects!cTHZvrqtVog0oc4p.qHX0yLrMFakprYup.rWhOX7b4yVHHzCPR"
+      - _id: mNHv9vnOSnrtB2LK
+        name: Snakebite (Aura)
+        img: modules/wng-core/assets/factions/orks.svg
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "6"
+            filter: return !this.actor.hasKeyword("SQUIG")
+          scriptData:
+            - label: Charging Squig
+              trigger: dialog
+              script: "[Script.Snakebite000jwJE]"
+              options:
+                hideScript: "[Script.NotMelee00000000]"
+                activateScript: "[Script.Snakebite000010a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Snakebite
+        _key: "!actors.items.effects!cTHZvrqtVog0oc4p.qHX0yLrMFakprYup.mNHv9vnOSnrtB2LK"
     folder: null
     sort: 0
     ownership:
@@ -605,68 +650,6 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!cTHZvrqtVog0oc4p.oSldkmXvCmdAw73V"
-  - name: Snakebite
-    type: talent
-    _id: oeEDsXW1IK9G5w5a
-    img: modules/wng-core/assets/icons/talents/talent.webp
-    system:
-      effect: ""
-      cost: 0
-      requirements: ""
-      description: <p>Zogwort increases his Determination by +Tier dice. In addition, SQUIGS within 6m add +Tier ED to damage rolls for melee attacks after charging.</p>
-      display: true
-    effects:
-      - _id: kNCNdgfZkySMTkle
-        name: Snakebite
-        img: modules/wng-core/assets/icons/talents/talent.webp
-        type: base
-        system:
-          transferData:
-            type: document
-            documentType: Actor
-          scriptData:
-            - label: Determination
-              trigger: prepareBaseData
-              script: "[Script.Snakebite000000m]"
-              options: {}
-        disabled: false
-        transfer: true
-        statuses: []
-        flags:
-          wng-apocryphal-adversaries:
-            automation: Snakebite
-        _key: "!actors.items.effects!cTHZvrqtVog0oc4p.oeEDsXW1IK9G5w5a.kNCNdgfZkySMTkle"
-      - _id: yyvXN2VxgULDZX16
-        name: Snakebite (Aura)
-        img: modules/wng-core/assets/icons/talents/talent.webp
-        type: base
-        system:
-          transferData:
-            type: aura
-            documentType: Actor
-            area:
-              radius: "6"
-            filter: return !this.actor.hasKeyword("SQUIG")
-          scriptData:
-            - label: Charging Squig
-              trigger: dialog
-              script: "[Script.Snakebite000jwJE]"
-              options:
-                hideScript: "[Script.NotMelee00000000]"
-                activateScript: "[Script.Snakebite000010a]"
-        disabled: false
-        transfer: true
-        statuses: []
-        flags:
-          wng-apocryphal-adversaries:
-            automation: Snakebite
-        _key: "!actors.items.effects!cTHZvrqtVog0oc4p.oeEDsXW1IK9G5w5a.yyvXN2VxgULDZX16"
-    folder: null
-    sort: 0
-    ownership:
-      default: 0
-    flags: {}
-    _key: "!actors.items!cTHZvrqtVog0oc4p.oeEDsXW1IK9G5w5a"
   - name: WAAAGH! Energy
     type: talent
     _id: XVczEgcg66SrxA9S

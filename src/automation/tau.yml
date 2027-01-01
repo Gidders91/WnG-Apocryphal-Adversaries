@@ -403,7 +403,8 @@ rules:
 
   # ---- Septs
   SeptBorkan:
-    rules: ["Bork'an"]
+    types: [keyword]
+    rules: ["BORK'AN"]
     scripts:
       - { label: "Bork'an Earth Caste", add: { pool: 2 }, when: skill, if: 'args.actor.hasKeyword("EARTH CASTE") && ["medicae", "scholar", "tech"].includes(args.skill)' }
       - trigger: prepareOwnedItemBaseData
@@ -412,20 +413,33 @@ rules:
           if (args.item.type != "weapon" || !args.item.system.isRanged || !this.actor.hasKeyword("FIRE CASTE")) return;
           for (let [band, extra] of Object.entries({ short: 2, medium: 4, long: 6 })) if (Number(args.item.system.range[band])) args.item.system.range[band] = Number(args.item.system.range[band]) + extra;
   SeptDalyth:
-    rules: ["Dal'yth"]
+    types: [keyword]
+    rules: ["DAL'YTH"]
     scripts:
       - { label: "Dal'yth Water Caste", add: { pool: 2 }, when: skill, if: 'args.actor.hasKeyword("WATER CASTE") && ["cunning", "deception", "insight", "persuasion"].includes(args.skill)' }
       - { label: "Dal'yth Fire Caste (Did Not Move)", add: { dn: 2 }, when: attack, ask: true, targeter: true }
   SeptSacea:
-    rules: ["Sa'cea"]
+    types: [keyword]
+    rules: ["SA'CEA"]
     changes: [[system.combat.resolve.bonus, add, 1]]
     scripts:
       - { label: "Sa'cea Earth Caste", add: { pool: 2 }, when: skill awareness, if: 'args.actor.hasKeyword("EARTH CASTE")' }
-      - { note: "Fire caste: may re-roll one die", when: ranged }
+      - { note: "Fire caste: may re-roll one die", when: ranged, if: 'args.actor.hasKeyword("FIRE CASTE")' }
   SeptFarsight:
-    rules: ["The Farsight Enclaves"]
-    changes: [[system.combat.conviction.bonus, add, 2]]
-    scripts: [{ label: Farsight Enclaves within 9m, add: { pool: 2 }, when: attack, if: args.fields.distance <= 9 }]
+    types: [keyword]
+    rules: [FARSIGHT ENCLAVES]
+    scripts: [{ label: Farsight Enclaves within 9m, add: { pool: 2 }, when: attack, if: 'args.fields.distance <= 9 && args.actor.hasKeyword("FIRE CASTE")' }]
+  SeptFarsightConviction: { types: [keyword], rules: [FARSIGHT ENCLAVES], skipActors: [Commander Farsight], changes: [[system.combat.conviction.bonus, add, 2]] }
+  # Commander Farsight prints Willpower
+  SeptFarsightCommander: { types: [keyword], rules: [FARSIGHT ENCLAVES], only: [Commander Farsight], scripts: [{ label: Conviction +2, add: { pool: 2 }, when: conviction }] }
+  SeptViorla:
+    # The Fire Caste's +1 Speed in the first round is added by hand
+    types: [keyword]
+    rules: ["VIOR'LA"]
+    scripts:
+      - { label: "Vior'la Earth Caste (Second Wrath Die)", add: { wrath: 1 }, attack: 'args.skill == "tech" && args.actor.hasKeyword("EARTH CASTE")', ask: true }
+      - { label: "Vior'la Water Caste (Second Wrath Die)", add: { wrath: 1 }, attack: 'args.skill == "persuasion" && args.actor.hasKeyword("WATER CASTE")', ask: true }
+      - { speed: 1, label: "Fire Caste: Run or Sprint" }
 
   # ---- Philosophies of War. Use the ability, target the FIRE CASTE allies, and remove the effect when its rounds are over
   Montka:

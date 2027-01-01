@@ -324,10 +324,39 @@ items:
   - name: BLACK LEGION
     type: keyword
     _id: weaqcFtySv7nfrOL
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
-      description: <p>Of the Black Legion.</p>
-    effects: []
+      description: <p>When the Threat makes a ranged attack at close range, or a melee attack when Charging, it gains +2 bonus dice. It also has +1 Resolve (included).</p>
+      group: LEGION
+    effects:
+      - _id: qMEft7KOTHHHUmgu
+        name: Black Legion
+        img: modules/wng-core/assets/factions/chaos.svg
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Black Legion
+              trigger: dialog
+              script: "[Script.BlackLegion0000m]"
+              options:
+                hideScript: "[Script.BlackLegion0000h]"
+                activateScript: "[Script.BlackLegion0000a]"
+          changes:
+            - key: system.combat.resolve.bonus
+              type: add
+              value: 1
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: BlackLegion
+        _key: "!actors.items.effects!UBBzZWtyioM9IbFS.weaqcFtySv7nfrOL.qMEft7KOTHHHUmgu"
     folder: null
     sort: 0
     ownership:
@@ -505,51 +534,6 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!UBBzZWtyioM9IbFS.Pf3lzPkcRxAGkvxS"
-  - name: Black Legion
-    type: talent
-    _id: SLkvjOCHHI2XRRRX
-    img: modules/wng-core/assets/icons/talents/talent.webp
-    system:
-      effect: ""
-      cost: 0
-      requirements: ""
-      description: <p>When the Threat makes a ranged attack at close range, or a melee attack when Charging, it gains +2 bonus dice. It also has +1 Resolve (included).</p>
-      display: true
-    effects:
-      - _id: hKAmCYN7VPQW1cgD
-        name: Black Legion
-        img: modules/wng-core/assets/icons/talents/talent.webp
-        type: base
-        system:
-          transferData:
-            type: document
-            documentType: Actor
-          scriptData:
-            - label: Black Legion
-              trigger: dialog
-              script: "[Script.BlackLegion0000m]"
-              options:
-                hideScript: "[Script.BlackLegion0000h]"
-                activateScript: "[Script.BlackLegion0000a]"
-          changes:
-            - key: system.combat.resolve.bonus
-              type: add
-              value: 1
-              phase: initial
-              priority: null
-        disabled: false
-        transfer: true
-        statuses: []
-        flags:
-          wng-apocryphal-adversaries:
-            automation: BlackLegion
-        _key: "!actors.items.effects!UBBzZWtyioM9IbFS.SLkvjOCHHI2XRRRX.hKAmCYN7VPQW1cgD"
-    folder: null
-    sort: 0
-    ownership:
-      default: 0
-    flags: {}
-    _key: "!actors.items!UBBzZWtyioM9IbFS.SLkvjOCHHI2XRRRX"
   - name: Champion
     type: talent
     _id: o6jWkRsBfV88f3Ur

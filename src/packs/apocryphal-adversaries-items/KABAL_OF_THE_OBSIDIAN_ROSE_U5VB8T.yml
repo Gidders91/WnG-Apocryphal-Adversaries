@@ -1,0 +1,38 @@
+name: KABAL OF THE OBSIDIAN ROSE
+type: keyword
+_id: U5VB8Tg8WnAQdHCU
+img: modules/wng-core/assets/factions/aeldari.svg
+folder: yhz9AKbzvIOg5oCD
+sort: 0
+system:
+  description: <p>The Kabal of the Obsidian Rose are noted for their exquisite artisanship, whose implements of agony and death are crafted with obsessive precision.</p><p>The short range of any ranged weapon the character possesses is increased by +2, the medium range is increased by +4, and the long range is increased by +6. In addition, the character may re-roll up to Tier ED when determining damage with one of their own weapons.</p>
+  group: KABAL
+effects:
+  - _id: nXbH4mgy8dcekjAN
+    name: Kabal of the Obsidian Rose
+    img: modules/wng-core/assets/factions/aeldari.svg
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Longer Ranges
+          trigger: prepareOwnedItemBaseData
+          script: "[Script.KabalObsidNxF00m]"
+          options: {}
+        - label: Kabal of the Obsidian Rose
+          trigger: rollTest
+          script: "[Script.KabalObsidNxF01m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: KabalObsidianRose
+    _key: "!items.effects!U5VB8Tg8WnAQdHCU.nXbH4mgy8dcekjAN"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!U5VB8Tg8WnAQdHCU"

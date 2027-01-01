@@ -1,0 +1,42 @@
+name: KABAL OF THE POISONED TONGUE
+type: keyword
+_id: kSzKqYbDrIXAjLBe
+img: modules/wng-core/assets/factions/aeldari.svg
+folder: yhz9AKbzvIOg5oCD
+sort: 0
+system:
+  description: <p>The Kabal of the Poisoned Tongue are cunning, using guile and subtlety to corner their foes before striking with the vilest of poisons.</p><p>The character adds +Tier dice to Stealth tests and adds +Tier ED to any damage rolls with Fleshbane weapons.</p>
+  group: KABAL
+effects:
+  - _id: MtMDIunRP3gKQ8Uu
+    name: Kabal of the Poisoned Tongue
+    img: modules/wng-core/assets/factions/aeldari.svg
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Kabal of the Poisoned Tongue
+          trigger: dialog
+          script: "[Script.KabalPoisowh400m]"
+          options:
+            hideScript: "[Script.KabalPoisowh400h]"
+            activateScript: "[Script.KabalPoisowh400a]"
+        - label: Poisoned Weapon
+          trigger: dialog
+          script: "[Script.KabalPoisowh401m]"
+          options:
+            hideScript: "[Script.KabalPoisowh401h]"
+            activateScript: "[Script.KabalPoisowh401a]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: KabalPoisonedTongue
+    _key: "!items.effects!kSzKqYbDrIXAjLBe.MtMDIunRP3gKQ8Uu"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!kSzKqYbDrIXAjLBe"

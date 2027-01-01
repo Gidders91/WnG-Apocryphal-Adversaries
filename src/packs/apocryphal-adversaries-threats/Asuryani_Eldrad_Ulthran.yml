@@ -311,10 +311,37 @@ items:
   - name: ULTHWÉ
     type: keyword
     _id: VIsAd0ROlPve6YBD
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/aeldari.svg
     system:
-      description: <p>Of Craftworld Ulthwe.</p>
-    effects: []
+      description: "<p>Foresight of the Damned: Eldrad may re-roll dice equal to the game’s Tier on their Determination rolls. In addition, he adds +Tier to all Psychic Mastery skill tests.</p>"
+      group: CRAFTWORLD
+    effects:
+      - _id: Bosn1Fqg09WXpGsO
+        name: Ulthwé
+        img: modules/wng-core/assets/factions/aeldari.svg
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ulthwé
+              trigger: rollTest
+              script: "[Script.ForesightOA4Y00m]"
+              options: {}
+            - label: Ulthwé
+              trigger: dialog
+              script: "[Script.ForesightOA4Y01m]"
+              options:
+                hideScript: "[Script.ForesightOA4Y01h]"
+                activateScript: "[Script.ForesightOA4Y01a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ForesightOfTheDamned
+        _key: "!actors.items.effects!Zm5jn7zUaZcDN6MV.VIsAd0ROlPve6YBD.Bosn1Fqg09WXpGsO"
     folder: null
     sort: 0
     ownership:
@@ -759,49 +786,6 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!Zm5jn7zUaZcDN6MV.LFfY7sK6spX7XuZD"
-  - name: Ulthwe — Foresight of the Damned
-    type: talent
-    _id: 1cXzeUxrHhNYd2Gq
-    img: modules/wng-core/assets/icons/talents/talent.webp
-    system:
-      effect: ""
-      cost: 0
-      requirements: ""
-      description: <p>Eldrad may re-roll dice equal to the game’s Tier on their Determination rolls. In addition, he adds +Tier to all Psychic Mastery skill tests.</p>
-      display: true
-    effects:
-      - _id: wHGleLycsbHlTHVO
-        name: Ulthwe — Foresight of the Damned
-        img: modules/wng-core/assets/icons/talents/talent.webp
-        type: base
-        system:
-          transferData:
-            type: document
-            documentType: Actor
-          scriptData:
-            - label: Ulthwe — Foresight of the Damned
-              trigger: rollTest
-              script: "[Script.ForesightOA4Y00m]"
-              options: {}
-            - label: Ulthwe — Foresight of the Damned
-              trigger: dialog
-              script: "[Script.ForesightOA4Y01m]"
-              options:
-                hideScript: "[Script.ForesightOA4Y01h]"
-                activateScript: "[Script.ForesightOA4Y01a]"
-        disabled: false
-        transfer: true
-        statuses: []
-        flags:
-          wng-apocryphal-adversaries:
-            automation: ForesightOfTheDamned
-        _key: "!actors.items.effects!Zm5jn7zUaZcDN6MV.1cXzeUxrHhNYd2Gq.wHGleLycsbHlTHVO"
-    folder: null
-    sort: 0
-    ownership:
-      default: 0
-    flags: {}
-    _key: "!actors.items!Zm5jn7zUaZcDN6MV.1cXzeUxrHhNYd2Gq"
   - name: Foresight
     type: ability
     _id: 2c59AwzJC7bphvPD

@@ -20,7 +20,7 @@ const dialog = (actor, more = {}) => ({ actor, flags: {}, fields: { pool: 5, dif
 test("the same aura from two sources counts once in a dialog", () => {
   // The library merges options with the same label and code, and runs the result once for each source
   for (const { rule, effect, item: from } of auras()) {
-    if (from.name === "Night Lords") continue; // printed as cumulative, see entries.test.mjs
+    if (from.name === "NIGHT LORDS") continue; // printed as cumulative, see entries.test.mjs
     for (const option of effect.system.scriptData.filter((s) => s.trigger === "dialog")) {
       for (const kind of DIALOGS) {
         const { context, args, state } = setUp(option, effect, from, kind);
@@ -54,7 +54,7 @@ test("the same aura from two sources counts once everywhere else", async () => {
 
 test("of several leaders nearby the best one lends Resolve, and one that is gone does not count", () => {
   const lent = item("Senior Officer", "Castellan").effects.flatMap((e) => e.system.scriptData).find((s) => s.label === "Use the Leader's Resolve");
-  const someone = (resolve) => ({ system: { combat: { resolve: { total: resolve } } }, itemTypes: { talent: [] } });
+  const someone = (resolve) => ({ system: { combat: { resolve: { total: resolve } } }, itemTypes: { talent: [] }, getScripts: () => [] });
   const near = (...leaders) => {
     const actor = someone(1);
     actor.getScripts = () => leaders.map((sourceActor) => ({ label: lent.label, effect: { sourceActor } }));

@@ -311,10 +311,34 @@ items:
   - name: ALAITOC
     type: keyword
     _id: WBA3iTm9iPDonJi5
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/aeldari.svg
     system:
-      description: <p>Of Craftworld Alaitoc.</p>
-    effects: []
+      description: "<p>Fieldcraft: Illic counts as in Full Cover (+2 Defence) against any ranged attack from 12 metres or more away.</p>"
+      group: CRAFTWORLD
+    effects:
+      - _id: Ocp2u7AFh3z9Zbvy
+        name: Alaitoc
+        img: modules/wng-core/assets/factions/aeldari.svg
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Attacker Is 12m or More Away
+              trigger: dialog
+              script: "[Script.Fieldcraft00000m]"
+              options:
+                hideScript: "[Script.Fieldcraft00000h]"
+                activateScript: "[Script.Fieldcraft00000a]"
+                targeter: true
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Fieldcraft
+        _key: "!actors.items.effects!OWI600Jl9tv7wFsD.WBA3iTm9iPDonJi5.Ocp2u7AFh3z9Zbvy"
     folder: null
     sort: 0
     ownership:
@@ -631,46 +655,6 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!OWI600Jl9tv7wFsD.2A9fjavl4UQCG9Bw"
-  - name: Alaitoc — Fieldcraft
-    type: talent
-    _id: EVRmmE4rZx6uVs5c
-    img: modules/wng-core/assets/icons/talents/talent.webp
-    system:
-      effect: ""
-      cost: 0
-      requirements: ""
-      description: <p>Illic counts as in Full Cover (+2 Defence) against any ranged attack from 12 metres or more away.</p>
-      display: true
-    effects:
-      - _id: HOkfv4asGsf3SZYx
-        name: Alaitoc — Fieldcraft
-        img: modules/wng-core/assets/icons/talents/talent.webp
-        type: base
-        system:
-          transferData:
-            type: document
-            documentType: Actor
-          scriptData:
-            - label: Attacker Is 12m or More Away
-              trigger: dialog
-              script: "[Script.Fieldcraft00000m]"
-              options:
-                hideScript: "[Script.Fieldcraft00000h]"
-                activateScript: "[Script.Fieldcraft00000a]"
-                targeter: true
-        disabled: false
-        transfer: true
-        statuses: []
-        flags:
-          wng-apocryphal-adversaries:
-            automation: Fieldcraft
-        _key: "!actors.items.effects!OWI600Jl9tv7wFsD.EVRmmE4rZx6uVs5c.HOkfv4asGsf3SZYx"
-    folder: null
-    sort: 0
-    ownership:
-      default: 0
-    flags: {}
-    _key: "!actors.items!OWI600Jl9tv7wFsD.EVRmmE4rZx6uVs5c"
   - name: Hunter Unseen
     type: talent
     _id: cWixtx6el9ueBPob

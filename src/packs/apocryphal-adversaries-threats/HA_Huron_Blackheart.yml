@@ -324,10 +324,35 @@ items:
   - name: RED CORSAIRS
     type: keyword
     _id: WRDaQEGvb8WtOApG
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
-      description: <p>Of the Red Corsairs.</p>
-    effects: []
+      description: <p>A RED CORSAIRS Threat may add +2 to its Speed when it Charges.</p>
+      group: LEGION
+    effects:
+      - _id: zdOOeCoy5MLjSeiV
+        name: Red Corsairs
+        img: modules/wng-core/assets/factions/chaos.svg
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Charge (+2 Speed)
+              trigger: manual
+              script: "[Script.RedCorsairs0000m]"
+              options: {}
+            - label: Speed Back to Normal
+              trigger: endTurn
+              script: "[Script.RedCorsairs0001m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: RedCorsairs
+        _key: "!actors.items.effects!VUjM3bzCRGIilRnd.WRDaQEGvb8WtOApG.zdOOeCoy5MLjSeiV"
     folder: null
     sort: 0
     ownership:
@@ -791,23 +816,6 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!VUjM3bzCRGIilRnd.YxbnfDa38TH29KdA"
-  - name: Red Corsair
-    type: talent
-    _id: DvTfV0SZMtfl5sKm
-    img: modules/wng-core/assets/icons/talents/talent.webp
-    system:
-      effect: ""
-      cost: 0
-      requirements: ""
-      description: <p>A RED CORSAIRS Threat may add +2 to its Speed when it Charges.</p>
-      display: true
-    effects: []
-    folder: null
-    sort: 0
-    ownership:
-      default: 0
-    flags: {}
-    _key: "!actors.items!VUjM3bzCRGIilRnd.DvTfV0SZMtfl5sKm"
   - name: Space Marine Implants
     type: talent
     _id: VkbH7ZjMN5QyPfq4

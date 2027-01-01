@@ -311,10 +311,37 @@ items:
   - name: IYANDEN
     type: keyword
     _id: Omf9zBRY71IXISfG
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/aeldari.svg
     system:
-      description: <p>Of Craftworld Iyanden.</p>
-    effects: []
+      description: "<p>Stoic Endurance: Yriel adds +1 to his Resolve (included). In addition, if an attack is made against Yriel, and the attack has an AP of -1 or -2, count the AP as one lower (so, -1 instead of -2, or 0 instead of -1).</p>"
+      group: CRAFTWORLD
+    effects:
+      - _id: GQz7ULgZApJXbI6e
+        name: Iyanden
+        img: modules/wng-core/assets/factions/aeldari.svg
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Count AP as One Lower
+              trigger: preTakeDamage
+              script: "[Script.StoicEndurHKN00m]"
+              options: {}
+          changes:
+            - key: system.combat.resolve.bonus
+              type: add
+              value: 1
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: StoicEndurance, IyandenResolve
+        _key: "!actors.items.effects!9P46eQ09jEsIhc0s.Omf9zBRY71IXISfG.GQz7ULgZApJXbI6e"
     folder: null
     sort: 0
     ownership:
@@ -340,6 +367,7 @@ items:
     img: icons/svg/eye.svg
     system:
       description: <p>Prince Yriel’s feared Corsair fleet.</p>
+      group: COTERIE
     effects: []
     folder: null
     sort: 0
@@ -601,49 +629,6 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!9P46eQ09jEsIhc0s.jdZxQ8qWhO5secD2"
-  - name: Iyanden — Stoic Endurance
-    type: talent
-    _id: h4SBwZbTOCK2cLsP
-    img: modules/wng-core/assets/icons/talents/talent.webp
-    system:
-      effect: ""
-      cost: 0
-      requirements: ""
-      description: <p>Yriel adds +1 to his Resolve (included). In addition, if an attack is made against Yriel, and the attack has an AP of -1 or -2, count the AP as one lower (so, -1 instead of -2, or 0 instead of -1).</p>
-      display: true
-    effects:
-      - _id: SOgtgvInXkqhBjk6
-        name: Iyanden — Stoic Endurance
-        img: modules/wng-core/assets/icons/talents/talent.webp
-        type: base
-        system:
-          transferData:
-            type: document
-            documentType: Actor
-          scriptData:
-            - label: Count AP as One Lower
-              trigger: preTakeDamage
-              script: "[Script.StoicEndurHKN00m]"
-              options: {}
-          changes:
-            - key: system.combat.resolve.bonus
-              type: add
-              value: 1
-              phase: initial
-              priority: null
-        disabled: false
-        transfer: true
-        statuses: []
-        flags:
-          wng-apocryphal-adversaries:
-            automation: StoicEndurance, IyandenResolve
-        _key: "!actors.items.effects!9P46eQ09jEsIhc0s.h4SBwZbTOCK2cLsP.SOgtgvInXkqhBjk6"
-    folder: null
-    sort: 0
-    ownership:
-      default: 0
-    flags: {}
-    _key: "!actors.items!9P46eQ09jEsIhc0s.h4SBwZbTOCK2cLsP"
   - name: The Path of Command
     type: talent
     _id: WmaavqPKCfyBTASf

@@ -8,7 +8,7 @@ system:
     strength:
       label: ATTRIBUTE.STRENGTH
       rating: 0
-      base: 11
+      base: 10
       bonus: 0
       cost: 0
       total: 0
@@ -227,7 +227,7 @@ system:
       bonus: 0
       total: 0
     size: average
-    speed: 8
+    speed: 7
     fly: 0
     passiveAwareness:
       bonus: 0
@@ -324,10 +324,38 @@ items:
   - name: CREATIONS OF BILE
     type: keyword
     _id: MUaIUUnES5SMkCHZ
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
-      description: <p>A creation of Fabius Bile.</p>
-    effects: []
+      description: <p>All of Fabius Bile’s Terata are chemically and physically altered by his experiments, elevating their abilities above those of similar beings – for now…</p><p>Add 1 to the Speed and Strength of CREATIONS OF BILE Threats. This will also add +1 to the damage of any melee weapons used.</p>
+      group: LEGION
+    effects:
+      - _id: Pn213bputNTcYX8I
+        name: Creations of Bile
+        img: modules/wng-core/assets/factions/chaos.svg
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData: []
+          changes:
+            - key: system.attributes.strength.bonus
+              type: add
+              value: 1
+              phase: initial
+              priority: null
+            - key: system.combat.speed
+              type: add
+              value: 1
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: CreationsOfBile
+        _key: "!actors.items.effects!vyhaBmTPwulayms3.MUaIUUnES5SMkCHZ.Pn213bputNTcYX8I"
     folder: null
     sort: 0
     ownership:

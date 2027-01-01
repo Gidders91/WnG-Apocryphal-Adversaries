@@ -301,6 +301,7 @@ items:
     img: icons/svg/eye.svg
     system:
       description: <p>Bears the Mark of Khorne.</p>
+      group: MARK OF CHAOS
     effects: []
     folder: null
     sort: 0
@@ -314,6 +315,7 @@ items:
     img: icons/svg/eye.svg
     system:
       description: <p>Bears the Mark of Nurgle.</p>
+      group: MARK OF CHAOS
     effects: []
     folder: null
     sort: 0
@@ -327,6 +329,7 @@ items:
     img: icons/svg/eye.svg
     system:
       description: <p>Bears the Mark of Slaanesh.</p>
+      group: MARK OF CHAOS
     effects: []
     folder: null
     sort: 0
@@ -340,6 +343,7 @@ items:
     img: icons/svg/eye.svg
     system:
       description: <p>Bears the Mark of Tzeentch.</p>
+      group: MARK OF CHAOS
     effects: []
     folder: null
     sort: 0
@@ -363,10 +367,39 @@ items:
   - name: BLACK LEGION
     type: keyword
     _id: 5zAS5hie28VRFTkz
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
-      description: <p>Of the Black Legion.</p>
-    effects: []
+      description: <p>When the Threat makes a ranged attack at close range, or a melee attack when Charging, it gains +2 bonus dice. It also has +1 Resolve (included).</p>
+      group: LEGION
+    effects:
+      - _id: HA4TsKy4EbHKCvi4
+        name: Black Legion
+        img: modules/wng-core/assets/factions/chaos.svg
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Black Legion
+              trigger: dialog
+              script: "[Script.BlackLegion0000m]"
+              options:
+                hideScript: "[Script.BlackLegion0000h]"
+                activateScript: "[Script.BlackLegion0000a]"
+          changes:
+            - key: system.combat.resolve.bonus
+              type: add
+              value: 1
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: BlackLegion
+        _key: "!actors.items.effects!EByqX75faKtrZHXJ.5zAS5hie28VRFTkz.HA4TsKy4EbHKCvi4"
     folder: null
     sort: 0
     ownership:
@@ -594,51 +627,6 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!EByqX75faKtrZHXJ.Fefq4RhVJuYAdH6t"
-  - name: Black Legion
-    type: talent
-    _id: Fe5f2syRpcCzjkPH
-    img: modules/wng-core/assets/icons/talents/talent.webp
-    system:
-      effect: ""
-      cost: 0
-      requirements: ""
-      description: <p>When the Threat makes a ranged attack at close range, or a melee attack when Charging, it gains +2 bonus dice. It also has +1 Resolve (included).</p>
-      display: true
-    effects:
-      - _id: naevnKwJb6AalvTO
-        name: Black Legion
-        img: modules/wng-core/assets/icons/talents/talent.webp
-        type: base
-        system:
-          transferData:
-            type: document
-            documentType: Actor
-          scriptData:
-            - label: Black Legion
-              trigger: dialog
-              script: "[Script.BlackLegion0000m]"
-              options:
-                hideScript: "[Script.BlackLegion0000h]"
-                activateScript: "[Script.BlackLegion0000a]"
-          changes:
-            - key: system.combat.resolve.bonus
-              type: add
-              value: 1
-              phase: initial
-              priority: null
-        disabled: false
-        transfer: true
-        statuses: []
-        flags:
-          wng-apocryphal-adversaries:
-            automation: BlackLegion
-        _key: "!actors.items.effects!EByqX75faKtrZHXJ.Fe5f2syRpcCzjkPH.naevnKwJb6AalvTO"
-    folder: null
-    sort: 0
-    ownership:
-      default: 0
-    flags: {}
-    _key: "!actors.items!EByqX75faKtrZHXJ.Fe5f2syRpcCzjkPH"
   - name: Champion
     type: talent
     _id: uP1hhEZYpXLVNYrT

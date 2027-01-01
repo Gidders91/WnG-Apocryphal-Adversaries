@@ -300,9 +300,33 @@ items:
     _id: TXwl0qqt4bjthUvJ
     img: modules/wng-core/assets/factions/orks.svg
     system:
-      description: <p>The wealthiest Ork clan, whose fast-growing teeth fund the biggest guns and flashiest gear.</p>
+      description: <p>Whenever this Threat makes a ranged attack, the attack’s short range is increased by +3, the medium range by +6, and the long range by +9. In addition, the Threat’s ranged attacks gain the Rending (1) trait. These effects are included.</p>
       group: CLAN
-    effects: []
+    effects:
+      - _id: 3QSjpiyfnQPqdGce
+        name: Bad Moon
+        img: modules/wng-core/assets/factions/orks.svg
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Longer Ranges
+              trigger: prepareOwnedItemBaseData
+              script: "[Script.ClanBadMoo87n00m]"
+              options: {}
+            - label: Rending (1)
+              trigger: prepareOwnedItemBaseData
+              script: "[Script.ClanBadMoo87n01m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ClanBadMoonsNazdreg
+        _key: "!actors.items.effects!iJpCtNZQpFO8owaI.TXwl0qqt4bjthUvJ.3QSjpiyfnQPqdGce"
     folder: null
     sort: 0
     ownership:
@@ -374,9 +398,9 @@ items:
         rank: none
       category: ranged
       range:
-        short: 21
-        medium: 42
-        long: 63
+        short: 18
+        medium: 36
+        long: 54
         melee: 0
         thrown: null
       ammo: ""
@@ -388,8 +412,6 @@ items:
         - name: heavy
           rating: 6
         - name: supercharge
-        - name: rending
-          rating: 1
       upgrades: []
     effects: []
     folder: null
@@ -532,23 +554,6 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!iJpCtNZQpFO8owaI.n6Fe9GID5EKLQCjA"
-  - name: Bad Moon
-    type: talent
-    _id: VbGfWaA8VJQiVS99
-    img: modules/wng-core/assets/icons/talents/talent.webp
-    system:
-      effect: ""
-      cost: 0
-      requirements: ""
-      description: <p>Whenever this Threat makes a ranged attack, the attack’s short range is increased by +3, the medium range by +6, and the long range by +9. In addition, the Threat’s ranged attacks gain the Rending (1) trait. These effects are included.</p>
-      display: true
-    effects: []
-    folder: null
-    sort: 0
-    ownership:
-      default: 0
-    flags: {}
-    _key: "!actors.items!iJpCtNZQpFO8owaI.VbGfWaA8VJQiVS99"
   - name: Champion
     type: talent
     _id: IC4RqBGUxwgabEdZ

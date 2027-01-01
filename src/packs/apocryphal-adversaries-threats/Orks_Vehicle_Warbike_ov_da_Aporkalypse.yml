@@ -29,7 +29,7 @@ system:
       bonus: 0
       max: 17
     size: huge
-    speed: 67
+    speed: 65
     fly: 0
   notes: <p>Warbike ov da Aporkalypse — the bike of Wazdakka Gutzmek, whose Evil Sunz rule is included in its Speed.</p>
   settings:
@@ -86,9 +86,31 @@ items:
     _id: AHQOYMNOwF6EWfRl
     img: modules/wng-core/assets/factions/orks.svg
     system:
-      description: <p>The fastest Ork clan, who believe red vehicles go faster and live for the Kult of Speed.</p>
+      description: <p>The Evil Sunz are firm believers in the old Ork adage ‘red ones go fasta’. Many claim that the need for speed is in their blood, and so the Orks of this clan make sure to daub their vehicles, themselves, and—in especially ambitious cases—even their bullets bright red. Bizarrely, the practice seems to work.</p><p>The Threat adds +2 to its Speed, and to the speed of any Vehicle it owns. In addition, it does not suffer any increase to DN for firing an Assault weapon while sprinting, nor any additional Wrath Dice when travelling at Breakneck speed in a vehicle.</p>
       group: CLAN
-    effects: []
+    effects:
+      - _id: Cck8opG9Q0menhDE
+        name: Evil Sunz
+        img: modules/wng-core/assets/factions/orks.svg
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData: []
+          changes:
+            - key: system.combat.speed
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ClanEvilSunz
+        _key: "!actors.items.effects!hhOrkMEWRbQGVBiP.AHQOYMNOwF6EWfRl.Cck8opG9Q0menhDE"
     folder: null
     sort: 0
     ownership:

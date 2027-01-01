@@ -22,8 +22,8 @@ the README explains the format. Last updated for W&G 8.3.0 and Foundry 14.
 - **Agile armour.** The *Apocrypha* (p.396 to 398) has an Agile trait: Agility in place of Toughness for
   Determination. It explains the dice of the Wyches, the Anathema Psykana and the four Assassins, who have an
   option for it. It could become an armour trait in `TGInitialisation.js`, beside the weapon traits.
-- **Legion, Clan and Dynasty rules** are items to add to a Threat of your own, like the Craftworld, Sept and Regiment ones. Only the named characters have
-  theirs on the sheet, and the DEATH GUARD, see below.
+- **Legion, Clan, Dynasty, Craftworld, Sept, Kabal, Cult, Coven and Hive Fleet** are keywords with the rule on them. Drop one on a Threat, and it takes the
+  place of the placeholder of its group, such as [CLAN]. See "Rules of a keyword" below.
 - **Pull request to flippelt.** After live testing, and only when the maintainer says so.
 
 ## Sources
@@ -56,8 +56,23 @@ the README explains the format. Last updated for W&G 8.3.0 and Foundry 14.
 - **Inflict on other weapons** by a rule (Toxin Sacs, the Icon Bearer's Chaos Icon, Icon of Flame, Gorgon) is a script on the wielder.
 - **Premium weapons** keep what their authors built. Where they have the Inflict trait and no Damage effect, as in `wng-core`, `wng-xenos` and
   `wng-cos`, the Condition is applied by hand. A Flamer without an effect of its own still sets On Fire through the trait.
-- **Death Guard.** The rule is on the keyword DEATH GUARD, in the keyword group LEGION, as the maintainer ruled. All 16 DEATH GUARD sheets have it. The stat
-  blocks do not name it, but PDF p.91 gives it to every Death Guard. The other Legions, Renegade Warbands, Clans and Dynasties are still talents.
+- **Rules of a keyword** are on the keyword, in its keyword group, as the maintainer ruled. That is 57 keywords: 16 Legions and Warbands, 7 Clans, 6 Dynasties,
+  5 Craftworlds, 6 Septs, 4 Kabals, 3 Wych Cults, 3 Covens and 7 Hive Fleets. Every sheet with the keyword has the rule, also where the stat block does not name
+  it: the 16 DEATH GUARD (PDF p.91), Fabius Bile, Lucius, Magnus, Rubric Marine, Scarab Occult Terminator, Obyron, Vect, Aurelia Malys, Lelith Hesperax, Aun'Shi,
+  Aun'Va, Farsight, Shadowsun, Darkstrider, Longstrike and the Warbike ov da Aporkalypse.
+  - "Phaeron of Sautekh" (Imotekh) and "Nemesor of Sautekh" (Zahndrekh) keep their printed text. The effect is on SAUTEKH.
+  - **Numbers that include the rule:** the sheet shows the printed number, and the keyword adds its part. Resolve: Abaddon, Haarken, Iyanna, Yriel, Imotekh and
+    Zahndrekh. Resilience: Grotsnik. Strength 11 and Speed 8: Fabius Bile. Speed: Wazdakka 7, his Warbike 67. Nazdreg's Kustom Blast-X: 21-42-63 and Rending (1),
+    but his Stikkbomb prints neither.
+  - **Numbers that leave it out:** the sheet keeps the printed number, and the bonus is an option that ticks itself. Obyron (Resolve 6 at Willpower 7): +1. Vect
+    (Resolve 11 at Willpower 12, Determination 4): + Tier on both. Farsight (Conviction 6 at Willpower 6): +2.
+  - **The Thousand Sons** roll +2 dice for Determination through the keyword. Their printed Psychic Mastery is taken to include the +2.
+  - **Extra Speed for one turn** (a Charge, Run, Sprint or Advance) is a button on the Effects tab, as on The Red Grief in `wng-aeldari`. It goes when the turn ends:
+    Red Corsairs, Novokh, Biel-Tan, Saim-Hann, Cult of the Red Grief, Behemoth, Kraken and the Fire Caste of Vior'la.
+  - **By hand:** Cult of Strife and T'au Sept, which have no effect. Fall Back (Kraken, Blood Axe). The Speed of a vehicle that an Evil Sunz owns. What the Septs
+    give to an Air Caste's vehicle. The Fire Caste of Vior'la's +1 Speed in the first round.
+  - KHORNE, NURGLE, SLAANESH and TZEENTCH have the group MARK OF CHAOS, and ELDRITCH RAIDERS has COTERIE, as in the premium modules. UNDIVIDED has no group: the PDF calls
+    it the lack of a Mark. The Marks themselves stay talents, because the stat blocks print them as abilities.
 - **Night Lords.** "Creatures within 9m" are friend and foe, as the maintainer ruled. Only those with the NIGHT LORDS keyword are spared.
 - **Nihilakh.** "1 Ruin at the start of each turn" is every combatant's turn, as the maintainer ruled. However many Nihilakh are in the combat, it is 1 Ruin, and
   none once all of them are marked as defeated. The world's highest Ruin (`ruinMax`) still holds.
@@ -72,7 +87,7 @@ the README explains the format. Last updated for W&G 8.3.0 and Foundry 14.
   | Pulse Blaster | Spread | No Spread: Breacher |
   | Seeker Missile | No note | "One Shot Only" on the vehicles |
   | Photon Grenade | Blinded and Staggered | Blinded only |
-  | Goffs, Snakebites and the other Clans | The full rule | The named Orks: their own wording, numbers included |
+  | The Clans, Black Legion, Red Corsairs, Alaitoc, Iyanden, Ulthwé | The full rule | The named characters: their own wording. Ghazghkull and Zagstruk print GOFF without the Strength |
 
   The Piranha Fusion Blaster prints no traits in the table, so it has those of the Piranha's stat block. The Ion Cannon of the Hammerhead and the Barracuda is printed
   by name only, so it is the one of the table, with Supercharge. The EMP Grenade prints "Special" and does not say what it does.

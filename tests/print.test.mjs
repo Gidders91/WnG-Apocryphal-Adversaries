@@ -21,11 +21,15 @@ test("Champion gives the personal Ruin it prints", () => {
   assert.ok(champions > 250, `${champions} Champions`);
 });
 
+// A bonus that the stat block includes, such as Strength from CREATIONS OF BILE, is an effect of the item that gives it
+const bonus = (actor, key) => actor.items.flatMap((i) => i.effects ?? []).filter((e) => !e.disabled && e.system.transferData.type === "document" && e.system.transferData.documentType === "Actor")
+  .flatMap((e) => e.system.changes ?? []).filter((c) => c.key === key && c.type === "add").reduce((sum, c) => sum + Number(c.value), 0);
+
 test("thrown weapons show the range the book prints", () => {
   let thrown = 0;
   for (const { actor, i, where } of owned.filter(({ i }) => i.type === "weapon" && i.system.category === "grenade-missile")) {
-    const { base, rating, bonus } = actor.system.attributes.strength;
-    const range = i.system.range.thrown * (base + rating + bonus);
+    const { base, rating, bonus: more } = actor.system.attributes.strength;
+    const range = i.system.range.thrown * (base + rating + more + bonus(actor, "system.attributes.strength.bonus"));
     assert.ok(range > 0, `${where} has no range`);
     const printed = plain(i.system.description).match(/Thrown (\d+)m/)?.[1];
     if (!printed) continue;

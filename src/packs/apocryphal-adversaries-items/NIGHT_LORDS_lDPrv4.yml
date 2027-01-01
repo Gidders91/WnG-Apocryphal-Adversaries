@@ -1,0 +1,61 @@
+name: NIGHT LORDS
+type: keyword
+_id: lDPrv4yyFPuUa3vI
+img: modules/wng-core/assets/factions/chaos.svg
+folder: xQfyxkJnFwGMkfoQ
+sort: 0
+system:
+  description: <p>The Night Lords revel in spreading fear and mayhem, and will take apart an opposing army piecemeal, dividing and isolating the weakest enemies so that their confused cries can be savoured before being swiftly and violently silenced.</p><p>Creatures within 9m of a NIGHT LORDS Threat add +1DN to all Resolve tests. This is cumulative with multiple Threats, up to a maximum DN increase equal to the game’s Tier. Further, NIGHT LORDS Threats add +2 bonus dice on any attack against an enemy with the Fear, Terror, or Pinned conditions.</p>
+  group: LEGION
+effects:
+  - _id: nDXCZmecJTa2EBCz
+    name: Night Lords (Aura)
+    img: modules/wng-core/assets/factions/chaos.svg
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "9"
+        filter: return this.actor.hasKeyword("NIGHT LORDS");
+      scriptData:
+        - label: Night Lords
+          trigger: dialog
+          script: "[Script.NightLords00000m]"
+          options:
+            hideScript: "[Script.NotResolve000000]"
+            activateScript: "[Script.IsResolve0000000]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: NightLords
+    _key: "!items.effects!lDPrv4yyFPuUa3vI.nDXCZmecJTa2EBCz"
+  - _id: QfW7IlL9oxGKvmWf
+    name: Night Lords
+    img: modules/wng-core/assets/factions/chaos.svg
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Target Has Fear, Terror or Pinned
+          trigger: dialog
+          script: "[Script.NightLords00010m]"
+          options:
+            hideScript: "[Script.NightLords00010h]"
+            activateScript: "[Script.NightLords00010a]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: NightLords
+    _key: "!items.effects!lDPrv4yyFPuUa3vI.QfW7IlL9oxGKvmWf"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!lDPrv4yyFPuUa3vI"

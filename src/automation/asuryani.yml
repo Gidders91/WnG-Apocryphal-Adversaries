@@ -21,11 +21,13 @@ rules:
     text: "[Ii]f armed with two"
     scripts: [{ label: Armed with Two Weapons, penalty: 2, ask: true }]
   StoicEndurance:
-    rules: ["Iyanden — Stoic Endurance", "Iyanden"]
+    types: [keyword]
+    rules: [IYANDEN]
     text: has an AP of -1 or -2
     scripts: [{ trigger: preTakeDamage, label: Count AP as One Lower, script: 'if (args.ap == 1 || args.ap == 2) args.modifiers.ap.push({ label: this.effect.name, value: -1 });' }]
   Fieldcraft:
-    rules: ["Alaitoc — Fieldcraft", "Alaitoc"]
+    types: [keyword]
+    rules: [ALAITOC]
     scripts: [{ label: Attacker Is 12m or More Away, add: { dn: 2 }, when: ranged, if: args.fields.distance >= 12, targeter: true }]
   CameleolineCloaks:
     rules: [Cameleoline Cloaks]
@@ -174,7 +176,8 @@ rules:
     rules: [First of Ulthwe, "The Spirit Stone of Anath'lan [Biel-Tan]"]
     scripts: [{ note: May re-roll failures, when: psychic }]
   ForesightOfTheDamned:
-    rules: ["Ulthwe — Foresight of the Damned", "Ulthwe"]
+    types: [keyword]
+    rules: [ULTHWÉ]
     scripts:
       - { note: "May re-roll dice equal to the game's Tier", when: determination }
       - { add: { pool: tier }, when: psychic, if: 'args.actor.hasKeyword("PSYKER")' }
@@ -313,9 +316,18 @@ rules:
     rules: [Walker of Many Paths]
     scripts: [{ note: "Once a turn, may re-roll dice equal to the game's Tier", when: skill }]
   BielTan:
-    rules: ["Biel-Tan"]
-    scripts: [{ note: "May re-roll dice equal to the game's Tier", when: attack }]
-  IyandenResolve: { rules: ["Iyanden — Stoic Endurance", "Iyanden"], changes: [[system.combat.resolve.bonus, add, 1]] }
+    types: [keyword]
+    rules: [BIEL-TAN]
+    scripts: [{ note: "May re-roll dice equal to the game's Tier", when: attack }, { speed: 1, label: Run or Sprint }]
+  SaimHann:
+    types: [keyword]
+    rules: [SAIM-HANN]
+    scripts:
+      - { speed: 1, label: Charge }
+      - trigger: prepareBaseData
+        label: Vehicles with Hover
+        script: if (this.actor.type == "vehicle" && this.actor.system.traits.has("hover")) this.actor.system.combat.speed += game.settings.get("wrath-and-glory", "tier");
+  IyandenResolve: { types: [keyword], rules: [IYANDEN], changes: [[system.combat.resolve.bonus, add, 1]] }
   Psytronome:
     rules: ["Psytronome of Iyanden [Iyanden]"]
     transfer: { target: true, ally: WRAITH CONSTRUCT }

@@ -1,7 +1,7 @@
 // A rule, power or weapon with an entry of its own in a PDF is an item of its own in the compendium
 import assert from "node:assert/strict";
 import { beforeEach, test } from "node:test";
-import { folders, item, items, run, runAsync, script, threats } from "./packs.mjs";
+import { code, folders, item, items, run, runAsync, script, threats } from "./packs.mjs";
 import { clearLog, createActor, createFields, createWeapon, createWorld, installFoundry, log } from "./world.mjs";
 
 beforeEach(() => {
@@ -33,12 +33,12 @@ test("no name begins with a word and a colon", () => {
   for (const name of [...items, ...threats.flatMap((t) => t.items)].map((i) => i.name).concat(lists)) assert.doesNotMatch(name, /^[^:]{2,40}: /);
 });
 
-test("the Dynasties, Clans, Legions, Warbands and Philosophies are items", () => {
+test("the Dynasties, Clans, Warbands and Philosophies are items", () => {
   const names = (path) => inFolder(path).map((i) => i.name).sort();
-  assert.deepEqual(names("Necrons / Dynasties"), ["Mephrit", "Nephrekh", "Nihilakh", "Novokh", "Sautekh", "Szarekhan"]);
-  assert.deepEqual(names("Orks / Clans"), ["Bad Moons", "Blood Axes", "Deathskulls", "Evil Sunz", "Freebooterz", "Goffs", "Snakebites"]);
+  assert.deepEqual(names("Necrons / Dynasties"), GROUPS.DYNASTY[1]);
+  assert.deepEqual(names("Orks / Clans"), GROUPS.CLAN[1]);
   assert.deepEqual(names("T’au Empire / Philosophies of War"), ["Kauyon", "Mont’ka"]);
-  assert.deepEqual(names("Heretic Astartes / Renegade Warbands / Abilities"), ["Brazen Beasts", "Crimson Slaughter", "The Flawless Host", "The Purge", "The Scourged"]);
+  assert.deepEqual(names("Heretic Astartes / Renegade Warbands / Abilities"), ["BRAZEN BEASTS", "CRIMSON SLAUGHTER", "FLAWLESS HOST", "THE PURGE", "THE SCOURGED"]);
   for (const i of inFolder("T’au Empire / Philosophies of War")) assert.deepEqual([i.system.abilityType, i.system.cost], ["ruin", 1]);
 });
 
@@ -150,6 +150,120 @@ test("the weapons of the tables show the printed numbers", () => {
   for (const [path, weapons] of Object.entries(WEAPONS)) assert.deepEqual(Object.fromEntries(inFolder(path).map((i) => [i.name, line(i)]).sort(([a], [b]) => a.localeCompare(b))), weapons, path);
 });
 
+// ---------------------------------------------------------------- Rules of a keyword
+
+// As the premium modules build a Chapter: the keyword has the text, the group and the effect. What has no effect is done by hand
+const GROUPS = {
+  LEGION: ["Heretic Astartes", ["ALPHA LEGION", "BLACK LEGION", "BRAZEN BEASTS", "CREATIONS OF BILE", "CRIMSON SLAUGHTER", "DEATH GUARD", "EMPEROR'S CHILDREN", "FLAWLESS HOST", "IRON WARRIORS", "NIGHT LORDS", "RED CORSAIRS", "THE PURGE", "THE SCOURGED", "THOUSAND SONS", "WORD BEARERS", "WORLD EATERS"]],
+  CLAN: ["Orks", ["BAD MOON", "BLOOD AXE", "DEATHSKULLZ", "EVIL SUNZ", "FREEBOOTER", "GOFF", "SNAKEBITE"]],
+  DYNASTY: ["Necrons", ["MEPHRIT", "NEPHREKH", "NIHILAKH", "NOVOKH", "SAUTEKH", "SZAREKHAN"]],
+  CRAFTWORLD: ["Asuryani", ["ALAITOC", "BIEL-TAN", "IYANDEN", "SAIM-HANN", "ULTHWÉ"]],
+  SEPT: ["T’au Empire", ["BORK’AN", "DAL’YTH", "FARSIGHT ENCLAVES", "SA’CEA", "T’AU SEPT", "VIOR’LA"]],
+  KABAL: ["Drukhari", ["KABAL OF THE BLACK HEART", "KABAL OF THE FLAYED SKULL", "KABAL OF THE OBSIDIAN ROSE", "KABAL OF THE POISONED TONGUE"]],
+  WYCH: ["Drukhari", ["CULT OF STRIFE", "CULT OF THE CURSED BLADE", "CULT OF THE RED GRIEF"]],
+  COVEN: ["Drukhari", ["COVEN OF TWELVE", "DARK CREED", "PROPHETS OF FLESH"]],
+  "HIVE FLEET": ["Tyranids", ["BEHEMOTH", "GORGON", "HYDRA", "JORMUNGANDR", "KRAKEN", "KRONOS", "LEVIATHAN"]],
+};
+const BY_HAND = ["CULT OF STRIFE", "T’AU SEPT"];
+const sheetKeywords = threats.flatMap((t) => t.items.filter((i) => i.type === "keyword").map((i) => [t.name, i]));
+
+test("the rule of a keyword is on the keyword, with its group, in the compendium and on every sheet", () => {
+  const sorted = (list) => [...list].sort();
+  for (const [group, [faction, names]] of Object.entries(GROUPS)) {
+    const rules = items.filter((i) => i.type === "keyword" && i.system.group === group);
+    assert.deepEqual(sorted(rules.map((i) => i.name)), sorted(names), group);
+    for (const rule of rules) {
+      assert.ok(tree.find((f) => f._id === rule.folder).path.startsWith(faction), rule.name);
+      for (const [where, i] of [["compendium", rule], ...sheetKeywords.filter(([, i]) => i.name === rule.name)]) {
+        assert.ok(i.system.description.length > 50, `${where}: ${i.name} has no text`);
+        assert.deepEqual([i.system.group, i.img, i.effects.length > 0], [group, rule.img, !BY_HAND.includes(i.name)], `${where}: ${i.name}`);
+      }
+    }
+    // A talent of that name would give the rule twice
+    const talents = new Set(names.map((name) => name.toLowerCase().replaceAll("’", "'")));
+    for (const i of [...items, ...threats.flatMap((t) => t.items)].filter((i) => i.type === "talent"))
+      assert.ok(!talents.has(i.name.toLowerCase().replaceAll("’", "'").replace(/ \[legion\]$/, "")), i.name);
+  }
+  assert.equal(sheetKeywords.filter(([, i]) => i.name === "DEATH GUARD").length, 16);
+});
+
+test("the effect of a keyword is named as in the premium modules", () => {
+  const main = (name) => item(name).effects.map((e) => e.name)[0];
+  assert.deepEqual(["KABAL OF THE BLACK HEART", "ULTHWÉ", "BORK’AN", "BIEL-TAN", "EMPEROR'S CHILDREN", "THE PURGE", "FARSIGHT ENCLAVES"].map(main), ["Kabal of the Black Heart", "Ulthwé", "Bork’an", "Biel-Tan", "Emperor's Children", "The Purge", "Farsight Enclaves"]);
+});
+
+test("a keyword that waits for a choice has the group of its choices", () => {
+  const groups = { "[CULT]": "WYCH", KHORNE: "MARK OF CHAOS", NURGLE: "MARK OF CHAOS", SLAANESH: "MARK OF CHAOS", TZEENTCH: "MARK OF CHAOS" };
+  for (const [where, i] of sheetKeywords) {
+    const group = groups[i.name] ?? i.name.match(/^\[(.+)\]$/)?.[1];
+    if (group) assert.equal(i.system.group, group, `${where}: ${i.name}`);
+  }
+});
+
+test("a bonus that a stat block leaves out is a die on the test, and the sheet keeps the printed number", () => {
+  const determination = { context: { determination: true, flags: {} } };
+  const [resolve, conviction] = [{ context: { resolve: true, flags: {} } }, { context: { conviction: true, flags: {} } }];
+  const dice = (name, owner, label, test) => { const o = offer(script(item(name, owner), label), test); return [o.ticked, adds(o, "pool")]; };
+  assert.deepEqual(dice("SAUTEKH", "Vargard Obyron", "Resolve +1", resolve), [true, 1]);
+  assert.deepEqual(dice("KABAL OF THE BLACK HEART", "Asdrubael Vect", "Resolve +Tier", resolve), [true, 3]);
+  assert.deepEqual(dice("KABAL OF THE BLACK HEART", "Asdrubael Vect", "Kabal of the Black Heart", determination), [true, 3]);
+  assert.deepEqual(dice("FARSIGHT ENCLAVES", "Commander Farsight", "Conviction +2", conviction), [true, 2]);
+  for (const [name, owner] of [["SAUTEKH", "Vargard Obyron"], ["KABAL OF THE BLACK HEART", "Asdrubael Vect"], ["FARSIGHT ENCLAVES", "Commander Farsight"]]) assert.deepEqual(changes(item(name, owner)), [], owner);
+  assert.deepEqual(changes(item("SAUTEKH", "Imotekh the Stormlord")), [["system.combat.resolve.bonus", 1]]);
+  // A script that reads Resolve as a number counts that die too
+  const mind = script(item("DARK CREED"), "Target Has Lower Resolve");
+  const obyron = createActor("Obyron"), other = createActor("Haemonculus");
+  const lower = () => offer(mind, { ...shooting, actor: other, target: obyron }).ticked;
+  other.system.combat.resolve.total = 5;
+  assert.equal(lower(), true);
+  obyron.getScripts = () => [{ label: "Resolve +1" }];
+  assert.equal(lower(), false);
+});
+
+test("a bonus that a stat block includes comes from the keyword, and the sheet shows the printed number", () => {
+  const sheet = (name) => threats.find((t) => t.name === name);
+  const shown = (name, keyword, key, value) => value(sheet(name).system) + changes(item(keyword, name)).filter(([k]) => k === key).reduce((sum, [, n]) => sum + n, 0);
+  assert.equal(shown("Fabius Bile", "CREATIONS OF BILE", "system.attributes.strength.bonus", (s) => s.attributes.strength.base + s.attributes.strength.rating), 11);
+  for (const [name, keyword, speed] of [["Fabius Bile", "CREATIONS OF BILE", 8], ["Wazdakka Gutzmek", "EVIL SUNZ", 7], ["Warbike ov da Aporkalypse", "EVIL SUNZ", 67]]) assert.equal(shown(name, keyword, "system.combat.speed", (s) => s.combat.speed), speed, name);
+  // Ghazghkull and Zagstruk print the Goff rule without the Strength
+  for (const name of ["Ghazghkull Mag Uruk Thraka", "Boss Zagstruk"]) assert.deepEqual([changes(item("GOFF", name)), item("GOFF", name).effects.length], [[], 1], name);
+  // Nazdreg's own weapon, 21-42-63 and Rending (1) in print. His Stikkbomb prints neither
+  const [blast, bomb] = ["Kustom Blast-X", "Stikkbomb"].map((name) => structuredClone(item(name, "Nazdreg Ug Urdgrub")));
+  for (const weapon of [blast, bomb]) {
+    const { range, traits } = weapon.system;
+    Object.assign(weapon.system, { isRanged: true, traits: { list: traits, has: (name) => traits.find((t) => t.name === name) } });
+    for (const s of item("BAD MOON", "Nazdreg Ug Urdgrub").effects.flatMap((e) => e.system.scriptData)) run(s.script, { effect: { name: "Bad Moon" }, script: s }, { item: weapon });
+    weapon.result = [range.short, range.medium, range.long, traits.find((t) => t.name === "rending")?.rating];
+  }
+  assert.deepEqual([blast.result, bomb.result], [[21, 42, 63, "1"], [0, 56, 56, undefined]]);
+});
+
+test("extra Speed for one turn is a button, and goes when the turn ends", async () => {
+  const buttons = { "RED CORSAIRS": 2, NOVOKH: 1, "BIEL-TAN": 1, "SAIM-HANN": 1, "CULT OF THE RED GRIEF": 3, BEHEMOTH: 3, KRAKEN: 3, "VIOR’LA": 1 };
+  for (const [name, speed] of Object.entries(buttons)) {
+    const scripts = item(name).effects.flatMap((e) => e.system.scriptData);
+    const effect = { system: { changes: [] }, async update(data) { this.system.changes = data["system.changes"]; } };
+    const press = (trigger) => runAsync(scripts.find((s) => s.trigger === trigger).script, { effect, actor: createActor("Runner") });
+    const now = () => effect.system.changes.map((c) => [c.key, c.type, c.value]);
+    await press("manual");
+    assert.deepEqual(now(), [["system.combat.speed", "add", speed]], name);
+    await press("manual");
+    assert.deepEqual(now(), [], `${name}: a second press takes it back`);
+    await press("manual");
+    await press("endTurn");
+    assert.deepEqual(now(), [], `${name}: the end of the turn`);
+  }
+  const fast = (type, traits) => { const actor = { type, system: { traits: { has: (t) => traits.includes(t) }, combat: { speed: 10 } } }; run(script(item("SAIM-HANN"), "Vehicles with Hover").script, { actor }); return actor.system.combat.speed; };
+  assert.deepEqual([fast("vehicle", ["hover"]), fast("vehicle", []), fast("threat", ["hover"])], [13, 10, 10]);
+});
+
+test("the Obsidian Rose reaches further with every ranged weapon", () => {
+  const weapon = createWeapon("ranged");
+  const before = { ...weapon.system.range };
+  run(script(item("KABAL OF THE OBSIDIAN ROSE"), "Longer Ranges").script, {}, { item: weapon });
+  assert.deepEqual(["short", "medium", "long"].map((band) => weapon.system.range[band] - before[band]), [2, 4, 6]);
+});
+
 // ---------------------------------------------------------------- Dynasties
 
 // What a target's script does to the modifiers of the damage
@@ -162,7 +276,7 @@ function struck(option, { mortal = 0, more = [], ap = 0 } = {}) {
 }
 
 test("the Dynasties do what they print", () => {
-  const [longer, close] = [script(item("Mephrit"), "Longer Ranges"), script(item("Mephrit"), "Target within Close Range")];
+  const [longer, close] = [script(item("MEPHRIT"), "Longer Ranges"), script(item("MEPHRIT"), "Target within Close Range")];
   const reach = (weapon) => { run(longer.script, {}, { item: weapon }); return weapon.system.range; };
   assert.deepEqual(reach(createWeapon("ranged")), { short: 14, medium: 28, long: 42 });
   assert.deepEqual(reach(createWeapon("ranged", "Pistol", ["pistol"])), { short: 12, medium: 24, long: 36 });
@@ -172,18 +286,18 @@ test("the Dynasties do what they print", () => {
   assert.deepEqual([near.ticked, adds(near, "ap")], [true, -1]);
   assert.equal(offer(close, fighting), "hidden");
 
-  const roll = offer(script(item("Nephrekh")), { context: { determination: true, flags: {} } });
+  const roll = offer(script(item("NEPHREKH")), { context: { determination: true, flags: {} } });
   assert.deepEqual([roll.ticked, adds(roll, "pool")], [true, 1]);
-  assert.equal(offer(script(item("Nephrekh")), shooting), "hidden");
+  assert.equal(offer(script(item("NEPHREKH")), shooting), "hidden");
 
-  const charge = offer(script(item("Novokh")), { ...fighting, fields: { charging: true } });
+  const charge = offer(script(item("NOVOKH"), "Novokh"), { ...fighting, fields: { charging: true } });
   assert.deepEqual([charge.ticked, adds(charge, "ap")], [true, -1]);
-  assert.equal(offer(script(item("Novokh")), fighting).ticked, false);
-  assert.equal(offer(script(item("Novokh")), { ...shooting, fields: { charging: true } }), "hidden");
+  assert.equal(offer(script(item("NOVOKH"), "Novokh"), fighting).ticked, false);
+  assert.equal(offer(script(item("NOVOKH"), "Novokh"), { ...shooting, fields: { charging: true } }), "hidden");
 });
 
 test("Szarekhan takes one Mortal Wound off, whoever adds them, and never goes below 0", () => {
-  const less = script(item("Szarekhan"), "One Mortal Wound Less");
+  const less = script(item("SZAREKHAN"), "One Mortal Wound Less");
   assert.equal(struck(less, { mortal: 3 }).mortal, 2);
   assert.equal(struck(less, { mortal: 1 }).mortal, 0);
   assert.equal(struck(less, { mortal: 0 }).mortal, 0);
@@ -193,12 +307,12 @@ test("Szarekhan takes one Mortal Wound off, whoever adds them, and never goes be
 // ---------------------------------------------------------------- Clans
 
 test("the Clans do what they print", () => {
-  const moons = item("Bad Moons");
+  const moons = item("BAD MOON");
   const shoota = createWeapon("ranged");
   for (const s of moons.effects.flatMap((e) => e.system.scriptData)) run(s.script, { actor: createActor("Ork"), effect: { name: "Bad Moons" }, script: s }, { item: shoota });
   assert.deepEqual([shoota.system.range, Number(shoota.system.traits.has("rending")?.rating)], [{ short: 15, medium: 30, long: 45 }, 1]);
 
-  const axes = script(item("Blood Axes"));
+  const axes = script(item("BLOOD AXE"));
   for (const [cover, dn] of [[[], 2], [["halfCover"], 1], [["fullCover"], 0]]) {
     const ork = Object.assign(createActor("Ork"), { statuses: new Set(cover) });
     const far = offer(axes, { ...shooting, target: ork, fields: { distance: 18 } }, { actor: ork });
@@ -206,13 +320,13 @@ test("the Clans do what they print", () => {
     assert.equal(offer(axes, { ...shooting, target: ork, fields: { distance: 17 } }, { actor: ork }).ticked, false);
   }
 
-  assert.deepEqual(changes(item("Deathskulls")), [["system.combat.resilience.bonus", 1]]);
-  assert.deepEqual(changes(item("Evil Sunz")), [["system.combat.speed", 2]]);
-  assert.deepEqual(changes(item("Goffs")), [["system.attributes.strength.bonus", 1]]);
+  assert.deepEqual(changes(item("DEATHSKULLZ")), [["system.combat.resilience.bonus", 1]]);
+  assert.deepEqual(changes(item("EVIL SUNZ")), [["system.combat.speed", 2]]);
+  assert.deepEqual(changes(item("GOFF")), [["system.attributes.strength.bonus", 1]]);
   const determination = { context: { determination: true, flags: {} } };
-  assert.equal(adds(offer(script(item("Deathskulls")), determination), "pool"), 1);
-  assert.equal(adds(offer(script(item("Snakebites"), "Snakebites"), determination), "pool"), 3); // Tier 3
-  const squig = offer(script(item("Snakebites"), "Snakebites (Squigs)"), { ...fighting, fields: { charging: true } });
+  assert.equal(adds(offer(script(item("DEATHSKULLZ")), determination), "pool"), 1);
+  assert.equal(adds(offer(script(item("SNAKEBITE"), "Snakebite"), determination), "pool"), 3); // Tier 3
+  const squig = offer(script(item("SNAKEBITE"), "Snakebite (Squigs)"), { ...fighting, fields: { charging: true } });
   assert.deepEqual([squig.ticked, adds(squig, "ed")], [true, 3]);
 });
 
@@ -220,7 +334,7 @@ test("the Clans do what they print", () => {
 
 test("the Legions do what they print", () => {
   const ours = createActor("Legionary");
-  const alpha = script(item("Alpha Legion"));
+  const alpha = script(item("ALPHA LEGION"));
   for (const [distance, ticked] of [[12, false], [13, true]]) {
     const seen = offer(alpha, { ...shooting, target: ours, fields: { distance } }, { actor: ours });
     assert.deepEqual([seen.ticked, adds(seen, "difficulty")], [ticked, 1]);
@@ -229,25 +343,25 @@ test("the Legions do what they print", () => {
   assert.deepEqual([aims.ticked, aims.after.aim], [true, true]);
   assert.equal(offer(script(item("DEATH GUARD")), fighting), "hidden");
 
-  const iron = item("Iron Warriors");
+  const iron = item("IRON WARRIORS");
   const covered = Object.assign(createActor("Target"), { statuses: new Set(["fullCover"]) });
   assert.equal(adds(offer(script(iron, "Ignore Cover"), { ...shooting, target: covered }), "difficulty"), -2);
   assert.equal(offer(script(iron, "Ignore Cover"), { ...shooting, target: createActor("Target") }), "hidden");
   const worse = script(iron, "Count AP as One Lower");
   assert.deepEqual([0, 1, 2, 3].map((ap) => struck(worse, { ap }).ap), [0, 0, 1, 3]);
 
-  const lords = script(item("Night Lords"), "Target Has Fear, Terror or Pinned");
+  const lords = script(item("NIGHT LORDS"), "Target Has Fear, Terror or Pinned");
   assert.equal(offer(lords, { ...shooting, target: createActor("Target") }).ticked, false);
   const afraid = offer(lords, { ...shooting, target: Object.assign(createActor("Target"), { statuses: new Set(["terror"]) }) });
   assert.deepEqual([afraid.ticked, adds(afraid, "pool")], [true, 2]);
 
-  assert.equal(struck(script(item("Word Bearers"), "Determination against Mortal Wounds")).args.mortalDetermination, true);
-  assert.deepEqual(changes(item("Creations of Bile")), [["system.attributes.strength.bonus", 1], ["system.combat.speed", 1]]);
-  assert.deepEqual(changes(item("The Scourged")), [["system.combat.passiveAwareness.bonus", 2]]);
+  assert.equal(struck(script(item("WORD BEARERS"), "Determination against Mortal Wounds")).args.mortalDetermination, true);
+  assert.deepEqual(changes(item("CREATIONS OF BILE")), [["system.attributes.strength.bonus", 1], ["system.combat.speed", 1]]);
+  assert.deepEqual(changes(item("THE SCOURGED")), [["system.combat.passiveAwareness.bonus", 2]]);
 });
 
 test("the Night Lords add up, to no more than the Tier", () => {
-  const aura = item("Night Lords").effects.find((e) => e.system.transferData.type === "aura");
+  const aura = item("NIGHT LORDS").effects.find((e) => e.system.transferData.type === "aura");
   assert.equal(aura.system.transferData.area.radius, "9");
   const args = { flags: {}, context: { resolve: true, flags: {} }, fields: createFields() };
   const dn = [1, 2, 3, 4].map(() => { run(aura.system.scriptData[0].script, {}, args); return args.fields.difficulty - 3; });
@@ -255,22 +369,13 @@ test("the Night Lords add up, to no more than the Tier", () => {
 });
 
 test("the Night Lords reach friend and foe, but not each other", () => {
-  const { filter } = item("Night Lords").effects.find((e) => e.system.transferData.type === "aura").system.transferData;
+  const { filter } = item("NIGHT LORDS").effects.find((e) => e.system.transferData.type === "aura").system.transferData;
   const spared = (keywords, ally) => Boolean(run(filter, { actor: { hasKeyword: (k) => [k].flat().some((x) => keywords.includes(x)), sameSideAs: () => ally }, effect: {} }, {}));
   assert.deepEqual([spared([], false), spared(["HERETIC ASTARTES"], true), spared(["NIGHT LORDS"], true), spared(["NIGHT LORDS"], false)], [false, false, true, true]);
 });
 
-test("the rule of the Death Guard is on the DEATH GUARD keyword, and Legion is its group", () => {
-  const rule = item("DEATH GUARD");
-  assert.deepEqual([rule.type, rule.system.group], ["keyword", "LEGION"]);
-  const guard = threats.flatMap((t) => t.items.filter((i) => i.type === "keyword" && i.name === "DEATH GUARD"));
-  assert.equal(guard.length, 16);
-  for (const keyword of guard) assert.deepEqual([keyword.system, script(keyword, "Counts as Aimed").trigger], [rule.system, "dialog"]);
-  assert.ok(![...items, ...threats.flatMap((t) => t.items)].some((i) => i.name === "Death Guard [Legion]"), "the talent is gone");
-});
-
 test("the Nihilakh give 1 Ruin on every combatant's turn, however many of them there are", async () => {
-  const gains = item("Nihilakh").effects.flatMap((e) => e.system.scriptData).find((s) => s.trigger === "updateCombat");
+  const gains = item("NIHILAKH").effects.flatMap((e) => e.system.scriptData).find((s) => s.trigger === "updateCombat");
   const necron = (name, { nihilakh = true, isDefeated = false } = {}) => ({ isDefeated, actor: { uuid: name, appliedEffects: nihilakh ? [{ name: "Nihilakh" }] : [] } });
   const ruin = async (combatants, { combatant = {}, update = { turn: 1 }, options = { direction: 1 } } = {}) => {
     let total = 0;
@@ -296,7 +401,7 @@ test("the Nihilakh give 1 Ruin on every combatant's turn, however many of them t
 });
 
 test("Crimson Slaughter gains 1 Ruin on a 5 or more", async () => {
-  const slain = script(item("Crimson Slaughter"));
+  const slain = script(item("CRIMSON SLAUGHTER"));
   const own = Roll.prototype.evaluate;
   for (const [result, gains] of [[4, 0], [5, 1], [6, 1]]) {
     let ruin = 0;
@@ -361,6 +466,17 @@ test("Move! Move! Move! adds 1d3 Speed until the turn changes", async () => {
   assert.equal(effect.ended, false, "somebody joins the combat");
   await runAsync(ends, { effect }, { options: { direction: 1 } });
   assert.equal(effect.ended, true);
+});
+
+test("Take Cover!, At All Costs!, Show Them Steel and Remain Vigilant! last until the next turn of whoever received them", async () => {
+  for (const name of ["Take Cover!", "At All Costs!", "Show Them Steel, Show Them Contempt!", "Remain Vigilant!"]) {
+    const scripts = item(name).effects.flatMap((e) => e.system.scriptData);
+    const ends = scripts.filter((s) => /effect\.delete/.test(code(s.script)));
+    assert.deepEqual(ends.map((s) => s.trigger), ["startTurn"], name);
+    clearLog();
+    await runAsync(ends[0].script, { actor: createActor("Trooper"), effect: { async delete() { log.push("effect ends"); } } });
+    assert.deepEqual(log, ["effect ends"], name);
+  }
 });
 
 test("Remain Vigilant! asks for an Awareness test and adds the Tier to Passive Awareness", async () => {

@@ -303,3 +303,19 @@ The Death Guard rule on its keyword, four Orders, seven Ritual Effects and four 
 | Capering Imps | Enemies under the template when it is placed, no ally. It stays when they walk away. Half and full cover count for nothing against ranged weapons | Pass |
 | The same in melee | Cover still counted. Now it does not | Fixed, by the automated test |
 | Glimpse of Eternity, Diabolic Savant, Capering Imps in a combat | All end after the Master's next turn. Diabolic Savant shows its line on that turn only | Pass |
+
+The full live check on the rebuilt packs of `1ddf506`, at Tier 5: 0 problems in 601 Threats and 1,031 items, against Gerhart and the Hammerhead.
+
+The rules of 56 more keywords, and three Orders that end as printed. Tested in `aoa-v9` at Tier 5, made from the sources before the rebuild:
+
+| Test | Observed | Result |
+| --- | --- | --- |
+| 13 Threats and the Warbike ov da Aporkalypse, which carry such a keyword | The printed numbers: Fabius Strength 11 and Speed 8, Wazdakka Speed 7, Warbike 67, Imotekh Resolve 9, Grotsnik Resilience 15 | Pass |
+| A change on a sheet whose Speed has a bonus | The bonus is not saved into the base number | Pass |
+| Nazdreg's Kustom Blast-X and Stikkbomb | 21-42-63 with Rending (1), and 56 m without | Pass |
+| Resolve, Conviction and Determination tests | Ticked by themselves: Obyron 6 becomes 7, Vect 11 becomes 16, Farsight 6 becomes 8, Magnus 12 becomes 14 | Pass |
+| Red Corsairs' button on Huron | Speed 7 becomes 9, a second press takes it back, and it goes when Huron's turn ends | Pass |
+| A Kabal, a Legion and a Hive Fleet on a Threat with the placeholder | The placeholder goes, the rule works: a Splinter Rifle of the Obsidian Rose reaches 14-28-42 | Pass |
+| SAIM-HANN on a Hornet | Speed 80 becomes 85 | Pass |
+| NIGHT LORDS on a Legionary near a Castellan | The aura comes from the keyword, and ends when the token goes | Pass |
+| Take Cover!, At All Costs!, Show Them Steel, Show Them Contempt! in a combat | They stay through the officer's turn and end when the receiver's next turn begins. Take Aim! still ends on the officer's turn | Pass |

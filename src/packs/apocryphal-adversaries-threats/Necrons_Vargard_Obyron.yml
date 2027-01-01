@@ -313,8 +313,37 @@ items:
     _id: mzJY3XfmXIUVCa8W
     img: modules/wng-xenos/assets/tokens/popout/necron-dynasties.webp
     system:
-      description: <p>A Necron of the Sautekh Dynasty, the foremost and most expansionist of the awoken dynasties.</p>
-    effects: []
+      description: <p>Nothing can halt the inexorable march of the Sautekh. These disdainful conquerors will stop at nothing to retake their ancient domain, obliterating any who dare defy them in a storm of death and destruction.</p><p>When a SAUTEK NECRON makes a ranged attack, the weapon counts all attacks within medium range as being within short range. Further, SAUTEKH NECRONS add +1 to their Resolve.</p>
+      group: DYNASTY
+    effects:
+      - _id: HmgjQhnaHwMNtaxA
+        name: Sautekh
+        img: modules/wng-xenos/assets/tokens/popout/necron-dynasties.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Medium Range Counts as Short
+              trigger: dialog
+              script: "[Script.DynastySauFTl00m]"
+              options:
+                hideScript: "[Script.DynastySauFTl00h]"
+                activateScript: "[Script.DynastySauFTl00a]"
+            - label: Resolve +1
+              trigger: dialog
+              script: "[Script.DynastySau9Il00m]"
+              options:
+                hideScript: "[Script.DynastySau9Il00h]"
+                activateScript: "[Script.DynastySau9Il00a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DynastySautekh, DynastySautekhObyron
+        _key: "!actors.items.effects!OrP0nIXAtOtl8dRY.mzJY3XfmXIUVCa8W.HmgjQhnaHwMNtaxA"
     folder: null
     sort: 0
     ownership:

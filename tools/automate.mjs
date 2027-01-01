@@ -28,6 +28,8 @@
 //   { note: May re-roll 1s, when: attack }                      a line on the test card
 //   { trait: [mortal, 1], when: melee }                         a trait for the actor's weapons
 //   { crit: bleeding, when: melee }                             a condition on a Wrath Critical
+//   { speed: 2, label: Charge }                                 a button on the Effects tab: +2 Speed until the turn ends.
+//                                                               Not together with "changes"
 //   { gain: mortal, when: melee, ruin: 1 }                      the ticked attack gains Mortal (1), "rending 3"
 //                                                               or, like Inflict, a condition
 // An effect with "inflicts: 1d3 + Tier" deals those Mortal Wounds to whoever it is applied to,
@@ -193,6 +195,10 @@ function longForm(s, name, key) {
     const add = `args.result.text[this.effect.id] = { label: this.effect.name, description: ${JSON.stringify(s.note)} };`;
     return { trigger: "rollTest", label, script: tests.length ? `if (${tests.map((t) => (tests.length > 1 && t.includes("||") ? `(${t})` : t)).join(" && ")}) ${add}` : add };
   }
+  if (s.speed) return [
+    { trigger: "manual", label: `${label} (+${s.speed === "tier" ? "Tier" : s.speed} Speed)`, script: `let on = this.effect.system.changes?.length;\nawait this.effect.update({ "system.changes": on ? [] : [{ key: "system.combat.speed", type: "add", value: ${amount(s.speed)}, phase: "initial", priority: null }] });` },
+    { trigger: "endTurn", label: "Speed Back to Normal", script: 'if (this.effect.system.changes?.length) await this.effect.update({ "system.changes": [] });' },
+  ];
   if (s.trait) {
     const [trait, rating] = s.trait;
     const kind = { melee: " || !args.item.system.isMelee", ranged: " || !args.item.system.isRanged" }[s.when] ?? "";
@@ -254,6 +260,10 @@ function parseCondition(text) {
   return { id, value: Number(value) || null, name: value ? `${label} [${value}]` : label };
 }
 
+// A keyword is printed in capitals, and the premium modules name its effect "Dark Angels"
+const effectName = (item) => (item.type !== "keyword" || item.name.startsWith("[") ? item.name
+  : item.name.toLowerCase().replace(/(^|[\s-])(\p{L})/gu, (all, before, letter) => before + letter.toUpperCase()).replace(/ (Of|The)\b/g, (word) => word.toLowerCase()));
+
 function transferData(transfer = "document") {
   const data = { type: "document", documentType: "Actor" };
   if (typeof transfer === "string") {
@@ -293,7 +303,7 @@ function buildEffect(definition, item, key, index, groups, own = false) {
   const conditions = list(def.condition ?? def.conditions).map(parseCondition);
   if (conditions.includes(null)) problems.push(`${key}: unknown condition in ${JSON.stringify(def.condition ?? def.conditions)}`);
 
-  const scripts = list(def.scripts).flat().flatMap((s, i) => longForm(s, definition.name?.replace(/\s*\[.*\]/, "") ?? plain(item.name).replace(/^[^:]*:\s*(?=\S)/, ""), `${key}${index}${i}`));
+  const scripts = list(def.scripts).flat().flatMap((s, i) => longForm(s, definition.name?.replace(/\s*\[.*\]/, "") ?? plain(effectName(item)).replace(/^[^:]*:\s*(?=\S)/, ""), `${key}${index}${i}`));
   if (def.inflicts) scripts.push({ trigger: "immediate", label: "Mortal Wounds", script: "$MortalFromName" });
   if (def.heals) scripts.push({ trigger: "immediate", label: "Heal", script: "$HealFromName" });
   if (def.immune) {
@@ -305,7 +315,7 @@ function buildEffect(definition, item, key, index, groups, own = false) {
   if (def.until) scripts.push({ trigger: "updateCombat", label: "Ends on the Source's Next Turn", script: "$UntilSourceTurn" });
   const aura = Boolean(def.transfer?.aura);
   if (aura && def.changes) scripts.unshift(changesAsScript(def.changes));
-  const rule = plain(def.name ?? item.name).replace(/ \((?:Aura|variant)\)$/, "");
+  const rule = plain(def.name ?? effectName(item)).replace(/ \((?:Aura|variant)\)$/, "");
   const scriptData = scripts.map((s) => (aura ? countOnce(s, rule) : s)).map((s, i) => {
     const at = `${index}${i}`;
     const options = { hideScript: script(s.hide, key, `${at}h`), activateScript: script(s.activate, key, `${at}a`), submissionScript: script(s.submission, key, `${at}s`) };
@@ -333,7 +343,7 @@ function buildEffect(definition, item, key, index, groups, own = false) {
 
   const effect = {
     _id: hash(`${item._id}.${key}.${index}${own ? ".own" : ""}`),
-    name: def.name ?? (def.inflicts ? `Mortal Wounds [${def.inflicts}]` : def.heals ? `Heal [${def.heals}]` : conditions.length && !lasting ? conditions.map((c) => c.name).join(" and ") : item.name),
+    name: def.name ?? (def.inflicts ? `Mortal Wounds [${def.inflicts}]` : def.heals ? `Heal [${def.heals}]` : conditions.length && !lasting ? conditions.map((c) => c.name).join(" and ") : effectName(item)),
     img: conditions.length && !lasting ? `${ICONS}/${conditions[0].id}.svg` : item.img,
     type: "base",
     system: { transferData: transfer, scriptData },
@@ -411,7 +421,7 @@ function mergeEffects(made, item) {
       merged.push(effect);
       continue;
     }
-    into.name = item.name;
+    into.name = effectName(item);
     into.img = item.img;
     into.system.scriptData.push(...scriptData);
     if (changes.length) into.system.changes = [...(into.system.changes ?? []), ...changes];

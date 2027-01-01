@@ -1,0 +1,40 @@
+name: BORK’AN
+type: keyword
+_id: 2HGjyu2euCSuzOTE
+img: icons/svg/target.svg
+folder: 1FjOPUWMazy8NNAR
+sort: 0
+system:
+  description: <p>Bork’an is a centre of learning and academia, and it is the home to many of the T’au Empire’s universities and research facilities. Many of the most distinguished Earth caste hail from this world, and the most advanced and ingenious prototypes emerge from Bork’an’s laboratories.</p><p>Air caste T’au from Bork’an add +1 to the Speed, Wounds, and Resilience of their vehicle, due to superior engineering.</p><p>Earth caste T’au from Bork’an add +2 to their Medicae, Scholar, and Tech skills.</p><p>Fire caste T’au from Bork’an add +2 to the short range of their ranged weapons, +4 to the medium range, and +6 to the long range.</p><p>Water caste T’au from Bork’an are practical and reliable; they may re-roll a 1 on their Wrath die when attempting a Cunning, Deception, Insight, or Persuasion test.</p>
+  group: SEPT
+effects:
+  - _id: FZhKPdBx2hZIbYam
+    name: Bork’an
+    img: icons/svg/target.svg
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Bork'an Earth Caste
+          trigger: dialog
+          script: "[Script.SeptBorkan00000m]"
+          options:
+            hideScript: "[Script.SeptBorkan00000h]"
+            activateScript: "[Script.SeptBorkan00000a]"
+        - label: Fire Caste Ranges
+          trigger: prepareOwnedItemBaseData
+          script: "[Script.SeptBorkan00001m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: SeptBorkan
+    _key: "!items.effects!2HGjyu2euCSuzOTE.FZhKPdBx2hZIbYam"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!2HGjyu2euCSuzOTE"

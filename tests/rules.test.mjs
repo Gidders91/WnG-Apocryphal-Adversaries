@@ -234,7 +234,7 @@ test("Space Marine Implants add a die to Resolve tests by themselves, and to no 
 
 test("an ally may use a leader's Resolve, with the +1 that implants give", () => {
   const lent = item("Demagogue", "Dark Apostle").effects.flatMap((e) => e.system.scriptData).find((s) => /Resolve/.test(s.label));
-  const someone = (resolve, implants) => ({ system: { combat: { resolve: { total: resolve } } }, itemTypes: { talent: implants ? [{ name: "Space Marine Implants" }] : [] } });
+  const someone = (resolve, implants) => ({ system: { combat: { resolve: { total: resolve } } }, itemTypes: { talent: implants ? [{ name: "Space Marine Implants" }] : [] }, getScripts: () => [] });
   const effect = { sourceActor: someone(6, true) };
   const lender = (ally) => ({ effect, script: { label: lent.label }, actor: { ...ally, getScripts: () => [{ label: lent.label, effect }] } });
   const pool = (ally) => offer(lent, { actor: ally, flags: {}, fields: { pool: ally.system.combat.resolve.total }, context: { resolve: true, flags: {} } }, lender(ally)).fields.pool;

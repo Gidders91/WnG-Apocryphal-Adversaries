@@ -1,0 +1,38 @@
+name: BAD MOON
+type: keyword
+_id: 8lNuB4OM50aVPAV0
+img: modules/wng-core/assets/factions/orks.svg
+folder: qFLMnfmr0GQmdXda
+sort: 0
+system:
+  description: <p>Bad Moons are ostentatious show-offs, whose predilection for toting about the biggest, loudest, and shiniest shootas is facilitated by the fact their teef grow with such remarkable speed. With all manner of targeting arrays, underslung bomb launchas, extra ammo feeds and bandoliers of additional munitions to call their own, Bad Moons can typically lay down a storm of dakka that eclipses the firepower of any other clan.</p><p>Whenever this Threat makes a ranged attack, the attack’s short range is increased by +3, the medium range by +6, and the long range by +9. In addition, the Threat’s ranged attacks gain the Rending (1) trait.</p>
+  group: CLAN
+effects:
+  - _id: MTtekARamroaWNQU
+    name: Bad Moon
+    img: modules/wng-core/assets/factions/orks.svg
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Longer Ranges
+          trigger: prepareOwnedItemBaseData
+          script: "[Script.ClanBadMoons000m]"
+          options: {}
+        - label: Rending (1)
+          trigger: prepareOwnedItemBaseData
+          script: "[Script.ClanBadMoons001m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: ClanBadMoons
+    _key: "!items.effects!8lNuB4OM50aVPAV0.MTtekARamroaWNQU"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!8lNuB4OM50aVPAV0"

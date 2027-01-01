@@ -83,7 +83,7 @@ rules:
               $FullResolve
               args.allowDetermination = false;
               // A vehicle has no Resolve, so its Resilience stands
-              if (args.actor.system.combat.resolve) args.modifiers.resilience.push({ label: this.effect.name, value: resolve(args.actor) - args.resilience.total });
+              if (args.actor.system.combat.resolve?.total) args.modifiers.resilience.push({ label: this.effect.name, value: resolve(args.actor) - args.resilience.total });
           - trigger: applyDamage
             label: Mortal Wounds
             script: |
@@ -517,7 +517,7 @@ rules:
     effects:
       - transfer: target
         scripts:
-          - { trigger: prepareDerivedData, label: Resolve 10, script: if (this.actor.system.combat.resolve) this.actor.system.combat.resolve.total = 10; }
+          - { trigger: prepareDerivedData, label: Resolve 10, script: if (this.actor.system.combat.resolve?.total) this.actor.system.combat.resolve.total = 10; }
           - { trigger: updateCombat, label: Ends on the Psyker's Next Turn, script: $UntilSourceTurn }
   DeathFrenzy:
     rules: [Death Frenzy]

@@ -77,7 +77,7 @@ export function calculateVehicle({ system, items }, crew) {
   return {
     defence: Math.min(total(crew.system.attributes.initiative), mnvr) + combat.defence.bonus + added("system.combat.defence.bonus"),
     resilience: combat.resilience.total + combat.resilience.bonus + added("system.combat.resilience.bonus"),
-    wounds: combat.wounds.max + combat.wounds.bonus, speed: combat.speed, fly: combat.fly, mnvr,
+    wounds: combat.wounds.max + combat.wounds.bonus, speed: combat.speed + added("system.combat.speed"), fly: combat.fly, mnvr,
     weapons: Object.fromEntries(items.filter((i) => i.type === "weapon").map((i) => [i._id, weapon(i)])),
   };
 }

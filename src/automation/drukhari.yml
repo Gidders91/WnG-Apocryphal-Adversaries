@@ -512,33 +512,47 @@ rules:
 
   # ---- Kabals, Cults and Covens to choose from
   KabalBlackHeart:
-    rules: ["The Black Heart"]
-    scripts:
-      - trigger: prepareBaseData
-        label: Resolve and Determination
-        script: |
-          this.actor.system.combat.resolve.bonus += game.settings.get("wrath-and-glory", "tier");
-          this.actor.system.combat.determination.bonus += game.settings.get("wrath-and-glory", "tier");
+    types: [keyword]
+    rules: [KABAL OF THE BLACK HEART]
+    scripts: [{ add: { pool: tier }, when: determination }]
+  KabalBlackHeartResolve:
+    types: [keyword]
+    rules: [KABAL OF THE BLACK HEART]
+    skipActors: [Asdrubael Vect]
+    scripts: [{ trigger: prepareBaseData, label: Resolve, script: 'if (this.actor.type != "vehicle") this.actor.system.combat.resolve.bonus += game.settings.get("wrath-and-glory", "tier");' }]
+  # Vect prints Willpower - 1
+  KabalBlackHeartVect: { types: [keyword], rules: [KABAL OF THE BLACK HEART], only: [Asdrubael Vect], scripts: [{ label: Resolve +Tier, add: { pool: tier }, when: resolve }] }
   KabalFlayedSkull:
-    rules: ["The Flayed Skull"]
+    types: [keyword]
+    rules: [KABAL OF THE FLAYED SKULL]
     scripts:
       - { add: { pool: tier }, when: ranged }
       - { label: Above the Target, add: { pool: tier }, when: melee, ask: true }
   KabalObsidianRose:
-    rules: ["The Obsidian Rose"]
-    scripts: [{ note: "May re-roll ED equal to the game's Tier", when: attack }]
+    types: [keyword]
+    rules: [KABAL OF THE OBSIDIAN ROSE]
+    scripts:
+      - trigger: prepareOwnedItemBaseData
+        label: Longer Ranges
+        script: |
+          if (args.item.type != "weapon" || !args.item.system.isRanged) return;
+          for (let [band, extra] of Object.entries({ short: 2, medium: 4, long: 6 })) if (Number(args.item.system.range[band])) args.item.system.range[band] = Number(args.item.system.range[band]) + extra;
+      - { note: "May re-roll ED equal to the game's Tier", when: attack }
   KabalPoisonedTongue:
-    rules: ["The Poisoned Tongue"]
+    types: [keyword]
+    rules: [KABAL OF THE POISONED TONGUE]
     scripts:
       - { add: { pool: tier }, when: skill stealth }
       - { label: Poisoned Weapon, add: { ed: tier }, when: attack, if: args.weapon.traitList.fleshbane || /poisoned/i.test(args.weapon.traitList.inflict?.rating) }
   CovenOfTwelve:
-    rules: ["The Coven of Twelve"]
+    types: [keyword]
+    rules: [COVEN OF TWELVE]
     scripts:
       - { add: { ap: -1 }, when: melee }
       - { label: Multi-Action, penalty: tier }
   DarkCreed:
-    rules: ["The Dark Creed"]
+    types: [keyword]
+    rules: [DARK CREED]
     effects:
       - scripts:
           - trigger: dialog
@@ -547,12 +561,13 @@ rules:
             hide: $NotAttack
             activate: |
               $FullResolve
-              return args.target?.system.combat.resolve && resolve(args.target) < resolve(args.actor);
-      - { name: The Dark Creed (Aura), transfer: { aura: 6, enemy: any }, scripts: [{ add: { dn: 2 }, when: resolve }] }
+              return args.target?.system.combat.resolve?.total && resolve(args.target) < resolve(args.actor);
+      - { name: Dark Creed (Aura), transfer: { aura: 6, enemy: any }, scripts: [{ add: { dn: 2 }, when: resolve }] }
   ProphetsOfFlesh:
-    rules: ["The Prophets of Flesh"]
+    types: [keyword]
+    rules: [PROPHETS OF FLESH]
     scripts:
-      - { trigger: prepareBaseData, label: Determination, script: 'this.actor.system.combat.determination.bonus += game.settings.get("wrath-and-glory", "tier");' }
+      - { add: { pool: tier }, when: determination }
       - trigger: takeDamage
         label: Exalted Icons Restore Wounds
         script: |
@@ -562,8 +577,10 @@ rules:
               args.updateObj["system.combat.wounds.value"] = this.actor.system.combat.wounds.value + args.wounds;
               args.wounds = 0;
           }
+  CultRedGrief: { types: [keyword], rules: [CULT OF THE RED GRIEF], scripts: [{ speed: tier, label: Advance or Charge }] }
   CursedBlade:
-    rules: ["The Cursed Blade"]
+    types: [keyword]
+    rules: [CULT OF THE CURSED BLADE]
     scripts:
       - trigger: takeDamage
         label: Mortal Wounds to the Attacker

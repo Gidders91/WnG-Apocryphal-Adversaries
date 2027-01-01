@@ -1,0 +1,37 @@
+name: BLOOD AXE
+type: keyword
+_id: J6kDDOsKGtYRMyRU
+img: modules/wng-core/assets/factions/orks.svg
+folder: qFLMnfmr0GQmdXda
+sort: 0
+system:
+  description: <p>The Blood Axes are viewed by all other Ork clans as being duplicitous, untrustworthy gits who wouldn’t know a proper scrap if it came out of the drops and bit off their backsides. The Blood Axes, for their part, couldn’t care less; they possess an instinctive grasp of battlefield strategy that—while still undeniably Orky in its application—allows them to surprise even the most seasoned enemy commanders with their manoeuvres, feints, and ambushes</p><p>If the Threat is targeted by a ranged attack, it adds +2 Defence as if in Heavy Cover so long as it is 18 metres or more away. In addition, this Threat may Fall Back as a Simple Action rather than a Combat Action.</p>
+  group: CLAN
+effects:
+  - _id: C39eCkLFKgmDybYj
+    name: Blood Axe
+    img: modules/wng-core/assets/factions/orks.svg
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Ranged Attack from 18m or More
+          trigger: dialog
+          script: "[Script.BloodAxe0000000m]"
+          options:
+            hideScript: "[Script.BloodAxe0000000h]"
+            activateScript: "[Script.BloodAxe0000000a]"
+            targeter: true
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: BloodAxe
+    _key: "!items.effects!J6kDDOsKGtYRMyRU.C39eCkLFKgmDybYj"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!J6kDDOsKGtYRMyRU"

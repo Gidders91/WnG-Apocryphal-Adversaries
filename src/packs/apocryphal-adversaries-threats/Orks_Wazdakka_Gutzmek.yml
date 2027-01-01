@@ -227,7 +227,7 @@ system:
       bonus: 0
       total: 0
     size: large
-    speed: 7
+    speed: 5
     fly: 0
     passiveAwareness:
       bonus: 0
@@ -300,9 +300,31 @@ items:
     _id: t5QB6CDVoMbjYeEi
     img: modules/wng-core/assets/factions/orks.svg
     system:
-      description: <p>The fastest Ork clan, who believe red vehicles go faster and live for the Kult of Speed.</p>
+      description: <p>Wazdakka adds +2 to his Speed and the speed of his vehicle (both included). In addition, he does not suffer any increase to DN for firing an Assault weapon while sprinting, nor any additional Wrath Dice when travelling at Breakneck Speed in a vehicle.</p>
       group: CLAN
-    effects: []
+    effects:
+      - _id: P4HFtXJv1ITvH1Vp
+        name: Evil Sunz
+        img: modules/wng-core/assets/factions/orks.svg
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData: []
+          changes:
+            - key: system.combat.speed
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ClanEvilSunz
+        _key: "!actors.items.effects!CjFP7FX3wzY3FyMs.t5QB6CDVoMbjYeEi.P4HFtXJv1ITvH1Vp"
     folder: null
     sort: 0
     ownership:
@@ -713,23 +735,6 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!CjFP7FX3wzY3FyMs.5rXUQ6zedVyAdpWq"
-  - name: Evil Sunz
-    type: talent
-    _id: Qt9iHOzhJoaK77Ey
-    img: modules/wng-core/assets/icons/talents/talent.webp
-    system:
-      effect: ""
-      cost: 0
-      requirements: ""
-      description: <p>Wazdakka adds +2 to his Speed and the speed of his vehicle (both included). In addition, he does not suffer any increase to DN for firing an Assault weapon while sprinting, nor any additional Wrath Dice when travelling at Breakneck Speed in a vehicle.</p>
-      display: true
-    effects: []
-    folder: null
-    sort: 0
-    ownership:
-      default: 0
-    flags: {}
-    _key: "!actors.items!CjFP7FX3wzY3FyMs.Qt9iHOzhJoaK77Ey"
   - name: Mob Rule
     type: talent
     _id: et33OfhNKhg00nEc

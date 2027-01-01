@@ -239,8 +239,11 @@ scripts:
 
   # ---- Auras that lend the leader's Resolve or Conviction
   FullResolve: |
-    // Space Marine Implants give +1 Resolve in the dialog, not on the sheet
-    let resolve = actor => actor.system.combat.resolve.total + (actor.itemTypes.talent.some(t => t.name == "Space Marine Implants") ? 1 : 0);
+    // A bonus that the sheet does not show is a die on the test: Space Marine Implants, and the keyword of Obyron and Vect
+    let tier = game.settings.get("wrath-and-glory", "tier");
+    let unprinted = { "Resolve +1": 1, "Resolve +Tier": tier };
+    let resolve = actor => actor.system.combat.resolve.total + (actor.itemTypes.talent.some(t => t.name == "Space Marine Implants") ? 1 : 0)
+      + actor.getScripts("dialog").reduce((sum, s) => sum + (unprinted[s.label] || 0), 0);
   Leaders: |
     // Everyone nearby who offers this option. An aura can outlast a deleted actor
     let leaders = this.actor.getScripts("dialog").filter(s => s.label == this.script.label).map(s => s.effect.sourceActor).filter(leader => leader);

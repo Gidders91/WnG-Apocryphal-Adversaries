@@ -1,0 +1,38 @@
+name: KRAKEN
+type: keyword
+_id: U0XFCxYp2kngYx8U
+img: icons/svg/biohazard.svg
+folder: L8VT3PIch54KhUPr
+sort: 0
+system:
+  description: <p>The Kraken harries and unbalances its foes with lightning-fast flanking attacks, before encircling them for the final, bloody massacre.</p><p>Tyranids of KRAKEN add the game’s Tier to their Speed when they run or sprint. Further, a Tyranid from this Hive Fleet may Fall Back from combat at the start of its turn as a free action.</p>
+  group: HIVE FLEET
+effects:
+  - _id: 5xttKaGLlHxMySZ7
+    name: Kraken
+    img: icons/svg/biohazard.svg
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Run or Sprint (+Tier Speed)
+          trigger: manual
+          script: "[Script.Kraken000000000m]"
+          options: {}
+        - label: Speed Back to Normal
+          trigger: endTurn
+          script: "[Script.Kraken000000001m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: Kraken
+    _key: "!items.effects!U0XFCxYp2kngYx8U.5xttKaGLlHxMySZ7"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!U0XFCxYp2kngYx8U"
