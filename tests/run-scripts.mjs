@@ -49,6 +49,7 @@ export function setUp(script, effect, item, kind) {
   own.effects = (item.effects ?? []).map((e) => ({ ...e, id: e._id, async update() {}, convertToApplied: () => e }));
 
   const context = createContext(effect, own, actor, world.source, script);
+  if (effect.system.transferData.type === "document") actor.appliedEffects = [effect];
   const args = createArgs(script.trigger, kind, world);
   const state = () => flatten({ fields: args.fields, damage: { wounds: args.wounds, shock: args.shock, mortal: args.mortal, update: args.updateObj, modifiers: args.modifiers }, actor: actor.system, item: args.item?.system });
   return { world, context, args, state };

@@ -272,3 +272,15 @@ the sources before the rebuild:
 | Mont'ka and Kauyon | 1 Ruin, a button on the card, a line on the attack card. Nothing on an Agent | Pass |
 | Photon Grenade, from a sheet and from the item | Blinded, or Blinded and Staggered, gone after the end of the target's next turn | Pass |
 | Full live check on all 601 Threats and 1,031 items from the sources | 0 problems, against Gerhart and the Hammerhead | Pass |
+
+The full live check on the rebuilt packs of `e7cd27f`, at Tier 5: 0 problems in 601 Threats and 1,031 items, against Gerhart and the Hammerhead.
+
+Three rulings: Death Guard, Night Lords and Nihilakh. Tested in `aoa-v9`, made from the sources before the rebuild:
+
+| Test | Observed | Result |
+| --- | --- | --- |
+| Every weapon of a Plague Marine and of Mortarion | Ranged weapons and grenades count as aimed, melee weapons do not | Pass |
+| One and two Night Lords near an Agent, an allied Legionary and a Legionary with NIGHT LORDS | Fear DN 3 becomes 4, then 5, for the Agent and the ally. The others keep DN 3 | Pass |
+| A combat with two Nihilakh | 1 Ruin on every turn, the Agent's included. None at the start of a round, for a step back, or when somebody joins | Pass |
+| One of the two is defeated, then both | Still 1 Ruin each turn, then none | Pass |
+| The same with Ruin at 7 of 8 | 8, and it stays there: the world's own limit | Pass |

@@ -254,6 +254,50 @@ test("the Night Lords add up, to no more than the Tier", () => {
   assert.deepEqual(dn, [1, 2, 3, 3]);
 });
 
+test("the Night Lords reach friend and foe, but not each other", () => {
+  const { filter } = item("Night Lords").effects.find((e) => e.system.transferData.type === "aura").system.transferData;
+  const spared = (keywords, ally) => Boolean(run(filter, { actor: { hasKeyword: (k) => [k].flat().some((x) => keywords.includes(x)), sameSideAs: () => ally }, effect: {} }, {}));
+  assert.deepEqual([spared([], false), spared(["HERETIC ASTARTES"], true), spared(["NIGHT LORDS"], true), spared(["NIGHT LORDS"], false)], [false, false, true, true]);
+});
+
+test("every DEATH GUARD carries the rule of the Legion, beside Nurgle's Gift", () => {
+  const guard = threats.filter((t) => t.items.some((i) => i.type === "keyword" && i.name === "DEATH GUARD"));
+  assert.equal(guard.length, 16);
+  for (const t of guard) {
+    const names = t.items.map((i) => i.name);
+    assert.equal(names.filter((n) => n === "Death Guard [Legion]").length, 1, t.name);
+    assert.equal(names.indexOf("Death Guard [Legion]"), names.indexOf("Nurgle’s Gift [Contagion]") + 1, t.name);
+  }
+  const others = threats.filter((t) => !guard.includes(t) && t.items.some((i) => i.name === "Death Guard [Legion]"));
+  assert.deepEqual(others.map((t) => t.name), []);
+});
+
+test("the Nihilakh give 1 Ruin on every combatant's turn, however many of them there are", async () => {
+  const gains = item("Nihilakh").effects.flatMap((e) => e.system.scriptData).find((s) => s.trigger === "updateCombat");
+  const necron = (name, { nihilakh = true, isDefeated = false } = {}) => ({ isDefeated, actor: { uuid: name, appliedEffects: nihilakh ? [{ name: "Nihilakh" }] : [] } });
+  const ruin = async (combatants, { combatant = {}, update = { turn: 1 }, options = { direction: 1 } } = {}) => {
+    let total = 0;
+    const counter = game.wng.RuinGloryCounter.changeCounter;
+    game.wng.RuinGloryCounter.changeCounter = (by) => { total += by; };
+    try {
+      for (const { actor } of combatants.filter((c) => c.actor?.appliedEffects.length)) {
+        await runAsync(gains.script, { actor, effect: { name: "Nihilakh" }, script: { notification() {} } }, { combat: { combatant, combatants }, update, options });
+      }
+    } finally { game.wng.RuinGloryCounter.changeCounter = counter; }
+    return total;
+  };
+  const agent = necron("Agent", { nihilakh: false });
+  assert.equal(await ruin([agent, necron("A")]), 1, "on anybody's turn");
+  assert.equal(await ruin([agent, necron("A"), necron("B")]), 1, "once for two of them");
+  assert.equal(await ruin([necron("A", { isDefeated: true }), necron("B")]), 1, "the second when the first has fallen");
+  assert.equal(await ruin([necron("A", { isDefeated: true })]), 0, "none left");
+  assert.equal(await ruin([{ isDefeated: false, actor: null }, necron("A")]), 1, "beside a token without an actor");
+  assert.equal(await ruin([necron("A")], { combatant: null, update: { round: 2, turn: null } }), 0, "a new round, and nobody chosen yet");
+  assert.equal(await ruin([necron("A")], { options: { direction: -1 } }), 0, "a step back");
+  assert.equal(await ruin([necron("A")], { options: {} }), 0, "somebody joins the combat");
+  assert.equal(await ruin([necron("A")], { update: { round: 1, turn: 0 }, options: {} }), 1, "the first turn of the optional turn order");
+});
+
 test("Crimson Slaughter gains 1 Ruin on a 5 or more", async () => {
   const slain = script(item("Crimson Slaughter"));
   const own = Roll.prototype.evaluate;

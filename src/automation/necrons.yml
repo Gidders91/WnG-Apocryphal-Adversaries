@@ -251,7 +251,20 @@ rules:
           for (let [band, extra] of Object.entries({ short: 2, medium: 4, long: 6 })) if (Number(args.item.system.range[band])) args.item.system.range[band] = Number(args.item.system.range[band]) + extra;
       - { label: Target within Close Range, add: { ap: -1 }, when: ranged, if: short }
   DynastyNephrekh: { rules: [Nephrekh], scripts: [{ add: { pool: 1 }, when: determination }] }
-  DynastyNihilakh: { rules: [Nihilakh], scripts: [{ note: May re-roll 1s if it did not move this turn, when: ranged }] }
+  DynastyNihilakh:
+    rules: [Nihilakh]
+    scripts:
+      - { note: May re-roll 1s if it did not move this turn, when: ranged }
+      - trigger: updateCombat
+        label: 1 Ruin Each Turn
+        script: |
+          // Every combatant's turn, as the maintainer ruled, and once however many Nihilakh there are.
+          // The tracker also reports a change of turn when somebody joins the combat: that is not a new turn
+          let begins = args.options.direction == 1 || (args.update.round == 1 && !args.options.direction);
+          if (!begins || !args.combat.combatant) return;
+          let first = args.combat.combatants.find(c => !c.isDefeated && c.actor?.appliedEffects.some(e => e.name == this.effect.name));
+          if (first?.actor.uuid != this.actor.uuid) return;
+          $GainRuin
   DynastyNovokh: { rules: [Novokh], scripts: [{ add: { ap: -1 }, when: melee, if: charging }] }
   DynastySzarekhan:
     rules: [Szarekhan]

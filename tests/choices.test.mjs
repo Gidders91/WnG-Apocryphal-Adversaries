@@ -33,7 +33,7 @@ const [rituals, infernal] = [from(`${SONS} / Cabbalistic Rituals`, RITUALS), fro
 
 const COMMON = tree.filter((f) => / \/ (Abilities|Biomorphs|Orders \/ .+|Cabbalistic Rituals|The Blood Tithe|Invocations of the Ethereals|WAAAGH! Discipline|Beasthead Discipline|Big Mek Kontrapshunz)$/.test(f.path)).flatMap((f) => inFolder(f.path));
 // The Legions, Warbands, Clans, Dynasties and Philosophies are for Threats of your own. No printed Threat has the rule on its sheet
-const FOR_YOUR_OWN = ["Alpha Legion", "Creations of Bile", "Death Guard [Legion]", "Iron Warriors", "Night Lords", "Red Corsairs", "Word Bearers", "Brazen Beasts", "Crimson Slaughter", "The Flawless Host", "The Purge", "The Scourged"];
+const FOR_YOUR_OWN = ["Alpha Legion", "Creations of Bile", "Iron Warriors", "Night Lords", "Red Corsairs", "Word Bearers", "Brazen Beasts", "Crimson Slaughter", "The Flawless Host", "The Purge", "The Scourged"];
 // The two Roars of Mork are different powers, told apart by their keywords
 const copyOf = (rule) => (i) => i.name === rule.name && i.type === rule.type && (i.type !== "psychicPower" || i.system.keywords === rule.system.keywords);
 

@@ -41,7 +41,7 @@ export function createActor(name, { type = "threat", keywords = [], side = 1 } =
   const say = (text) => log.push(`${name} ${text}`);
   const actor = {
     name, type, side, isOwner: true, id: name, uuid: `Actor.${name}`, flags: {}, statuses: new Set(),
-    items: collection([]), effects: collection([]),
+    items: collection([]), effects: collection([]), appliedEffects: [],
     itemTypes: { weapon: [], armour: [], talent: [], ability: [], keyword: keywords.map((k) => ({ name: k, system: { group: "" } })) },
     system: {
       attributes: fill(ATTRIBUTES, () => value(5)),
@@ -259,7 +259,7 @@ export function createArgs(trigger, kind, { source, attacker, target, weapon, po
   if (trigger === "targeted") return { test };
   if (/^(preR|r)oll|shiftDice/.test(trigger)) return test;
   if (/prepareOwnedItem/.test(trigger)) return { item: item ?? { type: "gear", system: {} } };
-  if (/Combat|Round|Turn/.test(trigger)) return { combat: { combatant: { actor: source }, round: 3, turn: 1 }, combatant: { actor: source } };
+  if (/Combat|Round|Turn/.test(trigger)) return { combat: { combatant: { actor: source }, combatants: [{ actor: source }, { actor: target }], round: 3, turn: 1 }, combatant: { actor: source }, update: { turn: 1 }, options: { direction: 1 } };
   return { data: {}, options: {}, user: "u" };
 }
 

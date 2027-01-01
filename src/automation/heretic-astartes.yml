@@ -354,7 +354,8 @@ rules:
     rules: [Night Lords]
     effects:
       - name: Night Lords (Aura)
-        transfer: { aura: 9, enemy: any }
+        # Friend and foe, as the maintainer ruled
+        transfer: { aura: 9, filter: 'return this.actor.hasKeyword("NIGHT LORDS");' }
         scripts:
           - trigger: dialog
             label: Night Lords

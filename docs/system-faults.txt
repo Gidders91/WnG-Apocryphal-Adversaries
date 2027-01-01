@@ -391,3 +391,22 @@ Likely fix
 
 Until then
     Take the members off by hand.
+
+
+17. AN AURA'S FILTER FAILS WHEN ITS OWNER IS DELETED
+----------------------------------------------------
+
+Found:    1 January 2027, when Death Guard tokens were deleted
+Where:    modules/warhammer-lib/warhammer-lib.js, line 6210, sameSideAs()
+Status:   seen in Foundry. The fix is not tried.
+
+What happens
+    Delete the token and the actor of a Threat with an aura. Console: "Filter threw error: Cannot read properties of null
+    (reading 'getActiveTokens')". Nothing else: the aura goes away as it should.
+
+Cause
+    The filters ask this.actor.sameSideAs(this.effect.sourceActor). The source is gone by then, and sameSideAs reads
+    its tokens without checking.
+
+Likely fix
+    if (!actor) return false;

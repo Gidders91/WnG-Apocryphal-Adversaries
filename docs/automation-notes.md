@@ -23,9 +23,7 @@ the README explains the format. Last updated for W&G 8.3.0 and Foundry 14.
   Determination. It explains the dice of the Wyches, the Anathema Psykana and the four Assassins, who have an
   option for it. It could become an armour trait in `TGInitialisation.js`, beside the weapon traits.
 - **Legion, Clan and Dynasty rules** are items to add to a Threat of your own, like the Craftworld, Sept and Regiment ones. Only the named characters have
-  theirs on the sheet. Death Guard [Legion] (PDF p.91) says that every DEATH GUARD has it, and no stat block names it: ask whether the 16 sheets get it.
-- **Night Lords.** "Creatures within 9m" is built for enemies only. Ask whether allies suffer it too.
-- **Nihilakh.** "1 Ruin at the start of each turn" is for the GM to add. Ask whether a turn or a round is meant.
+  theirs on the sheet, and the DEATH GUARD, see below.
 - **Pull request to flippelt.** After live testing, and only when the maintainer says so.
 
 ## Sources
@@ -58,6 +56,10 @@ the README explains the format. Last updated for W&G 8.3.0 and Foundry 14.
 - **Inflict on other weapons** by a rule (Toxin Sacs, the Icon Bearer's Chaos Icon, Icon of Flame, Gorgon) is a script on the wielder.
 - **Premium weapons** keep what their authors built. Where they have the Inflict trait and no Damage effect, as in `wng-core`, `wng-xenos` and
   `wng-cos`, the Condition is applied by hand. A Flamer without an effect of its own still sets On Fire through the trait.
+- **Death Guard [Legion]** is on all 16 DEATH GUARD sheets, as the maintainer ruled. The stat blocks do not name it, but PDF p.91 gives it to every Death Guard.
+- **Night Lords.** "Creatures within 9m" are friend and foe, as the maintainer ruled. Only those with the NIGHT LORDS keyword are spared.
+- **Nihilakh.** "1 Ruin at the start of each turn" is every combatant's turn, as the maintainer ruled. However many Nihilakh are in the combat, it is 1 Ruin, and
+  none once all of them are marked as defeated. The world's highest Ruin (`ruinMax`) still holds.
 - **Tables and stat blocks that differ.** A weapon table or a rule page is the item, a stat block is the sheet. They differ here:
 
   | Entry | Item, from the table | Sheet, from the stat block |

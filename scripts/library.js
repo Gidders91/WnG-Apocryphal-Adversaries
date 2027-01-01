@@ -492,6 +492,7 @@ export default {
   "DynastyMepXyE01m": "args.fields.ap.value -= 1;",
   "DynastyNepRYt00m": "args.fields.pool += 1;",
   "DynastyNihcbA00m": "if (args.weapon?.isRanged) args.result.text[this.effect.id] = { label: this.effect.name, description: \"May re-roll 1s if it did not move this turn\" };",
+  "DynastyNihcbA01m": "// Every combatant's turn, as the maintainer ruled, and once however many Nihilakh there are.\n// The tracker also reports a change of turn when somebody joins the combat: that is not a new turn\nlet begins = args.options.direction == 1 || (args.update.round == 1 && !args.options.direction);\nif (!begins || !args.combat.combatant) return;\nlet first = args.combat.combatants.find(c => !c.isDefeated && c.actor?.appliedEffects.some(e => e.name == this.effect.name));\nif (first?.actor.uuid != this.actor.uuid) return;\ngame.wng.RuinGloryCounter.changeCounter(1, \"ruin\");\nthis.script.notification(\"Gained 1 Ruin\");",
   "DynastyNovokh00a": "return args.weapon?.isMelee && (args.fields.charging);",
   "DynastyNovokh00h": "return !(args.weapon?.isMelee);",
   "DynastyNovokh00m": "args.fields.ap.value -= 1;",
