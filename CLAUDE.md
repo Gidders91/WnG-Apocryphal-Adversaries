@@ -123,7 +123,8 @@ After changing a rule or a source, in this order:
 - **Mortal Wounds.** In a script, deal them with `$DealMortal` or `$Suffer`, so that a Mob loses members.
 - **Icons for new items.** In `modules/wng-core/assets/`: `icons/abilities/chaos.webp`, `aeldari.webp` or
   `orks.webp`; `icons/weapons/ranged-weapon.webp` or `melee-weapon.webp`; keywords use `factions/`,
-  by the faction of the sheet: `aeldari.svg`, `chaos.svg`, `orks.svg`, and `astra-militarum.svg` for everything of the Imperium.
+  by the faction of the sheet: `aeldari.svg`, `chaos.svg`, `orks.svg`. The Imperium has `ui/aquila-white.webp`, except
+  what belongs to the Astra Militarum, its regiments included: `factions/astra-militarum.svg`. A test holds the list.
 
 ## Writing scripts
 

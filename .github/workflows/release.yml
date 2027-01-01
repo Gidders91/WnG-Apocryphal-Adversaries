@@ -52,7 +52,7 @@ jobs:
         run: |
           ID="${{ steps.meta.outputs.id }}"
           mkdir -p "dist/$ID/packs"
-          cp module.json "dist/$ID/"
+          cp module.json LICENSE "dist/$ID/"
           [ -d assets ] && cp -r assets "dist/$ID/" || true
           cp -r scripts "dist/$ID/"
           for d in packs/*/; do [ -d "$d" ] && cp -r "$d" "dist/$ID/packs/" || true; done
@@ -76,7 +76,14 @@ jobs:
       - name: Refresh moving 'latest' manifest
         # The repo's module.json keeps manifest -> .../latest/module.json (moving
         # auto-update channel); the tag above is pinned to itself.
-        run: gh release upload latest module.json --clobber --repo "${{ github.repository }}"
+        # That channel is a release called `latest`, created here the first time. As a
+        # pre-release it never takes the "Latest" badge from a real version.
+        run: |
+          gh release view latest --repo "${{ github.repository }}" >/dev/null 2>&1 ||
+            gh release create latest --prerelease --title "Latest manifest" \
+              --notes "Holds the manifest that Foundry installs from and checks for updates. Do not delete it." \
+              --repo "${{ github.repository }}"
+          gh release upload latest module.json --clobber --repo "${{ github.repository }}"
 
       - name: Register with Foundry Package Release API
         if: ${{ env.FVTT_RELEASE_TOKEN != '' }}

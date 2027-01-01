@@ -1,10 +1,16 @@
 # An Abundance of Apocryphal Adversaries for Foundry VTT
 
-[![Release](https://img.shields.io/github/v/release/flippelt/WnG-Apocryphal-Adversaries)](https://github.com/flippelt/WnG-Apocryphal-Adversaries/releases) ![Foundry](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fflippelt%2FWnG-Apocryphal-Adversaries%2Fmain%2Fmodule.json&query=%24.compatibility.verified&prefix=v&label=Foundry&color=fe6a1f) [![CI](https://img.shields.io/github/actions/workflow/status/flippelt/WnG-Apocryphal-Adversaries/ci.yml?label=CI)](https://github.com/flippelt/WnG-Apocryphal-Adversaries/actions/workflows/ci.yml) [![Last commit](https://img.shields.io/github/last-commit/flippelt/WnG-Apocryphal-Adversaries)](https://github.com/flippelt/WnG-Apocryphal-Adversaries/commits) [![License](https://img.shields.io/badge/license-MIT-blue)](https://github.com/flippelt/WnG-Apocryphal-Adversaries/blob/main/LICENSE)
+[![Release](https://img.shields.io/github/v/release/Gidders91/WnG-Apocryphal-Adversaries)](https://github.com/Gidders91/WnG-Apocryphal-Adversaries/releases) ![Foundry](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FGidders91%2FWnG-Apocryphal-Adversaries%2Fmain%2Fmodule.json&query=%24.compatibility.verified&prefix=v&label=Foundry&color=fe6a1f) [![CI](https://img.shields.io/github/actions/workflow/status/Gidders91/WnG-Apocryphal-Adversaries/ci.yml?label=CI)](https://github.com/Gidders91/WnG-Apocryphal-Adversaries/actions/workflows/ci.yml) [![Last commit](https://img.shields.io/github/last-commit/Gidders91/WnG-Apocryphal-Adversaries)](https://github.com/Gidders91/WnG-Apocryphal-Adversaries/commits) [![License](https://img.shields.io/badge/license-MIT-blue)](https://github.com/Gidders91/WnG-Apocryphal-Adversaries/blob/main/LICENSE)
 
 A bestiary module for **Wrath & Glory** (Cubicle 7) on Foundry VTT. It converts
 the threats from Nathan Dowdell's *An Abundance of Apocryphal Adversaries* — the
 bestiary companion to *An Abundance of Apocrypha* — **with his permission**.
+
+This is an **automated fork** of
+[the module by flippelt](https://github.com/flippelt/WnG-Apocryphal-Adversaries).
+It adds scripts for the rules of all ten factions, such as abilities, powers,
+weapon traits, auras and Orders. About 430 rules stay as text for the GM: most are
+movement, extra attacks or turns, and summoning.
 
 Drop ready-to-play enemies onto the map: infantry, walkers, grav-tanks, psykers,
 C'tan, daemon primarchs and named warlords, each with weapons, talents, abilities
@@ -25,14 +31,17 @@ added once Nathan finalises it.
 
 ## Install
 
-This module is **not yet listed** in the Foundry package browser. Install it
-from the manifest:
+The Foundry package browser lists the original, **not this fork**. Both have the
+same module id, so only one of them can be installed. If you have the original,
+uninstall it first. Your worlds keep their threats.
+
+Install the fork from its manifest:
 
 1. In Foundry, open **Add-on Modules** → **Install Module**.
 2. Paste this **Manifest URL**:
 
 ```
-https://github.com/flippelt/WnG-Apocryphal-Adversaries/releases/latest/download/module.json
+https://github.com/Gidders91/WnG-Apocryphal-Adversaries/releases/download/latest/module.json
 ```
 
 3. Install, then enable **Wrath & Glory - An Abundance of Apocryphal Adversaries**
@@ -178,7 +187,8 @@ rules, and checks that `packs/` matches the sources. It needs nothing beyond
 Bump `version` (and the `download` tag) in `module.json`, then create a GitHub
 Release on a `vX.Y.Z` tag. The
 [release workflow](.github/workflows/release.yml) builds the zip, attaches it,
-refreshes the `latest` manifest, and (if the `FVTT_RELEASE_TOKEN` secret is set)
+refreshes the manifest of the release called `latest` (and creates that release the first
+time), and (if the `FVTT_RELEASE_TOKEN` secret is set)
 registers with the Foundry Package Release API. The workflow can also be run
 manually against an existing tag, with a dry-run option.
 
@@ -191,7 +201,8 @@ manually against an existing tag, with a dry-run option.
 
 ## Authors
 
-- [@flippelt](https://github.com/flippelt)
+- [@flippelt](https://github.com/flippelt) — the original module
+- [@Gidders91](https://github.com/Gidders91) — the automation in this fork
 - [Nathan Dowdell](https://twitter.com/n01h3r3) — author of *An Abundance of Apocryphal Adversaries*
 
 ## License

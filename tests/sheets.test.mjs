@@ -34,13 +34,17 @@ test("every picture from a module exists", () => {
 
 // Ruled on 1 January 2027: a keyword carries its faction's symbol, as far as wng-core has one
 test("the keywords of a sheet show the symbol of its faction", () => {
-  const symbols = { Asuryani: "aeldari", Drukhari: "aeldari", "Daemonic Legions": "chaos", "Heretic Astartes": "chaos", "Agents of the Imperium": "astra-militarum", "Astra Militarum": "astra-militarum", Orks: "orks" };
+  const symbols = { Asuryani: "aeldari", Drukhari: "aeldari", "Daemonic Legions": "chaos", "Heretic Astartes": "chaos", "Agents of the Imperium": "imperium", "Astra Militarum": "imperium", Orks: "orks" };
+  // The aquila for the Imperium, the Astra Militarum's own symbol for what belongs to it, as wng-core divides them
+  const militarum = /^(ASTRA MILITARUM|MILITARUM TEMPESTUS|MILITARUM AUXILIA|\[REGIMENT\]|CADIAN|CATACHAN|KRIEG|TALLARN|VALHALLAN|ATTILAN|KASRKIN|VETERAN|OFFICER|COMMAND SQUAD)$/;
+  const picture = (symbol, name) =>
+    symbol !== "imperium" ? `factions/${symbol}.svg` : militarum.test(name) ? "factions/astra-militarum.svg" : "ui/aquila-white.webp";
   const path = new Map(folders("threats").map((f) => [f._id, f.path]));
   let seen = 0;
   for (const { name, folder, items: carried } of threats) {
     const symbol = Object.entries(symbols).find(([faction]) => path.get(folder).startsWith(faction))?.[1];
     for (const keyword of symbol ? carried.filter((i) => i.type === "keyword") : []) {
-      assert.equal(keyword.img, `modules/wng-core/assets/factions/${symbol}.svg`, `${name}: ${keyword.name}`);
+      assert.equal(keyword.img, `modules/wng-core/assets/${picture(symbol, keyword.name)}`, `${name}: ${keyword.name}`);
       seen++;
     }
   }

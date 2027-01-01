@@ -342,8 +342,8 @@ Ten tests by the maintainer, 1 January 2027, in `aoa-v9` at Tier 5, on the packs
 | 6. NIGHT LORDS on two Legionaries | The aura works. Typing the name gave the keyword of the *Apocrypha* | System fault 19, ruled, changed |
 | 7. Archon and his Shadow Field | Works | Pass |
 | 8. Doombolt | Works, without Agonising and Corrupting | System fault 18, ruled, changed |
-| 9. Crystal Targeting Matrix on a Hornet | Did not work: the Farseer came straight from the compendium (system fault 6) | To be repeated. The Matrix does nothing on a person now |
-| 10. Mandrake in light and dark | Works. From which darkness level should it count? | Ruled, changed: from 0.5 |
+| 9. Crystal Targeting Matrix on a Hornet | Did not work: the Farseer came straight from the compendium (system fault 6) | Repeated by the maintainer on the packs of `278c401`: pass |
+| 10. Mandrake in light and dark | Works. From which darkness level should it count? | Ruled, changed: from 0.5. Repeated by the maintainer on the packs of `278c401`: pass |
 
 Test 6 had been reported as working before. That was wrong: the earlier check had already shown the text of `wng-apocrypha` and no effect.
 
