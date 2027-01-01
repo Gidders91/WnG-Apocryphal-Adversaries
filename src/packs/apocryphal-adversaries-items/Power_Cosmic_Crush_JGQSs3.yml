@@ -17,6 +17,12 @@ system:
   multiTarget: true
   keywords: SERAPHON, PSYCHIC
   prerequisites: Psyker must have the SERAPHON keyword.
+  traits:
+    - name: blast
+      rating: "4"
+    - name: grav
+    - name: mortal
+      rating: "1"
   damage:
     base: 8
     bonus: 0
@@ -57,7 +63,37 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: DurFyhXFJyW3V6Xk
+    name: Cosmic Crush
+    img: modules/wng-core/assets/icons/powers/power.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Item
+      scriptData:
+        - label: Grav
+          trigger: dialog
+          script: "[Script.Grav000000000000]"
+          options:
+            hideScript: "[Script.CosmicCrush0000h]"
+            activateScript: "[Script.CosmicCrush0000a]"
+        - label: Staggered
+          trigger: applyDamage
+          script: "[Script.GravStaggers0000]"
+          options: {}
+        - label: Mortal (1)
+          trigger: preApplyDamage
+          script: "[Script.ExaltedMortal000]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: CosmicCrush
+    _key: "!items.effects!JGQSs3VvUHPkgJYH.DurFyhXFJyW3V6Xk"
 ownership:
   default: 0
 flags: {}

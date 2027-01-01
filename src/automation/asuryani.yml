@@ -342,15 +342,14 @@ rules:
 
   # ---- Vehicle upgrades (p.52)
   CrystalTargetingMatrix:
-    # On the vehicle's weapons, so it uses the best of its crew
+    # It goes on the vehicle's sheet and works on the vehicle's weapons, so it uses the best of the crew
     rules: [Crystal Targeting Matrix]
     scripts:
       - trigger: prepareOwnedItemBaseData
         label: Half the Crew's Psychic Mastery
         script: |
-          if (args.item.type != "weapon" || !args.item.system.isRanged) return;
-          let crew = this.actor.system.complement?.documents || [];
-          let ratings = crew.map(actor => actor?.system.skills?.psychicMastery.rating || 0);
+          if (this.actor.type != "vehicle" || args.item.type != "weapon" || !args.item.system.isRanged) return;
+          let ratings = this.actor.system.complement.documents.map(actor => actor?.system?.skills?.psychicMastery.rating || 0);
           args.item.system.attack.bonus += Math.max(1, Math.ceil(Math.max(0, ...ratings) / 2));
   PsychoSonicScreamers:
     rules: [Psycho-Sonic Screamers]

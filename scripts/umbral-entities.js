@@ -3,11 +3,17 @@
 // Works for any actor with that effect. Runs on the GM's client, for the scene the GM is viewing.
 Hooks.once("ready", () => {
 
+    const SHADOW = 0.5; // The darkness level from which a place without a light counts as shadow
+
     let litScenes = new Set(); // Scenes that used lighting at the last check
+
+    // Global Illumination shows the map, but is not a light source
+    let isLamp = source => source != canvas.environment.globalLightSource;
 
     let inShadow = token => {
         let point = token.document.getCenterPoint(token.document._source); // Final position, not mid-animation
-        return canvas.effects.testInsideDarkness(point) || !canvas.effects.testInsideLight(point);
+        if (canvas.effects.testInsideDarkness(point)) return true;
+        return canvas.effects.getDarknessLevel(point) >= SHADOW && !canvas.effects.testInsideLight(point, { condition: isLamp });
     };
 
     let checkShadows = foundry.utils.debounce(() => {

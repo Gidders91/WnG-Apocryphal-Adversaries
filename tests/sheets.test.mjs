@@ -4,7 +4,7 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { STATISTICS, calculate, printedDetermination } from "../tools/stats.mjs";
-import { code, item, items, pictures, root, threat, threats } from "./packs.mjs";
+import { code, folders, item, items, pictures, root, threat, threats } from "./packs.mjs";
 
 const strength = (actor) => {
   const { base, rating, bonus } = actor.system.attributes.strength;
@@ -30,6 +30,41 @@ test("every picture from a module exists", () => {
     return folder === "modules" && existsSync(join(root, "..", module)) && !existsSync(join(root, "..", "..", path));
   });
   assert.deepEqual(missing, []);
+});
+
+// Ruled on 1 January 2027: a keyword carries its faction's symbol, as far as wng-core has one
+test("the keywords of a sheet show the symbol of its faction", () => {
+  const symbols = { Asuryani: "aeldari", Drukhari: "aeldari", "Daemonic Legions": "chaos", "Heretic Astartes": "chaos", "Agents of the Imperium": "astra-militarum", "Astra Militarum": "astra-militarum", Orks: "orks" };
+  const path = new Map(folders("threats").map((f) => [f._id, f.path]));
+  let seen = 0;
+  for (const { name, folder, items: carried } of threats) {
+    const symbol = Object.entries(symbols).find(([faction]) => path.get(folder).startsWith(faction))?.[1];
+    for (const keyword of symbol ? carried.filter((i) => i.type === "keyword") : []) {
+      assert.equal(keyword.img, `modules/wng-core/assets/factions/${symbol}.svg`, `${name}: ${keyword.name}`);
+      seen++;
+    }
+  }
+  assert.ok(seen > 1700, `${seen} keywords`);
+  for (const i of items.filter((i) => i.type === "keyword" && i.system.group === "REGIMENT")) assert.match(i.img, /astra-militarum\.svg$/, i.name);
+});
+
+// A power whose text names a trait carries it, so that the sheet shows it and a Blast can be placed
+test("a psychic power that deals damage carries the traits that its text names", () => {
+  const traits = (name) => (item(name).system.traits ?? []).map((t) => [t.name, t.rating].filter(Boolean).join(" ")).sort();
+  assert.deepEqual(traits("Doombolt"), ["agonising", "corrupting"]);
+  assert.deepEqual(traits("Comet's Call"), ["blast 8", "mortal 1"]);
+  assert.deepEqual(traits("Cosmic Crush"), ["blast 4", "grav", "mortal 1"]);
+  assert.deepEqual(traits("Stellar Tempest"), ["blast 10", "mortal 1"]);
+  assert.deepEqual(traits("Scorch"), ["blast 8"]);
+  const powers = [...items, ...threats.flatMap((t) => t.items)].filter((i) => i.type === "psychicPower" && i.system.damage?.enabled && i.system.damage.base);
+  for (const { name, system } of powers) {
+    const printed = system.description.match(/AP of (-\d)|AP (-\d)/);
+    if (printed) assert.equal(system.damage.ap.base, Number(printed[1] ?? printed[2]), `${name} prints its AP`);
+    for (const [, trait] of system.description.matchAll(/\b(Agoni[sz]ing|Corrupting|Grav|Mortal|Blast) (?:\(\d+\) )?/g)) {
+      const key = trait.toLowerCase().replace("agonizing", "agonising");
+      assert.ok(system.traits?.some((t) => t.name === key), `${name}: ${trait}`);
+    }
+  }
 });
 
 test("melee damage shows the printed total", () => {

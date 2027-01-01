@@ -410,3 +410,60 @@ Cause
 
 Likely fix
     if (!actor) return false;
+
+
+18. THE TRAITS OF A PSYCHIC POWER DO NOTHING
+--------------------------------------------
+
+Found:    1 January 2027, when Doombolt dealt no extra Shock and no Corruption
+Where:    systems/wrath-and-glory/wrath-and-glory.js, line 10544, PsychicPowerModel
+Status:   read in the code. The fix is not tried.
+
+What happens
+    A psychic power can carry weapon traits, and its sheet shows them. Only Blast works. Agonising, Arc, Brutal, Rending and
+    the others never run.
+
+Cause
+    The script of a trait reaches an item through getOtherEffects(). WeaponModel, ArmourModel and AbilityModel add
+    this.traits.effects there. PsychicPowerModel does not.
+
+Reach
+    Seen in Foundry on 1 January 2027 with Doombolt. Also Comet's Call, Cosmic Crush and Stellar Tempest (Mortal, Grav) of this module, and Tempest's
+    Wrath of wng-russ (Agonising, Arc).
+
+Likely fix
+    In PsychicPowerModel, as AbilityModel has it:
+    getOtherEffects() { return super.getOtherEffects().concat(this.traits.effects); }
+
+Until then
+    The maintainer ruled that this module does not wait. The effect of each power holds the scripts of its traits: Doombolt in
+    src/automation/heretic-astartes.yml, MortalPowers and CosmicCrush in malicious-miscellany.yml. Take them out when the system is
+    fixed, or they count twice.
+
+
+19. A TYPED KEYWORD CAN COME FROM THE WRONG MODULE
+--------------------------------------------------
+
+Found:    1 January 2027, when NIGHT LORDS was typed for [LEGION] on a Legionary
+Where:    systems/wrath-and-glory/wrath-and-glory.js, line 4072, getKeywordItem(), called by line 10468, specifyGroup()
+Status:   seen in Foundry. The fix is not tried.
+
+What happens
+    "Specify Keyword Group" takes the first keyword of that name, whatever its group: first from the Items of the world, then from
+    the compendiums. For a Legionary that was the NIGHT LORDS of An Abundance of Apocrypha, which is the rule for player
+    characters, without a group and without a working effect.
+
+Cause
+    getKeywordItem() compares the name only. The placeholder knows its group, but does not pass it on.
+
+Reach
+    17 of the 66 keywords in this module have a namesake in wng-core, wng-aeldari or wng-apocrypha. 14 of them are in
+    wng-apocrypha: nine Legions and five Craftworlds.
+
+Likely fix
+    Let specifyGroup() prefer a keyword whose system.group is the placeholder's own group, and take the first name only if there is
+    none. The index needs the field "system.group" for that.
+
+Until then
+    The maintainer ruled that this module does not wait. At the end of scripts/module.js, a keyword typed on a Threat or vehicle is
+    this module's own, if it has one of that name and group. Take it out when the system is fixed.

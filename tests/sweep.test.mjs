@@ -248,6 +248,26 @@ test("the DN of an attack never drops below 1, as ruled", async () => {
   assert.deepEqual(await prepared({}, -96), [-96, 0], "a Resolve test that passes by itself");
 });
 
+test("a keyword typed on a Threat or vehicle is this module's own, as ruled", async () => {
+  const onReady = [];
+  globalThis.Hooks = { once: (hook, callback) => { if (hook === "ready") onReady.push(callback); }, on() {} };
+  await import("../scripts/module.js?keywords");
+  const pack = {
+    async getIndex() { return [{ _id: "a", name: "NIGHT LORDS", type: "keyword", system: { group: "LEGION" } }, { _id: "b", name: "Night Lords", type: "talent", system: {} }, { _id: "c", name: "CADIAN", type: "keyword", system: { group: "" } }]; },
+    async getDocument(id) { return `ours ${id}`; },
+  };
+  const utility = { async getKeywordItem(name) { return `system ${name}`; } };
+  globalThis.game = { wng: { utility }, packs: new Map([["wng-apocryphal-adversaries.apocryphal-adversaries-items", pack]]) };
+  for (const callback of onReady) callback();
+  const typed = (name, type, group = "LEGION") => utility.getKeywordItem(name, type && { group, parent: { actor: { type } } });
+  assert.equal(await typed("Night Lords", "threat"), "ours a");
+  assert.equal(await typed("night lords ", "vehicle"), "ours a");
+  assert.equal(await typed("Night Lords", "agent"), "system Night Lords", "an Agent has the rule for player characters");
+  assert.equal(await typed("Night Lords", "threat", "REGIMENT"), "system Night Lords", "another group");
+  assert.equal(await typed("Red Hand", "threat"), "system Red Hand", "we do not have it");
+  assert.equal(await typed("Night Lords"), "system Night Lords", "a click on a keyword in a text");
+});
+
 test("every Determination that may be re-rolled says so on the test card", () => {
   for (const { name, items: owned } of threats) {
     const determination = owned.find((i) => i.system.abilityType === "determination" && /re-?\s?roll/i.test(i.system.description));

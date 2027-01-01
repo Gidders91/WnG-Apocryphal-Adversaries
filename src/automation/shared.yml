@@ -322,6 +322,19 @@ scripts:
     let exalted = args.damageRoll?.result.dice.filter(d => d.result == 6).length || 0;
     if (args.test?.weapon?.isMelee && exalted) args.modifiers.mortal.push({ label: this.effect.name, value: exalted });
 
+  # ---- The scripts of weapon traits, for a psychic power: the system does not run the traits of a power (fault 18).
+  # Agonising is the system's own script, the others are those of scripts/TGInitialisation.js
+  Agonising: |
+    if (!args.actor.hasCondition("exhausted")) args.modifiers.shock.push({ label: this.script.label, value: args.wounds });
+  Corrupting: |
+    let exalted = args.damageRoll?.result.dice.filter(d => d.result == 6).length || 0;
+    if (!exalted || args.actor.system.corruption == undefined) return;
+    args.updateObj["system.corruption.current"] = args.actor.system.corruption.current + exalted;
+    args.report.breakdown.push(`<strong>${this.script.label}</strong>: +${exalted} Corruption`);
+  Grav: args.fields.ed.value += Math.ceil(args.target.system.combat.resilience.total / 2);
+  GravStaggers: |
+    if (args.wounds || args.shock || args.mortal) await args.actor.addCondition("staggered");
+
   # ---- Psychic Mastery tests
   ComplicationOnSix: |
     // Wrath Dice that roll 6 are Complications as well

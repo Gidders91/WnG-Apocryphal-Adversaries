@@ -90,6 +90,12 @@ After changing a rule or a source, in this order:
   never takes off more than is left of the penalty.
 - **Auras.** The same aura from two sources counts once, unless print says otherwise. The tool adds the check, which compares the rule's name
   and script. With `includeSelf`, the tool makes a second effect of the same name for the owner.
+- **Area of shadow.** Darkness level 0.5 or more, outside every light source. Global Illumination does not count as one.
+- **Dark Pacts.** Individual: the boon is only for the Threat that swears the Pact, also with Command the Damned and Exalted Pact, which print a shared
+  one. The GM gives that by hand.
+- **Traits of a power.** The system does not run them (fault 18). Put the trait on the power and its script into the power's own effect, as Doombolt has it:
+  `$Agonising`, `$Corrupting`, `$Grav`, `$ExaltedMortal`. Take those scripts out again when the system is fixed, or they count twice.
+- **Typed keywords.** On a Threat or vehicle, `scripts/module.js` takes this module's keyword first (fault 19). An Agent gets the system's choice.
 - **Untouchable.** Only the highest DN counts, for a psyker in range or a target in range.
 - **As if in cover.** +2 DN in the attacker's dialog, less the cover the target already has. The sheet keeps the printed Defence.
 - **Icons.** 4 or 5 is an Icon and counts 1. 6 is an Exalted Icon and counts 2, not an Icon as well.
@@ -116,7 +122,8 @@ After changing a rule or a source, in this order:
   no members from a Mob, see fault 16 in `docs/system-faults.txt`.
 - **Mortal Wounds.** In a script, deal them with `$DealMortal` or `$Suffer`, so that a Mob loses members.
 - **Icons for new items.** In `modules/wng-core/assets/`: `icons/abilities/chaos.webp`, `aeldari.webp` or
-  `orks.webp`; `icons/weapons/ranged-weapon.webp` or `melee-weapon.webp`; keywords use `factions/`.
+  `orks.webp`; `icons/weapons/ranged-weapon.webp` or `melee-weapon.webp`; keywords use `factions/`,
+  by the faction of the sheet: `aeldari.svg`, `chaos.svg`, `orks.svg`, and `astra-militarum.svg` for everything of the Imperium.
 
 ## Writing scripts
 

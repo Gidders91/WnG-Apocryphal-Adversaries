@@ -17,6 +17,11 @@ system:
   multiTarget: false
   keywords: SERAPHON, PSYCHIC
   prerequisites: Psyker must have the SERAPHON and SLANN keywords.
+  traits:
+    - name: blast
+      rating: "8"
+    - name: mortal
+      rating: "1"
   damage:
     base: 13
     bonus: 0
@@ -57,7 +62,27 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: cBpNgj23bh4n9qmO
+    name: Comet's Call
+    img: modules/wng-core/assets/icons/powers/power.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Item
+      scriptData:
+        - label: Mortal (1)
+          trigger: preApplyDamage
+          script: "[Script.ExaltedMortal000]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: MortalPowers
+    _key: "!items.effects!HdGikrWzKsAsxR3t.cBpNgj23bh4n9qmO"
 ownership:
   default: 0
 flags: {}

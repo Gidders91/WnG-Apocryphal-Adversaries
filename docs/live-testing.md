@@ -329,3 +329,33 @@ named Asdrubael Vect, because its list of expected dice left out a + Tier that t
 
 Nine texts on eight sheets now follow the PDF: Autarch and Prince Yriel (Tactical Genius was swapped), Asurmen, Howling Banshee Exarch (two), Dire Avenger Exarch, Baharroth,
 Bullgryn and Canoptek Spyder. Words only, no script changed. A test holds them.
+
+Ten tests by the maintainer, 1 January 2027, in `aoa-v9` at Tier 5, on the packs of `ec518ec`:
+
+| Test | Observed | Result |
+| --- | --- | --- |
+| 1. [KABAL] on a Kabalite Warrior | Works. Keywords of the Aeldari, Chaos and the Imperium showed Foundry's eye | Pictures replaced |
+| 2. Plague Knife | Works | Pass |
+| 3. Dark Pacts on the Aspiring Champion | Works, but a Pact is individual and must not go to another token | Ruled, changed |
+| 4. At All Costs! | Works | Pass |
+| 5. Fires of the Abyss on a Mob | Works | Pass |
+| 6. NIGHT LORDS on two Legionaries | The aura works. Typing the name gave the keyword of the *Apocrypha* | System fault 19, ruled, changed |
+| 7. Archon and his Shadow Field | Works | Pass |
+| 8. Doombolt | Works, without Agonising and Corrupting | System fault 18, ruled, changed |
+| 9. Crystal Targeting Matrix on a Hornet | Did not work: the Farseer came straight from the compendium (system fault 6) | To be repeated. The Matrix does nothing on a person now |
+| 10. Mandrake in light and dark | Works. From which darkness level should it count? | Ruled, changed: from 0.5 |
+
+Test 6 had been reported as working before. That was wrong: the earlier check had already shown the text of `wng-apocrypha` and no effect.
+
+The changes after these tests, tried in `aoa-v9` on 1 January 2027 before the rebuild, in a scene of its own that is deleted again. The scripts came from
+the working folder:
+
+| Test | Observed | Result |
+| --- | --- | --- |
+| Doombolt on Gerhart, three sixes on the ED, 1 Wound | 1 Shock from Agonising, 3 Corruption from Corrupting | Pass |
+| Doombolt on a Hornet | Damage without an error, no Corruption | Pass |
+| Cosmic Crush on a Legionary with Resilience 12 | 8 ED instead of 2, 4 Mortal Wounds for 4 sixes, Staggered | Pass |
+| Cosmic Crush on Gerhart | Not Staggered: his Enviable Grace makes him immune | Pass |
+| "Night Lords" typed for [LEGION] on a Legionary | This module's keyword, group LEGION, both effects. An Agent gets the keyword of the world | Pass |
+| Mandrake with Global Illumination on, darkness 0 to 1 | Never in shadow: Foundry counts Global Illumination as light everywhere | Ruled, changed |
+| The same with a rule "from darkness 0.5, outside every lamp" | In shadow at 0.5 and 0.75, not at 0.25 and 0.45, not within the lamp | Pass, so ruled |

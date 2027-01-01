@@ -182,7 +182,8 @@ rules:
     scripts: [{ gain: mortal, when: melee, ruin: 1 }]
 
   # ---- Dark Pacts, an item on every Champion. The button on the sheet offers the four boons. The Threat that swears the Pact
-  # pays the Ruin and rolls for the price. Only Command the Damned and Exalted Pact share the boon, with targeted allies.
+  # pays the Ruin, rolls for the price and is the only one to get the boon, as the maintainer ruled. The shared boon that
+  # Command the Damned and Exalted Pact print is for the GM to give by hand.
   # Every boon lasts until the next turn of the Threat that swore it, as the maintainer ruled, and Implacable until that
   # turn ends, as printed
   DarkPacts:
@@ -195,20 +196,17 @@ rules:
             label: Swear a Dark Pact
             script: |
               let pacts = this.effect.item.effects.filter(e => e.name.startsWith("Dark Pact: "));
-              let shares = this.actor.items.find(i => /Command the Damned|Exalted Pact/.test(i.name));
               let choice = await foundry.applications.api.Dialog.wait({
                   window: { title: "Dark Pact (1 Ruin)" },
-                  content: `<p>Which boon does <strong>${this.actor.name}</strong> ask for?${shares ? " Targeted allies share it." : ""}</p>`,
+                  content: `<p>Which boon does <strong>${this.actor.name}</strong> ask for?</p>`,
                   buttons: pacts.map(e => ({ action: e.id, label: e.name.replace("Dark Pact: ", "") })),
                   rejectClose: false
               });
               let pact = pacts.find(e => e.id == choice);
-              if (!pact) return;
-              let allies = !shares ? [] : [...game.user.targets].map(t => t.actor).filter(a => a && a.uuid != this.actor.uuid && a.sameSideAs(this.actor) && a.hasKeyword("HERETIC ASTARTES"));
-              for (let actor of [this.actor, ...allies]) await actor.applyEffect({ effects: [pact] });
+              if (pact) await this.actor.applyEffect({ effects: [pact] });
       - name: "Dark Pact: Blood for the Blood God"
         description: "<p>The Threat makes a Charge action. KHORNE Threats also add +Tier dice to the attack.</p>"
-        transfer: &pact { target: true, ally: HERETIC ASTARTES, button: false }
+        transfer: &pact self
         until: true
         scripts:
           - { trigger: immediate, label: The Price, script: $DarkPactPrice }
@@ -1151,7 +1149,10 @@ rules:
     rules: [Doombolt]
     set: { damage: { enabled: true, base: 9, ed: { base: 3 }, ap: { base: -2 } } }
     transfer: item
-    scripts: [{ trigger: dialog, label: Willpower, script: args.fields.damage += args.actor.system.attributes.willpower.total;, activate: return true; }]
+    scripts:
+      - { trigger: dialog, label: Willpower, script: args.fields.damage += args.actor.system.attributes.willpower.total;, activate: return true; }
+      - { trigger: applyDamage, label: Agonising, script: $Agonising }
+      - { trigger: applyDamage, label: Corrupting, script: $Corrupting }
   AttemptedPossession:
     rules: [Attempted Possession]
     effects:

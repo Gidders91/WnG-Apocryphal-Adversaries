@@ -191,9 +191,48 @@ test("a Crystal Targeting Matrix adds half the crew's Psychic Mastery, and at le
   for (const [ratings, bonus] of [[[], 1], [[0], 1], [[5, 2], 3]]) {
     const weapon = createWeapon("ranged");
     const documents = ratings.map((rating) => ({ system: { skills: { psychicMastery: { rating } } } }));
-    run(script(item("Crystal Targeting Matrix")).script, { actor: { system: { complement: { documents } } } }, { item: weapon });
+    run(script(item("Crystal Targeting Matrix")).script, { actor: { type: "vehicle", system: { complement: { documents } } } }, { item: weapon });
     assert.equal(weapon.system.attack.bonus, bonus, String(ratings));
   }
+});
+
+test("a Crystal Targeting Matrix does nothing on a person, and accepts a pilot from a compendium", () => {
+  const added = (actor) => {
+    const weapon = createWeapon("ranged");
+    run(script(item("Crystal Targeting Matrix")).script, { actor }, { item: weapon });
+    return weapon.system.attack.bonus;
+  };
+  assert.equal(added({ type: "threat", system: { skills: { psychicMastery: { rating: 6 } } } }), 0);
+  // The system keeps such a pilot as a Promise: fault 6 in docs/system-faults.txt
+  assert.equal(added({ type: "vehicle", system: { complement: { documents: [Promise.resolve({})] } } }), 1);
+});
+
+// The system does not run the traits of a power (fault 18), so the power's own effect holds their scripts
+test("a psychic power runs the scripts of its traits", async () => {
+  const labels = (name) => item(name).effects.filter((e) => e.system.transferData.documentType === "Item").map((e) => [e.name, e.system.scriptData.map((s) => `${s.trigger} ${s.label}`)]);
+  assert.deepEqual(labels("Doombolt"), [["Doombolt", ["dialog Willpower", "applyDamage Agonising", "applyDamage Corrupting"]]]);
+  assert.deepEqual(labels("Cosmic Crush"), [["Cosmic Crush", ["dialog Grav", "applyDamage Staggered", "preApplyDamage Mortal (1)"]]]);
+  assert.deepEqual(labels("Comet's Call"), [["Comet's Call", ["preApplyDamage Mortal (1)"]]]);
+  assert.deepEqual(labels("Stellar Tempest"), [["Stellar Tempest", ["preApplyDamage Mortal (1)"]]]);
+
+  const hit = async (name, label, { exhausted = false, corruption = { current: 2 } } = {}) => {
+    const conditions = new Set(exhausted ? ["exhausted"] : []);
+    const actor = { system: { corruption }, hasCondition: (c) => conditions.has(c), addCondition: async (c) => conditions.add(c) };
+    const args = { actor, wounds: 4, shock: 0, mortal: 0, updateObj: {}, report: { breakdown: [] }, modifiers: { shock: [], mortal: [] }, damageRoll: { result: { dice: [6, 6, 5, 2].map((result) => ({ result })) } } };
+    const { script: body } = item(name).effects.flatMap((e) => e.system.scriptData).find((s) => s.label === label);
+    await runAsync(body, { effect: { name }, script: { label }, item: item(name) }, args);
+    return { shock: args.modifiers.shock.map((m) => [m.label, m.value]), mortal: args.modifiers.mortal.map((m) => m.value), corruption: args.updateObj["system.corruption.current"], staggered: conditions.has("staggered") };
+  };
+  assert.deepEqual((await hit("Doombolt", "Agonising")).shock, [["Agonising", 4]]);
+  assert.deepEqual((await hit("Doombolt", "Agonising", { exhausted: true })).shock, []);
+  assert.equal((await hit("Doombolt", "Corrupting")).corruption, 4);
+  assert.equal((await hit("Doombolt", "Corrupting", { corruption: null })).corruption, undefined, "a vehicle has no Corruption");
+  assert.equal((await hit("Cosmic Crush", "Staggered")).staggered, true);
+  for (const name of ["Comet's Call", "Cosmic Crush", "Stellar Tempest"]) assert.deepEqual((await hit(name, "Mortal (1)")).mortal, [2], name);
+
+  const args = { fields: { ed: { value: 2 } }, target: { system: { combat: { resilience: { total: 9 } } } } };
+  run(item("Cosmic Crush").effects[0].system.scriptData[0].script, {}, args);
+  assert.equal(args.fields.ed.value, 7);
 });
 
 test("what a vehicle adds to an attack is on its weapons, because only the crew and the weapon take part in the test", () => {

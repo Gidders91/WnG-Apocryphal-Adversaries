@@ -583,6 +583,17 @@ rules:
     text: suffer the On Fire condition
     effects:
       - { condition: onfire, transfer: damage }
+  MortalPowers:
+    rules: [Comet's Call, Stellar Tempest]
+    transfer: item
+    scripts: [{ trigger: preApplyDamage, label: Mortal (1), script: $ExaltedMortal }]
+  CosmicCrush:
+    rules: [Cosmic Crush]
+    transfer: item
+    scripts:
+      - { trigger: dialog, label: Grav, script: $Grav, hide: return !args.target;, activate: return !!args.target; }
+      - { trigger: applyDamage, label: Staggered, script: $GravStaggers }
+      - { trigger: preApplyDamage, label: Mortal (1), script: $ExaltedMortal }
   Scourging:
     rules: [Scourging]
     effects:

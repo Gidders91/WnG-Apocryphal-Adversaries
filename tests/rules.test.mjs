@@ -106,7 +106,8 @@ test("a Dark Pact lasts until the next turn of the Threat that swore it, and Imp
   }
 });
 
-test("a Dark Pact goes to the Threat that swears it, and to targeted Legionaries only with Command the Damned or Exalted Pact", async () => {
+// Ruled on 1 January 2027: a Pact is individual. Command the Damned and Exalted Pact print a shared boon, which the GM gives by hand
+test("a Dark Pact goes to the Threat that swears it, and to nobody else", async () => {
   const champion = item("Dark Pacts");
   const swear = script(champion, "Swear a Dark Pact");
   const legion = { keywords: ["HERETIC ASTARTES"] };
@@ -118,11 +119,15 @@ test("a Dark Pact goes to the Threat that swears it, and to targeted Legionaries
     assert.deepEqual(buttons.map((b) => b.label), ["Blood for the Blood God", "Graceful Killer", "Implacable", "Protected by Fate"]);
     return buttons[2].action;
   };
-  for (const [ability, shared] of [["Champion", false], ["Command the Damned", true], ["Exalted Pact", true]]) {
+  for (const pact of champion.effects.filter((e) => e.name.startsWith("Dark Pact: "))) {
+    const { type, selfOnly } = pact.system.transferData;
+    assert.deepEqual([type, selfOnly], ["target", true], `${pact.name} cannot be given to a target`);
+  }
+  for (const ability of ["Champion", "Command the Damned", "Exalted Pact"]) {
     clearLog();
     actor.items = { find: (wanted) => [{ name: ability }].find(wanted) };
     await runAsync(swear.script, { actor, effect });
-    assert.deepEqual(log, ["Champion gets Dark Pact: Implacable", ...(shared ? ["Ally gets Dark Pact: Implacable"] : [])], ability);
+    assert.deepEqual(log, ["Champion gets Dark Pact: Implacable"], ability);
   }
   const sharing = threats.filter((t) => t.items?.some((i) => /Command the Damned|Exalted Pact/.test(i.name))).map((t) => t.name);
   assert.deepEqual(sharing.sort(), ["Exalted Champion", "Legionary Aspiring Champion"]);
@@ -495,13 +500,18 @@ test("Umbral Entities follows the light, and ends when a scene without lights tu
   const shadow = { name: "In Area of Shadow", disabled: true, update: ({ disabled }) => (shadow.disabled = disabled) };
   const mandrake = { document: { getCenterPoint: () => ({}), _source: {} }, actor: { items: { contents: [{ effects: { contents: [shadow] } }] } } };
   const lamps = new Set();
-  let lit = false;
+  const lamp = {}, globalLightSource = {};
+  let lit = false, global = false, magical = false;
   globalThis.canvas = {
     ready: true,
-    environment: { darknessLevel: 0 },
+    environment: { darknessLevel: 0, globalLightSource },
     scene: { id: "scene", lights: lamps },
     tokens: { placeables: [mandrake] },
-    effects: { testInsideDarkness: () => false, testInsideLight: () => lit },
+    effects: {
+      testInsideDarkness: () => magical,
+      testInsideLight: (point, { condition = () => true } = {}) => (global && condition(globalLightSource)) || (lit && condition(lamp)),
+      getDarknessLevel: () => canvas.environment.darknessLevel,
+    },
   };
   game.users = { activeGM: { isSelf: true } };
   foundry.utils = { ...foundry.utils, debounce: (callback) => callback };
@@ -524,6 +534,16 @@ test("Umbral Entities follows the light, and ends when a scene without lights tu
   check("the button, in a scene that does not use lighting", 0, false, true);
   lamps.add("lamp");
   check("beside a lamp by day", 0, true, false);
+  check("away from the lamp by day", 0, false, false);
+  // Ruled on 1 January 2027: shadow starts at darkness 0.5, and Global Illumination is not a light source
+  global = true;
+  check("dusk", 0.45, false, false);
+  check("dark enough", 0.5, false, true);
+  check("within a lamp", 0.5, true, false);
+  check("night", 1, false, true);
+  magical = true;
+  check("a darkness source by day", 0, false, true);
+  check("a darkness source within a lamp", 0.5, true, true);
 });
 
 test("Multi-Threat Eliminator is only offered for a Multi-Attack", () => {
