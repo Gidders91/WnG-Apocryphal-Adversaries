@@ -1,0 +1,84 @@
+name: Roar of Mork
+type: psychicPower
+_id: 64rxBWMRdqXhAR2g
+img: modules/wng-core/assets/icons/powers/power.webp
+folder: BZaNV5ybsHuEGwCE
+sort: 0
+system:
+  dn: "5"
+  type: ""
+  specification: ""
+  description: <p>The Wurrboy opens his gob impossibly wide and gives vent to a bellowing roar that reverberates through his enemies’ minds. Coherent thought becomes nigh on impossible, and as the roar thunders on, panic begins to spread. When successful, while this power remains in effect, all enemies within 18m and visible to the Wurrboy reduce their Speed by 1 when they Run, Charge, or Sprint, and add +1 to the DN of all Resolve tests.</p>
+  effect: ""
+  cost: 0
+  activation: action
+  duration: Sustained
+  range: Self
+  multiTarget: false
+  keywords: BEAST SNAGGA, PSYCHIC
+  prerequisites: ORK, BEAST SNAGGA
+  damage:
+    base: 0
+    bonus: 0
+    rank: none
+  ed:
+    base: 0
+    bonus: 0
+    rank: none
+    die:
+      one: 0
+      two: 0
+      three: 0
+      four: 0
+      five: 0
+      six: 0
+  otherDamage:
+    mortalWounds: ""
+    wounds: ""
+    shock: ""
+  potency:
+    - description: The penalty to Speed increases by 1
+      cost: 2
+      property: ""
+      initial: ""
+      value: ""
+      single: false
+    - description: The DN increase to Resolve tests increases by +1.
+      cost: 1
+      property: ""
+      initial: ""
+      value: ""
+      single: false
+  test:
+    dn: null
+    type: ""
+effects:
+  - _id: SUbLomHVYounwyGA
+    name: Roar of Mork
+    img: modules/wng-core/assets/icons/powers/power.webp
+    type: base
+    system:
+      transferData:
+        type: area
+        documentType: Actor
+        area:
+          radius: "18"
+        filter: return this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Roar of Mork
+          trigger: dialog
+          script: "[Script.RoarOfMorkTcg00m]"
+          options:
+            hideScript: "[Script.NotResolve000000]"
+            activateScript: "[Script.IsResolve0000000]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: RoarOfMorkSpeed
+    _key: "!items.effects!64rxBWMRdqXhAR2g.SUbLomHVYounwyGA"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!64rxBWMRdqXhAR2g"

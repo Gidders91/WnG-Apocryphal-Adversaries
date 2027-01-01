@@ -251,3 +251,24 @@ chat cards:
 | Wrathful Devotion | A line on the card of a Determination roll, none on that of an attack | Pass |
 | A combat | The Blood Tithe ends with the round, the Invocations at the Ethereal's next turn | Pass |
 | Sheets of the three Ethereals, Angron, Exalted Eightbound and Invocatus | All entries, in the printed order | Pass |
+
+The full live check on the rebuilt packs of `d19a268`, at Tier 5: 0 problems in 601 Threats and 896 items, against Gerhart and the Hammerhead. The eight World Eaters carry
+all seven effects, the three Ethereals all five Invocations, and every link on these eleven sheets opens.
+
+No name begins with "Xxx:" any more, and what a PDF prints outside the stat blocks is an item of its own: 135 new items, 1,031 in all. Tested in `aoa-v9` at Tier 5, made from
+the sources before the rebuild:
+
+| Test | Observed | Result |
+| --- | --- | --- |
+| Mephrit, Nephrekh, Nihilakh, Novokh, Sautekh on a Necron Warrior | Range 12-24-36 becomes 14-28-42, AP -1 becomes -2 within Short. +1 Determination die. A line on the card. AP 0 becomes -1 on a Charge. Medium counts as Short | Pass |
+| Szarekhan against 1 and 3 Mortal Wounds | 0 and 2 Wounds | Pass |
+| Gaze of Death, Voltaic Storm, Cosmic Insanity | 1d3 + 10, 1d3 + 3 (+5 more on a vehicle), 1 Mortal Wound. Each costs 1 Ruin. A Mob loses nobody, see fault 16 | Pass |
+| The seven Clans on a Slugga Boy | Bad Moons: range 9-18-27 and Rending. Deathskulls: Resilience +1. Evil Sunz: Speed +2, also on a vehicle. Goffs: Strength +1. Snakebites: + Tier Determination, and its Squigs on a Charge | Pass |
+| Blood Axes at 20m and 10m, with half and full cover | DN +2, +2, +2 and none: it never adds to cover | Pass |
+| Freebooterz | The aura reaches ORKS with the FREEBOOTERZ keyword only | Pass |
+| The Legions on a Legionary | Black Legion: Resolve +1, +2 dice. Iron Warriors: no cover, AP -2 counts as -1. Creations of Bile: Strength and Speed +1. Alpha Legion: DN +1 beyond 12m | Pass |
+| One, two and three Night Lords near an Agent, then one walks away | Fear DN 3 becomes 4, 5, 6, then 5. The Night Lords themselves keep DN 3 | Pass |
+| The five Renegade Warbands | Brazen Beasts: AP -1 becomes -5 with a shifted die, on a Charge only. Crimson Slaughter: 1 Ruin on a 5, none on a 4. The Purge: only against a wounded target | Pass |
+| Mont'ka and Kauyon | 1 Ruin, a button on the card, a line on the attack card. Nothing on an Agent | Pass |
+| Photon Grenade, from a sheet and from the item | Blinded, or Blinded and Staggered, gone after the end of the target's next turn | Pass |
+| Full live check on all 601 Threats and 1,031 items from the sources | 0 problems, against Gerhart and the Hammerhead | Pass |

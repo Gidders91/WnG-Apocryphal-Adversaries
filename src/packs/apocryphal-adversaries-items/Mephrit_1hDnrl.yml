@@ -1,0 +1,43 @@
+name: Mephrit
+type: talent
+_id: 1hDnrlgWYoPfjweH
+img: modules/wng-core/assets/icons/talents/talent.webp
+folder: YKrY80AsV1BOW6ey
+sort: 0
+system:
+  effect: ""
+  cost: 0
+  requirements: ""
+  description: <p>The Mephrit have harnessed the power of captive suns to power their weapons. This raging solar energy can sear through even the thickest armour with ease.</p><p>MEPHRIT NECRONS increase the range of their ranged weapons by 2m/4m/6m (close, medium, and long range, respectively), apart from weapons with the Pistols trait. In addition, they improve the AP of their ranged weapons by 1 if they attack a target within Close range.</p>
+  display: true
+effects:
+  - _id: aZC8fIUxy9DbVuYs
+    name: Mephrit
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Longer Ranges
+          trigger: prepareOwnedItemBaseData
+          script: "[Script.DynastyMepXyE00m]"
+          options: {}
+        - label: Target within Close Range
+          trigger: dialog
+          script: "[Script.DynastyMepXyE01m]"
+          options:
+            hideScript: "[Script.DynastyMepXyE01h]"
+            activateScript: "[Script.DynastyMepXyE01a]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: DynastyMephrit
+    _key: "!items.effects!1hDnrlgWYoPfjweH.aZC8fIUxy9DbVuYs"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!1hDnrlgWYoPfjweH"

@@ -13,7 +13,7 @@ the README explains the format. Last updated for W&G 8.3.0 and Foundry 14.
 
 ## Open questions
 
-- **Printed content that is not an item.** Mont'ka and Kauyon of the T'au are text on their Threats. The Vehicle AI (T'au p.52, a crew member with
+- **Printed content that is not an item.** The Vehicle AI (T'au p.52, a crew member with
   Default 3, Awareness 4, Ballistic Skill 4 and Pilot 4) is in the notes of the vehicles.
 - **Warbike ov da Aporkalypse.** The book prints its Wounds as "17 (12)" and does not explain the bracket. The sheet has 17.
 - **Aspect Armour and Ghostplate without Power Field.** Crimson Hunter, Nuadhu, Shining Spears and their Exarch,
@@ -22,8 +22,10 @@ the README explains the format. Last updated for W&G 8.3.0 and Foundry 14.
 - **Agile armour.** The *Apocrypha* (p.396 to 398) has an Agile trait: Agility in place of Toughness for
   Determination. It explains the dice of the Wyches, the Anathema Psykana and the four Assassins, who have an
   option for it. It could become an armour trait in `TGInitialisation.js`, beside the weapon traits.
-- **Legion rules.** The rules that a Legion or warband keyword grants (PDF p.9 to 11) are not items, unlike the
-  Craftworld, Sept and Regiment ones. Only Abaddon, Haarken and some cult Legion Threats have theirs on the sheet.
+- **Legion, Clan and Dynasty rules** are items to add to a Threat of your own, like the Craftworld, Sept and Regiment ones. Only the named characters have
+  theirs on the sheet. Death Guard [Legion] (PDF p.91) says that every DEATH GUARD has it, and no stat block names it: ask whether the 16 sheets get it.
+- **Night Lords.** "Creatures within 9m" is built for enemies only. Ask whether allies suffer it too.
+- **Nihilakh.** "1 Ruin at the start of each turn" is for the GM to add. Ask whether a turn or a round is meant.
 - **Pull request to flippelt.** After live testing, and only when the maintainer says so.
 
 ## Sources
@@ -43,7 +45,7 @@ the README explains the format. Last updated for W&G 8.3.0 and Foundry 14.
   and so are lines that name the wrong Threat (Karandras on Maugan Ra's sheet), unless the book means the class.
 - **Page references** are links. Where the page holds the rule and there is no entry to link to, its text is on the sheet instead:
   Daemonic Terror, Daemonic Manifestation, Vox-Caster, Battlesuit, Marked, Vehicle AI. A discipline, Mark or other list is a line of links, one for
-  each entry, because a link to a folder only opens the folder's settings. The Mk I Heavy Plasma Gun has no entry. Links to the core rules and to
+  each entry, because a link to a folder only opens the folder's settings. Links to the core rules and to
   *Church of Steel* need `wng-core` and `wng-cos`.
 - **Auras count once.** The same aura from two sources has its effect once, unless print says otherwise. `tools/automate.mjs` adds the
   check. Of several leaders, the best one lends their Resolve.
@@ -53,9 +55,24 @@ the README explains the format. Last updated for W&G 8.3.0 and Foundry 14.
   for a Wound. The effects come from the traits (`inflictEffects` in the tool): one for each Condition, and On Fire for a Flamer. Weapons under
   Plague Weapons and the Vomitryx do not burn. Five deal no damage, so theirs are Target effects, applied from the card: Thunderous Headbutt (Nork
   Deddog), Webber (Arbites Gunner), Gloom Canister (Eshin Deathmaster and Gloom-Runners), Plague Skull of Glothila.
-- **Inflict on other weapons** by a rule (Toxin Sacs, the Icon Bearer's Chaos Icon, Icon of Flame, Hive Fleet: Gorgon) is a script on the wielder.
+- **Inflict on other weapons** by a rule (Toxin Sacs, the Icon Bearer's Chaos Icon, Icon of Flame, Gorgon) is a script on the wielder.
 - **Premium weapons** keep what their authors built. Where they have the Inflict trait and no Damage effect, as in `wng-core`, `wng-xenos` and
   `wng-cos`, the Condition is applied by hand. A Flamer without an effect of its own still sets On Fire through the trait.
+- **Tables and stat blocks that differ.** A weapon table or a rule page is the item, a stat block is the sheet. They differ here:
+
+  | Entry | Item, from the table | Sheet, from the stat block |
+  | --- | --- | --- |
+  | Heavy Flamer (Heretic Astartes) | Range 4-8-12 | 6-12-18: Chaos Terminator, Helbrute |
+  | Rail Rifle | Range 15-30-45 | 18-36-54: Pathfinder |
+  | Fireblade Pulse Rifle | +2ED, AP -2, Rapid Fire (2), Reliable | +1ED, AP -1, Rapid Fire (1) |
+  | Neutron Blaster | Damage 11 | 12: Vespid Stingwing |
+  | Pulse Blaster | Spread | No Spread: Breacher |
+  | Seeker Missile | No note | "One Shot Only" on the vehicles |
+  | Photon Grenade | Blinded and Staggered | Blinded only |
+  | Goffs, Snakebites and the other Clans | The full rule | The named Orks: their own wording, numbers included |
+
+  The Piranha Fusion Blaster prints no traits in the table, so it has those of the Piranha's stat block. The Ion Cannon of the Hammerhead and the Barracuda is printed
+  by name only, so it is the one of the table, with Supercharge. The EMP Grenade prints "Special" and does not say what it does.
 - **Untouchable** (the Anathema Psykana, Culexus): the book does not say whether +3 and +4 add up. The highest counts, as the maintainer ruled. It
   also counts when only the target of the power is in range, so everyone in range shows the effect.
 - **Space Marine Implants** make the owner immune to Bleeding, as in `wng-core`.

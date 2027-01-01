@@ -403,7 +403,7 @@ rules:
 
   # ---- Septs
   SeptBorkan:
-    rules: ["Sept: Bork'an"]
+    rules: ["Bork'an"]
     scripts:
       - { label: "Bork'an Earth Caste", add: { pool: 2 }, when: skill, if: 'args.actor.hasKeyword("EARTH CASTE") && ["medicae", "scholar", "tech"].includes(args.skill)' }
       - trigger: prepareOwnedItemBaseData
@@ -412,20 +412,40 @@ rules:
           if (args.item.type != "weapon" || !args.item.system.isRanged || !this.actor.hasKeyword("FIRE CASTE")) return;
           for (let [band, extra] of Object.entries({ short: 2, medium: 4, long: 6 })) if (Number(args.item.system.range[band])) args.item.system.range[band] = Number(args.item.system.range[band]) + extra;
   SeptDalyth:
-    rules: ["Sept: Dal'yth"]
+    rules: ["Dal'yth"]
     scripts:
       - { label: "Dal'yth Water Caste", add: { pool: 2 }, when: skill, if: 'args.actor.hasKeyword("WATER CASTE") && ["cunning", "deception", "insight", "persuasion"].includes(args.skill)' }
       - { label: "Dal'yth Fire Caste (Did Not Move)", add: { dn: 2 }, when: attack, ask: true, targeter: true }
   SeptSacea:
-    rules: ["Sept: Sa'cea"]
+    rules: ["Sa'cea"]
     changes: [[system.combat.resolve.bonus, add, 1]]
     scripts:
       - { label: "Sa'cea Earth Caste", add: { pool: 2 }, when: skill awareness, if: 'args.actor.hasKeyword("EARTH CASTE")' }
       - { note: "Fire caste: may re-roll one die", when: ranged }
   SeptFarsight:
-    rules: ["Sept: The Farsight Enclaves"]
+    rules: ["The Farsight Enclaves"]
     changes: [[system.combat.conviction.bonus, add, 2]]
     scripts: [{ label: Farsight Enclaves within 9m, add: { pool: 2 }, when: attack, if: args.fields.distance <= 9 }]
+
+  # ---- Philosophies of War. Use the ability, target the FIRE CASTE allies, and remove the effect when its rounds are over
+  Montka:
+    rules: [Mont'ka]
+    transfer: { target: true, ally: FIRE CASTE }
+    scripts: [{ note: May re-roll each ED that rolls 1 against the closest foe, when: ranged }]
+  Kauyon:
+    rules: [Kauyon]
+    transfer: { target: true, ally: FIRE CASTE }
+    scripts: [{ note: "Within 12m, and if it did not Fall Back: roll one more die for each Exalted Icon", when: ranged }]
+  PhotonGrenadeTable:
+    # The printed grenade, for the item. The stat blocks name Blinded only, see PhotonGrenade in wargear.yml
+    rules: [Photon Grenade]
+    types: [weapon]
+    items: true
+    transfer: target
+    scripts:
+      - { trigger: immediate, label: Blinded and Staggered, script: 'for (let condition of ["blinded", "staggered"]) await this.actor.addCondition(condition);' }
+      - { trigger: deleteEffect, label: No Longer Blinded and Staggered, script: 'for (let condition of ["blinded", "staggered"]) await this.actor.removeCondition(condition);' }
+      - { trigger: endTurn, label: Until the End of Its Next Turn, script: await this.effect.delete(); }
 
   # ---- Support systems and prototypes
   AdvancedTargetingSystem:

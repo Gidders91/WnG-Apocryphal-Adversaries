@@ -1,0 +1,78 @@
+name: Squiggly Curse
+type: psychicPower
+_id: YkZlL8trPGtcDzrZ
+img: modules/wng-core/assets/icons/powers/power.webp
+folder: BZaNV5ybsHuEGwCE
+sort: 0
+system:
+  dn: Target's Toughness
+  type: ""
+  specification: ""
+  description: <p>The Wurrboy cackles madly as he transforms the foe into a herd of squigs, the now terrified and confused beasts rampaging through their former comrades before bounding away. The target suffers 1d3+Tier Mortal Wounds. If a creature suffers more than their Maximum Wounds from this, they are immediately transformed into an @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-threats.Actor.Tz1pFwhGjeH9Vw9j]{Attack Squig}.</p>
+  effect: ""
+  cost: 0
+  activation: action
+  duration: Instant
+  range: 12m
+  multiTarget: true
+  keywords: BEAST SNAGGA, PSYCHIC
+  prerequisites: ORK, BEAST SNAGGA
+  damage:
+    base: 0
+    bonus: 0
+    rank: none
+    enabled: true
+    otherDamage:
+      mortal: 1d3
+      wounds: "0"
+      shock: "0"
+  ed:
+    base: 0
+    bonus: 0
+    rank: none
+    die:
+      one: 0
+      two: 0
+      three: 0
+      four: 0
+      five: 0
+      six: 0
+  otherDamage:
+    mortalWounds: 1d3+Tier
+    wounds: ""
+    shock: ""
+  potency:
+    - description: The number of Mortal Wounds inflicted increases by +1
+      cost: 3
+      property: ""
+      initial: ""
+      value: ""
+      single: false
+  test:
+    dn: null
+    type: ""
+effects:
+  - _id: kGErCYiaNCk3LCNY
+    name: Squiggly Curse
+    img: modules/wng-core/assets/icons/powers/power.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Item
+      scriptData:
+        - label: Add Tier
+          trigger: preComputeDamage
+          script: "[Script.SquigglyCurse00m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: SquigglyCurse
+    _key: "!items.effects!YkZlL8trPGtcDzrZ.kGErCYiaNCk3LCNY"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!YkZlL8trPGtcDzrZ"

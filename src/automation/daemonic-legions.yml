@@ -772,7 +772,7 @@ rules:
   # ---- The Warp Storm: what Ruin can buy at the start of a round (p.7-8). Apply it to the tokens it covers.
   # Lightning Speed, Mesmerising Dance, Otherworldly Tread and Primeval Terror have nothing to apply
   WarpDarkInvigoration:
-    rules: ["Warp Storm: Dark Invigoration"]
+    rules: ["Dark Invigoration"]
     transfer: { target: true, ally: DAEMON }
     scripts:
       - trigger: immediate
@@ -784,7 +784,7 @@ rules:
           else await heal(this.actor, { wounds: regained });
           return false;
   WarpDescendingShadow:
-    rules: ["Warp Storm: Descending Shadow"]
+    rules: ["Descending Shadow"]
     transfer: { target: true, ally: DAEMON }
     scripts:
       - trigger: dialog
@@ -798,20 +798,20 @@ rules:
           args.fields.difficulty += 2 - cover;
       - &thisRound { trigger: endRound, label: Until the End of the Round, script: this.effect.delete(); }
   WarpInsidiousWhispers:
-    rules: ["Warp Storm: Insidious Whispers"]
+    rules: ["Insidious Whispers"]
     transfer: { target: true, filter: 'return !this.actor.hasKeyword("PSYKER");' }
     scripts: [*complicationOn3, *thisRound]
   WarpMusk:
-    rules: ["Warp Storm: Musk of the Warp"]
+    rules: ["Musk of the Warp"]
     transfer: &notDaemons { target: true, filter: 'return this.actor.hasKeyword("DAEMON");' }
     changes: [[system.combat.resolve.bonus, add, -1]]
     scripts: [*thisRound]
   WarpFuryOfKhorne:
-    rules: ["Warp Storm: Fury of Khorne"]
+    rules: ["Fury of Khorne"]
     transfer: { target: true, ally: KHORNE & DAEMON }
     scripts: [{ note: "May re-roll dice equal to the game's Tier", when: melee }, *thisRound]
   WarpBurningTerror:
-    rules: ["Warp Storm: Burning Terror"]
+    rules: ["Burning Terror"]
     transfer: *notDaemons
     scripts:
       - trigger: immediate
@@ -827,22 +827,22 @@ rules:
           }
           return false;
   WarpSwarmingInsects:
-    rules: ["Warp Storm: Swarming Insects"]
+    rules: ["Swarming Insects"]
     transfer: { target: true, filter: 'return this.actor.hasKeyword("NURGLE") && this.actor.hasKeyword("DAEMON");' }
     scripts: [{ label: Swarming Insects, add: { dn: -2 }, when: melee, targeter: true }, *thisRound]
   WarpPlagueOfRust:
-    rules: ["Warp Storm: Plague of Rust"]
+    rules: ["Plague of Rust"]
     transfer: { target: true, ally: NURGLE & DAEMON }
     scripts: [{ label: Plague of Rust, add: { ap: -1 }, when: melee, if: args.target?.type == "vehicle" }, *thisRound]
   WarpWaveOfSickness:
-    rules: ["Warp Storm: Wave of Sickness"]
+    rules: ["Wave of Sickness"]
     name: "Wave of Sickness [1d3]"
     transfer: *notDaemons
     avoid: { value: custom, opposed: false, prevention: true, reversed: false, dn: "3", type: attribute, specification: toughness }
     condition: poisoned 5
     inflicts: 1d3
   WarpDarkHallucinations:
-    rules: ["Warp Storm: Dark Hallucinations"]
+    rules: ["Dark Hallucinations"]
     transfer: *notDaemons
     scripts:
       - trigger: immediate
@@ -857,14 +857,14 @@ rules:
           }
           return false;
   WarpDelugeOfFire:
-    rules: ["Warp Storm: Deluge of Fire"]
+    rules: ["Deluge of Fire"]
     transfer: { target: true, ally: TZEENTCH & DAEMON }
     scripts: [{ note: "May re-roll dice equal to the game's Tier", when: ranged }, *thisRound]
   WarpSorcerousWinds:
-    rules: ["Warp Storm: Sorcerous Winds"]
+    rules: ["Sorcerous Winds"]
     transfer: { target: true, ally: TZEENTCH & DAEMON & PSYKER }
     scripts: [{ label: Sorcerous Winds, add: { pool: tier }, when: psychic }, *thisRound]
   WarpRampantMutation:
-    rules: ["Warp Storm: Rampant Mutation"]
+    rules: ["Rampant Mutation"]
     transfer: { target: true, ally: TZEENTCH & DAEMON }
     scripts: [{ trait: [mortal, 1], when: melee }, { trait: [corrupting], when: melee }, *thisRound]

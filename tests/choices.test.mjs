@@ -31,36 +31,42 @@ const [rituals, infernal] = [from(`${SONS} / Cabbalistic Rituals`, RITUALS), fro
 
 // ---------------------------------------------------------------- Common rules
 
-const COMMON = tree.filter((f) => / \/ (Abilities|Biomorphs|Orders \/ .+|Cabbalistic Rituals|The Blood Tithe|Invocations of the Ethereals)$/.test(f.path)).flatMap((f) => inFolder(f.path));
+const COMMON = tree.filter((f) => / \/ (Abilities|Biomorphs|Orders \/ .+|Cabbalistic Rituals|The Blood Tithe|Invocations of the Ethereals|WAAAGH! Discipline|Beasthead Discipline|Big Mek Kontrapshunz)$/.test(f.path)).flatMap((f) => inFolder(f.path));
+// The Legions, Warbands, Clans, Dynasties and Philosophies are for Threats of your own. No printed Threat has the rule on its sheet
+const FOR_YOUR_OWN = ["Alpha Legion", "Creations of Bile", "Death Guard [Legion]", "Iron Warriors", "Night Lords", "Red Corsairs", "Word Bearers", "Brazen Beasts", "Crimson Slaughter", "The Flawless Host", "The Purge", "The Scourged"];
+// The two Roars of Mork are different powers, told apart by their keywords
+const copyOf = (rule) => (i) => i.name === rule.name && i.type === rule.type && (i.type !== "psychicPower" || i.system.keywords === rule.system.keywords);
 
 test("the common rules of each faction are items in its own folder", () => {
   const print = {
-    "Astra Militarum": ["Voice of Command", "Vox-Caster"],
+    "Astra Militarum": ["Bring It Down!", "Human Waves", "Voice of Command", "Vox-Caster"],
     Asuryani: ["Ancient Doom", "Battle Focus", "The Witch Path"],
     "Daemonic Legions": ["Daemonic Terror", "Daemonic Aura", "Daemonic Manifestation"],
-    Drukhari: ["Deathless Vendetta", "Blade Artist", "Power Through Pain"],
+    Drukhari: ["Deathless Vendetta", "Blade Artist", "Hekatarii Combat Drugs", "Power Through Pain", "Prey on the Weak"],
     "Heretic Astartes": ["Daemon Engine", "Dark Pacts", "Death to the False Emperor", "Malicious Volleys", "Mark of Khorne", "Mark of Nurgle", "Mark of Slaanesh", "Mark of Tzeentch", "Space Marine Implants"],
-    "Heretic Astartes / Death Guard": ["Contagion: Nurgle’s Gift", "Disgustingly Resilient", "Plague Weapons", "Remorseless"],
+    "Heretic Astartes / Death Guard": ["Death Guard [Legion]", "Nurgle’s Gift [Contagion]", "Disgustingly Resilient", "Plague Weapons", "Remorseless"],
     "Heretic Astartes / Emperor's Children": ["Emperor's Children [Legion]", "Sonic Weapons"],
     [SONS]: ["All is Dust", "Arcane Automata", "Cabbalistic Rituals", "Thousand Sons [Legion]"],
     "Heretic Astartes / World Eaters": ["The Blood Tithe", "World Eaters [Legion]"],
     Necrons: ["Ancient Machines", "Reanimation Protocols", "Gauss Weaponry", "Living Metal"],
     Orks: ["'Ere We Go!", "Dakka! Dakka! Dakka!", "Mob Rule"],
-    "T’au Empire": ["Battlesuit", "Invocations of the Ethereals", "Jump Jets", "Ta’lissera Bonding Ritual"],
-    Tyranids: ["Instinctive Behaviour (Feed)", "Instinctive Behaviour (Lurk)", "Shadow in the Warp", "Synapse Creature"],
+    "T’au Empire": ["Battlesuit", "Invocations of the Ethereals", "Jump Jets", "Pack Hunters", "Turret Support", "Ta’lissera Bonding Ritual"],
+    Tyranids: ["Endless Tide", "Hail of Living Ammunition", "Instinctive Behaviour (Feed)", "Instinctive Behaviour (Lurk)", "Shadow in the Warp", "Synapse Creature"],
   };
+  for (const legion of ["Alpha Legion", "Black Legion", "Creations of Bile", "Iron Warriors", "Night Lords", "Red Corsairs", "Word Bearers"]) print[`Heretic Astartes / ${legion}`] = [legion];
+  print["Heretic Astartes / Renegade Warbands"] = ["Brazen Beasts", "Crimson Slaughter", "The Flawless Host", "The Purge", "The Scourged"];
   for (const [faction, names] of Object.entries(print)) assert.deepEqual(sorted(inFolder(`${faction} / Abilities`).map((i) => i.name)), sorted(names), faction);
   assert.equal(inFolder("Tyranids / Biomorphs").length, 7);
 });
 
 test("a copy on a sheet is the same as its item in the compendium, in text and in effects", () => {
   // Where a stat block prints the rule in its own words, the sheet keeps them
-  const own = { "Voice of Command": 18, "Vox-Caster": 1, "Daemonic Terror": 42, "Daemonic Manifestation": 26, "Reanimation Protocols": 11, "Cabbalistic Rituals": 7, "Daemonic Aura": 4, "Jump Jets": 4, Battlesuit: 2, "The Blood Tithe": 1 };
+  const own = { "Voice of Command": 18, "Vox-Caster": 1, "Daemonic Terror": 42, "Daemonic Manifestation": 26, "Reanimation Protocols": 11, "Cabbalistic Rituals": 7, "Daemonic Aura": 4, "Jump Jets": 4, Battlesuit: 2, "The Blood Tithe": 1, "Black Legion": 2, "Bring It Down!": 1, "Human Waves": 1, "Pack Hunters": 1, "Prey on the Weak": 1 };
   const found = {};
   let copies = 0;
   for (const rule of COMMON) {
-    const on = threats.flatMap((t) => t.items.filter((i) => i.name === rule.name && i.type === rule.type).map((i) => [t.name, i]));
-    assert.ok(on.length, `${rule.name} is on no sheet`);
+    const on = threats.flatMap((t) => t.items.filter(copyOf(rule)).map((i) => [t.name, i]));
+    assert.equal(!on.length, FOR_YOUR_OWN.includes(rule.name), `${rule.name} is on ${on.length} sheets`);
     for (const [owner, copy] of on) {
       if (text(copy) !== text(rule)) {
         found[rule.name] = (found[rule.name] ?? 0) + 1;
@@ -224,7 +230,7 @@ test("battlesuits link to each Support System that they may take", () => {
 });
 
 test("Host of Plagues links to the seven Contagions", () => {
-  const contagions = items.filter((i) => i.name.endsWith("[Contagion]"));
+  const contagions = items.filter((i) => i.name.endsWith("[Contagion]") && i.name !== "Nurgle’s Gift [Contagion]"); // every DEATH GUARD has the Gift
   assert.equal(contagions.length, 7);
   for (const i of contagions) assert.ok(text(item("Host of Plagues", "Mortarion")).includes(`Item.${i._id}]`), i.name);
 });

@@ -254,7 +254,7 @@ system:
       list:
         - uuid: ""
           id: r0VeAbF7xmlYn6JU
-          name: "Mob: Turret Support"
+          name: Turret Support
           requiredMob: 1
 prototypeToken:
   name: Strike Shas’la
@@ -448,13 +448,17 @@ items:
             type: target
             documentType: Actor
           scriptData:
-            - label: Add Condition
+            - label: Blinded
               trigger: immediate
-              script: await this.actor.addCondition("blinded");
-              options: {}
-            - label: Until the End of the Next Turn
-              trigger: endTurn
               script: "[Script.PhotonGrenade00m]"
+              options: {}
+            - label: No Longer Blinded
+              trigger: deleteEffect
+              script: "[Script.PhotonGrenade01m]"
+              options: {}
+            - label: Until the End of Its Next Turn
+              trigger: endTurn
+              script: "[Script.PhotonGrenade02m]"
               options: {}
         disabled: false
         transfer: true
@@ -598,16 +602,40 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!FYhN6kYFvNb0mTC5.RL9RnBeYdFyQJneV"
-  - name: "Mob: Turret Support"
-    type: talent
+  - name: Turret Support
+    type: ability
     _id: r0VeAbF7xmlYn6JU
-    img: modules/wng-core/assets/icons/talents/talent.webp
+    img: modules/wng-core/assets/icons/abilities/ability.webp
     system:
+      dn: 0
+      type: ""
+      specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
-      description: <p>A mob of Fire Warriors which did not move may spend 1 Ruin to have a DS8 Tactical Support Turret air-dropped on their position (it does not receive a turn this Round).</p>
+      description: <p>A mob of Fire Warriors which did not move may spend 1 Ruin to have a DS8 Tactical Support Turret air-dropped on their position. It does not receive a turn this Round.</p>
       display: true
+      abilityType: ruin
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
     effects: []
     folder: null
     sort: 0

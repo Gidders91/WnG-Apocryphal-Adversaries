@@ -776,7 +776,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!v9f2WMx8sD5DQTqb.ob9pcW3PUnQVP2Tv"
-  - name: Gaze of Death (unique power)
+  - name: Gaze of Death
     type: ability
     _id: gxMRMbJ9dwk1MCVC
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -787,42 +787,35 @@ items:
       effect: ""
       cost: 1
       requirements: ""
-      description: <p>Dark energies leap from the Shard's eyes and its distended maw, reducing foes to blackened bones crawling with frost. As an action, spend 1 Ruin to use this power. Select one enemy within 9m and visible to the C’Tan Shard. The target suffers 1d3+ 2x Tier Mortal Wounds.</p>
+      description: <p>Dark energies leap from the Shard's eyes and its distended maw, reducing foes to blackened bones crawling with frost.</p><p>As an action, spend 1 Ruin to use this power. Select one enemy within 9m and visible to the C’Tan Shard. The target suffers 1d3+ 2x Tier Mortal Wounds.</p>
       display: true
-      abilityType: ""
+      abilityType: ruin
       traits: []
       damage:
         base: 0
         bonus: 0
         rank: none
-      ed:
-        base: 0
-        bonus: 0
-        rank: none
-      ap:
-        base: 0
-        bonus: 0
-        rank: none
-      otherDamage:
-        mortalWounds: ""
-        wounds: ""
-        shock: ""
+        enabled: true
+        otherDamage:
+          mortal: 1d3
+          wounds: "0"
+          shock: "0"
       test:
         dn: null
         type: ""
     effects:
       - _id: K3tsCxTHxXRB9QPt
-        name: Mortal Wounds [1d3 + 2 * Tier]
+        name: Gaze of Death
         img: modules/wng-core/assets/icons/abilities/ability.webp
         type: base
         system:
           transferData:
-            type: target
-            documentType: Actor
+            type: document
+            documentType: Item
           scriptData:
-            - label: Mortal Wounds
-              trigger: immediate
-              script: "[Script.MortalFromName00]"
+            - label: Add Twice the Tier
+              trigger: preComputeDamage
+              script: "[Script.GazeOfDeath0000m]"
               options: {}
         disabled: false
         transfer: true

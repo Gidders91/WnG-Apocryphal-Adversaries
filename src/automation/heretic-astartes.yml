@@ -343,6 +343,57 @@ rules:
   WorldEaters:
     rules: ["World Eaters [Legion]"]
     scripts: [{ add: { ed: 1 }, when: melee, if: charging }]
+  AlphaLegion: { rules: [Alpha Legion], scripts: [{ label: Attacker Is More Than 12m Away, add: { dn: 1 }, when: attack, if: args.fields.distance > 12, targeter: true }] }
+  DeathGuard: { rules: ["Death Guard [Legion]"], scripts: [{ trigger: dialog, label: Counts as Aimed, script: args.fields.aim = true;, hide: $NotRanged, activate: $IsRanged }] }
+  IronWarriors:
+    rules: [Iron Warriors]
+    scripts:
+      - { trigger: dialog, label: Ignore Cover, script: $IgnoreCover, hide: $RangedNotInCover, activate: $InCover }
+      - { trigger: preTakeDamage, label: Count AP as One Lower, script: 'if (args.ap == 1 || args.ap == 2) args.modifiers.ap.push({ label: this.effect.name, value: -1 });' }
+  NightLords:
+    rules: [Night Lords]
+    effects:
+      - name: Night Lords (Aura)
+        transfer: { aura: 9, enemy: any }
+        scripts:
+          - trigger: dialog
+            label: Night Lords
+            hide: $NotResolve
+            activate: $IsResolve
+            script: |
+              // Cumulative, up to the game's Tier
+              let lords = args.flags.nightLords ?? 0;
+              if (lords >= game.settings.get("wrath-and-glory", "tier")) return;
+              args.flags.nightLords = lords + 1;
+              args.fields.difficulty++;
+      - scripts: [{ label: "Target Has Fear, Terror or Pinned", add: { pool: 2 }, when: attack, if: '["fear", "terror", "pinned"].some(c => args.target?.statuses.has(c))' }]
+  WordBearers:
+    rules: [Word Bearers]
+    scripts:
+      - { note: May re-roll failures, when: attack, if: charging }
+      - { trigger: preTakeDamage, label: Determination against Mortal Wounds, script: $MortalDetermination }
+  CreationsOfBile: { rules: [Creations of Bile], changes: [[system.attributes.strength.bonus, add, 1], [system.combat.speed, add, 1]] }
+
+  # ---- Renegade Warbands
+  BrazenBeasts:
+    # Tick it by hand against an enemy who charged during the previous round
+    rules: [Brazen Beasts]
+    scripts: [{ gain: rending 4, when: melee, if: charging }]
+  CrimsonSlaughter:
+    rules: [Crimson Slaughter]
+    scripts:
+      - trigger: manual
+        label: Enemy Slain
+        script: |
+          let roll = await new Roll("1d6").evaluate();
+          this.script.message(`Rolled ${roll.total}${roll.total >= 5 ? ": gain 1 Ruin" : ""}. Passes Resolve tests until the end of the turn.`);
+          if (roll.total >= 5) game.wng.RuinGloryCounter.changeCounter(1, "ruin");
+  FlawlessHost: { rules: [The Flawless Host], scripts: [{ note: "Death to the False Emperor: roll one more die for each Exalted Icon", when: attack, if: 'args.targetTokens.some(t => !t.actor?.hasKeyword("IMPERIUM"))' }] }
+  ThePurge: { rules: [The Purge], scripts: [{ note: May re-roll failures, when: attack, if: args.targetTokens.some(t => t.actor?.system.combat.wounds.value > 0) }] }
+  TheScourged:
+    rules: [The Scourged]
+    changes: [[system.combat.passiveAwareness.bonus, add, 2]]
+    scripts: [{ note: "May re-roll dice equal to the game's Tier", when: attack }]
 
   # ---- Death Guard
   DisgustinglyResilient:
@@ -367,7 +418,8 @@ rules:
         transfer: other
         scripts: [{ trigger: startTurn, label: Plague Weapons, script: $PoisonRider }]
   NurglesGift:
-    rules: ["Contagion: Nurgle's Gift"]
+    rules: ["Nurgle's Gift [Contagion]"]
+    name: "Nurgle’s Gift"
     transfer: { aura: 24, enemy: any }
     scripts:
       - trigger: preTakeDamage
@@ -377,7 +429,7 @@ rules:
           args.modifiers.resilience.push({ label: this.effect.name, value: -1 });
       - { trigger: dialog, label: "Nurgle's Gift", script: args.fields.pool -= 1;, hide: $NotDetermination, activate: "let away = () => {\n    $NotInContagion\n};\nreturn args.context.determination && !away();" }
   Shamblerot:
-    rules: ["Contagion: Shamblerot", "Shamblerot [Contagion]"]
+    rules: ["Shamblerot [Contagion]"]
     name: Shamblerot
     transfer: { aura: 24, enemy: any }
     scripts: &shamblerot
@@ -594,7 +646,7 @@ rules:
     immune: [poisoned]
     scripts: [{ trigger: dialog, label: Ignore Wounded Penalty, script: $IgnoreWounded, hide: $NotWounded, activate: $IsWounded }]
   MutantStrain:
-    rules: ["Mob: Unending Horde & Mutant Strain"]
+    rules: [Mutant Strain]
     scripts: [{ label: Mutant Strain, gain: mortal, when: melee, ruin: 1 }]
 
   # ---- Deadly Pathogens. Each upgrades the one Plague Weapon named in the brackets of its effect
@@ -936,16 +988,16 @@ rules:
     condition: pinned
     transfer: { area: 12, ally: MILITARUM TRAITORIS }
     avoid: { value: custom, opposed: false, prevention: true, reversed: false, dn: "3", type: resolve }
-  TraitorMob:
-    rules: ["Mob: Human Waves & Bring It Down!"]
+  TraitorBringItDown: { rules: [Bring It Down!], scripts: [{ label: Bring It Down!, add: { ed: 2 }, when: attack, if: args.actor.isMob }] }
+  TraitorHumanWaves:
+    rules: [Human Waves]
     scripts:
-      - { label: Bring It Down!, add: { ed: 2 }, when: attack, if: args.actor.isMob }
       - trigger: rollTest
         label: Human Waves
         script: |
           if (!this.actor.isMob || args.context.rollClass != "ResolveTest" || args.result.isSuccess) return;
           $GainRuin
-  PackOfHounds: { rules: ["Mob: Pack of Hounds"], scripts: [{ label: Pack of Hounds, add: { ed: 2 }, when: melee, if: args.actor.isMob }] }
+  PackOfHounds: { rules: ["Pack of Hounds"], scripts: [{ label: Pack of Hounds, add: { ed: 2 }, when: melee, if: args.actor.isMob }] }
   BayonetCharge:
     rules: [Bayonet Charge]
     scripts:

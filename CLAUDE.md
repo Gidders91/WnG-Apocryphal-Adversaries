@@ -1,6 +1,6 @@
 # An Abundance of Apocryphal Adversaries, automated fork
 
-A Foundry VTT 14 module for the Wrath & Glory system: 601 Threats and 896 items from Nathan
+A Foundry VTT 14 module for the Wrath & Glory system: 601 Threats and 1,031 items from Nathan
 Dowdell's fan bestiary. This fork (Gidders91) adds scripts for their rules.
 Upstream is flippelt/WnG-Apocryphal-Adversaries.
 
@@ -98,7 +98,10 @@ After changing a rule or a source, in this order:
 - **Common rules.** A rule that a faction shares, such as Daemonic Aura, 'Ere We Go! or an Order, is an item of its own first: `<faction> / Abilities` in
   the items compendium, with the PDF's introduction, the rule and its effect, as in tg-aoa-orks. Each Threat that has the rule carries a copy. A test
   compares every copy with its item, so change both. Where a stat block prints the rule in its own words, the sheet keeps them, and the test counts it.
-- **Ability names.** Only the printed name: "Command the Damned", not "Ruin: Command the Damned". Battlecry, Action, Ruin, Wrath, Complication, Reaction,
+- **Separate entries.** What a PDF prints outside the stat blocks, with a heading or a table row of its own, is an item of its own: Dynasties, Clans, Legions,
+  Philosophies of War, disciplines, weapon tables. The item follows that entry, a sheet follows its own stat block, and the notes list where the two differ.
+- **Names.** Only the printed name: "Command the Damned", not "Ruin: Command the Damned", and "Toxin Sacs", not "Biomorph: Toxin Sacs". The folder says what
+  an item is. A test fails on a name that begins with "Xxx:". Battlecry, Action, Ruin, Wrath, Complication, Reaction,
   Determination and Annihilation go into the ability's type (`abilityType`), which the sheet shows as a heading. A rule can ask for it: `ability: wrath`.
 - **Powers to choose from.** Each power is an item of its own, and the Threat's ability links to it: Powers of the C'Tan, Infernal Pacts, psychic
   disciplines. A Threat that may use the whole list carries all of it instead: Orders, Ritual Effects, The Blood Tithe,

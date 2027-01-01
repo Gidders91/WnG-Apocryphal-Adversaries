@@ -1,0 +1,54 @@
+name: Gaze of Death
+type: ability
+_id: Ex2eJOVHmQB0lVcQ
+img: modules/wng-core/assets/icons/abilities/ability.webp
+folder: oROiIc0Rr0s10QLq
+sort: 0
+system:
+  dn: 0
+  type: ""
+  specification: ""
+  effect: ""
+  cost: 1
+  requirements: ""
+  description: <p>Dark energies leap from the Shard's eyes and its distended maw, reducing foes to blackened bones crawling with frost.</p><p>As an action, spend 1 Ruin to use this power. Select one enemy within 9m and visible to the C’Tan Shard. The target suffers 1d3+ 2x Tier Mortal Wounds.</p>
+  display: true
+  abilityType: ruin
+  traits: []
+  damage:
+    base: 0
+    bonus: 0
+    rank: none
+    enabled: true
+    otherDamage:
+      mortal: 1d3
+      wounds: "0"
+      shock: "0"
+  test:
+    dn: null
+    type: ""
+effects:
+  - _id: N12O8xd0VG8OIuFC
+    name: Gaze of Death
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Item
+      scriptData:
+        - label: Add Twice the Tier
+          trigger: preComputeDamage
+          script: "[Script.GazeOfDeath0000m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: GazeOfDeath
+    _key: "!items.effects!Ex2eJOVHmQB0lVcQ.N12O8xd0VG8OIuFC"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!Ex2eJOVHmQB0lVcQ"

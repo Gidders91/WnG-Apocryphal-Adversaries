@@ -15,6 +15,10 @@ scripts:
     $FullResolve
     args.fields.difficulty = resolve(args.target);
   NoResolve: return !args.target?.system.combat.resolve; // a vehicle has none
+  ExaltedMeleeDice: |
+    let exalted = args.result.dice.filter(d => d.result == 6).length;
+    if (!args.weapon?.isMelee || !exalted || args.testData.edit.pool > 0) return;
+    Hooks.once("renderChatMessageHTML", () => args.edit({ pool: exalted }));
 
 rules:
   SquigHound:
@@ -156,10 +160,47 @@ rules:
       - scripts:
           - { trigger: dialog, label: Use Stealth Pool, script: $StealthPool, hide: $AfterFirstRound }
   BloodAxe:
-    rules: [Blood Axe]
+    # As if in Heavy Cover, so it does not add to the cover the Ork already has
+    rules: [Blood Axe, Blood Axes]
+    scripts:
+      - label: Ranged Attack from 18m or More
+        add: { dn: 'this.actor.statuses.has("fullCover") ? 0 : this.actor.statuses.has("halfCover") ? 1 : 2' }
+        when: ranged
+        if: args.fields.distance >= 18
+        targeter: true
+  # The other Clans, as the book prints them for a Threat of your own. The named Orks have theirs on the sheet
+  ClanBadMoons:
+    rules: [Bad Moons]
+    scripts:
+      - trigger: prepareOwnedItemBaseData
+        label: Longer Ranges
+        script: |
+          if (args.item.type != "weapon" || !args.item.system.isRanged) return;
+          $ExtendRange
+      - { trait: [rending, 1], when: ranged, label: Rending (1) }
+  ClanDeathskulls:
+    rules: [Deathskulls]
+    changes: [[system.combat.resilience.bonus, add, 1]]
+    scripts:
+      - { add: { pool: 1 }, when: determination }
+      - { note: "May re-roll one die, on the test or on the damage roll", when: attack }
+      - { note: May re-roll one die, when: skill, if: "!args.weapon" }
+  ClanEvilSunz:
+    # Wazdakka's sheet has the Speed included
+    rules: [Evil Sunz]
+    items: true
+    changes: [[system.combat.speed, add, 2]]
+  ClanGoffs:
+    rules: [Goffs]
+    changes: [[system.attributes.strength.bonus, add, 1]]
+    scripts: [{ trigger: rollWeaponTest, label: Roll Again on 6, script: $ExaltedMeleeDice }]
+  ClanSnakebites:
+    rules: [Snakebites]
     effects:
-      - scripts:
-          - { trigger: dialog, label: Ranged Attack from 18m or More, script: args.fields.difficulty += 2;, hide: $NotRanged, activate: return args.fields.distance >= 18;, targeter: true }
+      - scripts: [{ add: { pool: tier }, when: determination }]
+      - name: Snakebites (Squigs)
+        transfer: { target: true, ally: SQUIG }
+        scripts: [{ add: { ed: tier }, when: melee, if: charging }]
   ThunderousImpact:
     rules: [Thunderous Impact]
     set: { test: { self: true, dn: null, type: skill, specification: pilot } }
@@ -169,12 +210,7 @@ rules:
     rules: [Goff]
     effects:
       - scripts:
-          - trigger: rollWeaponTest
-            label: Roll Again on 6
-            script: |
-              let exalted = args.result.dice.filter(d => d.result == 6).length;
-              if (!args.weapon?.isMelee || !exalted || args.testData.edit.pool > 0) return;
-              Hooks.once("renderChatMessageHTML", () => args.edit({ pool: exalted }));
+          - { trigger: rollWeaponTest, label: Roll Again on 6, script: $ExaltedMeleeDice }
   Kan:
     rules: [Kan]
     effects:
@@ -224,7 +260,7 @@ rules:
         scripts:
           - { note: May re-roll 1s, when: attack }
   Freebooter:
-    rules: [Freebooter]
+    rules: [Freebooter, Freebooterz]
     effects:
       - transfer: { aura: 25, filter: 'return !this.actor.hasKeyword(["FREEBOOTER", "FREEBOOTERZ"])' }
         scripts:

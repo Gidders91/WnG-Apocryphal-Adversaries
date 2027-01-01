@@ -469,8 +469,8 @@ test("a dice Salvo adds its roll for Full Auto, and again for Dakka! at Short ra
   }
 });
 
-test("Relic: Effluvior adds Strength, as its (S) prints", () => {
-  const { ticked, fields } = offer(script(item("Relic: Effluvior")), { actor: createActor("Bearer"), weapon: ranged() });
+test("Effluvior adds Strength, as its (S) prints", () => {
+  const { ticked, fields } = offer(script(item("Effluvior")), { actor: createActor("Bearer"), weapon: ranged() });
   assert.deepEqual([ticked, fields.damage], [true, 5]);
 });
 

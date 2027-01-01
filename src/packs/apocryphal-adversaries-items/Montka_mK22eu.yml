@@ -1,0 +1,62 @@
+name: Mont’ka
+type: ability
+_id: mK22euAXHWAd9lTU
+img: modules/wng-core/assets/icons/abilities/ability.webp
+folder: 7EjCurRUOL6LiWLt
+sort: 0
+system:
+  dn: 0
+  type: ""
+  specification: ""
+  effect: ""
+  cost: 1
+  requirements: ""
+  description: <p>Roughly translated, "the killing blow." The most aggressive style of T'au warfare, its tenet is all about the art of identifying a target of opportunity and attacking it swiftly.</p><p>If MONT’KA is chosen, then all FIRE CASTE units which make a normal movement or Run move may also Aim or Brace as a Free Action on that turn. Further, any FIRE CASTE Threat which makes a ranged attack against the closest foe may re-roll all ED which roll 1.</p><p>This begins on the first round of combat, and lasts for as many rounds as the number of Ruin spent.</p><p>During a combat scene, all the FIRE CASTE Threats present may benefit from the chosen philosophy of war by spending 1-3 Ruin. A FIRE CASTE COMMANDER may pay for this from their personal Ruin.</p>
+  display: true
+  abilityType: ruin
+  traits: []
+  damage:
+    base: 0
+    bonus: 0
+    rank: none
+  ed:
+    base: 0
+    bonus: 0
+    rank: none
+  ap:
+    base: 0
+    bonus: 0
+    rank: none
+  otherDamage:
+    mortalWounds: ""
+    wounds: ""
+    shock: ""
+  test:
+    dn: null
+    type: ""
+effects:
+  - _id: NWxn9QexCcpNSIYV
+    name: Mont’ka
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return !this.actor.hasKeyword("FIRE CASTE") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Mont'ka
+          trigger: rollTest
+          script: "[Script.Montka000000000m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: Montka
+    _key: "!items.effects!mK22euAXHWAd9lTU.NWxn9QexCcpNSIYV"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!mK22euAXHWAd9lTU"

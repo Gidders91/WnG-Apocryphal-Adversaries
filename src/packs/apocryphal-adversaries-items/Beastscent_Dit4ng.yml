@@ -1,0 +1,82 @@
+name: Beastscent
+type: psychicPower
+_id: Dit4ng993PNRkoVj
+img: modules/wng-core/assets/icons/powers/power.webp
+folder: BZaNV5ybsHuEGwCE
+sort: 0
+system:
+  dn: "4"
+  type: ""
+  specification: ""
+  description: <p>The Wurrboy turns his nose to the sky, taking exaggerated sniffs. As he does so, a faint green glow begins to emanate from nearby enemies, telling the Weirdboy’s fellow hunters exactly where to find them. If this power is successful, select a group of enemies within Blast (6) that you can see. Until the start of the Wurrboy’s next turn, the affected enemies gain no benefit from cover against attacks from BEAST SNAGGA Threats.</p>
+  effect: ""
+  cost: 0
+  activation: action
+  duration: 1 Round
+  range: 18m
+  multiTarget: false
+  keywords: BEAST SNAGGA, PSYCHIC
+  prerequisites: ORK, BEAST SNAGGA
+  damage:
+    base: 0
+    bonus: 0
+    rank: none
+  ed:
+    base: 0
+    bonus: 0
+    rank: none
+    die:
+      one: 0
+      two: 0
+      three: 0
+      four: 0
+      five: 0
+      six: 0
+  otherDamage:
+    mortalWounds: ""
+    wounds: ""
+    shock: ""
+  potency:
+    - description: +2 to rating of the Blast.
+      cost: 2
+      property: ""
+      initial: ""
+      value: ""
+      single: false
+  test:
+    dn: null
+    type: ""
+effects:
+  - _id: P9bhpJK33WTyoN1Y
+    name: Beastscent
+    img: modules/wng-core/assets/icons/powers/power.webp
+    type: base
+    system:
+      transferData:
+        type: area
+        documentType: Actor
+        area:
+          radius: "6"
+      scriptData:
+        - label: Beast Snagga Ignores Cover
+          trigger: dialog
+          script: "[Script.Beastscent00000m]"
+          options:
+            hideScript: "[Script.Beastscent00000h]"
+            activateScript: "[Script.Beastscent00000a]"
+            targeter: true
+        - label: Ends on the Caster's Next Turn
+          trigger: updateCombat
+          script: "[Script.UntilSourceTurn0]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: Beastscent
+    _key: "!items.effects!Dit4ng993PNRkoVj.P9bhpJK33WTyoN1Y"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!Dit4ng993PNRkoVj"

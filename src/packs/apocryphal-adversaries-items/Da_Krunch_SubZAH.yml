@@ -1,0 +1,90 @@
+name: Da Krunch
+type: psychicPower
+_id: SubZAHLtXtjzUzmU
+img: modules/wng-core/assets/icons/powers/power.webp
+folder: blo2KXZF3txV6CeT
+sort: 0
+system:
+  dn: "7"
+  type: ""
+  specification: ""
+  description: "<p>Green energies erupt from your eyes, ears, nose, and mouth, and coalesce into a roiling cloud above the enemy. That cloud then solidifies into the vast green foot of Gork (or Mork) himself, which commences to stamp down upon the foe. This power affects all enemies in a Blast (6) within range. Affected enemies take 1d3 Mortal Wounds and are knocked prone. Foes who were already prone become staggered as well. Then, roll a d6: on an Exalted Icon, repeat the power’s effects (repositioning the blast as desired) as the foot stamps down again.</p>"
+  effect: ""
+  cost: 15
+  activation: action
+  duration: Instant
+  range: 18m
+  multiTarget: false
+  keywords: ORK, PSYCHIC
+  prerequisites: ORK
+  damage:
+    base: 0
+    bonus: 0
+    rank: none
+    enabled: true
+    otherDamage:
+      mortal: 1d3
+      wounds: "0"
+      shock: "0"
+  ed:
+    base: 0
+    bonus: 0
+    rank: none
+    die:
+      one: 0
+      two: 0
+      three: 0
+      four: 1
+      five: 1
+      six: 2
+  otherDamage:
+    mortalWounds: 1d3
+    wounds: ""
+    shock: ""
+  potency:
+    - description: +1 Mortal Wound.
+      cost: 2
+      property: damage.bonus.mortal
+      initial: ""
+      value: 1
+      single: false
+    - description: +1 on the roll to repeat the effect.
+      cost: 2
+      property: ""
+      initial: ""
+      value: ""
+      single: false
+    - description: Roll to repeat the power’s effects an additional time.
+      cost: 3
+      property: ""
+      initial: ""
+      value: ""
+      single: false
+  test:
+    dn: null
+    type: ""
+effects:
+  - _id: gsABycbigYYFeKJc
+    name: Da Krunch
+    img: modules/wng-core/assets/icons/powers/power.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+      scriptData:
+        - label: Prone, or Staggered if Already Prone
+          trigger: immediate
+          script: "[Script.DaKrunch0000000m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: DaKrunch
+    _key: "!items.effects!SubZAHLtXtjzUzmU.gsABycbigYYFeKJc"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!SubZAHLtXtjzUzmU"

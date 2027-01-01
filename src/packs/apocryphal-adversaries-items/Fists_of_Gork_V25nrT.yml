@@ -1,0 +1,98 @@
+name: Fists of Gork
+type: psychicPower
+_id: V25nrTB0w6A4lFVc
+img: modules/wng-core/assets/icons/powers/power.webp
+folder: blo2KXZF3txV6CeT
+sort: 0
+system:
+  dn: "5"
+  type: ""
+  specification: ""
+  description: <p>You channel Waaagh energy into your own fists or those of another Ork, providing strength enough to punch through the armour of tanks. This power affects you or one ally with the ORK keyword within range. Until the end of your next turn, the affected character’s Strength is increased by +4 and they receive +2 bonus dice on all melee attacks.</p>
+  effect: ""
+  cost: 8
+  activation: action
+  duration: 1 Round
+  range: 12m
+  multiTarget: false
+  keywords: ORK, PSYCHIC
+  prerequisites: ORK
+  damage:
+    base: 0
+    bonus: 0
+    rank: none
+  ed:
+    base: 0
+    bonus: 0
+    rank: none
+    die:
+      one: 0
+      two: 0
+      three: 0
+      four: 1
+      five: 1
+      six: 2
+  otherDamage:
+    mortalWounds: ""
+    wounds: ""
+    shock: ""
+  potency:
+    - description: +1 Strength
+      cost: 1
+      property: str
+      initial: 4
+      value: 1
+      single: false
+    - description: +1ED damage on melee attacks.
+      cost: 1
+      property: melee
+      initial: 0
+      value: 1
+      single: false
+    - description: Activation reduced to a Simple Action
+      cost: 2
+      property: ""
+      initial: ""
+      value: ""
+      single: true
+  test:
+    dn: null
+    type: ""
+effects:
+  - _id: KJMAKMMkckHp3Z1q
+    name: Fists of Gork
+    img: modules/wng-core/assets/icons/powers/power.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+      scriptData:
+        - label: Fists of Gork
+          trigger: dialog
+          script: "[Script.FistsOfGork0000m]"
+          options:
+            hideScript: "[Script.FistsOfGork0000h]"
+            activateScript: "[Script.FistsOfGork0000a]"
+      changes:
+        - key: system.attributes.strength.bonus
+          type: add
+          value: "@test.result.str"
+          phase: initial
+          priority: null
+        - key: system.skills.weaponSkill.bonus
+          type: add
+          value: 2
+          phase: initial
+          priority: null
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: FistsOfGork
+    _key: "!items.effects!V25nrTB0w6A4lFVc.KJMAKMMkckHp3Z1q"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!V25nrTB0w6A4lFVc"

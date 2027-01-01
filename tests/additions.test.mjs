@@ -43,7 +43,7 @@ test("every item is in a folder of its faction, and the factions are those of th
     assert.ok(!names.slice(1).some((name) => name.includes("—") || name.startsWith(faction)), path);
   }
   const has = (path) => assert.ok(all.some((f) => f.path === path), path);
-  for (const path of ["Heretic Astartes / Chaos Cults", "Heretic Astartes / Chaos Prayers", "Heretic Astartes / Death Guard / Relics of Decay", "Necrons / Cryptek Arcana", "Orks / Shiny Gubbinz", "Daemonic Legions / Daemonic Gifts / Khorne", "The Seraphon / Celestial Discipline"]) has(path);
+  for (const path of ["Heretic Astartes / Chaos Cults", "Heretic Astartes / Chaos Prayers", "Heretic Astartes / Death Guard / Relics of Decay", "Necrons / Cryptek Arcana", "Orks / Shiny Gubbinz", "Daemonic Legions / Khorne / Relics of Khorne", "The Seraphon / Celestial Discipline"]) has(path);
 });
 
 test("Warrior Elites finds the folder of the Regimental Doctrines", async () => {

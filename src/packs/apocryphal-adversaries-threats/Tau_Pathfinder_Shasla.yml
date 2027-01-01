@@ -531,13 +531,17 @@ items:
             type: target
             documentType: Actor
           scriptData:
-            - label: Add Condition
+            - label: Blinded
               trigger: immediate
-              script: await this.actor.addCondition("blinded");
-              options: {}
-            - label: Until the End of the Next Turn
-              trigger: endTurn
               script: "[Script.PhotonGrenade00m]"
+              options: {}
+            - label: No Longer Blinded
+              trigger: deleteEffect
+              script: "[Script.PhotonGrenade01m]"
+              options: {}
+            - label: Until the End of Its Next Turn
+              trigger: endTurn
+              script: "[Script.PhotonGrenade02m]"
               options: {}
         disabled: false
         transfer: true

@@ -79,20 +79,20 @@ rules:
           if (test && !test.result.isSuccess) await this.actor.addCondition("pinned");
 
   # ---- Biomorphs: options, so switch on the ones a creature has
-  AdrenalGlands: { rules: ["Biomorph: Adrenal Glands"], disabled: true, changes: [[system.combat.speed, add, 1]] }
-  ExtendedCarapace: { rules: ["Biomorph: Extended Carapace"], disabled: true, changes: [[system.combat.resilience.bonus, add, 2]] }
+  AdrenalGlands: { rules: ["Adrenal Glands"], disabled: true, changes: [[system.combat.speed, add, 1]] }
+  ExtendedCarapace: { rules: ["Extended Carapace"], disabled: true, changes: [[system.combat.resilience.bonus, add, 2]] }
   ToxinSacs:
-    rules: ["Biomorph: Toxin Sacs"]
+    rules: ["Toxin Sacs"]
     disabled: true
     scripts:
       - { add: { ed: 1 }, when: melee }
       - { trait: [inflict, Poisoned 3], when: melee }
   SporeCysts:
-    rules: ["Biomorph: Spore Cysts"]
+    rules: ["Spore Cysts"]
     disabled: true
     scripts: [{ add: { dn: 2 }, when: ranged, targeter: true }]
   ChitinThorns:
-    rules: ["Biomorph: Chitin Thorns"]
+    rules: ["Chitin Thorns"]
     disabled: true
     scripts: [{ trigger: targeted, label: Complication in Melee, script: "$Suffer\nif (args.test.weapon?.isMelee && args.test.result.isWrathComplication) await suffer(args.test.actor, 1);" }]
 
@@ -211,7 +211,7 @@ rules:
           $GainRuin
           return false;
   FeederTendrils:
-    rules: [Feeder Tendrils, "Biomorph: Feeder Tendrils"]
+    rules: [Feeder Tendrils, "Feeder Tendrils"]
     scripts: [{ trigger: manual, label: Drain Knowledge, script: $GainRuin }]
   SynapticBacklash:
     rules: [Synaptic Backlash]
@@ -281,7 +281,7 @@ rules:
 
   # ---- Hive Fleets
   Gorgon:
-    rules: ["Hive Fleet: Gorgon"]
+    rules: ["Gorgon"]
     scripts:
       - trigger: prepareOwnedItemBaseData
         label: Inflict (Poisoned Tier)
@@ -300,16 +300,16 @@ rules:
           let [, value] = weapon.system.traits.has("inflict")?.rating.match(/poisoned (\d+)/i) || [];
           if (value) await args.actor.addCondition("poisoned", { "wrath-and-glory": { value: Number(value) } });
   Hydra:
-    rules: ["Hive Fleet: Hydra"]
+    rules: ["Hydra"]
     scripts: [{ add: { pool: tier }, when: melee, if: args.actor.isMob }]
   Jormungandr:
-    rules: ["Hive Fleet: Jormungandr"]
+    rules: ["Jormungandr"]
     scripts: [{ trigger: prepareBaseData, label: Defence, script: 'this.actor.system.combat.defence.bonus += game.settings.get("wrath-and-glory", "tier");' }]
   Kronos:
-    rules: ["Hive Fleet: Kronos"]
+    rules: ["Kronos"]
     scripts: [{ add: { pool: tier }, when: ranged, if: args.fields.aim }]
   Leviathan:
-    rules: ["Hive Fleet: Leviathan"]
+    rules: ["Leviathan"]
     scripts:
       - { add: { pool: tier }, when: determination }
       - trigger: preTakeDamage

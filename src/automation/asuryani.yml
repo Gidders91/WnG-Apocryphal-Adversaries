@@ -21,11 +21,11 @@ rules:
     text: "[Ii]f armed with two"
     scripts: [{ label: Armed with Two Weapons, penalty: 2, ask: true }]
   StoicEndurance:
-    rules: ["Iyanden — Stoic Endurance", "Craftworld: Iyanden"]
+    rules: ["Iyanden — Stoic Endurance", "Iyanden"]
     text: has an AP of -1 or -2
     scripts: [{ trigger: preTakeDamage, label: Count AP as One Lower, script: 'if (args.ap == 1 || args.ap == 2) args.modifiers.ap.push({ label: this.effect.name, value: -1 });' }]
   Fieldcraft:
-    rules: ["Alaitoc — Fieldcraft", "Craftworld: Alaitoc"]
+    rules: ["Alaitoc — Fieldcraft", "Alaitoc"]
     scripts: [{ label: Attacker Is 12m or More Away, add: { dn: 2 }, when: ranged, if: args.fields.distance >= 12, targeter: true }]
   CameleolineCloaks:
     rules: [Cameleoline Cloaks]
@@ -174,7 +174,7 @@ rules:
     rules: [First of Ulthwe, "The Spirit Stone of Anath'lan [Biel-Tan]"]
     scripts: [{ note: May re-roll failures, when: psychic }]
   ForesightOfTheDamned:
-    rules: ["Ulthwe — Foresight of the Damned", "Craftworld: Ulthwe"]
+    rules: ["Ulthwe — Foresight of the Damned", "Ulthwe"]
     scripts:
       - { note: "May re-roll dice equal to the game's Tier", when: determination }
       - { add: { pool: tier }, when: psychic, if: 'args.actor.hasKeyword("PSYKER")' }
@@ -313,9 +313,9 @@ rules:
     rules: [Walker of Many Paths]
     scripts: [{ note: "Once a turn, may re-roll dice equal to the game's Tier", when: skill }]
   BielTan:
-    rules: ["Craftworld: Biel-Tan"]
+    rules: ["Biel-Tan"]
     scripts: [{ note: "May re-roll dice equal to the game's Tier", when: attack }]
-  IyandenResolve: { rules: ["Iyanden — Stoic Endurance", "Craftworld: Iyanden"], changes: [[system.combat.resolve.bonus, add, 1]] }
+  IyandenResolve: { rules: ["Iyanden — Stoic Endurance", "Iyanden"], changes: [[system.combat.resolve.bonus, add, 1]] }
   Psytronome:
     rules: ["Psytronome of Iyanden [Iyanden]"]
     transfer: { target: true, ally: WRAITH CONSTRUCT }

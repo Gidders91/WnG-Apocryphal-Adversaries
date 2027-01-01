@@ -846,7 +846,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!WUGjCz6zVtviaos8.wUttfarcjoWVH6bV"
-  - name: Voltaic Storm (unique power)
+  - name: Voltaic Storm
     type: ability
     _id: gyRgTWhhan3VQmtl
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -857,41 +857,34 @@ items:
       effect: ""
       cost: 1
       requirements: ""
-      description: <p>The awful sound builds, then erupts into a sudden and ferocious storm of emerald lightning to annihilate all it touches. As an action, spend 1 Ruin to use this power. Select one enemy within 18m and visible to the C’Tan Shard. The target suffers 1d3+3 Mortal Wounds. If the enemy selected is a Vehicle, it suffers +Tier Mortal Wounds.</p>
+      description: <p>When this C'tan points one imperious hand, foes reel as the air sings with a monstrous whine. The awful sound builds, then erupts into a sudden and ferocious storm of emerald lightning to annihilate all it touches.</p><p>As an action, spend 1 Ruin to use this power. Select one enemy within 18m and visible to the C’Tan Shard. The target suffers 1d3+3 Mortal Wounds. If the enemy selected is a Vehicle, it suffers +Tier Mortal Wounds.</p>
       display: true
-      abilityType: ""
+      abilityType: ruin
       traits: []
       damage:
         base: 0
         bonus: 0
         rank: none
-      ed:
-        base: 0
-        bonus: 0
-        rank: none
-      ap:
-        base: 0
-        bonus: 0
-        rank: none
-      otherDamage:
-        mortalWounds: ""
-        wounds: ""
-        shock: ""
+        enabled: true
+        otherDamage:
+          mortal: 1d3 + 3
+          wounds: "0"
+          shock: "0"
       test:
         dn: null
         type: ""
     effects:
       - _id: ELD7VepWP5nWrMdn
-        name: Voltaic Storm (unique power)
+        name: Voltaic Storm
         img: modules/wng-core/assets/icons/abilities/ability.webp
         type: base
         system:
           transferData:
-            type: target
-            documentType: Actor
+            type: document
+            documentType: Item
           scriptData:
-            - label: 1d3 + 3 Mortal Wounds
-              trigger: immediate
+            - label: Tier against a Vehicle
+              trigger: preApplyDamage
               script: "[Script.VoltaicStorm000m]"
               options: {}
         disabled: false

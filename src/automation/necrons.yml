@@ -223,7 +223,7 @@ rules:
     transfer: { aura: 12, ally: NECRON }
     scripts: [{ add: { pool: tier }, when: melee }]
   MediumAsShort:
-    rules: [Nemesor of Sautekh, Phaeron of Sautekh]
+    rules: [Nemesor of Sautekh, Phaeron of Sautekh, Sautekh]
     changes: [[system.combat.resolve.bonus, add, 1]]
     scripts: [{ label: Medium Range Counts as Short, add: { pool: 1 }, when: ranged, if: args.fields.range == "medium" }]
   CounterTactics:
@@ -240,6 +240,31 @@ rules:
     rules: [Royal Armouries]
     effects: [{ name: Phylactery, disabled: true, scripts: [{ add: { pool: tier }, when: determination }] }]
 
+  # ---- Dynasties. Sautekh is MediumAsShort. Nihilakh's Ruin is for the GM to add
+  DynastyMephrit:
+    rules: [Mephrit]
+    scripts:
+      - trigger: prepareOwnedItemBaseData
+        label: Longer Ranges
+        script: |
+          if (args.item.type != "weapon" || !args.item.system.isRanged || args.item.system.traits.has("pistol")) return;
+          for (let [band, extra] of Object.entries({ short: 2, medium: 4, long: 6 })) if (Number(args.item.system.range[band])) args.item.system.range[band] = Number(args.item.system.range[band]) + extra;
+      - { label: Target within Close Range, add: { ap: -1 }, when: ranged, if: short }
+  DynastyNephrekh: { rules: [Nephrekh], scripts: [{ add: { pool: 1 }, when: determination }] }
+  DynastyNihilakh: { rules: [Nihilakh], scripts: [{ note: May re-roll 1s if it did not move this turn, when: ranged }] }
+  DynastyNovokh: { rules: [Novokh], scripts: [{ add: { ap: -1 }, when: melee, if: charging }] }
+  DynastySzarekhan:
+    rules: [Szarekhan]
+    scripts:
+      - trigger: preTakeDamage
+        label: One Mortal Wound Less
+        script: |
+          // Worked out when the damage is added up, because the attacker's scripts add their Mortal Wounds after this one
+          let { mortal } = args.modifiers;
+          let less = { label: this.effect.name, get value() { return args.mortal + mortal.reduce((sum, mod) => sum + (mod == less ? 0 : mod.value), 0) > 0 ? -1 : 0; } };
+          mortal.push(less);
+      - { note: May re-roll one die, when: skill }
+
   # ---- C'Tan
   BendingReality:
     rules: [Bending Reality, Undying Aristocracy]
@@ -251,11 +276,11 @@ rules:
     rules: [Drain Life]
     scripts: [{ trigger: preApplyDamage, label: No Determination, script: $NoDetermination }]
   GazeOfDeath:
-    rules: [Gaze of Death (unique power)]
-    transfer: target
-    inflicts: 1d3 + 2 * Tier
+    rules: [Gaze of Death]
+    transfer: item
+    scripts: [{ trigger: preComputeDamage, label: Add Twice the Tier, script: 'args.modifiers.mortal.push({ label: "2 x Tier", value: 2 * game.settings.get("wrath-and-glory", "tier") });' }]
   # The powers that name a Condition. Restrained and Blinded end with the effect that brought them
-  # The six Powers of the C'Tan are items. Their Mortal Wounds are the damage of the ability
+  # The Powers of the C'Tan are items. Their Mortal Wounds are the damage of the ability
   AntimatterMeteor:
     rules: [Antimatter Meteor]
     transfer: item
@@ -315,18 +340,9 @@ rules:
           this.script.message(`Rolled ${roll.total}: <strong>${this.actor.name}</strong> suffers ${mortal} Mortal Wounds`);
           return false;
   VoltaicStorm:
-    rules: [Voltaic Storm (unique power)]
-    transfer: target
-    scripts:
-      - trigger: immediate
-        label: 1d3 + 3 Mortal Wounds
-        script: |
-          let extra = this.actor.type == "vehicle" ? game.settings.get("wrath-and-glory", "tier") : 0;
-          let roll = await new Roll(`1d3 + ${3 + extra}`).evaluate();
-          let mortal = roll.total;
-          $DealMortal
-          this.script.message(`<strong>${this.actor.name}</strong> suffers ${roll.total} Mortal Wounds`);
-          return false;
+    rules: [Voltaic Storm]
+    transfer: item
+    scripts: [{ trigger: preApplyDamage, label: Tier against a Vehicle, script: 'if (args.actor.type == "vehicle") args.modifiers.mortal.push({ label: this.effect.name, value: game.settings.get("wrath-and-glory", "tier") });' }]
 
   # ---- Adversary Traits, Cryptek Arcana and Relics
   BloodFuelledFury:

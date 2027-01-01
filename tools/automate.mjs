@@ -9,8 +9,7 @@
 // A file's "folders" is a pattern for the compendium folders its rules cover.
 // Without it, as in shared.yml, they cover every faction.
 //
-// A rule matches items by name ("Mob: ", "Relic: " and similar prefixes are
-// ignored). It can be narrowed with:
+// A rule matches items by name. It can be narrowed with:
 //   match       pattern for the full item name, instead of "rules"
 //   ability     action type of an ability: battlecry, ruin, wrath, reaction, determination, annihilation ...
 //   text        pattern the printed rule text must contain
@@ -52,14 +51,13 @@ const root = fileURLToPath(new URL("..", import.meta.url));
 const MODULE = "wng-apocryphal-adversaries";
 const SYSTEM = "wrath-and-glory";
 const ICONS = `systems/${SYSTEM}/assets/icons/conditions`;
-const PREFIX = /^(mob ability|mob|adversary trait|exalted greater daemon|relic)\s*:\s*/;
 const CONDITIONS = ["bleeding", "blinded", "exhausted", "fear", "frenzied", "hindered", "onfire", "pinned", "poisoned", "prone", "restrained", "staggered", "terror", "vulnerable"];
 const AsyncFunction = (async () => {}).constructor;
 
 const problems = [];
 const list = (value) => (value === undefined ? [] : [value].flat());
 const plain = (text) => String(text ?? "").replace(/@UUID\[[^\]]*\]\{([^}]*)\}/g, "$1").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&rsquo;|[’‘]/g, "'").replace(/&amp;/g, "&").replace(/&minus;/g, "-").replace(/\s+/g, " ").trim();
-const simple = (name) => plain(name).toLowerCase().replace(PREFIX, "");
+const simple = (name) => plain(name).toLowerCase();
 const hash = (text) => createHash("sha256").update(text).digest("base64").replace(/[^A-Za-z0-9]/g, "").slice(0, 16);
 
 // ---------------------------------------------------------------- Definitions

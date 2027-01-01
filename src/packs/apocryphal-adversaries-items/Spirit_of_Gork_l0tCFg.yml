@@ -1,0 +1,89 @@
+name: Spirit of Gork
+type: psychicPower
+_id: l0tCFg8sfGk6IAoQ
+img: modules/wng-core/assets/icons/powers/power.webp
+folder: BZaNV5ybsHuEGwCE
+sort: 0
+system:
+  dn: "5"
+  type: ""
+  specification: ""
+  description: <p>The Wurrboy stokes the bestial fury of nearby squigs. Eyes aglow with Waaagh! energy, the enraged creatures plunge into enemy lines, tearing the foe apart while their amused riders cling on tightly! Select a number of SQUIGS within range equal to the Wurrboy’s Willpower. Until the start of the Wurrboy’s next turn, the affects SQUIGS add +2 dice to all melee attacks, and gain the Mortal (1) quality on their bite attack.</p>
+  effect: ""
+  cost: 0
+  activation: action
+  duration: 1 Round
+  range: 12m
+  multiTarget: false
+  keywords: BEAST SNAGGA, PSYCHIC
+  prerequisites: ORK, BEAST SNAGGA
+  damage:
+    base: 0
+    bonus: 0
+    rank: none
+  ed:
+    base: 0
+    bonus: 0
+    rank: none
+    die:
+      one: 0
+      two: 0
+      three: 0
+      four: 0
+      five: 0
+      six: 0
+  otherDamage:
+    mortalWounds: ""
+    wounds: ""
+    shock: ""
+  potency:
+    - description: The bonus to melee attacks increases by +1
+      cost: 2
+      property: ""
+      initial: ""
+      value: ""
+      single: false
+    - description: The power lasts one additional turn.
+      cost: 2
+      property: ""
+      initial: ""
+      value: ""
+      single: false
+  test:
+    dn: null
+    type: ""
+effects:
+  - _id: Q4bTSKpinqwtTi1v
+    name: Spirit of Gork
+    img: modules/wng-core/assets/icons/powers/power.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+      scriptData:
+        - label: Mortal (1) Bite
+          trigger: preApplyDamage
+          script: "[Script.MeleeExaltedMJsz]"
+          options: {}
+        - label: Ends on the Caster's Next Turn
+          trigger: updateCombat
+          script: "[Script.UntilSourceTurn0]"
+          options: {}
+      changes:
+        - key: system.skills.weaponSkill.bonus
+          type: add
+          value: 2
+          phase: initial
+          priority: null
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: SpiritOfGork
+    _key: "!items.effects!l0tCFg8sfGk6IAoQ.Q4bTSKpinqwtTi1v"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!l0tCFg8sfGk6IAoQ"

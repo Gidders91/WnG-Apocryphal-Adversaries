@@ -10,7 +10,7 @@ Drop ready-to-play enemies onto the map: infantry, walkers, grav-tanks, psykers,
 C'tan, daemon primarchs and named warlords, each with weapons, talents, abilities
 and threat-tier options.
 
-**Ten factions.** 601 actors and 896 items in two compendia. The only
+**Ten factions.** 601 actors and 1,031 items in two compendia. The only
 outstanding supplement is the work-in-progress Adeptus Astartes, which will be
 added once Nathan finalises it.
 
@@ -66,17 +66,17 @@ Install them for the full, linked experience.
 
 | Faction | Actors | Items | Highlights |
 | --- | ---: | ---: | --- |
-| Orks | 60 | 37 | Boyz through Ghazghkull; Kommandos and Wrecka Krews; Shiny Gubbinz |
-| Necrons | 39 | 48 | C'tan Shards; Annihilation Barge, Night Scythe, Monolith |
-| Tyranids | 28 | 91 | Synapse psykers; Powers of the Hive Mind; bio-weapons, Bio-Artefacts and Adaptive Physiologies |
-| Drukhari | 55 | 58 | Kabals, Wych Cults, Covens, Mandrakes; Pain Tokens |
-| T'au Empire | 59 | 74 | Battlesuits, drones, Kroot and Vespid; grav-tanks |
-| Asuryani | 46 | 42 | Aspect shrines, Phoenix Lords, Engines of Vaul |
+| Orks | 60 | 61 | Boyz through Ghazghkull; Kommandos and Wrecka Krews; the Clans; two psychic disciplines; Shiny Gubbinz |
+| Necrons | 39 | 63 | The Dynasties; C'tan Shards and their powers; Annihilation Barge, Night Scythe, Monolith |
+| Tyranids | 28 | 93 | Synapse psykers; Powers of the Hive Mind; bio-weapons, Bio-Artefacts and Adaptive Physiologies |
+| Drukhari | 55 | 66 | Kabals, Wych Cults, Covens, Mandrakes; Pain Tokens |
+| T'au Empire | 59 | 119 | Battlesuits, drones, Kroot and Vespid; grav-tanks; the Philosophies of War; every ranged weapon |
+| Asuryani | 46 | 46 | Aspect shrines, Phoenix Lords, Engines of Vaul |
 | Daemonic Legions | 52 | 107 | Four gods and Be'Lakor; four psychic disciplines; the Warp Storm |
-| Astra Militarum | 88 | 101 | Cadia, Catachan, Krieg; Tempestus; named heroes; Regimental Doctrines; the 18 Orders |
+| Astra Militarum | 88 | 107 | Cadia, Catachan, Krieg; Tempestus; named heroes; Regimental Doctrines; the 18 Orders |
 | Malicious Miscellany | 63 | 27 | Slaugth, Hrud, Seraphon, Agents of the Imperium |
-| Heretic Astartes | 111 | 311 | Base legion plus Death Guard, Emperor's Children, Thousand Sons, World Eaters; traits and relics of every Legion |
-| **Total** | **601** | **896** | |
+| Heretic Astartes | 111 | 342 | Base legion plus Death Guard, Emperor's Children, Thousand Sons, World Eaters; rules, traits and relics of every Legion and Renegade Warband |
+| **Total** | **601** | **1,031** | |
 
 Source PDF revisions and per-faction conversion notes live in
 [CONVERSION-STATUS.md](CONVERSION-STATUS.md).

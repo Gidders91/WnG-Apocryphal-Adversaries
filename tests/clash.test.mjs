@@ -34,7 +34,7 @@ const wanted = ({ owner, item: i }) => {
 
 test("every Inflict and every Flamer is an effect for each Condition, as in the premium modules", () => {
   const found = all.filter((entry) => trait(entry.item, "inflict") || trait(entry.item, "flamer"));
-  assert.equal(found.length, 308);
+  assert.equal(found.length, 318);
   const harmless = [];
   for (const entry of found) {
     const own = (entry.item.effects ?? []).filter((e) => e.flags?.[MODULE]?.automation === "Inflict");
@@ -120,13 +120,13 @@ async function strike(rule, { traits = [], effects = [], damage = { shock: 1 }, 
 test("a rule that gives other weapons Inflict applies the Condition itself, and only once", async () => {
   const poisoned = (value) => [`Victim gains poisoned {"wrath-and-glory":{"value":${value}}}`];
   const ownPoison = { effects: [{ statuses: new Set(["poisoned"]) }], traits: [{ name: "inflict", rating: "Poisoned 3" }] };
-  const sacs = item("Biomorph: Toxin Sacs", "Carnifex").effects[0];
+  const sacs = item("Toxin Sacs", "Carnifex").effects[0];
   assert.deepEqual(await strike(sacs), poisoned(3));
   assert.deepEqual(await strike(sacs, { damage: {} }), []);
   assert.deepEqual(await strike(sacs, { melee: false }), []);
   assert.deepEqual(await strike(sacs, ownPoison), []);
 
-  const gorgon = items.find((i) => i.name === "Hive Fleet: Gorgon").effects[0]; // Tier 3
+  const gorgon = items.find((i) => i.name === "Gorgon").effects[0]; // Tier 3
   assert.deepEqual(await strike(gorgon), poisoned(3));
   assert.deepEqual(await strike(gorgon, ownPoison), poisoned(6));
   assert.deepEqual(await strike(gorgon, { damage: {} }), []);
@@ -148,7 +148,7 @@ test("a rule that gives other weapons Inflict applies the Condition itself, and 
 test("whatever comes with an attack's Condition comes with Shock as well, as the Condition does", async () => {
   const claws = { type: "weapon", name: "Stinger", system: { isMelee: true, traits: createTraits([{ name: "inflict", rating: "Poisoned 4" }]) }, damageEffects: [] };
   for (const [name, owner, expected] of [
-    ["Pounce", "Chaos Hound", "gains prone"], ["Mob Ability: Bouncing Charge", "Attack Squig", "gains prone"],
+    ["Pounce", "Chaos Hound", "gains prone"], ["Bouncing Charge", "Attack Squig", "gains prone"],
     ["Pestilential", "Nurglings", "gets"], ["Plague Weapons", "Plague Marine", "gets"], ["Deadly Toxin", "Venomthrope", "gets"], ["Deathworld Toxins", '"Sly" Marbo', "gets"],
   ]) {
     const from = item(name, owner);
@@ -176,7 +176,7 @@ test("an aura works without being applied by hand, and one that includes its own
     return aura && i.effects.some((e) => type(e) === "document" && e.system.transferData.documentType === "Actor" && labels(aura).every((label) => labels(e).includes(label)));
   });
   assert.equal(both.filter(({ owner }) => owner).length, 24);
-  assert.equal(both.filter(({ owner }) => !owner).length, 12);
+  assert.equal(both.filter(({ owner }) => !owner).length, 13);
   for (const [name, owner] of [["Synapse Creature", "Tyranid Warrior"], ["Kustom Force Field", "Big Mek"], ["The Norn Crown"], ["Shrouding Spores", "Venomthrope"]]) {
     assert.ok(both.some((entry) => entry.item.name.startsWith(name) && entry.owner?.name === owner), `${owner}: ${name}`);
   }
@@ -520,7 +520,14 @@ const POWERS = ["Antimatter Meteor", "Cosmic Fire", "Seismic Assault", "Sky of F
 test("each of the six powers of the C'Tan is an ability that costs 1 Ruin and deals its Mortal Wounds as damage", () => {
   const print = [["1d3", "20"], ["1d3+3", null], ["1d3+2", "10"], ["1d3+2", "6"], ["1d3+5", null], ["1d3+5", null]];
   const home = folders("items").find((f) => f.path === "Necrons / Powers of the C’Tan")._id;
-  assert.deepEqual(items.filter((i) => i.folder === home).map((i) => i.name).sort(), POWERS);
+  // and the one power that each Shard has for itself
+  const unique = ["Cosmic Insanity", "Gaze of Death", "Voltaic Storm"];
+  assert.deepEqual(items.filter((i) => i.folder === home).map((i) => i.name).sort(), [...POWERS, ...unique].sort());
+  for (const [name, shard, mortal] of [["Cosmic Insanity", "Deceiver", "1"], ["Gaze of Death", "Nightbringer", "1d3"], ["Voltaic Storm", "Void Dragon", "1d3 + 3"]]) {
+    const { system } = item(name);
+    assert.deepEqual([system.abilityType, system.cost, system.damage.enabled, system.damage.otherDamage.mortal], ["ruin", 1, true, mortal], name);
+    assert.deepEqual(item(name, `C’Tan Shard of the ${shard}`).system, system, name);
+  }
   for (const [index, [mortal, blast]] of print.entries()) {
     const { type, system } = item(POWERS[index]);
     assert.deepEqual([type, system.abilityType, system.cost], ["ability", "ruin", 1], POWERS[index]);
@@ -547,6 +554,15 @@ test("the powers of the C'Tan add the Tier and their Conditions to the damage", 
   assert.equal(type(ours(meteor)[0]), "document");
   assert.equal(ours(meteor)[0].system.transferData.documentType, "Item");
   assert.deepEqual(args.modifiers.mortal, [{ label: "Tier", value: 3 }]);
+
+  const gaze = { modifiers: { mortal: [] } };
+  run(script(item("Gaze of Death")).script, {}, gaze);
+  assert.deepEqual(gaze.modifiers.mortal, [{ label: "2 x Tier", value: 6 }]);
+  for (const [kind, more] of [["threat", []], ["vehicle", [{ label: "Voltaic Storm", value: 3 }]]]) {
+    const storm = { actor: createActor("Target", { type: kind }), modifiers: { mortal: [] } };
+    run(script(item("Voltaic Storm")).script, { effect: { name: "Voltaic Storm" } }, storm);
+    assert.deepEqual(storm.modifiers.mortal, more, kind);
+  }
 
   const burns = effectOf(fire, "On Fire");
   assert.equal(type(burns), "damage");

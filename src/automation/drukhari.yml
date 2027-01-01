@@ -512,7 +512,7 @@ rules:
 
   # ---- Kabals, Cults and Covens to choose from
   KabalBlackHeart:
-    rules: ["Kabal: The Black Heart"]
+    rules: ["The Black Heart"]
     scripts:
       - trigger: prepareBaseData
         label: Resolve and Determination
@@ -520,25 +520,25 @@ rules:
           this.actor.system.combat.resolve.bonus += game.settings.get("wrath-and-glory", "tier");
           this.actor.system.combat.determination.bonus += game.settings.get("wrath-and-glory", "tier");
   KabalFlayedSkull:
-    rules: ["Kabal: The Flayed Skull"]
+    rules: ["The Flayed Skull"]
     scripts:
       - { add: { pool: tier }, when: ranged }
       - { label: Above the Target, add: { pool: tier }, when: melee, ask: true }
   KabalObsidianRose:
-    rules: ["Kabal: The Obsidian Rose"]
+    rules: ["The Obsidian Rose"]
     scripts: [{ note: "May re-roll ED equal to the game's Tier", when: attack }]
   KabalPoisonedTongue:
-    rules: ["Kabal: The Poisoned Tongue"]
+    rules: ["The Poisoned Tongue"]
     scripts:
       - { add: { pool: tier }, when: skill stealth }
       - { label: Poisoned Weapon, add: { ed: tier }, when: attack, if: args.weapon.traitList.fleshbane || /poisoned/i.test(args.weapon.traitList.inflict?.rating) }
   CovenOfTwelve:
-    rules: ["Haemonculi Coven: The Coven of Twelve"]
+    rules: ["The Coven of Twelve"]
     scripts:
       - { add: { ap: -1 }, when: melee }
       - { label: Multi-Action, penalty: tier }
   DarkCreed:
-    rules: ["Haemonculi Coven: The Dark Creed"]
+    rules: ["The Dark Creed"]
     effects:
       - scripts:
           - trigger: dialog
@@ -550,7 +550,7 @@ rules:
               return args.target?.system.combat.resolve && resolve(args.target) < resolve(args.actor);
       - { name: The Dark Creed (Aura), transfer: { aura: 6, enemy: any }, scripts: [{ add: { dn: 2 }, when: resolve }] }
   ProphetsOfFlesh:
-    rules: ["Haemonculi Coven: The Prophets of Flesh"]
+    rules: ["The Prophets of Flesh"]
     scripts:
       - { trigger: prepareBaseData, label: Determination, script: 'this.actor.system.combat.determination.bonus += game.settings.get("wrath-and-glory", "tier");' }
       - trigger: takeDamage
@@ -563,7 +563,7 @@ rules:
               args.wounds = 0;
           }
   CursedBlade:
-    rules: ["Wych Cult: The Cursed Blade"]
+    rules: ["The Cursed Blade"]
     scripts:
       - trigger: takeDamage
         label: Mortal Wounds to the Attacker

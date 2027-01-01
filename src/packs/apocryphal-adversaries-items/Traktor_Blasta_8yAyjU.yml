@@ -1,0 +1,105 @@
+name: Traktor Blasta
+type: weapon
+_id: 8yAyjUqynIlQbJqF
+img: modules/wng-core/assets/icons/weapons/ranged-weapon.webp
+folder: hN8aBziiKoyikik3
+sort: 0
+system:
+  quantity: 1
+  rarity: rare
+  description: "<p>Traktor Blastas are compact forms of the Traktor Kannon artillery pieces often employed by Ork forces.</p><p>When fired, a powerful energy-based traktor beam is projected towards any target and the beam pulls it towards the source with large amounts of force. Often the gun is used to scatter formations by dragging large objects through them, or even firing the cannon at troops. This throws them around as if they were in a storm. Vehicles and buildings can be torn apart by the forces applied to them. In addition, they can be used in an anti-air capacity; when the weapon fires its thrumming beam of force high into the air, the Meks swings this beam about wildly until he manages to latch the humming column onto an airborne target. Once captured by the beam, their hapless victim is wrenched out of the air and smashed on the ground below.</p><p>Due to power restraints, the beam is fired in bursts, which provides a brief period of time for forces to regroup, rather than in one continuous shot. If something goes wrong, it is common for the polarity of the beam to be reversed, thereby dragging the Blasta towards the enemy target, or even for it to overheat, preventing it from keeping up a high rate of fire.</p><p>This weapon replaces the Big Mek’s other ranged weapons.</p><p>Traktor Blasta: 18 +4ED / AP -3 / Salvo 1 / Range 18-36-54 / Mortal (1d3), Inflict (Restrained), Inflict (Prone)</p><p>SPECIAL: Against a target which is currently Flying (either moving with a Fly speed, or a vehicle with the Flyer trait), the weapon inflicts +2ED damage.</p>"
+  value: 0
+  keywords: ""
+  equipped: false
+  attack:
+    base: 0
+    bonus: 0
+    rank: none
+  damage:
+    base: 18
+    bonus: 0
+    rank: none
+  ed:
+    base: 4
+    bonus: 0
+    rank: none
+  ap:
+    base: -3
+    bonus: 0
+    rank: none
+  category: ranged
+  range:
+    short: 18
+    medium: 36
+    long: 54
+    melee: 0
+    thrown: null
+  ammo: ""
+  salvo: 1
+  traits:
+    - name: mortal
+      rating: 1d3
+    - name: inflict
+      rating: Restrained, Prone
+  upgrades: []
+effects:
+  - _id: ZTOyfQ6BKxSL5QH0
+    name: Traktor Blasta
+    img: modules/wng-core/assets/icons/weapons/ranged-weapon.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Flying Target
+          trigger: dialog
+          script: "[Script.TraktorBlasta00m]"
+          options:
+            hideScript: "[Script.TraktorBlasta00h]"
+            activateScript: "[Script.TraktorBlasta00a]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: TraktorBlasta
+    _key: "!items.effects!8yAyjUqynIlQbJqF.ZTOyfQ6BKxSL5QH0"
+  - _id: CaNi1B7uqiI1bCh7
+    name: Restrained
+    img: systems/wrath-and-glory/assets/icons/conditions/restrained.svg
+    type: base
+    system:
+      transferData:
+        type: damage
+        documentType: Actor
+      scriptData: []
+    disabled: false
+    transfer: true
+    statuses:
+      - restrained
+    flags:
+      wng-apocryphal-adversaries:
+        automation: Inflict
+    _key: "!items.effects!8yAyjUqynIlQbJqF.CaNi1B7uqiI1bCh7"
+  - _id: mXxfl2wkDxXopKIW
+    name: Prone
+    img: systems/wrath-and-glory/assets/icons/conditions/prone.svg
+    type: base
+    system:
+      transferData:
+        type: damage
+        documentType: Actor
+      scriptData: []
+    disabled: false
+    transfer: true
+    statuses:
+      - prone
+    flags:
+      wng-apocryphal-adversaries:
+        automation: Inflict
+    _key: "!items.effects!8yAyjUqynIlQbJqF.mXxfl2wkDxXopKIW"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!8yAyjUqynIlQbJqF"

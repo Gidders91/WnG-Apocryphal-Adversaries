@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { beforeEach, test } from "node:test";
 import { calculate } from "../tools/stats.mjs";
-import { code, item, items, run, runAsync, script, threat, threats } from "./packs.mjs";
+import { code, folders, item, items, run, runAsync, script, threat, threats } from "./packs.mjs";
 import { DIALOGS, changes, everyEffect, setUp } from "./run-scripts.mjs";
 import { clearLog, createActor, createWorld, installFoundry, log, token } from "./world.mjs";
 
@@ -20,6 +20,7 @@ const dialog = (actor, more = {}) => ({ actor, flags: {}, fields: { pool: 5, dif
 test("the same aura from two sources counts once in a dialog", () => {
   // The library merges options with the same label and code, and runs the result once for each source
   for (const { rule, effect, item: from } of auras()) {
+    if (from.name === "Night Lords") continue; // printed as cumulative, see entries.test.mjs
     for (const option of effect.system.scriptData.filter((s) => s.trigger === "dialog")) {
       for (const kind of DIALOGS) {
         const { context, args, state } = setUp(option, effect, from, kind);
@@ -71,11 +72,11 @@ test("of several leaders nearby the best one lends Resolve, and one that is gone
 });
 
 test("a Contagion is ticked when any of its carriers is in range, not only the first", () => {
-  const gift = script(item("Contagion: Nurgle’s Gift", threats.find((t) => t.items.some((i) => i.name === "Contagion: Nurgle’s Gift")).name), "Nurgle's Gift");
+  const gift = script(item("Nurgle’s Gift [Contagion]", threats.find((t) => t.items.some((i) => i.name === "Nurgle’s Gift [Contagion]")).name), "Nurgle's Gift");
   for (const [distances, ticked] of [[[9, 1], true], [[1, 9], true], [[9, 9], false]]) {
     const victim = createActor("Victim");
     const carriers = distances.map((metres) => ({ metres, itemTypes: { talent: [] }, getActiveTokens: () => [{ document: { metres } }] }));
-    const effects = carriers.map((sourceActor) => ({ name: "Contagion: Nurgle’s Gift", sourceActor }));
+    const effects = carriers.map((sourceActor) => ({ name: "Nurgle’s Gift [Contagion]", sourceActor }));
     victim.allApplicableEffects = () => effects;
     canvas.grid.measurePath = ([from]) => ({ distance: from.metres });
     const args = dialog(victim, { context: { determination: true, flags: {} } });
@@ -117,7 +118,7 @@ test("an Exalted Icon counts as 2 Icons", async () => {
     await runAsync(found.script.script, context, args);
     return log.map((line) => line.match(pattern)?.[1]).find(Boolean);
   };
-  for (const [name, owner] of [["Harbinger of Destruction", "Cryptek Plasmancer"], ["Gaze of Hate"], ["Adversary Trait: Pestilent Miasma"], ["Suppurating Plate"]]) {
+  for (const [name, owner] of [["Harbinger of Destruction", "Cryptek Plasmancer"], ["Gaze of Hate"], ["Pestilent Miasma"], ["Suppurating Plate"]]) {
     assert.equal(await rolled(name, owner, /takes 0 damage .*"mortal":(\d+)/), "2", name);
   }
   assert.equal(await rolled("Scorpion's Bite", "Karandras, The Shadow Hunter", /takes 0 damage .*"mortal":(\d+)/), "6");
@@ -300,7 +301,9 @@ test("Imotekh rolls 5d6 for Resurrection Protocols, as ruled", () => {
 
 // ---------------------------------------------------------------- Daemon Ruin options (Daemonic Legions p.7-8)
 
-const storm = (name) => items.find((i) => i.name === `Warp Storm: ${name}`);
+const { _id: stormFolder } = folders("items").find((f) => f.path === "Daemonic Legions / Warp Storm");
+const warpStorm = items.filter((i) => i.folder === stormFolder);
+const storm = (name) => warpStorm.find((i) => i.name === name);
 const fighter = (...keywords) => createActor("Fighter", { keywords });
 // Who may receive the option's effect. The filter returns true for those who may not
 const receives = (name, ...keywords) => {
@@ -316,10 +319,10 @@ async function rolling(result, action) {
 }
 
 test("the 18 Warp Storm options cost what the book prints, and only those with nothing to apply have no effect", () => {
-  const options = items.filter((i) => i.name.startsWith("Warp Storm: "));
+  const options = warpStorm;
   assert.equal(options.length, 18);
   for (const { name, system } of options) assert.equal(system.cost, Number(system.description.match(/\((\d) Ruin\)/)[1]), name);
-  assert.deepEqual(options.filter((i) => !i.effects?.length).map((i) => i.name.slice(12)).sort(), ["Lightning Speed", "Mesmerising Dance", "Otherworldly Tread", "Overwhelming Rage", "Primeval Terror"]);
+  assert.deepEqual(options.filter((i) => !i.effects?.length).map((i) => i.name).sort(), ["Lightning Speed", "Mesmerising Dance", "Otherworldly Tread", "Overwhelming Rage", "Primeval Terror"]);
   for (const { name, effects = [], system } of options) {
     const round = /this round/i.test(system.description.split("</p>")[0]);
     for (const e of effects) assert.equal(e.system.scriptData.some((s) => s.trigger === "endRound" && /effect\.delete/.test(code(s.script))), round, name);

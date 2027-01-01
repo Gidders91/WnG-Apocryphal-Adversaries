@@ -97,7 +97,7 @@ rules:
           let roll = await new Roll(this.effect.specifier).evaluate();
           await this.actor.applyHealing({ wounds: Math.min(roll.total, wounds) }, { messageData: this.script.getChatData() });
   Soulstealer:
-    match: ^Relic:\ Soulstealer
+    match: ^Soulstealer$
     types: [weapon]
     name: "Soulstealer [1d3]"
     transfer: item
@@ -154,8 +154,14 @@ rules:
     types: [weapon]
     text: Enemies hit are Blinded
     transfer: target
-    condition: blinded
-    scripts: [{ trigger: endTurn, label: Until the End of the Next Turn, script: this.effect.delete(); }]
+    scripts:
+      - trigger: immediate
+        label: Blinded
+        script: |
+          if (this.actor.hasCondition("blinded")) return false; // It already lasts longer
+          await this.actor.addCondition("blinded");
+      - { trigger: deleteEffect, label: No Longer Blinded, script: 'await this.actor.removeCondition("blinded");' }
+      - { trigger: endTurn, label: Until the End of Its Next Turn, script: await this.effect.delete(); }
   FleshHooks:
     rules: [Flesh Hooks]
     types: [weapon]
@@ -184,7 +190,7 @@ rules:
     transfer: item
     scripts: [{ note: May re-roll ED that fail against an Adversary or Player Character, when: attack }]
   Skullreaver:
-    match: ^Relic:\ Skullreaver
+    match: ^Skullreaver$
     types: [weapon]
     text: Against MONSTERS and Vehicles
     transfer: item
@@ -210,7 +216,7 @@ rules:
     scripts: [{ trigger: dialog, label: +1 ED for Each Wrath the Target Has, script: args.fields.ed.value += args.target?.system.resources?.wrath || 0;, activate: return args.target?.system.resources?.wrath > 0; }]
   Effluvior:
     # Damage (S)+4 on a ranged attack: the system adds Strength in melee only
-    match: ^Relic:\ Effluvior
+    match: ^Effluvior$
     types: [weapon]
     transfer: item
     scripts: [{ trigger: dialog, label: Add Strength to the Damage, script: args.fields.damage += args.actor.system.attributes.strength.total;, activate: return true; }]

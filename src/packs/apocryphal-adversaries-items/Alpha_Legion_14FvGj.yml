@@ -1,0 +1,40 @@
+name: Alpha Legion
+type: talent
+_id: 14FvGjg8p4RhgpCz
+img: modules/wng-core/assets/icons/talents/talent.webp
+folder: MrbCf7dYQSNJGKmK
+sort: 0
+system:
+  effect: ""
+  cost: 0
+  requirements: ""
+  description: <p>The warriors of the Alpha Legion are specialists in complex perfidy, using stealth, feints and misdirection to mislead even the most vigilant enemies into carefully prepared traps before delivering the killing blow.</p><p>An ALPHA LEGION Threat counts its Defence as +1 higher when attacked by enemies more than 12m away. Further, they may Fall Back as a Simple Action, rather than a Combat Action.</p>
+  display: true
+effects:
+  - _id: hzh6OelMTAkI3dBa
+    name: Alpha Legion
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Attacker Is More Than 12m Away
+          trigger: dialog
+          script: "[Script.AlphaLegion0000m]"
+          options:
+            hideScript: "[Script.AlphaLegion0000h]"
+            activateScript: "[Script.AlphaLegion0000a]"
+            targeter: true
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: AlphaLegion
+    _key: "!items.effects!14FvGjg8p4RhgpCz.hzh6OelMTAkI3dBa"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!14FvGjg8p4RhgpCz"

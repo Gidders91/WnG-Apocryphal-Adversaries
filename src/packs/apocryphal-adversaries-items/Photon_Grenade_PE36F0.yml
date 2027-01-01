@@ -1,0 +1,75 @@
+name: Photon Grenade
+type: weapon
+_id: PE36F0XvSMiGJuR6
+img: modules/wng-core/assets/icons/weapons/ranged-weapon.webp
+folder: EpH08gMpcakhPHGe
+sort: 0
+system:
+  quantity: 1
+  rarity: common
+  description: "<p>A Photon Grenade is a type of T'au defensive grenade that all Fire Warriors and Pathfinders are equipped with as standard wargear. Photon Grenades are designed to be used in a situation where enemy forces advance too close to a T'au firing line.</p><p>A Photon Grenade can repel the attackers with an awesome pulse of multi-spectrum light and a deafening sonic burst to blind and disorient attackers, confusing them and slowing their charge so that the Tau infantry are able to respond with further volleys of lethal firepower.</p><p>Special: Photon Grenades do not inflict damage. Rather, each enemy caught in the blast immediately suffers the Blinded and Staggered conditions, which last until the end of their next turn.</p>"
+  value: 0
+  keywords: PHOTON, T’AU EMPIRE
+  equipped: false
+  attack:
+    base: 0
+    bonus: 0
+    rank: none
+  damage:
+    base: 0
+    bonus: 0
+    rank: none
+  ed:
+    base: 0
+    bonus: 0
+    rank: none
+  ap:
+    base: 0
+    bonus: 0
+    rank: none
+  category: grenade-missile
+  range:
+    short: 0
+    medium: 0
+    long: 0
+    melee: 0
+    thrown: 4
+  ammo: ""
+  salvo: 0
+  traits:
+    - name: blast
+      rating: 6
+  upgrades: []
+effects:
+  - _id: 5HyQcpFMw24wKQaD
+    name: Photon Grenade
+    img: modules/wng-core/assets/icons/weapons/ranged-weapon.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+      scriptData:
+        - label: Blinded and Staggered
+          trigger: immediate
+          script: "[Script.PhotonGrenoGM00m]"
+          options: {}
+        - label: No Longer Blinded and Staggered
+          trigger: deleteEffect
+          script: "[Script.PhotonGrenoGM01m]"
+          options: {}
+        - label: Until the End of Its Next Turn
+          trigger: endTurn
+          script: "[Script.PhotonGrenoGM02m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: PhotonGrenadeTable
+    _key: "!items.effects!PE36F0XvSMiGJuR6.5HyQcpFMw24wKQaD"
+ownership:
+  default: 0
+flags: {}
+_key: "!items!PE36F0XvSMiGJuR6"
