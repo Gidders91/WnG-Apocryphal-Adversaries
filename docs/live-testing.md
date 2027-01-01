@@ -319,3 +319,13 @@ The rules of 56 more keywords, and three Orders that end as printed. Tested in `
 | SAIM-HANN on a Hornet | Speed 80 becomes 85 | Pass |
 | NIGHT LORDS on a Legionary near a Castellan | The aura comes from the keyword, and ends when the token goes | Pass |
 | Take Cover!, At All Costs!, Show Them Steel, Show Them Contempt! in a combat | They stay through the officer's turn and end when the receiver's next turn begins. Take Aim! still ends on the officer's turn | Pass |
+
+The full live check on the rebuilt packs of `98eceef`, at Tier 5: 0 problems in 601 Threats and 1,031 items, against Gerhart and the Hammerhead. The check first
+named Asdrubael Vect, because its list of expected dice left out a + Tier that ticks itself. The sheet was right, and the list is corrected.
+
+| Test | Observed | Result |
+| --- | --- | --- |
+| "Specify Keyword Group" on [KABAL] and [LEGION], from the sheet | The chosen keyword takes its place, with text and effect. A Splinter Rifle of the Obsidian Rose reaches 14-28-42 | Pass |
+
+Nine texts on eight sheets now follow the PDF: Autarch and Prince Yriel (Tactical Genius was swapped), Asurmen, Howling Banshee Exarch (two), Dire Avenger Exarch, Baharroth,
+Bullgryn and Canoptek Spyder. Words only, no script changed. A test holds them.

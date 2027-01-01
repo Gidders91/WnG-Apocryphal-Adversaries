@@ -20,12 +20,14 @@ const dice = (effect) => effect.system.scriptData
 
 const works = (e, item) => !e.disabled && e.system.transferData.type === "document" && (!e.system.transferData.equipTransfer || item.system.equipped);
 
-// How many times a Threat adds the game's Tier to its Determination, such as Snakebite. "calculate" leaves
-// it out, because the Tier is a setting of the world
+// How many times a Threat adds the game's Tier to its Determination, such as Snakebite, or an option that ticks
+// itself, such as Kabal of the Black Heart. "calculate" leaves it out, because the Tier is a setting of the world
+const TIER = 'game.settings.get("wrath-and-glory", "tier");';
 export const tierDice = (threat) => threat.items
   .flatMap((i) => (i.effects ?? []).filter((e) => works(e, i)))
   .flatMap((e) => e.system.scriptData)
-  .filter((s) => s.trigger === "prepareBaseData" && code(s.script) === 'this.actor.system.combat.determination.bonus += game.settings.get("wrath-and-glory", "tier");')
+  .filter((s) => (s.trigger === "prepareBaseData" && code(s.script) === `this.actor.system.combat.determination.bonus += ${TIER}`)
+    || (s.trigger === "dialog" && s.options?.hideScript === "[Script.NotDetermination]" && s.options.activateScript === "[Script.IsDetermination0]" && code(s.script) === `args.fields.pool += ${TIER}`))
   .length;
 
 // As in the system's CombatModel, with the visible effects that change a statistic. "determination" is

@@ -110,3 +110,19 @@ test("the two sheets ruled to stay as they are", () => {
 test("descriptions hold the book's text, not a converter's notes", () => {
   for (const { i, where } of all) assert.doesNotMatch(plain(i.system.description), /items pack|verify against|Profile approximate|to reproduce printed/, where);
 });
+
+test("an ability names the Threat that has it, as printed", () => {
+  const text = (name, ability) => plain(item(ability, name).system.description);
+  for (const [name, ability, printed] of [
+    ["Autarch", "Tactical Genius", "one [CRAFTWORLD] mob or a single [CRAFTWORLD] Troop or Elite"],
+    ["Prince Yriel of Iyanden", "Tactical Genius", "one IYANDEN or ANHRATHE mob or a single IYANDEN or ANHRATHE Troop or Elite"],
+    ["Asurmen, The Hand of Asuryan", "Bladestorm", "When Asurmen, or any Dire Avenger within 5 metres"],
+    ["Howling Banshee Exarch", "Agile Onslaught", "When the Howling Banshee Exarch scores"],
+    ["Howling Banshee Exarch", "Acrobatic", "A Howling Banshee increases her Speed by +Tier when they Run, Sprint, or Charge."],
+    ["Dire Avenger Exarch", "Defensive Posture", "The Dire Avenger Exarch moves up to their Speed"],
+    ["Baharroth, The Cry of the Wind", "Bombing Run", "Baharroth may spend 1 Ruin"],
+    ["Bullgryn", "Slabshield", "A Bullgryn with a Slab Shield may roll Determination against Mortal Wounds."],
+  ]) assert.ok(text(name, ability).includes(printed), `${name}: ${ability}`);
+  // The dice are 11, as ruled. The PDF prints 10
+  assert.match(text("Canoptek Spyder", "Determination"), /^Spend 1 Ruin to roll 11d6\. .*Ancient Machines.*Living Metal.*Excess Icons rolled heal previously suffered Wounds\.$/);
+});
