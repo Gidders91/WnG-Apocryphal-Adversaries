@@ -5,7 +5,11 @@ Faults in the Wrath & Glory system, the premium modules (wng-core and the like) 
 found while testing this module. They are to be picked up separately. This module does not work around the
 faults in this file, except 14 and 15.
 
-Older ones, which this module's scripts already allow for, are at the end of automation-notes.md.
+Older ones, which this module's scripts already allow for, are at the end of automation-notes.md;
+A condition applied through an item effect loses its number (Poisoned 5 becomes 1). The effect's filter, which runs just before, adds the condition with its number instead. Entry 14 in system-faults.txt.
+The core Flamer trait asks for onFire, but the condition is onfire, so it never applies. This module's Flamer does. Entry 15.
+Rolling Determination with global Ruin gives an error, and the Ruin is not deducted.
+Mortal Wounds dealt to a Mob outside an attack are ignored. The scripts remove members directly.
 
 Versions tested: Foundry 14.370, wrath-and-glory 8.3.0, warhammer-lib 3.5.3, wng-core 7.0.2.
 
