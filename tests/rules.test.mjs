@@ -292,7 +292,7 @@ test("Red Skull Kommandos are faster only while they have a Stealth Score", () =
 // ---------------------------------------------------------------- Astra Militarum: Regimental Doctrines
 
 test("regiment keywords and doctrines link to each other", () => {
-  const regiments = items.filter((i) => i.type === "keyword");
+  const regiments = items.filter((i) => i.type === "keyword" && i.system.group === "REGIMENT");
   assert.equal(regiments.length, 9);
   const printed = threats.flatMap((t) => t.items).filter((i) => i.type === "keyword" && regiments.some((r) => r.name === i.name));
   assert.equal(printed.length, 22);
@@ -304,6 +304,17 @@ test("regiment keywords and doctrines link to each other", () => {
     assert.equal(keyword.effects[0].name, `Regimental Doctrine [${name}]`);
     assert.ok(doctrine.system.description.includes(regiments.find((r) => r.name === keyword.name)._id));
   }
+});
+
+test("the choice of a regiment offers the regiments, and no other keyword", async () => {
+  const [pack, dialog] = [game.packs.get, ItemDialog.create];
+  let offered;
+  // Foundry's index has the group only if the script asks for it
+  game.packs.get = () => ({ index: items, getIndex: async ({ fields = [] } = {}) => items.map((i) => ({ name: i.name, type: i.type, system: fields.includes("system.group") ? { group: i.system.group } : undefined })) });
+  ItemDialog.create = async (choices) => { offered = choices.map((i) => i.name); return []; };
+  try { await runAsync(script(item("[REGIMENT]", "Castellan"), "Choose a Regiment").script, { actor: createActor("Trooper") }); }
+  finally { game.packs.get = pack; ItemDialog.create = dialog; }
+  assert.deepEqual(offered.sort(), ["ARMAGEDDON", "CADIAN", "CATACHAN", "ELYSIAN", "KRIEG", "MORDIAN", "TALLARN", "VALHALLAN", "VOSTROYAN"]);
 });
 
 test("adding a regiment keyword offers its doctrine once", async () => {

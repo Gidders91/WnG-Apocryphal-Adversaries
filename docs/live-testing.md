@@ -284,3 +284,22 @@ Three rulings: Death Guard, Night Lords and Nihilakh. Tested in `aoa-v9`, made f
 | A combat with two Nihilakh | 1 Ruin on every turn, the Agent's included. None at the start of a round, for a step back, or when somebody joins | Pass |
 | One of the two is defeated, then both | Still 1 Ruin each turn, then none | Pass |
 | The same with Ruin at 7 of 8 | 8, and it stays there: the world's own limit | Pass |
+
+The Death Guard rule on its keyword, four Orders, seven Ritual Effects and four Infernal Pacts. Tested in `aoa-v9` at Tier 5, made from the sources before the rebuild:
+
+| Test | Observed | Result |
+| --- | --- | --- |
+| DEATH GUARD on a Plague Marine | Group LEGION, no talent. All ranged weapons and grenades count as aimed, melee weapons do not | Pass |
+| Move! Move! Move! | Speed 6 becomes 9 with a roll of 3, and 6 again when the turn changes | Pass |
+| Remain Vigilant! | The Awareness dialog opens. Passive Awareness 3 becomes 8, until the Guard's own turn | Pass |
+| Pound Them to Dust! on a Rogal Dorn and a Gun Carriage | Blast 10 becomes 15, 6+2d6 becomes 11+2d6. The card shows 15 | Pass |
+| Suppression Fire! with a lasgun against Resolve 4, Defence 7 | DN 4, no damage, Pinned and the chosen Vulnerable. A miss does nothing. Not offered in melee or against a vehicle. The next attack is normal | Pass |
+| The same with two targets | The first test ended the Order for the second. Now it is offered against one enemy only | Fixed |
+| Kindred Sorcerers, Wrath of the Immaterium | 12 dice become 14, and 19 with both. Not ticked, and not offered on a Psychic Mastery test | Pass |
+| Pact from Beyond on Astral Blast and Doombolt | Success on DN 0 without dice, Complication or Ruin. Damage rolls as usual | Pass |
+| Imbued Manifestation, Cabbalistic Focus | A line on the card of an activated power, none on a failure | Pass |
+| Echoes from the Warp | DN 3 Psychic Mastery: 1 Ruin on a success, none on a failure | Pass |
+| Malevolent Charge, Malefic Maelstrom | 1 Mortal Wound of 1d3. ED 8 becomes 10 for one ranged attack | Pass |
+| Capering Imps | Enemies under the template when it is placed, no ally. It stays when they walk away. Half and full cover count for nothing against ranged weapons | Pass |
+| The same in melee | Cover still counted. Now it does not | Fixed, by the automated test |
+| Glimpse of Eternity, Diabolic Savant, Capering Imps in a combat | All end after the Master's next turn. Diabolic Savant shows its line on that turn only | Pass |

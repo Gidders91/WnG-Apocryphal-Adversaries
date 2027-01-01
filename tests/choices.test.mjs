@@ -44,7 +44,7 @@ test("the common rules of each faction are items in its own folder", () => {
     "Daemonic Legions": ["Daemonic Terror", "Daemonic Aura", "Daemonic Manifestation"],
     Drukhari: ["Deathless Vendetta", "Blade Artist", "Hekatarii Combat Drugs", "Power Through Pain", "Prey on the Weak"],
     "Heretic Astartes": ["Daemon Engine", "Dark Pacts", "Death to the False Emperor", "Malicious Volleys", "Mark of Khorne", "Mark of Nurgle", "Mark of Slaanesh", "Mark of Tzeentch", "Space Marine Implants"],
-    "Heretic Astartes / Death Guard": ["Death Guard [Legion]", "Nurgle’s Gift [Contagion]", "Disgustingly Resilient", "Plague Weapons", "Remorseless"],
+    "Heretic Astartes / Death Guard": ["DEATH GUARD", "Nurgle’s Gift [Contagion]", "Disgustingly Resilient", "Plague Weapons", "Remorseless"],
     "Heretic Astartes / Emperor's Children": ["Emperor's Children [Legion]", "Sonic Weapons"],
     [SONS]: ["All is Dust", "Arcane Automata", "Cabbalistic Rituals", "Thousand Sons [Legion]"],
     "Heretic Astartes / World Eaters": ["The Blood Tithe", "World Eaters [Legion]"],
@@ -111,10 +111,10 @@ test("an officer carries each Order of the groups that the officer may give", ()
   for (const [group, of] of Object.entries(orders)) assert.ok(text(item("Voice of Command")).includes(list(`${group} Orders`, of)), group);
 });
 
-test("an Order that changes the numbers has one effect, for a chosen ally of the ASTRA MILITARUM", () => {
+test("an Order that does more than grant a move or an attack has one effect, for a chosen ally of the ASTRA MILITARUM", () => {
   const all = Object.values(orders).flat();
   const effective = all.filter((i) => ours(i).length);
-  assert.deepEqual(sorted(effective.map((i) => i.name)), sorted(["First Rank, Fire! Second Rank, Fire!", "Take Aim!", "Fix Bayonets!", "Take Cover!", "At All Costs!", "Show Them Steel, Show Them Contempt!", "Gunners, Kill on Sight!", "Pinning Fire!"]));
+  assert.deepEqual(sorted(effective.map((i) => i.name)), sorted(["First Rank, Fire! Second Rank, Fire!", "Take Aim!", "Fix Bayonets!", "Take Cover!", "At All Costs!", "Show Them Steel, Show Them Contempt!", "Gunners, Kill on Sight!", "Pinning Fire!", "Move! Move! Move!", "Remain Vigilant!", "Pound Them to Dust!", "Suppression Fire!"]));
   for (const i of effective) {
     const [effect, ...more] = ours(i);
     assert.deepEqual([more, effect.name, effect.system.transferData.type], [[], i.name, "target"]);
@@ -142,6 +142,8 @@ test("whoever performs Cabbalistic Rituals has the nine Ritual Effects", () => {
     assert.deepEqual(t.items.filter((i) => RITUALS.includes(i.name)).map((i) => i.name), RITUALS, t.name);
   }
   for (const i of rituals) assert.match(read(i), / Use this Ritual Effect by spending \d Ritual Points /, i.name);
+  // These two are another target and another power, so they stay text
+  assert.deepEqual(rituals.filter((i) => !ours(i).length).map((i) => i.name), ["Warp Sight", "Psychic Maelstrom"]);
 });
 
 test("the Infernal Master chooses two of six Infernal Pacts, so they are links", () => {
@@ -149,7 +151,7 @@ test("the Infernal Master chooses two of six Infernal Pacts, so they are links",
   assert.ok(text(known).endsWith(`one of the Pacts he knows.</p>${list("Infernal Pacts", infernal)}`));
   assert.deepEqual(known.effects, []);
   for (const i of infernal) assert.deepEqual([i.type, i.system.abilityType, i.system.cost, read(i).startsWith("When this is Invoked, ")], ["ability", "ruin", 0, true], i.name);
-  assert.deepEqual(infernal.flatMap(ours).map((e) => e.name), ["Bladed Maelstrom [1d3]", "Fires of the Abyss [1d3]"]);
+  assert.deepEqual(infernal.flatMap(ours).map((e) => e.name), ["Bladed Maelstrom [1d3]", "Fires of the Abyss [1d3]", "Capering Imps", "Diabolic Savant", "Glimpse of Eternity", "Malefic Maelstrom"]);
 });
 
 // ---------------------------------------------------------------- World Eaters

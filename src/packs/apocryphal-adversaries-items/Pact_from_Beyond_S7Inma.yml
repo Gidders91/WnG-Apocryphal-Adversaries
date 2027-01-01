@@ -34,7 +34,37 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: L3qPtpVEAU3QS6Am
+    name: Pact from Beyond
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Pact from Beyond (7 Ritual Points)
+          trigger: dialog
+          script: "[Script.PactFromBepbh00m]"
+          options:
+            hideScript: "[Script.PactFromBepbh00h]"
+            submissionScript: "[Script.PactFromBepbh00s]"
+        - label: No Roll
+          trigger: preRollPowerTest
+          script: "[Script.PactFromBepbh01m]"
+          options: {}
+        - label: Pact from Beyond
+          trigger: rollTest
+          script: "[Script.PactFromBepbh02m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: PactFromBeyond
+    _key: "!items.effects!S7InmaNHLVJh3Yx1.L3qPtpVEAU3QS6Am"
 ownership:
   default: 0
 flags: {}

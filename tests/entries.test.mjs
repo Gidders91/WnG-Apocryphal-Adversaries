@@ -225,9 +225,9 @@ test("the Legions do what they print", () => {
     const seen = offer(alpha, { ...shooting, target: ours, fields: { distance } }, { actor: ours });
     assert.deepEqual([seen.ticked, adds(seen, "difficulty")], [ticked, 1]);
   }
-  const aims = offer(script(item("Death Guard [Legion]")), shooting);
+  const aims = offer(script(item("DEATH GUARD")), shooting);
   assert.deepEqual([aims.ticked, aims.after.aim], [true, true]);
-  assert.equal(offer(script(item("Death Guard [Legion]")), fighting), "hidden");
+  assert.equal(offer(script(item("DEATH GUARD")), fighting), "hidden");
 
   const iron = item("Iron Warriors");
   const covered = Object.assign(createActor("Target"), { statuses: new Set(["fullCover"]) });
@@ -260,16 +260,13 @@ test("the Night Lords reach friend and foe, but not each other", () => {
   assert.deepEqual([spared([], false), spared(["HERETIC ASTARTES"], true), spared(["NIGHT LORDS"], true), spared(["NIGHT LORDS"], false)], [false, false, true, true]);
 });
 
-test("every DEATH GUARD carries the rule of the Legion, beside Nurgle's Gift", () => {
-  const guard = threats.filter((t) => t.items.some((i) => i.type === "keyword" && i.name === "DEATH GUARD"));
+test("the rule of the Death Guard is on the DEATH GUARD keyword, and Legion is its group", () => {
+  const rule = item("DEATH GUARD");
+  assert.deepEqual([rule.type, rule.system.group], ["keyword", "LEGION"]);
+  const guard = threats.flatMap((t) => t.items.filter((i) => i.type === "keyword" && i.name === "DEATH GUARD"));
   assert.equal(guard.length, 16);
-  for (const t of guard) {
-    const names = t.items.map((i) => i.name);
-    assert.equal(names.filter((n) => n === "Death Guard [Legion]").length, 1, t.name);
-    assert.equal(names.indexOf("Death Guard [Legion]"), names.indexOf("Nurgle’s Gift [Contagion]") + 1, t.name);
-  }
-  const others = threats.filter((t) => !guard.includes(t) && t.items.some((i) => i.name === "Death Guard [Legion]"));
-  assert.deepEqual(others.map((t) => t.name), []);
+  for (const keyword of guard) assert.deepEqual([keyword.system, script(keyword, "Counts as Aimed").trigger], [rule.system, "dialog"]);
+  assert.ok(![...items, ...threats.flatMap((t) => t.items)].some((i) => i.name === "Death Guard [Legion]"), "the talent is gone");
 });
 
 test("the Nihilakh give 1 Ruin on every combatant's turn, however many of them there are", async () => {
@@ -337,4 +334,200 @@ test("a Photon Grenade blinds until the end of the victim's next turn, and then 
 
 test("an Ion Cannon is the one of the table, with Supercharge", () => {
   for (const owner of ["TX-7 Hammerhead Gunship", "AX-5-2 Barracuda Superiority Fighter"]) assert.ok(item("Ion Cannon", owner).system.traits.some((t) => t.name === "supercharge"), owner);
+});
+
+// ---------------------------------------------------------------- Orders, Ritual Effects and Infernal Pacts
+
+const shape = (i) => i.effects.map((e) => [e.name, e.system.transferData.type]);
+const casting = { power: { name: "Power" }, skill: "psychicMastery" };
+// An applied effect, as a script sees it. "changed" holds what the script wrote to it, "ended" whether it deleted itself
+const applied = (name, sourceActor, flags = {}) => ({
+  id: name, name, sourceActor, ended: false,
+  updateSource(change) { this.changed = change; },
+  async setFlag(scope, key, value) { flags[key] = value; },
+  getFlag: (scope, key) => flags[key],
+  async delete() { this.ended = true; },
+});
+const chat = { getChatData: (data) => data, notification() {}, message() {} };
+
+test("Move! Move! Move! adds 1d3 Speed until the turn changes", async () => {
+  const order = item("Move! Move! Move!");
+  assert.deepEqual(shape(order), [[order.name, "target"]]);
+  const effect = applied(order.name);
+  assert.notEqual(await runAsync(script(order, "Speed").script, { effect, script: chat, actor: createActor("Guard") }), false);
+  assert.deepEqual(effect.changed["system.changes"].map((c) => [c.key, c.type, c.value]), [["system.combat.speed", "add", 3]]);
+  const ends = script(order, "For This Action").script;
+  await runAsync(ends, { effect }, { options: {} });
+  assert.equal(effect.ended, false, "somebody joins the combat");
+  await runAsync(ends, { effect }, { options: { direction: 1 } });
+  assert.equal(effect.ended, true);
+});
+
+test("Remain Vigilant! asks for an Awareness test and adds the Tier to Passive Awareness", async () => {
+  const order = item("Remain Vigilant!");
+  const guard = createActor("Guard");
+  const effect = applied(order.name);
+  assert.notEqual(await runAsync(script(order, "Awareness Test").script, { effect, actor: guard }), false);
+  assert.ok(log.includes('Guard tests "awareness"'));
+  run(script(order, "Passive Awareness").script, { actor: guard });
+  assert.equal(guard.system.combat.passiveAwareness.bonus, 3);
+  assert.equal(script(order, "Until the Start of Its Next Turn").trigger, "startTurn");
+  // An order may go to a vehicle, which has neither
+  const tank = Object.assign(createActor("Tank", { type: "vehicle" }), { setupSkillTest() { assert.fail("a vehicle cannot test"); } });
+  delete tank.system.combat.passiveAwareness;
+  await runAsync(script(order, "Awareness Test").script, { effect, actor: tank });
+  run(script(order, "Passive Awareness").script, { actor: tank });
+});
+
+test("Pound Them to Dust! adds the Tier to the Blast of ranged weapons, once", () => {
+  const blast = script(item("Pound Them to Dust!"), "Blast");
+  const after = (weapon) => { for (let prepared = 0; prepared < 2; prepared++) run(blast.script, {}, { item: weapon }); return weapon.system.traits.has("blast")?.rating; };
+  assert.equal(after(createWeapon("ranged", "Battle Cannon", [{ name: "blast", rating: "8" }])), "11");
+  assert.equal(after(createWeapon("ranged", "Malleus Rocket Launcher", [{ name: "blast", rating: "6+2d6" }])), "9+2d6");
+  assert.equal(after(createWeapon("ranged", "Artillery Strike", [{ name: "blast", rating: "3d3+1" }])), "3+3d3+1");
+  assert.equal(after(createWeapon("ranged", "Lasgun")), undefined);
+  assert.equal(after(createWeapon("melee", "Hammer", [{ name: "blast", rating: "3" }])), "3");
+});
+
+test("Suppression Fire! is an attack against Resolve that deals no damage, and Pins", async () => {
+  const order = item("Suppression Fire!");
+  const option = script(order, "Suppression Fire!");
+  const enemy = createActor("Enemy");
+  const seen = offer(option, { ...shooting, target: enemy });
+  assert.deepEqual([seen.ticked, adds(seen, "difficulty")], [true, 1]); // Resolve 4, Defence 3
+  assert.equal(offer(option, { ...fighting, target: enemy }), "hidden");
+  const tank = createActor("Tank", { type: "vehicle" });
+  delete tank.system.combat.resolve;
+  assert.equal(offer(option, { ...shooting, target: tank }), "hidden");
+  assert.equal(offer(option, { ...shooting, target: enemy, context: { multi: 2, flags: {} } }), "hidden", "print says one enemy");
+
+  const flags = {};
+  run(option.options.submissionScript, {}, { context: { flags } });
+  const attack = (isSuccess, marked = flags) => ({ context: { flags: marked }, testData: { damage: {} }, result: { isSuccess }, targetTokens: [{ actor: enemy }] });
+  const [aimed, normal] = [attack(true), attack(true, {})];
+  for (const test of [aimed, normal]) run(script(order, "No Damage").script, {}, test);
+  assert.deepEqual([aimed.testData.damage, normal.testData.damage], [null, {}]);
+
+  const after = async (args) => {
+    clearLog();
+    const effect = applied(order.name);
+    const [once, { Dialog }] = [Hooks.once, foundry.applications.api];
+    const wait = Dialog.wait;
+    let shown;
+    Hooks.once = (hook, then) => { shown = then; };
+    Dialog.wait = async ({ buttons }) => buttons.map((b) => b.action).find((action) => action === "vulnerable");
+    try {
+      await runAsync(script(order, "Pinned, and Hindered or Vulnerable").script, { effect }, args);
+      await shown?.();
+    } finally { Hooks.once = once; Dialog.wait = wait; }
+    return [effect.ended, log.filter((line) => /gains/.test(line))];
+  };
+  assert.deepEqual(await after(attack(true)), [true, ["Enemy gains pinned", "Enemy gains vulnerable"]]);
+  assert.deepEqual(await after(attack(false)), [true, []]);
+  assert.deepEqual(await after(attack(true, {})), [false, []], "an ordinary attack");
+});
+
+test("the Ritual Effects that add dice wait for the GM's tick, on powers only", () => {
+  for (const [name, points, dice] of [["Kindred Sorcerers", 5, 2], ["Wrath of the Immaterium", 9, 5]]) {
+    const option = script(item(name), `${name} (${points} Ritual Points)`);
+    const seen = offer(option, casting);
+    assert.deepEqual([seen.ticked, adds(seen, "pool")], [false, dice], name);
+    assert.equal(offer(option, { skill: "psychicMastery" }), "hidden", `${name}: a test of the skill is not a power`);
+  }
+});
+
+test("Pact from Beyond activates a power without a roll", () => {
+  const pact = item("Pact from Beyond");
+  const option = script(pact, "Pact from Beyond (7 Ritual Points)");
+  assert.equal(offer(option, casting).ticked, false);
+  assert.equal(offer(option, { skill: "psychicMastery" }), "hidden");
+  const flags = {};
+  run(option.options.submissionScript, {}, { context: { flags } });
+  const before = { pool: 12, wrath: 1, difficulty: 7 };
+  for (const [context, left] of [[{ flags }, { pool: 0, wrath: 0, difficulty: 0 }], [{ flags: {} }, before]]) {
+    const testData = { ...before };
+    run(script(pact, "No Roll").script, {}, { context, testData });
+    assert.deepEqual(testData, left);
+  }
+});
+
+test("Echoes from the Warp is a DN 3 test that gives 1 Ruin", async () => {
+  const echoes = item("Echoes from the Warp");
+  const { self, dn, type, specification } = echoes.system.test;
+  assert.deepEqual([self, dn, type, specification], [true, 3, "skill", "psychicMastery"]);
+  assert.equal(echoes.effects[0].system.transferData.documentType, "Item");
+  let ruin = 0;
+  const counter = game.wng.RuinGloryCounter.changeCounter;
+  game.wng.RuinGloryCounter.changeCounter = (by) => { ruin += by; };
+  try { for (const isSuccess of [true, false]) await runAsync(script(echoes).script, { script: chat }, { result: { isSuccess } }); }
+  finally { game.wng.RuinGloryCounter.changeCounter = counter; }
+  assert.equal(ruin, 1);
+});
+
+test("what a Ritual Effect or a Pact allows by hand is a line on the card", () => {
+  const line = (name, args, context = {}) => {
+    const result = { text: {}, isSuccess: true, ...args.result };
+    for (const s of item(name).effects.flatMap((e) => e.system.scriptData).filter((s) => s.trigger === "rollTest")) run(s.script, { effect: { id: "e", name, getFlag: () => true }, ...context }, { context: { flags: {} }, testData: {}, ...args, result });
+    return result.text.e?.description;
+  };
+  const power = { item: { type: "psychicPower" } };
+  assert.equal(line("Imbued Manifestation", power), "4 Ritual Points: +6m range");
+  assert.equal(line("Cabbalistic Focus", power), "8 Ritual Points: cannot be blocked or prevented by Deny the Witch");
+  for (const name of ["Imbued Manifestation", "Cabbalistic Focus"]) {
+    assert.equal(line(name, { ...power, result: { isSuccess: false } }), undefined, `${name}: not activated`);
+    assert.equal(line(name, { testData: { skill: "psychicMastery" } }), undefined, `${name}: not a power`);
+  }
+  assert.equal(line("Glimpse of Eternity", {}), "May re-roll 1s");
+  assert.equal(line("Diabolic Savant", power), "May re-roll failures");
+  assert.equal(line("Diabolic Savant", { testData: { skill: "scholar" } }), undefined);
+  assert.equal(line("Diabolic Savant", power, { effect: { id: "e", getFlag: () => undefined } }), undefined, "on his next turn, not on this one");
+});
+
+test("the Pacts on the Master himself end with his next turn", async () => {
+  const [master, other] = [createActor("Master"), createActor("Other")];
+  for (const name of ["Glimpse of Eternity", "Diabolic Savant", "Capering Imps"]) {
+    const pact = item(name);
+    assert.deepEqual(shape(pact), [[name, name === "Capering Imps" ? "area" : "target"]]);
+    assert.equal(Boolean(pact.effects[0].system.transferData.selfOnly), name !== "Capering Imps", name);
+    const effect = applied(name, master);
+    const turns = [];
+    for (const actor of [other, master, other]) {
+      await runAsync(script(pact, "Until the End of the Source's Next Turn").script, { effect }, { combat: { combatant: { actor } } });
+      turns.push(effect.ended);
+    }
+    assert.deepEqual(turns, [false, false, true], name);
+  }
+});
+
+test("Capering Imps takes cover away from whoever was in the blast, wherever they go", () => {
+  const imps = item("Capering Imps");
+  const { area } = imps.effects[0].system.transferData;
+  assert.deepEqual([area.radius, area.duration, area.keep], ["9", "instantaneous", true]);
+  const option = script(imps, "Capering Imps");
+  assert.equal(option.options.targeter, true);
+  // The system counts cover in melee as well
+  for (const attack of [shooting, fighting]) for (const [cover, less] of [["halfCover", -1], ["fullCover", -2]]) {
+    const seen = offer(option, { ...attack, target: Object.assign(createActor("Enemy"), { statuses: new Set([cover]) }) });
+    assert.deepEqual([seen.ticked, adds(seen, "difficulty")], [true, less]);
+  }
+  assert.equal(offer(option, { ...shooting, target: createActor("Enemy") }), "hidden");
+});
+
+test("Malefic Maelstrom adds 2 ED to the next ranged attack", async () => {
+  const pact = item("Malefic Maelstrom");
+  const option = script(pact, "Malefic Maelstrom");
+  const seen = offer(option, shooting);
+  assert.deepEqual([seen.ticked, adds(seen, "ed")], [true, 2]);
+  assert.equal(offer(option, fighting), "hidden");
+  const effect = applied(pact.name);
+  const actor = { effects: new Map([[effect.id, effect]]) };
+  await runAsync(script(pact, "After the Attack").script, { effect, actor }, fighting);
+  assert.equal(effect.ended, false);
+  await runAsync(script(pact, "After the Attack").script, { effect, actor }, shooting);
+  assert.equal(effect.ended, true);
+});
+
+test("Malevolent Charge deals 1d3 more Mortal Wounds to whoever suffered some", () => {
+  assert.deepEqual(shape(item("Malevolent Charge")), [["Malevolent Charge [1d3]", "target"]]);
+  assert.equal(script(item("Malevolent Charge")).label, "Mortal Wounds");
 });

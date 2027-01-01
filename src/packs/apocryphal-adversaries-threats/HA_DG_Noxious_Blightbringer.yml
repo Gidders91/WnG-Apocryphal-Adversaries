@@ -324,10 +324,33 @@ items:
   - name: DEATH GUARD
     type: keyword
     _id: dKEReAEoKBhe06dm
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
-      description: <p>Of the Death Guard Legion.</p>
-    effects: []
+      description: <p>The Death Guard trudge towards the enemy at a relentless pace, guns hammering in a staccato roar.</p><p>When a DEATH GUARD Threat makes a ranged attack, they count as if the attack was stationary and the Threat aimed, even if they moved. Must have the Mark of NURGLE.</p>
+      group: LEGION
+    effects:
+      - _id: zu2hZiQzcJ9qqPDG
+        name: Death Guard
+        img: modules/wng-core/assets/factions/chaos.svg
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Counts as Aimed
+              trigger: dialog
+              script: "[Script.DeathGuard00000m]"
+              options:
+                hideScript: "[Script.NotRanged0000000]"
+                activateScript: "[Script.IsRanged00000000]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DeathGuard
+        _key: "!actors.items.effects!ixZ3TXMHQsdcrY6v.dKEReAEoKBhe06dm.zu2hZiQzcJ9qqPDG"
     folder: null
     sort: 0
     ownership:
@@ -648,45 +671,6 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!ixZ3TXMHQsdcrY6v.lSLkOOBis8AKeGRl"
-  - name: Death Guard [Legion]
-    type: talent
-    _id: OZ7nfOVzJq4GCt4S
-    img: modules/wng-core/assets/icons/talents/talent.webp
-    system:
-      effect: ""
-      cost: 0
-      requirements: ""
-      description: <p>The Death Guard trudge towards the enemy at a relentless pace, guns hammering in a staccato roar.</p><p>When a DEATH GUARD Threat makes a ranged attack, they count as if the attack was stationary and the Threat aimed, even if they moved. Must have the Mark of NURGLE.</p>
-      display: true
-    effects:
-      - _id: jzvk6vw1nNlEUNqj
-        name: Death Guard [Legion]
-        img: modules/wng-core/assets/icons/talents/talent.webp
-        type: base
-        system:
-          transferData:
-            type: document
-            documentType: Actor
-          scriptData:
-            - label: Counts as Aimed
-              trigger: dialog
-              script: "[Script.DeathGuard00000m]"
-              options:
-                hideScript: "[Script.NotRanged0000000]"
-                activateScript: "[Script.IsRanged00000000]"
-        disabled: false
-        transfer: true
-        statuses: []
-        flags:
-          wng-apocryphal-adversaries:
-            automation: DeathGuard
-        _key: "!actors.items.effects!ixZ3TXMHQsdcrY6v.OZ7nfOVzJq4GCt4S.jzvk6vw1nNlEUNqj"
-    folder: null
-    sort: 0
-    ownership:
-      default: 0
-    flags: {}
-    _key: "!actors.items!ixZ3TXMHQsdcrY6v.OZ7nfOVzJq4GCt4S"
   - name: Mark of Nurgle
     type: talent
     _id: kUqUW1aEia7bHco4
@@ -1241,7 +1225,7 @@ items:
                 activateScript: "[Script.IsWounded0000000]"
             - label: Until the End of the Source's Next Turn
               trigger: updateCombat
-              script: "[Script.DarkPacts000032m]"
+              script: "[Script.UntilSourceTup3W]"
               options: {}
             - label: Condition Immunity
               trigger: preUpdateDocument

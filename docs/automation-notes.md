@@ -56,7 +56,8 @@ the README explains the format. Last updated for W&G 8.3.0 and Foundry 14.
 - **Inflict on other weapons** by a rule (Toxin Sacs, the Icon Bearer's Chaos Icon, Icon of Flame, Gorgon) is a script on the wielder.
 - **Premium weapons** keep what their authors built. Where they have the Inflict trait and no Damage effect, as in `wng-core`, `wng-xenos` and
   `wng-cos`, the Condition is applied by hand. A Flamer without an effect of its own still sets On Fire through the trait.
-- **Death Guard [Legion]** is on all 16 DEATH GUARD sheets, as the maintainer ruled. The stat blocks do not name it, but PDF p.91 gives it to every Death Guard.
+- **Death Guard.** The rule is on the keyword DEATH GUARD, in the keyword group LEGION, as the maintainer ruled. All 16 DEATH GUARD sheets have it. The stat
+  blocks do not name it, but PDF p.91 gives it to every Death Guard. The other Legions, Renegade Warbands, Clans and Dynasties are still talents.
 - **Night Lords.** "Creatures within 9m" are friend and foe, as the maintainer ruled. Only those with the NIGHT LORDS keyword are spared.
 - **Nihilakh.** "1 Ruin at the start of each turn" is every combatant's turn, as the maintainer ruled. However many Nihilakh are in the combat, it is 1 Ruin, and
   none once all of them are marked as defeated. The world's highest Ruin (`ruinMax`) still holds.
@@ -142,10 +143,16 @@ the README explains the format. Last updated for W&G 8.3.0 and Foundry 14.
   choose on the weapon's sheet.
 - Ghostplate (4/*2 AR) and Da Krushin' Armour: AP cannot reduce the armour below 2 and 4. This is counted after Rending.
 - Potency is chosen on the chat card. A choice for damage counts by itself. Most others are applied by hand.
-- The six Infernal Pacts are items. The Master knows two of them, so his sheet links to all six. Bladed Maelstrom and Fires of the Abyss have an effect,
-  the others are text.
-- The nine Ritual Effects (p.123 and 124) are items, and each of the seven Threats with Cabbalistic Rituals has them all. They are text: the points are
-  counted by hand.
+- The six Infernal Pacts are items with an effect. The Master knows two of them, so his sheet links to all six. By hand: Reactions and Reflexive Actions
+  (Capering Imps), the third Ritual Point (Diabolic Savant), and every re-roll, which is a line on the card.
+- The nine Ritual Effects (p.123 and 124) are items, and each of the seven Threats with Cabbalistic Rituals has them all. The points are counted by hand.
+  Kindred Sorcerers, Wrath of the Immaterium and Pact from Beyond are options in the dialog of a power, for the GM to tick. Echoes from the Warp rolls its own
+  test. Malevolent Charge is applied from its card. Imbued Manifestation and Cabbalistic Focus are a line on the card of an activated power. Warp Sight and
+  Psychic Maelstrom are another target and another power, so they stay text.
+- **Pact from Beyond.** The system rolls for every power, so the power rolls no dice against DN 0. That succeeds without Potency, Complication or Perils.
+- **Orders.** An Order that only grants a move or an attack has no effect. Suppression Fire! is an option on the next ranged attack against one enemy: the DN
+  is its Resolve, the attack deals no damage, and the GM chooses Hindered or Vulnerable. A vehicle has no Resolve, so the option does not show.
+  Pound Them to Dust! goes on the vehicle, whichever crew member fires.
 - **The Blood Tithe** (p.153): its seven effects are items, and each of the eight World Eaters has them all. The points are counted by hand. The GM uses the
   effect, targets everyone it reaches and applies it from the card. It ends with the round.
   - Rage-Fuelled Invigoration only marks the token: neither this module nor the premium ones automate Speed on a Charge.

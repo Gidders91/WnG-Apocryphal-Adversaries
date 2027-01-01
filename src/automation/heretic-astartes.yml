@@ -247,10 +247,7 @@ rules:
           - { trigger: dialog, label: Ignore Wounded Penalty, script: $IgnoreWounded, hide: $NotWounded, activate: $IsWounded }
           - trigger: updateCombat
             label: Until the End of the Source's Next Turn
-            script: |
-              let source = this.effect.sourceActor;
-              if (source && args.combat.combatant?.actor?.uuid == source.uuid) await this.effect.setFlag("world", "nextTurn", true);
-              else if (this.effect.getFlag("world", "nextTurn")) await this.effect.delete();
+            script: $UntilSourceTurnEnds
       - name: "Dark Pact: Protected by Fate"
         description: "<p>The Threat makes a normal move. Their Defence is increased by +1 against ranged attacks until the start of their next turn. Ranged attacks against TZEENTCH Threats suffer a Complication if the Wrath Die rolls any Failure.</p>"
         transfer: *pact
@@ -344,7 +341,8 @@ rules:
     rules: ["World Eaters [Legion]"]
     scripts: [{ add: { ed: 1 }, when: melee, if: charging }]
   AlphaLegion: { rules: [Alpha Legion], scripts: [{ label: Attacker Is More Than 12m Away, add: { dn: 1 }, when: attack, if: args.fields.distance > 12, targeter: true }] }
-  DeathGuard: { rules: ["Death Guard [Legion]"], scripts: [{ trigger: dialog, label: Counts as Aimed, script: args.fields.aim = true;, hide: $NotRanged, activate: $IsRanged }] }
+  # On the keyword, as the premium modules build a Chapter or a Clan
+  DeathGuard: { types: [keyword], match: ^DEATH GUARD$, name: Death Guard, scripts: [{ trigger: dialog, label: Counts as Aimed, script: args.fields.aim = true;, hide: $NotRanged, activate: $IsRanged }] }
   IronWarriors:
     rules: [Iron Warriors]
     scripts:
@@ -709,6 +707,55 @@ rules:
   # The Infernal Pacts that name a Condition. Their Mortal Wounds are the effect's, so that a Mob loses members
   BladedMaelstrom: { rules: [Bladed Maelstrom], transfer: { area: 9, enemy: any }, condition: pinned 3, inflicts: 1d3, name: "Bladed Maelstrom [1d3]" }
   FiresOfTheAbyss: { rules: [Fires of the Abyss], transfer: target, condition: onfire, inflicts: 1d3, name: "Fires of the Abyss [1d3]" }
+  CaperingImps:
+    rules: [Capering Imps]
+    transfer: { area: 9, enemy: any, keep: true }
+    description: "<p>Enemies affected cannot benefit from cover, and may not take Reflexive Actions until after the Infernal Master’s next turn.</p>"
+    scripts:
+      - { trigger: dialog, label: Capering Imps, script: $IgnoreCover, hide: 'return !args.weapon || !["halfCover", "fullCover"].some(c => args.target?.statuses.has(c));', activate: $InCover, targeter: true }
+      - &masterTurn { trigger: updateCombat, label: Until the End of the Source's Next Turn, script: $UntilSourceTurnEnds }
+  DiabolicSavant:
+    rules: [Diabolic Savant]
+    transfer: self
+    description: "<p>If the Infernal Master performs a ritual on his next turn, he generates 3 Ritual Points instead of 2. If he attempts a Psychic Mastery test on his next turn, he may re-roll any dice which roll failures.</p>"
+    scripts: [{ note: May re-roll failures, when: psychic, if: '!game.combat || this.effect.getFlag("world", "nextTurn")' }, *masterTurn]
+  GlimpseOfEternity: { rules: [Glimpse of Eternity], transfer: self, scripts: [{ note: May re-roll 1s }, *masterTurn] }
+  MaleficMaelstrom:
+    rules: [Malefic Maelstrom]
+    transfer: { target: true, ally: THOUSAND SONS }
+    scripts:
+      - { add: { ed: 2 }, when: ranged }
+      # With several targets, every test of the attack comes here
+      - { trigger: rollWeaponTest, label: After the Attack, script: if (args.weapon.isRanged && this.actor.effects.has(this.effect.id)) await this.effect.delete(); }
+
+  # ---- Ritual Effects. Whoever has one may use it on his own powers. The Ritual Points are counted by hand
+  ImbuedManifestation: { rules: [Imbued Manifestation], scripts: [{ note: "4 Ritual Points: +6m range", when: power, if: args.result.isSuccess }] }
+  CabbalisticFocus: { rules: [Cabbalistic Focus], scripts: [{ note: "8 Ritual Points: cannot be blocked or prevented by Deny the Witch", when: power, if: args.result.isSuccess }] }
+  KindredSorcerers: { rules: [Kindred Sorcerers], scripts: [{ label: Kindred Sorcerers (5 Ritual Points), add: { pool: 2 }, when: power, ask: true }] }
+  WrathOfTheImmaterium: { rules: [Wrath of the Immaterium], scripts: [{ label: Wrath of the Immaterium (9 Ritual Points), add: { pool: 5 }, when: power, ask: true }] }
+  # To apply to whoever suffered Mortal Wounds from the power
+  MalevolentCharge: { rules: [Malevolent Charge], transfer: target, inflicts: 1d3, name: "Malevolent Charge [1d3]" }
+  EchoesFromTheWarp:
+    rules: [Echoes from the Warp]
+    set: { test: { self: true, dn: 3, type: skill, specification: psychicMastery } }
+    transfer: item
+    scripts:
+      - trigger: rollTest
+        label: Gain Ruin
+        script: |
+          if (!args.result.isSuccess) return;
+          $GainRuin
+  PactFromBeyond:
+    # The system rolls for every power, so this rolls no dice against DN 0
+    rules: [Pact from Beyond]
+    scripts:
+      - trigger: dialog
+        label: Pact from Beyond (7 Ritual Points)
+        hide: return !args.power;
+        submission: args.context.flags.pactFromBeyond = true;
+        script: args.fields.pool = 0; args.fields.wrath = 0;
+      - { trigger: preRollPowerTest, label: No Roll, script: 'if (args.context.flags.pactFromBeyond) Object.assign(args.testData, { pool: 0, wrath: 0, difficulty: 0 });' }
+      - { note: Activated successfully without rolling, when: power, if: args.context.flags.pactFromBeyond }
   UnearthlyPower: { rules: [Unearthly Power], scripts: [{ note: "May re-roll failures, and spend 1 Ruin for Tier more Exalted Icons", when: psychic }] }
   RelicHunters:
     rules: [Relic Hunters]

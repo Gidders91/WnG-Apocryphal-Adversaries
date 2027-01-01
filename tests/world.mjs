@@ -16,7 +16,7 @@ const DICE = [1, 3, 5, 6, 6].map((result, index) => ({ result, isWrath: index ==
 const value = (total) => ({ total, bonus: 0, rating: total, base: 0 });
 const fill = (keys, make) => Object.fromEntries(keys.map((key) => [key, make()]));
 const notNumber = (n) => typeof n === "number" && Number.isNaN(n);
-const collection = (list) => Object.assign([...list], { contents: list, getName: (name) => list.find((i) => i.name === name) });
+const collection = (list) => Object.assign([...list], { contents: list, getName: (name) => list.find((i) => i.name === name), has: (id) => list.some((i) => i.id === id) });
 
 class Roll {
   constructor(formula) {
@@ -165,7 +165,7 @@ export function createWorld(kind) {
 export function installFoundry({ source, attacker, target }) {
   const near = [attacker, target, source].map(token);
   const dialog = { async wait() { return "ok"; }, async confirm() { return true; }, async prompt() { return 1; } };
-  const entries = [{ name: "KRIEG", type: "keyword", folder: "f" }, { name: "Pyromaniacs", type: "talent", folder: "f" }]
+  const entries = [{ name: "KRIEG", type: "keyword", folder: "f", system: { group: "REGIMENT" } }, { name: "Pyromaniacs", type: "talent", folder: "f" }]
     .map((entry) => ({ ...entry, uuid: `uuid.${entry.name}`, toObject: () => entry }));
   Object.assign(globalThis, {
     Roll,
@@ -207,7 +207,7 @@ export function installFoundry({ source, attacker, target }) {
       // In W&G 8.3.0 this throws. Scripts use RuinGloryCounter
       counter: { ruin: 3, glory: 2, async change() { throw new Error("game.counter.change does not work"); } },
       messages: { get: () => ({ system: { damage: { result: { ed: 4 } }, test: {} } }) },
-      packs: { get: () => ({ folders: { getName: () => ({ id: "f" }) }, index: { getName: (name) => ({ uuid: `uuid.${name}` }), filter: (test) => entries.filter(test) } }) },
+      packs: { get: () => ({ folders: { getName: () => ({ id: "f" }) }, index: { getName: (name) => ({ uuid: `uuid.${name}` }), filter: (test) => entries.filter(test) }, getIndex: async () => entries }) },
       items: collection([]), actors: collection([]), i18n: { localize: (x) => x, format: (x) => x },
     },
   });

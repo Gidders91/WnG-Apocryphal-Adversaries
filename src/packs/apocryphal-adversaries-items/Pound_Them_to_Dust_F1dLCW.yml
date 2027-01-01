@@ -34,7 +34,32 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: quBYN2lPQrnBGk6q
+    name: Pound Them to Dust!
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Blast
+          trigger: prepareOwnedItemBaseData
+          script: "[Script.PoundThemTxLI00m]"
+          options: {}
+        - label: Ends on the Source's Next Turn
+          trigger: updateCombat
+          script: "[Script.UntilSourceTurn0]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: PoundThemToDust
+    _key: "!items.effects!F1dLCWJ50Sv62WKU.quBYN2lPQrnBGk6q"
 ownership:
   default: 0
 flags: {}

@@ -36,6 +36,7 @@
 // leaves it for the GM to tick, "ruin: 1" spends Ruin, and "until: true" on the
 // effect ends it on its source's next turn. "transfer: { aura: 6, ally: NECRON }" or
 // "enemy: PSYKER" limits who it affects ("&" is and, "," is or), and "button: false" keeps it off the sheet.
+// "transfer: { area: 9, keep: true }" affects whoever is inside when the template is placed, wherever they go afterwards.
 // {1} in a name is the first group in "text". "description" is the text the effect shows on its own sheet.
 // The same aura from two sources counts once: the tool adds that check to every script of an aura, and turns
 // an aura's "changes" into a script, because Foundry would add them up.
@@ -134,6 +135,7 @@ function when(name = "any") {
     melee: ["args.weapon?.isMelee", "args.weapon?.isMelee"],
     ranged: ["args.weapon?.isRanged", "args.weapon?.isRanged"],
     psychic: ['args.skill == "psychicMastery"', 'args.testData.skill == "psychicMastery" || args.item?.type == "psychicPower"'],
+    power: ["args.power", 'args.item?.type == "psychicPower"'],
     resolve: ["args.context.resolve", 'args.context.rollClass == "ResolveTest"'],
     conviction: ["args.context.conviction", '["CorruptionTest", "MutationTest"].includes(args.context.rollClass)'],
     determination: ["args.context.determination", "args.determination"],
@@ -263,6 +265,7 @@ function transferData(transfer = "document") {
   if (transfer.aura || transfer.area) {
     data.type = transfer.aura ? "aura" : "area";
     data.area = { radius: String(transfer.aura ?? transfer.area) };
+    if (transfer.keep) Object.assign(data.area, { duration: "instantaneous", keep: true });
   }
   if (transfer.target) data.type = "target";
   if (transfer.equip) data.equipTransfer = true;

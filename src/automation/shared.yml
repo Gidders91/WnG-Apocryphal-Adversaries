@@ -291,6 +291,11 @@ scripts:
     // "Until the start of X's next turn"
     let source = this.effect.sourceActor;
     if (source && args.combat.combatant?.actor?.uuid == source.uuid) await this.effect.delete();
+  UntilSourceTurnEnds: |
+    // "Until the end of X's next turn"
+    let source = this.effect.sourceActor;
+    if (source && args.combat.combatant?.actor?.uuid == source.uuid) await this.effect.setFlag("world", "nextTurn", true);
+    else if (this.effect.getFlag("world", "nextTurn")) await this.effect.delete();
 
   RestoredToLife: |
     // This effect's name holds the roll needed and the Wounds left, e.g. The Phoenix Reborn [4+: 1d3 + 2]

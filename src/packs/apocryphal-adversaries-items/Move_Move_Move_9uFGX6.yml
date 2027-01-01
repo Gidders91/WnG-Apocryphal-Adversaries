@@ -34,7 +34,32 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: SFVeKY0rM9bE3zBO
+    name: Move! Move! Move!
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Speed
+          trigger: immediate
+          script: "[Script.MoveMoveMove000m]"
+          options: {}
+        - label: For This Action
+          trigger: updateCombat
+          script: "[Script.MoveMoveMove001m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: MoveMoveMove
+    _key: "!items.effects!9uFGX6eRiiDftcKi.SFVeKY0rM9bE3zBO"
 ownership:
   default: 0
 flags: {}
