@@ -999,10 +999,10 @@ Hooks.on("setup", () => {
             },
             scriptData: [
                 {
-                    // The Death Guard's Plague Weapons poison their target instead. This module's own Flamers have a Damage effect
+                    // The Death Guard's Plague Weapons and the Liquifier Gun poison their target instead. This module's own Flamers have a Damage effect
                     script: `
 if (args.wounds + args.shock + args.mortal <= 0) return;
-if (this.item.actor?.itemTypes.talent.some(t => t.name == "Plague Weapons") || this.item.damageEffects.some(e => e.statuses.has("onfire"))) return;
+if (this.item.name.startsWith("Liquifier Gun") || this.item.actor?.itemTypes.talent.some(t => t.name == "Plague Weapons") || this.item.damageEffects.some(e => e.statuses.has("onfire"))) return;
 await args.actor.addCondition("onfire");`,
                     label: "On Fire",
                     trigger: "applyDamage",
@@ -1144,4 +1144,16 @@ for (let token of args.targetTokens)
         "markerlight": false,
         "guided": false
     })
+})
+
+// The official modules bring these traits with their rules: Blessed in the Forsaken System Player's Guide, Lance and Mounted in Church of Steel.
+// Without them the sheet would show "null", so this gives the name only
+Hooks.on("setup", () => {
+    const { weaponTraits, traitDescriptions, traitHasRating } = game.wng.config;
+    for (const [trait, name, book, rating] of [["blessed", "Blessed", "the Forsaken System Player's Guide", true], ["lance", "Lance", "Church of Steel", false], ["mounted", "Mounted", "Church of Steel", true]])
+    {
+        weaponTraits[trait] ??= name;
+        traitDescriptions[trait] ??= `<p>The rule of this trait comes with ${book}.</p>`;
+        traitHasRating[trait] ??= rating;
+    }
 })

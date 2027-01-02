@@ -90,7 +90,7 @@ test("the Inflict trait is left to the system, so premium weapons work as their 
 
 test("a Flamer sets on fire once, also when it deals only Shock, and not for the Plague Weapons of NURGLE", async () => {
   const { script: burn } = weaponTraits().flamer.system.scriptData[0];
-  const weapon = (effects = [], talents = []) => ({ effects, damageEffects: effects, actor: { itemTypes: { talent: talents.map((name) => ({ name })) } } });
+  const weapon = (effects = [], talents = [], name = "Flamer") => ({ name, effects, damageEffects: effects, actor: { itemTypes: { talent: talents.map((name) => ({ name })) } } });
   const own = [{ statuses: new Set(["onfire"]) }];
   for (const [what, held, damage, burns] of [
     ["Wounds", weapon(), { wounds: 2 }, true],
@@ -98,6 +98,7 @@ test("a Flamer sets on fire once, also when it deals only Shock, and not for the
     ["nothing", weapon(), {}, false],
     ["an effect of its own", weapon(own), { wounds: 2 }, false],
     ["Plague Weapons", weapon([], ["Plague Weapons"]), { wounds: 2 }, false],
+    ["the Liquifier Gun of wng-apocrypha", weapon([], [], "Liquifier Gun"), { wounds: 2 }, false],
   ]) {
     clearLog();
     await runAsync(burn, { item: held }, hurt(held, damage));

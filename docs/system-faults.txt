@@ -471,3 +471,49 @@ Likely fix
 Until then
     The maintainer ruled that this module does not wait. At the end of scripts/module.js, a keyword typed on a Threat or vehicle is
     this module's own, if it has one of that name and group. Take it out when the system is fixed.
+
+20. THE AURA OF AN ITEM THAT IS PUT AWAY STAYS
+----------------------------------------------
+
+Found:    2 January 2027, live test of An Abundance of Apocrypha with a Null Rod
+Where:    modules/warhammer-lib/warhammer-lib.js, lines 6311 to 6314, auraEffects
+Status:   seen in Foundry. The fix is not tried.
+
+What happens
+    An effect with "Equip Transfer" counts only while its item is equipped. An aura ignores that: unequip the item, and everybody near its
+    owner keeps the effect.
+
+Cause
+    auraEffects collects the auras of all items and asks only whether the effect is active. It does not ask the item's
+    shouldTransferEffect(), which is where the system checks "Equip Transfer" (wrath-and-glory.js, line 10271).
+
+Reach
+    Null Rod (wng-apocrypha) and Spirit Mask (a premium module). Every worn or held item with an aura.
+
+Likely fix
+    In auraEffects, leave out the effects of an item for which item.system.shouldTransferEffect(effect) is false.
+
+Until then
+    Switch the effect off on the item's Effects tab when the item is put away.
+
+
+21. THE CHAT CARD DOES NOT FIND THE EFFECTS OF A WEAPON UPGRADE
+---------------------------------------------------------------
+
+Found:    2 January 2027, live test of An Abundance of Apocrypha with a poison on a weapon
+Where:    modules/warhammer-lib/warhammer-lib.js, line 9937, _getEffect()
+Status:   read in the code, and fromUuid() found nothing for such an effect in Foundry. The fix is not tried.
+
+What happens
+    A weapon upgrade with an effect of type "Target" or "Area" shows its button on the chat card. The button ends in "Unable to find effect".
+    Effects of type "Damage" are not affected.
+
+Cause
+    The weapon keeps a copy of the upgrade in system.upgrades. The effect is made from that copy and is not in the weapon's own effects, so
+    its uuid leads nowhere.
+
+Reach
+    No item of ours: the two poisons that need it, Icevein and Nerveshard (wng-apocrypha), use the type "Damage" instead.
+
+Likely fix
+    In _getEffect(), if nothing is found, look in the item's targetEffects, areaEffects and zoneEffects for the uuid of the button.
