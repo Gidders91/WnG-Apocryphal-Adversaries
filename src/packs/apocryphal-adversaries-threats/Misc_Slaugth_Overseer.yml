@@ -244,7 +244,7 @@ system:
       fourth: E
       fifth: E
   resources:
-    ruin: 0
+    ruin: 3
   corruption:
     current: 0
   notes: <p>Slaugth Overseer — a senior, unnervingly intelligent Slaugth that orchestrates cults and conspiracies across whole subsectors from the shadows.</p>
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -355,11 +356,8 @@ items:
       traits:
         - name: brutal
         - name: careful
-          custom: true
-          display: Careful
         - name: mortal
-          custom: true
-          display: Mortal (1d3)
+          rating: 1d3
       upgrades: []
     effects: []
     folder: null
@@ -384,7 +382,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 10
+        base: 4
         bonus: 0
         rank: none
       ed:
@@ -407,8 +405,6 @@ items:
       traits:
         - name: brutal
         - name: fleshbane
-          custom: true
-          display: Fleshbane
       upgrades: []
     effects: []
     folder: null
@@ -476,7 +472,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>While wearing this cloak, the Threat cannot be detected by an Auspex or similar device and may re-roll Tier dice on Stealth tests.</p>
+      description: <p>While wearing this cloak, the Threat cannot be detected by an Auspex or similar device and may re-roll Tier dice on any Stealth test.</p>
       display: true
     effects: []
     folder: null
@@ -502,7 +498,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!6zFBP3fHIIaiGdOM.JkUBTwucdf3SU0i1"
-  - name: "Battlecry: Dread Presence"
+  - name: Dread Presence
     type: ability
     _id: AZNRq71bTx09o9Ja
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -534,8 +530,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        self: false
+        dn: 5
+        type: resolve
+        specification: fear
     effects: []
     folder: null
     sort: 0
@@ -584,7 +582,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!6zFBP3fHIIaiGdOM.jX1YuPUAg4O6tjgc"
-  - name: "Ruin: Necrotic Grasp"
+  - name: Necrotic Grasp
     type: ability
     _id: Z4uEeFLnnpVrekic
     img: modules/wng-core/assets/icons/abilities/ability.webp

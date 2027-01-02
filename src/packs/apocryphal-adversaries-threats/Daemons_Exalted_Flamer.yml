@@ -214,7 +214,7 @@ system:
       bonus: 0
       max: 14
     determination:
-      bonus: -1
+      bonus: 0
       total: 0
     shock:
       value: 0
@@ -244,7 +244,7 @@ system:
       fourth: E
       fifth: E
   resources:
-    ruin: 0
+    ruin: 1
   corruption:
     current: 0
   notes: <p>Exalted Flamer of Tzeentch — a champion Flamer wielding Blue and Pink Fire; sometimes crews a Burning Chariot.</p>
@@ -256,13 +256,14 @@ prototypeToken:
   prependAdjective: false
   texture:
     src: icons/creatures/magical/spirit-fire-orange.webp
-    scaleX: 2
-    scaleY: 2
+    scaleX: 1
+    scaleY: 1
     offsetX: 0
     offsetY: 0
     rotation: 0
   width: 2
   height: 2
+  depth: 2
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: CHAOS
     type: keyword
     _id: 0KtWWBt9ruivDx3e
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A creature of Chaos.</p>
     effects: []
@@ -297,7 +298,7 @@ items:
   - name: DAEMON
     type: keyword
     _id: k5ubyd8CxgF6Ldu4
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A daemon of the Warp.</p>
     effects: []
@@ -310,9 +311,10 @@ items:
   - name: TZEENTCH
     type: keyword
     _id: rqqt5iaDnWVgqFq6
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A daemon of Tzeentch, the Changer of Ways.</p>
+      group: MARK OF CHAOS
     effects: []
     folder: null
     sort: 0
@@ -323,7 +325,7 @@ items:
   - name: PSYKER
     type: keyword
     _id: 07PSCDuZrKwd0yfT
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A psychically-active being.</p>
     effects: []
@@ -371,7 +373,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 11
+        base: 0
         bonus: 0
         rank: none
       ed:
@@ -439,8 +441,6 @@ items:
       traits:
         - name: assault
         - name: corrupting
-          custom: true
-          display: Corrupting
       upgrades: []
     effects: []
     folder: null
@@ -488,8 +488,6 @@ items:
       traits:
         - name: assault
         - name: corrupting
-          custom: true
-          display: Corrupting
         - name: flamer
       upgrades: []
     effects: []
@@ -541,7 +539,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>This Threat uses Psychic Mastery instead of Ballistic Skill when making ranged attacks.</p>
+      description: <p>The Threat uses Psychic Mastery instead of Ballistic Skill when making ranged attacks.</p>
       display: true
     effects: []
     folder: null
@@ -558,7 +556,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>DAEMON Threats with this ability have two Resilience values — one against melee attacks, one against ranged — neither modified by an attack's AP (they may be replaced by other armour). DAEMONS may roll Determination against Mortal Wounds; wounds negated by Determination are ignored instead of being converted to Shock. See page 7.</p>
+      description: <p>The denizens of the warp do not have a true physical form; they are beings of energy, given fell shape and terrible purpose. Such a creature defies the natural laws of the universe, and many of the most powerful weapons are all but useless against them.</p><p>All DAEMON Threats with this ability have two Resilience values, one which applies against melee attacks, the other of which applies against shooting attacks. These Resilience values are not modified by an attack’s AP but may be replaced by other armour. In addition, DAEMONS may roll Determination against Mortal Wounds, and any Wounds negated by Determination are ignored instead of being converted to Shock.</p>
       display: true
     effects: []
     folder: null
@@ -567,7 +565,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!hmJUbSLBltrKywKD.5l2lVJkkHDQPHvc2"
-  - name: "Battlecry: Daemonic Terror"
+  - name: Daemonic Terror
     type: ability
     _id: LUdwtfxsh7qe3rHQ
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -578,7 +576,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Anyone who can see this Threat must make a DN 4 Fear Test. See page 7.</p>
+      description: "<p>Anyone who can see this Threat must make a DN4 Fear Test.</p><p>Where multiple Daemons are present, do not roll once for each DAEMON. Rather, take the highest Fear or Terror DN from amongst all the Daemons present, and increase it by +1 for each of the following: Each DAEMON Adversary or Elite after the first. Every 10 DAEMON Troops within Mobs. Characters must take a Fear Test, with that adjusted DN at the start of the scene. If any DAEMON present in the scene causes Terror, then the characters must take a Terror test instead.</p>"
       display: true
       abilityType: battlecry
       traits: []
@@ -599,8 +597,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        self: false
+        dn: 4
+        type: resolve
+        specification: fear
     effects: []
     folder: null
     sort: 0
@@ -619,7 +619,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>This Threat attempts to use Psyniscience.</p>
+      description: <p>The Flamer attempts to use Psyniscience.</p>
       display: true
       abilityType: action
       traits: []
@@ -649,7 +649,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!hmJUbSLBltrKywKD.ozdp7BwOSokFJWZF"
-  - name: "Ruin: Burning Warpfire"
+  - name: Burning Warpfire
     type: ability
     _id: z2pxtWlUSFgfyeJV
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -701,7 +701,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Daemonic Aura. Spend 1 Ruin to roll 5d6. This Threat may roll Determination against Mortal Wounds; wounds negated are ignored instead of being converted to Shock.</p>
+      description: <p>@UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-threats.Actor.hmJUbSLBltrKywKD.Item.5l2lVJkkHDQPHvc2]{Daemonic Aura}. Spend 1 Ruin to roll 6d6.</p>
       display: true
       abilityType: determination
       traits: []

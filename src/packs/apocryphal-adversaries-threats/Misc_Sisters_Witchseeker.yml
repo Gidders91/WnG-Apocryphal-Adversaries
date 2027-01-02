@@ -114,7 +114,7 @@ system:
     investigation:
       label: SKILL.INVESTIGATION
       attribute: intellect
-      rating: 5
+      rating: 4
       base: 0
       bonus: 0
       cost: 0
@@ -214,7 +214,7 @@ system:
       bonus: 0
       max: 9
     determination:
-      bonus: 2
+      bonus: 0
       total: 0
     shock:
       value: 0
@@ -244,7 +244,7 @@ system:
       fourth: E
       fifth: T
   resources:
-    ruin: 0
+    ruin: 1
   corruption:
     current: 0
   notes: <p>Anathema Psykana Witchseeker — flamer-armed Sisters of Silence deployed for close-range purging of psykers, abhumans and criminals.</p>
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: IMPERIUM
     type: keyword
     _id: 0UQWRxDVnDnFIluo
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/ui/aquila-white.webp
     system:
       description: <p>A servant of the Imperium.</p>
     effects: []
@@ -297,7 +298,7 @@ items:
   - name: ADEPTUS ASTRA TELEPATHICA
     type: keyword
     _id: yIqOqp5AFQUzcv9l
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/ui/aquila-white.webp
     system:
       description: <p>Of the Adeptus Astra Telepathica.</p>
     effects: []
@@ -310,7 +311,7 @@ items:
   - name: ANATHEMA PSYKANA
     type: keyword
     _id: Bitya0LOF9inC2zx
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/ui/aquila-white.webp
     system:
       description: <p>A Sister of Silence (Anathema Psykana) — a psychic null.</p>
     effects: []
@@ -382,8 +383,7 @@ items:
         - name: assault
         - name: flamer
         - name: inflict
-          custom: true
-          display: Inflict (Pinned 3)
+          rating: Pinned 3
       upgrades: []
     effects: []
     folder: null
@@ -408,7 +408,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 9
+        base: 3
         bonus: 0
         rank: none
       ed:
@@ -466,15 +466,15 @@ items:
         base: 0
         bonus: 0
         rank: none
-      category: ranged
+      category: grenade-missile
       range:
         short: 0
-        medium: 0
-        long: 0
+        medium: 24
+        long: 24
         melee: 0
-        thrown: null
+        thrown: 4
       ammo: ""
-      salvo: null
+      salvo: 0
       traits:
         - name: blast
           rating: 6
@@ -514,7 +514,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>This Threat may not be affected by Psychic Powers, and any PSYKER attempting or targeting a psychic power within 5m adds +3 DN.</p>
+      description: <p>This Threat may not be affected by Psychic Powers, and any PSYKER attempting or targeting a psychic power within 5m add +3 DN.</p>
       display: true
     effects: []
     folder: null
@@ -540,7 +540,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!kGmMmSHr7onyP0ZS.xrfgJDcB6iCEr1Dz"
-  - name: "Battlecry: Witchseeker"
+  - name: Witchseeker
     type: ability
     _id: KhrKeTlC2oH1EbLd
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -572,8 +572,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        self: false
+        dn: 3
+        type: resolve
+        specification: fear
     effects: []
     folder: null
     sort: 0
@@ -581,7 +583,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!kGmMmSHr7onyP0ZS.KhrKeTlC2oH1EbLd"
-  - name: "Reaction: Creeping Dread"
+  - name: Creeping Dread
     type: ability
     _id: SqImdOGoJo83Fk30
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -590,7 +592,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>When an enemy makes an attack while within 6m, the Threat may spend 1 Ruin to inflict the Hindered (2) condition on the attacker as a Reflexive Action.</p>
       display: true

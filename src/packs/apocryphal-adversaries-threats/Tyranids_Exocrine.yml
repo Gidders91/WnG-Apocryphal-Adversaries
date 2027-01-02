@@ -29,14 +29,14 @@ system:
     initiative:
       label: ATTRIBUTE.INITIATIVE
       rating: 0
-      base: 3
+      base: 4
       bonus: 0
       cost: 0
       total: 0
     willpower:
       label: ATTRIBUTE.WILLPOWER
       rating: 0
-      base: 7
+      base: 6
       bonus: 0
       cost: 0
       total: 0
@@ -106,7 +106,7 @@ system:
     intimidation:
       label: SKILL.INTIMIDATION
       attribute: willpower
-      rating: 1
+      rating: 2
       base: 0
       bonus: 0
       cost: 0
@@ -122,7 +122,7 @@ system:
     leadership:
       label: SKILL.LEADERSHIP
       attribute: willpower
-      rating: 1
+      rating: 2
       base: 0
       bonus: 0
       cost: 0
@@ -154,7 +154,7 @@ system:
     psychicMastery:
       label: SKILL.PSYCHIC_MASTERY
       attribute: willpower
-      rating: 1
+      rating: 2
       base: 0
       bonus: 0
       cost: 0
@@ -178,7 +178,7 @@ system:
     survival:
       label: SKILL.SURVIVAL
       attribute: willpower
-      rating: 1
+      rating: 2
       base: 0
       bonus: 0
       cost: 0
@@ -194,7 +194,7 @@ system:
     weaponSkill:
       label: SKILL.WEAPON_SKILL
       attribute: initiative
-      rating: 5
+      rating: 4
       base: 0
       bonus: 0
       cost: 0
@@ -256,13 +256,14 @@ prototypeToken:
   prependAdjective: false
   texture:
     src: icons/creatures/mammals/beast-horned-scaled-glowing-orange.webp
-    scaleX: 4
-    scaleY: 4
+    scaleX: 1
+    scaleY: 1
     offsetX: 0
     offsetY: 0
     rotation: 0
   width: 4
   height: 4
+  depth: 4
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -300,6 +301,7 @@ items:
     img: icons/svg/biohazard.svg
     system:
       description: <p>Replace with the Hive Fleet keyword (Behemoth, Gorgon, Hydra, Jormungandr, Kraken, Kronos, Leviathan&hellip;).</p>
+      group: HIVE FLEET
     effects: []
     folder: null
     sort: 0
@@ -450,7 +452,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 17
+        base: 3
         bonus: 0
         rank: none
       ed:
@@ -487,7 +489,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Instinctive Behaviour (Lurk): unless within range of a Synapse Creature, at the start of its turn the creature must pass a DN3 Resolve test or become Pinned as it seeks cover. See page 5.</p>"
+      description: <p>Unless controlled or coordinated by the domineering will of the Hive Mind, many Tyranid organisms will revert to animalistic instincts.</p><p>At the start of the creature’s turn, it must pass a Resolve test (DN 3) or act according to that instinct; if the Resolve test is passed, the creature may act freely. If the creature is part of a mob, then the whole mob makes a single Resolve test.</p><p>Tyranids with the Lurk instinct are driven by their survival instincts to seek out cover, hiding themselves away and attacking only when threatened. A Tyranid with the Lurk instinct becomes pinned.</p>
       display: true
     effects: []
     folder: null
@@ -504,7 +506,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Monstrous Creature: This Threat is immune to the Fear, Terror, Pinned, and Staggered conditions.</p>"
+      description: <p>This Threat is immune to the Fear, Terror, Pinned, and Staggered conditions.</p>
       display: true
     effects: []
     folder: null
@@ -530,7 +532,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!eWxJKAkeN8FNDBU1.X6Qa117TuYxCMIz7"
-  - name: "Battlecry: Terrifying Bombardment"
+  - name: Terrifying Bombardment
     type: ability
     _id: lllm02OBwQAL5uDc
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -541,7 +543,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>The Threat makes a ranged attack against the nearest enemy it can see (no attack options). Then anyone that can see this Threat must make a DN3 Terror test.</p>
+      description: <p>The Threat makes a ranged attack against the nearest enemy it can see (it cannot use any attack options). Then, Anyone that can see this Threat must make a DN 3 Terror Test.</p>
       display: true
       abilityType: battlecry
       traits: []
@@ -562,8 +564,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        self: false
+        dn: 3
+        type: resolve
+        specification: terror
     effects: []
     folder: null
     sort: 0
@@ -582,7 +586,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>If the Exocrine Aims, it may attack twice with its Bio-Plasmic Cannon (in either mode).</p>
+      description: <p>If the Exocrine Aims, then it may attack twice with its Bio-Plasmic Cannon (in either mode).</p>
       display: true
       abilityType: action
       traits: []
@@ -653,7 +657,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!eWxJKAkeN8FNDBU1.BB8lBInU7SyUdkVx"
-  - name: "Annihilation: Death Throes"
+  - name: Death Throes
     type: ability
     _id: V2W1gkUpGYZcSxV3
     img: modules/wng-core/assets/icons/abilities/ability.webp

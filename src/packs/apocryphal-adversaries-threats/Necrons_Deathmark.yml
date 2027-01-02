@@ -58,7 +58,7 @@ system:
     athletics:
       label: SKILL.ATHLETICS
       attribute: strength
-      rating: 0
+      rating: 3
       base: 0
       bonus: 0
       cost: 0
@@ -82,7 +82,7 @@ system:
     cunning:
       label: SKILL.CUNNING
       attribute: fellowship
-      rating: 0
+      rating: 8
       base: 0
       bonus: 0
       cost: 0
@@ -90,7 +90,7 @@ system:
     deception:
       label: SKILL.DECEPTION
       attribute: fellowship
-      rating: 0
+      rating: 8
       base: 0
       bonus: 0
       cost: 0
@@ -98,7 +98,7 @@ system:
     insight:
       label: SKILL.INSIGHT
       attribute: fellowship
-      rating: 0
+      rating: 8
       base: 0
       bonus: 0
       cost: 0
@@ -106,7 +106,7 @@ system:
     intimidation:
       label: SKILL.INTIMIDATION
       attribute: willpower
-      rating: 0
+      rating: 3
       base: 0
       bonus: 0
       cost: 0
@@ -114,7 +114,7 @@ system:
     investigation:
       label: SKILL.INVESTIGATION
       attribute: intellect
-      rating: 0
+      rating: 7
       base: 0
       bonus: 0
       cost: 0
@@ -122,7 +122,7 @@ system:
     leadership:
       label: SKILL.LEADERSHIP
       attribute: willpower
-      rating: 0
+      rating: 3
       base: 0
       bonus: 0
       cost: 0
@@ -130,7 +130,7 @@ system:
     medicae:
       label: SKILL.MEDICAE
       attribute: intellect
-      rating: 0
+      rating: 7
       base: 0
       bonus: 0
       cost: 0
@@ -138,7 +138,7 @@ system:
     persuasion:
       label: SKILL.PERSUASION
       attribute: fellowship
-      rating: 0
+      rating: 8
       base: 0
       bonus: 0
       cost: 0
@@ -146,7 +146,7 @@ system:
     pilot:
       label: SKILL.PILOT
       attribute: agility
-      rating: 0
+      rating: 4
       base: 0
       bonus: 0
       cost: 0
@@ -154,7 +154,7 @@ system:
     psychicMastery:
       label: SKILL.PSYCHIC_MASTERY
       attribute: willpower
-      rating: 0
+      rating: 3
       base: 0
       bonus: 0
       cost: 0
@@ -162,7 +162,7 @@ system:
     scholar:
       label: SKILL.SCHOLAR
       attribute: intellect
-      rating: 0
+      rating: 7
       base: 0
       bonus: 0
       cost: 0
@@ -170,7 +170,7 @@ system:
     stealth:
       label: SKILL.STEALTH
       attribute: agility
-      rating: 0
+      rating: 4
       base: 0
       bonus: 0
       cost: 0
@@ -178,7 +178,7 @@ system:
     survival:
       label: SKILL.SURVIVAL
       attribute: willpower
-      rating: 0
+      rating: 3
       base: 0
       bonus: 0
       cost: 0
@@ -186,7 +186,7 @@ system:
     tech:
       label: SKILL.TECH
       attribute: intellect
-      rating: 0
+      rating: 7
       base: 0
       bonus: 0
       cost: 0
@@ -194,7 +194,7 @@ system:
     weaponSkill:
       label: SKILL.WEAPON_SKILL
       attribute: initiative
-      rating: 0
+      rating: 5
       base: 0
       bonus: 0
       cost: 0
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -300,6 +301,7 @@ items:
     img: modules/wng-xenos/assets/tokens/popout/necron-dynasties.webp
     system:
       description: <p>Replace with the Necron's dynasty keyword (Mephrit, Nephrekh, Nihilakh, Novokh, Sautekh, Szarekhan&hellip;).</p>
+      group: DYNASTY
     effects: []
     folder: null
     sort: 0
@@ -372,8 +374,7 @@ items:
         - name: sniper
           rating: 2
         - name: mortal
-          custom: true
-          display: Mortal (1)
+          rating: "1"
       upgrades: []
     effects: []
     folder: null
@@ -390,7 +391,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Ancient Machines: Necrons cannot suffer Shock. When a Necron rolls Determination, negated Wounds are ignored rather than causing Shock.</p>"
+      description: <p>The frailties of flesh are a distant memory at best for the Necrons.</p><p>Necrons cannot suffer Shock. When a Necron rolls Determination, negated Wounds are ignored, rather than causing Shock.</p>
       display: true
     effects: []
     folder: null
@@ -399,7 +400,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!zLR3RgITc2Wc7LrZ.coL6PG4OPjCkjMFC"
-  - name: "Battlecry: Hunter's Mark"
+  - name: Hunter's Mark
     type: ability
     _id: 44EmxGVQScvfPsXG
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -410,9 +411,9 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>The Threat marks one character it can see (invisible to all but the Threat, perceived over any distance/obstacle; fades after an hour or when the target dies). Against a marked target, a Deathmark adds +4d to Awareness tests and +3 ED to the damage of its attacks.</p>
+      description: <p>The Threat marks one character it can see. This mark is invisible to everyone but the Threat, who can perceive it over any distance or through any obstacle. The mark fades after an hour or when the target is dead. Against a marked target, a Deathmark adds +4d to Awareness tests, and adds +3 ED to the damage of its attacks.</p>
       display: true
-      abilityType: ""
+      abilityType: battlecry
       traits: []
       damage:
         base: 0
@@ -440,7 +441,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!zLR3RgITc2Wc7LrZ.44EmxGVQScvfPsXG"
-  - name: "Ruin: Hyperspace Hunter"
+  - name: Hyperspace Hunter
     type: ability
     _id: G17NaEUvdLsSrfii
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -451,9 +452,9 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>As a Ruin Action, the Threat may emerge from its dimensional oubliette, appearing anywhere on the battlefield. Regain 1 Ruin to have it vanish back to that dimension.</p>
+      description: <p>As a Ruin Action, the Threat may emerge from their dimensional oubliette, appearing anywhere on the battlefield. Regain 1 Ruin to have the Threat vanish, returning to that dimension.</p>
       display: true
-      abilityType: ""
+      abilityType: ruin
       traits: []
       damage:
         base: 0
@@ -492,7 +493,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Spend 1 Ruin to roll 7d6. Ancient Machines.</p>
+      description: <p>Spend 1 Ruin to roll 7d6. @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-threats.Actor.zLR3RgITc2Wc7LrZ.Item.coL6PG4OPjCkjMFC]{Ancient Machines}.</p>
       display: true
       abilityType: determination
       traits: []
@@ -522,7 +523,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!zLR3RgITc2Wc7LrZ.68v9wgRI7WpCM1FO"
-  - name: "Annihilation: Reanimation Protocols"
+  - name: Reanimation Protocols
     type: ability
     _id: WwWNzxyImoSG2swp
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -533,9 +534,9 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Reanimation Protocols. When this Threat dies, roll 1d6; it heals 1 Wound for each Icon rolled (Exalted Icons heal 2). If it heals none, its remains vanish.</p>
+      description: <p>Roll 1d6 when this Threat dies; it heals 1 Wound for each Icon rolled.</p>
       display: true
-      abilityType: ""
+      abilityType: annihilation
       traits: []
       damage:
         base: 0

@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: IMPERIUM
     type: keyword
     _id: 89ZGd44vxNONPXT7
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/ui/aquila-white.webp
     system:
       description: <p>A servant of the Imperium.</p>
     effects: []
@@ -297,7 +298,7 @@ items:
   - name: ASTRA MILITARUM
     type: keyword
     _id: HZW8mvq1XWlnv8tC
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/astra-militarum.svg
     system:
       description: <p>A soldier of the Imperial Guard.</p>
     effects: []
@@ -310,9 +311,10 @@ items:
   - name: "[REGIMENT]"
     type: keyword
     _id: 2rbHgQFKHtbAPoSS
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/astra-militarum.svg
     system:
       description: <p>Replace with the regiment keyword.</p>
+      group: REGIMENT
     effects: []
     folder: null
     sort: 0
@@ -323,7 +325,7 @@ items:
   - name: VETERAN
     type: keyword
     _id: Va1O0374FEPZP5v9
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/astra-militarum.svg
     system:
       description: <p>A battle-hardened veteran Guardsman.</p>
     effects: []
@@ -395,8 +397,6 @@ items:
         - name: rapidFire
           rating: 1
         - name: reliable
-          custom: true
-          display: Reliable
       upgrades: []
     effects: []
     folder: null
@@ -421,7 +421,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 6
+        base: 2
         bonus: 0
         rank: none
       ed:
@@ -461,7 +461,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>As an Action, attempt a Medicae Test (DN 3) to heal an ally. On success, heal 1 Wound, +1 per Exalted Icon shifted.</p>
+      description: <p>As an Action, the Medic Veteran attempts a Medicae Test (DN3) to heal an ally. On success, heal 1 Wound, +1 per Exalted Icon shifted.</p>
       display: true
       abilityType: action
       traits: []
@@ -482,8 +482,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        dn: 3
+        type: skill
+        self: true
+        specification: medicae
     effects: []
     folder: null
     sort: 0
@@ -491,7 +493,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!MDHp9VEHGepkxOJU.hJutenUEnwwtkVYh"
-  - name: "Reaction: Medic!"
+  - name: Medic!
     type: ability
     _id: WFoNtJvJuwABTgeX
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -502,7 +504,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>When a [REGIMENT] ally within 6m reaches their Maximum Wounds, this Threat may make a normal move towards them and attempt a DN 5 Medicae test; on success, the patient recovers 1 Wound and survives the attack.</p>
+      description: <p>When a [REGIMENT] ally within 6m reaches their Maximum Wounds, this Threat may make a normal move towards them and attempt a DN5 Medicae test; on success, the patient recovers 1 Wound and survives the attack.</p>
       display: true
       abilityType: reaction
       traits: []
@@ -523,8 +525,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        dn: 5
+        type: skill
+        self: true
+        specification: medicae
     effects: []
     folder: null
     sort: 0
@@ -532,7 +536,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!MDHp9VEHGepkxOJU.WFoNtJvJuwABTgeX"
-  - name: "Wrath: Veteran"
+  - name: Veteran
     type: ability
     _id: Ci83uikMwPbcb9qg
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -543,7 +547,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>If this Threat scores a Wrath Critical when making an attack, it immediately adds 1 Ruin.</p>
+      description: <p>If this Threat scores a Wrath Critical when making an attack, they immediately add 1 Ruin.</p>
       display: true
       abilityType: wrath
       traits: []

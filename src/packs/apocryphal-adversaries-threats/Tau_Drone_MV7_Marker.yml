@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -349,7 +350,7 @@ items:
     system:
       quantity: 1
       rarity: common
-      description: "<p>Special: not a damaging weapon. On a hit, place the Marked condition on the target (a ranged attack vs a Marked target gains +2 bonus dice). See page 6.</p>"
+      description: "<p>Special: A successful attack with a Markerlight inflicts one instance of the Marked condition on the target. A character with a markerlight may fire the markerlight as part of a multi-action which includes another ranged attack with a different weapon.</p><p>MARKED: A ranged attack against a Marked character gains an additional +2 bonus dice. An instance of the Marked condition is removed when a ranged attack is made using a T’AU EMPIRE weapon against the character. A character removes all instances of the Marked condition on them at the end of their turn.</p>"
       value: 0
       keywords: ""
       equipped: true
@@ -380,8 +381,6 @@ items:
       salvo: 0
       traits:
         - name: markerlight
-          custom: true
-          display: Markerlight
       upgrades: []
     effects: []
     folder: null
@@ -398,7 +397,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Artificial Intelligence: a drone is immune to Fear, Terror, and all interaction-based skills. It can only perform Simple Actions in accordance with its programming or an operator’s instructions.</p>"
+      description: <p>A drone is immune to fear, terror, and all interaction-based skills. It can only perform simple actions in accordance with its programming or instructions given by an operator.</p>
       display: true
     effects: []
     folder: null
@@ -424,7 +423,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!k0hP3FD3U0lM3TCX.L9F5fKyYxR0xCVdF"
-  - name: "Reaction: Saviour Protocols"
+  - name: Saviour Protocols
     type: ability
     _id: 7M8OAXr802uye2uS
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -435,7 +434,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>If an allied T’au within 5m is the target of an attack, the Drone may attempt an Agility test (DN 3); on success it interposes and becomes the target of the attack instead. Only one drone may attempt this per attack.</p>
+      description: <p>If an allied T’au within 5m is the target of an attack, the Drone may attempt an Agility test (DN 3). If it succeeds, it interposes itself, and becomes the target of the attack instead. If multiple drones are within range to do this, only one drone may make the attempt.</p>
       display: true
       abilityType: reaction
       traits: []
@@ -456,8 +455,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        dn: 3
+        type: attribute
+        self: true
+        specification: agility
     effects: []
     folder: null
     sort: 0

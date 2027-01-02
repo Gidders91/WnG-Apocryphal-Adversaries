@@ -43,7 +43,7 @@ system:
     intellect:
       label: ATTRIBUTE.INTELLECT
       rating: 0
-      base: 2
+      base: 3
       bonus: 0
       cost: 0
       total: 0
@@ -66,7 +66,7 @@ system:
     awareness:
       label: SKILL.AWARENESS
       attribute: intellect
-      rating: 4
+      rating: 3
       base: 0
       bonus: 0
       cost: 0
@@ -114,7 +114,7 @@ system:
     investigation:
       label: SKILL.INVESTIGATION
       attribute: intellect
-      rating: 3
+      rating: 2
       base: 0
       bonus: 0
       cost: 0
@@ -130,7 +130,7 @@ system:
     medicae:
       label: SKILL.MEDICAE
       attribute: intellect
-      rating: 3
+      rating: 2
       base: 0
       bonus: 0
       cost: 0
@@ -162,7 +162,7 @@ system:
     scholar:
       label: SKILL.SCHOLAR
       attribute: intellect
-      rating: 3
+      rating: 2
       base: 0
       bonus: 0
       cost: 0
@@ -186,7 +186,7 @@ system:
     tech:
       label: SKILL.TECH
       attribute: intellect
-      rating: 3
+      rating: 2
       base: 0
       bonus: 0
       cost: 0
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: IMPERIUM
     type: keyword
     _id: 00WwVAoVzzln19ng
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/ui/aquila-white.webp
     system:
       description: <p>A servant of the Imperium.</p>
     effects: []
@@ -297,7 +298,7 @@ items:
   - name: ASTRA MILITARUM
     type: keyword
     _id: Ea6SylPtqk1S4TQu
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/astra-militarum.svg
     system:
       description: <p>A soldier of the Imperial Guard.</p>
     effects: []
@@ -310,9 +311,10 @@ items:
   - name: "[REGIMENT]"
     type: keyword
     _id: ZJSedwxKgEmIjfe1
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/astra-militarum.svg
     system:
       description: <p>Replace with the regiment keyword.</p>
+      group: REGIMENT
     effects: []
     folder: null
     sort: 0
@@ -323,7 +325,7 @@ items:
   - name: VETERAN
     type: keyword
     _id: CSzTcVFBcC1HZODO
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/astra-militarum.svg
     system:
       description: <p>A battle-hardened veteran Guardsman.</p>
     effects: []
@@ -395,8 +397,6 @@ items:
         - name: sniper
           rating: 1
         - name: reliable
-          custom: true
-          display: Reliable
       upgrades: []
     effects: []
     folder: null
@@ -421,7 +421,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 6
+        base: 2
         bonus: 0
         rank: none
       ed:
@@ -458,7 +458,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>A Veteran Sniper may issue orders as per Voice of Command, but only to other [REGIMENT] VETERANs.</p>
+      description: <p>A Veteran Sniper may issue orders as per @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.aPCIjSCAbb2zqAoa]{Voice of Command}, but only to other [REGIMENT] VETERANs.</p>
       display: true
     effects: []
     folder: null
@@ -467,7 +467,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!Mi8n9AcQ8hchW0Gl.gmzbl6YcltYOuK80"
-  - name: "Battlecry: Vantage Point"
+  - name: Vantage Point
     type: ability
     _id: pRA3NV3haMhqXKe2
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -508,7 +508,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!Mi8n9AcQ8hchW0Gl.pRA3NV3haMhqXKe2"
-  - name: "Wrath: Deadeye Shot"
+  - name: Deadeye Shot
     type: ability
     _id: wFeyJtooKfPp4PUV
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -519,7 +519,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>If this Threat scores a Wrath Critical when making a ranged attack, it also inflicts 1d3 Mortal Wounds.</p>
+      description: <p>If this Threat scores a Wrath Critical when making a ranged attack, they also inflict 1d3 Mortal Wounds.</p>
       display: true
       abilityType: wrath
       traits: []
@@ -590,6 +590,252 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!Mi8n9AcQ8hchW0Gl.CArcCxLUy3RbSFMv"
+  - name: First Rank, Fire! Second Rank, Fire!
+    type: ability
+    _id: DAtTblIHjaV0vDHU
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The target Threat immediately makes a ranged attack, but they may only make these attacks with lasguns, lascarbines, or hot-shot lasguns. These attacks are counted as a Salvo attack, gain one of the benefits of having spent ammunition, and they gain the Sustained quality (each Exalted Icon rolled on the attack grants the attack one additional die; extra dice may not themselves generate bonus dice).</p>
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 1
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!Mi8n9AcQ8hchW0Gl.DAtTblIHjaV0vDHU"
+  - name: Take Aim!
+    type: ability
+    _id: IYr2O0yYmEC3asx3
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The target Threat immediately makes a ranged attack, which counts as being aimed. In addition, the attack’s AP is improved by 1 (i.e., from AP -1 to AP -2).</p>
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 2
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!Mi8n9AcQ8hchW0Gl.IYr2O0yYmEC3asx3"
+  - name: Fix Bayonets!
+    type: ability
+    _id: jdDg0FpG8roYQhbu
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The target Threat immediately makes a Charge action. The attack made during this action gains +2ED and improves its AP by 1 (i.e., from AP -1 to AP -2).</p>
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 3
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!Mi8n9AcQ8hchW0Gl.jdDg0FpG8roYQhbu"
+  - name: Take Cover!
+    type: ability
+    _id: ztBiXTf5TIOycbZO
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The target Threat makes a normal move towards cover. Once in cover, the Threat’s Defence is increased by an additional +1 (over and above the normal benefits of cover) until the start of that Threat’s next turn.</p>
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 4
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!Mi8n9AcQ8hchW0Gl.ztBiXTf5TIOycbZO"
+  - name: Move! Move! Move!
+    type: ability
+    _id: wX3UOnkemnD0YEd7
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The Threat makes an immediate Run move, increasing their Speed by +1d3 for this action.</p>
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 5
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!Mi8n9AcQ8hchW0Gl.wX3UOnkemnD0YEd7"
+  - name: Suppression Fire!
+    type: ability
+    _id: dn8WhGH4OdopL2zx
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The Threat makes an Interaction Attack using Ballistic Skill using one of its ranged weapons, against the enemy’s Resolve. The weapon’s normal range, and range modifiers apply. If the attack is successful, the enemy is Pinned as well as either Hindered or Vulnerable.</p>
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 6
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!Mi8n9AcQ8hchW0Gl.dn8WhGH4OdopL2zx"
 effects: []
 sort: 0
 ownership:

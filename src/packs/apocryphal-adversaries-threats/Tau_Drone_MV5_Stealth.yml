@@ -201,10 +201,10 @@ system:
       total: 0
   combat:
     defense:
-      bonus: 2
+      bonus: 0
       total: 0
     defence:
-      bonus: 2
+      bonus: 0
       total: 0
     resilience:
       bonus: 0
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -350,7 +351,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Artificial Intelligence: a drone is immune to Fear, Terror, and all interaction-based skills. It can only perform Simple Actions in accordance with its programming or an operator’s instructions.</p>"
+      description: <p>A drone is immune to fear, terror, and all interaction-based skills. It can only perform simple actions in accordance with its programming or instructions given by an operator.</p>
       display: true
     effects: []
     folder: null
@@ -367,7 +368,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>The Stealth Drone’s Defence is increased by +2 (included). If the drone’s user is within 5m of one or more of their Stealth Drones, the user also adds +2 to their Defence.</p>
+      description: <p>The Stealth Drone’s Defence is increased by +2. In addition, if the drone’s user is within 5 metres of one or more of their Stealth Drones, the user adds +2 to their Defence as well.</p>
       display: true
     effects: []
     folder: null
@@ -376,7 +377,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!qwMYILB2TrdQWtC6.58VnIjOnFHf6dRb7"
-  - name: "Reaction: Saviour Protocols"
+  - name: Saviour Protocols
     type: ability
     _id: RFfVgyNu2UarBEGV
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -387,7 +388,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>If an allied T’au within 5m is the target of an attack, the Drone may attempt an Agility test (DN 3); on success it interposes and becomes the target of the attack instead. Only one drone may attempt this per attack.</p>
+      description: <p>If an allied T’au within 5m is the target of an attack, the Drone may attempt an Agility test (DN 3). If it succeeds, it interposes itself, and becomes the target of the attack instead. If multiple drones are within range to do this, only one drone may make the attempt.</p>
       display: true
       abilityType: reaction
       traits: []
@@ -408,8 +409,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        dn: 3
+        type: attribute
+        self: true
+        specification: agility
     effects: []
     folder: null
     sort: 0

@@ -214,7 +214,7 @@ system:
       bonus: 0
       max: 9
     determination:
-      bonus: 6
+      bonus: 0
       total: 0
     shock:
       value: 0
@@ -244,7 +244,7 @@ system:
       fourth: A
       fifth: A
   resources:
-    ruin: 0
+    ruin: 5
   corruption:
     current: 0
   notes: <p>Archon — the lord of a Drukhari Kabal and a true power of Commorragh, surviving the byzantine intrigues of the Dark City through cunning and cruelty; shielded by an invulnerable Shadow Field.</p>
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: AELDARI
     type: keyword
     _id: HQucLiAG5p9lCytR
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/aeldari.svg
     system:
       description: <p>A member of the ancient Aeldari race.</p>
     effects: []
@@ -297,7 +298,7 @@ items:
   - name: DRUKHARI
     type: keyword
     _id: 6Vjfl0KdtwKgvg6n
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/aeldari.svg
     system:
       description: <p>A Drukhari (Dark Eldar) of Commorragh, sustained by the suffering and pain of others.</p>
     effects: []
@@ -310,9 +311,10 @@ items:
   - name: "[KABAL]"
     type: keyword
     _id: 9dqhhk56LU89buUr
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/aeldari.svg
     system:
       description: <p>Replace with the Kabal keyword (Black Heart, Poisoned Tongue, Flayed Skull, Obsidian Rose&hellip;). Free agents lack this keyword.</p>
+      group: KABAL
     effects: []
     folder: null
     sort: 0
@@ -327,13 +329,14 @@ items:
     system:
       quantity: 1
       rarity: common
-      description: <p>*8 AR — invulnerable; the Shadow Field. See the Shadow Field talent for the fail-state.</p>
+      description: <p>*8 AR.</p>
       value: 0
       keywords: ""
       equipped: true
       rating: 8
       base: 0
-      traits: []
+      traits:
+        - name: powerField
       invulnerable: true
     effects: []
     folder: null
@@ -342,6 +345,28 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!a695K8JYD3OyhHa2.dBOhtVjHpSWvnuFl"
+  - name: Kabalite Armour
+    type: armour
+    _id: TPPOculQs4Pq6aBd
+    img: modules/wng-core/assets/icons/armour/armour.webp
+    system:
+      quantity: 1
+      rarity: common
+      description: <p>4 AR.</p>
+      value: 0
+      keywords: ""
+      equipped: true
+      rating: 4
+      base: 0
+      traits: []
+      invulnerable: false
+    effects: []
+    folder: null
+    sort: 0
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!a695K8JYD3OyhHa2.TPPOculQs4Pq6aBd"
   - name: Splinter Pistol
     type: weapon
     _id: kGCjnJp3AChGPP9c
@@ -379,10 +404,7 @@ items:
       ammo: ""
       salvo: 2
       traits:
-        - &ref_0
-          name: fleshbane
-          custom: true
-          display: Fleshbane
+        - name: fleshbane
         - name: pistol
       upgrades: []
     effects: []
@@ -408,7 +430,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 9
+        base: 5
         bonus: 0
         rank: none
       ed:
@@ -501,7 +523,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 7
+        base: 3
         bonus: 0
         rank: none
       ed:
@@ -523,7 +545,7 @@ items:
       salvo: 0
       traits:
         - name: agonising
-        - *ref_0
+        - name: fleshbane
       upgrades: []
     effects: []
     folder: null
@@ -548,7 +570,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 8
+        base: 4
         bonus: 0
         rank: none
       ed:
@@ -570,8 +592,7 @@ items:
       salvo: 0
       traits:
         - name: mortal
-          custom: true
-          display: Mortal (d3)
+          rating: 1d3
       upgrades: []
     effects: []
     folder: null
@@ -596,7 +617,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 7
+        base: 3
         bonus: 0
         rank: none
       ed:
@@ -617,10 +638,9 @@ items:
       ammo: ""
       salvo: 0
       traits:
-        - *ref_0
+        - name: fleshbane
         - name: inflict
-          custom: true
-          display: Inflict (Poisoned 7)
+          rating: Poisoned 7
       upgrades: []
     effects: []
     folder: null
@@ -637,7 +657,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Blade Artist: when this Drukhari makes a melee attack, increase the weapon’s AP by 1 (e.g. −1 to −2) if they shift one or more Icons on the attack. Stacks with Rending. See page 6.</p>"
+      description: <p>Even the least of Drukhari are experts with a blade, for any amongst their kind who do not master it are liable to find themselves slain by those who do.</p><p>When a Drukhari threat makes an attack with a melee weapon, increase the weapon’s AP by 1 (i.e., from -1 to -2) if they shift one or more Icons on the attack. This stacks with effects such as the Rending weapon trait.</p>
       display: true
     effects: []
     folder: null
@@ -671,7 +691,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Allied threats with the [KABAL] or INCUBI keywords within 12m may re-roll rolls of 1 on all attacks.</p>
+      description: <p>Allied threats with the [KABAL] or INCUBI keywords within 12 metres may re-roll rolls of 1 on all attacks.</p>
       display: true
     effects: []
     folder: null
@@ -688,7 +708,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p><strong>Power Through Pain.</strong> <em>Harvesting Pain:</em> each time a DRUKHARI Threat or Mob kills an enemy, or causes one to become Wounded, Exhausted, Pinned, or to suffer the Fear or Terror condition, gain 1 Pain Token — a general pool usable by any DRUKHARI Threat or Mob in the scene (never gained from unliving enemies).</p><p><em>Spending Pain Tokens:</em> <strong>Tormentor’s Fury</strong> (on a charge, 1 token: +Tier Speed and +Tier dice to the attack); <strong>Tormentor’s Majesty</strong> (Intimidation Interaction Attack, 1 token: +Tier dice and inflict Fear); <strong>Tormentor’s Might</strong> (melee attack, 1 token: +Tier Strength, increasing melee damage); <strong>Tormentor’s Supremacy</strong> (Determination, 1 token: +Tier dice, and wounds negated are ignored rather than converted to Shock); <strong>Tormentor’s Vigour</strong> (start of turn, 1 token: recover 1d3+Tier Wounds and all Shock); <strong>Tormentor’s Will</strong> (Resolve or Conviction Test, 1 token: automatically succeed). See page 7.</p>"
+      description: "<p>To the Drukhari, the sweet nectar of other thinking beings’ horror and suffering is as pleasing as the act of murder itself. But this is not merely satisfaction in their craft, but a deep metaphysical need, for the Drukhari feed on such anguish and suffering, revitalising themselves and staving off their eventual demise by drinking deep of the pain and despair of others, even as She Who Thirsts gnaws away at their souls.</p><p>Each time a DRUKHARI Threat or Mob kills an enemy, or causes an enemy to become Wounded, Exhausted, Pinned, or suffer the Fear or Terror conditions, gain 1 Pain Token—this is a general pool that can be used by any DRUKHARI Threat or Mob in the scene. They cannot gain Pain Tokens from unliving enemies.</p><p>DRUKHARI Threats and Mobs may spend Pain Tokens to gain various bonuses, listed below.</p><p>Tormentor’s Fury: When the DRUKHARI Threat or Mob charges, spend 1 Pain Token to add +Tier to their Speed and +Tier dice to the attack.</p><p>Tormentor’s Majesty: When the DRUKHARI Threat or Mob makes an Intimidation Interaction Attack, spend 1 Pain Token to add +Tier dice to the attack, and cause the target to suffer the Fear condition in addition to other effects.</p><p>Tormentor’s Might: When the DRUKHARI Threat or Mob makes a melee attack, spend 1 Pain Token to increase their Strength by +Tier. This also increases their melee damage.</p><p>Tormentor’s Supremacy: When the DRUKHARI Threat rolls Determination, spend 1 Pain Token to add +Tier dice, and any wounds negated are ignored rather than converted to Shock.</p><p>Tormentor’s Vigour: At the start of the DRUKHARI Threat’s turn, spend 1 Pain Token to recover 1d3+Tier Wounds and recover all Shock.</p><p>Tormentor’s Will: When the DRUKHARI Threat or Mob attempts a Resolve or Conviction Test, spend 1 Pain Token to automatically succeed.</p>"
       display: true
     effects: []
     folder: null
@@ -705,7 +725,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>The Archon has two Resilience/Determination values. While the Shadow Field holds, use Resilience 12 and roll 9d6 Determination (no Shock/Ruin cost, may cancel Mortal Wounds). The first time the Archon suffers any damage after rolling Determination, the Shadow Field fails: for the rest of the scene use Resilience 8 (Kabalite Armour 4 AR) and roll 3d6 Determination by spending 1 Ruin.</p>"
+      description: "<p>The Archon has two separate values for Resilience and Determination. At the start of a scene, use the first of these two values, representing the Archon’s Shadow Field. If, after rolling Determination, the Archon suffers any damage, the Shadow Field fails, and the Archon uses the second of its Resilience and Determination values for the remainder of the scene.</p><p>Resilience: 12 (Shadow Field: *8 AR) 8 (Kabalite Armour: 4 AR)</p>"
       display: true
     effects: []
     folder: null
@@ -714,7 +734,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!a695K8JYD3OyhHa2.zqVCWAmb4yEcR7Mf"
-  - name: "Wrath: Dread Slayer"
+  - name: Dread Slayer
     type: ability
     _id: WvipiXlBdbWdLLqT
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -755,7 +775,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!a695K8JYD3OyhHa2.WvipiXlBdbWdLLqT"
-  - name: "Ruin: Soul Trap"
+  - name: Soul Trap
     type: ability
     _id: 9vapLpbRPClowWs4
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -764,9 +784,9 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
-      description: <p>If an Archon kills a character, it may spend 1 Ruin to capture that character’s soul, adding +2 Strength and +2 Weapon Skill for the remainder of the scene.</p>
+      description: <p>If an Archon kills a character, it may spend 1 Ruin to capture that character’s soul, adding +2 to Strength and +2 to Weapon Skill for the remainder of the scene.</p>
       display: true
       abilityType: ruin
       traits: []
@@ -807,7 +827,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Shadow Field: roll 9d6 (no Shock or Ruin cost; may cancel Mortal Wounds). Once the Shadow Field fails, instead spend 1 Ruin to roll 3d6. See the Shadow Field talent.</p>"
+      description: "<p>Shadow Field: Roll 9d6; this does not cost Shock or Ruin and may cancel Mortal Wounds. Spend 1 Ruin to roll 3d6.</p>"
       display: true
       abilityType: determination
       traits: []
@@ -837,7 +857,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!a695K8JYD3OyhHa2.DgjK6hCjk28zp9Ls"
-  - name: "Annihilation: Deathless Vendetta"
+  - name: Deathless Vendetta
     type: ability
     _id: xcNnMEOmRYIsFXn7
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -848,7 +868,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>When this Threat dies, the GM gains 2 Ruin.</p>
+      description: <p>The Haemonculi long ago unlocked the secrets of revivification, restoring the dead to life even from only a few scraps of flesh and the tiniest wisp of soul. Such immortality is costly, however, and only the most powerful Commorrites can forge the pacts with Haemonculi covens necessary. Death is not the end for the wealthiest and most powerful Drukhari, and worlds have burned by Archons seeking to redress the indignity of a death at the hands of their lessers.</p><p>When this Threat dies, the GM gains 2 Ruin.</p>
       display: true
       abilityType: annihilation
       traits: []

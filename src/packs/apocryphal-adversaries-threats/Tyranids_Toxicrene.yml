@@ -256,13 +256,14 @@ prototypeToken:
   prependAdjective: false
   texture:
     src: icons/creatures/amphibians/bullfrog-glowing-green.webp
-    scaleX: 4
-    scaleY: 4
+    scaleX: 1
+    scaleY: 1
     offsetX: 0
     offsetY: 0
     rotation: 0
   width: 4
   height: 4
+  depth: 4
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -300,6 +301,7 @@ items:
     img: icons/svg/biohazard.svg
     system:
       description: <p>Replace with the Hive Fleet keyword (Behemoth, Gorgon, Hydra, Jormungandr, Kraken, Kronos, Leviathan&hellip;).</p>
+      group: HIVE FLEET
     effects: []
     folder: null
     sort: 0
@@ -383,8 +385,7 @@ items:
           rating: "10"
         - name: spread
         - name: inflict
-          custom: true
-          display: Inflict (Poisoned 5)
+          rating: Poisoned 5
       upgrades: []
     effects: []
     folder: null
@@ -409,7 +410,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 17
+        base: 3
         bonus: 0
         rank: none
       ed:
@@ -431,8 +432,7 @@ items:
       salvo: 0
       traits:
         - name: inflict
-          custom: true
-          display: Inflict (Poisoned 5)
+          rating: Poisoned 5
       upgrades: []
     effects: []
     folder: null
@@ -449,7 +449,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Instinctive Behaviour (Feed): unless within range of a Synapse Creature, at the start of its turn the creature must pass a DN3 Resolve test or become Frenzied and rampage toward the nearest prey. See page 5.</p>"
+      description: <p>Unless controlled or coordinated by the domineering will of the Hive Mind, many Tyranid organisms will revert to animalistic instincts.</p><p>At the start of the creature’s turn, it must pass a Resolve test (DN 3) or act according to that instinct; if the Resolve test is passed, the creature may act freely. If the creature is part of a mob, then the whole mob makes a single Resolve test.</p><p>Tyranids with the Feed instinct are driven by a voracious need to attack and consume, and they will rampage towards the nearest prey without thought for anything but sating appetites that will never be satisfied. A Tyranid with the Feed instinct becomes Frenzied.</p>
       display: true
     effects: []
     folder: null
@@ -466,7 +466,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Monstrous Creature: This Threat is immune to the Fear, Terror, Pinned, and Staggered conditions.</p>"
+      description: <p>This Threat is immune to the Fear, Terror, Pinned, and Staggered conditions.</p>
       display: true
     effects: []
     folder: null
@@ -483,7 +483,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Acid Blood: whenever a Toxicrene suffers 1 or more Wounds in melee, roll a d6: if the roll is equal to or less than the Wounds inflicted by that melee attack, the attacker suffers a Mortal Wound.</p>"
+      description: "<p>Whenever a Toxicrene suffers 1 or more wounds in melee, roll a d6: if the roll is equal to or less than the number of wounds inflicted by that attack, the attacker suffers a Mortal Wound.</p>"
       display: true
     effects: []
     folder: null
@@ -500,7 +500,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Every creature lacking the TYRANID keyword within 5m of a Toxicrene must, at the start of its turn, pass a Toughness Test (TN 5) or suffer the Poisoned condition. Objects/abilities that resist poisons and gases help this test.</p>
+      description: <p>Every creature which lacks the TYRANID keyword within 5 metres of a Toxicrene must, at the start of their turn, must pass a Toughness Test (TN 5) or suffer the Poisoned condition. Objects and abilities which resist poisons and gases help this Toughness test.</p>
       display: true
     effects: []
     folder: null
@@ -517,7 +517,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Any creature that gains the Poisoned condition from a Toxicrene suffers 1d3 Mortal Wounds at the start of each of its turns while so Poisoned.</p>
+      description: <p>Any creature which gains the Poisoned condition from a Toxicrene suffers 1d3 Mortal Wounds at the start of each of their turns while so Poisoned.</p>
       display: true
     effects: []
     folder: null
@@ -526,7 +526,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!wU0Nt5hHvLUhMDbK.EKZVu76JrPgZAp2I"
-  - name: "Battlecry: Terrifying Presence"
+  - name: Terrifying Presence
     type: ability
     _id: WySUb2nb14pvBDbt
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -537,7 +537,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Enemies who can see the Toxicrene must make a DN3 Terror test.</p>
+      description: <p>Enemies who can see the Toxicrene must make a DN 3 Terror Test.</p>
       display: true
       abilityType: battlecry
       traits: []
@@ -558,8 +558,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        self: false
+        dn: 3
+        type: resolve
+        specification: terror
     effects: []
     folder: null
     sort: 0
@@ -608,7 +610,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!wU0Nt5hHvLUhMDbK.6QsARcM89fNQtTL5"
-  - name: "Annihilation: Death Throes"
+  - name: Death Throes
     type: ability
     _id: hIVt7Zi1ey2VSaDr
     img: modules/wng-core/assets/icons/abilities/ability.webp

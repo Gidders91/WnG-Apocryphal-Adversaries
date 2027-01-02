@@ -244,7 +244,7 @@ system:
       fourth: T
       fifth: T
   resources:
-    ruin: 0
+    ruin: 1
   corruption:
     current: 0
   notes: <p>Arbites Malocator — technically gifted investigators who scrutinise evidence through a veriscant multi-lens array to expose enemy weaknesses.</p>
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: IMPERIUM
     type: keyword
     _id: D21lGTdXTwft2Eqq
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/ui/aquila-white.webp
     system:
       description: <p>A servant of the Imperium.</p>
     effects: []
@@ -297,7 +298,7 @@ items:
   - name: ADEPTUS ARBITES
     type: keyword
     _id: ypI8rQDdgaBorLvp
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/ui/aquila-white.webp
     system:
       description: <p>An officer of the Adeptus Arbites — the Imperium’s law enforcement.</p>
     effects: []
@@ -432,7 +433,7 @@ items:
     system:
       quantity: 1
       rarity: common
-      description: ""
+      description: "<p>Fixed damage: Strength is not added.</p>"
       value: 0
       keywords: ""
       equipped: true
@@ -441,6 +442,7 @@ items:
         bonus: 0
         rank: none
       damage:
+        attribute: ""
         base: 3
         bonus: 0
         rank: none
@@ -505,7 +507,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!0zTdWXgICKSwv5Qf.tAuPJdG1gcldQb6T"
-  - name: "Battlecry: Fist of Justice"
+  - name: Fist of Justice
     type: ability
     _id: rcRH6j3tz96fzW6A
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -537,8 +539,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        self: false
+        dn: 3
+        type: resolve
+        specification: fear
     effects: []
     folder: null
     sort: 0
@@ -579,7 +583,9 @@ items:
         shock: ""
       test:
         dn: null
-        type: ""
+        type: skill
+        self: true
+        specification: tech
     effects: []
     folder: null
     sort: 0
@@ -587,7 +593,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!0zTdWXgICKSwv5Qf.bmiEN5g6DnyGillN"
-  - name: "Ruin: Surveil"
+  - name: Surveil
     type: ability
     _id: iaEgjwrPix5mmtCV
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -596,7 +602,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>As a Ruin Action, perform a Tech Interaction Attack using the Veriscant.</p>
       display: true
@@ -620,7 +626,9 @@ items:
         shock: ""
       test:
         dn: null
-        type: ""
+        type: skill
+        self: true
+        specification: tech
     effects: []
     folder: null
     sort: 0

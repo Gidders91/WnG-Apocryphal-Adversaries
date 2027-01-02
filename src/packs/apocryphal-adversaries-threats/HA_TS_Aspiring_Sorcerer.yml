@@ -214,14 +214,14 @@ system:
       bonus: 0
       max: 10
     determination:
-      bonus: 2
+      bonus: 0
       total: 0
     shock:
       value: 0
       bonus: 0
       max: 7
     resolve:
-      bonus: 1
+      bonus: 0
       total: 0
     conviction:
       bonus: 0
@@ -244,7 +244,7 @@ system:
       fourth: E
       fifth: T
   resources:
-    ruin: 0
+    ruin: 1
   corruption:
     current: 0
   notes: <p>Aspiring Sorcerer — leads the marching Rubricae and funnels Tzaangors and cultists towards the foe; aspires to become an Exalted Sorcerer.</p>
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: CHAOS
     type: keyword
     _id: VZsCMBNsCA0BqfPg
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A servant of the Dark Gods.</p>
     effects: []
@@ -297,9 +298,10 @@ items:
   - name: TZEENTCH
     type: keyword
     _id: s4XSMXec2kRkB4VX
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>Bears the Mark of Tzeentch.</p>
+      group: MARK OF CHAOS
     effects: []
     folder: null
     sort: 0
@@ -310,7 +312,7 @@ items:
   - name: HERETIC ASTARTES
     type: keyword
     _id: 4CKzl8W9KHhe33rh
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A traitor Space Marine.</p>
     effects: []
@@ -323,9 +325,10 @@ items:
   - name: THOUSAND SONS
     type: keyword
     _id: tR2FtP8ogDUolNmk
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
-      description: <p>Of the Thousand Sons Legion.</p>
+      description: <p>The Thousand Sons have spent countless years honing their psychic abilities to sublime perfection and deepening their sorcerous wisdom. Such favoured warriors enjoy a measure of Tzeentch’s mystical protection.</p><p>A THOUSAND SONS Threat adds +2 to its Psychic Mastery skill, +2 dice to its Determination, and it may roll Determination against Mortal Wounds. Must have the Mark of TZEENTCH.</p>
+      group: LEGION
     effects: []
     folder: null
     sort: 0
@@ -336,7 +339,7 @@ items:
   - name: PSYKER
     type: keyword
     _id: Qk3wBNe1m5LWvDnp
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A psyker who may manifest psychic powers.</p>
     effects: []
@@ -349,7 +352,7 @@ items:
   - name: CHAMPION
     type: keyword
     _id: 6ja8d1ZOHoI9n6eR
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A champion who may take Ruin Actions.</p>
     effects: []
@@ -444,7 +447,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 15
+        base: 7
         bonus: 0
         rank: none
       ed:
@@ -539,7 +542,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 16
+        base: 8
         bonus: 0
         rank: none
       ed:
@@ -570,6 +573,56 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!PySL518GQN0gJZMS.CTjGJrFQYCWx0KiR"
+  - name: Mk I Plasma Pistol
+    type: weapon
+    img: modules/wng-core/assets/icons/weapons/ranged-weapon.webp
+    system:
+      quantity: 1
+      rarity: common
+      description: ""
+      value: 0
+      keywords: ""
+      equipped: false
+      attack:
+        base: 0
+        bonus: 0
+        rank: none
+      damage:
+        base: 13
+        bonus: 0
+        rank: none
+      ed:
+        base: 3
+        bonus: 0
+        rank: none
+      ap:
+        base: -2
+        bonus: 0
+        rank: none
+      category: ranged
+      range:
+        short: 6
+        medium: 12
+        long: 18
+        melee: 0
+        thrown: null
+      ammo: ""
+      salvo: 2
+      traits:
+        - name: rapidFire
+          rating: 1
+        - name: pistol
+        - name: volatile
+          rating: 1d3
+      upgrades: []
+    _id: FZvPfX2zCeUQdDsP
+    effects: []
+    folder: null
+    sort: 0
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!PySL518GQN0gJZMS.FZvPfX2zCeUQdDsP"
   - name: Cabbalistic Rituals
     type: talent
     _id: tgajcLhQ0ZiuFcwE
@@ -578,7 +631,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>This Threat may spend a full action performing arcane rituals, generating 1 Ritual Point(s) each time. TZEENTCH PSYKERS may spend Ritual Points on Ritual Effects (see common rules).</p>
+      description: "<p>This Threat generates 1 Ritual Point each time it performs a ritual.</p><p>Any THOUSAND SONS PSYKER Threat can spend a full action performing arcane rites and rituals and will generate one or more Ritual Points by doing so; the number will be listed in each Threat’s profile. Any TZEENTCH PSYKER may spend Ritual Points on the following Ritual Effects.</p><p>Ritual Effects: @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.S5PNW4nQPpG54ZLp]{Imbued Manifestation}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.t2aRoKdTaD37xPxo]{Malevolent Charge}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.zsyXEruOEsFnVAFD]{Kindred Sorcerers}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.VwsK6AWVU5q052tz]{Warp Sight}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.QSkUDqWNV0zZDAxa]{Echoes from the Warp}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.S7InmaNHLVJh3Yx1]{Pact from Beyond}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.j3QuJ02BmCzVSRPl]{Cabbalistic Focus}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.dAYCJDLoU2p7Cuwb]{Psychic Maelstrom}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.4oKvTsIsrtBuVFKz]{Wrath of the Immaterium}</p>"
       display: true
     effects: []
     folder: null
@@ -595,7 +648,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>This Threat may use Ruin Actions and has 1 Personal Ruin. Also see Dark Pacts.</p>
+      description: <p>The Threat may use Ruin Actions and has 1 personal Ruin. Also, see @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.ODFLcR2IorotSapl]{Dark Pacts}.</p>
       display: true
     effects: []
     folder: null
@@ -612,7 +665,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>When making a ranged attack with a BOLT weapon with the Rapid Fire (X) trait, the Threat increases the trait’s rating by +Tier.</p>
+      description: <p>To a Chaos Space Marine, the boltgun is more than a weapon—it is an instrument of his anger and the bringer of death to his foes.</p><p>When making a ranged attack with a BOLT weapon with the Rapid Fire (X) trait, the Threat increases the trait’s rating by +Tier.</p>
       display: true
     effects: []
     folder: null
@@ -629,7 +682,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Once per scene, when rolling Determination, a TZEENTCH Threat may instantly reduce an attack’s damage to 0 without rolling. TZEENTCH PSYKERS know one additional psychic power.</p>
+      description: <p>The duplicitous worshippers of Tzeentch may bear multitudinous eyes, multi-hued avian mutations, sentient serpentine tattoos or glittering crystalline flesh.</p><p>Once per scene, when rolling Determination, a TZEENTCH Threat may instantly reduce an attack’s damage to 0 without rolling. TZEENTCH PSYKERS know one additional psychic power.</p>
       display: true
     effects: []
     folder: null
@@ -638,23 +691,6 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!PySL518GQN0gJZMS.5fSmfYjoTKncMSWw"
-  - name: Thousand Sons [Legion]
-    type: talent
-    _id: 2Ujh5o2oBxsywJpK
-    img: modules/wng-core/assets/icons/talents/talent.webp
-    system:
-      effect: ""
-      cost: 0
-      requirements: ""
-      description: <p>A THOUSAND SONS Threat adds +2 to its Psychic Mastery skill, +2 dice to its Determination, and may roll Determination against Mortal Wounds.</p>
-      display: true
-    effects: []
-    folder: null
-    sort: 0
-    ownership:
-      default: 0
-    flags: {}
-    _key: "!actors.items!PySL518GQN0gJZMS.2Ujh5o2oBxsywJpK"
   - name: Space Marine Implants
     type: talent
     _id: soYLDqrKeZSKUB88
@@ -663,7 +699,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>This Threat has the bio-engineered implants of a Space Marine (W&G core rulebook), allowing unusual actions or a bonus die on certain actions.</p>
+      description: <p>Space Marines have an assortment of additional bioengineered implants and transgenic modifications which enable their superhuman feats.</p><p>As described in the Wrath &amp; Glory core rulebook, the @UUID[Compendium.wng-core.items.Item.aj0A4AgbByfcYXld]{Implants of a Space Marine} may allow them to take unusual actions or gain a bonus die on certain actions.</p>
       display: true
     effects: []
     folder: null
@@ -683,7 +719,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>The Threat attempts to activate a psychic power. It knows Smite, Deny the Witch, Psyniscience, and 2 power(s) from the Discipline of Change or the Discipline of Vengeance (items pack).</p>
+      description: "<p>The Aspiring Sorcerer attempts to activate a psychic power they know. The Aspiring Sorcerer knows Smite, Deny the Witch, Psyniscience, and two powers from the Discipline of Change or Discipline of Vengeance.</p><p>Discipline of Change: @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.HfqfDcxOA9keHbnf]{Baleful Devolution}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.273SOVnJvGUxKJBP]{Cacodaemonic Curse}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.vmPIjFKjpQyEDU7d]{Doombolt}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.I4d7r03SjoRBsSBC]{Glamour of Tzeentch}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.79fpdVQNxpB1xzU8]{Perplex}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.NLgPkSItm1iGs3YE]{Pyric Flux}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.RF6WOwuKinWTTcl9]{Temporal Manipulation}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.Cjfjiot7JZupH7Ou]{Tzeentch's Firestorm}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.HX0AAeni9TsplBk8]{Weaver of Fates}</p><p>Discipline of Vengeance: @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.VEi7NmagICRgAsZN]{Dark Blessing}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.P8Skyv8BSxzSvbiI]{Desecration of Worlds}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.kklD9y9rKIQqUaly]{Empyric Guidance}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.jh2N7beqzncJG9A8]{Gaze of Hate}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.3iylaBMAEXqMnk6P]{Presage}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.40rQj5JmmNDlMY3Q]{Psychic Stalk}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.iPEn0EN7zqCIJ55L]{Swelled by the Warp}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.VG9uwxUXEiyyf3qZ]{Temporal Surge}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.HpihL8HviU1Gt76s]{Twist of Fate}</p>"
       display: true
       abilityType: action
       traits: []
@@ -754,6 +790,418 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!PySL518GQN0gJZMS.PB5yWQ776xAA5JNH"
+  - name: Imbued Manifestation
+    type: ability
+    _id: 5O65qr40VIPGLNMT
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>Like flame leaping along a trail of spilled promethium, the Thousand Sons’ magicks feed upon the latent energies clouding the air and race hungrily away through them towards the foe.</p><p>Use this Ritual Effect by spending 4 Ritual Points when a Psychic Power is successfully activated. Add 6m to the range of that power’s effect.</p>
+      display: true
+      abilityType: ""
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 1
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!PySL518GQN0gJZMS.5O65qr40VIPGLNMT"
+  - name: Malevolent Charge
+    type: ability
+    _id: wJUBX4fCwfKCPHyi
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The malefic energies of dark sorcery flow together in ever more lethal combinations into fiery, mutating storms.</p><p>Use this Ritual Effect by spending 4 Ritual Points when a Psychic Power is successfully activated. If the power inflicts one or more Mortal Wounds, it inflicts an additional 1d3 Mortal Wounds.</p>
+      display: true
+      abilityType: ""
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 2
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!PySL518GQN0gJZMS.wJUBX4fCwfKCPHyi"
+  - name: Kindred Sorcerers
+    type: ability
+    _id: 8xYjJ9pvoxOk6EZ9
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>For an instant, the chanting voices of the Thousand Sons’ champions achieve perfect synchronisation, words of malign incantation rolling out like the peal of some cursed bell.</p><p>Use this Ritual Effect by spending 5 Ritual Points when a TZEENTCH PSYKER attempts to activate a psychic power. Add +2 dice to that Psychic Mastery test.</p>
+      display: true
+      abilityType: ""
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 3
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!PySL518GQN0gJZMS.8xYjJ9pvoxOk6EZ9"
+  - name: Warp Sight
+    type: ability
+    _id: XjNuq9hawhOOTb2o
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>With their tainted souls melded as one amidst the empyrean, what one champion of the cabal sees, all their fellows see also.</p><p>Use this Ritual Effect by spending 3 Ritual Points when a Psychic Power is successfully activated. When targeting a power that requires the target be visible to the PSYKER, you may select a target visible to any allied TZEENTCH PSYKER.</p>
+      display: true
+      abilityType: ""
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 4
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!PySL518GQN0gJZMS.XjNuq9hawhOOTb2o"
+  - name: Echoes from the Warp
+    type: ability
+    _id: Q7KRtrjkdK68vESA
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: "<p>Plucked from amidst the howling winds of the immaterium and the gibbering of countless damned voices come whispers of invaluable daemonic prophecy.</p><p>Use this Ritual Effect by spending 4 Ritual Points at the start of a PSYKER’s turn; that Psyker may attempt a DN 3 Psychic Mastery test as an action: if successful, they add 1 to Ruin.</p>"
+      display: true
+      abilityType: ""
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: 3
+        type: skill
+        self: true
+        specification: psychicMastery
+    effects: []
+    folder: null
+    sort: 5
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!PySL518GQN0gJZMS.Q7KRtrjkdK68vESA"
+  - name: Pact from Beyond
+    type: ability
+    _id: 1eZHvkJdS2aeHCod
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>Though it is always perilous to make deals with the entities of the warp, the support of one’s cabal ameliorates the risks somewhat.</p><p>Use this Ritual Effect by spending 7 Ritual Points when attempting to activate a Psychic Power. The Psychic Power is activated successfully, without rolling.</p>
+      display: true
+      abilityType: ""
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 6
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!PySL518GQN0gJZMS.1eZHvkJdS2aeHCod"
+  - name: Cabbalistic Focus
+    type: ability
+    _id: ENFHTb27XMpc6RT0
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>With the champions of the cabal incanting as one, their sorceries become an unstoppable tidal wave.</p><p>Use this Ritual Effect by spending 8 Ritual Points after activating a psychic power. That power cannot be blocked or prevented by Deny the Witch.</p>
+      display: true
+      abilityType: ""
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 7
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!PySL518GQN0gJZMS.ENFHTb27XMpc6RT0"
+  - name: Psychic Maelstrom
+    type: ability
+    _id: Pug4DwFzA2EANTgC
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>By establishing a recursive temporal loop, the cabal are able to lash the enemy with the same terrible moment of loss over and over again.</p><p>Use this Ritual Effect by spending 8 Ritual Points after resolving the effects of an activated psychic power. The PSYKER can immediately attempt to activate an additional psychic power.</p>
+      display: true
+      abilityType: ""
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 8
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!PySL518GQN0gJZMS.Pug4DwFzA2EANTgC"
+  - name: Wrath of the Immaterium
+    type: ability
+    _id: BbH1WRZ4wzXMdOMg
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>Such is the aura of latent energy roiling at the cabal’s command, it is as though the daemons of the warp lend their own unnatural power to the champions’ conjurations.</p><p>Use this Ritual Effect by spending 9 Ritual Points when a TZEENTCH PSYKER attempts to activate a psychic power. Add +5 dice to that Psychic Mastery test.</p>
+      display: true
+      abilityType: ""
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 9
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!PySL518GQN0gJZMS.BbH1WRZ4wzXMdOMg"
+  - name: Dark Pacts
+    type: ability
+    _id: oGDBVj4bpXNakHmj
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: "<p>Beseeching the Chaos Gods with fanatical fervour, the vile Heretic Astartes pray for diabolic boons, promising the vilest of offerings in return for their power.</p><p>HERETIC ASTARTES Threats may invoke a Dark Pact as a Ruin Action. Choose one of the Pact Boons listed below, and roll 1d6: if the roll is a 1, the Threat suffers 1d3+Tier Mortal Wounds, as the Gods’ favours exact a deadly price. Determination may not be rolled against Mortal Wounds suffered in this way, even if the Threat could normally roll Determination against Mortal Wounds.</p><p>Some of the Boons below grant additional benefits if the Threat possesses a particular [MARK OF CHAOS].</p><p>Blood for the Blood God: The Threat makes a Charge action. KHORNE Threats also add +Tier dice to the attack.</p><p>Graceful Killer: The Threat makes a melee attack, and the weapon used gains the Rending (2) trait for this attack. SLAANESH Threats add +2ED to the attack’s damage for each Exalted Icon shifted to increase damage.</p><p>Implacable: The Threat makes a normal move. Until the end of the Threat’s next turn, they ignore the effects of being Wounded, and cannot suffer the Hindered or Vulnerable conditions. NURGLE Threats also recover 1d3+Tier Wounds.</p><p>Protected by Fate: The Threat makes a normal move. Their Defence is increased by +1 against ranged attacks until the start of their next turn. Ranged attacks against TZEENTCH Threats suffer a Complication if the Wrath Die rolls any Failure.</p>"
+      display: true
+      abilityType: ruin
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 1
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!PySL518GQN0gJZMS.oGDBVj4bpXNakHmj"
 effects: []
 sort: 0
 ownership:

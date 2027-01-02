@@ -214,7 +214,7 @@ system:
       bonus: 0
       max: 15
     determination:
-      bonus: -1
+      bonus: 0
       total: 0
     shock:
       value: 0
@@ -244,7 +244,7 @@ system:
       fourth: E
       fifth: E
   resources:
-    ruin: 0
+    ruin: 5
   corruption:
     current: 0
   notes: <p>Old Zogwort is the greatest of all Ork Weirdboyz, having lost one eye in a blast that destroyed an entire Imperial Guard company (though he claims Mork guided him). Born under a total eclipse in a nest of bloodvipers that bit him until he bit back, no snake will touch him; he left his Feral Ork tribe with his squig-snake pets to form the Weirdwaaagh!. He knows Smite, the WAAAGH! discipline and the Beasthead discipline (all included).</p>
@@ -256,13 +256,14 @@ prototypeToken:
   prependAdjective: false
   texture:
     src: modules/wng-core/assets/tokens/orks.webp
-    scaleX: 2
-    scaleY: 2
+    scaleX: 1
+    scaleY: 1
     offsetX: 0
     offsetY: 0
     rotation: 0
   width: 2
   height: 2
+  depth: 2
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -299,7 +300,8 @@ items:
     _id: qHX0yLrMFakprYup
     img: modules/wng-core/assets/factions/orks.svg
     system:
-      description: <p>The old-ways Ork clan of beast-hunters who shun high technology and favour squig mounts.</p>
+      description: <p>Zogwort increases his Determination by +Tier dice. In addition, SQUIGS within 6m add +Tier ED to damage rolls for melee attacks after charging.</p>
+      group: CLAN
     effects: []
     folder: null
     sort: 0
@@ -397,7 +399,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 17
+        base: 9
         bonus: 0
         rank: none
       ed:
@@ -470,7 +472,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>When the Threat makes a ranged attack at an enemy within Short range, add bonus dice equal to the weapon's Salvo rating to the attack.</p>
+      description: <p>Nothing aids accuracy like the simple expedient of firing so many shots that you just can’t miss.</p><p>Nothing aids accuracy like the simple expedient of firing so many shots that you just can’t miss. When the Threat makes a ranged attack at an enemy within Short range, add bonus dice equal to the weapon’s Salvo rating to the attack.</p>
       display: true
     effects: []
     folder: null
@@ -479,7 +481,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!cTHZvrqtVog0oc4p.lfKnCjcyTFg29nur"
-  - name: "'Ere We Go"
+  - name: "'Ere We Go!"
     type: talent
     _id: rxEtT7rjGcyUckuS
     img: modules/wng-core/assets/icons/talents/talent.webp
@@ -487,7 +489,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>The Threat adds +1 to its Speed when it takes the Charge action. Further, if the Threat begins its turn Engaged, then it adds +2 damage to its melee attacks.</p>
+      description: <p>Once a mob of Orks builds up a good head of steam, their sheer momentum carries them into the fight like a green avalanche.</p><p>Once a mob of Orks builds up a good head of steam, their sheer momentum carries them into the fight like a green avalanche. The Threat adds +1 to its Speed when it takes the Charge action. Further, if the Threat begins its turn Engaged, then it adds +2 damage to its melee attacks.</p>
       display: true
     effects: []
     folder: null
@@ -504,8 +506,13 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Anyone who begins their turn engaged with Zogwort must pass a DN 4 Agility test or suffer 1 Mortal Wound and the Poisoned 4 condition.</p>
+      description: <p>Anyone who begins their turn engaged with Zogwort must pass a DN4 Agility test or suffer 1 Mortal Wound and the Poisoned 4 condition.</p>
       display: true
+      test:
+        self: false
+        dn: 4
+        type: attribute
+        specification: agility
     effects: []
     folder: null
     sort: 0
@@ -513,23 +520,6 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!cTHZvrqtVog0oc4p.oSldkmXvCmdAw73V"
-  - name: Snakebite
-    type: talent
-    _id: oeEDsXW1IK9G5w5a
-    img: modules/wng-core/assets/icons/talents/talent.webp
-    system:
-      effect: ""
-      cost: 0
-      requirements: ""
-      description: <p>This Threat increases its Determination by +Tier dice. In addition, SQUIGS within 6m add +Tier ED to damage rolls for melee attacks after charging.</p>
-      display: true
-    effects: []
-    folder: null
-    sort: 0
-    ownership:
-      default: 0
-    flags: {}
-    _key: "!actors.items!cTHZvrqtVog0oc4p.oeEDsXW1IK9G5w5a"
   - name: WAAAGH! Energy
     type: talent
     _id: XVczEgcg66SrxA9S
@@ -538,7 +528,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>When a WEIRDBOY attempts a Psychic Mastery test, they do not choose a Power Level. Rather, they gain one additional Wrath die for every five ORK Threats within 20m. WEIRDBOYs do not suffer Perils of the Warp, but instead suffer 1 Mortal Wound for each 1 rolled on a Wrath Die when using a Psychic Power.</p>
+      description: <p>When a WEIRDBOY attempts a Psychic Mastery test, they do not choose a Power Level. Rather, they gain one additional Wrath die for every five ORK Threats within 20m. WIERDBOYs do not suffer Perils of the Warp, but instead suffer 1 Mortal Wound for each 1 rolled on a Wrath Die when using a Psychic Power.</p>
       display: true
     effects: []
     folder: null
@@ -547,7 +537,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!cTHZvrqtVog0oc4p.XVczEgcg66SrxA9S"
-  - name: "Battlecry: Warphead"
+  - name: Warphead
     type: ability
     _id: 4uthr2RyIHbNO5Ph
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -560,7 +550,7 @@ items:
       requirements: ""
       description: <p>Zogwort makes a normal move towards the enemy, and then attempts to use a Psychic Power.</p>
       display: true
-      abilityType: ""
+      abilityType: battlecry
       traits: []
       damage:
         base: 0
@@ -599,7 +589,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Zogwort attempts to use @UUID[Compendium.wng-core.items.Item.n0bj5UJjgglDzFcB]{Smite}, one of the WAAAGH! psychic powers, one of the Beasthead psychic powers (all included below), or attempts to Deny the Witch.</p>
+      description: "<p>The Weirdboy attempts to use Smite, one of the WAAAGH psychic powers, Beasthead psychic powers or attempts to Deny the Witch.</p><p>WAAAGH psychic powers: @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.aRbTpFgCn8GNVDlo]{'Eadbanger}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.U4RSlhD3pPYMacpb]{Da Jump}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.SubZAHLtXtjzUzmU]{Da Krunch}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.V25nrTB0w6A4lFVc]{Fists of Gork}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.AamkSZ7zjUa6IgTX]{Roar of Mork}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.e6YTsECwmyGI0L3A]{Warpath}</p><p>Beasthead psychic powers: @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.Dit4ng993PNRkoVj]{Beastscent}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.JrlUwS0bKqkW6kfm]{Bitin' Jaws}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.MMCkTtKgmIXx2XPs]{Frazzle}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.64rxBWMRdqXhAR2g]{Roar of Mork}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.l0tCFg8sfGk6IAoQ]{Spirit of Gork}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.YkZlL8trPGtcDzrZ]{Squiggly Curse}</p>"
       display: true
       abilityType: ""
       traits: []
@@ -629,7 +619,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!cTHZvrqtVog0oc4p.edKrpjaK9zv802iR"
-  - name: "Ruin: Zogwort's Curse"
+  - name: Zogwort's Curse
     type: ability
     _id: jSqAU1VoDO45umm6
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -638,11 +628,11 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>Spend 1 Ruin as a Ruin Action. Zogwort attempts to use the Squiggly Curse psychic power on as many enemies as are in range, and may ignore up to twice the game's Tier in Multi-Target DN increases.</p>
       display: true
-      abilityType: ""
+      abilityType: ruin
       traits: []
       damage:
         base: 0
@@ -670,7 +660,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!cTHZvrqtVog0oc4p.jSqAU1VoDO45umm6"
-  - name: "Determination: Irrepressible Power"
+  - name: Irrepressible Power
     type: ability
     _id: fMpssXDAi1sPcZbk
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -681,7 +671,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Spend 1 Ruin to roll 8d6. After this, Zogwort immediately uses a Psychic Power against the attacker.</p>
+      description: <p>Spend 1 Ruin to roll 9d6. After this, Zogwort immediately uses a Psychic Power against the attacker.</p>
       display: true
       abilityType: determination
       traits: []
@@ -711,7 +701,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!cTHZvrqtVog0oc4p.fMpssXDAi1sPcZbk"
-  - name: "Annihilation: 'Eadbang!"
+  - name: "'Eadbang!"
     type: ability
     _id: 8ZDZDNIP90WWhYys
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -722,9 +712,9 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>If Zogwort is killed as a result of Mortal Wounds from using psychic powers, he explodes, inflicting 1d3+Tier Mortal Wounds on all ORKS within 6m.</p>
+      description: <p>If the Weirdboy is killed as a result of Mortal Wounds from using psychic powers, he will explode, inflicting 1d3+Tier Mortal Wounds on all ORKS within 6m.</p>
       display: true
-      abilityType: ""
+      abilityType: annihilation
       traits: []
       damage:
         base: 0
@@ -887,7 +877,7 @@ items:
       dn: "6"
       type: ""
       specification: ""
-      description: <p>You close your eyes tight and, in a storm of flashing green light, you teleport a mass of confused greenskins to another part of the battlefield. Select a number of allies with the ORK keyword equal to your Willpower within range. Those allies vanish, and then reappear moments later anywhere within 100m. They must reappear more than 9m from an enemy, and they forfeit their move in their following turn.</p>
+      description: <p>You close your eyes tight, and, in a storm of flashing green light, you teleport a mass of confused greenskins to another part of the battlefield. Select a number of allies with the ORK keyword equal to your Willpower within range. Those allies vanish, and then reappear moments later anywhere within 100m. They must reappear more than 9m from an enemy, and they forfeit their move in their following turn.</p>
       effect: ""
       cost: 15
       activation: full
@@ -916,12 +906,12 @@ items:
         wounds: ""
         shock: ""
       potency:
-        - description: " Affect an additional number of allies equal to your Willpower."
+        - description: Affect an additional number of allies equal to your Willpower.
           cost: 2
           property: ""
           initial: ""
           value: ""
-          single: true
+          single: false
         - description: Activation reduced to an Action
           cost: 2
           property: ""
@@ -961,6 +951,11 @@ items:
         base: 0
         bonus: 0
         rank: none
+        enabled: true
+        otherDamage:
+          mortal: 1d3
+          wounds: "0"
+          shock: "0"
       ed:
         base: 0
         bonus: 0
@@ -979,11 +974,11 @@ items:
       potency:
         - description: +1 Mortal Wound.
           cost: 2
-          property: damage.other.mortalWounds.bonus
+          property: damage.bonus.mortal
           initial: ""
           value: 1
           single: false
-        - description: +1 on the roll to repeat the effect
+        - description: +1 on the roll to repeat the effect.
           cost: 2
           property: ""
           initial: ""
@@ -1050,10 +1045,10 @@ items:
           initial: 4
           value: 1
           single: false
-        - description: +1ED damage on melee attacks
+        - description: +1ED damage on melee attacks.
           cost: 1
           property: melee
-          initial: 2
+          initial: 0
           value: 1
           single: false
         - description: Activation reduced to a Simple Action
@@ -1089,7 +1084,7 @@ items:
       duration: Sustained
       range: 18m
       multiTarget: false
-      keywords: ORK, TELEPATHY ,PSYCHIC
+      keywords: ORK, TELEPATHY, PSYCHIC
       prerequisites: ORK
       damage:
         base: 0
@@ -1117,8 +1112,8 @@ items:
           initial: 2
           value: 1
           single: false
-        - description: "Enemies within range must make a Resolve test (DN 3) or become pinned. "
-          cost: 3
+        - description: Enemies within range must make a Resolve test (DN 3) or become pinned.
+          cost: 2
           property: ""
           initial: ""
           value: ""
@@ -1144,7 +1139,7 @@ items:
       dn: "6"
       type: ""
       specification: ""
-      description: <p>You disperse the Waaagh energy coursing through your frame into the Ork warriors around you, stoking their already bellicose nature into a roaring fever pitch. Select a number of allies with the ORK keyword equal to your Willpower within range. The affected allies add +2 bonus dice to all melee attacks they attempt until the start of your next turn, and they may ignore up to 2 points of DN increase for taking the Multi-Attack or Multi-Action options</p>
+      description: <p>You disperse the Waaagh energy coursing through your frame into the Ork warriors around you, stoking their already bellicose nature into a roaring fever pitch. Select a number of allies with the ORK keyword equal to your Willpower within range. The affected allies add +2 bonus dice to all melee attacks they attempt until the start of your next turn, and they may ignore up to 2 points of DN increase for taking the Multi-Attack or Multi-Action options.</p>
       effect: ""
       cost: 15
       activation: action
@@ -1185,7 +1180,7 @@ items:
           initial: 2
           value: 1
           single: false
-        - description: Affect an number of additional allies equal to your Willpower.
+        - description: Affect a number of additional allies equal to your Willpower.
           cost: 2
           property: ""
           initial: ""
@@ -1211,7 +1206,7 @@ items:
       dn: "4"
       type: ""
       specification: ""
-      description: <p>A faint green glow emanates from nearby enemies, telling the Wurrboy's fellow hunters where to find them. Select a group of enemies within Blast (6) that you can see; until the start of the Wurrboy's next turn, they gain no benefit from cover against attacks from BEAST SNAGGA Threats.</p>
+      description: <p>The Wurrboy turns his nose to the sky, taking exaggerated sniffs. As he does so, a faint green glow begins to emanate from nearby enemies, telling the Weirdboy’s fellow hunters exactly where to find them. If this power is successful, select a group of enemies within Blast (6) that you can see. Until the start of the Wurrboy’s next turn, the affected enemies gain no benefit from cover against attacks from BEAST SNAGGA Threats.</p>
       effect: ""
       cost: 0
       activation: action
@@ -1240,12 +1235,12 @@ items:
         wounds: ""
         shock: ""
       potency:
-        - description: +2 to the rating of the Blast.
+        - description: +2 to rating of the Blast.
           cost: 2
           property: ""
           initial: ""
           value: ""
-          single: true
+          single: false
       test:
         dn: null
         type: ""
@@ -1264,7 +1259,7 @@ items:
       dn: "5"
       type: ""
       specification: ""
-      description: <p>Enormous green jaws surge towards the enemy. Draw a straight line from the Wurrboy to a single enemy within range and line of sight. Each enemy along that line suffers 1d3 Mortal Wounds.</p>
+      description: <p>The Wurrboy conjures a set of enormous green jaws in front of him. their teeth clamping open and closed in time with his own twitching movements. As he narrows his eyes, these jaws surge towards the enemy, the Weirdboy gnashing and chomping at anything that gets in their way. Draw a straight line from the Wurrboy to a single enemy within range and line of sight. Each enemy along that line suffers 1d3 Mortal Wounds.</p>
       effect: ""
       cost: 0
       activation: action
@@ -1277,6 +1272,11 @@ items:
         base: 0
         bonus: 0
         rank: none
+        enabled: true
+        otherDamage:
+          mortal: 1d3
+          wounds: "0"
+          shock: "0"
       ed:
         base: 0
         bonus: 0
@@ -1298,7 +1298,7 @@ items:
           property: ""
           initial: ""
           value: ""
-          single: true
+          single: false
       test:
         dn: null
         type: ""
@@ -1317,7 +1317,7 @@ items:
       dn: "5"
       type: ""
       specification: ""
-      description: "<p>A wave of crackling energy reduces nearby foes to husks. Roll 1d6 for each enemy within range: for each Icon, that enemy suffers Mortal Wounds equal to the game's Tier; for each Exalted Icon, the enemy instead suffers 1d3+Tier Mortal Wounds.</p>"
+      description: "<p>The Wurrboy concentrates really hard, a sickly green glow emanating around his gnarled cranium as he builds up a store of Waaagh! energy within himself. At the point where the Weirdboy is almost fit to burst, a wave of crackling energy floods out, reducing nearby foes to shrivelled husks in an instant. If successful, roll 1d6 for each enemy within range: for each Icon, that enemy suffers Mortal Wounds equal to the game’s Tier. For each Exalted Icon, the enemy instead suffers 1d3+Tier Mortal Wounds.</p>"
       effect: ""
       cost: 0
       activation: action
@@ -1346,12 +1346,12 @@ items:
         wounds: ""
         shock: ""
       potency:
-        - description: Add +1 to the result of each d6 rolled.
+        - description: Add +1 to the result of each d6 rolled (i.e., a roll of 3 counts as a 4, a roll of 5 counts as a 6).
           cost: 3
           property: ""
           initial: ""
           value: ""
-          single: true
+          single: false
       test:
         dn: null
         type: ""
@@ -1370,7 +1370,7 @@ items:
       dn: "5"
       type: ""
       specification: ""
-      description: <p>While this power remains in effect, all enemies within 18m and visible to the Wurrboy reduce their Speed by 1 when they Run, Charge, or Sprint, and add +1 to the DN of all Resolve tests.</p>
+      description: <p>The Wurrboy opens his gob impossibly wide and gives vent to a bellowing roar that reverberates through his enemies’ minds. Coherent thought becomes nigh on impossible, and as the roar thunders on, panic begins to spread. When successful, while this power remains in effect, all enemies within 18m and visible to the Wurrboy reduce their Speed by 1 when they Run, Charge, or Sprint, and add +1 to the DN of all Resolve tests.</p>
       effect: ""
       cost: 0
       activation: action
@@ -1399,18 +1399,18 @@ items:
         wounds: ""
         shock: ""
       potency:
-        - description: The penalty to Speed increases by 1.
+        - description: The penalty to Speed increases by 1
           cost: 2
           property: ""
           initial: ""
           value: ""
-          single: true
+          single: false
         - description: The DN increase to Resolve tests increases by +1.
           cost: 1
           property: ""
           initial: ""
           value: ""
-          single: true
+          single: false
       test:
         dn: null
         type: ""
@@ -1429,7 +1429,7 @@ items:
       dn: "5"
       type: ""
       specification: ""
-      description: <p>Select a number of SQUIGS within range equal to the Wurrboy's Willpower. Until the start of the Wurrboy's next turn, they add +2 dice to all melee attacks and gain the Mortal (1) quality on their bite attack.</p>
+      description: <p>The Wurrboy stokes the bestial fury of nearby squigs. Eyes aglow with Waaagh! energy, the enraged creatures plunge into enemy lines, tearing the foe apart while their amused riders cling on tightly! Select a number of SQUIGS within range equal to the Wurrboy’s Willpower. Until the start of the Wurrboy’s next turn, the affects SQUIGS add +2 dice to all melee attacks, and gain the Mortal (1) quality on their bite attack.</p>
       effect: ""
       cost: 0
       activation: action
@@ -1458,18 +1458,18 @@ items:
         wounds: ""
         shock: ""
       potency:
-        - description: The bonus to melee attacks increases by +1.
+        - description: The bonus to melee attacks increases by +1
           cost: 2
           property: ""
           initial: ""
           value: ""
-          single: true
+          single: false
         - description: The power lasts one additional turn.
           cost: 2
           property: ""
           initial: ""
           value: ""
-          single: true
+          single: false
       test:
         dn: null
         type: ""
@@ -1485,10 +1485,10 @@ items:
     _id: 8N6vY93nCj2LYoPC
     img: modules/wng-core/assets/icons/powers/power.webp
     system:
-      dn: ""
+      dn: Target's Toughness
       type: ""
       specification: ""
-      description: "<p>DN: the target's Toughness. The target suffers 1d3+Tier Mortal Wounds; if a creature suffers more than their Maximum Wounds from this, they are immediately transformed into an Attack Squig.</p>"
+      description: <p>The Wurrboy cackles madly as he transforms the foe into a herd of squigs, the now terrified and confused beasts rampaging through their former comrades before bounding away. The target suffers 1d3+Tier Mortal Wounds. If a creature suffers more than their Maximum Wounds from this, they are immediately transformed into an @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-threats.Actor.Tz1pFwhGjeH9Vw9j]{Attack Squig}.</p>
       effect: ""
       cost: 0
       activation: action
@@ -1501,6 +1501,11 @@ items:
         base: 0
         bonus: 0
         rank: none
+        enabled: true
+        otherDamage:
+          mortal: 1d3
+          wounds: "0"
+          shock: "0"
       ed:
         base: 0
         bonus: 0
@@ -1517,12 +1522,12 @@ items:
         wounds: ""
         shock: ""
       potency:
-        - description: The number of Mortal Wounds inflicted increases by +1.
+        - description: The number of Mortal Wounds inflicted increases by +1
           cost: 3
           property: ""
           initial: ""
           value: ""
-          single: true
+          single: false
       test:
         dn: null
         type: ""

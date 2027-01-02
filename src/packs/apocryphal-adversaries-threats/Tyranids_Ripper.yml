@@ -201,10 +201,10 @@ system:
       total: 0
   combat:
     defense:
-      bonus: -1
+      bonus: 0
       total: 0
     defence:
-      bonus: -1
+      bonus: 0
       total: 0
     resilience:
       bonus: 0
@@ -247,7 +247,15 @@ system:
     ruin: 0
   corruption:
     current: 0
-  notes: <p>Ripper (Minoris omniphagea) — a small, maggot-like Tyranid that strips a world of biomass; mindless and helpless without synaptic link, but relentless and horrifying in great swarms. Printed Defence 4 reproduced with a −1 bonus (tiny size adds +2 to the formula).</p>
+  notes: <p>Ripper (Minoris omniphagea) — a small, maggot-like Tyranid that strips a world of biomass; mindless and helpless without synaptic link, but relentless and horrifying in great swarms.</p>
+  mob:
+    value: null
+    abilities:
+      list:
+        - uuid: ""
+          id: lwIeQtn4pTYfjXzL
+          name: Swarm and Consume
+          requiredMob: 1
 prototypeToken:
   name: Ripper
   displayName: 20
@@ -263,6 +271,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -313,6 +322,7 @@ items:
     img: icons/svg/biohazard.svg
     system:
       description: <p>Replace with the Hive Fleet keyword (Behemoth, Gorgon, Hydra, Jormungandr, Kraken, Kronos, Leviathan&hellip;).</p>
+      group: HIVE FLEET
     effects: []
     folder: null
     sort: 0
@@ -358,7 +368,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 5
+        base: 3
         bonus: 0
         rank: none
       ed:
@@ -441,7 +451,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Instinctive Behaviour (Feed): unless within range of a Synapse Creature, at the start of its turn the creature must pass a DN3 Resolve test or become Frenzied and rampage toward the nearest prey (a mob makes a single test). See page 5.</p>"
+      description: <p>Unless controlled or coordinated by the domineering will of the Hive Mind, many Tyranid organisms will revert to animalistic instincts.</p><p>At the start of the creature’s turn, it must pass a Resolve test (DN 3) or act according to that instinct; if the Resolve test is passed, the creature may act freely. If the creature is part of a mob, then the whole mob makes a single Resolve test.</p><p>Tyranids with the Feed instinct are driven by a voracious need to attack and consume, and they will rampage towards the nearest prey without thought for anything but sating appetites that will never be satisfied. A Tyranid with the Feed instinct becomes Frenzied.</p>
       display: true
     effects: []
     folder: null
@@ -450,7 +460,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!rHJNgideXi6JIpPi.2LgBa7FM3BJLah5F"
-  - name: "Mob: Swarm and Consume"
+  - name: Swarm and Consume
     type: talent
     _id: lwIeQtn4pTYfjXzL
     img: modules/wng-core/assets/icons/talents/talent.webp
@@ -458,7 +468,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>This mob gains +2 ED and the Brutal trait when making melee attacks. Characters who see an enemy slain by this mob must pass a DN3 Fear test.</p>
+      description: <p>This mob gains +2 ED and the Brutal trait when making melee attacks. Characters who see an enemy slain by this Mob must pass a DN 3 Fear test.</p>
       display: true
     effects: []
     folder: null

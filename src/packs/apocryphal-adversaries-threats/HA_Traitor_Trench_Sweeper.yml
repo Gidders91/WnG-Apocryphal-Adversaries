@@ -201,10 +201,10 @@ system:
       total: 0
   combat:
     defense:
-      bonus: 2
+      bonus: 0
       total: 0
     defence:
-      bonus: 2
+      bonus: 0
       total: 0
     resilience:
       bonus: 0
@@ -244,7 +244,7 @@ system:
       fourth: T
       fifth: T
   resources:
-    ruin: 0
+    ruin: 1
   corruption:
     current: 0
   notes: <p>Traitor Trench Sweeper — a rare traitor still loyal to his comrades, shielding superiors before clearing trenches with a shotgun.</p>
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: CHAOS
     type: keyword
     _id: GXwh53DPT2w0aB5o
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A servant of the Dark Gods.</p>
     effects: []
@@ -297,7 +298,7 @@ items:
   - name: MILITARUM TRAITORIS
     type: keyword
     _id: 6bEVimMUTMs8Ezrd
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A traitor of the Imperial Guard / Planetary Defence Forces.</p>
     effects: []
@@ -310,7 +311,7 @@ items:
   - name: HERETIC
     type: keyword
     _id: Mz1gpFTE4WnHueE1
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A heretic of the Lost and Damned.</p>
     effects: []
@@ -320,18 +321,18 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!965KVfd4MB29XQkp.Mz1gpFTE4WnHueE1"
-  - name: Flak Armour & Shield
+  - name: Flak Armour
     type: armour
     _id: Mi8wepyQkYC3wy1R
     img: modules/wng-core/assets/icons/armour/armour.webp
     system:
       quantity: 1
       rarity: common
-      description: <p>Flak Armour 3 AR + Shield +2 AR.</p>
+      description: <p>3 AR.</p>
       value: 0
       keywords: ""
       equipped: true
-      rating: 5
+      rating: 3
       base: 0
       traits: []
       invulnerable: false
@@ -342,6 +343,29 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!965KVfd4MB29XQkp.Mi8wepyQkYC3wy1R"
+  - name: Shield
+    type: armour
+    _id: 8XHmEfZKCm3oZuTS
+    img: modules/wng-core/assets/icons/armour/armour.webp
+    system:
+      quantity: 1
+      rarity: common
+      description: <p>+2 AR.</p>
+      value: 0
+      keywords: ""
+      equipped: true
+      rating: 2
+      base: 0
+      traits:
+        - name: shield
+      invulnerable: false
+    effects: []
+    folder: null
+    sort: 0
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!965KVfd4MB29XQkp.8XHmEfZKCm3oZuTS"
   - name: Shotgun
     type: weapon
     _id: 5LQyesaNv5Cd7l2b
@@ -405,7 +429,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 6
+        base: 2
         bonus: 0
         rank: none
       ed:
@@ -442,7 +466,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>This Threat may use Ruin Actions and has 1 personal Ruin.</p>
+      description: <p>The Threat may use Ruin Actions and has 1 personal Ruin.</p>
       display: true
     effects: []
     folder: null
@@ -479,7 +503,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>As a Simple Action, load incendiary shells; the next shotgun attack loses Spread but gains Blast (4) and Inflict (On Fire).</p>
+      description: <p>The Trench Sweeper may load his shotgun with incendiary shells as a Simple Action. If he does so, his next attack with the shotgun loses the Spread trait but gains Blast (4) and Inflict (On Fire).</p>
       display: true
       abilityType: action
       traits: []

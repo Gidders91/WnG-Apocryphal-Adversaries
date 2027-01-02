@@ -7,7 +7,7 @@ system:
   dn: "4"
   type: ""
   specification: ""
-  description: <p>Draw a straight line between the psyker and one visible enemy in range. Each enemy along that line suffers 1d3 Mortal Wounds. <em>Potency:</em> [2] +1 Mortal Wound.</p>
+  description: <p>Draw a straight line between the psyker and one visible enemy in range. Each enemy along that line suffers 1d3 Mortal Wounds.</p>
   effect: ""
   cost: 0
   activation: action
@@ -20,6 +20,11 @@ system:
     base: 0
     bonus: 0
     rank: none
+    enabled: true
+    otherDamage:
+      mortal: 1d3
+      wounds: "0"
+      shock: "0"
   ed:
     base: 0
     bonus: 0
@@ -35,7 +40,13 @@ system:
     mortalWounds: ""
     wounds: ""
     shock: ""
-  potency: []
+  potency:
+    - cost: 2
+      description: Add +1 to the number of Mortal Wounds inflicted.
+      initial: "0"
+      property: damage.bonus.mortal
+      single: false
+      value: "1"
   test:
     dn: null
     type: ""

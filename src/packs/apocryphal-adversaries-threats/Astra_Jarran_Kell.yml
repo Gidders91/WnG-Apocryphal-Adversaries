@@ -207,7 +207,7 @@ system:
       bonus: 0
       total: 0
     resilience:
-      bonus: -1
+      bonus: 0
       total: 0
     wounds:
       value: 0
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: IMPERIUM
     type: keyword
     _id: oP7xIhMj8FIGI4na
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/ui/aquila-white.webp
     system:
       description: <p>A servant of the Imperium.</p>
     effects: []
@@ -297,7 +298,7 @@ items:
   - name: ASTRA MILITARUM
     type: keyword
     _id: wsdrfUHpDd1YEbVu
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/astra-militarum.svg
     system:
       description: <p>A soldier of the Imperial Guard.</p>
     effects: []
@@ -310,9 +311,10 @@ items:
   - name: CADIAN
     type: keyword
     _id: Br32BVJ91SLr2Wad
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/astra-militarum.svg
     system:
-      description: <p>Of a Cadian regiment.</p>
+      description: <p>Of a Cadian regiment.</p><p>CADIAN regiments tend to have the @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.sfggtkDpqhocxZaW]{Born Soldiers} Regimental Doctrine.</p>
+      group: REGIMENT
     effects: []
     folder: null
     sort: 0
@@ -323,7 +325,7 @@ items:
   - name: VETERAN
     type: keyword
     _id: g9wUwPTe0EaaG12q
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/astra-militarum.svg
     system:
       description: <p>A hardened veteran.</p>
     effects: []
@@ -394,8 +396,6 @@ items:
       traits:
         - name: pistol
         - name: reliable
-          custom: true
-          display: Reliable
       upgrades: []
     effects: []
     folder: null
@@ -420,7 +420,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 10
+        base: 5
         bonus: 0
         rank: none
       ed:
@@ -466,7 +466,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 10
+        base: 5
         bonus: 0
         rank: none
       ed:
@@ -506,7 +506,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Any CADIAN allies within 12m of Kell may re-roll any dice that roll failures when making an attack or attempting a Resolve test.</p>
+      description: <p>Any CADIAN allies within 12m of Kell may re-roll any dice which roll failures when making an attack or attempting a Resolve test.</p>
       display: true
     effects: []
     folder: null
@@ -573,7 +573,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!F58vavkiS0Dp3qno.Yf2aUNCHKhCn7LGq"
-  - name: "Reaction: Sworn Protector"
+  - name: Sworn Protector
     type: ability
     _id: DVb3rk5176NKCVnd
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -582,9 +582,9 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
-      description: <p>If a CADIAN OFFICER within 3m is the target of an attack, spend 1 Ruin to force that attack to target Kell instead. Kell automatically rolls Determination against that attack.</p>
+      description: <p>If a CADIAN OFFICER within 3m is the target of an attack, spend 1 Ruin to force that attack to target Kell instead. Kell automatically rolls Determination against that attack instead.</p>
       display: true
       abilityType: reaction
       traits: []

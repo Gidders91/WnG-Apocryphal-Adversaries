@@ -82,7 +82,7 @@ system:
     cunning:
       label: SKILL.CUNNING
       attribute: fellowship
-      rating: 1
+      rating: 5
       base: 0
       bonus: 0
       cost: 0
@@ -90,7 +90,7 @@ system:
     deception:
       label: SKILL.DECEPTION
       attribute: fellowship
-      rating: 1
+      rating: 5
       base: 0
       bonus: 0
       cost: 0
@@ -98,7 +98,7 @@ system:
     insight:
       label: SKILL.INSIGHT
       attribute: fellowship
-      rating: 1
+      rating: 5
       base: 0
       bonus: 0
       cost: 0
@@ -114,7 +114,7 @@ system:
     investigation:
       label: SKILL.INVESTIGATION
       attribute: intellect
-      rating: 1
+      rating: 5
       base: 0
       bonus: 0
       cost: 0
@@ -130,7 +130,7 @@ system:
     medicae:
       label: SKILL.MEDICAE
       attribute: intellect
-      rating: 1
+      rating: 5
       base: 0
       bonus: 0
       cost: 0
@@ -138,7 +138,7 @@ system:
     persuasion:
       label: SKILL.PERSUASION
       attribute: fellowship
-      rating: 1
+      rating: 5
       base: 0
       bonus: 0
       cost: 0
@@ -146,7 +146,7 @@ system:
     pilot:
       label: SKILL.PILOT
       attribute: agility
-      rating: 0
+      rating: 3
       base: 0
       bonus: 0
       cost: 0
@@ -162,7 +162,7 @@ system:
     scholar:
       label: SKILL.SCHOLAR
       attribute: intellect
-      rating: 1
+      rating: 5
       base: 0
       bonus: 0
       cost: 0
@@ -170,7 +170,7 @@ system:
     stealth:
       label: SKILL.STEALTH
       attribute: agility
-      rating: 0
+      rating: 3
       base: 0
       bonus: 0
       cost: 0
@@ -186,7 +186,7 @@ system:
     tech:
       label: SKILL.TECH
       attribute: intellect
-      rating: 1
+      rating: 5
       base: 0
       bonus: 0
       cost: 0
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -313,6 +314,7 @@ items:
     img: modules/wng-xenos/assets/tokens/popout/necron-dynasties.webp
     system:
       description: <p>Replace with the Necron's dynasty keyword (Mephrit, Nephrekh, Nihilakh, Novokh, Sautekh, Szarekhan&hellip;).</p>
+      group: DYNASTY
     effects: []
     folder: null
     sort: 0
@@ -404,7 +406,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 11
+        base: 3
         bonus: 0
         rank: none
       ed:
@@ -426,8 +428,6 @@ items:
       salvo: 0
       traits:
         - name: paired
-          custom: true
-          display: Paired
       upgrades: []
     effects: []
     folder: null
@@ -444,7 +444,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Ancient Machines: Necrons cannot suffer Shock. When a Necron rolls Determination, negated Wounds are ignored rather than causing Shock.</p>"
+      description: <p>The frailties of flesh are a distant memory at best for the Necrons.</p><p>Necrons cannot suffer Shock. When a Necron rolls Determination, negated Wounds are ignored, rather than causing Shock.</p>
       display: true
     effects: []
     folder: null
@@ -461,7 +461,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Living Metal: when rolling Determination, if this Threat rolls more Icons than needed to negate the damage, it heals one previously lost Wound for each surplus Icon, up to its maximum Wounds.</p>"
+      description: <p>The composite materials that comprise this Necron’s skeletal form are all but impervious to destruction, and even reform over time, ensuring that little can lay these ancient beings low.</p><p>When rolling Determination, if this Threat rolls more Icons than are needed to negate the damage dealt, the Threat heals one previously lost Wound for each surplus Icon, up to their normal maximum Wounds.</p>
       display: true
     effects: []
     folder: null
@@ -478,7 +478,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>While this Threat is within 6m of a friendly [DYNASTY] CRYPTEK, it adds +Tier bonus dice to all attacks.</p>
+      description: <p>While this Threat is within 6m of a friendly [DYNASTY] CRYPTEK keyword, it adds +Tier bonus dice to all attacks.</p>
       display: true
     effects: []
     folder: null
@@ -504,7 +504,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!RbH7RJBNSWoz7CZk.LPpLGdpyMnh7LyhL"
-  - name: "Battlecry: Defensive Stance"
+  - name: Defensive Stance
     type: ability
     _id: TfCbYW6VWS4khWpt
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -515,9 +515,9 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>The Threat immediately moves up to its Speed to place itself as close to a [DYNASTY] CRYPTEK as possible, between that Cryptek and the enemy.</p>
+      description: <p>The Threat immediately moves up to its speed to place itself as close to a [DYNASTY] CRYPTEK keyword as possible and between that CRYPTEK and the enemy.</p>
       display: true
-      abilityType: ""
+      abilityType: battlecry
       traits: []
       damage:
         base: 0
@@ -545,7 +545,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!RbH7RJBNSWoz7CZk.TfCbYW6VWS4khWpt"
-  - name: "Reaction: Protector"
+  - name: Protector
     type: ability
     _id: NOrBNXkTEiis6ni6
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -554,11 +554,11 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
-      description: <p>When an attack targets a [DYNASTY] CRYPTEK within 6m, this Threat may spend 1 Ruin and use its Reflexive Action to become the target instead, rolling Determination against that attack without spending additional Ruin.</p>
+      description: <p>When an attack targets a DYNASTY CRYPTEK keyword within 6m, this Threat may spend 1 Ruin and use its Reflexive Action to become the target instead. The Threat rolls Determination against that attack without spending additional Ruin.</p>
       display: true
-      abilityType: ""
+      abilityType: reaction
       traits: []
       damage:
         base: 0
@@ -597,7 +597,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Spend 1 Ruin to roll 7d6. Ancient Machines. Living Metal.</p>
+      description: <p>Spend 1 Ruin to roll 7d6. @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-threats.Actor.RbH7RJBNSWoz7CZk.Item.6rG3ZYlH30PKuPGc]{Ancient Machines}. @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-threats.Actor.RbH7RJBNSWoz7CZk.Item.CHKkM8i9q9CEi5VD]{Living Metal}. Excess Icons rolled heal previously suffered Wounds.</p>
       display: true
       abilityType: determination
       traits: []

@@ -244,10 +244,10 @@ system:
       fourth: A
       fifth: A
   resources:
-    ruin: 0
+    ruin: 5
   corruption:
     current: 0
-  notes: "<p>These huge squigs are a favoured mount for some Beast Snagga Warbosses, the only Orks strong and belligerent enough to bully a Squigosaur into allowing a rider. This profile is the combined Cavalry unit of the Mounted Beastboss and his Squigosaur (Cavalry rule).</p><p><em>The Squigosaur mount itself is a separate body: Huge, S13 T13 A4 I4 W6 INT1 FEL1, Resilience 18 (Scaly Hide 4 AR), Defence 3, Wounds 21, Shock 10; Squigosaur Jaws 16 +5ED AP-3 Brutal; Determination Thick Hide (roll 13d6, re-roll 1s). If the rider is slain it becomes Frenzied.</em></p>"
+  notes: <p>These huge squigs are a favoured mount for some Beast Snagga Warbosses, the only Orks strong and belligerent enough to bully a Squigosaur into allowing a rider. This profile is the combined Cavalry unit of the Mounted Beastboss and his Squigosaur (Cavalry rule).</p><p>The Squigosaur has a sheet of its own as well.</p>
 prototypeToken:
   name: Beast Boss on Squigosaur
   displayName: 20
@@ -256,13 +256,14 @@ prototypeToken:
   prependAdjective: false
   texture:
     src: modules/wng-core/assets/tokens/orks.webp
-    scaleX: 3
-    scaleY: 3
+    scaleX: 1
+    scaleY: 1
     offsetX: 0
     offsetY: 0
     rotation: 0
   width: 3
   height: 3
+  depth: 3
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -300,6 +301,7 @@ items:
     img: modules/wng-core/assets/factions/orks.svg
     system:
       description: <p>Replace with the Ork's clan keyword (Bad Moons, Blood Axes, Deathskulls, Evil Sunz, Freebooterz, Goffs, Snakebites&hellip;).</p>
+      group: CLAN
     effects: []
     folder: null
     sort: 0
@@ -418,7 +420,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 13
+        base: 3
         bonus: 0
         rank: none
       ed:
@@ -463,7 +465,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 16
+        base: 6
         bonus: 0
         rank: none
       ed:
@@ -549,7 +551,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>A Squigosaur is ridden by a Mounted Beastboss. The Squigosaur and rider take a single shared turn in combat, with one set of actions between them. The rider may be targeted separately with a Called Shot (+2 DN). If the rider is slain, the Squigosaur becomes Frenzied and can only be calmed by another BEAST SNAGGA BOSS.</p>
+      description: <p>A Squigosaur is ridden by a Mounted Beastboss (across). The Squigosaur and rider take a single shared turn in combat, with one set of actions between them. The rider may be targeted separately with a Called Shot, requiring +2 DN. If the rider is slain, the Squigosaur becomes Frenzied, and can only be calmed by another BEAST SNAGGA BOSS.</p>
       display: true
     effects: []
     folder: null
@@ -558,7 +560,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!Am3IA1Zgj2w02zM4.fPI7jr8vvjr8zIsD"
-  - name: "'Ere We Go"
+  - name: "'Ere We Go!"
     type: talent
     _id: 0mw98ciHX7Ymk7ov
     img: modules/wng-core/assets/icons/talents/talent.webp
@@ -566,7 +568,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>The Threat adds +1 to its Speed when it takes the Charge action. Further, if the Threat begins its turn Engaged, then it adds +2 damage to its melee attacks.</p>
+      description: <p>Once a mob of Orks builds up a good head of steam, their sheer momentum carries them into the fight like a green avalanche.</p><p>Once a mob of Orks builds up a good head of steam, their sheer momentum carries them into the fight like a green avalanche. The Threat adds +1 to its Speed when it takes the Charge action. Further, if the Threat begins its turn Engaged, then it adds +2 damage to its melee attacks.</p>
       display: true
     effects: []
     folder: null
@@ -634,7 +636,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>When the Threat makes a ranged attack at an enemy within Short range, add bonus dice equal to the weapon's Salvo rating to the attack.</p>
+      description: <p>Nothing aids accuracy like the simple expedient of firing so many shots that you just can’t miss.</p><p>Nothing aids accuracy like the simple expedient of firing so many shots that you just can’t miss. When the Threat makes a ranged attack at an enemy within Short range, add bonus dice equal to the weapon’s Salvo rating to the attack.</p>
       display: true
     effects: []
     folder: null
@@ -651,7 +653,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Orks gain 1 Icon on all Resolve tests for every 10 Ork Threats present on the battlefield.</p>
+      description: <p>The more Orks in one place, the more the Waaagh! energy flows, and the more fearless they all become.</p><p>Ork Mobs gain 1 Icon on all Resolve tests for every 10 Orks in the Mob.</p>
       display: true
     effects: []
     folder: null
@@ -660,7 +662,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!Am3IA1Zgj2w02zM4.LRHvPnzKAs6Sp7o3"
-  - name: "Battlecry: Get Stuck In!"
+  - name: Get Stuck In!
     type: ability
     _id: VrwAnjo9DrpxFRsT
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -671,9 +673,9 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>The Squigosaur and rider make a Charge move towards the nearest enemy.</p>
+      description: <p>The Squigosaur and rider makes a Charge move towards the nearest enemy.</p>
       display: true
-      abilityType: ""
+      abilityType: battlecry
       traits: []
       damage:
         base: 0
@@ -701,7 +703,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!Am3IA1Zgj2w02zM4.VrwAnjo9DrpxFRsT"
-  - name: "Battlecry: WAAAGH!"
+  - name: WAAAGH!
     type: ability
     _id: BLWDILwNybcrVoBG
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -712,9 +714,9 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>The Warboss bellows. Any non-ORK who can see the Threat must pass a DN 3 Fear test. ORKS and SQUIGS who can see and hear the Warboss instead add +2 to their Speed and Resolve during the first round of combat.</p>
+      description: <p>The Warboss bellows, and any non-ORK who can see the Threat must pass a DN 3 Fear test. ORKS and SQUIGS who can see and hear the Warboss instead add +2 to their Speed and Resolve during the first round of combat.</p>
       display: true
-      abilityType: ""
+      abilityType: battlecry
       traits: []
       damage:
         base: 0
@@ -733,8 +735,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        self: false
+        dn: 3
+        type: resolve
+        specification: fear
     effects: []
     folder: null
     sort: 0
@@ -742,7 +746,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!Am3IA1Zgj2w02zM4.BLWDILwNybcrVoBG"
-  - name: "Reaction: Surly Glare"
+  - name: Surly Glare
     type: ability
     _id: QQjilK1wCMCFqg1B
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -755,7 +759,7 @@ items:
       requirements: ""
       description: <p>When an ORK or SQUIG Mob within 12m fails a Resolve test, this Threat may use its Reflexive Action to glare disapprovingly. The Mob counts as succeeding at that Resolve test.</p>
       display: true
-      abilityType: ""
+      abilityType: reaction
       traits: []
       damage:
         base: 0
@@ -783,7 +787,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!Am3IA1Zgj2w02zM4.QQjilK1wCMCFqg1B"
-  - name: "Determination: Tough As Squig-Hide"
+  - name: Tough As Squig-Hide
     type: ability
     _id: PqMB4a0U3CjCEOWl
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -794,7 +798,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Tough As Squig-Hide. Roll 10d6, plus additional dice equal to the ED of the attack. The Beastboss may roll Determination against Mortal Wounds, regaining 1 Shock for every Exalted Icon rolled.</p>
+      description: <p>Roll 10d6, plus additional dice equal to the ED of the attack. The Beastboss may roll Determination against Mortal Wounds. The Beastboss regains 1 Shock for every Exalted Icon rolled when rolling Determination.</p>
       display: true
       abilityType: determination
       traits: []
@@ -824,7 +828,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!Am3IA1Zgj2w02zM4.PqMB4a0U3CjCEOWl"
-  - name: "Annihilation: Orks Iz Never Beaten"
+  - name: Orks Iz Never Beaten
     type: ability
     _id: Ldr4AnwEPHjJDtUA
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -837,7 +841,7 @@ items:
       requirements: ""
       description: <p>The Boss makes an immediate melee attack if possible.</p>
       display: true
-      abilityType: ""
+      abilityType: annihilation
       traits: []
       damage:
         base: 0

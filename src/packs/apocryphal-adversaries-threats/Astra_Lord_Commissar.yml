@@ -244,7 +244,7 @@ system:
       fourth: E
       fifth: E
   resources:
-    ruin: 0
+    ruin: 5
   corruption:
     current: 0
   notes: <p>Lord Commissar — a legendary paragon of the Officio Prefectus who leads from the front, a fearsome warrior and grim arbiter of discipline.</p>
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: IMPERIUM
     type: keyword
     _id: vmlSP19H49oRdON0
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/ui/aquila-white.webp
     system:
       description: <p>A servant of the Imperium of Man.</p>
     effects: []
@@ -297,7 +298,7 @@ items:
   - name: ASTRA MILITARUM
     type: keyword
     _id: nBghIA6zsg7itZhO
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/astra-militarum.svg
     system:
       description: <p>A soldier of the Imperial Guard.</p>
     effects: []
@@ -310,7 +311,7 @@ items:
   - name: OFFICER
     type: keyword
     _id: ZYjx9PWGi5OHMAiA
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/astra-militarum.svg
     system:
       description: <p>An Astra Militarum officer who may issue Orders.</p>
     effects: []
@@ -323,7 +324,7 @@ items:
   - name: OFFICIO PREFECTUS
     type: keyword
     _id: KIkUm2UpkSyrOsJ2
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/ui/aquila-white.webp
     system:
       description: <p>A member of the Officio Prefectus (Commissariat).</p>
     effects: []
@@ -333,21 +334,21 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!a0wn3MR6RWI2o3D0.KIkUm2UpkSyrOsJ2"
-  - name: Flak Armour & Refractor Field
+  - name: Flak Armour
     type: armour
     _id: B5u9d3hyH2JWaix5
     img: modules/wng-core/assets/icons/armour/armour.webp
     system:
       quantity: 1
       rarity: common
-      description: <p>3 AR, Refractor Field (*3 invulnerable).</p>
+      description: <p>3 AR.</p>
       value: 0
       keywords: ""
       equipped: true
       rating: 3
       base: 0
       traits: []
-      invulnerable: true
+      invulnerable: false
     effects: []
     folder: null
     sort: 0
@@ -355,6 +356,29 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!a0wn3MR6RWI2o3D0.B5u9d3hyH2JWaix5"
+  - name: Refractor Field
+    type: armour
+    _id: oW96wwEget15RScH
+    img: modules/wng-core/assets/icons/armour/armour.webp
+    system:
+      quantity: 1
+      rarity: common
+      description: <p>*3 AR.</p>
+      value: 0
+      keywords: ""
+      equipped: true
+      rating: 3
+      base: 0
+      traits:
+        - name: powerField
+      invulnerable: true
+    effects: []
+    folder: null
+    sort: 0
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!a0wn3MR6RWI2o3D0.oW96wwEget15RScH"
   - name: Bolt Pistol
     type: weapon
     _id: JPwl5UOAenTckrgl
@@ -418,7 +442,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 10
+        base: 5
         bonus: 0
         rank: none
       ed:
@@ -512,7 +536,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 9
+        base: 4
         bonus: 0
         rank: none
       ed:
@@ -558,7 +582,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 9
+        base: 4
         bonus: 0
         rank: none
       ed:
@@ -652,7 +676,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>As an Action, the Threat issues one or two Orders (see the Prefectus Orders in the items pack).</p>
+      description: <p>The Threat issues one or two Orders as an Action. The Threat may give Prefectus Orders.</p>
       display: true
       abilityType: action
       traits: []
@@ -682,7 +706,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!a0wn3MR6RWI2o3D0.ZaeElXB5lzg4DgNO"
-  - name: "Ruin: Unquestioning Obedience"
+  - name: Unquestioning Obedience
     type: ability
     _id: hEtcP1t1ZSAisr4Z
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -691,7 +715,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: "<p>Spend 1 Ruin as a Ruin Action: all ASTRA MILITARUM allies within 12m immediately recover from Fear, Terror, or Pinning.</p>"
       display: true
@@ -723,7 +747,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!a0wn3MR6RWI2o3D0.hEtcP1t1ZSAisr4Z"
-  - name: "Reaction: Summary Execution"
+  - name: Summary Execution
     type: ability
     _id: ESymTag3wBJJByXP
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -805,6 +829,252 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!a0wn3MR6RWI2o3D0.gsKYkfynW8KWlTi7"
+  - name: Forwards, for the Emperor!
+    type: ability
+    _id: 0KWrrY6JDtSa3Je3
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The Threat makes a normal move and then makes a ranged attack.</p>
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 1
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!a0wn3MR6RWI2o3D0.0KWrrY6JDtSa3Je3"
+  - name: Duty and Honour!
+    type: ability
+    _id: 98fHLll3t39vQie5
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The Threat attempts a single skill test which isn’t an attack.</p>
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 2
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!a0wn3MR6RWI2o3D0.98fHLll3t39vQie5"
+  - name: Get Back in the Fight!
+    type: ability
+    _id: OmFlIk4b98GyHXeC
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The Threat immediately Falls Back and makes a normal move.</p>
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 3
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!a0wn3MR6RWI2o3D0.OmFlIk4b98GyHXeC"
+  - name: At All Costs!
+    type: ability
+    _id: DGlDsNNFdTy6BoiG
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The Threat immediately makes a normal move, towards an objective chosen when this order was issued. Until the start of the Threat’s next turn, add +2 to Resilience and +2 dice to Determination.</p>
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 4
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!a0wn3MR6RWI2o3D0.DGlDsNNFdTy6BoiG"
+  - name: Show Them Steel, Show Them Contempt!
+    type: ability
+    _id: pQrsVWdciAad3cQh
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The Threat immediately makes a normal move. Until the start of the Threat’s next turn, add +2 to Resolve and Conviction.</p>
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 5
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!a0wn3MR6RWI2o3D0.pQrsVWdciAad3cQh"
+  - name: Remain Vigilant!
+    type: ability
+    _id: 9zEHgwzOEYyzmggj
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The Threat immediately makes an Awareness test. Until the start of their next turn, the Threat’s Passive Awareness is increased by +Tier.</p>
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 6
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!a0wn3MR6RWI2o3D0.9zEHgwzOEYyzmggj"
 effects: []
 sort: 0
 ownership:

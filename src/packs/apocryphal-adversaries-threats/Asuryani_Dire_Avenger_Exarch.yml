@@ -244,7 +244,7 @@ system:
       fourth: A
       fifth: A
   resources:
-    ruin: 0
+    ruin: 2
   corruption:
     current: 0
   notes: <p>Dire Avenger Exarch — the undying high priest of Khaine leading a Dire Avenger shrine, his Shimmershield protecting the squad.</p>
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: AELDARI
     type: keyword
     _id: TeTkbJDSCM374oEY
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/aeldari.svg
     system:
       description: <p>A member of the ancient Aeldari race.</p>
     effects: []
@@ -297,7 +298,7 @@ items:
   - name: ASURYANI
     type: keyword
     _id: uwq2jchKjKYgUoLa
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/aeldari.svg
     system:
       description: <p>A Craftworld Aeldari walking the disciplined Asuryani Path.</p>
     effects: []
@@ -310,9 +311,10 @@ items:
   - name: "[CRAFTWORLD]"
     type: keyword
     _id: MxTgXXFhWNk7jMn0
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/aeldari.svg
     system:
       description: <p>Replace with the Craftworld keyword (Alaitoc, Biel-Tan, Iyanden, Saim-Hann, Ulthwé&hellip;).</p>
+      group: CRAFTWORLD
     effects: []
     folder: null
     sort: 0
@@ -323,7 +325,7 @@ items:
   - name: ASPECT WARRIOR
     type: keyword
     _id: EyEelYnrdAXCCFcJ
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/aeldari.svg
     system:
       description: <p>A warrior of one of the Aspect Shrines of Khaine.</p>
     effects: []
@@ -336,7 +338,7 @@ items:
   - name: EXARCH
     type: keyword
     _id: MzLuxJT7ckpaIQa5
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/aeldari.svg
     system:
       description: <p>A high priest of Khaine permanently bound to the Path of the Warrior, leading an Aspect Shrine.</p>
     effects: []
@@ -359,7 +361,8 @@ items:
       equipped: true
       rating: 5
       base: 0
-      traits: []
+      traits:
+        - name: powerField
       invulnerable: false
     effects: []
     folder: null
@@ -432,7 +435,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 6
+        base: 2
         bonus: 0
         rank: none
       ed:
@@ -490,15 +493,15 @@ items:
         base: 0
         bonus: 0
         rank: none
-      category: ranged
+      category: grenade-missile
       range:
-        short: 12
+        short: 0
         medium: 12
         long: 12
         melee: 0
-        thrown: null
+        thrown: 3
       ammo: ""
-      salvo: null
+      salvo: 0
       traits:
         - name: blast
           rating: "6"
@@ -574,7 +577,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 9
+        base: 5
         bonus: 0
         rank: none
       ed:
@@ -619,7 +622,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 11
+        base: 7
         bonus: 0
         rank: none
       ed:
@@ -642,8 +645,7 @@ items:
       traits:
         - name: force
         - name: mortal
-          custom: true
-          display: Mortal (1)
+          rating: "1"
         - name: parry
       upgrades: []
     effects: []
@@ -661,7 +663,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>When making a melee attack against an enemy with the SLAANESH keyword, this Threat may re-roll any failures. However, the DN of all Resolve tests within 6m of a SLAANESH enemy is increased by +1. See page 7.</p>
+      description: <p>The Aeldari loathe and fear She Who Thirsts above all else, for in Slaanesh they see their doom made manifest.</p><p>When making a melee attack against an enemy with the SLAANESH keyword, the Threat may re-roll any failures. However, the DN of all Resolve tests attempted within 6 metres of an enemy with the SLAANESH keyword is increased by +1.</p>
       display: true
     effects: []
     folder: null
@@ -678,7 +680,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>When this Threat takes a Sprint action, it may fire any non-Heavy ranged weapon as if it had the Assault trait (ignoring the DN increase), and need not move in a straight line. See page 7.</p>
+      description: <p>When the Asuryani don their war masks, they enter a battle trance so focused that they flow across the battlefield like quicksilver, killing their foes without breaking stride.</p><p>When this Threat takes a Sprint action, they may fire any non-Heavy ranged weapon as if it had the Assault trait, ignoring the DN increase. In addition, when this Threat takes the Sprint action, it is not required to move in a straight line.</p>
       display: true
     effects: []
     folder: null
@@ -712,7 +714,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>This Threat reduces the Multi-Attack penalty by 2 DN, as though it had the Dual Wield Talent.</p>
+      description: <p>This Threat reduces the Multi-Attack Penalty by 2DN, as though they had the Dual Wield Talent.</p>
       display: true
     effects: []
     folder: null
@@ -729,7 +731,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>The Exarch and all Dire Avengers within 5m may roll Determination against Mortal Wounds.</p>
+      description: <p>The Exarch and all Dire Avengers within 5 metres may roll Determination against Mortal Wounds.</p>
       display: true
     effects: []
     folder: null
@@ -738,7 +740,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!IJRow7IVPDzVAYmS.MtQxPgMC7N2SuYuD"
-  - name: "Battlecry: Defensive Posture"
+  - name: Defensive Posture
     type: ability
     _id: Lr9C9gWcyBqz5knZ
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -749,7 +751,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>The Exarch moves up to its Speed towards its objective or towards an ASURYANI Adversary.</p>
+      description: <p>The Dire Avenger Exarch moves up to their Speed towards its objective or towards an ASURYANI Adversary.</p>
       display: true
       abilityType: battlecry
       traits: []
@@ -779,7 +781,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!IJRow7IVPDzVAYmS.Lr9C9gWcyBqz5knZ"
-  - name: "Reaction: Defence Tactics"
+  - name: Defence Tactics
     type: ability
     _id: ZT9yRHJ1jf7pCsKV
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -790,7 +792,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>If an enemy Charges the Exarch, it may spend 1 Reload to make a ranged attack against the charging foe as a Reflexive Action (DN +2).</p>
+      description: <p>If an enemy Charges a Dire Avenger Exarch, the Dire Avenger may spend 1 Reload to make a ranged attack against the charging foe as a Reflexive Action. This attack’s DN is increased by +2.</p>
       display: true
       abilityType: reaction
       traits: []
@@ -820,7 +822,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!IJRow7IVPDzVAYmS.ZT9yRHJ1jf7pCsKV"
-  - name: "Wrath: Bladestorm"
+  - name: Bladestorm
     type: ability
     _id: r1yWawxyfA557Ces
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -831,7 +833,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>When the Exarch, or any Dire Avenger within 5m, scores a Wrath Critical on a ranged attack with an Avenger Shuriken Catapult, it may make a second attack instead of inflicting a critical hit (these extra attacks cannot generate more).</p>
+      description: <p>When the Exarch, or any Dire Avenger within 5 metres, scores a Wrath Critical on a ranged attack with an Avenger Shuriken Catapult, they may choose to make a second attack instead of inflicting a critical hit. These extra attacks may not generate extra attacks themselves.</p>
       display: true
       abilityType: wrath
       traits: []
@@ -872,7 +874,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Battle Fortune: roll 4d6 without spending Ruin. The Exarch may roll Determination against Mortal Wounds, and Wounds are negated instead of being converted to Shock.</p>"
+      description: "<p>Battle Fortune: Roll 4d6 without spending Determination. The Dire Avenger Exarch may roll Determination against Mortal Wounds, and Wounds are negated instead of being converted to Shock.</p>"
       display: true
       abilityType: determination
       traits: []

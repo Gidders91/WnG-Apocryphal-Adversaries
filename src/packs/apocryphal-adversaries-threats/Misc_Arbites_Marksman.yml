@@ -244,7 +244,7 @@ system:
       fourth: T
       fifth: T
   resources:
-    ruin: 0
+    ruin: 1
   corruption:
     current: 0
   notes: <p>Arbites Marksman — sharpshooters whose long-barrelled shotguns leave wounds more like gory craters than bullet holes.</p>
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: IMPERIUM
     type: keyword
     _id: mlxFi3gWrl51WGdQ
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/ui/aquila-white.webp
     system:
       description: <p>A servant of the Imperium.</p>
     effects: []
@@ -297,7 +298,7 @@ items:
   - name: ADEPTUS ARBITES
     type: keyword
     _id: EpdRev3uHdDDGrIW
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/ui/aquila-white.webp
     system:
       description: <p>An officer of the Adeptus Arbites — the Imperium’s law enforcement.</p>
     effects: []
@@ -432,7 +433,7 @@ items:
     system:
       quantity: 1
       rarity: common
-      description: ""
+      description: "<p>Fixed damage: Strength is not added.</p>"
       value: 0
       keywords: ""
       equipped: true
@@ -441,6 +442,7 @@ items:
         bonus: 0
         rank: none
       damage:
+        attribute: ""
         base: 3
         bonus: 0
         rank: none
@@ -505,7 +507,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!LbaC2I0zHxDArLt6.w334rf8Aa6CZxf6u"
-  - name: "Battlecry: Fist of Justice"
+  - name: Fist of Justice
     type: ability
     _id: QtKe156gsJ0iJlx2
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -537,8 +539,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        self: false
+        dn: 3
+        type: resolve
+        specification: fear
     effects: []
     folder: null
     sort: 0
@@ -546,7 +550,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!LbaC2I0zHxDArLt6.QtKe156gsJ0iJlx2"
-  - name: "Ruin: Executioner Shell"
+  - name: Executioner Shell
     type: ability
     _id: AUKnYGIldGl7drli
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -557,7 +561,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>When this Threat makes a ranged attack with an Executioner Shotgun, spend 1 Ruin to load an Executioner shell; the weapon gains +1ED and Sniper (1) but loses Spread, and reverses the normal modifiers for Short and Long range.</p>
+      description: <p>When this Threat makes a ranged attack with an Executioner Shotgun, spend 1 to load an Executioner shell; the weapon gains +1ED and Sniper (1), but loses Spread. It also reverses the normal modifiers for Short and Long range.</p>
       display: true
       abilityType: ruin
       traits: []

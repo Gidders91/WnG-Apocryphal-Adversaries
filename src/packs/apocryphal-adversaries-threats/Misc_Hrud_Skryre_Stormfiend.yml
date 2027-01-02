@@ -256,13 +256,14 @@ prototypeToken:
   prependAdjective: false
   texture:
     src: icons/creatures/mammals/beast-horned-scaled-glowing-orange.webp
-    scaleX: 2
-    scaleY: 2
+    scaleX: 1
+    scaleY: 1
     offsetX: 0
     offsetY: 0
     rotation: 0
   width: 2
   height: 2
+  depth: 2
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -358,7 +359,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 12
+        base: 3
         bonus: 0
         rank: none
       ed:
@@ -380,8 +381,7 @@ items:
       salvo: 0
       traits:
         - name: inflict
-          custom: true
-          display: Inflict (Prone)
+          rating: Prone
       upgrades: []
     effects: []
     folder: null
@@ -529,16 +529,11 @@ items:
         - name: blast
           rating: 6
         - name: fleshbane
-          custom: true
-          display: Fleshbane
         - name: gas
-          custom: true
-          display: Gas
         - name: heavy
           rating: 5
         - name: inflict
-          custom: true
-          display: Inflict (Poisoned 4)
+          rating: Poisoned 4
       upgrades: []
     effects: []
     folder: null
@@ -563,7 +558,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 12
+        base: 3
         bonus: 0
         rank: none
       ed:
@@ -585,12 +580,9 @@ items:
       salvo: 0
       traits:
         - name: inflict
-          custom: true
-          display: Inflict (Bleeding)
+          rating: Bleeding
         - name: sustained
         - name: reaping
-          custom: true
-          display: Reaping
       upgrades: []
     effects: []
     folder: null
@@ -615,7 +607,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 14
+        base: 5
         bonus: 0
         rank: none
       ed:
@@ -665,7 +657,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 13
+        base: 4
         bonus: 0
         rank: none
       ed:
@@ -712,7 +704,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!iLES2RZhDPNJDJcv.YyBAtZDmZLjeDU1Z"
-  - name: "Battlecry: Monstrous"
+  - name: Monstrous
     type: ability
     _id: qRXdK4FyIOpLImkf
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -723,7 +715,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Enemies who can see the Stormfiend must pass a DN 3 Fear test.</p>
+      description: <p>Enemies who can see the Stormfiend must pass a DN3 Fear test.</p>
       display: true
       abilityType: battlecry
       traits: []
@@ -744,8 +736,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        self: false
+        dn: 3
+        type: resolve
+        specification: fear
     effects: []
     folder: null
     sort: 0

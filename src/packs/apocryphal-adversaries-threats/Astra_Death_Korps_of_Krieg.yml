@@ -248,6 +248,18 @@ system:
   corruption:
     current: 0
   notes: <p>Death Korps of Krieg — grim, dour siege-soldiers of a pitiless cult of sacrifice; legendary endurance. One in ten may take a special weapon or a Long Las.</p>
+  mob:
+    value: null
+    abilities:
+      list:
+        - uuid: ""
+          id: T3K0uyznCwUsudMR
+          name: Human Waves
+          requiredMob: 1
+        - uuid: ""
+          id: IZX5tgGNEnNUMhNs
+          name: Bring It Down!
+          requiredMob: 1
 prototypeToken:
   name: Death Korps of Krieg
   displayName: 20
@@ -263,6 +275,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +297,7 @@ items:
   - name: IMPERIUM
     type: keyword
     _id: HpirEYOGufpxIKT4
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/ui/aquila-white.webp
     system:
       description: <p>A servant of the Imperium of Man.</p>
     effects: []
@@ -297,7 +310,7 @@ items:
   - name: ASTRA MILITARUM
     type: keyword
     _id: dpsm1j4DageAE47n
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/astra-militarum.svg
     system:
       description: <p>A soldier of the Imperial Guard.</p>
     effects: []
@@ -310,9 +323,10 @@ items:
   - name: KRIEG
     type: keyword
     _id: Fy9gUitW6pJU9Nw8
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/astra-militarum.svg
     system:
-      description: <p>Of the Death Korps of Krieg.</p>
+      description: <p>Of the Death Korps of Krieg.</p><p>KRIEG regiments tend to have the @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.ZPYJD1Iv1JHeLGjp]{Cult of Sacrifice} Regimental Doctrine.</p>
+      group: REGIMENT
     effects: []
     folder: null
     sort: 0
@@ -381,8 +395,6 @@ items:
       traits:
         - name: brutal
         - name: reliable
-          custom: true
-          display: Reliable
       upgrades: []
     effects: []
     folder: null
@@ -407,7 +419,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 5
+        base: 2
         bonus: 0
         rank: none
       ed:
@@ -463,15 +475,15 @@ items:
         base: 0
         bonus: 0
         rank: none
-      category: ranged
+      category: grenade-missile
       range:
         short: 0
-        medium: 0
-        long: 0
+        medium: 24
+        long: 24
         melee: 0
-        thrown: 24
+        thrown: 8
       ammo: ""
-      salvo: null
+      salvo: 0
       traits:
         - name: blast
           rating: 6
@@ -713,8 +725,6 @@ items:
         - name: sniper
           rating: 1
         - name: reliable
-          custom: true
-          display: Reliable
       upgrades: []
     effects: []
     folder: null
@@ -723,6 +733,54 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!0iU6mlpMWzJWDsn7.pqQBDxH8tb32OCYs"
+  - name: Grenade Launcher (Krak)
+    type: weapon
+    img: modules/wng-core/assets/icons/weapons/ranged-weapon.webp
+    system:
+      quantity: 1
+      rarity: common
+      description: ""
+      value: 0
+      keywords: ""
+      equipped: false
+      attack:
+        base: 0
+        bonus: 0
+        rank: none
+      damage:
+        base: 14
+        bonus: 0
+        rank: none
+      ed:
+        base: 5
+        bonus: 0
+        rank: none
+      ap:
+        base: -2
+        bonus: 0
+        rank: none
+      category: ranged
+      range:
+        short: 12
+        medium: 24
+        long: 36
+        melee: 0
+        thrown: null
+      ammo: ""
+      salvo: 0
+      traits:
+        - name: assault
+        - name: blast
+          rating: 2
+      upgrades: []
+    _id: VGok9vSCoHPswfyq
+    effects: []
+    folder: null
+    sort: 0
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!0iU6mlpMWzJWDsn7.VGok9vSCoHPswfyq"
   - name: Grim Demeanour
     type: talent
     _id: 6FcofWltFf5yufF4
@@ -731,7 +789,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>This Threat suffers no penalties for being Wounded. Further, when making a Resolve Test, it automatically succeeds if a Wrath Critical is rolled.</p>
+      description: <p>This Threat suffers no penalties for being Wounded. Further, when making a Resolve Test, this Threat automatically succeeds if a Wrath Critical is rolled.</p>
       display: true
     effects: []
     folder: null
@@ -740,7 +798,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!0iU6mlpMWzJWDsn7.6FcofWltFf5yufF4"
-  - name: "Battlecry: Entrench"
+  - name: Entrench
     type: ability
     _id: aqbPV4D48i0eyJCy
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -781,7 +839,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!0iU6mlpMWzJWDsn7.aqbPV4D48i0eyJCy"
-  - name: "Mob: Human Waves"
+  - name: Human Waves
     type: ability
     _id: T3K0uyznCwUsudMR
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -822,7 +880,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!0iU6mlpMWzJWDsn7.T3K0uyznCwUsudMR"
-  - name: "Mob: Bring It Down!"
+  - name: Bring It Down!
     type: ability
     _id: IZX5tgGNEnNUMhNs
     img: modules/wng-core/assets/icons/abilities/ability.webp

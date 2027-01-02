@@ -244,7 +244,7 @@ system:
       fourth: T
       fifth: T
   resources:
-    ruin: 0
+    ruin: 1
   corruption:
     current: 0
   notes: <p>Kasrkin Combat Medic — patches up wounded Kasrkin and returns them to the fight.</p>
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: IMPERIUM
     type: keyword
     _id: l54XxCey2JIiAnoa
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/ui/aquila-white.webp
     system:
       description: <p>A servant of the Imperium.</p>
     effects: []
@@ -297,7 +298,7 @@ items:
   - name: ASTRA MILITARUM
     type: keyword
     _id: 6LFbxZVwaqH8rbUt
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/astra-militarum.svg
     system:
       description: <p>A soldier of the Imperial Guard.</p>
     effects: []
@@ -310,9 +311,10 @@ items:
   - name: CADIAN
     type: keyword
     _id: hEEvBCYOcU5rgDrf
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/astra-militarum.svg
     system:
-      description: <p>Of a Cadian regiment.</p>
+      description: <p>Of a Cadian regiment.</p><p>CADIAN regiments tend to have the @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.sfggtkDpqhocxZaW]{Born Soldiers} Regimental Doctrine.</p>
+      group: REGIMENT
     effects: []
     folder: null
     sort: 0
@@ -323,7 +325,7 @@ items:
   - name: KASRKIN
     type: keyword
     _id: xOrXxkg8ysgjqqqh
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/astra-militarum.svg
     system:
       description: <p>Cadian special-forces elite (Storm Trooper equivalent).</p>
     effects: []
@@ -395,8 +397,6 @@ items:
         - name: rapidFire
           rating: 1
         - name: reliable
-          custom: true
-          display: Reliable
       upgrades: []
     effects: []
     folder: null
@@ -421,7 +421,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 7
+        base: 3
         bonus: 0
         rank: none
       ed:
@@ -452,100 +452,6 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!rQSlZYFMdwCOHAGI.GLti4CQcvso1PcYs"
-  - name: Frag Grenade
-    type: weapon
-    _id: RSuKBUx2FG288LKP
-    img: modules/wng-core/assets/icons/weapons/grenade.webp
-    system:
-      quantity: 1
-      rarity: common
-      description: <p>2 grenades. Thrown 16m.</p>
-      value: 0
-      keywords: ""
-      equipped: true
-      attack:
-        base: 0
-        bonus: 0
-        rank: none
-      damage:
-        base: 10
-        bonus: 0
-        rank: none
-      ed:
-        base: 4
-        bonus: 0
-        rank: none
-      ap:
-        base: 0
-        bonus: 0
-        rank: none
-      category: ranged
-      range:
-        short: 0
-        medium: 0
-        long: 0
-        melee: 0
-        thrown: null
-      ammo: ""
-      salvo: null
-      traits:
-        - name: blast
-          rating: 6
-      upgrades: []
-    effects: []
-    folder: null
-    sort: 0
-    ownership:
-      default: 0
-    flags: {}
-    _key: "!actors.items!rQSlZYFMdwCOHAGI.RSuKBUx2FG288LKP"
-  - name: Krak Grenade
-    type: weapon
-    _id: V4jnJQWSAAjthFSA
-    img: modules/wng-core/assets/icons/weapons/grenade.webp
-    system:
-      quantity: 1
-      rarity: common
-      description: <p>1 grenade. Thrown 16m.</p>
-      value: 0
-      keywords: ""
-      equipped: true
-      attack:
-        base: 0
-        bonus: 0
-        rank: none
-      damage:
-        base: 14
-        bonus: 0
-        rank: none
-      ed:
-        base: 5
-        bonus: 0
-        rank: none
-      ap:
-        base: -2
-        bonus: 0
-        rank: none
-      category: ranged
-      range:
-        short: 0
-        medium: 0
-        long: 0
-        melee: 0
-        thrown: null
-      ammo: ""
-      salvo: null
-      traits:
-        - name: blast
-          rating: 2
-      upgrades: []
-    effects: []
-    folder: null
-    sort: 0
-    ownership:
-      default: 0
-    flags: {}
-    _key: "!actors.items!rQSlZYFMdwCOHAGI.V4jnJQWSAAjthFSA"
   - name: Champion
     type: talent
     _id: F4uN9UJmq9c2NO65
@@ -588,7 +494,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Select one Regimental Doctrine other than Born Warriors. That doctrine applies to this Threat in addition to any other Doctrines in play.</p>
+      description: <p>Select one Regimental Doctrine, other than Born Warriors. That doctrine applies to the Kasrkin in addition to any other Doctrines in play.</p>
       display: true
     effects: []
     folder: null
@@ -608,7 +514,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>As an Action, attempt a Medicae Test (DN 3) to heal an ally. On success, heal 1 Wound, +1 per Exalted Icon shifted.</p>
+      description: <p>As an Action, the Kasrkin Combat Medic attempts a Medicae Test (DN3) to heal an ally. On success, heal 1 Wound, +1 per Exalted Icon shifted.</p>
       display: true
       abilityType: action
       traits: []
@@ -629,8 +535,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        dn: 3
+        type: skill
+        self: true
+        specification: medicae
     effects: []
     folder: null
     sort: 0
@@ -638,7 +546,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!rQSlZYFMdwCOHAGI.4fg4NIN3a6K1eZGc"
-  - name: "Reaction: Medic!"
+  - name: Medic!
     type: ability
     _id: cMX7pGCi7voRizqD
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -649,7 +557,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>When a KASRKIN ally within 6m reaches their Maximum Wounds, this Threat may make a normal move towards them and attempt a DN 5 Medicae test; on success, the patient recovers 1 Wound and survives the attack.</p>
+      description: <p>When a KASRKIN ally within 6m reaches their Maximum Wounds, this Threat may make a normal move towards them and attempt a DN5 Medicae test; on success, the patient recovers 1 Wound and survives the attack.</p>
       display: true
       abilityType: reaction
       traits: []
@@ -670,8 +578,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        dn: 5
+        type: skill
+        self: true
+        specification: medicae
     effects: []
     folder: null
     sort: 0
@@ -679,7 +589,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!rQSlZYFMdwCOHAGI.cMX7pGCi7voRizqD"
-  - name: "Ruin: Overcharged Las-Cells"
+  - name: Overcharged Las-Cells
     type: ability
     _id: gwyHN4ejgMO71gna
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -688,7 +598,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>When this Threat makes a ranged attack, you may spend 1 Ruin to add the Mortal (1) quality to a Hot-Shot Las weapon. The Threat must reload after this attack.</p>
       display: true

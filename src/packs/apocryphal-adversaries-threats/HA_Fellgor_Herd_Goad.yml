@@ -244,7 +244,7 @@ system:
       fourth: T
       fifth: T
   resources:
-    ruin: 0
+    ruin: 1
   corruption:
     current: 0
   notes: <p>Fellgor Herd-Goad — drives its fellows to fury with an empyric crackthorn whip, harming the enemy with the same lash.</p>
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: CHAOS
     type: keyword
     _id: i34sMu67J10aF5lt
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A servant of the Dark Gods.</p>
     effects: []
@@ -297,7 +298,7 @@ items:
   - name: FELLGOR
     type: keyword
     _id: pP6TVfjyDQsFNOy7
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A Fellgor Ravager beastman.</p>
     effects: []
@@ -310,7 +311,7 @@ items:
   - name: ABHUMAN
     type: keyword
     _id: NZxKr7eWV6EmSuYm
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A sanctioned Abhuman subspecies.</p>
     effects: []
@@ -404,7 +405,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 7
+        base: 2
         bonus: 0
         rank: none
       ed:
@@ -427,8 +428,7 @@ items:
       traits:
         - name: agonising
         - name: inflict
-          custom: true
-          display: Inflict (Hindered)
+          rating: Hindered
       upgrades: []
     effects: []
     folder: null
@@ -462,7 +462,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>When one or more enemies are Wounded and at least one FELLGOR Threat is present, add +1 to Ruin at the start of the round. FELLGOR Threats add +2 to their Resolve when one or more enemies are Wounded.</p>
+      description: <p>When one or more enemies are Wounded, and there’s at least one FELLGOR Threat present, add +1 to Ruin at the start of the round. FELLGOR Threats add +2 to their Resolve when one or more enemies are Wounded.</p>
       display: true
     effects: []
     folder: null
@@ -479,7 +479,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>This Threat may use Ruin Actions and has 1 personal Ruin.</p>
+      description: <p>The Threat may use Ruin Actions and has 1 personal Ruin.</p>
       display: true
     effects: []
     folder: null
@@ -505,7 +505,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!celxqoo0cUqut1R6.t9PE1bE2uEKqePPk"
-  - name: "Battlecry: Feral Ambush"
+  - name: Feral Ambush
     type: ability
     _id: ZPxBtVv9VY56By7j
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -546,7 +546,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!celxqoo0cUqut1R6.ZPxBtVv9VY56By7j"
-  - name: "Ruin: Incite Fury"
+  - name: Incite Fury
     type: ability
     _id: TJzwmZhQDfgqfKx3
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -555,7 +555,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>As a Ruin Action, spend 1 Ruin and pick one FELLGOR ally within 6m. That Threat moves up to its Speed and adds +Tier dice to its next skill test.</p>
       display: true
@@ -587,7 +587,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!celxqoo0cUqut1R6.TJzwmZhQDfgqfKx3"
-  - name: "Annihilation: Frenzy"
+  - name: Frenzy
     type: ability
     _id: NUZ4aaEl3LVhrig6
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -598,7 +598,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>When killed, a Fellgor instead becomes Frenzied and continues to fight until the end of its next turn (or until it suffers any additional damage). If part of a mob, it separates from the mob.</p>
+      description: <p>When killed, a Fellgor Beastman instead becomes Frenzied and will continue to fight until the end of its next turn, or if it suffers any additional damage. If part of a mob, the Beastman will separate from the mob when this happens.</p>
       display: true
       abilityType: annihilation
       traits: []

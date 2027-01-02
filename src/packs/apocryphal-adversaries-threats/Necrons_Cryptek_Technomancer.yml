@@ -58,7 +58,7 @@ system:
     athletics:
       label: SKILL.ATHLETICS
       attribute: strength
-      rating: 0
+      rating: 2
       base: 0
       bonus: 0
       cost: 0
@@ -74,7 +74,7 @@ system:
     ballisticSkill:
       label: SKILL.BALLISTIC_SKILL
       attribute: agility
-      rating: 0
+      rating: 4
       base: 0
       bonus: 0
       cost: 0
@@ -82,7 +82,7 @@ system:
     cunning:
       label: SKILL.CUNNING
       attribute: fellowship
-      rating: 2
+      rating: 6
       base: 0
       bonus: 0
       cost: 0
@@ -90,7 +90,7 @@ system:
     deception:
       label: SKILL.DECEPTION
       attribute: fellowship
-      rating: 2
+      rating: 6
       base: 0
       bonus: 0
       cost: 0
@@ -98,7 +98,7 @@ system:
     insight:
       label: SKILL.INSIGHT
       attribute: fellowship
-      rating: 2
+      rating: 6
       base: 0
       bonus: 0
       cost: 0
@@ -106,7 +106,7 @@ system:
     intimidation:
       label: SKILL.INTIMIDATION
       attribute: willpower
-      rating: 0
+      rating: 2
       base: 0
       bonus: 0
       cost: 0
@@ -114,7 +114,7 @@ system:
     investigation:
       label: SKILL.INVESTIGATION
       attribute: intellect
-      rating: 0
+      rating: 2
       base: 0
       bonus: 0
       cost: 0
@@ -122,7 +122,7 @@ system:
     leadership:
       label: SKILL.LEADERSHIP
       attribute: willpower
-      rating: 0
+      rating: 2
       base: 0
       bonus: 0
       cost: 0
@@ -130,7 +130,7 @@ system:
     medicae:
       label: SKILL.MEDICAE
       attribute: intellect
-      rating: 0
+      rating: 2
       base: 0
       bonus: 0
       cost: 0
@@ -138,7 +138,7 @@ system:
     persuasion:
       label: SKILL.PERSUASION
       attribute: fellowship
-      rating: 2
+      rating: 6
       base: 0
       bonus: 0
       cost: 0
@@ -146,7 +146,7 @@ system:
     pilot:
       label: SKILL.PILOT
       attribute: agility
-      rating: 0
+      rating: 4
       base: 0
       bonus: 0
       cost: 0
@@ -154,7 +154,7 @@ system:
     psychicMastery:
       label: SKILL.PSYCHIC_MASTERY
       attribute: willpower
-      rating: 0
+      rating: 2
       base: 0
       bonus: 0
       cost: 0
@@ -162,7 +162,7 @@ system:
     scholar:
       label: SKILL.SCHOLAR
       attribute: intellect
-      rating: 0
+      rating: 2
       base: 0
       bonus: 0
       cost: 0
@@ -170,7 +170,7 @@ system:
     stealth:
       label: SKILL.STEALTH
       attribute: agility
-      rating: 0
+      rating: 4
       base: 0
       bonus: 0
       cost: 0
@@ -178,7 +178,7 @@ system:
     survival:
       label: SKILL.SURVIVAL
       attribute: willpower
-      rating: 0
+      rating: 2
       base: 0
       bonus: 0
       cost: 0
@@ -194,7 +194,7 @@ system:
     weaponSkill:
       label: SKILL.WEAPON_SKILL
       attribute: initiative
-      rating: 0
+      rating: 3
       base: 0
       bonus: 0
       cost: 0
@@ -214,7 +214,7 @@ system:
       bonus: 0
       max: 11
     determination:
-      bonus: 1
+      bonus: 0
       total: 0
     shock:
       value: 0
@@ -244,7 +244,7 @@ system:
       fourth: A
       fifth: A
   resources:
-    ruin: 0
+    ruin: 3
   corruption:
     current: 0
   notes: <p>Technomancers are the Crypteks who repair and augment Necrons in battle &mdash; the implacable combat-medics of the legions.</p>
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -313,6 +314,7 @@ items:
     img: modules/wng-xenos/assets/tokens/popout/necron-dynasties.webp
     system:
       description: <p>Replace with the Necron's dynasty keyword (Mephrit, Nephrekh, Nihilakh, Novokh, Sautekh, Szarekhan&hellip;).</p>
+      group: DYNASTY
     effects: []
     folder: null
     sort: 0
@@ -358,7 +360,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 9
+        base: 3
         bonus: 0
         rank: none
       ed:
@@ -440,7 +442,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Ancient Machines: Necrons cannot suffer Shock. When a Necron rolls Determination, negated Wounds are ignored rather than causing Shock.</p>"
+      description: <p>The frailties of flesh are a distant memory at best for the Necrons.</p><p>Necrons cannot suffer Shock. When a Necron rolls Determination, negated Wounds are ignored, rather than causing Shock.</p>
       display: true
     effects: []
     folder: null
@@ -457,7 +459,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Living Metal: when rolling Determination, if this Threat rolls more Icons than needed to negate the damage, it heals one previously lost Wound for each surplus Icon, up to its maximum Wounds.</p>"
+      description: <p>The composite materials that comprise this Necron’s skeletal form are all but impervious to destruction, and even reform over time, ensuring that little can lay these ancient beings low.</p><p>When rolling Determination, if this Threat rolls more Icons than are needed to negate the damage dealt, the Threat heals one previously lost Wound for each surplus Icon, up to their normal maximum Wounds.</p>
       display: true
     effects: []
     folder: null
@@ -491,8 +493,13 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Armed with either a Canoptek Cloak (gain Speed 10 Flight; as a Simple Action, attempt a Tech test to heal 1d3 Wounds, +1 per Shift, to a [DYNASTY] NECRON within 3m) or a Canoptek Control Node (while a friendly [DYNASTY] CANOPTEK unit is within 12m, it adds +2 bonus dice to all attacks).</p>
+      description: "<p>The Threat is armed with either a Canoptek Cloak or a Canoptek Control Node: Canoptek Cloak: The Threat gains a Speed of 10 (Flight). It may also attempt a Tech test as a Simple Action to heal 1d3 Wounds (+1 per Shift) to a [DYNASTY] NECRON within 3m. Canoptek Control Node: While a friendly [DYNASTY] CANOPTEK unit is within 12m, it adds +2 bonus dice to all attacks.</p>"
       display: true
+      test:
+        self: true
+        dn: 3
+        type: skill
+        specification: tech
     effects: []
     folder: null
     sort: 0
@@ -500,7 +507,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!nyW9vOpYMv4YO8bl.okz9a11yaOwfvE2y"
-  - name: "Ruin: Rites of Reanimation"
+  - name: Rites of Reanimation
     type: ability
     _id: 2Y8tDcKzR9tzcXzt
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -511,9 +518,9 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>As a Ruin Action, select one [DYNASTY] NECRON Troop or Elite within 12m that is currently self-repairing; it immediately returns to life with 1d3 Wounds (or select a Mob, which regains 1d3 slain members).</p>
+      description: "<p>As a Ruin Action, select one [DYNASTY] NECRON Troop or Elite within 12m which is currently self-repairing: that [DYNASTY] NECRON immediately returns to life with 1d3 Wounds. You may select a Mob of [DYNASTY] NECRON Troops within range instead; the Mob regains 1d3 slain members.</p>"
       display: true
-      abilityType: ""
+      abilityType: ruin
       traits: []
       damage:
         base: 0
@@ -552,7 +559,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Roll 6d6. Ancient Machines. Living Metal.</p>
+      description: <p>Roll 5d6. @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-threats.Actor.nyW9vOpYMv4YO8bl.Item.B4ljN5CBEpmsv83z]{Ancient Machines}. @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-threats.Actor.nyW9vOpYMv4YO8bl.Item.ouqdYmLKWnMQ2G8c]{Living Metal}. Excess Icons rolled heal previously suffered Wounds.</p>
       display: true
       abilityType: determination
       traits: []
@@ -582,7 +589,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!nyW9vOpYMv4YO8bl.QOfDvodE9ucr7M1K"
-  - name: "Annihilation: Resurrection Protocols"
+  - name: Resurrection Protocols
     type: ability
     _id: xxqtfmPCNBofZc2Z
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -591,11 +598,11 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
-      description: <p>Resurrection Protocols. Spend 1 Ruin to roll 4d6 when this Threat dies; it heals 1 Wound for each Icon rolled. Once per scene.</p>
+      description: <p>Spend 1 Ruin to roll 4d6 when this Threat dies; it heals 1 Wound for each Icon rolled. This ability may only be used once per scene.</p>
       display: true
-      abilityType: ""
+      abilityType: annihilation
       traits: []
       damage:
         base: 0

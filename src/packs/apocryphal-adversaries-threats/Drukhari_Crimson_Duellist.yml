@@ -244,7 +244,7 @@ system:
       fourth: T
       fifth: T
   resources:
-    ruin: 0
+    ruin: 1
   corruption:
     current: 0
   notes: <p>Crimson Duellist — a vicious murder-artist who hunts with the ostentatious razorflail, performing signature kills.</p>
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: AELDARI
     type: keyword
     _id: KX2GlQi816SwTKLY
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/aeldari.svg
     system:
       description: <p>A member of the ancient Aeldari race.</p>
     effects: []
@@ -297,7 +298,7 @@ items:
   - name: DRUKHARI
     type: keyword
     _id: xykNPl1uxGsBJKRp
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/aeldari.svg
     system:
       description: <p>A Dark Eldar of Commorragh — a raider, torturer, and soul-thief.</p>
     effects: []
@@ -310,9 +311,10 @@ items:
   - name: "[KABAL]"
     type: keyword
     _id: xn23Kmae6JQOZvGM
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/aeldari.svg
     system:
       description: <p>Replace with the Drukhari Kabal keyword (Black Heart, Flayed Skull, Poisoned Tongue, Obsidian Rose&hellip;).</p>
+      group: KABAL
     effects: []
     folder: null
     sort: 0
@@ -323,7 +325,7 @@ items:
   - name: HAND OF THE ARCHON
     type: keyword
     _id: GrU0MnHfq9JfUSRG
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/aeldari.svg
     system:
       description: <p>A member of an Archon's elite Kabalite retinue.</p>
     effects: []
@@ -393,8 +395,6 @@ items:
       salvo: 2
       traits:
         - name: fleshbane
-          custom: true
-          display: Fleshbane
         - name: pistol
       upgrades: []
     effects: []
@@ -420,7 +420,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 8
+        base: 4
         bonus: 0
         rank: none
       ed:
@@ -442,11 +442,7 @@ items:
       salvo: 0
       traits:
         - name: overwhelming
-          custom: true
-          display: Overwhelming
         - name: reaping
-          custom: true
-          display: Reaping
       upgrades: []
     effects: []
     folder: null
@@ -463,7 +459,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Blade Artist: when this Drukhari makes a melee attack, increase the weapon’s AP by 1 (e.g. −1 to −2) if they shift one or more Icons on the attack. Stacks with Rending. See page 6.</p>"
+      description: <p>Even the least of Drukhari are experts with a blade, for any amongst their kind who do not master it are liable to find themselves slain by those who do.</p><p>When a Drukhari threat makes an attack with a melee weapon, increase the weapon’s AP by 1 (i.e., from -1 to -2) if they shift one or more Icons on the attack. This stacks with effects such as the Rending weapon trait.</p>
       display: true
     effects: []
     folder: null
@@ -480,7 +476,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Each time this Threat kills an enemy or scores a Wrath Critical on a melee attack, each enemy within 6m must make a DN 2+Tier Resolve test or be Pinned.</p>
+      description: <p>Each time this Threat kills an enemy or scores a Wrath Critical on a melee attack, each enemy within 6m of the Threat must make a DN 2+Tier Resolve test or be Pinned.</p>
       display: true
     effects: []
     folder: null
@@ -514,7 +510,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p><strong>Power Through Pain.</strong> <em>Harvesting Pain:</em> each time a DRUKHARI Threat or Mob kills an enemy, or causes one to become Wounded, Exhausted, Pinned, or to suffer the Fear or Terror condition, gain 1 Pain Token — a general pool usable by any DRUKHARI Threat or Mob in the scene (never gained from unliving enemies).</p><p><em>Spending Pain Tokens:</em> <strong>Tormentor’s Fury</strong> (on a charge, 1 token: +Tier Speed and +Tier dice to the attack); <strong>Tormentor’s Majesty</strong> (Intimidation Interaction Attack, 1 token: +Tier dice and inflict Fear); <strong>Tormentor’s Might</strong> (melee attack, 1 token: +Tier Strength, increasing melee damage); <strong>Tormentor’s Supremacy</strong> (Determination, 1 token: +Tier dice, and wounds negated are ignored rather than converted to Shock); <strong>Tormentor’s Vigour</strong> (start of turn, 1 token: recover 1d3+Tier Wounds and all Shock); <strong>Tormentor’s Will</strong> (Resolve or Conviction Test, 1 token: automatically succeed). See page 7.</p>"
+      description: "<p>To the Drukhari, the sweet nectar of other thinking beings’ horror and suffering is as pleasing as the act of murder itself. But this is not merely satisfaction in their craft, but a deep metaphysical need, for the Drukhari feed on such anguish and suffering, revitalising themselves and staving off their eventual demise by drinking deep of the pain and despair of others, even as She Who Thirsts gnaws away at their souls.</p><p>Each time a DRUKHARI Threat or Mob kills an enemy, or causes an enemy to become Wounded, Exhausted, Pinned, or suffer the Fear or Terror conditions, gain 1 Pain Token—this is a general pool that can be used by any DRUKHARI Threat or Mob in the scene. They cannot gain Pain Tokens from unliving enemies.</p><p>DRUKHARI Threats and Mobs may spend Pain Tokens to gain various bonuses, listed below.</p><p>Tormentor’s Fury: When the DRUKHARI Threat or Mob charges, spend 1 Pain Token to add +Tier to their Speed and +Tier dice to the attack.</p><p>Tormentor’s Majesty: When the DRUKHARI Threat or Mob makes an Intimidation Interaction Attack, spend 1 Pain Token to add +Tier dice to the attack, and cause the target to suffer the Fear condition in addition to other effects.</p><p>Tormentor’s Might: When the DRUKHARI Threat or Mob makes a melee attack, spend 1 Pain Token to increase their Strength by +Tier. This also increases their melee damage.</p><p>Tormentor’s Supremacy: When the DRUKHARI Threat rolls Determination, spend 1 Pain Token to add +Tier dice, and any wounds negated are ignored rather than converted to Shock.</p><p>Tormentor’s Vigour: At the start of the DRUKHARI Threat’s turn, spend 1 Pain Token to recover 1d3+Tier Wounds and recover all Shock.</p><p>Tormentor’s Will: When the DRUKHARI Threat or Mob attempts a Resolve or Conviction Test, spend 1 Pain Token to automatically succeed.</p>"
       display: true
     effects: []
     folder: null
@@ -564,7 +560,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!rWScaZ3RVoW1bLTn.Mg8C4qhVwltLL07c"
-  - name: "Wrath: Never Stationary"
+  - name: Never Stationary
     type: ability
     _id: 8jJSYACb5pD6qc93
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -575,7 +571,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>If this Threat rolls a Wrath Critical on any Test, it may move up to double its Speed after the Test resolves.</p>
+      description: <p>If a Crimson Duellist rolls a Wrath critical on any Test, they may move up to double their Speed after the Test resolves.</p>
       display: true
       abilityType: wrath
       traits: []
@@ -605,7 +601,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!rWScaZ3RVoW1bLTn.8jJSYACb5pD6qc93"
-  - name: "Ruin: Cruel Deception"
+  - name: Cruel Deception
     type: ability
     _id: lhu7GdTTHR7yMrnY
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -614,7 +610,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>Spend 1 Ruin to allow the Threat to Fall Back and move up to its Speed as a Ruin Action.</p>
       display: true

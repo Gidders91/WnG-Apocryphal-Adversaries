@@ -82,7 +82,7 @@ system:
     cunning:
       label: SKILL.CUNNING
       attribute: fellowship
-      rating: 3
+      rating: 5
       base: 0
       bonus: 0
       cost: 0
@@ -90,7 +90,7 @@ system:
     deception:
       label: SKILL.DECEPTION
       attribute: fellowship
-      rating: 3
+      rating: 5
       base: 0
       bonus: 0
       cost: 0
@@ -98,7 +98,7 @@ system:
     insight:
       label: SKILL.INSIGHT
       attribute: fellowship
-      rating: 3
+      rating: 5
       base: 0
       bonus: 0
       cost: 0
@@ -106,7 +106,7 @@ system:
     intimidation:
       label: SKILL.INTIMIDATION
       attribute: willpower
-      rating: 2
+      rating: 4
       base: 0
       bonus: 0
       cost: 0
@@ -114,7 +114,7 @@ system:
     investigation:
       label: SKILL.INVESTIGATION
       attribute: intellect
-      rating: 3
+      rating: 5
       base: 0
       bonus: 0
       cost: 0
@@ -130,7 +130,7 @@ system:
     medicae:
       label: SKILL.MEDICAE
       attribute: intellect
-      rating: 3
+      rating: 5
       base: 0
       bonus: 0
       cost: 0
@@ -138,7 +138,7 @@ system:
     persuasion:
       label: SKILL.PERSUASION
       attribute: fellowship
-      rating: 3
+      rating: 5
       base: 0
       bonus: 0
       cost: 0
@@ -146,7 +146,7 @@ system:
     pilot:
       label: SKILL.PILOT
       attribute: agility
-      rating: 1
+      rating: 3
       base: 0
       bonus: 0
       cost: 0
@@ -154,7 +154,7 @@ system:
     psychicMastery:
       label: SKILL.PSYCHIC_MASTERY
       attribute: willpower
-      rating: 2
+      rating: 4
       base: 0
       bonus: 0
       cost: 0
@@ -162,7 +162,7 @@ system:
     scholar:
       label: SKILL.SCHOLAR
       attribute: intellect
-      rating: 3
+      rating: 5
       base: 0
       bonus: 0
       cost: 0
@@ -170,7 +170,7 @@ system:
     stealth:
       label: SKILL.STEALTH
       attribute: agility
-      rating: 1
+      rating: 3
       base: 0
       bonus: 0
       cost: 0
@@ -178,7 +178,7 @@ system:
     survival:
       label: SKILL.SURVIVAL
       attribute: willpower
-      rating: 2
+      rating: 4
       base: 0
       bonus: 0
       cost: 0
@@ -186,7 +186,7 @@ system:
     tech:
       label: SKILL.TECH
       attribute: intellect
-      rating: 3
+      rating: 5
       base: 0
       bonus: 0
       cost: 0
@@ -221,7 +221,7 @@ system:
       bonus: 0
       max: 12
     resolve:
-      bonus: 1
+      bonus: 0
       total: 0
     conviction:
       bonus: 0
@@ -244,7 +244,7 @@ system:
       fourth: A
       fifth: A
   resources:
-    ruin: 0
+    ruin: 5
   corruption:
     current: 0
   notes: <p>Chaos Lord in Terminator Armour — a conqueror of worlds in ancient Tactical Dreadnought plate, leading from the front.</p>
@@ -256,13 +256,14 @@ prototypeToken:
   prependAdjective: false
   texture:
     src: icons/environment/people/infantry-armored.webp
-    scaleX: 2
-    scaleY: 2
+    scaleX: 1
+    scaleY: 1
     offsetX: 0
     offsetY: 0
     rotation: 0
   width: 2
   height: 2
+  depth: 2
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: CHAOS
     type: keyword
     _id: HwlaQcQnsgFmVjGz
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A servant of the Dark Gods.</p>
     effects: []
@@ -297,9 +298,10 @@ items:
   - name: "[MARK OF CHAOS]"
     type: keyword
     _id: OEHqsQOq9jwF6cm6
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>Replace with the Mark of a Dark God (Khorne/Tzeentch/Slaanesh/Nurgle), or UNDIVIDED — see common rules for the granted benefit.</p>
+      group: MARK OF CHAOS
     effects: []
     folder: null
     sort: 0
@@ -310,7 +312,7 @@ items:
   - name: HERETIC ASTARTES
     type: keyword
     _id: lCWvaQJviWPThah5
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A traitor Space Marine.</p>
     effects: []
@@ -323,9 +325,10 @@ items:
   - name: "[LEGION]"
     type: keyword
     _id: ti3ae517EQADFoLX
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>Replace with the Legion/Warband keyword (Black Legion, Iron Warriors, Alpha Legion, etc.).</p>
+      group: LEGION
     effects: []
     folder: null
     sort: 0
@@ -336,7 +339,7 @@ items:
   - name: CHAMPION
     type: keyword
     _id: S10NCYah3zNwmjgx
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A champion who may take Ruin Actions.</p>
     effects: []
@@ -349,7 +352,7 @@ items:
   - name: TERMINATOR
     type: keyword
     _id: 61laQIPzvLdlM6D1
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A warrior in Tactical Dreadnought (Terminator) Armour.</p>
     effects: []
@@ -447,7 +450,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 16
+        base: 5
         bonus: 0
         rank: none
       ed:
@@ -478,101 +481,6 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!HNXcPvPBk7eA5k8b.TJIRA9MIqrjIw8PX"
-  - name: Astartes Chainsword
-    type: weapon
-    _id: mZ19TQh4XFW2cyTR
-    img: modules/wng-core/assets/icons/weapons/melee-weapon.webp
-    system:
-      quantity: 1
-      rarity: common
-      description: <p>Option.</p>
-      value: 0
-      keywords: ""
-      equipped: false
-      attack:
-        base: 0
-        bonus: 0
-        rank: none
-      damage:
-        base: 16
-        bonus: 0
-        rank: none
-      ed:
-        base: 4
-        bonus: 0
-        rank: none
-      ap:
-        base: -1
-        bonus: 0
-        rank: none
-      category: melee
-      range:
-        short: 0
-        medium: 0
-        long: 0
-        melee: 1
-        thrown: null
-      ammo: ""
-      salvo: 0
-      traits:
-        - name: brutal
-        - name: parry
-      upgrades: []
-    effects: []
-    folder: null
-    sort: 0
-    ownership:
-      default: 0
-    flags: {}
-    _key: "!actors.items!HNXcPvPBk7eA5k8b.mZ19TQh4XFW2cyTR"
-  - name: Chainaxe
-    type: weapon
-    _id: xfzDbrNqFJUikInx
-    img: modules/wng-core/assets/icons/weapons/melee-weapon.webp
-    system:
-      quantity: 1
-      rarity: common
-      description: <p>Option.</p>
-      value: 0
-      keywords: ""
-      equipped: false
-      attack:
-        base: 0
-        bonus: 0
-        rank: none
-      damage:
-        base: 16
-        bonus: 0
-        rank: none
-      ed:
-        base: 5
-        bonus: 0
-        rank: none
-      ap:
-        base: 0
-        bonus: 0
-        rank: none
-      category: melee
-      range:
-        short: 0
-        medium: 0
-        long: 0
-        melee: 1
-        thrown: null
-      ammo: ""
-      salvo: 0
-      traits:
-        - name: brutal
-        - name: rending
-          rating: 1
-      upgrades: []
-    effects: []
-    folder: null
-    sort: 0
-    ownership:
-      default: 0
-    flags: {}
-    _key: "!actors.items!HNXcPvPBk7eA5k8b.xfzDbrNqFJUikInx"
   - name: Daemon Blade
     type: weapon
     _id: BYg8l8vqEtpgN6I5
@@ -589,7 +497,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 15
+        base: 4
         bonus: 0
         rank: none
       ed:
@@ -637,7 +545,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 16
+        base: 5
         bonus: 0
         rank: none
       ed:
@@ -659,8 +567,6 @@ items:
       salvo: 0
       traits:
         - name: paired
-          custom: true
-          display: Paired
         - name: tearing
       upgrades: []
     effects: []
@@ -686,7 +592,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 16
+        base: 5
         bonus: 0
         rank: none
       ed:
@@ -733,7 +639,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 16
+        base: 5
         bonus: 0
         rank: none
       ed:
@@ -781,7 +687,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 16
+        base: 5
         bonus: 0
         rank: none
       ed:
@@ -827,7 +733,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 16
+        base: 5
         bonus: 0
         rank: none
       ed:
@@ -857,6 +763,54 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!HNXcPvPBk7eA5k8b.nsn3zHuUy7aa5RGY"
+  - name: Boltgun
+    type: weapon
+    img: modules/wng-core/assets/icons/weapons/ranged-weapon.webp
+    system:
+      quantity: 1
+      rarity: common
+      description: ""
+      value: 0
+      keywords: ""
+      equipped: false
+      attack:
+        base: 0
+        bonus: 0
+        rank: none
+      damage:
+        base: 10
+        bonus: 0
+        rank: none
+      ed:
+        base: 1
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      category: ranged
+      range:
+        short: 12
+        medium: 24
+        long: 36
+        melee: 0
+        thrown: null
+      ammo: ""
+      salvo: 2
+      traits:
+        - name: brutal
+        - name: rapidFire
+          rating: 2
+      upgrades: []
+    _id: LjQ9L6QK40d1oqr1
+    effects: []
+    folder: null
+    sort: 0
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!HNXcPvPBk7eA5k8b.LjQ9L6QK40d1oqr1"
   - name: Lord of Chaos
     type: talent
     _id: PCVnuD0VcrKjlidp
@@ -882,7 +836,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>This Threat may use Ruin Actions and has 5 Personal Ruin. Also see Dark Pacts.</p>
+      description: <p>The Threat may use Ruin Actions and has 5 personal Ruin. Also, see @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.ODFLcR2IorotSapl]{Dark Pacts}.</p>
       display: true
     effects: []
     folder: null
@@ -899,7 +853,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Each time this Threat rolls an Exalted Icon on an attack against an enemy with the IMPERIUM keyword, it may immediately roll one additional die on that attack. These additional dice cannot themselves grant extra dice.</p>
+      description: <p>The seething hatred that Chaos Space Marines harbour for the Corpse Emperor and his weakling Imperium is a weapon unto itself.</p><p>Each time this Threat rolls an Exalted Icon on an attack against an enemy with the IMPERIUM keyword, it may immediately roll one additional die on that attack. These additional dice may not themselves grant extra dice.</p>
       display: true
     effects: []
     folder: null
@@ -916,7 +870,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>When making a ranged attack with a BOLT weapon with the Rapid Fire (X) trait, the Threat increases the trait’s rating by +Tier.</p>
+      description: <p>To a Chaos Space Marine, the boltgun is more than a weapon—it is an instrument of his anger and the bringer of death to his foes.</p><p>When making a ranged attack with a BOLT weapon with the Rapid Fire (X) trait, the Threat increases the trait’s rating by +Tier.</p>
       display: true
     effects: []
     folder: null
@@ -933,7 +887,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>This Threat has the bio-engineered implants of a Space Marine (W&G core rulebook), allowing unusual actions or a bonus die on certain actions.</p>
+      description: <p>Space Marines have an assortment of additional bioengineered implants and transgenic modifications which enable their superhuman feats.</p><p>As described in the Wrath &amp; Glory core rulebook, the @UUID[Compendium.wng-core.items.Item.aj0A4AgbByfcYXld]{Implants of a Space Marine} may allow them to take unusual actions or gain a bonus die on certain actions.</p>
       display: true
     effects: []
     folder: null
@@ -970,7 +924,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Formidably Resilient. Spend 1 Ruin to roll 8d6. This Threat may roll Determination against Mortal Wounds. The Threat does not suffer Shock when rolling Determination.</p>
+      description: <p>Formidably Resilient. Spend 1 Ruin to roll 8d6. The Threat may roll Determination against Mortal Wounds. The Threat does not suffer Shock when rolling Determination.</p>
       display: true
       abilityType: determination
       traits: []
@@ -1000,6 +954,47 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!HNXcPvPBk7eA5k8b.gwhHP055K6FjWU6K"
+  - name: Dark Pacts
+    type: ability
+    _id: nOUO3ey5RMARq96s
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: "<p>Beseeching the Chaos Gods with fanatical fervour, the vile Heretic Astartes pray for diabolic boons, promising the vilest of offerings in return for their power.</p><p>HERETIC ASTARTES Threats may invoke a Dark Pact as a Ruin Action. Choose one of the Pact Boons listed below, and roll 1d6: if the roll is a 1, the Threat suffers 1d3+Tier Mortal Wounds, as the Gods’ favours exact a deadly price. Determination may not be rolled against Mortal Wounds suffered in this way, even if the Threat could normally roll Determination against Mortal Wounds.</p><p>Some of the Boons below grant additional benefits if the Threat possesses a particular [MARK OF CHAOS].</p><p>Blood for the Blood God: The Threat makes a Charge action. KHORNE Threats also add +Tier dice to the attack.</p><p>Graceful Killer: The Threat makes a melee attack, and the weapon used gains the Rending (2) trait for this attack. SLAANESH Threats add +2ED to the attack’s damage for each Exalted Icon shifted to increase damage.</p><p>Implacable: The Threat makes a normal move. Until the end of the Threat’s next turn, they ignore the effects of being Wounded, and cannot suffer the Hindered or Vulnerable conditions. NURGLE Threats also recover 1d3+Tier Wounds.</p><p>Protected by Fate: The Threat makes a normal move. Their Defence is increased by +1 against ranged attacks until the start of their next turn. Ranged attacks against TZEENTCH Threats suffer a Complication if the Wrath Die rolls any Failure.</p>"
+      display: true
+      abilityType: ruin
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 1
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!HNXcPvPBk7eA5k8b.nOUO3ey5RMARq96s"
 effects: []
 sort: 0
 ownership:

@@ -201,10 +201,10 @@ system:
       total: 0
   combat:
     defense:
-      bonus: 1
+      bonus: 0
       total: 0
     defence:
-      bonus: 1
+      bonus: 0
       total: 0
     resilience:
       bonus: 0
@@ -214,7 +214,7 @@ system:
       bonus: 0
       max: 11
     determination:
-      bonus: 2
+      bonus: 0
       total: 0
     shock:
       value: 0
@@ -244,7 +244,7 @@ system:
       fourth: E
       fifth: E
   resources:
-    ruin: 0
+    ruin: 3
   corruption:
     current: 0
   notes: <p>Eshin Deathmaster — a supernaturally dexterous Hrud assassin whose poisoned weeping blades have slain kings and warlords beyond count.</p>
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -345,7 +346,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 10
+        base: 5
         bonus: 0
         rank: none
       ed:
@@ -367,8 +368,7 @@ items:
       salvo: 0
       traits:
         - name: inflict
-          custom: true
-          display: Inflict (Poisoned 5)
+          rating: Poisoned 5
         - name: mortal
           rating: 1
         - name: rending
@@ -421,8 +421,6 @@ items:
       traits:
         - name: assault
         - name: fleshbane
-          custom: true
-          display: Fleshbane
         - name: silent
       upgrades: []
     effects: []
@@ -437,7 +435,7 @@ items:
     _id: rfIkk7YpUlsXxRSY
     img: modules/wng-core/assets/icons/weapons/grenade.webp
     system:
-      quantity: 1
+      quantity: 3
       rarity: common
       description: <p>3 canisters. No damage. Thrown 16m.</p>
       value: 0
@@ -459,24 +457,21 @@ items:
         base: 0
         bonus: 0
         rank: none
-      category: ranged
+      category: grenade-missile
       range:
         short: 0
-        medium: 0
-        long: 0
+        medium: 16
+        long: 16
         melee: 0
-        thrown: null
+        thrown: 3.2
       ammo: ""
-      salvo: null
+      salvo: 0
       traits:
         - name: blast
           rating: 6
         - name: gas
-          custom: true
-          display: Gas
         - name: inflict
-          custom: true
-          display: Inflict (Blinded)
+          rating: Blinded
       upgrades: []
     effects: []
     folder: null
@@ -510,7 +505,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Hrud increase their Defence by +1 due to a pall of darkness (already included). They may also re-roll 2 dice on Stealth tests.</p>
+      description: <p>Hrud increase their Defence by +1 due to a pall of darkness. They may also re-roll 2 dice on Stealth tests.</p>
       display: true
     effects: []
     folder: null
@@ -553,7 +548,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!Fx2lTJkPBATU6zkW.EE3ZB0w6KraBtSFy"
-  - name: "Battlecry: Sneaky Infiltrators"
+  - name: Sneaky Infiltrators
     type: ability
     _id: ZOczlofmdfiYnGuA
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -594,7 +589,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!Fx2lTJkPBATU6zkW.ZOczlofmdfiYnGuA"
-  - name: "Reaction: Skitter-Flee!"
+  - name: Skitter-Flee!
     type: ability
     _id: P5g0upanQzgv9Xqi
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -603,7 +598,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>Spend 1 Ruin as a Ruin Action for the Threat to move up to its Speed and make a Stealth test.</p>
       display: true
@@ -687,7 +682,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Spend 1 Ruin to roll 7d6. The Threat then moves its Speed and makes a Stealth test.</p>
+      description: <p>Spend 1 Ruin to roll 7d6. The Threat moves its Speed and makes a Stealth test.</p>
       display: true
       abilityType: determination
       traits: []

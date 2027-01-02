@@ -230,7 +230,7 @@ system:
     speed: 6
     fly: 0
     passiveAwareness:
-      bonus: 1
+      bonus: 0
       total: 0
     stealth: 0
   bio:
@@ -244,7 +244,7 @@ system:
       fourth: A
       fifth: A
   resources:
-    ruin: 0
+    ruin: 3
   corruption:
     current: 0
   notes: <p>Longstrike (T’au Sha’ng) — the Fire Caste’s most heralded tank ace, piloting a TX-7 Hammerhead via a unique XV02 Pilot Battlesuit with no need for crew.</p>
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -312,7 +313,8 @@ items:
     _id: CWKY8T3Vwc6JBWxF
     img: icons/svg/target.svg
     system:
-      description: <p>Of the T’au Sept — the homeworld and heart of the Empire.</p>
+      description: <p>The birthworld of the species which shares its name, T’au is a world of traditions, for everything within the T’au Empire has an origin there. Its people have a reputation for wisdom and reverence, building upon the experiences of whose who founded the T’au Empire in everything they do.</p><p>All T’au from the T’au Sept grant +1 additional die when they assist an ally. Further, whenever they use an ability which affects a number of allied T’au, it affects up to 2 more, and the range is increased by +3m.</p>
+      group: SEPT
     effects: []
     folder: null
     sort: 0
@@ -442,8 +444,7 @@ items:
           custom: true
           display: Mounted (Gargantuan)
         - name: mortal
-          custom: true
-          display: Mortal (3)
+          rating: "3"
       upgrades: []
     effects: []
     folder: null
@@ -477,7 +478,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Ta’lissera Bonding Ritual: when this Threat attempts a Resolve or Conviction test and rolls a 6 on its Wrath die, the test automatically succeeds regardless of icons. See page 6.</p>"
+      description: <p>The Ta’lissera is a T’au ceremony which bonds teams of colleagues or comrades together, whereby unity and loyalty are pledged to one another. This is commonly performed by Fire caste warriors and Earth caste work teams.</p><p>Whenever a T’AU EMPIRE Threat with this ability attempts a Resolve or Conviction test, and rolls a 6 on their Wrath die, then the test is automatically successful, regardless of how many icons were rolled.</p>
       display: true
     effects: []
     folder: null
@@ -528,7 +529,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>While Longstrike pilots a Hammerhead, there are no other crew roles in that vehicle. He increases the bonus for firing at Marked enemies to +3, and increases the Skill Ratings of the vehicle AI by an amount equal to the game’s Tier.</p>
+      description: "<p>While Longstrike is piloting a Hammerhead gunship, there are no other crew roles in that vehicle. Longstrike increases the bonus for firing at Marked enemies to +3, and increases the Skill Ratings of the vehicle AI by an amount equal to the game’s Tier.</p><p>Vehicle AI: All T’AU EMPIRE vehicles are equipped with an artificial intelligence to assist the pilot. This drone intellect is a character in a CREW position, with the following Skill Ratings: Default 3, Awareness 4 (Passive 2), Ballistic Skill 4, Pilot 4.</p>"
       display: true
     effects: []
     folder: null
@@ -537,7 +538,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!lfMcHFztAhLcF7JU.wOVbaVtCXRDY3PWc"
-  - name: "Ruin: Target Uplink"
+  - name: Target Uplink
     type: ability
     _id: sc9vjnCK0pezkSTt
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -546,9 +547,9 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
-      description: <p>As a Simple Action, spend 1 Ruin and select a single T’AU SEPT Hammerhead, or a group of up to 5 T’AU SEPT allies, within 6m. Until the start of Longstrike’s next turn, when the selected allies make an attack, they add +2 dice.</p>
+      description: <p>As a Simple Action, Longstrike may spend 1 Ruin and select a single T’AU SEPT Hammerhead, or a single group of up to 5 T’AU SEPT allies, within 6m. Until the start of Longstrike’s next turn, when the selected allies make an attack, they add +2 dice to their attack.</p>
       display: true
       abilityType: ruin
       traits: []
@@ -589,7 +590,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Spend 1 Ruin to roll 4d6.</p>
+      description: <p>Spend 1 Ruin to roll 3d6.</p>
       display: true
       abilityType: determination
       traits: []

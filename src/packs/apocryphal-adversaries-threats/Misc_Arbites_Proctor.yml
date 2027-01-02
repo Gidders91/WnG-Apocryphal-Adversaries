@@ -244,7 +244,7 @@ system:
       fourth: E
       fifth: T
   resources:
-    ruin: 0
+    ruin: 3
   corruption:
     current: 0
   notes: <p>Arbites Proctor — ruthless tacticians who lead Arbites squads and broadcast cowing orations through nuncio-aquilas.</p>
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: IMPERIUM
     type: keyword
     _id: yr5XHoaCaFbHyzv6
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/ui/aquila-white.webp
     system:
       description: <p>A servant of the Imperium.</p>
     effects: []
@@ -297,7 +298,7 @@ items:
   - name: ADEPTUS ARBITES
     type: keyword
     _id: uVXHatkX1NLWjiQO
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/ui/aquila-white.webp
     system:
       description: <p>An officer of the Adeptus Arbites — the Imperium’s law enforcement.</p>
     effects: []
@@ -432,7 +433,7 @@ items:
     system:
       quantity: 1
       rarity: common
-      description: ""
+      description: "<p>Fixed damage: Strength is not added.</p>"
       value: 0
       keywords: ""
       equipped: true
@@ -441,6 +442,7 @@ items:
         bonus: 0
         rank: none
       damage:
+        attribute: ""
         base: 3
         bonus: 0
         rank: none
@@ -505,7 +507,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!Vs2188J5udbNvOPT.ARmSUcZQKpmO6zA3"
-  - name: "Battlecry: Fist of Justice"
+  - name: Fist of Justice
     type: ability
     _id: UXe5gklvSN34jjYV
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -537,8 +539,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        self: false
+        dn: 3
+        type: resolve
+        specification: fear
     effects: []
     folder: null
     sort: 0
@@ -587,7 +591,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!Vs2188J5udbNvOPT.s9ivdETB5U2HZs6i"
-  - name: "Ruin: Broadcast"
+  - name: Broadcast
     type: ability
     _id: lorkMv69tattbKBv
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -596,7 +600,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>Spend 1 Ruin to make an Intimidate Interaction Attack or a Leadership test using the Nuncio-aquila.</p>
       display: true

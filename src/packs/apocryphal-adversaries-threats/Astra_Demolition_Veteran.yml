@@ -43,7 +43,7 @@ system:
     intellect:
       label: ATTRIBUTE.INTELLECT
       rating: 0
-      base: 2
+      base: 4
       bonus: 0
       cost: 0
       total: 0
@@ -66,7 +66,7 @@ system:
     awareness:
       label: SKILL.AWARENESS
       attribute: intellect
-      rating: 4
+      rating: 2
       base: 0
       bonus: 0
       cost: 0
@@ -114,7 +114,7 @@ system:
     investigation:
       label: SKILL.INVESTIGATION
       attribute: intellect
-      rating: 3
+      rating: 1
       base: 0
       bonus: 0
       cost: 0
@@ -130,7 +130,7 @@ system:
     medicae:
       label: SKILL.MEDICAE
       attribute: intellect
-      rating: 3
+      rating: 1
       base: 0
       bonus: 0
       cost: 0
@@ -162,7 +162,7 @@ system:
     scholar:
       label: SKILL.SCHOLAR
       attribute: intellect
-      rating: 3
+      rating: 1
       base: 0
       bonus: 0
       cost: 0
@@ -186,7 +186,7 @@ system:
     tech:
       label: SKILL.TECH
       attribute: intellect
-      rating: 4
+      rating: 2
       base: 0
       bonus: 0
       cost: 0
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: IMPERIUM
     type: keyword
     _id: m7q3CZe6qLFaOv8y
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/ui/aquila-white.webp
     system:
       description: <p>A servant of the Imperium.</p>
     effects: []
@@ -297,7 +298,7 @@ items:
   - name: ASTRA MILITARUM
     type: keyword
     _id: 3SJH21kTPDt4JEDL
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/astra-militarum.svg
     system:
       description: <p>A soldier of the Imperial Guard.</p>
     effects: []
@@ -310,9 +311,10 @@ items:
   - name: "[REGIMENT]"
     type: keyword
     _id: zV2x6rdhGigcB7kn
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/astra-militarum.svg
     system:
       description: <p>Replace with the regiment keyword.</p>
+      group: REGIMENT
     effects: []
     folder: null
     sort: 0
@@ -323,7 +325,7 @@ items:
   - name: VETERAN
     type: keyword
     _id: HFQfQyUNZ9S9fvtG
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/astra-militarum.svg
     system:
       description: <p>A battle-hardened veteran Guardsman.</p>
     effects: []
@@ -395,8 +397,6 @@ items:
         - name: rapidFire
           rating: 1
         - name: reliable
-          custom: true
-          display: Reliable
       upgrades: []
     effects: []
     folder: null
@@ -421,7 +421,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 6
+        base: 2
         bonus: 0
         rank: none
       ed:
@@ -457,7 +457,7 @@ items:
     system:
       quantity: 1
       rarity: common
-      description: <p>1 mine. May be planted with a Tech test and detonated later as a Simple Action.</p>
+      description: "<p>1 mine. May be planted with a Tech test and detonated later as a Simple Action.</p><p>Fixed damage: Strength is not added.</p>"
       value: 0
       keywords: ""
       equipped: true
@@ -466,6 +466,7 @@ items:
         bonus: 0
         rank: none
       damage:
+        attribute: ""
         base: 16
         bonus: 0
         rank: none
@@ -497,7 +498,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!2xkQncGZyAatBmQ8.uBc4aDZD6RWZZDxB"
-  - name: "Wrath: Veteran"
+  - name: Veteran
     type: ability
     _id: WluKr3hzrivCfKam
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -508,7 +509,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>If this Threat scores a Wrath Critical when making an attack, it immediately adds 1 Ruin.</p>
+      description: <p>If this Threat scores a Wrath Critical when making an attack, they immediately add 1 Ruin.</p>
       display: true
       abilityType: wrath
       traits: []

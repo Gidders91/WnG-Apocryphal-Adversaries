@@ -248,6 +248,18 @@ system:
   corruption:
     current: 0
   notes: <p>Astra Militarum Veteran — a battle-tested survivor with improved stats; may take any special weapon or a Long Las.</p>
+  mob:
+    value: null
+    abilities:
+      list:
+        - uuid: ""
+          id: pCWLC4txgCQTCnAy
+          name: Human Waves
+          requiredMob: 1
+        - uuid: ""
+          id: ndomJiG8JgUUJuLu
+          name: Bring It Down!
+          requiredMob: 1
 prototypeToken:
   name: Astra Militarum Veteran
   displayName: 20
@@ -263,6 +275,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +297,7 @@ items:
   - name: IMPERIUM
     type: keyword
     _id: uxSS4zcuUR8Qc5fR
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/ui/aquila-white.webp
     system:
       description: <p>A servant of the Imperium of Man.</p>
     effects: []
@@ -297,7 +310,7 @@ items:
   - name: ASTRA MILITARUM
     type: keyword
     _id: wjmdSgDADuxrF6CL
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/astra-militarum.svg
     system:
       description: <p>A soldier of the Imperial Guard.</p>
     effects: []
@@ -310,9 +323,10 @@ items:
   - name: "[REGIMENT]"
     type: keyword
     _id: 9aTagJKWGOAveSfM
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/astra-militarum.svg
     system:
       description: <p>Replace with the regiment keyword (Cadian, Catachan, Krieg, Mordian, Tallarn, Valhallan, Vostroyan&hellip;).</p>
+      group: REGIMENT
     effects: []
     folder: null
     sort: 0
@@ -323,7 +337,7 @@ items:
   - name: VETERAN
     type: keyword
     _id: QPRctdZOiQtxTQVU
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/astra-militarum.svg
     system:
       description: <p>A battle-hardened veteran Guardsman.</p>
     effects: []
@@ -336,7 +350,7 @@ items:
   - name: COMMAND SQUAD
     type: keyword
     _id: K2kSyWE6vqofdtA5
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/astra-militarum.svg
     system:
       description: <p>A member of a Company Command Squad.</p>
     effects: []
@@ -408,8 +422,6 @@ items:
         - name: rapidFire
           rating: 1
         - name: reliable
-          custom: true
-          display: Reliable
       upgrades: []
     effects: []
     folder: null
@@ -434,7 +446,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 6
+        base: 2
         bonus: 0
         rank: none
       ed:
@@ -490,15 +502,15 @@ items:
         base: 0
         bonus: 0
         rank: none
-      category: ranged
+      category: grenade-missile
       range:
         short: 0
-        medium: 0
-        long: 0
+        medium: 16
+        long: 16
         melee: 0
-        thrown: 16
+        thrown: 4
       ammo: ""
-      salvo: null
+      salvo: 0
       traits:
         - name: blast
           rating: 6
@@ -740,8 +752,6 @@ items:
         - name: sniper
           rating: 1
         - name: reliable
-          custom: true
-          display: Reliable
       upgrades: []
     effects: []
     folder: null
@@ -750,7 +760,55 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!uqC6kQ6PTRUIy2ft.zP4PXs2bFzEteH2B"
-  - name: "Wrath: Veteran"
+  - name: Grenade Launcher (Krak)
+    type: weapon
+    img: modules/wng-core/assets/icons/weapons/ranged-weapon.webp
+    system:
+      quantity: 1
+      rarity: common
+      description: ""
+      value: 0
+      keywords: ""
+      equipped: false
+      attack:
+        base: 0
+        bonus: 0
+        rank: none
+      damage:
+        base: 14
+        bonus: 0
+        rank: none
+      ed:
+        base: 5
+        bonus: 0
+        rank: none
+      ap:
+        base: -2
+        bonus: 0
+        rank: none
+      category: ranged
+      range:
+        short: 12
+        medium: 24
+        long: 36
+        melee: 0
+        thrown: null
+      ammo: ""
+      salvo: 0
+      traits:
+        - name: assault
+        - name: blast
+          rating: 2
+      upgrades: []
+    _id: 4NiGKOTASKqZaxwN
+    effects: []
+    folder: null
+    sort: 0
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!uqC6kQ6PTRUIy2ft.4NiGKOTASKqZaxwN"
+  - name: Veteran
     type: ability
     _id: 9ePm5BjtTgcRKpnp
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -761,7 +819,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>If this Threat scores a Wrath Critical when making an attack, it immediately adds 1 Ruin.</p>
+      description: <p>If this Threat scores a Wrath Critical when making an attack, they immediately add 1 Ruin.</p>
       display: true
       abilityType: wrath
       traits: []
@@ -791,7 +849,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!uqC6kQ6PTRUIy2ft.9ePm5BjtTgcRKpnp"
-  - name: "Mob: Human Waves"
+  - name: Human Waves
     type: ability
     _id: pCWLC4txgCQTCnAy
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -832,7 +890,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!uqC6kQ6PTRUIy2ft.pCWLC4txgCQTCnAy"
-  - name: "Mob: Bring It Down!"
+  - name: Bring It Down!
     type: ability
     _id: ndomJiG8JgUUJuLu
     img: modules/wng-core/assets/icons/abilities/ability.webp

@@ -244,7 +244,7 @@ system:
       fourth: A
       fifth: A
   resources:
-    ruin: 0
+    ruin: 7
   corruption:
     current: 0
   notes: <p>Maugan Ra, the Harvester of Souls — founder of the Dark Reapers and last survivor of doomed Altansar, wielding the Maugetar.</p>
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: AELDARI
     type: keyword
     _id: YQg2EFqgwRgkL5zj
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/aeldari.svg
     system:
       description: <p>A member of the ancient Aeldari race.</p>
     effects: []
@@ -297,7 +298,7 @@ items:
   - name: ASURYANI
     type: keyword
     _id: aGbXXoq8XvgNT1FO
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/aeldari.svg
     system:
       description: <p>A Craftworld Aeldari walking the Asuryani Path.</p>
     effects: []
@@ -310,7 +311,7 @@ items:
   - name: ASPECT WARRIOR
     type: keyword
     _id: ANyeDOsHlnF1OISX
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/aeldari.svg
     system:
       description: <p>A warrior of an Aspect Shrine of Khaine.</p>
     effects: []
@@ -323,7 +324,7 @@ items:
   - name: PHOENIX LORD
     type: keyword
     _id: AmYoLqzPOkws2Mnt
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/aeldari.svg
     system:
       description: <p>An undying demigod of war, the founder of an Aspect; reborn through their Phoenix Armour.</p>
     effects: []
@@ -398,11 +399,9 @@ items:
         - name: rending
           rating: 2
         - name: mortal
-          custom: true
-          display: Mortal (1)
+          rating: "1"
         - name: inflict
-          custom: true
-          display: Inflict (Fear)
+          rating: Fear
       upgrades: []
     effects: []
     folder: null
@@ -427,7 +426,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 14
+        base: 7
         bonus: 0
         rank: none
       ed:
@@ -449,8 +448,6 @@ items:
       salvo: 0
       traits:
         - name: reaping
-          custom: true
-          display: Reaping
       upgrades: []
     effects: []
     folder: null
@@ -467,7 +464,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>When making a melee attack against a SLAANESH enemy, re-roll failures; but the DN of all Resolve tests within 6m of a SLAANESH enemy is +1. See page 7.</p>
+      description: <p>The Aeldari loathe and fear She Who Thirsts above all else, for in Slaanesh they see their doom made manifest.</p><p>When making a melee attack against an enemy with the SLAANESH keyword, the Threat may re-roll any failures. However, the DN of all Resolve tests attempted within 6 metres of an enemy with the SLAANESH keyword is increased by +1.</p>
       display: true
     effects: []
     folder: null
@@ -484,7 +481,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>On a Sprint action, fire any non-Heavy ranged weapon as if Assault (ignoring the DN increase) and need not move in a straight line. See page 7.</p>
+      description: <p>When the Asuryani don their war masks, they enter a battle trance so focused that they flow across the battlefield like quicksilver, killing their foes without breaking stride.</p><p>When this Threat takes a Sprint action, they may fire any non-Heavy ranged weapon as if it had the Assault trait, ignoring the DN increase. In addition, when this Threat takes the Sprint action, it is not required to move in a straight line.</p>
       display: true
     effects: []
     folder: null
@@ -518,7 +515,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>This Threat may re-roll all rolls of 1 when making a ranged attack.</p>
+      description: <p>This Threat may re-roll all rolls of 1 when they make a ranged attack.</p>
       display: true
     effects: []
     folder: null
@@ -535,7 +532,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>When making a ranged attack, count the weapon’s Salvo as twice its value (if at least 1); also may spend 1 Ammo to make a second (Salvo) attack.</p>
+      description: "<p>When this Threat makes a ranged attack, they count their weapon’s Salvo as twice its normal value, so long as it had a Salvo of at least 1. In addition, when making a ranged attack, the Threat may spend 1 Ammo to make a second attack with the weapon: this counts as a Salvo attack.</p>"
       display: true
     effects: []
     folder: null
@@ -552,7 +549,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>This Threat can suffer a maximum of 5 Wounds in any single Round of combat, and does not suffer Shock damage.</p>
+      description: <p>Maugan Ra can suffer a maximum of 5 Wounds in any single Round of combat and does not suffer Shock damage.</p>
       display: true
     effects: []
     folder: null
@@ -595,7 +592,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!pgFa4NwjTzz7PjOs.KHCFS3vzDdb9dFcV"
-  - name: "Battlecry: Doom Incarnate"
+  - name: Doom Incarnate
     type: ability
     _id: ZxG4k7U3sCmMh1lB
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -627,8 +624,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        self: false
+        dn: 3
+        type: resolve
+        specification: fear
     effects: []
     folder: null
     sort: 0
@@ -636,7 +635,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!pgFa4NwjTzz7PjOs.ZxG4k7U3sCmMh1lB"
-  - name: "Ruin: Death from Afar"
+  - name: Death from Afar
     type: ability
     _id: JfvAwXRPBNoDLna8
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -645,9 +644,9 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
-      description: "<p>When making a ranged attack, spend 1 Ruin: the attack is resolved against a Defence of 3, regardless of the target’s actual Defence.</p>"
+      description: <p>When making a ranged attack, the Threat may spend 1 Ruin. The attack is resolved against a Defence of 3, regardless of the target’s actual Defence.</p>
       display: true
       abilityType: ruin
       traits: []
@@ -677,7 +676,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!pgFa4NwjTzz7PjOs.JfvAwXRPBNoDLna8"
-  - name: "Annihilation: The Phoenix Reborn"
+  - name: The Phoenix Reborn
     type: ability
     _id: mX30ZMedbUsQ6V5E
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -686,9 +685,9 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
-      description: <p>You may spend 1 Ruin when this Phoenix Lord is slain. On an Icon, they are restored to life, healing 1d3+2 Wounds. Otherwise their armour falls dormant, waiting for them to be restored to life.</p>
+      description: <p>You may spend 1 Ruin when Maugan Ra is slain. On an Icon, Maugan Ra is restored to life, healing 1d3+2 Wounds. Otherwise, Maugan Ra’s armour falls dormant, waiting for him to be restored to life.</p>
       display: true
       abilityType: annihilation
       traits: []
@@ -729,7 +728,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>No Escape: Roll 6d6 without spending Determination. Maugan Ra may roll Determination against Mortal Wounds, and Wounds are negated instead of converted to Shock. He may then spend 1 Ruin to immediately make an attack (ranged or melee) against his attacker.</p>"
+      description: "<p>No Escape: Roll 6d6 without spending Determination. Maugan Ra may roll Determination against Mortal Wounds, and Wounds are negated instead of being converted to Shock. Maugan Ra may then spend 1 Ruin to immediately make an attack—ranged or melee-against his attacker.</p>"
       display: true
       abilityType: determination
       traits: []

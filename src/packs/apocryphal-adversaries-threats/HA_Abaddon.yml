@@ -221,7 +221,7 @@ system:
       bonus: 0
       max: 14
     resolve:
-      bonus: 2
+      bonus: 0
       total: 0
     conviction:
       bonus: 0
@@ -244,7 +244,7 @@ system:
       fourth: A
       fifth: A
   resources:
-    ruin: 0
+    ruin: 13
   corruption:
     current: 0
   notes: <p>Abaddon the Despoiler, Warmaster of Chaos — master of the Black Legion and greatest Champion of Chaos Undivided; arguably a Tier 6 adversary.</p>
@@ -256,13 +256,14 @@ prototypeToken:
   prependAdjective: false
   texture:
     src: icons/environment/people/infantry-armored.webp
-    scaleX: 2
-    scaleY: 2
+    scaleX: 1
+    scaleY: 1
     offsetX: 0
     offsetY: 0
     rotation: 0
   width: 2
   height: 2
+  depth: 2
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: CHAOS
     type: keyword
     _id: 7kdeD2ULlrsyfVyW
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A servant of the Dark Gods.</p>
     effects: []
@@ -297,9 +298,10 @@ items:
   - name: KHORNE
     type: keyword
     _id: 5vSC4xhlxRpeJDT3
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>Bears the Mark of Khorne.</p>
+      group: MARK OF CHAOS
     effects: []
     folder: null
     sort: 0
@@ -310,9 +312,10 @@ items:
   - name: NURGLE
     type: keyword
     _id: jg9kGszY8fG3VSdY
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>Bears the Mark of Nurgle.</p>
+      group: MARK OF CHAOS
     effects: []
     folder: null
     sort: 0
@@ -323,9 +326,10 @@ items:
   - name: SLAANESH
     type: keyword
     _id: BlTmdHNtRILkGOhR
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>Bears the Mark of Slaanesh.</p>
+      group: MARK OF CHAOS
     effects: []
     folder: null
     sort: 0
@@ -336,9 +340,10 @@ items:
   - name: TZEENTCH
     type: keyword
     _id: l8HMYoChSLucAhhm
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>Bears the Mark of Tzeentch.</p>
+      group: MARK OF CHAOS
     effects: []
     folder: null
     sort: 0
@@ -349,7 +354,7 @@ items:
   - name: HERETIC ASTARTES
     type: keyword
     _id: XpmBupZTJ6OYcc87
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A traitor Space Marine.</p>
     effects: []
@@ -362,9 +367,10 @@ items:
   - name: BLACK LEGION
     type: keyword
     _id: 5zAS5hie28VRFTkz
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
-      description: <p>Of the Black Legion.</p>
+      description: <p>When the Threat makes a ranged attack at close range, or a melee attack when Charging, it gains +2 bonus dice. It also has +1 Resolve (included).</p>
+      group: LEGION
     effects: []
     folder: null
     sort: 0
@@ -375,7 +381,7 @@ items:
   - name: CHAMPION
     type: keyword
     _id: ntYvafSdqY0ILTGU
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A champion who may take Ruin Actions.</p>
     effects: []
@@ -474,7 +480,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 18
+        base: 5
         bonus: 0
         rank: none
       ed:
@@ -498,8 +504,6 @@ items:
         - name: rending
           rating: 2
         - name: reaping
-          custom: true
-          display: Reaping
       upgrades: []
     effects: []
     folder: null
@@ -524,7 +528,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 20
+        base: 7
         bonus: 0
         rank: none
       ed:
@@ -546,8 +550,7 @@ items:
       salvo: 0
       traits:
         - name: mortal
-          custom: true
-          display: Mortal (d3)
+          rating: 1d3
       upgrades: []
     effects: []
     folder: null
@@ -573,23 +576,6 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!EByqX75faKtrZHXJ.Fefq4RhVJuYAdH6t"
-  - name: Black Legion
-    type: talent
-    _id: Fe5f2syRpcCzjkPH
-    img: modules/wng-core/assets/icons/talents/talent.webp
-    system:
-      effect: ""
-      cost: 0
-      requirements: ""
-      description: <p>When the Threat makes a ranged attack at close range, or a melee attack when Charging, it gains +2 bonus dice. It also has +1 Resolve (included).</p>
-      display: true
-    effects: []
-    folder: null
-    sort: 0
-    ownership:
-      default: 0
-    flags: {}
-    _key: "!actors.items!EByqX75faKtrZHXJ.Fe5f2syRpcCzjkPH"
   - name: Champion
     type: talent
     _id: uP1hhEZYpXLVNYrT
@@ -598,7 +584,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>This Threat may use Ruin Actions and has 13 Personal Ruin. Also see Dark Pacts.</p>
+      description: <p>The Threat may use Ruin Actions and has 13 personal Ruin. Also, see @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.ODFLcR2IorotSapl]{Dark Pacts}.</p>
       display: true
     effects: []
     folder: null
@@ -615,7 +601,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Each time this Threat rolls an Exalted Icon on an attack against an enemy with the IMPERIUM keyword, it may immediately roll one additional die on that attack. These additional dice cannot themselves grant extra dice.</p>
+      description: <p>The seething hatred that Chaos Space Marines harbour for the Corpse Emperor and his weakling Imperium is a weapon unto itself.</p><p>Each time this Threat rolls an Exalted Icon on an attack against an enemy with the IMPERIUM keyword, it may immediately roll one additional die on that attack. These additional dice may not themselves grant extra dice.</p>
       display: true
     effects: []
     folder: null
@@ -632,7 +618,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>When making a ranged attack with a BOLT weapon with the Rapid Fire (X) trait, the Threat increases the trait’s rating by +Tier.</p>
+      description: <p>To a Chaos Space Marine, the boltgun is more than a weapon—it is an instrument of his anger and the bringer of death to his foes.</p><p>When making a ranged attack with a BOLT weapon with the Rapid Fire (X) trait, the Threat increases the trait’s rating by +Tier.</p>
       display: true
     effects: []
     folder: null
@@ -649,7 +635,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Abaddon has all four Marks of Chaos.</p>
+      description: "<p>Abaddon has all four Marks of Chaos.</p><p>Marks of Chaos: @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.Ez8yzLUBgNtW8VOg]{Mark of Khorne}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.iuPkrKQt5qqTwd6a]{Mark of Nurgle}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.jliVt8pd4o1annmw]{Mark of Slaanesh}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.VzpakuFboUzAHS1I]{Mark of Tzeentch}</p>"
       display: true
     effects: []
     folder: null
@@ -666,7 +652,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Abaddon adds +2 to Speed when he Charges and reduces the DN increase for a melee Multi-Attack by an amount equal to the game’s Tier.</p>
+      description: <p>Abaddon adds +2 to Speed when he Charges and reduces the DN increase for a Multi-Attack in melee by an amount equal to the game’s Tier.</p>
       display: true
     effects: []
     folder: null
@@ -683,7 +669,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>This Threat has the bio-engineered implants of a Space Marine (W&G core rulebook), allowing unusual actions or a bonus die on certain actions.</p>
+      description: <p>Space Marines have an assortment of additional bioengineered implants and transgenic modifications which enable their superhuman feats.</p><p>As described in the Wrath &amp; Glory core rulebook, the @UUID[Compendium.wng-core.items.Item.aj0A4AgbByfcYXld]{Implants of a Space Marine} may allow them to take unusual actions or gain a bonus die on certain actions.</p>
       display: true
     effects: []
     folder: null
@@ -700,7 +686,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Ignores the Heavy quality on any weapons he wields.</p>
+      description: <p>A warrior in Terminator Armour ignores the Heavy quality on any weapons they wield.</p>
       display: true
     effects: []
     folder: null
@@ -709,7 +695,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!EByqX75faKtrZHXJ.dRDAng7RFhlqkQEE"
-  - name: "Battlecry: Eternal Vendetta"
+  - name: Eternal Vendetta
     type: ability
     _id: avUFOVrbZqM6tAUf
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -791,7 +777,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!EByqX75faKtrZHXJ.P7cpty6kE27EB1Nm"
-  - name: "Ruin: Crimson Path"
+  - name: Crimson Path
     type: ability
     _id: SlqRu6hOHi0YUefT
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -800,9 +786,9 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
-      description: "<p>When Abaddon makes an attack, spend 1 Ruin: until the start of his next turn, all his attacks (and any by allies affected by The Despoiler) inflict +Tier ED.</p>"
+      description: <p>When Abaddon makes an attack, you may spend 1 Ruin to walk upon the Crimson Path. If he does so, then until the start of his next turn, all of his attacks, and any attacks made by allies affected by The Despoiler (above) inflict +Tier ED.</p>
       display: true
       abilityType: ruin
       traits: []
@@ -832,7 +818,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!EByqX75faKtrZHXJ.SlqRu6hOHi0YUefT"
-  - name: "Annihilation: You Have Not Seen the Last…"
+  - name: You Have Not Seen the Last…
     type: ability
     _id: 92h5jL4SrfSZFPEi
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -843,7 +829,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>If Abaddon would be slain, he is instead restored to 1 Wound and withdraws to his ship by teleport, swearing revenge. Add 2 to Ruin.</p>
+      description: <p>If Abaddon would be slain, he is instead restored to 1 Wound, and he withdraws to his ship by teleport, swearing revenge. Add 2 to Ruin.</p>
       display: true
       abilityType: annihilation
       traits: []
@@ -884,7 +870,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Dark Destiny. Roll 10d6 (no Ruin needed). Abaddon may roll Determination against Mortal Wounds. For each Exalted Icon rolled, recover 1 Shock.</p>
+      description: <p>Dark Destiny. Roll 10d6. Abaddon may roll Determination against Mortal Wounds. For each Exalted Icon rolled, recover 1 Shock.</p>
       display: true
       abilityType: determination
       traits: []
@@ -914,6 +900,47 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!EByqX75faKtrZHXJ.wXb72Yxs3OICLNP1"
+  - name: Dark Pacts
+    type: ability
+    _id: Yzf2HReJw705oRae
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: "<p>Beseeching the Chaos Gods with fanatical fervour, the vile Heretic Astartes pray for diabolic boons, promising the vilest of offerings in return for their power.</p><p>HERETIC ASTARTES Threats may invoke a Dark Pact as a Ruin Action. Choose one of the Pact Boons listed below, and roll 1d6: if the roll is a 1, the Threat suffers 1d3+Tier Mortal Wounds, as the Gods’ favours exact a deadly price. Determination may not be rolled against Mortal Wounds suffered in this way, even if the Threat could normally roll Determination against Mortal Wounds.</p><p>Some of the Boons below grant additional benefits if the Threat possesses a particular [MARK OF CHAOS].</p><p>Blood for the Blood God: The Threat makes a Charge action. KHORNE Threats also add +Tier dice to the attack.</p><p>Graceful Killer: The Threat makes a melee attack, and the weapon used gains the Rending (2) trait for this attack. SLAANESH Threats add +2ED to the attack’s damage for each Exalted Icon shifted to increase damage.</p><p>Implacable: The Threat makes a normal move. Until the end of the Threat’s next turn, they ignore the effects of being Wounded, and cannot suffer the Hindered or Vulnerable conditions. NURGLE Threats also recover 1d3+Tier Wounds.</p><p>Protected by Fate: The Threat makes a normal move. Their Defence is increased by +1 against ranged attacks until the start of their next turn. Ranged attacks against TZEENTCH Threats suffer a Complication if the Wrath Die rolls any Failure.</p>"
+      display: true
+      abilityType: ruin
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 1
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!EByqX75faKtrZHXJ.Yzf2HReJw705oRae"
 effects: []
 sort: 0
 ownership:

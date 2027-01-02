@@ -22,7 +22,7 @@ system:
     agility:
       label: ATTRIBUTE.AGILITY
       rating: 0
-      base: 5
+      base: 4
       bonus: 0
       cost: 0
       total: 0
@@ -170,7 +170,7 @@ system:
     stealth:
       label: SKILL.STEALTH
       attribute: agility
-      rating: 0
+      rating: 1
       base: 0
       bonus: 0
       cost: 0
@@ -244,7 +244,7 @@ system:
       fourth: T
       fifth: T
   resources:
-    ruin: 0
+    ruin: 1
   corruption:
     current: 0
   notes: <p>Fellgor Deathknell — carries a great war-gong to beat the hunt, signal the pack and herald the enemy’s doom.</p>
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: CHAOS
     type: keyword
     _id: ozYzh9qGpDLWAZdO
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A servant of the Dark Gods.</p>
     effects: []
@@ -297,7 +298,7 @@ items:
   - name: FELLGOR
     type: keyword
     _id: qjotYox8S3xH5oVX
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A Fellgor Ravager beastman.</p>
     effects: []
@@ -310,7 +311,7 @@ items:
   - name: ABHUMAN
     type: keyword
     _id: x9vzbAJnZ4ELmZ8H
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A sanctioned Abhuman subspecies.</p>
     effects: []
@@ -404,7 +405,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 9
+        base: 4
         bonus: 0
         rank: none
       ed:
@@ -427,8 +428,7 @@ items:
       traits:
         - name: brutal
         - name: inflict
-          custom: true
-          display: Inflict (Hindered)
+          rating: Hindered
       upgrades: []
     effects: []
     folder: null
@@ -462,7 +462,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>When one or more enemies are Wounded and at least one FELLGOR Threat is present, add +1 to Ruin at the start of the round. FELLGOR Threats add +2 to their Resolve when one or more enemies are Wounded.</p>
+      description: <p>When one or more enemies are Wounded, and there’s at least one FELLGOR Threat present, add +1 to Ruin at the start of the round. FELLGOR Threats add +2 to their Resolve when one or more enemies are Wounded.</p>
       display: true
     effects: []
     folder: null
@@ -479,7 +479,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>This Threat may use Ruin Actions and has 1 personal Ruin.</p>
+      description: <p>The Threat may use Ruin Actions and has 1 personal Ruin.</p>
       display: true
     effects: []
     folder: null
@@ -505,7 +505,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!YESWdI0ri1JUv4cI.fsRpbrEdI5AKQP6A"
-  - name: "Battlecry: Feral Ambush"
+  - name: Feral Ambush
     type: ability
     _id: ivPsEz3xlcBGeA94
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -587,7 +587,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!YESWdI0ri1JUv4cI.iCEcfGJoM1v3TqFi"
-  - name: "Annihilation: Frenzy"
+  - name: Frenzy
     type: ability
     _id: tZMkPz8Eu408TLfK
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -598,7 +598,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>When killed, a Fellgor instead becomes Frenzied and continues to fight until the end of its next turn (or until it suffers any additional damage). If part of a mob, it separates from the mob.</p>
+      description: <p>When killed, a Fellgor Beastman instead becomes Frenzied and will continue to fight until the end of its next turn, or if it suffers any additional damage. If part of a mob, the Beastman will separate from the mob when this happens.</p>
       display: true
       abilityType: annihilation
       traits: []

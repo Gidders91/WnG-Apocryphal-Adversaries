@@ -244,7 +244,7 @@ system:
       fourth: A
       fifth: A
   resources:
-    ruin: 0
+    ruin: 2
   corruption:
     current: 0
   notes: "<p>Crimson Hunter Exarch — a fighter ace of centuries’ experience in a master-crafted Nightshade Interceptor (CoS p95): Speed 143, Manoeuvrability 10.</p>"
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: AELDARI
     type: keyword
     _id: J3V24kusIJcCrHKU
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/aeldari.svg
     system:
       description: <p>A member of the ancient Aeldari race.</p>
     effects: []
@@ -297,7 +298,7 @@ items:
   - name: ASURYANI
     type: keyword
     _id: uwH20KtnEgq8ez0R
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/aeldari.svg
     system:
       description: <p>A Craftworld Aeldari walking the Asuryani Path.</p>
     effects: []
@@ -310,9 +311,10 @@ items:
   - name: "[CRAFTWORLD]"
     type: keyword
     _id: 6O5lDBE5M9tX2taY
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/aeldari.svg
     system:
       description: <p>Replace with the Craftworld keyword (Alaitoc, Biel-Tan, Iyanden, Saim-Hann, Ulthwe).</p>
+      group: CRAFTWORLD
     effects: []
     folder: null
     sort: 0
@@ -323,7 +325,7 @@ items:
   - name: ASPECT WARRIOR
     type: keyword
     _id: cMxdDEvMh8dc6dRm
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/aeldari.svg
     system:
       description: <p>A warrior of an Aspect Shrine of Khaine.</p>
     effects: []
@@ -336,7 +338,7 @@ items:
   - name: EXARCH
     type: keyword
     _id: YIwS1QbBE4atpoAC
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/aeldari.svg
     system:
       description: <p>A high priest of Khaine permanently bound to the Path of the Warrior.</p>
     effects: []
@@ -359,7 +361,8 @@ items:
       equipped: true
       rating: 5
       base: 0
-      traits: []
+      traits:
+        - name: powerField
       invulnerable: false
     effects: []
     folder: null
@@ -571,7 +574,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>When making a melee attack against a SLAANESH enemy, re-roll failures; but the DN of all Resolve tests within 6m of a SLAANESH enemy is +1. See page 7.</p>
+      description: <p>The Aeldari loathe and fear She Who Thirsts above all else, for in Slaanesh they see their doom made manifest.</p><p>When making a melee attack against an enemy with the SLAANESH keyword, the Threat may re-roll any failures. However, the DN of all Resolve tests attempted within 6 metres of an enemy with the SLAANESH keyword is increased by +1.</p>
       display: true
     effects: []
     folder: null
@@ -588,7 +591,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>On a Sprint action, fire any non-Heavy ranged weapon as if Assault (ignoring the DN increase) and need not move in a straight line. See page 7.</p>
+      description: <p>When the Asuryani don their war masks, they enter a battle trance so focused that they flow across the battlefield like quicksilver, killing their foes without breaking stride.</p><p>When this Threat takes a Sprint action, they may fire any non-Heavy ranged weapon as if it had the Assault trait, ignoring the DN increase. In addition, when this Threat takes the Sprint action, it is not required to move in a straight line.</p>
       display: true
     effects: []
     folder: null
@@ -622,7 +625,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>This Threat and allied Crimson Hunters within 100m suffer no extra penalties on skill tests at Breakneck Speed, and enemies gain no Defence bonus from Cover against this Threat’s attacks.</p>
+      description: <p>This Threat, and other allied Crimson Hunters within 100m, suffer no additional penalties when making skill tests at Breakneck Speed. Additionally, enemies do not benefit from any Defence bonuses from Cover against attacks from this Threat.</p>
       display: true
     effects: []
     folder: null
@@ -639,7 +642,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>+2 bonus dice on attacks against flying enemies or FLYER vehicles.</p>
+      description: <p>The Threat adds +2 bonus dice on all attacks made against enemies who are flying, or against vehicles with the FLYER keyword.</p>
       display: true
     effects: []
     folder: null
@@ -648,7 +651,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!2Gb83RziRWFgEQ7V.VbBdPGMpyEW90D3d"
-  - name: "Ruin: Luminous Fusillade"
+  - name: Luminous Fusillade
     type: ability
     _id: D4XpyOlUxvbuAHWg
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -657,9 +660,9 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
-      description: <p>When making a ranged attack, spend 1 Ruin to make a second ranged attack with a different weapon, within 10m of the first target.</p>
+      description: <p>When making a ranged attack, the Threat may spend 1 Ruin to make a second ranged attack with a different weapon. The second attack must be against a target within 10m of the first attack’s target.</p>
       display: true
       abilityType: ruin
       traits: []
@@ -700,7 +703,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Swooping Evasion: when piloting a Nightshade Interceptor, spend 1 Ruin to roll the Threat’s Pilot skill when either vehicle or pilot suffers damage; the pilot takes no Shock for Wounds negated. This Threat may roll Determination against Mortal Wounds.</p>"
+      description: <p>Swooping Evasion. When piloting a Nightshade Interceptor, spend 1 Ruin to roll the Threat’s Pilot skill when either vehicle or pilot suffers damage. The pilot does not take any Shock for Wounds negated. This Threat may roll Determination against Mortal Wounds.</p>
       display: true
       abilityType: determination
       traits: []

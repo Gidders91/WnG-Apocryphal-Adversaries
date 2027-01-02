@@ -244,7 +244,7 @@ system:
       fourth: E
       fifth: E
   resources:
-    ruin: 0
+    ruin: 1
   corruption:
     current: 0
   notes: <p>Master of Ordnance — calls in and directs artillery bombardments to support the regiment.</p>
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: IMPERIUM
     type: keyword
     _id: gefVDlaB4MYSjqHh
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/ui/aquila-white.webp
     system:
       description: <p>A servant of the Imperium.</p>
     effects: []
@@ -297,7 +298,7 @@ items:
   - name: ASTRA MILITARUM
     type: keyword
     _id: nAAMAcbvS9zRs9Iw
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/astra-militarum.svg
     system:
       description: <p>A soldier of the Imperial Guard.</p>
     effects: []
@@ -310,9 +311,10 @@ items:
   - name: "[REGIMENT]"
     type: keyword
     _id: OHmujROalYsBzsby
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/astra-militarum.svg
     system:
       description: <p>Replace with the regiment keyword.</p>
+      group: REGIMENT
     effects: []
     folder: null
     sort: 0
@@ -381,8 +383,6 @@ items:
       traits:
         - name: pistol
         - name: reliable
-          custom: true
-          display: Reliable
       upgrades: []
     effects: []
     folder: null
@@ -407,7 +407,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 5
+        base: 2
         bonus: 0
         rank: none
       ed:
@@ -473,12 +473,10 @@ items:
       ammo: ""
       salvo: null
       traits:
-        - name: blast3d3
-          custom: true
-          display: Blast (3d3+1)
+        - name: blast
+          rating: 3d3+1
         - name: inflict
-          custom: true
-          display: Inflict (Pinning)
+          rating: Pinned
       upgrades: []
     effects: []
     folder: null
@@ -512,7 +510,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Each turn, as a free action, pick one point this Threat can see. [REGIMENT] allies within 30m attacking with an Indirect weapon within 6m of that point may re-roll any dice that roll 1s on the attack.</p>
+      description: <p>Each turn, as a free action, pick one point on the battlefield this Threat can see. [REGIMENT] allies within 30m making an attack with an Indirect weapon which targets within 6m of that point may re-roll any dice which roll 1s on the attack.</p>
       display: true
     effects: []
     folder: null
@@ -521,7 +519,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!kn85JtYcWKF9YZpg.tx51sjkuUuPDMkf4"
-  - name: "Ruin: Artillery Strike Requested"
+  - name: Artillery Strike Requested
     type: ability
     _id: HXbEKRR3ENGNKz6f
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -530,16 +528,25 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
-      description: <p>Spend 1 Ruin as a Ruin Action and select one point on the battlefield. At the start of the next combat round, an Artillery Strike (12 +4ED / AP -1 / Blast (3d3+1) / Inflict (Pinning)) is fired at that point; it scatters automatically.</p>
+      description: "<p>The Threat spends 1 Ruin as a ruin action and selects one point on the battlefield. At the start of the next combat round, an artillery strike is fired at that point; it will scatter automatically. Artillery Strike: 12 +4ED / AP -1 / Blast (3d3+1), Inflict (Pinning).</p>"
       display: true
       abilityType: ruin
-      traits: []
+      traits:
+        - name: blast
+          rating: 3d3+1
+        - name: inflict
+          rating: Pinned
       damage:
-        base: 0
+        base: 12
         bonus: 0
         rank: none
+        enabled: true
+        ed:
+          base: 4
+        ap:
+          base: -1
       ed:
         base: 0
         bonus: 0

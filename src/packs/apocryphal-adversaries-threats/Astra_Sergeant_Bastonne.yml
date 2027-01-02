@@ -221,10 +221,10 @@ system:
       bonus: 0
       max: 7
     resolve:
-      bonus: -2
+      bonus: 0
       total: 0
     conviction:
-      bonus: -2
+      bonus: 0
       total: 0
     size: average
     speed: 6
@@ -244,7 +244,7 @@ system:
       fourth: T
       fifth: T
   resources:
-    ruin: 0
+    ruin: 3
   corruption:
     current: 0
   notes: <p>Sergeant Lukas Bastonne — the public face of the Cadian Shock Troops; a prodigious memory and brilliant strategist, later martyred holding back the 13th Black Crusade.</p>
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: IMPERIUM
     type: keyword
     _id: g5NLKstKLDdakewk
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/ui/aquila-white.webp
     system:
       description: <p>A servant of the Imperium.</p>
     effects: []
@@ -297,7 +298,7 @@ items:
   - name: ASTRA MILITARUM
     type: keyword
     _id: 6hAKdd5QAASwwtix
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/astra-militarum.svg
     system:
       description: <p>A soldier of the Imperial Guard.</p>
     effects: []
@@ -310,9 +311,10 @@ items:
   - name: CADIAN
     type: keyword
     _id: hM1o5FVB5Z7l8ePX
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/astra-militarum.svg
     system:
-      description: <p>Of a Cadian regiment.</p>
+      description: <p>Of a Cadian regiment.</p><p>CADIAN regiments tend to have the @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.sfggtkDpqhocxZaW]{Born Soldiers} Regimental Doctrine.</p>
+      group: REGIMENT
     effects: []
     folder: null
     sort: 0
@@ -323,7 +325,7 @@ items:
   - name: KASRKIN
     type: keyword
     _id: I0rr0RGzaGggvoc7
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/astra-militarum.svg
     system:
       description: <p>Cadian special-forces elite (Storm Trooper equivalent).</p>
     effects: []
@@ -394,8 +396,6 @@ items:
       traits:
         - name: pistol
         - name: reliable
-          custom: true
-          display: Reliable
       upgrades: []
     effects: []
     folder: null
@@ -420,7 +420,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 9
+        base: 5
         bonus: 0
         rank: none
       ed:
@@ -475,7 +475,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Sergeant Bastonne may issue orders as per Voice of Command, but only to other CADIAN VETERANs or KASRKIN.</p>
+      description: <p>Sergeant Bastonne may issue orders as per @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-threats.Actor.InYjjNSQzZu692kk.Item.vMN8t1Luq9OuqAYG]{Voice of Command}, but only to other CADIAN VETERANs or KASRKIN.</p>
       display: true
     effects: []
     folder: null
@@ -526,7 +526,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Select one Regimental Doctrine other than Born Warriors. That doctrine applies to this Threat in addition to any other Doctrines in play.</p>
+      description: <p>Select one Regimental Doctrine, other than Born Warriors. That doctrine applies to the Kasrkin in addition to any other Doctrines in play.</p>
       display: true
     effects: []
     folder: null
@@ -546,7 +546,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Sergeant Bastonne issues a single Order as an Action (Regimental Orders).</p>
+      description: <p>Sergeant Bastonne issues a single Order as an Action. The Threat may give Regimental Orders.</p>
       display: true
       abilityType: action
       traits: []
@@ -576,7 +576,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!InYjjNSQzZu692kk.vMN8t1Luq9OuqAYG"
-  - name: "Ruin: Elimination Pattern"
+  - name: Elimination Pattern
     type: ability
     _id: XGSMqC3TvB8xZZAY
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -585,9 +585,9 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
-      description: <p>As a Ruin Action, spend 1 Ruin to activate the Overcharged Las-Cells ability on all KASRKIN in the Sergeant’s squad on their next turn.</p>
+      description: <p>As a Ruin Action, spent 1 Ruin to activate the Overcharged Las-Cells ability on all KASRKIN in the Sergeant’s squad on their next turn.</p>
       display: true
       abilityType: ruin
       traits: []
@@ -658,6 +658,252 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!InYjjNSQzZu692kk.TRE1rIa7qgCQ9CI5"
+  - name: First Rank, Fire! Second Rank, Fire!
+    type: ability
+    _id: EIuDINIXvoFylPlA
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The target Threat immediately makes a ranged attack, but they may only make these attacks with lasguns, lascarbines, or hot-shot lasguns. These attacks are counted as a Salvo attack, gain one of the benefits of having spent ammunition, and they gain the Sustained quality (each Exalted Icon rolled on the attack grants the attack one additional die; extra dice may not themselves generate bonus dice).</p>
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 1
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!InYjjNSQzZu692kk.EIuDINIXvoFylPlA"
+  - name: Take Aim!
+    type: ability
+    _id: aIZMO7AJ2sQm5vlK
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The target Threat immediately makes a ranged attack, which counts as being aimed. In addition, the attack’s AP is improved by 1 (i.e., from AP -1 to AP -2).</p>
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 2
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!InYjjNSQzZu692kk.aIZMO7AJ2sQm5vlK"
+  - name: Fix Bayonets!
+    type: ability
+    _id: 0A1bQDzS3a5ZaUvp
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The target Threat immediately makes a Charge action. The attack made during this action gains +2ED and improves its AP by 1 (i.e., from AP -1 to AP -2).</p>
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 3
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!InYjjNSQzZu692kk.0A1bQDzS3a5ZaUvp"
+  - name: Take Cover!
+    type: ability
+    _id: nFBYfyglDfH512c4
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The target Threat makes a normal move towards cover. Once in cover, the Threat’s Defence is increased by an additional +1 (over and above the normal benefits of cover) until the start of that Threat’s next turn.</p>
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 4
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!InYjjNSQzZu692kk.nFBYfyglDfH512c4"
+  - name: Move! Move! Move!
+    type: ability
+    _id: 4qFKGMtTgapf7R4z
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The Threat makes an immediate Run move, increasing their Speed by +1d3 for this action.</p>
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 5
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!InYjjNSQzZu692kk.4qFKGMtTgapf7R4z"
+  - name: Suppression Fire!
+    type: ability
+    _id: 1tAP1MAsVnY8k66W
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The Threat makes an Interaction Attack using Ballistic Skill using one of its ranged weapons, against the enemy’s Resolve. The weapon’s normal range, and range modifiers apply. If the attack is successful, the enemy is Pinned as well as either Hindered or Vulnerable.</p>
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 6
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!InYjjNSQzZu692kk.1tAP1MAsVnY8k66W"
 effects: []
 sort: 0
 ownership:

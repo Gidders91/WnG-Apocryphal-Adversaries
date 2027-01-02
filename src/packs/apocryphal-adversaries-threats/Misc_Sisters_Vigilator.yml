@@ -114,7 +114,7 @@ system:
     investigation:
       label: SKILL.INVESTIGATION
       attribute: intellect
-      rating: 5
+      rating: 4
       base: 0
       bonus: 0
       cost: 0
@@ -214,7 +214,7 @@ system:
       bonus: 0
       max: 9
     determination:
-      bonus: 2
+      bonus: 0
       total: 0
     shock:
       value: 0
@@ -244,7 +244,7 @@ system:
       fourth: E
       fifth: T
   resources:
-    ruin: 0
+    ruin: 1
   corruption:
     current: 0
   notes: <p>Anathema Psykana Vigilator — the most experienced Sisters of Silence, entrusted with slaying the most dangerous targets in close combat.</p>
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: IMPERIUM
     type: keyword
     _id: ycvAMOgJQbQuRlLu
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/ui/aquila-white.webp
     system:
       description: <p>A servant of the Imperium.</p>
     effects: []
@@ -297,7 +298,7 @@ items:
   - name: ADEPTUS ASTRA TELEPATHICA
     type: keyword
     _id: sELdpgVLNJqykB6d
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/ui/aquila-white.webp
     system:
       description: <p>Of the Adeptus Astra Telepathica.</p>
     effects: []
@@ -310,7 +311,7 @@ items:
   - name: ANATHEMA PSYKANA
     type: keyword
     _id: BUAbuKKtopJjEsEP
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/ui/aquila-white.webp
     system:
       description: <p>A Sister of Silence (Anathema Psykana) — a psychic null.</p>
     effects: []
@@ -358,7 +359,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 12
+        base: 6
         bonus: 0
         rank: none
       ed:
@@ -417,15 +418,15 @@ items:
         base: 0
         bonus: 0
         rank: none
-      category: ranged
+      category: grenade-missile
       range:
         short: 0
-        medium: 0
-        long: 0
+        medium: 24
+        long: 24
         melee: 0
-        thrown: null
+        thrown: 4
       ammo: ""
-      salvo: null
+      salvo: 0
       traits:
         - name: blast
           rating: 6
@@ -465,7 +466,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>This Threat may not be affected by Psychic Powers, and any PSYKER attempting or targeting a psychic power within 5m adds +3 DN.</p>
+      description: <p>This Threat may not be affected by Psychic Powers, and any PSYKER attempting or targeting a psychic power within 5m add +3 DN.</p>
       display: true
     effects: []
     folder: null
@@ -491,7 +492,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!SXkauXMvQrBdwaN6.0dBbGdMm1TmgcuwI"
-  - name: "Battlecry: Abomination"
+  - name: Abomination
     type: ability
     _id: UsHrLW3oqVkZBM7b
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -523,8 +524,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        self: false
+        dn: 3
+        type: resolve
+        specification: fear
     effects: []
     folder: null
     sort: 0
@@ -532,7 +535,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!SXkauXMvQrBdwaN6.UsHrLW3oqVkZBM7b"
-  - name: "Reaction: Creeping Dread"
+  - name: Creeping Dread
     type: ability
     _id: UGOFSrRs24N40YI9
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -541,7 +544,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>When an enemy makes an attack while within 6m, the Threat may spend 1 Ruin to inflict the Hindered (2) condition on the attacker as a Reflexive Action.</p>
       display: true

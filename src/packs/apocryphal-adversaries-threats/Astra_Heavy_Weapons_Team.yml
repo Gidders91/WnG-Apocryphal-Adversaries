@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: IMPERIUM
     type: keyword
     _id: 8tjQFu0sEaKXzmS1
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/ui/aquila-white.webp
     system:
       description: <p>A servant of the Imperium of Man.</p>
     effects: []
@@ -297,7 +298,7 @@ items:
   - name: ASTRA MILITARUM
     type: keyword
     _id: KDlDm6B3IROHzCuJ
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/astra-militarum.svg
     system:
       description: <p>A soldier of the Imperial Guard.</p>
     effects: []
@@ -310,9 +311,10 @@ items:
   - name: "[REGIMENT]"
     type: keyword
     _id: yNbbLLq6SF5Yg8xe
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/astra-militarum.svg
     system:
       description: <p>Replace with the regiment keyword (Cadian, Catachan, Krieg&hellip;).</p>
+      group: REGIMENT
     effects: []
     folder: null
     sort: 0
@@ -382,8 +384,6 @@ items:
         - name: rapidFire
           rating: 1
         - name: reliable
-          custom: true
-          display: Reliable
       upgrades: []
     effects: []
     folder: null
@@ -408,7 +408,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 5
+        base: 2
         bonus: 0
         rank: none
       ed:
@@ -574,8 +574,6 @@ items:
         - name: heavy
           rating: 8
         - name: reliable
-          custom: true
-          display: Reliable
       upgrades: []
     effects: []
     folder: null
@@ -624,11 +622,8 @@ items:
         - name: blast
           rating: 10
         - name: indirect
-          custom: true
-          display: Indirect
         - name: inflict
-          custom: true
-          display: Inflict (Pinned)
+          rating: Pinned
         - name: heavy
           rating: 6
       upgrades: []
@@ -688,6 +683,55 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!TZ2WXrgOdQN13j27.FGUab52sZcBiCwRU"
+  - name: Missile Launcher (Krak)
+    type: weapon
+    img: modules/wng-core/assets/icons/weapons/ranged-weapon.webp
+    system:
+      quantity: 1
+      rarity: common
+      description: ""
+      value: 0
+      keywords: ""
+      equipped: false
+      attack:
+        base: 0
+        bonus: 0
+        rank: none
+      damage:
+        base: 16
+        bonus: 0
+        rank: none
+      ed:
+        base: 6
+        bonus: 0
+        rank: none
+      ap:
+        base: -2
+        bonus: 0
+        rank: none
+      category: ranged
+      range:
+        short: 24
+        medium: 48
+        long: 72
+        melee: 0
+        thrown: null
+      ammo: ""
+      salvo: 0
+      traits:
+        - name: blast
+          rating: 2
+        - name: heavy
+          rating: 6
+      upgrades: []
+    _id: zCT5pqbVQd13rpRe
+    effects: []
+    folder: null
+    sort: 0
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!TZ2WXrgOdQN13j27.zCT5pqbVQd13rpRe"
   - name: Weapon Team
     type: talent
     _id: Yj4FuPEt0cmLgk3v
@@ -696,7 +740,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Heavy Weapons Troopers work in pairs (gunner + loader). If a gunner is killed, the loader may take over the weapon. While the loader is within 1m, the gunner’s heavy weapon gains the Sustained quality and the gunner may make a Salvo Attack despite being Troops.</p>
+      description: <p>Heavy Weapons Troopers work in pairs, a gunner and a loader. If a gunner is killed, the loader may take over the gunner’s weapon. While the loader is within 1m of the gunner, the gunner’s heavy weapon gains the Sustained quality and the gunner may make a Salvo Attack, despite being Troops.</p>
       display: true
     effects: []
     folder: null
@@ -713,7 +757,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>When their heavy weapon is braced, the team gains +1 Defence.</p>
+      description: <p>When their heavy weapon is braced, a heavy weapon team gains +1 Defence.</p>
       display: true
     effects: []
     folder: null

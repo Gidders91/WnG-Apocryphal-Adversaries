@@ -221,7 +221,7 @@ system:
       bonus: 0
       max: 12
     resolve:
-      bonus: 1
+      bonus: 0
       total: 0
     conviction:
       bonus: 0
@@ -244,7 +244,7 @@ system:
       fourth: A
       fifth: A
   resources:
-    ruin: 0
+    ruin: 6
   corruption:
     current: 0
   notes: <p>Lucius the Eternal — the undefeatable swordsman-champion of Slaanesh; whoever kills him and takes pride in it becomes the next Lucius.</p>
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: CHAOS
     type: keyword
     _id: ufaInCIiXh9DLcST
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A servant of the Dark Gods.</p>
     effects: []
@@ -297,9 +298,10 @@ items:
   - name: SLAANESH
     type: keyword
     _id: bXI5RkVNFirY6EzO
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>Bears the Mark of Slaanesh.</p>
+      group: MARK OF CHAOS
     effects: []
     folder: null
     sort: 0
@@ -310,7 +312,7 @@ items:
   - name: HERETIC ASTARTES
     type: keyword
     _id: Tr3p4zSdyTZH0qJS
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A traitor Space Marine.</p>
     effects: []
@@ -323,9 +325,10 @@ items:
   - name: EMPEROR'S CHILDREN
     type: keyword
     _id: IEnOrvahR8WKaFIi
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
-      description: <p>Of the Emperor's Children Legion.</p>
+      description: <p>Inured to ordinary sensations by several lifetimes of indulgence, the Emperor’s Children find stimulation only in excess, be it brutally shocking acts of violence or gratuitous displays of martial prowess.</p><p>An EMPEROR’S CHILDREN Threat may ignore up to 2DN worth of penalties to any attack made. Further, if any Exalted Icons are rolled on the damage roll of an attack they make, the attack’s AP is improved by 1 (i.e., from AP -1 to AP -2). Must have the Mark of SLAANESH.</p>
+      group: LEGION
     effects: []
     folder: null
     sort: 0
@@ -336,7 +339,7 @@ items:
   - name: CHAMPION
     type: keyword
     _id: nkyYyQ94U22pdqIE
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A champion who may take Ruin Actions.</p>
     effects: []
@@ -384,7 +387,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 16
+        base: 5
         bonus: 0
         rank: none
       ed:
@@ -430,7 +433,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 15
+        base: 4
         bonus: 0
         rank: none
       ed:
@@ -453,8 +456,7 @@ items:
       traits:
         - name: agonising
         - name: inflict
-          custom: true
-          display: Inflict (Terror)
+          rating: Terror
       upgrades: []
     effects: []
     folder: null
@@ -504,8 +506,6 @@ items:
         - name: blast
           rating: 6
         - name: cacophony
-          custom: true
-          display: Cacophony
       upgrades: []
     effects: []
     folder: null
@@ -522,7 +522,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>While allied EMPEROR'S CHILDREN Threats are within 6m, they add +Tier dice when making an Attack.</p>
+      description: <p>While allied EMPEROR’S CHILDREN Threats are within 6m of the Chaos Lord, they add +Tier dice when making an Attack.</p>
       display: true
     effects: []
     folder: null
@@ -539,7 +539,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>This Threat may use Ruin Actions and has 6 Personal Ruin. Also see Dark Pacts.</p>
+      description: <p>The Threat may use Ruin Actions and has 6 personal Ruin. Also, see @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.ODFLcR2IorotSapl]{Dark Pacts}.</p>
       display: true
     effects: []
     folder: null
@@ -556,7 +556,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Each time this Threat rolls an Exalted Icon on an attack against an enemy with the IMPERIUM keyword, it may immediately roll one additional die on that attack. These additional dice cannot themselves grant extra dice.</p>
+      description: <p>The seething hatred that Chaos Space Marines harbour for the Corpse Emperor and his weakling Imperium is a weapon unto itself.</p><p>Each time this Threat rolls an Exalted Icon on an attack against an enemy with the IMPERIUM keyword, it may immediately roll one additional die on that attack. These additional dice may not themselves grant extra dice.</p>
       display: true
     effects: []
     folder: null
@@ -607,7 +607,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>When making a ranged attack with a BOLT weapon with the Rapid Fire (X) trait, the Threat increases the trait’s rating by +Tier.</p>
+      description: <p>To a Chaos Space Marine, the boltgun is more than a weapon—it is an instrument of his anger and the bringer of death to his foes.</p><p>When making a ranged attack with a BOLT weapon with the Rapid Fire (X) trait, the Threat increases the trait’s rating by +Tier.</p>
       display: true
     effects: []
     folder: null
@@ -624,7 +624,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Sonic weapons have the Cacophony trait (attacks ignore cover bonuses to Defence). When a SLAANESH Threat with a Sonic weapon hits a target already hit by other Sonic weapons since its last turn, add +1 ED for each Sonic weapon that has hit it.</p>
+      description: <p>Sonic weapons use destructive wavelengths of sound to tear targets apart, and it is nigh-impossible to hide from them.</p><p>Sonic weapons have the Cacophony trait. Attacks with a Cacophony weapon ignore cover bonuses to defence. In addition, when an attack by a SLAANESH Threat with a Sonic weapon hits its target, if the target has been hit by other Sonic weapons since its last turn, add +1 ED for each Sonic Weapon which has hit that target.</p>
       display: true
     effects: []
     folder: null
@@ -641,7 +641,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>This Threat has the bio-engineered implants of a Space Marine (W&G core rulebook), allowing unusual actions or a bonus die on certain actions.</p>
+      description: <p>Space Marines have an assortment of additional bioengineered implants and transgenic modifications which enable their superhuman feats.</p><p>As described in the Wrath &amp; Glory core rulebook, the @UUID[Compendium.wng-core.items.Item.aj0A4AgbByfcYXld]{Implants of a Space Marine} may allow them to take unusual actions or gain a bonus die on certain actions.</p>
       display: true
     effects: []
     folder: null
@@ -650,7 +650,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!YC89ZgyGmRbOuLTk.j93m5zxYTarZvAFm"
-  - name: "Annihilation: Armour of Shrieking Souls"
+  - name: Armour of Shrieking Souls
     type: ability
     _id: 9pIYDatIaU91zsz9
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -661,7 +661,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>When Lucius is slain, the character who struck the killing blow must pass a DN 6 Corruption Test. If this would push them to a new Corruption level, they slowly transform into Lucius over the next few days, body and soul.</p>
+      description: <p>When Lucius is slain, the character who struck the killing blow must pass a DN 6 Corruption Test. If this would cause the character to reach a new Corruption level, then they will transform into Lucius slowly over the next few days, body and soul.</p>
       display: true
       abilityType: annihilation
       traits: []
@@ -702,7 +702,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Spend 1 Ruin to roll 8d6. This Threat may roll Determination against Mortal Wounds.</p>
+      description: <p>Spend 1 Ruin to roll 8d6. The Threat may roll Determination against Mortal Wounds.</p>
       display: true
       abilityType: determination
       traits: []
@@ -732,6 +732,47 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!YC89ZgyGmRbOuLTk.2Pmh9XvHo9DaiKRl"
+  - name: Dark Pacts
+    type: ability
+    _id: tbvr2FkoK2mntnji
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: "<p>Beseeching the Chaos Gods with fanatical fervour, the vile Heretic Astartes pray for diabolic boons, promising the vilest of offerings in return for their power.</p><p>HERETIC ASTARTES Threats may invoke a Dark Pact as a Ruin Action. Choose one of the Pact Boons listed below, and roll 1d6: if the roll is a 1, the Threat suffers 1d3+Tier Mortal Wounds, as the Gods’ favours exact a deadly price. Determination may not be rolled against Mortal Wounds suffered in this way, even if the Threat could normally roll Determination against Mortal Wounds.</p><p>Some of the Boons below grant additional benefits if the Threat possesses a particular [MARK OF CHAOS].</p><p>Blood for the Blood God: The Threat makes a Charge action. KHORNE Threats also add +Tier dice to the attack.</p><p>Graceful Killer: The Threat makes a melee attack, and the weapon used gains the Rending (2) trait for this attack. SLAANESH Threats add +2ED to the attack’s damage for each Exalted Icon shifted to increase damage.</p><p>Implacable: The Threat makes a normal move. Until the end of the Threat’s next turn, they ignore the effects of being Wounded, and cannot suffer the Hindered or Vulnerable conditions. NURGLE Threats also recover 1d3+Tier Wounds.</p><p>Protected by Fate: The Threat makes a normal move. Their Defence is increased by +1 against ranged attacks until the start of their next turn. Ranged attacks against TZEENTCH Threats suffer a Complication if the Wrath Die rolls any Failure.</p>"
+      display: true
+      abilityType: ruin
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 1
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!YC89ZgyGmRbOuLTk.tbvr2FkoK2mntnji"
 effects: []
 sort: 0
 ownership:

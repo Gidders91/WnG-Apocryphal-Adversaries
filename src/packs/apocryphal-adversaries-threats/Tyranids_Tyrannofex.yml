@@ -230,7 +230,7 @@ system:
     speed: 6
     fly: 0
     passiveAwareness:
-      bonus: -1
+      bonus: 0
       total: 0
     stealth: 0
   bio:
@@ -256,13 +256,14 @@ prototypeToken:
   prependAdjective: false
   texture:
     src: icons/creatures/reptiles/turtle-shell-glowing-green.webp
-    scaleX: 4
-    scaleY: 4
+    scaleX: 1
+    scaleY: 1
     offsetX: 0
     offsetY: 0
     rotation: 0
   width: 4
   height: 4
+  depth: 4
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -300,6 +301,7 @@ items:
     img: icons/svg/biohazard.svg
     system:
       description: <p>Replace with the Hive Fleet keyword (Behemoth, Gorgon, Hydra, Jormungandr, Kraken, Kronos, Leviathan&hellip;).</p>
+      group: HIVE FLEET
     effects: []
     folder: null
     sort: 0
@@ -358,7 +360,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 14
+        base: 0
         bonus: 0
         rank: none
       ed:
@@ -582,7 +584,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Instinctive Behaviour (Lurk): unless within range of a Synapse Creature, at the start of its turn the creature must pass a DN3 Resolve test or become Pinned as it seeks cover. See page 5.</p>"
+      description: <p>Unless controlled or coordinated by the domineering will of the Hive Mind, many Tyranid organisms will revert to animalistic instincts.</p><p>At the start of the creature’s turn, it must pass a Resolve test (DN 3) or act according to that instinct; if the Resolve test is passed, the creature may act freely. If the creature is part of a mob, then the whole mob makes a single Resolve test.</p><p>Tyranids with the Lurk instinct are driven by their survival instincts to seek out cover, hiding themselves away and attacking only when threatened. A Tyranid with the Lurk instinct becomes pinned.</p>
       display: true
     effects: []
     folder: null
@@ -599,7 +601,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Monstrous Creature: This Threat is immune to the Fear, Terror, Pinned, and Staggered conditions.</p>"
+      description: <p>This Threat is immune to the Fear, Terror, Pinned, and Staggered conditions.</p>
       display: true
     effects: []
     folder: null
@@ -608,7 +610,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!eFpEEC4PM9d87StT.MgMslbD2aR37f0Hn"
-  - name: "Biomorph: Adrenal Glands"
+  - name: Adrenal Glands
     type: talent
     _id: XebbtMf1mXgXjuo4
     img: modules/wng-core/assets/icons/talents/talent.webp
@@ -616,7 +618,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Optional biomorph: +1 Speed.</p>"
+      description: <p>+1 Speed</p>
       display: true
     effects: []
     folder: null
@@ -625,7 +627,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!eFpEEC4PM9d87StT.XebbtMf1mXgXjuo4"
-  - name: "Biomorph: Toxin Sacs"
+  - name: Toxin Sacs
     type: talent
     _id: CTn7DTDzH1LKJBp3
     img: modules/wng-core/assets/icons/talents/talent.webp
@@ -633,7 +635,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Optional biomorph: add +1ED and Inflict (Poisoned 3) to melee attacks.</p>"
+      description: <p>Add +1ED and Inflict (Poisoned 3) to melee attacks.</p>
       display: true
     effects: []
     folder: null
@@ -642,24 +644,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!eFpEEC4PM9d87StT.CTn7DTDzH1LKJBp3"
-  - name: Passive Awareness
-    type: talent
-    _id: GYDgDmfwzNVM6jKV
-    img: modules/wng-core/assets/icons/talents/talent.webp
-    system:
-      effect: ""
-      cost: 0
-      requirements: ""
-      description: <p>Printed Passive Awareness 5 reproduced with a −1 bonus (Awareness pool 11 would compute to 6).</p>
-      display: true
-    effects: []
-    folder: null
-    sort: 0
-    ownership:
-      default: 0
-    flags: {}
-    _key: "!actors.items!eFpEEC4PM9d87StT.GYDgDmfwzNVM6jKV"
-  - name: "Battlecry: Monstrous Being"
+  - name: Monstrous Being
     type: ability
     _id: uLzOhsYop7SDZ2VA
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -670,7 +655,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Anyone that can see this Threat must make a DN3 Terror test.</p>
+      description: <p>Anyone that can see this Threat must make a DN 3 Terror Test.</p>
       display: true
       abilityType: battlecry
       traits: []
@@ -691,8 +676,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        self: false
+        dn: 3
+        type: resolve
+        specification: terror
     effects: []
     folder: null
     sort: 0
@@ -711,7 +698,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>If the Tyrannofex Aims, it may attack twice with its Acid Spray (or any weapon which replaces it).</p>
+      description: <p>If the Tyrannofex Aims, then it may attack twice with its Acid Spray (or any weapon which replaces its Acid Spray).</p>
       display: true
       abilityType: action
       traits: []
@@ -782,7 +769,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!eFpEEC4PM9d87StT.ANCd6iqaWyDxQ0Og"
-  - name: "Annihilation: Death Throes"
+  - name: Death Throes
     type: ability
     _id: XxwfGM5I2JZCIXFc
     img: modules/wng-core/assets/icons/abilities/ability.webp

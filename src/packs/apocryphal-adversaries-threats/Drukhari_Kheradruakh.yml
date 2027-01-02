@@ -201,13 +201,13 @@ system:
       total: 0
   combat:
     defense:
-      bonus: 2
+      bonus: 0
       total: 0
     defence:
-      bonus: 2
+      bonus: 0
       total: 0
     resilience:
-      bonus: 3
+      bonus: 0
       total: 0
     wounds:
       value: 0
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: AELDARI
     type: keyword
     _id: 2YZxOFPYfFH66s3j
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/aeldari.svg
     system:
       description: <p>A member of the ancient Aeldari race.</p>
     effects: []
@@ -297,7 +298,7 @@ items:
   - name: DRUKHARI
     type: keyword
     _id: vA0b0825FZPPSQDM
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/aeldari.svg
     system:
       description: <p>A Dark Eldar of Commorragh — a raider, torturer, and soul-thief.</p>
     effects: []
@@ -310,7 +311,7 @@ items:
   - name: SHROUDED
     type: keyword
     _id: khRSIWlBedcSjxyo
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/aeldari.svg
     system:
       description: <p>A Mandrake — a living-shadow horror of Aelindrach.</p>
     effects: []
@@ -320,6 +321,28 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!3Ei5QSRt8bNxe8ep.khRSIWlBedcSjxyo"
+  - name: Umbral Form
+    type: armour
+    _id: YYuml307lNZMOYgL
+    img: modules/wng-core/assets/icons/armour/armour.webp
+    system:
+      quantity: 1
+      rarity: common
+      description: <p>*3 AR — invulnerable; Resilience is not modified by AP.</p>
+      value: 0
+      keywords: ""
+      equipped: true
+      rating: 3
+      base: 0
+      traits: []
+      invulnerable: true
+    effects: []
+    folder: null
+    sort: 0
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!3Ei5QSRt8bNxe8ep.YYuml307lNZMOYgL"
   - name: Decapitator
     type: weapon
     _id: hYkK5eYpDFYpBGby
@@ -336,7 +359,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 16
+        base: 5
         bonus: 0
         rank: none
       ed:
@@ -358,12 +381,9 @@ items:
       salvo: 0
       traits:
         - name: careful
-          custom: true
-          display: Careful
         - name: silent
         - name: mortal
-          custom: true
-          display: Mortal (d3)
+          rating: 1d3
       upgrades: []
     effects: []
     folder: null
@@ -411,8 +431,7 @@ items:
       traits:
         - name: assault
         - name: mortal
-          custom: true
-          display: Mortal (1)
+          rating: "1"
         - name: rapidFire
           rating: 2
       upgrades: []
@@ -431,7 +450,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Blade Artist: when this Drukhari makes a melee attack, increase the weapon’s AP by 1 (e.g. −1 to −2) if they shift one or more Icons on the attack. Stacks with Rending. See page 6.</p>"
+      description: <p>Even the least of Drukhari are experts with a blade, for any amongst their kind who do not master it are liable to find themselves slain by those who do.</p><p>When a Drukhari threat makes an attack with a melee weapon, increase the weapon’s AP by 1 (i.e., from -1 to -2) if they shift one or more Icons on the attack. This stacks with effects such as the Rending weapon trait.</p>
       display: true
     effects: []
     folder: null
@@ -448,7 +467,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>As Power Through Pain (page 7). Due to Kheradruakh’s altered physique, he generates one extra Pain Token per turn.</p>
+      description: <p>See @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.ibzAhXZXnnVkAWYX]{Power Through Pain}. Due to Kheradruakh’s altered physique, he generates one extra Pain Token per turn.</p>
       display: true
     effects: []
     folder: null
@@ -465,7 +484,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Against his chosen prey (see Shade Stalker), Kheradruakh may re-roll all 1s on attack rolls and on ED when determining damage.</p>
+      description: <p>Against his chosen prey (see Shade Stalker, below), Kheradruakh may re-roll all 1s on attack rolls and on ED when determining damage.</p>
       display: true
     effects: []
     folder: null
@@ -482,7 +501,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Mandrakes can move at full Speed when Moving Stealthily (corebook p182).</p>
+      description: <p>Mandrakes can move at full Speed when @UUID[Compendium.wng-core.journals.JournalEntry.FWVnJvg0Gy7IMzO7.JournalEntryPage.G4In0IxwP7SQC2MW#moving-stealthily]{Moving Stealthily}.</p>
       display: true
     effects: []
     folder: null
@@ -499,7 +518,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Always counts as in full cover, adding +2 to Defence (included). In an area of shadow, Resilience increases by +Tier.</p>
+      description: <p>Mandrakes always count as being in full cover, adding +2 to their Defence. This is included above. If they are in an area of shadow, their Resilience increases by +Tier.</p>
       display: true
     effects: []
     folder: null
@@ -508,7 +527,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!3Ei5QSRt8bNxe8ep.K3vWw1Cgbta2rEFL"
-  - name: "Battlecry: Shade Stalker"
+  - name: Shade Stalker
     type: ability
     _id: Su7wTxD7n4Oc53JG
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -549,7 +568,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!3Ei5QSRt8bNxe8ep.Su7wTxD7n4Oc53JG"
-  - name: "Wrath: Vanish"
+  - name: Vanish
     type: ability
     _id: zvOw0NDm0kI5pdbG
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -560,7 +579,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>When this Threat scores a Wrath Critical on any Skill Test, it may immediately make a normal move and then make a Stealth Test to hide.</p>
+      description: <p>When Kheradruakh scores a Wrath Critical on any Skill Test, they may immediately make a normal move and then make a Stealth Test to hide.</p>
       display: true
       abilityType: wrath
       traits: []
@@ -590,7 +609,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!3Ei5QSRt8bNxe8ep.zvOw0NDm0kI5pdbG"
-  - name: "Ruin: Fade Away"
+  - name: Fade Away
     type: ability
     _id: JktW5i7sidbSGk0S
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -599,7 +618,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>Spend 1 Ruin to make a normal move as a Ruin Action. If this move ends within an area of shadow, the Threat may instantly move to any other area of shadow out of enemy line of sight. Only one SHROUDED Threat may use this per round.</p>
       display: true
@@ -642,7 +661,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Spend 1 Ruin to roll 5d6. This Threat can roll Determination against Mortal Wounds; after this, move up to half its Speed and make a Stealth test to hide after the attack is resolved.</p>
+      description: <p>Spend 1 Ruin to roll 5d6. This Threat can roll Determination against Mortal Wounds; after this, move up to half its Speed and make a Stealth test to attempt to hide after the attack is resolved.</p>
       display: true
       abilityType: determination
       traits: []

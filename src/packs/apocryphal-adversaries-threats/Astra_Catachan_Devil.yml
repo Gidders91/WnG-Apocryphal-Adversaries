@@ -207,7 +207,7 @@ system:
       bonus: 0
       total: 0
     resilience:
-      bonus: -1
+      bonus: 0
       total: 0
     wounds:
       value: 0
@@ -244,7 +244,7 @@ system:
       fourth: T
       fifth: T
   resources:
-    ruin: 0
+    ruin: 1
   corruption:
     current: 0
   notes: <p>Catachan Devil — elite Catachan jungle fighters lethal in close combat and masters of deep-penetration raids and ambushes.</p>
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: IMPERIUM
     type: keyword
     _id: qS24qZwnUj0yPBhw
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/ui/aquila-white.webp
     system:
       description: <p>A servant of the Imperium.</p>
     effects: []
@@ -297,7 +298,7 @@ items:
   - name: ASTRA MILITARUM
     type: keyword
     _id: 8giXNoTY46bmLbtH
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/astra-militarum.svg
     system:
       description: <p>A soldier of the Imperial Guard.</p>
     effects: []
@@ -310,9 +311,10 @@ items:
   - name: CATACHAN
     type: keyword
     _id: NUvI0Dces6govj6a
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/astra-militarum.svg
     system:
-      description: <p>Of a Catachan jungle-fighter regiment.</p>
+      description: <p>Of a Catachan jungle-fighter regiment.</p><p>CATACHAN regiments tend to have the @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.IdlOwxeeIpOq9AXs]{Brutal Strength} Regimental Doctrine.</p>
+      group: REGIMENT
     effects: []
     folder: null
     sort: 0
@@ -323,7 +325,7 @@ items:
   - name: VETERAN
     type: keyword
     _id: ASHWbwtmNJk9Oajv
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/astra-militarum.svg
     system:
       description: <p>A hardened veteran.</p>
     effects: []
@@ -394,8 +396,6 @@ items:
       traits:
         - name: assault
         - name: reliable
-          custom: true
-          display: Reliable
       upgrades: []
     effects: []
     folder: null
@@ -420,7 +420,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 8
+        base: 3
         bonus: 0
         rank: none
       ed:
@@ -456,7 +456,7 @@ items:
     _id: SBpxEVFdUwcR4zFK
     img: modules/wng-core/assets/icons/weapons/grenade.webp
     system:
-      quantity: 1
+      quantity: 2
       rarity: common
       description: <p>2 grenades. Thrown 20m.</p>
       value: 0
@@ -478,15 +478,15 @@ items:
         base: 0
         bonus: 0
         rank: none
-      category: ranged
+      category: grenade-missile
       range:
         short: 0
-        medium: 0
-        long: 0
+        medium: 20
+        long: 20
         melee: 0
-        thrown: null
+        thrown: 4
       ammo: ""
-      salvo: null
+      salvo: 0
       traits:
         - name: blast
           rating: 6
@@ -525,15 +525,15 @@ items:
         base: -2
         bonus: 0
         rank: none
-      category: ranged
+      category: grenade-missile
       range:
         short: 0
-        medium: 0
-        long: 0
+        medium: 20
+        long: 20
         melee: 0
-        thrown: null
+        thrown: 4
       ammo: ""
-      salvo: null
+      salvo: 0
       traits:
         - name: blast
           rating: 2
@@ -828,6 +828,102 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!NxGW6FvT0lrJ6XCg.DcDT4ldI9OfWBOyh"
+  - name: Grenade Launcher (Frag)
+    type: weapon
+    _id: RnUL4flpACqdlz5l
+    img: modules/wng-core/assets/icons/weapons/ranged-weapon.webp
+    system:
+      quantity: 1
+      rarity: common
+      description: "<p>Special weapon option. Salvo —. Krak: 14 +5ED / AP -2 / Blast (2).</p>"
+      value: 0
+      keywords: ""
+      equipped: false
+      attack:
+        base: 0
+        bonus: 0
+        rank: none
+      damage:
+        base: 10
+        bonus: 0
+        rank: none
+      ed:
+        base: 4
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      category: ranged
+      range:
+        short: 12
+        medium: 24
+        long: 36
+        melee: 0
+        thrown: null
+      ammo: ""
+      salvo: null
+      traits:
+        - name: assault
+        - name: blast
+          rating: 6
+      upgrades: []
+    effects: []
+    folder: null
+    sort: 0
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!NxGW6FvT0lrJ6XCg.RnUL4flpACqdlz5l"
+  - name: Grenade Launcher (Krak)
+    type: weapon
+    img: modules/wng-core/assets/icons/weapons/ranged-weapon.webp
+    system:
+      quantity: 1
+      rarity: common
+      description: ""
+      value: 0
+      keywords: ""
+      equipped: false
+      attack:
+        base: 0
+        bonus: 0
+        rank: none
+      damage:
+        base: 14
+        bonus: 0
+        rank: none
+      ed:
+        base: 5
+        bonus: 0
+        rank: none
+      ap:
+        base: -2
+        bonus: 0
+        rank: none
+      category: ranged
+      range:
+        short: 12
+        medium: 24
+        long: 36
+        melee: 0
+        thrown: null
+      ammo: ""
+      salvo: 0
+      traits:
+        - name: assault
+        - name: blast
+          rating: 2
+      upgrades: []
+    _id: HCJZvAFbWJqIBLlz
+    effects: []
+    folder: null
+    sort: 0
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!NxGW6FvT0lrJ6XCg.HCJZvAFbWJqIBLlz"
   - name: Champion
     type: talent
     _id: 9jsreHmwxfOATqkI
@@ -879,7 +975,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!NxGW6FvT0lrJ6XCg.cyaxaYwZ4IMHK4QR"
-  - name: "Battlecry: Scout"
+  - name: Scout
     type: ability
     _id: pQHxqS2RQz6RkNtI
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -920,7 +1016,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!NxGW6FvT0lrJ6XCg.pQHxqS2RQz6RkNtI"
-  - name: "Ruin: Into the Shadows"
+  - name: Into the Shadows
     type: ability
     _id: RPJa3uQYJgTSZERw
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -929,7 +1025,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>Spend 1 Ruin to move up to the Threat’s Speed and attempt a Stealth test to create a Stealth Score as a Ruin Action.</p>
       display: true

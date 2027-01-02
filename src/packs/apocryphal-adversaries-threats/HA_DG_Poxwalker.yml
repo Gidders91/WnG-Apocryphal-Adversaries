@@ -227,7 +227,7 @@ system:
       bonus: 0
       total: 0
     size: average
-    speed: 5
+    speed: 4
     fly: 0
     passiveAwareness:
       bonus: 0
@@ -248,6 +248,18 @@ system:
   corruption:
     current: 0
   notes: <p>Poxwalker — a plague-zombie husk of Nurgle’s Rot, shambling in reeking, self-replenishing hordes.</p>
+  mob:
+    value: null
+    abilities:
+      list:
+        - uuid: ""
+          id: 7slc8BrRYHdhgH5h
+          name: Unending Horde
+          requiredMob: 1
+        - uuid: ""
+          id: GNlX33xr11N0ox6e
+          name: Mutant Strain
+          requiredMob: 1
 prototypeToken:
   name: Poxwalker
   displayName: 20
@@ -263,6 +275,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +297,7 @@ items:
   - name: CHAOS
     type: keyword
     _id: ysAZtDTK009DkR3E
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A servant of the Dark Gods.</p>
     effects: []
@@ -297,9 +310,10 @@ items:
   - name: NURGLE
     type: keyword
     _id: Q7UktFejY2dlZhdM
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>Bears the Mark of Nurgle.</p>
+      group: MARK OF CHAOS
     effects: []
     folder: null
     sort: 0
@@ -310,7 +324,7 @@ items:
   - name: MUTANT
     type: keyword
     _id: 4G3mRigXkFC3Kw3b
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A mutated creature.</p>
     effects: []
@@ -323,7 +337,7 @@ items:
   - name: UNDEAD
     type: keyword
     _id: WXhDib36jHT1g5HL
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>An unliving plague-zombie.</p>
     effects: []
@@ -349,7 +363,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 7
+        base: 3
         bonus: 0
         rank: none
       ed:
@@ -371,8 +385,7 @@ items:
       salvo: 0
       traits:
         - name: inflict
-          custom: true
-          display: Inflict (Poisoned 3)
+          rating: Poisoned 3
       upgrades: []
     effects: []
     folder: null
@@ -381,7 +394,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!926zdwaOAX37D0bd.v19JQQDu6dp9m85b"
-  - name: "Contagion: Nurgle’s Gift"
+  - name: Nurgle’s Gift [Contagion]
     type: talent
     _id: MZ2FOCkHj0dFgBJZ
     img: modules/wng-core/assets/icons/talents/talent.webp
@@ -389,7 +402,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>While an enemy is within Contagion Range (metres = the GM’s current Ruin) of one or more Threats with this Contagion, they reduce their Resilience by 1 and roll 1 fewer die when rolling Determination.</p>
+      description: <p>While an enemy is within Contagion Range of one or more Threats with this Contagion, they reduce their Resilience by 1, and roll 1 fewer dice when rolling Determination.</p>
       display: true
     effects: []
     folder: null
@@ -423,7 +436,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Enemies slain while Poisoned by this Threat become a new Poxwalker in the following round.</p>
+      description: <p>Enemies slain while Poisoned by this Threat will become a new Poxwalker in the following round.</p>
       display: true
     effects: []
     folder: null
@@ -432,7 +445,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!926zdwaOAX37D0bd.KBYiLVUkdu37hFUT"
-  - name: "Mob: Unending Horde & Mutant Strain"
+  - name: Unending Horde
     type: talent
     _id: 7slc8BrRYHdhgH5h
     img: modules/wng-core/assets/icons/talents/talent.webp
@@ -440,7 +453,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>UNENDING HORDE: each time a member is slain, roll 1d6; on a 6 it returns to the mob. MUTANT STRAIN: spend 1 Ruin when the mob attacks to add Mortal (1), but a Wrath Complication slays 1d3 Poxwalkers.</p>"
+      description: "<p>Each time a member of this Mob is slain, roll 1d6: on a 6, that Poxwalker is returned to the mob.</p>"
       display: true
     effects: []
     folder: null
@@ -449,6 +462,23 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!926zdwaOAX37D0bd.7slc8BrRYHdhgH5h"
+  - name: Mutant Strain
+    type: talent
+    _id: GNlX33xr11N0ox6e
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    system:
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>When the mob makes an attack, spend 1 Ruin. The mob’s attacks gain the Mortal (1) quality, but if a Wrath Complication is rolled on the attack, 1d3 Poxwalkers are slain.</p>
+      display: true
+    effects: []
+    folder: null
+    sort: 0
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!926zdwaOAX37D0bd.GNlX33xr11N0ox6e"
   - name: Determination
     type: ability
     _id: IyC58Jj5tTRolWip
@@ -460,7 +490,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Disgustingly Resilient. Roll 5d6 (no Ruin needed — Mark of Nurgle). Wounds are negated rather than converted to Shock.</p>
+      description: <p>@UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.FUrhKJY7MAR0BXF8]{Disgustingly Resilient}. Roll 5d6.</p>
       display: true
       abilityType: determination
       traits: []

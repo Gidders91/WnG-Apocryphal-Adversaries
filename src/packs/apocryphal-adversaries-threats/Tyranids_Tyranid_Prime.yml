@@ -244,7 +244,7 @@ system:
       fourth: E
       fifth: T
   resources:
-    ruin: 0
+    ruin: 4
   corruption:
     current: 0
   notes: <p>Tyranid Prime (Tyranicus gladius primus) — an elevated Warrior genus serving as a junior officer of the swarm, just as capable of projecting the Hive Mind and leading lesser bioforms as a Hive Tyrant.</p>
@@ -256,13 +256,14 @@ prototypeToken:
   prependAdjective: false
   texture:
     src: icons/creatures/reptiles/serpent-horned-green.webp
-    scaleX: 2
-    scaleY: 2
+    scaleX: 1
+    scaleY: 1
     offsetX: 0
     offsetY: 0
     rotation: 0
   width: 2
   height: 2
+  depth: 2
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -300,6 +301,7 @@ items:
     img: icons/svg/biohazard.svg
     system:
       description: <p>Replace with the Hive Fleet keyword (Behemoth, Gorgon, Hydra, Jormungandr, Kraken, Kronos, Leviathan&hellip;).</p>
+      group: HIVE FLEET
     effects: []
     folder: null
     sort: 0
@@ -405,7 +407,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 13
+        base: 3
         bonus: 0
         rank: none
       ed:
@@ -427,8 +429,6 @@ items:
       salvo: 0
       traits:
         - name: paired
-          custom: true
-          display: Paired
       upgrades: []
     effects: []
     folder: null
@@ -462,7 +462,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>This Threat may use Ruin Actions and has 4 Personal Ruin.</p>
+      description: <p>The Threat may use Ruin Actions and has 4 personal Ruin.</p>
       display: true
     effects: []
     folder: null
@@ -479,7 +479,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Shadow in the Warp: whenever a Psyker uses a psychic power within 35m of this Threat, they must count all 6s on their Wrath dice as 1s. Psykers with the TYRANID keyword are unaffected. See page 5.</p>"
+      description: <p>The unfathomable presence of the Hive Mind radiates out from its synapse creatures, smothering the ability of the psykers who stand before them to draw upon their mystic powers.</p><p>Whenever a Psyker uses a psychic power while within 35m of a Tyranid with this ability, they must count all 6s on their Wrath dice as 1s. Psykers with the TYRANID keyword are not affected.</p>
       display: true
     effects: []
     folder: null
@@ -496,7 +496,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Synapse Creature: Tyranids within 25m auto-pass Resolve tests and cannot suffer Shock; when they roll Determination, negated Wounds are ignored rather than converted to Shock. The Synapse Creature itself counts as in range. See page 5.</p>"
+      description: <p>Some Tyranids serve as synaptic conduits or nodal relays through which a portion of the Hive Mind’s iron will flows, overriding the natural instincts of the swarm.</p><p>Tyranids automatically pass Resolve tests if they are within 25m of a friendly Synapse Creature. Further, Tyranids within range of a Synapse Creature cannot suffer Shock, as they are driven to action without regard for fear, pain, fatigue, or the limits of their own bodies. When a Tyranid within range of a Synapse Creature rolls Determination, Wounds negated are ignored rather than being converted into Shock. Naturally, a Synapse Creature also receives these benefits, as they are always considered to be “within range of a Synapse Creature”.</p>
       display: true
     effects: []
     folder: null
@@ -513,7 +513,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Second Strike: this Threat reduces the Multi-Attack penalty by 2 DN, as though it had the Dual Wield Talent.</p>"
+      description: <p>This Threat reduces the Multi-Attack penalty by 2 DN, as though it had the Dual Wield Talent.</p>
       display: true
     effects: []
     folder: null
@@ -522,7 +522,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!QA5olHN9eoXDm0uW.L8ZTYFOqsztEqp7q"
-  - name: "Biomorph: Adrenal Glands"
+  - name: Adrenal Glands
     type: talent
     _id: 3lbLalgsSmzJXxMp
     img: modules/wng-core/assets/icons/talents/talent.webp
@@ -530,7 +530,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Optional biomorph: +1 Speed.</p>"
+      description: <p>+1 Speed</p>
       display: true
     effects: []
     folder: null
@@ -539,7 +539,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!QA5olHN9eoXDm0uW.3lbLalgsSmzJXxMp"
-  - name: "Biomorph: Toxin Sacs"
+  - name: Toxin Sacs
     type: talent
     _id: EvBrgK70brNzN8SR
     img: modules/wng-core/assets/icons/talents/talent.webp
@@ -547,7 +547,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Optional biomorph: add +1ED and Inflict (Poisoned 3) to melee attacks.</p>"
+      description: <p>Add +1ED and Inflict (Poisoned 3) to melee attacks.</p>
       display: true
     effects: []
     folder: null
@@ -556,7 +556,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!QA5olHN9eoXDm0uW.EvBrgK70brNzN8SR"
-  - name: "Battlecry: Fearsome"
+  - name: Fearsome
     type: ability
     _id: EGcupO9UorW5Lcfd
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -567,7 +567,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Anyone that can see this Threat must make a DN3 Fear test.</p>
+      description: <p>Anyone that can see this Threat must make a DN 3 Fear Test.</p>
       display: true
       abilityType: battlecry
       traits: []
@@ -588,8 +588,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        self: false
+        dn: 3
+        type: resolve
+        specification: fear
     effects: []
     folder: null
     sort: 0

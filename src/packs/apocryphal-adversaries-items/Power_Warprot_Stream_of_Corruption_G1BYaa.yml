@@ -7,10 +7,10 @@ system:
   dn: "5"
   type: ""
   specification: ""
-  description: <p>The daemon ejects a jetting river of foulness. All enemies within a Blast (10) the daemon can see within range suffer 3d3 Mortal Wounds and the Poisoned 3 condition. <em>Potency:</em> *[2] increase the Blast by +2; [2] +1 Mortal Wound; [1] +1 to the Poisoned rating.</p>
+  description: <p>The daemon’s jaws stretch impossibly wide. Its rotten body convulses, heaving out clouds of rancid gas and flies before at last it ejects a jetting river of foulness that those not drowned by it are often dissolved into organic gruel or left stricken by supernatural sickness. This ability affects all enemies within a Blast (10) that the daemon can see within range. Each enemy affected suffers 3d3 Mortal Wounds, and the Poisoned 3 condition.</p>
   effect: ""
   cost: 0
-  activation: Full Action
+  activation: full
   duration: Instant
   range: 12m
   multiTarget: false
@@ -20,6 +20,11 @@ system:
     base: 0
     bonus: 0
     rank: none
+    enabled: true
+    otherDamage:
+      mortal: 3d3
+      wounds: "0"
+      shock: "0"
   ed:
     base: 0
     bonus: 0
@@ -35,7 +40,25 @@ system:
     mortalWounds: ""
     wounds: ""
     shock: ""
-  potency: []
+  potency:
+    - cost: 2
+      description: Increase the size of the Blast by +2.
+      initial: ""
+      property: ""
+      single: false
+      value: ""
+    - cost: 2
+      description: Increase the number of Mortal Wounds inflicted by +1.
+      initial: "0"
+      property: damage.bonus.mortal
+      single: false
+      value: "1"
+    - cost: 1
+      description: Increase the rating of the Poisoned condition by +1.
+      initial: ""
+      property: ""
+      single: false
+      value: ""
   test:
     dn: null
     type: ""

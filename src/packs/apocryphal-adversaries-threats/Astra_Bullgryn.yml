@@ -201,10 +201,10 @@ system:
       total: 0
   combat:
     defense:
-      bonus: 4
+      bonus: 0
       total: 0
     defence:
-      bonus: 4
+      bonus: 0
       total: 0
     resilience:
       bonus: 0
@@ -256,13 +256,14 @@ prototypeToken:
   prependAdjective: false
   texture:
     src: icons/environment/people/infantry-army.webp
-    scaleX: 2
-    scaleY: 2
+    scaleX: 1
+    scaleY: 1
     offsetX: 0
     offsetY: 0
     rotation: 0
   width: 2
   height: 2
+  depth: 2
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: IMPERIUM
     type: keyword
     _id: 5V6jHMaweQY5qz5b
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/ui/aquila-white.webp
     system:
       description: <p>A servant of the Imperium.</p>
     effects: []
@@ -297,7 +298,7 @@ items:
   - name: ASTRA MILITARUM
     type: keyword
     _id: k9tfhWDODgFLfxNN
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/astra-militarum.svg
     system:
       description: <p>A soldier of the Imperial Guard.</p>
     effects: []
@@ -310,7 +311,7 @@ items:
   - name: MILITARUM AUXILIA
     type: keyword
     _id: qQILdE7L8ETdlnOJ
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/astra-militarum.svg
     system:
       description: <p>An Abhuman auxiliary of the Astra Militarum.</p>
     effects: []
@@ -323,7 +324,7 @@ items:
   - name: ABHUMAN
     type: keyword
     _id: zbZy04Q5H7MiGt5o
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/ui/aquila-white.webp
     system:
       description: <p>A sanctioned Abhuman.</p>
     effects: []
@@ -333,18 +334,18 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!hHMIDH2ribLA4Cr8.zbZy04Q5H7MiGt5o"
-  - name: Bullgryn Plate & Slabshield
+  - name: Bullgryn Plate
     type: armour
     _id: Vo2umOJWgksXF85Q
     img: modules/wng-core/assets/icons/armour/armour.webp
     system:
       quantity: 1
       rarity: common
-      description: <p>8 AR.</p>
+      description: <p>4 AR.</p>
       value: 0
       keywords: ""
       equipped: true
-      rating: 8
+      rating: 4
       base: 0
       traits: []
       invulnerable: false
@@ -355,6 +356,53 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!hHMIDH2ribLA4Cr8.Vo2umOJWgksXF85Q"
+  - name: Slabshield
+    type: armour
+    _id: Elu5j1A7IVkeSCwg
+    img: modules/wng-core/assets/icons/armour/armour.webp
+    system:
+      quantity: 1
+      rarity: common
+      description: <p>4 AR, Shield, Cumbersome.</p><p>A Bullgryn with a Slab Shield may roll Determination against Mortal Wounds.</p>
+      value: 0
+      keywords: ""
+      equipped: true
+      rating: 4
+      base: 0
+      traits:
+        - name: shield
+        - name: cumbersome
+      invulnerable: false
+    effects: []
+    folder: null
+    sort: 0
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!hHMIDH2ribLA4Cr8.Elu5j1A7IVkeSCwg"
+  - name: Brute Shield
+    type: armour
+    _id: YOFXF27QlHvx7YyL
+    img: modules/wng-core/assets/icons/armour/armour.webp
+    system:
+      quantity: 1
+      rarity: common
+      description: <p>AR *3, Shield</p>
+      value: 0
+      keywords: ""
+      equipped: false
+      rating: 3
+      base: 0
+      traits:
+        - name: shield
+      invulnerable: true
+    effects: []
+    folder: null
+    sort: 0
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!hHMIDH2ribLA4Cr8.YOFXF27QlHvx7YyL"
   - name: Grenadier Gauntlet
     type: weapon
     _id: J3iODHkW9gk8rf5Z
@@ -421,7 +469,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 13
+        base: 4
         bonus: 0
         rank: none
       ed:
@@ -443,8 +491,7 @@ items:
       salvo: 0
       traits:
         - name: inflict
-          custom: true
-          display: Inflict (Hindered)
+          rating: Hindered
       upgrades: []
     effects: []
     folder: null
@@ -480,15 +527,15 @@ items:
         base: 0
         bonus: 0
         rank: none
-      category: ranged
+      category: grenade-missile
       range:
         short: 0
-        medium: 0
-        long: 0
+        medium: 18
+        long: 18
         melee: 0
-        thrown: null
+        thrown: 2
       ammo: ""
-      salvo: null
+      salvo: 0
       traits:
         - name: blast
           rating: 8
@@ -516,7 +563,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 13
+        base: 4
         bonus: 0
         rank: none
       ed:
@@ -538,8 +585,6 @@ items:
       salvo: 0
       traits:
         - name: reliable
-          custom: true
-          display: Reliable
       upgrades: []
     effects: []
     folder: null
@@ -590,7 +635,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Replacing the Slabshield with a Brute Shield reduces Resilience to 14 (but grants *3 invulnerable AR) and Defence to 4. The Brute Shield is not Cumbersome; Shield Bash becomes 12 +1ED / AP -3 / Inflict (Hindered).</p>
+      description: <p>This reduces the Bullgryn’s Resilience to 14 (but provides *3 Invulnerable AR) and their Defence to 4. The Brute Shield is not Cumbersome.</p>
       display: true
     effects: []
     folder: null
@@ -610,7 +655,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Wall of Muscle. Spend 1 Ruin to roll 6d6, rerolling any dice which roll 1. With a Slabshield, may roll Determination against Mortal Wounds.</p>
+      description: <p>Wall of Muscle. Spend 1 Ruin to roll 6d6, rerolling any dice which roll 1.</p>
       display: true
       abilityType: determination
       traits: []

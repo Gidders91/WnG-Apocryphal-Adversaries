@@ -228,7 +228,7 @@ system:
       total: 0
     size: average
     speed: 12
-    fly: 0
+    fly: 12
     passiveAwareness:
       bonus: 0
       total: 0
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: CHAOS
     type: keyword
     _id: rf5ztIs8tuihiQdX
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A servant of the Dark Gods.</p>
     effects: []
@@ -297,7 +298,7 @@ items:
   - name: DAEMON
     type: keyword
     _id: QdEGTvk3ns1PJtpe
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A daemon of the warp.</p>
     effects: []
@@ -310,7 +311,7 @@ items:
   - name: BEAST
     type: keyword
     _id: GDWt9m6CgsYRuojK
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A daemonic beast/mount.</p>
     effects: []
@@ -323,9 +324,10 @@ items:
   - name: TZEENTCH
     type: keyword
     _id: nMIMDhpj6CKZrbQT
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>Bears the Mark of Tzeentch.</p>
+      group: MARK OF CHAOS
     effects: []
     folder: null
     sort: 0
@@ -336,7 +338,7 @@ items:
   - name: PSYKER
     type: keyword
     _id: 03Lzbe50w5ZfX92h
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A psyker who may manifest psychic powers.</p>
     effects: []
@@ -360,7 +362,7 @@ items:
       rating: 2
       base: 0
       traits: []
-      invulnerable: false
+      invulnerable: true
     effects: []
     folder: null
     sort: 0
@@ -384,7 +386,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 11
+        base: 5
         bonus: 0
         rank: none
       ed:
@@ -421,7 +423,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>The Disc and rider take a single shared turn in combat (one set of actions). The rider may be targeted with a Called Shot (+2 DN).</p>
+      description: <p>The Disc and rider take a single shared turn in combat, with one set of actions between them. The rider may be targeted separately with a Called Shot, requiring +2 DN.</p>
       display: true
     effects: []
     folder: null
@@ -438,7 +440,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>This Threat has two Resilience values: 8 vs melee attacks (*2 AR) and 11 vs shooting attacks (*5 AR). Neither is modified by an attack’s AP, but may be replaced by other armour.</p>"
+      description: <p>This Threat has two Resilience values, one which applies against melee attacks, the other of which applies against shooting attacks. These Resilience values are not modified by an attack’s AP but may be replaced by other armour.</p>
       display: true
     effects: []
     folder: null
@@ -447,7 +449,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!8Lv4Ofc1SuWWKU91.SST4LKP7qtzPxQkL"
-  - name: "Battlecry: Daemonic Terror"
+  - name: Daemonic Terror
     type: ability
     _id: u4rbhSQ4kVictDNS
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -458,7 +460,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Anyone who can see this Threat must make a DN 4 Fear Test.</p>
+      description: <p>Anyone who can see this Threat must make a DN4 Fear Test.</p>
       display: true
       abilityType: battlecry
       traits: []
@@ -479,8 +481,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        self: false
+        dn: 4
+        type: resolve
+        specification: fear
     effects: []
     folder: null
     sort: 0

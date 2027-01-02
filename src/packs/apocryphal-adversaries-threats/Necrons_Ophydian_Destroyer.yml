@@ -58,7 +58,7 @@ system:
     athletics:
       label: SKILL.ATHLETICS
       attribute: strength
-      rating: 0
+      rating: 1
       base: 0
       bonus: 0
       cost: 0
@@ -74,7 +74,7 @@ system:
     ballisticSkill:
       label: SKILL.BALLISTIC_SKILL
       attribute: agility
-      rating: 0
+      rating: 1
       base: 0
       bonus: 0
       cost: 0
@@ -82,7 +82,7 @@ system:
     cunning:
       label: SKILL.CUNNING
       attribute: fellowship
-      rating: 0
+      rating: 6
       base: 0
       bonus: 0
       cost: 0
@@ -90,7 +90,7 @@ system:
     deception:
       label: SKILL.DECEPTION
       attribute: fellowship
-      rating: 0
+      rating: 6
       base: 0
       bonus: 0
       cost: 0
@@ -98,7 +98,7 @@ system:
     insight:
       label: SKILL.INSIGHT
       attribute: fellowship
-      rating: 0
+      rating: 6
       base: 0
       bonus: 0
       cost: 0
@@ -106,7 +106,7 @@ system:
     intimidation:
       label: SKILL.INTIMIDATION
       attribute: willpower
-      rating: 0
+      rating: 1
       base: 0
       bonus: 0
       cost: 0
@@ -114,7 +114,7 @@ system:
     investigation:
       label: SKILL.INVESTIGATION
       attribute: intellect
-      rating: 0
+      rating: 5
       base: 0
       bonus: 0
       cost: 0
@@ -122,7 +122,7 @@ system:
     leadership:
       label: SKILL.LEADERSHIP
       attribute: willpower
-      rating: 0
+      rating: 1
       base: 0
       bonus: 0
       cost: 0
@@ -130,7 +130,7 @@ system:
     medicae:
       label: SKILL.MEDICAE
       attribute: intellect
-      rating: 0
+      rating: 5
       base: 0
       bonus: 0
       cost: 0
@@ -138,7 +138,7 @@ system:
     persuasion:
       label: SKILL.PERSUASION
       attribute: fellowship
-      rating: 0
+      rating: 6
       base: 0
       bonus: 0
       cost: 0
@@ -146,7 +146,7 @@ system:
     pilot:
       label: SKILL.PILOT
       attribute: agility
-      rating: 0
+      rating: 1
       base: 0
       bonus: 0
       cost: 0
@@ -154,7 +154,7 @@ system:
     psychicMastery:
       label: SKILL.PSYCHIC_MASTERY
       attribute: willpower
-      rating: 0
+      rating: 1
       base: 0
       bonus: 0
       cost: 0
@@ -162,7 +162,7 @@ system:
     scholar:
       label: SKILL.SCHOLAR
       attribute: intellect
-      rating: 0
+      rating: 5
       base: 0
       bonus: 0
       cost: 0
@@ -178,7 +178,7 @@ system:
     survival:
       label: SKILL.SURVIVAL
       attribute: willpower
-      rating: 0
+      rating: 1
       base: 0
       bonus: 0
       cost: 0
@@ -186,7 +186,7 @@ system:
     tech:
       label: SKILL.TECH
       attribute: intellect
-      rating: 0
+      rating: 5
       base: 0
       bonus: 0
       cost: 0
@@ -256,13 +256,14 @@ prototypeToken:
   prependAdjective: false
   texture:
     src: modules/wng-xenos/assets/tokens/necron-destroyer.webp
-    scaleX: 2
-    scaleY: 2
+    scaleX: 1
+    scaleY: 1
     offsetX: 0
     offsetY: 0
     rotation: 0
   width: 2
   height: 2
+  depth: 2
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -300,6 +301,7 @@ items:
     img: modules/wng-xenos/assets/tokens/popout/necron-dynasties.webp
     system:
       description: <p>Replace with the Necron's dynasty keyword (Mephrit, Nephrekh, Nihilakh, Novokh, Sautekh, Szarekhan&hellip;).</p>
+      group: DYNASTY
     effects: []
     folder: null
     sort: 0
@@ -358,7 +360,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 10
+        base: 4
         bonus: 0
         rank: none
       ed:
@@ -380,8 +382,6 @@ items:
       salvo: 0
       traits:
         - name: tearing
-          custom: true
-          display: Tearing
       upgrades: []
     effects: []
     folder: null
@@ -406,7 +406,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 12
+        base: 6
         bonus: 0
         rank: none
       ed:
@@ -452,7 +452,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 10
+        base: 4
         bonus: 0
         rank: none
       ed:
@@ -474,8 +474,6 @@ items:
       salvo: 0
       traits:
         - name: reaping
-          custom: true
-          display: Reaping
       upgrades: []
     effects: []
     folder: null
@@ -492,7 +490,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Ancient Machines: Necrons cannot suffer Shock. When a Necron rolls Determination, negated Wounds are ignored rather than causing Shock.</p>"
+      description: <p>The frailties of flesh are a distant memory at best for the Necrons.</p><p>Necrons cannot suffer Shock. When a Necron rolls Determination, negated Wounds are ignored, rather than causing Shock.</p>
       display: true
     effects: []
     folder: null
@@ -509,7 +507,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Living Metal: when rolling Determination, if this Threat rolls more Icons than needed to negate the damage, it heals one previously lost Wound for each surplus Icon, up to its maximum Wounds.</p>"
+      description: <p>The composite materials that comprise this Necron’s skeletal form are all but impervious to destruction, and even reform over time, ensuring that little can lay these ancient beings low.</p><p>When rolling Determination, if this Threat rolls more Icons than are needed to negate the damage dealt, the Threat heals one previously lost Wound for each surplus Icon, up to their normal maximum Wounds.</p>
       display: true
     effects: []
     folder: null
@@ -560,7 +558,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Ophydian Destroyers can burrow through earth and stone at their normal Speed (but cannot run or sprint underground, and must surface before charging).</p>
+      description: <p>Ophydian Destroyers can travel beneath the ground, burrowing through earth and stone. The Threat burrows at their normal speed but cannot run or sprint while underground. They must surface before they can charge.</p>
       display: true
     effects: []
     folder: null
@@ -586,7 +584,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!svu0qcJJbjYDhxqc.rwy4ZHopyGR8Asl2"
-  - name: "Ruin: Extermination Protocols"
+  - name: Extermination Protocols
     type: ability
     _id: Egz1NGSjiBQ00QMm
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -595,11 +593,11 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>Spend 1 Ruin to add the game's Tier as ED to all the attacks the Destroyer makes this round.</p>
       display: true
-      abilityType: ""
+      abilityType: ruin
       traits: []
       damage:
         base: 0
@@ -638,7 +636,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Spend 1 Ruin to roll 5d6. Ancient Machines. Living Metal.</p>
+      description: <p>Spend 1 Ruin to roll 5d6. @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-threats.Actor.svu0qcJJbjYDhxqc.Item.zFa4iRd3y6xnpqCh]{Ancient Machines}. @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-threats.Actor.svu0qcJJbjYDhxqc.Item.TNQyBAKwDk9hvKZZ]{Living Metal}. Excess Icons rolled heal previously suffered Wounds.</p>
       display: true
       abilityType: determination
       traits: []
@@ -668,7 +666,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!svu0qcJJbjYDhxqc.qrW2iwc66LKzFljw"
-  - name: "Annihilation: Reanimation Protocols"
+  - name: Reanimation Protocols
     type: ability
     _id: 20du2WeFYm3ucxQY
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -679,9 +677,9 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Reanimation Protocols. When this Threat dies, roll 3d6; it heals 1 Wound for each Icon rolled (Exalted Icons heal 2). If it heals none, its remains vanish.</p>
+      description: <p>Roll 3d6 when this Threat dies; it heals 1 Wound for each Icon rolled.</p>
       display: true
-      abilityType: ""
+      abilityType: annihilation
       traits: []
       damage:
         base: 0

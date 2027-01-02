@@ -248,6 +248,14 @@ system:
   corruption:
     current: 0
   notes: <p>Chaos Hound — large mutated canids rounded up by cults and Beastmen herds as savage hunting beasts.</p>
+  mob:
+    value: null
+    abilities:
+      list:
+        - uuid: ""
+          id: zmVGY10P0XDlwwt0
+          name: Pack of Hounds
+          requiredMob: 1
 prototypeToken:
   name: Chaos Hound
   displayName: 20
@@ -263,6 +271,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +293,7 @@ items:
   - name: CHAOS
     type: keyword
     _id: WegVowj0HxKZu3Sn
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A servant of the Dark Gods.</p>
     effects: []
@@ -297,7 +306,7 @@ items:
   - name: BEAST
     type: keyword
     _id: EFp3E5u1xqAsRtGD
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A beast.</p>
     effects: []
@@ -310,7 +319,7 @@ items:
   - name: MUTANT
     type: keyword
     _id: 7jzLiAjOY8LYUYt8
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A mutated creature.</p>
     effects: []
@@ -358,7 +367,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 9
+        base: 4
         bonus: 0
         rank: none
       ed:
@@ -380,8 +389,7 @@ items:
       salvo: 0
       traits:
         - name: inflict
-          custom: true
-          display: Inflict (Bleeding)
+          rating: Bleeding
       upgrades: []
     effects: []
     folder: null
@@ -407,7 +415,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!ApB2Qe5fOAQd5DzR.OUPsfG7h4IgPejxS"
-  - name: "Mob: Pack of Hounds"
+  - name: Pack of Hounds
     type: talent
     _id: zmVGY10P0XDlwwt0
     img: modules/wng-core/assets/icons/talents/talent.webp
@@ -415,7 +423,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>When a Mob of Chaos Hounds makes a melee attack, their damage is increased by +2ED.</p>
+      description: <p>When a Mob of Chaos Hounds make a melee attack, their damage is increased by +2ED.</p>
       display: true
     effects: []
     folder: null
@@ -424,7 +432,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!ApB2Qe5fOAQd5DzR.zmVGY10P0XDlwwt0"
-  - name: "Battlecry: Haunting Howl"
+  - name: Haunting Howl
     type: ability
     _id: iVn8SiZAKPHpqWvx
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -456,8 +464,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        self: false
+        dn: 3
+        type: resolve
+        specification: fear
     effects: []
     folder: null
     sort: 0

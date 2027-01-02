@@ -221,10 +221,10 @@ system:
       bonus: 0
       max: 0
     resolve:
-      bonus: -2
+      bonus: 0
       total: 0
     conviction:
-      bonus: -2
+      bonus: 0
       total: 0
     size: average
     speed: 7
@@ -244,10 +244,10 @@ system:
       fourth: A
       fifth: A
   resources:
-    ruin: 0
+    ruin: 7
   corruption:
     current: 0
-  notes: <p>Urien Rakarth — the master Haemonculus, progenitor of the art of regeneration, a depraved genius of fleshcraft. (Printed Conviction 6 / Resolve 5 reproduced via −2 bonuses.)</p>
+  notes: <p>Urien Rakarth — the master Haemonculus, progenitor of the art of regeneration, a depraved genius of fleshcraft.</p>
 prototypeToken:
   name: Urien Rakarth
   displayName: 20
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: AELDARI
     type: keyword
     _id: Qn6N5CErRKwX2Ape
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/aeldari.svg
     system:
       description: <p>A member of the ancient Aeldari race.</p>
     effects: []
@@ -297,7 +298,7 @@ items:
   - name: DRUKHARI
     type: keyword
     _id: 5zZzzILIugeZK8sb
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/aeldari.svg
     system:
       description: <p>A Dark Eldar of Commorragh — a raider, torturer, and soul-thief.</p>
     effects: []
@@ -310,9 +311,10 @@ items:
   - name: "[COVEN]"
     type: keyword
     _id: PA994A1hKRfYAW1p
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/aeldari.svg
     system:
       description: <p>Replace with the Haemonculus Coven keyword (Prophets of Flesh, Dark Creed&hellip;).</p>
+      group: COVEN
     effects: []
     folder: null
     sort: 0
@@ -384,7 +386,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 7
+        base: 3
         bonus: 0
         rank: none
       ed:
@@ -406,8 +408,6 @@ items:
       salvo: 0
       traits:
         - name: fleshbane
-          custom: true
-          display: Fleshbane
       upgrades: []
     effects: []
     folder: null
@@ -424,7 +424,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Blade Artist: when this Drukhari makes a melee attack, increase the weapon’s AP by 1 (e.g. −1 to −2) if they shift one or more Icons on the attack. Stacks with Rending. See page 6.</p>"
+      description: <p>Even the least of Drukhari are experts with a blade, for any amongst their kind who do not master it are liable to find themselves slain by those who do.</p><p>When a Drukhari threat makes an attack with a melee weapon, increase the weapon’s AP by 1 (i.e., from -1 to -2) if they shift one or more Icons on the attack. This stacks with effects such as the Rending weapon trait.</p>
       display: true
     effects: []
     folder: null
@@ -458,7 +458,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Whenever Urien Rakarth is attacked, roll a d6; on an Icon, the attack is considered to have missed. No effect against Blasts or area attacks.</p>
+      description: <p>Whenever Urien Rakarth is attacked, roll a d6. On an Icon, the attack is considered to have missed. This has no effect against Blasts or area effect attacks.</p>
       display: true
     effects: []
     folder: null
@@ -475,7 +475,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>As Power Through Pain (page 7). Due to Rakarth’s mastery of torment and fleshcrafting, gain 1 free Pain Token on each of his turns.</p>
+      description: <p>See the @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.ibzAhXZXnnVkAWYX]{Power Through Pain} rule. Due to Rakarth’s mastery of torment and fleshcrafting, gain 1 free Pain Token on each of Rakarth’s turns.</p>
       display: true
     effects: []
     folder: null
@@ -492,7 +492,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>At the start of Urien’s turn, roll 1d6 for each enemy in engagement range; for each Exalted Icon, that enemy suffers 1 Mortal Wound.</p>
+      description: <p>At the start of Urien’s turn, roll 1d6 for each enemy in engagement range. For each Exalted Icon rolled, that enemy suffers 1 Mortal Wound.</p>
       display: true
     effects: []
     folder: null
@@ -535,7 +535,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!mc6BbIK5Q6pi398A.1LaKR35i02ol6CxS"
-  - name: "Battlecry: Diabolical Soothsayer"
+  - name: Diabolical Soothsayer
     type: ability
     _id: 0kgFWM4T3kxGAQwX
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -546,7 +546,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>When the battle begins, Urien selects one: (a) +1 Toughness (also +1 Resilience, +1 Wounds, +1d Determination); or (b) +1 Speed, +1 Defence, +1d to all melee attacks.</p>"
+      description: <p>When the battle begins, Urien Rakarth selects one of the following options:</p><p>• The Haemonculus increases their Toughness by +1. This also adds +1 to Resilience and Wounds, and +1d to Determination.</p><p>• The Haemonculus adds +1 to Speed, +1 to Defence, and +1d to all melee attacks.</p>
       display: true
       abilityType: battlecry
       traits: []
@@ -587,7 +587,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Make a single melee attack (not part of a Multi-Attack). If it succeeds, it inflicts 1d3 Mortal Wounds.</p>
+      description: <p>Make a single melee attack, which cannot be part of a Multi-Attack. If the attack succeeds, it inflicts 1d3 Mortal Wounds.</p>
       display: true
       abilityType: action
       traits: []
@@ -628,7 +628,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Select a single PROPHETS OF FLESH Threat within 3m and make a DN 3 Medicae test. On success, that Threat heals 1d3 Wounds, +1 per Icon shifted.</p>
+      description: <p>Select a single PROPHETS OF FLESH Threat within 3m and make a DN 3 Medicae test. If successful, that Threat heals 1d3 Wounds, +1 per Icon shifted.</p>
       display: true
       abilityType: action
       traits: []
@@ -649,8 +649,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        dn: 3
+        type: skill
+        self: true
+        specification: medicae
     effects: []
     folder: null
     sort: 0
@@ -658,7 +660,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!mc6BbIK5Q6pi398A.UYtoveTWYyqAT6ld"
-  - name: "Annihilation: Sustained by Dark Science"
+  - name: Sustained by Dark Science
     type: ability
     _id: 9GQVhps1OkrLD0qS
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -710,7 +712,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Contempt for Death: You do not need to spend Ruin to roll Determination. Roll 7d6 and re-roll any failures. This Threat can roll Determination against Mortal Wounds; wounds negated are ignored instead of converted to Shock.</p>"
+      description: "<p>Contempt for Death: You do not need to spend Ruin to roll Determination for this Threat. Roll 7d6 and re-roll any failures. This Threat can roll Determination against Mortal Wounds. Wounds negated by Determination are ignored instead of converted to Shock.</p>"
       display: true
       abilityType: determination
       traits: []

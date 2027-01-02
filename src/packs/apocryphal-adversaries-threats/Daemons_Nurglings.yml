@@ -248,6 +248,18 @@ system:
   corruption:
     current: 0
   notes: <p>Nurglings — tiny, giggling Mites of Nurgle that erupt from the boils of Great Unclean Ones; fielded as a swarming mob.</p>
+  mob:
+    value: null
+    abilities:
+      list:
+        - uuid: ""
+          id: LlEXdFbifPAwe4qu
+          name: Mischievous Swarm
+          requiredMob: 1
+        - uuid: ""
+          id: QALclYGhkKDKiUqK
+          name: Innumerable
+          requiredMob: 1
 prototypeToken:
   name: Nurglings
   displayName: 20
@@ -263,6 +275,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +297,7 @@ items:
   - name: CHAOS
     type: keyword
     _id: Gmge7oMpdwDclZWc
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A creature of Chaos.</p>
     effects: []
@@ -297,7 +310,7 @@ items:
   - name: DAEMON
     type: keyword
     _id: 29I5UyYVIxNETUY5
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A daemon of the Warp.</p>
     effects: []
@@ -310,9 +323,10 @@ items:
   - name: NURGLE
     type: keyword
     _id: OdlaISzX9wqOz9UT
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A daemon of Nurgle, the Plague God.</p>
+      group: MARK OF CHAOS
     effects: []
     folder: null
     sort: 0
@@ -358,7 +372,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 4
+        base: 3
         bonus: 0
         rank: none
       ed:
@@ -380,8 +394,7 @@ items:
       salvo: 0
       traits:
         - name: inflict
-          custom: true
-          display: Inflict (Poisoned 3)
+          rating: Poisoned 3
       upgrades: []
     effects: []
     folder: null
@@ -398,7 +411,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>DAEMON Threats with this ability have two Resilience values — one against melee attacks, one against ranged — neither modified by an attack's AP (they may be replaced by other armour). DAEMONS may roll Determination against Mortal Wounds; wounds negated by Determination are ignored instead of being converted to Shock. See page 7.</p>
+      description: <p>The denizens of the warp do not have a true physical form; they are beings of energy, given fell shape and terrible purpose. Such a creature defies the natural laws of the universe, and many of the most powerful weapons are all but useless against them.</p><p>All DAEMON Threats with this ability have two Resilience values, one which applies against melee attacks, the other of which applies against shooting attacks. These Resilience values are not modified by an attack’s AP but may be replaced by other armour. In addition, DAEMONS may roll Determination against Mortal Wounds, and any Wounds negated by Determination are ignored instead of being converted to Shock.</p>
       display: true
     effects: []
     folder: null
@@ -424,7 +437,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!Nvdx7L82tSx8bsez.jvXqEDwS3aai6epl"
-  - name: "Battlecry: Daemonic Terror"
+  - name: Daemonic Terror
     type: ability
     _id: 1oPisk7R67qkB1aR
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -435,7 +448,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Anyone who can see this Threat must make a DN 1 Fear Test. See page 7.</p>
+      description: <p>Anyone who can see this Threat must make a DN1 Fear Test.</p>
       display: true
       abilityType: battlecry
       traits: []
@@ -456,8 +469,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        self: false
+        dn: 1
+        type: resolve
+        specification: fear
     effects: []
     folder: null
     sort: 0
@@ -465,7 +480,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!Nvdx7L82tSx8bsez.1oPisk7R67qkB1aR"
-  - name: "Ruin: Mischievous"
+  - name: Mischievous
     type: ability
     _id: e8GWxmS6aHa1kySF
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -474,9 +489,9 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
-      description: <p>When a Nurgling attacks, spend 1 Ruin to give the attack the Inflict (Hindered) trait.</p>
+      description: <p>When a Nurgling attacks, spend 1 Ruin to give the Nurgling’s attack the Inflict (Hindered) trait.</p>
       display: true
       abilityType: ruin
       traits: []
@@ -506,7 +521,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!Nvdx7L82tSx8bsez.e8GWxmS6aHa1kySF"
-  - name: "Mob: Mischievous Swarm"
+  - name: Mischievous Swarm
     type: ability
     _id: LlEXdFbifPAwe4qu
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -547,7 +562,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!Nvdx7L82tSx8bsez.LlEXdFbifPAwe4qu"
-  - name: "Mob: Innumerable"
+  - name: Innumerable
     type: ability
     _id: QALclYGhkKDKiUqK
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -599,7 +614,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Disgustingly Resilient. Daemonic Aura: roll 3d6 — you do not need to spend Ruin. This Threat may roll Determination against Mortal Wounds; wounds negated are ignored instead of being converted to Shock.</p>"
+      description: <p>Disgustingly Resilient @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-threats.Actor.Nvdx7L82tSx8bsez.Item.UjKp860GEsBrWQjI]{Daemonic Aura}. Roll 3d6; you do not need to spend Ruin.</p>
       display: true
       abilityType: determination
       traits: []

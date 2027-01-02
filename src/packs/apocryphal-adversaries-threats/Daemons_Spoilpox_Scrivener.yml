@@ -244,7 +244,7 @@ system:
       fourth: E
       fifth: E
   resources:
-    ruin: 0
+    ruin: 3
   corruption:
     current: 0
   notes: <p>Spoilpox Scrivener — a Herald who audits the Tallyband’s endless count, browbeating Plaguebearers into greater haste with a quill plucked from a Lord of Change.</p>
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: CHAOS
     type: keyword
     _id: qMqmThgT82UiASo5
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A creature of Chaos.</p>
     effects: []
@@ -297,7 +298,7 @@ items:
   - name: DAEMON
     type: keyword
     _id: 48wPFJ3w0lc7MvDv
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A daemon of the Warp.</p>
     effects: []
@@ -310,7 +311,7 @@ items:
   - name: HERALD
     type: keyword
     _id: 85BU1F1a3xJcm3VX
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>An elite daemon champion that leads lesser daemons.</p>
     effects: []
@@ -323,9 +324,10 @@ items:
   - name: NURGLE
     type: keyword
     _id: rNiNLphPYJYu8gkU
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A daemon of Nurgle, the Plague God.</p>
+      group: MARK OF CHAOS
     effects: []
     folder: null
     sort: 0
@@ -371,7 +373,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 12
+        base: 3
         bonus: 0
         rank: none
       ed:
@@ -393,11 +395,9 @@ items:
       salvo: 0
       traits:
         - name: inflict
-          custom: true
-          display: Inflict (Poisoned 5)
+          rating: Poisoned 5
         - name: mortal
-          custom: true
-          display: Mortal (1)
+          rating: "1"
         - name: parry
       upgrades: []
     effects: []
@@ -423,7 +423,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 13
+        base: 4
         bonus: 0
         rank: none
       ed:
@@ -445,8 +445,6 @@ items:
       salvo: 0
       traits:
         - name: careful
-          custom: true
-          display: Careful
       upgrades: []
     effects: []
     folder: null
@@ -494,8 +492,7 @@ items:
       traits:
         - name: flamer
         - name: inflict
-          custom: true
-          display: Inflict (Poisoned 3)
+          rating: Poisoned 3
       upgrades: []
     effects: []
     folder: null
@@ -529,7 +526,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>DAEMON Threats with this ability have two Resilience values — one against melee attacks, one against ranged — neither modified by an attack's AP (they may be replaced by other armour). DAEMONS may roll Determination against Mortal Wounds; wounds negated by Determination are ignored instead of being converted to Shock. See page 7.</p>
+      description: <p>The denizens of the warp do not have a true physical form; they are beings of energy, given fell shape and terrible purpose. Such a creature defies the natural laws of the universe, and many of the most powerful weapons are all but useless against them.</p><p>All DAEMON Threats with this ability have two Resilience values, one which applies against melee attacks, the other of which applies against shooting attacks. These Resilience values are not modified by an attack’s AP but may be replaced by other armour. In addition, DAEMONS may roll Determination against Mortal Wounds, and any Wounds negated by Determination are ignored instead of being converted to Shock.</p>
       display: true
     effects: []
     folder: null
@@ -546,7 +543,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>While friendly NURGLE DAEMON Troops are within 6m, this Threat may re-roll any ED which roll a 1.</p>
+      description: <p>While friendly NURGLE DAEMON Troops are within 6m, it may re-roll any ED which roll a 1.</p>
       display: true
     effects: []
     folder: null
@@ -572,7 +569,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!T9SgbJvTd7nPRCy1.8P1MOTmNtPyQoq2p"
-  - name: "Battlecry: Daemonic Terror"
+  - name: Daemonic Terror
     type: ability
     _id: aUgYFWuJXe5yoQ5i
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -583,7 +580,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Anyone who can see this Threat must make a DN 4 Fear Test. See page 7.</p>
+      description: <p>Anyone who can see this Threat must make a DN4 Fear Test.</p>
       display: true
       abilityType: battlecry
       traits: []
@@ -604,8 +601,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        self: false
+        dn: 4
+        type: resolve
+        specification: fear
     effects: []
     folder: null
     sort: 0
@@ -624,7 +623,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>As a Simple Action, choose a single mob of Plaguebearers within 6m. Until the start of the Scrivener’s next turn, the chosen Plaguebearers add +2 bonus dice to any skill test and +2 to their Resolve.</p>
+      description: <p>As a Simple Action, the Spoilpox Scrivener may choose a single mob of Plaguebearers within 6m. Until the start of the Spoilpox Scrivener’s next turn, the chosen Plaguebearers add +2 bonus dice to any skill test they attempt, and +2 to their Resolve.</p>
       display: true
       abilityType: action
       traits: []
@@ -663,9 +662,9 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
-      description: <p>The Spoilpox Scrivener may spend 1 Ruin as a Simple Action to summon 1d3 Plaguebearers. See page 7.</p>
+      description: <p>The Spoilpox Scrivener may spend 1 Ruin as a Simple Action to summon 1d3 @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-threats.Actor.9KmNn6xNliZv1qCb]{Plaguebearers}.</p><p>Whenever a scene contains at least one HERALD, or GREATER DAEMON, (or a unique named DAEMON) you may spend Ruin to have additional DAEMONS manifest in the battle. Manifesting DAEMONS may appear anywhere on the battlefield, but they cannot manifest within 3+Resolve meters of an enemy. The number and type of DAEMONs which can manifest, and how much Ruin they cost to summon, is described in the statblocks of DAEMONs with this ability.</p>
       display: true
       abilityType: action
       traits: []
@@ -695,7 +694,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!T9SgbJvTd7nPRCy1.eMaXJwGpPvkcMLzE"
-  - name: "Ruin: Pestilent Inspiration"
+  - name: Pestilent Inspiration
     type: ability
     _id: SAw9CM8zGzdvT6dy
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -704,9 +703,9 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
-      description: <p>Spend 1 Ruin to use any Warprot Discipline psychic power, Smite, or Deny the Witch as a Ruin Action.</p>
+      description: "<p>Spend 1 Ruin to use any Warprot Discipline psychic power, Smite, or Deny the Witch as a Ruin Action.</p><p>Warprot discipline: @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.XCKvUBTEsGbIFlae]{Fleshy Abundance}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.KXptFyGa1cCttU17]{Malodorous Pall}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.WixXOtU6M01wNAfy]{Nurgle’s Rot}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.56ByNsP1jaeTw3xq]{Shrivelling Pox}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.G1BYaabcQeSfLIYS]{Stream of Corruption}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.HaV5hxKXr38o5nee]{Virulent Blessing}</p>"
       display: true
       abilityType: ruin
       traits: []
@@ -747,7 +746,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Disgustingly Resilient. Daemonic Aura: roll 10d6 — you do not need to spend Ruin. This Threat may roll Determination against Mortal Wounds; wounds negated are ignored instead of being converted to Shock.</p>"
+      description: <p>Disgustingly Resilient @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-threats.Actor.T9SgbJvTd7nPRCy1.Item.yo189UCPZ9bjz3BR]{Daemonic Aura}. Roll 10d6; you do not need to spend Ruin.</p>
       display: true
       abilityType: determination
       traits: []

@@ -221,10 +221,10 @@ system:
       bonus: 0
       max: 0
     resolve:
-      bonus: 1
+      bonus: 0
       total: 0
     conviction:
-      bonus: 1
+      bonus: 0
       total: 0
     size: huge
     speed: 8
@@ -244,7 +244,7 @@ system:
       fourth: A
       fifth: A
   resources:
-    ruin: 0
+    ruin: 8
   corruption:
     current: 0
   notes: <p>Daemon Prince of Chaos — a mortal Champion elevated to daemonhood; assign a Mark of Chaos for its god-specific gifts. May take a Daemonic Axe, paired Malefic Talons, or Wings (Speed 12 Fly).</p>
@@ -256,13 +256,14 @@ prototypeToken:
   prependAdjective: false
   texture:
     src: icons/creatures/unholy/demon-winged-horned-orange.webp
-    scaleX: 3
-    scaleY: 3
+    scaleX: 1
+    scaleY: 1
     offsetX: 0
     offsetY: 0
     rotation: 0
   width: 3
   height: 3
+  depth: 3
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: CHAOS
     type: keyword
     _id: GpTUvsdFb9DTEeRa
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A creature of Chaos.</p>
     effects: []
@@ -297,7 +298,7 @@ items:
   - name: DAEMON
     type: keyword
     _id: htU9oYJgJ4OuOMlD
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A daemon of the Warp.</p>
     effects: []
@@ -310,7 +311,7 @@ items:
   - name: DAEMON PRINCE
     type: keyword
     _id: PEXW73YmTf86QPxG
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A mortal champion elevated to daemonhood.</p>
     effects: []
@@ -323,9 +324,10 @@ items:
   - name: "[MARK OF CHAOS]"
     type: keyword
     _id: KBWXcsAMRQRrZPxV
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: "<p>Replace with the Daemon Prince’s patron: KHORNE, NURGLE, TZEENTCH, or SLAANESH (or Chaos Undivided).</p>"
+      group: MARK OF CHAOS
     effects: []
     folder: null
     sort: 0
@@ -336,7 +338,7 @@ items:
   - name: MONSTER
     type: keyword
     _id: mLLMZLaK216NmVxw
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A monstrous creature.</p>
     effects: []
@@ -384,7 +386,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 16
+        base: 5
         bonus: 0
         rank: none
       ed:
@@ -421,7 +423,7 @@ items:
     system:
       quantity: 1
       rarity: common
-      description: <p>Damage S+2 (included).</p>
+      description: <p>Damage S+2 (included).</p><p>If an extra set of Malefic Talons are selected, they gain the Paired quality.</p>
       value: 0
       keywords: ""
       equipped: true
@@ -430,7 +432,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 13
+        base: 2
         bonus: 0
         rank: none
       ed:
@@ -452,8 +454,6 @@ items:
       salvo: 0
       traits:
         - name: reaping
-          custom: true
-          display: Reaping
       upgrades: []
     effects: []
     folder: null
@@ -478,7 +478,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 17
+        base: 6
         bonus: 0
         rank: none
       ed:
@@ -533,7 +533,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>DAEMON Threats with this ability have two Resilience values — one against melee attacks, one against ranged — neither modified by an attack's AP (they may be replaced by other armour). DAEMONS may roll Determination against Mortal Wounds; wounds negated by Determination are ignored instead of being converted to Shock. See page 7.</p>
+      description: <p>The denizens of the warp do not have a true physical form; they are beings of energy, given fell shape and terrible purpose. Such a creature defies the natural laws of the universe, and many of the most powerful weapons are all but useless against them.</p><p>All DAEMON Threats with this ability have two Resilience values, one which applies against melee attacks, the other of which applies against shooting attacks. These Resilience values are not modified by an attack’s AP but may be replaced by other armour. In addition, DAEMONS may roll Determination against Mortal Wounds, and any Wounds negated by Determination are ignored instead of being converted to Shock.</p>
       display: true
     effects: []
     folder: null
@@ -550,7 +550,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Replace [MARK OF CHAOS] with KHORNE, NURGLE, TZEENTCH, or SLAANESH. <strong>Touched by the Warp:</strong> if not KHORNE, gains PSYKER + Psychic Mastery 13 and knows Smite/Psyniscience/Deny the Witch plus powers from its Mark. <strong>Champion of Khorne:</strong> +2 Strength, +2 Weapon Skill. <strong>Champion of Nurgle:</strong> +2 Toughness (also Resilience/Wounds/Determination), no longer spends Ruin for Determination, knows 1 Warprot power. <strong>Champion of Slaanesh:</strong> +2 Initiative (affects Defence) and Speed, knows 1 Soulstain power. <strong>Champion of Tzeentch:</strong> +2 Willpower (Resolve/Conviction), +2 Psychic Mastery, knows 2 Pandaemoniac powers.</p>
+      description: "<p>TOUCHED BY THE WARP: If the Daemon Prince does not have the KHORNE keyword, it gains the PSYKER keyword and a Psychic Mastery skill of 13, and knows the Smite, Psyniscience, and Deny the Witch powers, plus any determined by its [MARK OF CHAOS]. CHAMPION OF KHORNE: If the Daemon Prince has the KHORNE keyword, add +2 to its Strength, and +2 to its Weapon Skill. CHAMPION OF NURGLE: If the Daemon Prince has the NURGLE keyword, add +2 to its Toughness (which also increases Resilience, Wounds, and Determination), and it no longer has to spend Ruin to roll Determination. It knows one power from the Warprot discipline CHAMPION OF SLAANESH: If the Daemon Prince has the SLAANESH keyword, add +2 to its Initiative (which affects Defence) and Speed. It knows one power from the Soulstain discipline. CHAMPION OF TZEENTCH: If the Daemon Prince has the TZEENTCH keyword, add +2 to its Willpower (which increases Resolve and Conviction), adds +2 to Psychic Mastery, and knows two powers from the Pandaemoniac discipline.</p><p>Warprot discipline: @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.XCKvUBTEsGbIFlae]{Fleshy Abundance}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.KXptFyGa1cCttU17]{Malodorous Pall}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.WixXOtU6M01wNAfy]{Nurgle’s Rot}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.56ByNsP1jaeTw3xq]{Shrivelling Pox}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.G1BYaabcQeSfLIYS]{Stream of Corruption}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.HaV5hxKXr38o5nee]{Virulent Blessing}</p><p>Soulstain discipline: @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.z9OJEdppFvfTJZi3]{Cacophonic Choir}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.tWLOpq2eRGD8lZKZ]{Delightful Agonies}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.OON2fFgNqkESbNDw]{Hysterical Frenzy}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.h5yJqkLndTUogIJ4]{Pavane of Slaanesh}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.01TEx8QCB9fQLwpX]{Phantasmagoria}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.YH8XP6heFi6IQBMZ]{Symphony of Pain}</p><p>Pandaemoniac discipline: @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.jnHiZ9If0GOKEmWp]{Bolt of Change}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.UUx8neWhJhRZApo0]{Boon of Change}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.V96s6ZOgLxoO0cWF]{Gaze of Fate}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.fHmp7jqvpBDlv15F]{Infernal Flames}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.7k2iH8AtqorKMLUL]{Infernal Gateway}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.rJHIM4Stw5qAtUWC]{Treason of Tzeentch}</p>"
       display: true
     effects: []
     folder: null
@@ -567,7 +567,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>While friendly [MARK OF CHAOS] DAEMON Troops are within 6m, they may re-roll any die which rolls a 1 on any attack.</p>
+      description: <p>While friendly [MARK OF CHAOS] DAEMON Troops are within 6m, they may re-roll any die which rolls a 1 on any attack they attempt.</p>
       display: true
     effects: []
     folder: null
@@ -593,7 +593,24 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!ei7lfdeaVP4OXDEx.9X1V2B45w96VgwkY"
-  - name: "Battlecry: Daemonic Terror"
+  - name: Wings (option)
+    type: talent
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    system:
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The Daemon Prince may have Wings, which changes its Speed to 12 (Fly).</p>
+      display: true
+    _id: dVrQAgx3mb0cE6pD
+    effects: []
+    folder: null
+    sort: 0
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!ei7lfdeaVP4OXDEx.dVrQAgx3mb0cE6pD"
+  - name: Daemonic Terror
     type: ability
     _id: mXDpqqQquftYdLY9
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -604,7 +621,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Anyone who can see this Threat must make a DN 5 Terror Test. See page 7.</p>
+      description: <p>Anyone who can see this Threat must make a DN5 Terror Test.</p>
       display: true
       abilityType: battlecry
       traits: []
@@ -625,8 +642,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        self: false
+        dn: 5
+        type: resolve
+        specification: terror
     effects: []
     folder: null
     sort: 0
@@ -643,9 +662,9 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
-      description: <p>The Daemon Prince may spend 1 Ruin as a Simple Action to summon a mob of 10 [MARK OF CHAOS] LESSER DAEMONS. See page 7.</p>
+      description: <p>The Daemon Prince may spend 1 Ruin as a Simple Action to summon a mob of 10 [MARK OF CHAOS] LESSER DAEMONS.</p><p>Whenever a scene contains at least one HERALD, or GREATER DAEMON, (or a unique named DAEMON) you may spend Ruin to have additional DAEMONS manifest in the battle. Manifesting DAEMONS may appear anywhere on the battlefield, but they cannot manifest within 3+Resolve meters of an enemy. The number and type of DAEMONs which can manifest, and how much Ruin they cost to summon, is described in the statblocks of DAEMONs with this ability.</p>
       display: true
       abilityType: action
       traits: []
@@ -686,7 +705,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>The Daemon Prince may attempt to activate any psychic power it knows (see Touched by the Warp).</p>
+      description: <p>The Daemon Prince may attempt to activate any psychic power it knows.</p>
       display: true
       abilityType: action
       traits: []
@@ -727,7 +746,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Daemonic Aura. Spend 1 Ruin to roll 8d6. This Threat may roll Determination against Mortal Wounds; wounds negated are ignored instead of being converted to Shock.</p>
+      description: <p>@UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-threats.Actor.ei7lfdeaVP4OXDEx.Item.3GvVM7CVsKKj2DGp]{Daemonic Aura}. Spend 1 Ruin to roll 8d6.</p>
       display: true
       abilityType: determination
       traits: []

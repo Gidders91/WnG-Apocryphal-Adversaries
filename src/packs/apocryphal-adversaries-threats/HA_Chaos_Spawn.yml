@@ -244,7 +244,7 @@ system:
       fourth: E
       fifth: E
   resources:
-    ruin: 0
+    ruin: 3
   corruption:
     current: 0
   notes: <p>Chaos Spawn — a mindless, ever-mutating abomination; the fate of failed aspirants to daemonhood.</p>
@@ -256,13 +256,14 @@ prototypeToken:
   prependAdjective: false
   texture:
     src: icons/creatures/slimes/slime-blob-pseudopods-green.webp
-    scaleX: 2
-    scaleY: 2
+    scaleX: 1
+    scaleY: 1
     offsetX: 0
     offsetY: 0
     rotation: 0
   width: 2
   height: 2
+  depth: 2
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: CHAOS
     type: keyword
     _id: jaVrVuxnvMIub16t
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A servant of the Dark Gods.</p>
     effects: []
@@ -297,9 +298,10 @@ items:
   - name: "[MARK OF CHAOS]"
     type: keyword
     _id: IIAQdTPr2EuCo7Nr
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>Replace with the Mark of a Dark God (Khorne/Tzeentch/Slaanesh/Nurgle), or UNDIVIDED — see common rules for the granted benefit.</p>
+      group: MARK OF CHAOS
     effects: []
     folder: null
     sort: 0
@@ -310,7 +312,7 @@ items:
   - name: BEAST
     type: keyword
     _id: lpDjDuR6Rr1Eq5ga
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A beast.</p>
     effects: []
@@ -323,7 +325,7 @@ items:
   - name: MUTANT
     type: keyword
     _id: tDQapFIMnmtx2NW5
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A mutated creature.</p>
     effects: []
@@ -371,7 +373,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 12
+        base: 5
         bonus: 0
         rank: none
       ed:
@@ -392,9 +394,7 @@ items:
       ammo: ""
       salvo: 0
       traits:
-        - name: overwhelm
-          custom: true
-          display: Overwhelm
+        - name: overwhelming
       upgrades: []
     effects: []
     folder: null
@@ -419,7 +419,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 12
+        base: 5
         bonus: 0
         rank: none
       ed:
@@ -441,11 +441,8 @@ items:
       salvo: 0
       traits:
         - name: reaping
-          custom: true
-          display: Reaping
         - name: inflict
-          custom: true
-          display: Inflict (Restrained)
+          rating: Restrained
       upgrades: []
     effects: []
     folder: null
@@ -470,7 +467,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 10
+        base: 3
         bonus: 0
         rank: none
       ed:
@@ -492,11 +489,8 @@ items:
       salvo: 0
       traits:
         - name: fleshbane
-          custom: true
-          display: Fleshbane
         - name: inflict
-          custom: true
-          display: Inflict (Poisoned 5)
+          rating: Poisoned 5
       upgrades: []
     effects: []
     folder: null
@@ -530,7 +524,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>This Threat may use Ruin Actions and has 3 Personal Ruin. Also see Dark Pacts.</p>
+      description: <p>The Threat may use Ruin Actions and has 3 personal Ruin. Also, see @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.ODFLcR2IorotSapl]{Dark Pacts}.</p>
       display: true
     effects: []
     folder: null
@@ -564,7 +558,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Any creature Engaged with a Chaos Spawn at the start of their turn must pass a DN 3 Athletics test or be knocked prone.</p>
+      description: <p>Any creature Engaged with a Chaos Spawn at the start of their turn must pass a DN 3 Athletics test; if they fail, they are knocked prone.</p>
       display: true
     effects: []
     folder: null
@@ -590,7 +584,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!5hTX3KYy7qgY4w7B.EgSkuAMWtxtMHsfI"
-  - name: "Battlecry: Abomination"
+  - name: Abomination
     type: ability
     _id: x9Qfd6kPLuWBDMjk
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -622,8 +616,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        self: false
+        dn: 5
+        type: resolve
+        specification: terror
     effects: []
     folder: null
     sort: 0
@@ -642,7 +638,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>At the start of each of the Chaos Spawn’s turns, roll 1d3 to determine the nature of its attacks (Razor-Sharp Claws / Grasping Pseudopods / Toxic Haemorrhage).</p>
+      description: <p>As the start of each of the Chaos Spawn’s turns, roll 1d3 to determine the nature of its attacks.</p>
       display: true
       abilityType: action
       traits: []
@@ -672,7 +668,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!5hTX3KYy7qgY4w7B.LCpZ4bu1MO6pgPGd"
-  - name: "Ruin: Surge of Mutation"
+  - name: Surge of Mutation
     type: ability
     _id: 3RopaoF1C07DCDqk
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -681,9 +677,9 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
-      description: <p>Spend 1 Ruin to move 2d6 metres towards an enemy and make a melee attack; roll 1d3 to determine which melee attack it makes.</p>
+      description: <p>The Chaos Spawn may spend 1 Ruin to move 2d6 metres towards an enemy and make a melee attack against them. Roll 1d3 to determine which melee attack it makes.</p>
       display: true
       abilityType: ruin
       traits: []
@@ -754,6 +750,47 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!5hTX3KYy7qgY4w7B.DFSKlx2eN4ZqIM8O"
+  - name: Dark Pacts
+    type: ability
+    _id: PYupEh0JhDMxE5mC
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: "<p>Beseeching the Chaos Gods with fanatical fervour, the vile Heretic Astartes pray for diabolic boons, promising the vilest of offerings in return for their power.</p><p>HERETIC ASTARTES Threats may invoke a Dark Pact as a Ruin Action. Choose one of the Pact Boons listed below, and roll 1d6: if the roll is a 1, the Threat suffers 1d3+Tier Mortal Wounds, as the Gods’ favours exact a deadly price. Determination may not be rolled against Mortal Wounds suffered in this way, even if the Threat could normally roll Determination against Mortal Wounds.</p><p>Some of the Boons below grant additional benefits if the Threat possesses a particular [MARK OF CHAOS].</p><p>Blood for the Blood God: The Threat makes a Charge action. KHORNE Threats also add +Tier dice to the attack.</p><p>Graceful Killer: The Threat makes a melee attack, and the weapon used gains the Rending (2) trait for this attack. SLAANESH Threats add +2ED to the attack’s damage for each Exalted Icon shifted to increase damage.</p><p>Implacable: The Threat makes a normal move. Until the end of the Threat’s next turn, they ignore the effects of being Wounded, and cannot suffer the Hindered or Vulnerable conditions. NURGLE Threats also recover 1d3+Tier Wounds.</p><p>Protected by Fate: The Threat makes a normal move. Their Defence is increased by +1 against ranged attacks until the start of their next turn. Ranged attacks against TZEENTCH Threats suffer a Complication if the Wrath Die rolls any Failure.</p>"
+      display: true
+      abilityType: ruin
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 1
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!5hTX3KYy7qgY4w7B.PYupEh0JhDMxE5mC"
 effects: []
 sort: 0
 ownership:

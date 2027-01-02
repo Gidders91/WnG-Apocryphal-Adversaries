@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: IMPERIUM
     type: keyword
     _id: 7aeNjDLU8ZeHy6Pj
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/ui/aquila-white.webp
     system:
       description: <p>A servant of the Imperium.</p>
     effects: []
@@ -297,7 +298,7 @@ items:
   - name: ASTRA MILITARUM
     type: keyword
     _id: EVl42DzOr6gfNGmH
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/astra-militarum.svg
     system:
       description: <p>A soldier of the Imperial Guard.</p>
     effects: []
@@ -310,9 +311,10 @@ items:
   - name: "[REGIMENT]"
     type: keyword
     _id: 1GT6F7rmdZm8QvTb
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/astra-militarum.svg
     system:
       description: <p>Replace with the regiment keyword.</p>
+      group: REGIMENT
     effects: []
     folder: null
     sort: 0
@@ -323,7 +325,7 @@ items:
   - name: VETERAN
     type: keyword
     _id: HJCOIhKDBxyCxxnn
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/astra-militarum.svg
     system:
       description: <p>A battle-hardened veteran Guardsman.</p>
     effects: []
@@ -395,8 +397,6 @@ items:
         - name: rapidFire
           rating: 1
         - name: reliable
-          custom: true
-          display: Reliable
       upgrades: []
     effects: []
     folder: null
@@ -421,7 +421,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 6
+        base: 2
         bonus: 0
         rank: none
       ed:
@@ -455,7 +455,7 @@ items:
     _id: qrdf1BLL7L2INGir
     img: modules/wng-core/assets/icons/weapons/grenade.webp
     system:
-      quantity: 1
+      quantity: 2
       rarity: common
       description: <p>2 grenades. Thrown 16m. Salvo —.</p>
       value: 0
@@ -477,15 +477,15 @@ items:
         base: 0
         bonus: 0
         rank: none
-      category: ranged
+      category: grenade-missile
       range:
         short: 0
-        medium: 0
-        long: 0
+        medium: 16
+        long: 16
         melee: 0
-        thrown: 16
+        thrown: 4
       ammo: ""
-      salvo: null
+      salvo: 0
       traits:
         - name: blast
           rating: 6
@@ -524,15 +524,15 @@ items:
         base: -2
         bonus: 0
         rank: none
-      category: ranged
+      category: grenade-missile
       range:
         short: 0
-        medium: 0
-        long: 0
+        medium: 16
+        long: 16
         melee: 0
-        thrown: 12
+        thrown: 4
       ammo: ""
-      salvo: null
+      salvo: 0
       traits:
         - name: blast
           rating: 2
@@ -734,7 +734,55 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!tPyMkO4P93f8U43b.sr57wDyMo7Whf6qo"
-  - name: "Wrath: Veteran"
+  - name: Grenade Launcher (Krak)
+    type: weapon
+    img: modules/wng-core/assets/icons/weapons/ranged-weapon.webp
+    system:
+      quantity: 1
+      rarity: common
+      description: ""
+      value: 0
+      keywords: ""
+      equipped: false
+      attack:
+        base: 0
+        bonus: 0
+        rank: none
+      damage:
+        base: 14
+        bonus: 0
+        rank: none
+      ed:
+        base: 5
+        bonus: 0
+        rank: none
+      ap:
+        base: -2
+        bonus: 0
+        rank: none
+      category: ranged
+      range:
+        short: 12
+        medium: 24
+        long: 36
+        melee: 0
+        thrown: null
+      ammo: ""
+      salvo: 0
+      traits:
+        - name: assault
+        - name: blast
+          rating: 2
+      upgrades: []
+    _id: 7LOe28IXX8lx2Sln
+    effects: []
+    folder: null
+    sort: 0
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!tPyMkO4P93f8U43b.7LOe28IXX8lx2Sln"
+  - name: Veteran
     type: ability
     _id: Jli7uePcAlyjznjV
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -745,7 +793,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>If this Threat scores a Wrath Critical when making an attack, it immediately adds 1 Ruin.</p>
+      description: <p>If this Threat scores a Wrath Critical when making an attack, they immediately add 1 Ruin.</p>
       display: true
       abilityType: wrath
       traits: []

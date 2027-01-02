@@ -221,10 +221,10 @@ system:
       bonus: 0
       max: 7
     resolve:
-      bonus: 1
+      bonus: 0
       total: 0
     conviction:
-      bonus: 1
+      bonus: 0
       total: 0
     size: average
     speed: 6
@@ -248,6 +248,14 @@ system:
   corruption:
     current: 0
   notes: <p>Wyrdvane Psyker — a low-level sanctioned psyker who draws strength from a choir of his fellows; fights in mobs.</p>
+  mob:
+    value: null
+    abilities:
+      list:
+        - uuid: ""
+          id: UlnYIKo5ntqIsAWy
+          name: Choir of Minds
+          requiredMob: 1
 prototypeToken:
   name: Wyrdvane Psyker
   displayName: 20
@@ -263,6 +271,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +293,7 @@ items:
   - name: IMPERIUM
     type: keyword
     _id: lhLu4OYXYO0YeI0n
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/ui/aquila-white.webp
     system:
       description: <p>A servant of the Imperium.</p>
     effects: []
@@ -297,7 +306,7 @@ items:
   - name: ASTRA MILITARUM
     type: keyword
     _id: pdpe3dcotCP2eH9v
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/astra-militarum.svg
     system:
       description: <p>A soldier of the Imperial Guard.</p>
     effects: []
@@ -310,7 +319,7 @@ items:
   - name: ADEPTUS ASTRA TELEPATHICA
     type: keyword
     _id: hKMyLToNG7xX6c56
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/ui/aquila-white.webp
     system:
       description: <p>Of the Scholastica Psykana / sanctioned psykers.</p>
     effects: []
@@ -323,7 +332,7 @@ items:
   - name: PSYKER
     type: keyword
     _id: HQuhcNzaXWXIuV4S
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/ui/aquila-white.webp
     system:
       description: <p>A psyker who may manifest psychic powers.</p>
     effects: []
@@ -394,8 +403,6 @@ items:
       traits:
         - name: pistol
         - name: reliable
-          custom: true
-          display: Reliable
       upgrades: []
     effects: []
     folder: null
@@ -420,7 +427,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 8
+        base: 6
         bonus: 0
         rank: none
       ed:
@@ -458,7 +465,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>If a Wyrdvane Psyker suffers Perils of the Warp and a Commissar is within 6m, the Commissar executes the Psyker immediately, preventing the Perils of the Warp result.</p>
+      description: <p>If a Wyrdvane Psyker suffers Perils of the Warp, and a Commissar is within 6m, then the Commissar will execute the Psyker immediately, preventing the Perils of the Warp result.</p>
       display: true
     effects: []
     folder: null
@@ -475,7 +482,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Knows powers from a single psychic discipline: Biomancy, Divination, Pyromancy, Telekinesis or Telepathy (W&G core), or the Psykana discipline (items pack).</p>"
+      description: "<p>The Wyrdvane Psyker knows powers from a single psychic discipline. This may be Biomancy, Divination, Pyromancy, Telekinesis, or Telepathy (from the Wrath &amp; Glory core rulebook) or the Psykana discipline</p><p>Psykana discipline: @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.Mvl6WUakViMz1q39]{Gaze of the Emperor}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.U8f4aoqIoGLs0JM8]{Mental Shackles}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.VQkShJYAeUe50byM]{Nightshroud}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.XHeIqEaZDpC0IRDE]{Psychic Barrier}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.8pv3eccwDx1s3fU0]{Psychic Maelstrom}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.tXA3ChuBGLDMKHQ8]{Terrifying Visions}</p>"
       display: true
     effects: []
     folder: null
@@ -484,7 +491,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!9J6sBM9NV1MtMVox.oIUFunJAwtRqvR1p"
-  - name: "Mob: Choir of Minds"
+  - name: Choir of Minds
     type: talent
     _id: UlnYIKo5ntqIsAWy
     img: modules/wng-core/assets/icons/talents/talent.webp
@@ -492,7 +499,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Psychic Mastery tests to activate a power benefit from additional mob dice as attacks do. The mob knows a number of powers equal to the number of Wyrdvane Psykers in it (all from one discipline). Perils of the Warp affects only one member of the mob.</p>
+      description: "<p>This has several effects: Psychic Mastery tests to activate a psychic power benefit from additional dice in the same way as attacks do. The mob knows a total number of psychic powers equal to the number of Wyrdvane Psykers in the mob (but all powers must be from the same discipline). Perils of the Warp will affect one member of the mob.</p>"
       display: true
     effects: []
     folder: null
@@ -512,7 +519,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Attempt to activate a psychic power. The Wyrdvane Psyker knows Smite, Deny the Witch, Psyniscience, and one power from their chosen psychic discipline.</p>
+      description: <p>The Threat attempts to activate a psychic power. It knows Smite, Deny the Witch, Psyniscience, and one power from their chosen psychic discipline (see above).</p>
       display: true
       abilityType: action
       traits: []

@@ -244,7 +244,7 @@ system:
       fourth: E
       fifth: E
   resources:
-    ruin: 0
+    ruin: 1
   corruption:
     current: 0
   notes: <p>Accursed Torment — a daemon-bound cultist mutated so far it is barely distinguishable from a Chaos Spawn; a towering abomination amid the horde.</p>
@@ -256,13 +256,14 @@ prototypeToken:
   prependAdjective: false
   texture:
     src: icons/creatures/magical/humanoid-giant-forest-blue.webp
-    scaleX: 2
-    scaleY: 2
+    scaleX: 1
+    scaleY: 1
     offsetX: 0
     offsetY: 0
     rotation: 0
   width: 2
   height: 2
+  depth: 2
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: CHAOS
     type: keyword
     _id: mTAqgC7cuv3pX5Vs
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A servant of the Dark Gods.</p>
     effects: []
@@ -297,9 +298,10 @@ items:
   - name: "[MARK OF CHAOS]"
     type: keyword
     _id: 1QCa3opV9B6o9B9U
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>Replace with the Mark of a Dark God (Khorne/Tzeentch/Slaanesh/Nurgle), or UNDIVIDED — see common rules for the granted benefit.</p>
+      group: MARK OF CHAOS
     effects: []
     folder: null
     sort: 0
@@ -310,7 +312,7 @@ items:
   - name: HERETIC
     type: keyword
     _id: IUBKkceiTAjxohWr
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A heretic of the Lost and Damned.</p>
     effects: []
@@ -323,7 +325,7 @@ items:
   - name: MUTANT
     type: keyword
     _id: EGQZniyBpU2EmmAR
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A mutated creature.</p>
     effects: []
@@ -336,7 +338,7 @@ items:
   - name: DAEMON
     type: keyword
     _id: KeAetz8RZ7hkt6ro
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>Possessed by a daemon of the warp.</p>
     effects: []
@@ -349,7 +351,7 @@ items:
   - name: DAEMONKIN
     type: keyword
     _id: 7pyaevCWGXdPmcvf
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A daemon-infused servant of Chaos.</p>
     effects: []
@@ -362,7 +364,7 @@ items:
   - name: CULTIST
     type: keyword
     _id: TaCHJt38ahel28mz
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A Chaos cultist.</p>
     effects: []
@@ -410,7 +412,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 12
+        base: 4
         bonus: 0
         rank: none
       ed:
@@ -431,12 +433,8 @@ items:
       ammo: ""
       salvo: 0
       traits:
-        - name: overwhelm
-          custom: true
-          display: Overwhelm
+        - name: overwhelming
         - name: reaping
-          custom: true
-          display: Reaping
       upgrades: []
     effects: []
     folder: null
@@ -453,7 +451,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>This Threat may use Ruin Actions and has 1 personal Ruin.</p>
+      description: <p>The Threat may use Ruin Actions and has 1 personal Ruin.</p>
       display: true
     effects: []
     folder: null
@@ -479,7 +477,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!A5BjxERzaawLdC88.iTPQ62xHjsxPHfEJ"
-  - name: "Battlecry: Abomination"
+  - name: Abomination
     type: ability
     _id: WosTff4cmeaxhBGc
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -511,8 +509,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        self: false
+        dn: 5
+        type: resolve
+        specification: fear
     effects: []
     folder: null
     sort: 0
@@ -520,7 +520,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!A5BjxERzaawLdC88.WosTff4cmeaxhBGc"
-  - name: "Ruin: Unleash the Daemon"
+  - name: Unleash the Daemon
     type: ability
     _id: uMT1ad8z9egqr3pI
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -529,7 +529,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>When this Threat makes a melee attack, spend 1 Ruin to instead make a number of melee attacks equal to the game’s Tier.</p>
       display: true
@@ -561,7 +561,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!A5BjxERzaawLdC88.uMT1ad8z9egqr3pI"
-  - name: "Annihilation: Frenzied Demise"
+  - name: Frenzied Demise
     type: ability
     _id: UBh6KrrOHf5ECSfh
     img: modules/wng-core/assets/icons/abilities/ability.webp

@@ -256,13 +256,14 @@ prototypeToken:
   prependAdjective: false
   texture:
     src: icons/creatures/magical/construct-iron-stomping-yellow.webp
-    scaleX: 2
-    scaleY: 2
+    scaleX: 1
+    scaleY: 1
     offsetX: 0
     offsetY: 0
     rotation: 0
   width: 2
   height: 2
+  depth: 2
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: CHAOS
     type: keyword
     _id: pGKnLtehF1Q08iUK
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A servant of the Dark Gods.</p>
     effects: []
@@ -297,7 +298,7 @@ items:
   - name: DAEMON
     type: keyword
     _id: XN9gDivtmNQRV6C9
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A daemon of the warp.</p>
     effects: []
@@ -310,7 +311,7 @@ items:
   - name: BEAST
     type: keyword
     _id: DtkQqgwYru0VblQg
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A daemonic beast/mount.</p>
     effects: []
@@ -323,9 +324,10 @@ items:
   - name: KHORNE
     type: keyword
     _id: CtjV82uCPS69tWz7
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>Bears the Mark of Khorne.</p>
+      group: MARK OF CHAOS
     effects: []
     folder: null
     sort: 0
@@ -371,7 +373,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 11
+        base: 3
         bonus: 0
         rank: none
       ed:
@@ -393,8 +395,7 @@ items:
       salvo: 0
       traits:
         - name: inflict
-          custom: true
-          display: Inflict (Prone)
+          rating: Prone
         - name: spread
       upgrades: []
     effects: []
@@ -429,7 +430,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>A Juggernaut is ridden by a Khorne Berzerker or WORLD EATERS CHAMPION; the Juggernaut and rider take one shared turn (one set of actions). The rider may be targeted with a Called Shot (+2 DN). If the rider is slain, the Juggernaut becomes Frenzied until calmed by another KHORNE Threat with the HERETIC ASTARTES or DAEMON keyword.</p>
+      description: <p>A Juggernaut is ridden by a Khorne Berzerker or a WORLD EATERS CHAMPION. The Juggernaut and rider take a single shared turn in combat, with one set of actions between them. The rider may be targeted separately with a Called Shot, requiring +2 DN. If the rider is slain, the Juggernaut becomes Frenzied, and can only be calmed by another KHORNE Threat with the HERETIC ASTARTES or DAEMON keyword.</p>
       display: true
     effects: []
     folder: null
@@ -463,7 +464,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Each creature or character killed in battle near WORLD EATERS forces (either side) contributes Blood Tithe points: Troop 1, Elite 2, Adversary/Player Character 3, Monster 3, +1 if a Psyker. From the start of the second round, points may be spent for battlefield-wide effects: Spiteful Nullification (2 — psykers +2 DN), Rage-Fuelled Invigoration (3 — +1 Speed on Charge), Wrathful Devotion (4 — re-roll Tier dice on Determination), Warp Blades (4 — melee AP improved by 1), Martial Excellence (5 — melee gains Sustained), Savage Guidance (5 — +2 dice to melee), Total Carnage (6 — melee with an Exalted Icon inflicts min 1 Wound). Carry over unspent points.</p>"
+      description: "<p>Khorne is the god of warfare and slaughter and provides mighty boons to those who consecrate the battlefield in his name.</p><p>Each time a creature or character is killed in battle with WORLD EATERS forces, they contribute one or more points to the Blood Tithe, as shown on the table below:</p><p>Troop Threats: 1</p><p>Elite Threats: 2</p><p>Adversary Threats or Player Characters: 3</p><p>MONSTERS: 3</p><p>PSYKER Threats: +1</p><p>This applies to both sides, and the WORLD EATERS gain Blood Tithe points as much for their own dead as for the enemies they slay: Khorne cares not from whence the blood flows!</p><p>At the start of each round after the first, the Blood Tithe points may be spent to gain one of the following effects, with any remaining points carried over to the next turn. Effects apply to the entire battlefield.</p><p>Effects: @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.cP72ZTO9oDd56hIz]{Spiteful Nullification}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.aG6P5O2tP0WNu8zx]{Warp Blades}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.tWBFeHoDPoxNoLHU]{Rage-Fuelled Invigoration}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.TRJvgkZSIXl3Usr7]{Martial Excellence}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.haWd3Pv6zuLzeKSE]{Savage Guidance}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.Tm3cgqOwVFjj8rx5]{Wrathful Devotion}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.vDQfjXkn2Yb9tsf6]{Total Carnage}</p>"
       display: true
     effects: []
     folder: null
@@ -472,7 +473,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!EKCEQZ7jcQAv4lhN.srUlwvGLo5YTIKAA"
-  - name: "Battlecry: Daemonic Terror"
+  - name: Daemonic Terror
     type: ability
     _id: tMX1ASLHpS8dvqAX
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -483,7 +484,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Anyone who can see this Threat must make a DN 4 Fear Test.</p>
+      description: <p>Anyone who can see this Threat must make a DN4 Fear Test.</p>
       display: true
       abilityType: battlecry
       traits: []
@@ -504,8 +505,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        self: false
+        dn: 4
+        type: resolve
+        specification: fear
     effects: []
     folder: null
     sort: 0
@@ -513,7 +516,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!EKCEQZ7jcQAv4lhN.tMX1ASLHpS8dvqAX"
-  - name: "Ruin: Brass Stampede"
+  - name: Brass Stampede
     type: ability
     _id: xiw4Qli1XTxkClhO
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -522,9 +525,9 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
-      description: "<p>When the Juggernaut makes a Charge action, it may spend 1 Ruin: its Bladed Horn gains the Mortal (1) quality, and the rider (if any) may make an attack as well.</p>"
+      description: <p>When the Juggernaut makes a Charge action, it may spend 1 Ruin to perform a Brass Stampede. The Juggernaut’s Bladed Horn gains the Mortal (1) quality, and the rider (if any) may make an attack as well.</p>
       display: true
       abilityType: ruin
       traits: []
@@ -595,6 +598,293 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!EKCEQZ7jcQAv4lhN.FATHdWvtAWBj4e5O"
+  - name: Spiteful Nullification
+    type: ability
+    _id: R05OphDwsMKN6Hiy
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>2 Blood Tithe Points.</p><p>During this round, any PSYKER attempting to activate a psychic power adds +2 to the power’s DN.</p>
+      display: true
+      abilityType: ""
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 1
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!EKCEQZ7jcQAv4lhN.R05OphDwsMKN6Hiy"
+  - name: Warp Blades
+    type: ability
+    _id: DoeoM6GmT3pNTqLu
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>4 Blood Tithe Points.</p><p>During this round, the melee attacks of all WORLD EATERS Threats improve their AP by 1 (i.e., from AP -1 to -2).</p>
+      display: true
+      abilityType: ""
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 2
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!EKCEQZ7jcQAv4lhN.DoeoM6GmT3pNTqLu"
+  - name: Rage-Fuelled Invigoration
+    type: ability
+    _id: Mf4gII9J8OLHNnZi
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>3 Blood Tithe Points.</p><p>During this round, WORLD EATERS Threats increase their Speed by +1 when they Charge.</p>
+      display: true
+      abilityType: ""
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 3
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!EKCEQZ7jcQAv4lhN.Mf4gII9J8OLHNnZi"
+  - name: Martial Excellence
+    type: ability
+    _id: nL9YAaWQLxtQhiaW
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>5 Blood Tithe Points.</p><p>During this round, the melee attacks made by WORLD EATERS Threats gain the Sustained quality.</p>
+      display: true
+      abilityType: ""
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 4
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!EKCEQZ7jcQAv4lhN.nL9YAaWQLxtQhiaW"
+  - name: Savage Guidance
+    type: ability
+    _id: RTM2gNj3QI6GasAg
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>5 Blood Tithe Points.</p><p>During this round, WORLD EATERS add +2 bonus dice to all melee attacks they attempt.</p>
+      display: true
+      abilityType: ""
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 5
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!EKCEQZ7jcQAv4lhN.RTM2gNj3QI6GasAg"
+  - name: Wrathful Devotion
+    type: ability
+    _id: I3PJmnQ59tOVf1yD
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>4 Blood Tithe Points.</p><p>During this round, WORLD EATERS may re-roll a number of dice on their Determination rolls equal to the game’s Tier.</p>
+      display: true
+      abilityType: ""
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 6
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!EKCEQZ7jcQAv4lhN.I3PJmnQ59tOVf1yD"
+  - name: Total Carnage
+    type: ability
+    _id: MgB1dHUGayKDXqom
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>6 Blood Tithe Points.</p><p>During this round, when a WORLD EATERS Threat makes a melee attack, the attack inflicts a minimum of 1 Wound as long as at least one Exalted Icon is rolled on the attack.</p>
+      display: true
+      abilityType: ""
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 7
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!EKCEQZ7jcQAv4lhN.MgB1dHUGayKDXqom"
 effects: []
 sort: 0
 ownership:

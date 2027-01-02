@@ -244,7 +244,7 @@ system:
       fourth: A
       fifth: A
   resources:
-    ruin: 0
+    ruin: 7
   corruption:
     current: 0
   notes: <p>Asurmen, the Hand of Asuryan — the first Phoenix Lord, founder of the Path of the Warrior and the Dire Avenger shrine.</p>
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: AELDARI
     type: keyword
     _id: UX6iflXTwn59otDM
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/aeldari.svg
     system:
       description: <p>A member of the ancient Aeldari race.</p>
     effects: []
@@ -297,7 +298,7 @@ items:
   - name: ASURYANI
     type: keyword
     _id: QG8QCBWJQPg1cW7z
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/aeldari.svg
     system:
       description: <p>A Craftworld Aeldari walking the Asuryani Path.</p>
     effects: []
@@ -310,7 +311,7 @@ items:
   - name: ASPECT WARRIOR
     type: keyword
     _id: rJEUTujLqHHrSK8J
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/aeldari.svg
     system:
       description: <p>A warrior of an Aspect Shrine of Khaine.</p>
     effects: []
@@ -323,7 +324,7 @@ items:
   - name: PHOENIX LORD
     type: keyword
     _id: GhvEnir75af3ufFv
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/aeldari.svg
     system:
       description: <p>An undying demigod of war, the founder of an Aspect; reborn through their Phoenix Armour.</p>
     effects: []
@@ -421,7 +422,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 16
+        base: 10
         bonus: 0
         rank: none
       ed:
@@ -444,8 +445,7 @@ items:
       traits:
         - name: force
         - name: mortal
-          custom: true
-          display: Mortal (1d3)
+          rating: 1d3
         - name: parry
       upgrades: []
     effects: []
@@ -463,7 +463,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>When making a melee attack against a SLAANESH enemy, re-roll failures; but the DN of all Resolve tests within 6m of a SLAANESH enemy is +1. See page 7.</p>
+      description: <p>The Aeldari loathe and fear She Who Thirsts above all else, for in Slaanesh they see their doom made manifest.</p><p>When making a melee attack against an enemy with the SLAANESH keyword, the Threat may re-roll any failures. However, the DN of all Resolve tests attempted within 6 metres of an enemy with the SLAANESH keyword is increased by +1.</p>
       display: true
     effects: []
     folder: null
@@ -480,7 +480,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>On a Sprint action, fire any non-Heavy ranged weapon as if Assault (ignoring the DN increase) and need not move in a straight line. See page 7.</p>
+      description: <p>When the Asuryani don their war masks, they enter a battle trance so focused that they flow across the battlefield like quicksilver, killing their foes without breaking stride.</p><p>When this Threat takes a Sprint action, they may fire any non-Heavy ranged weapon as if it had the Assault trait, ignoring the DN increase. In addition, when this Threat takes the Sprint action, it is not required to move in a straight line.</p>
       display: true
     effects: []
     folder: null
@@ -514,7 +514,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>This Threat can suffer a maximum of 5 Wounds in any single Round of combat, and does not suffer Shock damage.</p>
+      description: <p>Asurmen can suffer a maximum of 5 Wounds in any single Round of combat, and does not suffer Shock damage.</p>
       display: true
     effects: []
     folder: null
@@ -548,7 +548,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>This Threat reduces the Multi-Attack Penalty by 2 DN, as though it had the Dual Wield Talent.</p>
+      description: <p>This Threat reduces the Multi-Attack Penalty by 2DN, as though they had the Dual Wield Talent.</p>
       display: true
     effects: []
     folder: null
@@ -557,7 +557,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!HjeQzLF6alMGZlKh.CrWf5tgblw730UfX"
-  - name: "Battlecry: Defensive Posture"
+  - name: Defensive Posture
     type: ability
     _id: U9KG2p6rLmU5TVRI
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -598,7 +598,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!HjeQzLF6alMGZlKh.U9KG2p6rLmU5TVRI"
-  - name: "Reaction: Defence Tactics"
+  - name: Defence Tactics
     type: ability
     _id: FAHoFg9kQWDRn9vd
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -639,7 +639,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!HjeQzLF6alMGZlKh.FAHoFg9kQWDRn9vd"
-  - name: "Wrath: Bladestorm"
+  - name: Bladestorm
     type: ability
     _id: B6CX5zaQ3ph0Rk3v
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -650,7 +650,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>When Asurmen, or any Dire Avenger within 5m, scores a Wrath Critical on a ranged attack with an Avenger Shuriken Catapult, they may make a second attack instead of inflicting a critical hit (these extra attacks cannot generate further attacks).</p>
+      description: <p>When Asurmen, or any Dire Avenger within 5 metres, scores a Wrath Critical on a ranged attack with an Avenger Shuriken Catapult, they may choose to make a second attack instead of inflicting a critical hit. These extra attacks may not generate extra attacks themselves.</p>
       display: true
       abilityType: wrath
       traits: []
@@ -680,7 +680,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!HjeQzLF6alMGZlKh.B6CX5zaQ3ph0Rk3v"
-  - name: "Annihilation: The Phoenix Reborn"
+  - name: The Phoenix Reborn
     type: ability
     _id: 8AS1GIaCmuV1yFU6
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -689,9 +689,9 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
-      description: <p>You may spend 1 Ruin when this Phoenix Lord is slain. On an Icon, they are restored to life, healing 1d3+2 Wounds. Otherwise their armour falls dormant, waiting for them to be restored to life.</p>
+      description: <p>You may spend 1 Ruin when Asurmen is slain. On an Icon, Asurmen is restored to life, healing 1d3+2 Wounds. Otherwise, Asurmen’s armour falls dormant, waiting for him to be restored to life.</p>
       display: true
       abilityType: annihilation
       traits: []

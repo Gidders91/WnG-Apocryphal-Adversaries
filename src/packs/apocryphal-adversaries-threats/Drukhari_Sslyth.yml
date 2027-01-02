@@ -207,7 +207,7 @@ system:
       bonus: 0
       total: 0
     resilience:
-      bonus: -3
+      bonus: 0
       total: 0
     wounds:
       value: 0
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: SSLYTH
     type: keyword
     _id: oWxugKONcm7tIguW
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/aeldari.svg
     system:
       description: <p>A serpentine, multi-armed mercenary xenos employed as a bodyguard by Drukhari Archons.</p>
     effects: []
@@ -297,9 +298,10 @@ items:
   - name: "[KABAL]"
     type: keyword
     _id: IARomHm2ZmEDWMFL
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/aeldari.svg
     system:
       description: <p>Replace with the Kabal keyword (Black Heart, Poisoned Tongue, Flayed Skull, Obsidian Rose&hellip;). Free agents lack this keyword.</p>
+      group: KABAL
     effects: []
     folder: null
     sort: 0
@@ -314,7 +316,7 @@ items:
     system:
       quantity: 1
       rarity: common
-      description: <p>4 AR. Printed Resilience 8 is below the formula (TOU 6 +1 +4 AR = 11); a −3 bonus matches the stat block.</p>
+      description: <p>4 AR.</p>
       value: 0
       keywords: ""
       equipped: true
@@ -367,10 +369,7 @@ items:
       salvo: 3
       traits:
         - name: assault
-        - &ref_0
-          name: fleshbane
-          custom: true
-          display: Fleshbane
+        - name: fleshbane
       upgrades: []
     effects: []
     folder: null
@@ -416,7 +415,7 @@ items:
       ammo: ""
       salvo: 2
       traits:
-        - *ref_0
+        - name: fleshbane
         - name: pistol
       upgrades: []
     effects: []
@@ -442,7 +441,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 10
+        base: 3
         bonus: 0
         rank: none
       ed:
@@ -480,7 +479,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>This Threat reduces the Multi-Attack penalty by 2 DN, as though it had the Dual Wield Talent.</p>
+      description: <p>This Threat reduces the Multi-Attack penalty by 2DN, as though it had the @UUID[Compendium.wng-core.items.Item.aX9bq2t854Kb7L0i]{Dual Wield} Talent</p>
       display: true
     effects: []
     folder: null
@@ -489,7 +488,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!tBhnSzhXXkQ19YQ8.R1uM63a2PczV05y0"
-  - name: "Reaction: Cold-Blooded Bodyguard"
+  - name: Cold-Blooded Bodyguard
     type: ability
     _id: CLFFuyRDOQNWSkXh
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -498,9 +497,9 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
-      description: <p>When an attack targets an Archon within 6m, this Threat may spend 1 Ruin and use its Reflexive Action to become the target instead, rolling Determination against that attack without spending additional Ruin.</p>
+      description: <p>When an attack targets an Archon within 6m, this Threat may spend 1 Ruin and use its Reflexive Action to become the target instead. The Threat rolls Determination against that attack without spending additional Ruin.</p>
       display: true
       abilityType: reaction
       traits: []
@@ -541,7 +540,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Insensible to Pain: you do not need to spend Ruin to roll Determination. Roll 6d6. This Threat can roll Determination against Mortal Wounds; Wounds negated are ignored instead of converted to Shock.</p>"
+      description: "<p>Insensible to Pain: You do not need to spend Ruin to roll Determination for this Threat. Roll 6d6. This Threat can roll Determination against Mortal Wounds. Wounds negated by Determination are ignored instead of converted to Shock.</p>"
       display: true
       abilityType: determination
       traits: []

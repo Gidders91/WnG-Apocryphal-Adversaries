@@ -201,10 +201,10 @@ system:
       total: 0
   combat:
     defense:
-      bonus: 1
+      bonus: 0
       total: 0
     defence:
-      bonus: 1
+      bonus: 0
       total: 0
     resilience:
       bonus: 0
@@ -244,7 +244,7 @@ system:
       fourth: T
       fifth: T
   resources:
-    ruin: 0
+    ruin: 1
   corruption:
     current: 0
   notes: <p>Hrud Stormvermin — bigger, stronger Hrud recruited as enforcers, bodyguards and elite shock troops.</p>
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -357,9 +358,7 @@ items:
         - name: supercharge
         - name: rapidFire
           rating: 1
-        - name: warpweapon
-          custom: true
-          display: Warp Weapon
+        - name: warpWeapons
       upgrades: []
     effects: []
     folder: null
@@ -384,7 +383,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 10
+        base: 5
         bonus: 0
         rank: none
       ed:
@@ -420,7 +419,7 @@ items:
     _id: otCtVL1FJutMEGCp
     img: modules/wng-core/assets/icons/weapons/grenade.webp
     system:
-      quantity: 1
+      quantity: 2
       rarity: common
       description: <p>2 canisters. Thrown 20m.</p>
       value: 0
@@ -442,27 +441,22 @@ items:
         base: 0
         bonus: 0
         rank: none
-      category: ranged
+      category: grenade-missile
       range:
         short: 0
-        medium: 0
-        long: 0
+        medium: 20
+        long: 20
         melee: 0
-        thrown: null
+        thrown: 4
       ammo: ""
-      salvo: null
+      salvo: 0
       traits:
         - name: blast
           rating: 4
         - name: fleshbane
-          custom: true
-          display: Fleshbane
         - name: gas
-          custom: true
-          display: Gas
         - name: inflict
-          custom: true
-          display: Inflict (Poisoned 3)
+          rating: Poisoned 3
       upgrades: []
     effects: []
     folder: null
@@ -487,7 +481,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 11
+        base: 6
         bonus: 0
         rank: none
       ed:
@@ -559,9 +553,7 @@ items:
         - name: assault
         - name: supercharge
         - name: spread
-        - name: warpweapon
-          custom: true
-          display: Warp Weapon
+        - name: warpWeapons
       upgrades: []
     effects: []
     folder: null
@@ -595,7 +587,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Hrud increase their Defence by +1 due to a pall of darkness (already included). They may also re-roll 2 dice on Stealth tests.</p>
+      description: <p>Hrud increase their Defence by +1 due to a pall of darkness. They may also re-roll 2 dice on Stealth tests.</p>
       display: true
     effects: []
     folder: null
@@ -604,7 +596,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!ncR36Nz1FuAMGgLL.I5CJ0mB7eRp4nvPG"
-  - name: "Reaction: Bodyguard"
+  - name: Bodyguard
     type: ability
     _id: 7WUCQt2EgvYKXW8z
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -613,9 +605,9 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
-      description: <p>When a HRUD Adversary within 3m is attacked, spend 1 Ruin as a Reflexive Action to force the attack to target the Stormvermin instead. The Stormvermin automatically rolls Determination against this attack without needing to spend further Ruin.</p>
+      description: <p>When a HRUD Adversary within 3m is attacked, spend 1 Ruin as a Reflexive Action to force the attack to target the Stormvermin instead. The Stormvermin will automatically roll Determination against this attack, without needing to spend further Ruin.</p>
       display: true
       abilityType: reaction
       traits: []

@@ -28,6 +28,10 @@ abilities, wounds/resilience/defence). Converted faction by faction.
 | Astra Militarum | The Astra Militarum — **v1** (1/12/2024) | v0.8.5 | ✅ done — 88 actors (85 threats + 3 vehicles) + 42 items (Psykana discipline, Hymns of Battle, Adversary Traits, Heirlooms of Conquest) |
 | Adeptus Astartes | The Adeptus Astartes — **v0 wip** | — | ⏸️ deferred — draft/incomplete (178pp, "First Complete Version: #"); convert once a complete version drops. Loyalist Space Marines (≠ Heretic Astartes) |
 
+The counts are those of each conversion. The automation update added 7 actors (Squigosaur, Big
+Chompa, two Spanners, Warbike ov da Aporkalypse, Shroud Runner, Kabalite Agent) and 451 items. The
+[README](README.md#contents) has the current totals.
+
 ## Plan
 
 1. Scaffold the module + build pipeline. ✅

@@ -207,7 +207,7 @@ system:
       bonus: 0
       total: 0
     resilience:
-      bonus: 4
+      bonus: 0
       total: 0
     wounds:
       value: 0
@@ -221,7 +221,7 @@ system:
       bonus: 0
       max: 0
     resolve:
-      bonus: 1
+      bonus: 0
       total: 0
     conviction:
       bonus: 0
@@ -248,6 +248,14 @@ system:
   corruption:
     current: 0
   notes: <p>Haemoxyte — an augmented Wrack grafted with gene-stock from many races, considered the pinnacle of the fleshcrafting art and tasked with vital duties.</p>
+  mob:
+    value: null
+    abilities:
+      list:
+        - uuid: ""
+          id: Bnc2rJtbxk8yMj6g
+          name: Prey on the Weak
+          requiredMob: 1
 prototypeToken:
   name: Haemoxyte
   displayName: 20
@@ -263,6 +271,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +293,7 @@ items:
   - name: AELDARI
     type: keyword
     _id: cee7qAJUqDgNulRx
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/aeldari.svg
     system:
       description: <p>A member of the ancient Aeldari race.</p>
     effects: []
@@ -297,7 +306,7 @@ items:
   - name: DRUKHARI
     type: keyword
     _id: RhCiS7jKRGrlKnqt
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/aeldari.svg
     system:
       description: <p>A Drukhari (Dark Eldar) of Commorragh, sustained by the suffering and pain of others.</p>
     effects: []
@@ -310,9 +319,10 @@ items:
   - name: "[COVEN]"
     type: keyword
     _id: YOAolrXzfk6LFxKg
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/aeldari.svg
     system:
       description: <p>Replace with the Haemonculi Coven keyword (Prophets of Flesh, Dark Creed, Coven of Twelve&hellip;). Free agents lack this keyword.</p>
+      group: COVEN
     effects: []
     folder: null
     sort: 0
@@ -336,7 +346,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 7
+        base: 3
         bonus: 0
         rank: none
       ed:
@@ -357,10 +367,7 @@ items:
       ammo: ""
       salvo: 0
       traits:
-        - &ref_0
-          name: fleshbane
-          custom: true
-          display: Fleshbane
+        - name: fleshbane
       upgrades: []
     effects: []
     folder: null
@@ -433,7 +440,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 7
+        base: 3
         bonus: 0
         rank: none
       ed:
@@ -454,10 +461,8 @@ items:
       ammo: ""
       salvo: 0
       traits:
-        - *ref_0
+        - name: fleshbane
         - name: reaping
-          custom: true
-          display: Reaping
       upgrades: []
     effects: []
     folder: null
@@ -482,7 +487,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 7
+        base: 3
         bonus: 0
         rank: none
       ed:
@@ -503,10 +508,9 @@ items:
       ammo: ""
       salvo: 0
       traits:
-        - *ref_0
+        - name: fleshbane
         - name: inflict
-          custom: true
-          display: Inflict (Poisoned 7)
+          rating: Poisoned 7
       upgrades: []
     effects: []
     folder: null
@@ -523,7 +527,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Blade Artist: when this Drukhari makes a melee attack, increase the weapon’s AP by 1 (e.g. −1 to −2) if they shift one or more Icons on the attack. Stacks with Rending. See page 6.</p>"
+      description: <p>Even the least of Drukhari are experts with a blade, for any amongst their kind who do not master it are liable to find themselves slain by those who do.</p><p>When a Drukhari threat makes an attack with a melee weapon, increase the weapon’s AP by 1 (i.e., from -1 to -2) if they shift one or more Icons on the attack. This stacks with effects such as the Rending weapon trait.</p>
       display: true
     effects: []
     folder: null
@@ -540,7 +544,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p><strong>Power Through Pain.</strong> <em>Harvesting Pain:</em> each time a DRUKHARI Threat or Mob kills an enemy, or causes one to become Wounded, Exhausted, Pinned, or to suffer the Fear or Terror condition, gain 1 Pain Token — a general pool usable by any DRUKHARI Threat or Mob in the scene (never gained from unliving enemies).</p><p><em>Spending Pain Tokens:</em> <strong>Tormentor’s Fury</strong> (on a charge, 1 token: +Tier Speed and +Tier dice to the attack); <strong>Tormentor’s Majesty</strong> (Intimidation Interaction Attack, 1 token: +Tier dice and inflict Fear); <strong>Tormentor’s Might</strong> (melee attack, 1 token: +Tier Strength, increasing melee damage); <strong>Tormentor’s Supremacy</strong> (Determination, 1 token: +Tier dice, and wounds negated are ignored rather than converted to Shock); <strong>Tormentor’s Vigour</strong> (start of turn, 1 token: recover 1d3+Tier Wounds and all Shock); <strong>Tormentor’s Will</strong> (Resolve or Conviction Test, 1 token: automatically succeed). See page 7.</p>"
+      description: "<p>To the Drukhari, the sweet nectar of other thinking beings’ horror and suffering is as pleasing as the act of murder itself. But this is not merely satisfaction in their craft, but a deep metaphysical need, for the Drukhari feed on such anguish and suffering, revitalising themselves and staving off their eventual demise by drinking deep of the pain and despair of others, even as She Who Thirsts gnaws away at their souls.</p><p>Each time a DRUKHARI Threat or Mob kills an enemy, or causes an enemy to become Wounded, Exhausted, Pinned, or suffer the Fear or Terror conditions, gain 1 Pain Token—this is a general pool that can be used by any DRUKHARI Threat or Mob in the scene. They cannot gain Pain Tokens from unliving enemies.</p><p>DRUKHARI Threats and Mobs may spend Pain Tokens to gain various bonuses, listed below.</p><p>Tormentor’s Fury: When the DRUKHARI Threat or Mob charges, spend 1 Pain Token to add +Tier to their Speed and +Tier dice to the attack.</p><p>Tormentor’s Majesty: When the DRUKHARI Threat or Mob makes an Intimidation Interaction Attack, spend 1 Pain Token to add +Tier dice to the attack, and cause the target to suffer the Fear condition in addition to other effects.</p><p>Tormentor’s Might: When the DRUKHARI Threat or Mob makes a melee attack, spend 1 Pain Token to increase their Strength by +Tier. This also increases their melee damage.</p><p>Tormentor’s Supremacy: When the DRUKHARI Threat rolls Determination, spend 1 Pain Token to add +Tier dice, and any wounds negated are ignored rather than converted to Shock.</p><p>Tormentor’s Vigour: At the start of the DRUKHARI Threat’s turn, spend 1 Pain Token to recover 1d3+Tier Wounds and recover all Shock.</p><p>Tormentor’s Will: When the DRUKHARI Threat or Mob attempts a Resolve or Conviction Test, spend 1 Pain Token to automatically succeed.</p>"
       display: true
     effects: []
     folder: null
@@ -557,7 +561,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Wracks may use Medicae to make Interaction Attacks, treated as if they were using Tech in all regards.</p>
+      description: <p>Wracks may use Medicae to make Interaction Attacks. This is treated as if they were using Tech in all regards.</p>
       display: true
     effects: []
     folder: null
@@ -591,7 +595,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Haemoxytes may re-roll all dice on Resolve tests.</p>
+      description: <p>Wracks may re-roll all dice on Resolve Tests.</p>
       display: true
     effects: []
     folder: null
@@ -600,7 +604,24 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!1wk9FoQrhJE6biLT.niW9UNksuHFabM0g"
-  - name: "Wrath: Resurgent Vigour"
+  - name: Prey on the Weak
+    type: talent
+    _id: Bnc2rJtbxk8yMj6g
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    system:
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>When making an attack against an enemy who is under the effects of Fear, Terror, or Pinning, this mob may spend 1 Ruin to add +Tier bonus dice to the attack.</p>
+      display: true
+    effects: []
+    folder: null
+    sort: 0
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!1wk9FoQrhJE6biLT.Bnc2rJtbxk8yMj6g"
+  - name: Resurgent Vigour
     type: ability
     _id: lX5DhHxHtbflR0kh
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -611,7 +632,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>If this Threat rolls a Wrath Critical on any Test, it may immediately heal 1d3 Wounds.</p>
+      description: <p>If a Haemoxyte rolls a Wrath critical on any Test, they may immediately heal 1d3 Wounds or gain 1 Pain Token.</p>
       display: true
       abilityType: wrath
       traits: []
@@ -641,7 +662,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!1wk9FoQrhJE6biLT.lX5DhHxHtbflR0kh"
-  - name: "Ruin: Torturer’s Craft"
+  - name: Torturer’s Craft
     type: ability
     _id: LEs3UJVBZXEkQpsp
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -650,9 +671,9 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
-      description: <p>Spend 1 Ruin when you hit with a melee attack. This Threat may re-roll all failures when rolling for damage.</p>
+      description: <p>Spend 1 Ruin when you hit with a melee attack. The Haemoxyte may re-roll all failures when rolling for damage.</p>
       display: true
       abilityType: ruin
       traits: []
@@ -693,7 +714,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Insensible to Pain: you do not need to spend Ruin to roll Determination. Roll 5d6. This Threat can roll Determination against Mortal Wounds; Wounds negated are ignored instead of converted to Shock.</p>"
+      description: "<p>Insensible to Pain: You do not need to spend Ruin to roll Determination for this Threat. Roll 5d6. This Threat can roll Determination against Mortal Wounds. Wounds negated by Determination are ignored instead of converted to Shock.</p>"
       display: true
       abilityType: determination
       traits: []

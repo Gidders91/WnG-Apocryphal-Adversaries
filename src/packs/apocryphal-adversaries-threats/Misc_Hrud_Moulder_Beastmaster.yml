@@ -201,10 +201,10 @@ system:
       total: 0
   combat:
     defense:
-      bonus: 1
+      bonus: 0
       total: 0
     defence:
-      bonus: 1
+      bonus: 0
       total: 0
     resilience:
       bonus: 0
@@ -244,7 +244,7 @@ system:
       fourth: E
       fifth: E
   resources:
-    ruin: 0
+    ruin: 3
   corruption:
     current: 0
   notes: <p>Moulder Beastmaster — the twisted, cruel mind behind Clan Moulder’s war-beasts, driving pack after pack upon the foe.</p>
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -345,7 +346,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 8
+        base: 3
         bonus: 0
         rank: none
       ed:
@@ -368,8 +369,7 @@ items:
       traits:
         - name: agonising
         - name: inflict
-          custom: true
-          display: Inflict (Restrained)
+          rating: Restrained
       upgrades: []
     effects: []
     folder: null
@@ -420,7 +420,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Hrud increase their Defence by +1 due to a pall of darkness (already included). They may also re-roll 2 dice on Stealth tests.</p>
+      description: <p>Hrud increase their Defence by +1 due to a pall of darkness. They may also re-roll 2 dice on Stealth tests.</p>
       display: true
     effects: []
     folder: null
@@ -478,8 +478,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        dn: 3
+        type: skill
+        self: true
+        specification: medicae
     effects: []
     folder: null
     sort: 0
@@ -487,7 +489,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!xq8yB1TaxJoCIKCs.PGE6VJSNqBlMLds7"
-  - name: "Ruin: Obey!"
+  - name: Obey!
     type: ability
     _id: xa1GLx35bzy4Vkl3
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -496,7 +498,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>Spend 1 Ruin as a Ruin Action to add +1 Speed to a MOULDER Threat within 13m. Affected MOULDER Threats also add +2ED to melee attacks. This lasts until the Beastmaster’s next turn.</p>
       display: true

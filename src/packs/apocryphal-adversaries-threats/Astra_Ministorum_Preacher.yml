@@ -244,7 +244,7 @@ system:
       fourth: E
       fifth: E
   resources:
-    ruin: 0
+    ruin: 2
   corruption:
     current: 0
   notes: <p>Ministorum Preacher — a fiery Ecclesiarchy cleric who inspires the faithful with Hymns of Battle and a Rosarius conversion field.</p>
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: IMPERIUM
     type: keyword
     _id: NOngKLaP3d3uJZy4
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/ui/aquila-white.webp
     system:
       description: <p>A servant of the Imperium.</p>
     effects: []
@@ -297,7 +298,7 @@ items:
   - name: ADEPTUS MINISTORUM
     type: keyword
     _id: cCJYMiVDCwTB8sJu
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/ui/aquila-white.webp
     system:
       description: <p>Of the Imperial state church (Ecclesiarchy).</p>
     effects: []
@@ -310,7 +311,7 @@ items:
   - name: PRIEST
     type: keyword
     _id: qsjr3MHu3iMbKVow
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/ui/aquila-white.webp
     system:
       description: <p>A priest who may invoke Prayers.</p>
     effects: []
@@ -333,7 +334,8 @@ items:
       equipped: true
       rating: 4
       base: 0
-      traits: []
+      traits:
+        - name: powerField
       invulnerable: true
     effects: []
     folder: null
@@ -381,8 +383,6 @@ items:
       traits:
         - name: pistol
         - name: reliable
-          custom: true
-          display: Reliable
       upgrades: []
     effects: []
     folder: null
@@ -407,7 +407,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 8
+        base: 5
         bonus: 0
         rank: none
       ed:
@@ -547,7 +547,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 8
+        base: 5
         bonus: 0
         rank: none
       ed:
@@ -696,7 +696,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>When the Preacher takes the Charge action, they may re-roll any dice that roll failures on the attack.</p>
+      description: <p>When the Preacher takes the Charge action, they may re-roll any dice which roll failures on the attack.</p>
       display: true
     effects: []
     folder: null
@@ -716,7 +716,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>As a Simple Action, make a DN 3 Persuasion test and suffer 1d3 Shock to invoke a prayer. The Priest knows War Hymn and one other prayer from the Hymns of Battle list (items pack).</p>
+      description: "<p>As a Simple Action, make a DN3 Persuasion test, and suffer 1d3 Shock to invoke a prayer. The Priest knows War Hymn and one other prayer from the Hymns of Battle list</p><p>Hymns of Battle: @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.KbR4tGZUzkEbPokd]{Chorus of Spiritual Fortitude}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.7fVopgOU8ZkBVSda]{Psalm of Righteous Smiting}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.3RxLofbgRrtEti1v]{Refrain of Blazing Piety}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.fYjJVt6plyqoRzNF]{War Hymn}</p>"
       display: true
       abilityType: action
       traits: []
@@ -737,8 +737,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        dn: 3
+        type: skill
+        self: true
+        specification: persuasion
     effects: []
     folder: null
     sort: 0
@@ -746,7 +748,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!dtCIfv3ecK2gUDPc.ibLuGXWrrfWOuyqO"
-  - name: "Ruin: Fiery Oratory"
+  - name: Fiery Oratory
     type: ability
     _id: KNYaqHGo7ZPzo2pG
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -755,9 +757,9 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
-      description: <p>Spend 1 Ruin to invoke a prayer as a Ruin Action, automatically succeeding at the Persuasion test and without suffering Shock.</p>
+      description: <p>Spend 1 Ruin to invoke a prayer as a Ruin Action, automatically succeed at the Persuasion test, and without suffering Shock.</p>
       display: true
       abilityType: ruin
       traits: []

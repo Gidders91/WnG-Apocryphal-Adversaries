@@ -228,7 +228,7 @@ system:
       total: 0
     size: average
     speed: 8
-    fly: 8
+    fly: 0
     passiveAwareness:
       bonus: 0
       total: 0
@@ -244,7 +244,7 @@ system:
       fourth: A
       fifth: A
   resources:
-    ruin: 0
+    ruin: 2
   corruption:
     current: 0
   notes: <p>Shining Spear Exarch — a peerless lancer leading hit-and-run jetbike charges; may wield a Star Lance or Paragon Sabre.</p>
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: AELDARI
     type: keyword
     _id: Ajp2fKOiZeuvmZkh
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/aeldari.svg
     system:
       description: <p>A member of the ancient Aeldari race.</p>
     effects: []
@@ -297,7 +298,7 @@ items:
   - name: ASURYANI
     type: keyword
     _id: E6zKy4znOt2aNjo3
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/aeldari.svg
     system:
       description: <p>A Craftworld Aeldari walking the Asuryani Path.</p>
     effects: []
@@ -310,9 +311,10 @@ items:
   - name: "[CRAFTWORLD]"
     type: keyword
     _id: nOBK55xO7U9rAoaO
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/aeldari.svg
     system:
       description: <p>Replace with the Craftworld keyword (Alaitoc, Biel-Tan, Iyanden, Saim-Hann, Ulthwe).</p>
+      group: CRAFTWORLD
     effects: []
     folder: null
     sort: 0
@@ -323,7 +325,7 @@ items:
   - name: ASPECT WARRIOR
     type: keyword
     _id: rPhzmqvhu8mrCtPS
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/aeldari.svg
     system:
       description: <p>A warrior of an Aspect Shrine of Khaine.</p>
     effects: []
@@ -336,7 +338,7 @@ items:
   - name: EXARCH
     type: keyword
     _id: uZuCNHpJVboIHrJ1
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/aeldari.svg
     system:
       description: <p>A high priest of Khaine permanently bound to the Path of the Warrior.</p>
     effects: []
@@ -421,7 +423,7 @@ items:
     system:
       quantity: 1
       rarity: common
-      description: <p>Range 2.</p>
+      description: "<p>Range 2.</p><p>Fixed damage: Strength is not added.</p>"
       value: 0
       keywords: ""
       equipped: true
@@ -430,6 +432,7 @@ items:
         bonus: 0
         rank: none
       damage:
+        attribute: ""
         base: 14
         bonus: 0
         rank: none
@@ -566,7 +569,7 @@ items:
     system:
       quantity: 1
       rarity: common
-      description: <p>Range 2. Option.</p>
+      description: "<p>Range 2. Option.</p><p>Fixed damage: Strength is not added.</p>"
       value: 0
       keywords: ""
       equipped: false
@@ -575,6 +578,7 @@ items:
         bonus: 0
         rank: none
       damage:
+        attribute: ""
         base: 16
         bonus: 0
         rank: none
@@ -623,7 +627,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 9
+        base: 5
         bonus: 0
         rank: none
       ed:
@@ -646,8 +650,6 @@ items:
       traits:
         - name: parry
         - name: tearing
-          custom: true
-          display: Tearing
       upgrades: []
     effects: []
     folder: null
@@ -714,7 +716,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>When making a melee attack against a SLAANESH enemy, re-roll failures; but the DN of all Resolve tests within 6m of a SLAANESH enemy is +1. See page 7.</p>
+      description: <p>The Aeldari loathe and fear She Who Thirsts above all else, for in Slaanesh they see their doom made manifest.</p><p>When making a melee attack against an enemy with the SLAANESH keyword, the Threat may re-roll any failures. However, the DN of all Resolve tests attempted within 6 metres of an enemy with the SLAANESH keyword is increased by +1.</p>
       display: true
     effects: []
     folder: null
@@ -731,7 +733,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>On a Sprint action, fire any non-Heavy ranged weapon as if Assault (ignoring the DN increase) and need not move in a straight line. See page 7.</p>
+      description: <p>When the Asuryani don their war masks, they enter a battle trance so focused that they flow across the battlefield like quicksilver, killing their foes without breaking stride.</p><p>When this Threat takes a Sprint action, they may fire any non-Heavy ranged weapon as if it had the Assault trait, ignoring the DN increase. In addition, when this Threat takes the Sprint action, it is not required to move in a straight line.</p>
       display: true
     effects: []
     folder: null
@@ -765,7 +767,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>This Threat and all Shining Spears within 6m suffer no extra Wrath dice at Breakneck Speed, and add +Tier bonus dice to melee attacks at Breakneck Speed.</p>
+      description: <p>This Threat, and all Shining Spears within 6m, suffer no extra Wrath dice when moving at Breakneck Speed, and add +Tier bonus dice to melee attacks at Breakneck Speed.</p>
       display: true
     effects: []
     folder: null
@@ -799,7 +801,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Increases the Defence of its Aeldari Jetbike by +2.</p>
+      description: <p>The Threat increases the Defence of its Aeldari Jetbike by +2.</p>
       display: true
     effects: []
     folder: null
@@ -816,7 +818,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Master-crafted Aeldari Jetbike (CoS p92): Speed 88, Manoeuvrability 9.</p>"
+      description: "<p>Master-crafted @UUID[Compendium.wng-cos.actors.Actor.5cBjfrlhkVIBqaD9]{Aeldari Jetbike}: Speed 88, Manoeuvrability 9.</p>"
       display: true
     effects: []
     folder: null
@@ -825,7 +827,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!ETzCcXjAlhFFd2h6.5GqR7c2RNw8sGrId"
-  - name: "Ruin: Expert Hunter"
+  - name: Expert Hunter
     type: ability
     _id: TQBmn7vCb0LcwE2V
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -834,7 +836,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>When attacking a Vehicle or Monstrous Creature, spend 1 Ruin to add +3ED to the attack’s damage.</p>
       display: true
@@ -877,7 +879,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Graceful Evasion: when piloting an Aeldari Jetbike/Nightshade, spend 1 Ruin to roll the Threat’s Pilot skill when either vehicle or pilot suffers damage; the pilot takes 1 Shock for each Wound negated.</p>"
+      description: <p>Graceful Evasion. When piloting an Aeldari Jetbike, spend 1 Ruin to roll the Threat’s Pilot skill when either vehicle or pilot suffers damage. The pilot takes 1 Shock for each Wound negated.</p>
       display: true
       abilityType: determination
       traits: []

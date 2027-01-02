@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -313,6 +314,7 @@ items:
     img: icons/svg/target.svg
     system:
       description: <p>Replace with the Sept keyword (Bork’an, Dal’yth, Farsight Enclaves, Sa’cea, T’au, Vior’la&hellip;).</p>
+      group: SEPT
     effects: []
     folder: null
     sort: 0
@@ -358,7 +360,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 7
+        base: 4
         bonus: 0
         rank: none
       ed:
@@ -398,7 +400,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Ta’lissera Bonding Ritual: when this Threat attempts a Resolve or Conviction test and rolls a 6 on its Wrath die, the test automatically succeeds regardless of icons. See page 6.</p>"
+      description: <p>The Ta’lissera is a T’au ceremony which bonds teams of colleagues or comrades together, whereby unity and loyalty are pledged to one another. This is commonly performed by Fire caste warriors and Earth caste work teams.</p><p>Whenever a T’AU EMPIRE Threat with this ability attempts a Resolve or Conviction test, and rolls a 6 on their Wrath die, then the test is automatically successful, regardless of how many icons were rolled.</p>
       display: true
     effects: []
     folder: null
@@ -415,7 +417,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>For each rank above Fio’la (Fio’ui, Fio’vre, Fio’el, Fio’O), increase Initiative and Intellect by +1, skills by +2 each, and Wounds and Shock by +1 each; Fio’vre gain Leadership 10, Fio’el gain Scholar 12. Fio’ui+ are Elites, Fio’el are Adversaries. May swap Tech for Medicae to represent medical personnel.</p>
+      description: <p>For each rank above Fio’la, increase the character’s Initiative and Intellect by +1, their skills by +2 each, and their Wounds and Shock by +1 each. At Fio’vre rank, they also gain Leadership 10, and they gain Scholar 12 at Fio’el rank. At Fio’ui and above, they are Elites, rather than Troops, and at Fio’el, they are Adversaries.</p><p>Any Earth caste NPC may have Medicae instead of Tech, to reflect medical personnel – Fio’la orderlies and paramedics (normally accompanied by medic drones), Fio’vre nurses, and Fio’el doctors and surgeons.</p>
       display: true
     effects: []
     folder: null
@@ -435,7 +437,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Repair a DRONE, BATTLESUIT or T’AU EMPIRE Vehicle within 1m: a Tech test (DN 3) restores 1 Wound, +1 per Exalted Icon shifted.</p>"
+      description: <p>The Threat attempts to repair a DRONE, BATTLESUIT or T’AU EMPIRE Vehicle within 1m. This requires a Tech test with a DN of 3. Success restores 1 Wound, plus one additional Wound per Exalted Icon shifted.</p>
       display: true
       abilityType: action
       traits: []
@@ -456,8 +458,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        dn: 3
+        type: skill
+        self: true
+        specification: tech
     effects: []
     folder: null
     sort: 0
@@ -465,7 +469,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!wOkEemKiwFf976Ts.DH1VadpEgtY5fe1B"
-  - name: "Ruin: Collaborative Effort"
+  - name: Collaborative Effort
     type: ability
     _id: B2jl1y5A8MGEwuiO
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -476,7 +480,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>When this Threat makes a Tech or Medicae test, a number of EARTH CASTE allies equal to the game’s Tier may assist, each adding +2 dice.</p>
+      description: <p>When this Threat makes a Tech or Medicae test, a number of EARTH CASTE allies equal to the game’s Tier may assist, each one adding +2 dice to the test.</p>
       display: true
       abilityType: ruin
       traits: []

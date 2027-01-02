@@ -201,10 +201,10 @@ system:
       total: 0
   combat:
     defense:
-      bonus: 2
+      bonus: 0
       total: 0
     defence:
-      bonus: 2
+      bonus: 0
       total: 0
     resilience:
       bonus: 0
@@ -221,10 +221,10 @@ system:
       bonus: 0
       max: 8
     resolve:
-      bonus: -1
+      bonus: 0
       total: 0
     conviction:
-      bonus: -1
+      bonus: 0
       total: 0
     size: large
     speed: 9
@@ -244,7 +244,7 @@ system:
       fourth: E
       fifth: E
   resources:
-    ruin: 0
+    ruin: 2
   corruption:
     current: 0
   notes: <p>Lictor (Tyranicus chameleo) — a specialised vanguard scout that stalks unseen through any terrain via chameleonic skin, impaling prey and exuding pheromones to lure the swarm; operates outside the synaptic web.</p>
@@ -256,13 +256,14 @@ prototypeToken:
   prependAdjective: false
   texture:
     src: icons/creatures/reptiles/chameleon-camouflage-green-brown.webp
-    scaleX: 2
-    scaleY: 2
+    scaleX: 1
+    scaleY: 1
     offsetX: 0
     offsetY: 0
     rotation: 0
   width: 2
   height: 2
+  depth: 2
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -300,6 +301,7 @@ items:
     img: icons/svg/biohazard.svg
     system:
       description: <p>Replace with the Hive Fleet keyword (Behemoth, Gorgon, Hydra, Jormungandr, Kraken, Kronos, Leviathan&hellip;).</p>
+      group: HIVE FLEET
     effects: []
     folder: null
     sort: 0
@@ -345,7 +347,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 17
+        base: 4
         bonus: 0
         rank: none
       ed:
@@ -392,7 +394,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 16
+        base: 3
         bonus: 0
         rank: none
       ed:
@@ -477,7 +479,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>The Lictor is considered to be in Full Cover at all times, adding +2 to its Defence (included).</p>
+      description: <p>The Lictor is considered to be in Full Cover at all times, adding +2 to its Defence (included above).</p>
       display: true
     effects: []
     folder: null
@@ -494,7 +496,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>This Threat may use Ruin Actions and has 2 Personal Ruin.</p>
+      description: <p>The Threat may use Ruin Actions and has 2 personal Ruin.</p>
       display: true
     effects: []
     folder: null
@@ -528,7 +530,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>The Lictor can move at full speed while Moving Stealthily and does not lose its Stealth Score when it moves out of hiding. When it performs a Surprise Attack, any non-Tyranid who sees it attack must pass a Terror test with a DN equal to the Lictor’s Stealth Score.</p>
+      description: <p>The Lictor can move at full speed while Moving Stealthily, and it does not lose its Stealth Score when it moves out of hiding. When a Lictor performs a Surprise Attack, any non-Tyranid who sees it attack must pass a Terror test with a DN equal to the Lictor’s Stealth Score.</p>
       display: true
     effects: []
     folder: null
@@ -537,7 +539,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!zBecA8HRAojp01nm.ryYAxxsTyv0yp4gd"
-  - name: "Battlecry: Stalk"
+  - name: Stalk
     type: ability
     _id: JK62czTwHASHKIPM
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -589,7 +591,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>As an action, the Lictor may drain knowledge and memory from the brain of a creature it has killed; this adds 1 to Ruin.</p>
+      description: <p>As an action, a Lictor may drain knowledge and memory from the brain of a creature it has killed. This adds 1 to Ruin.</p>
       display: true
       abilityType: ""
       traits: []
@@ -619,7 +621,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!zBecA8HRAojp01nm.aR1XjcVqEjIm8vAG"
-  - name: "Ruin: Invisible Predator"
+  - name: Invisible Predator
     type: ability
     _id: ZuB9AEcw8tpUmbFm
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -632,7 +634,7 @@ items:
       requirements: ""
       description: <p>As a Ruin Action, when not engaged in melee, the Lictor may move up to its Speed and make a Stealth test to hide.</p>
       display: true
-      abilityType: ""
+      abilityType: ruin
       traits: []
       damage:
         base: 0
@@ -671,7 +673,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Spend 1 Ruin to roll 6d6. Elusive Target: move the Threat up to half its Speed after the attack is resolved.</p>"
+      description: "<p>Elusive Target: Spend 1 Ruin to roll 6d6; move the Threat up to half its speed after the attack is resolved.</p>"
       display: true
       abilityType: determination
       traits: []
@@ -701,7 +703,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!zBecA8HRAojp01nm.2oNcCMAJIBY6t6ZA"
-  - name: "Annihilation: Pheromone Trail"
+  - name: Pheromone Trail
     type: ability
     _id: rtC7lMlhuUXTfvky
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -714,7 +716,7 @@ items:
       requirements: ""
       description: <p>When this Threat dies, the GM gains 2 Ruin.</p>
       display: true
-      abilityType: ""
+      abilityType: annihilation
       traits: []
       damage:
         base: 0

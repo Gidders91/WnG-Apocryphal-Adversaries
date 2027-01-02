@@ -248,6 +248,14 @@ system:
   corruption:
     current: 0
   notes: <p>Chaos Cultist — the warped men and women who have sold their souls to the Dark Gods; the rank-and-file of any Chaos force.</p>
+  mob:
+    value: null
+    abilities:
+      list:
+        - uuid: ""
+          id: bQhJsuNANmfGISMe
+          name: Special Weapons
+          requiredMob: 10
 prototypeToken:
   name: Chaos Cultist
   displayName: 20
@@ -263,6 +271,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +293,7 @@ items:
   - name: CHAOS
     type: keyword
     _id: FFeLp1KwpGzoIyVT
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A servant of the Dark Gods.</p>
     effects: []
@@ -297,9 +306,10 @@ items:
   - name: "[MARK OF CHAOS]"
     type: keyword
     _id: wVnJ90jjd2JfZSav
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>Replace with the Mark of a Dark God (Khorne/Tzeentch/Slaanesh/Nurgle), or UNDIVIDED — see common rules for the granted benefit.</p>
+      group: MARK OF CHAOS
     effects: []
     folder: null
     sort: 0
@@ -310,7 +320,7 @@ items:
   - name: HERETIC
     type: keyword
     _id: mPGYuBiGE1SDqCJL
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A heretic of the Lost and Damned.</p>
     effects: []
@@ -323,7 +333,7 @@ items:
   - name: CULTIST
     type: keyword
     _id: FliX4mpHXB3vq7WC
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A Chaos cultist.</p>
     effects: []
@@ -417,7 +427,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 6
+        base: 3
         bonus: 0
         rank: none
       ed:
@@ -473,22 +483,20 @@ items:
         base: 0
         bonus: 0
         rank: none
-      category: ranged
+      category: grenade-missile
       range:
         short: 0
-        medium: 0
-        long: 0
+        medium: 12
+        long: 12
         melee: 0
-        thrown: null
+        thrown: 4
       ammo: ""
-      salvo: null
+      salvo: 0
       traits:
         - name: blast
-          custom: true
-          display: Blast (D3+3)
+          rating: 1d3+3
         - name: inflict
-          custom: true
-          display: Inflict (On Fire)
+          rating: On Fire
       upgrades: []
     effects: []
     folder: null
@@ -684,6 +692,102 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!qp3eLMoQzueuJUnQ.Fux8qHsHWUp3Jmc0"
+  - name: Grenade Launcher (Frag)
+    type: weapon
+    _id: atOv3ISPVWCZVj7w
+    img: modules/wng-core/assets/icons/weapons/ranged-weapon.webp
+    system:
+      quantity: 1
+      rarity: common
+      description: "<p>Special weapon option. Krak: 14 +5ED / AP -2 / Blast (4).</p>"
+      value: 0
+      keywords: ""
+      equipped: false
+      attack:
+        base: 0
+        bonus: 0
+        rank: none
+      damage:
+        base: 10
+        bonus: 0
+        rank: none
+      ed:
+        base: 4
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      category: ranged
+      range:
+        short: 12
+        medium: 24
+        long: 36
+        melee: 0
+        thrown: null
+      ammo: ""
+      salvo: null
+      traits:
+        - name: reliable
+        - name: blast
+          rating: 6
+      upgrades: []
+    effects: []
+    folder: null
+    sort: 0
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!qp3eLMoQzueuJUnQ.atOv3ISPVWCZVj7w"
+  - name: Grenade Launcher (Krak)
+    type: weapon
+    img: modules/wng-core/assets/icons/weapons/ranged-weapon.webp
+    system:
+      quantity: 1
+      rarity: common
+      description: ""
+      value: 0
+      keywords: ""
+      equipped: false
+      attack:
+        base: 0
+        bonus: 0
+        rank: none
+      damage:
+        base: 14
+        bonus: 0
+        rank: none
+      ed:
+        base: 5
+        bonus: 0
+        rank: none
+      ap:
+        base: -2
+        bonus: 0
+        rank: none
+      category: ranged
+      range:
+        short: 12
+        medium: 24
+        long: 36
+        melee: 0
+        thrown: null
+      ammo: ""
+      salvo: 0
+      traits:
+        - name: reliable
+        - name: blast
+          rating: 4
+      upgrades: []
+    _id: S7sgTNxRtZ0RFwM8
+    effects: []
+    folder: null
+    sort: 0
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!qp3eLMoQzueuJUnQ.S7sgTNxRtZ0RFwM8"
   - name: Ritual Kill
     type: talent
     _id: mRLCiGiQU6dotiXt
@@ -701,16 +805,40 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!qp3eLMoQzueuJUnQ.mRLCiGiQU6dotiXt"
-  - name: "Mob: Tide of Traitors / Special Weapons"
-    type: talent
+  - name: Tide of Traitors
+    type: ability
     _id: hqYDleNBVk9TkXBu
-    img: modules/wng-core/assets/icons/talents/talent.webp
+    img: modules/wng-core/assets/icons/abilities/ability.webp
     system:
+      dn: 0
+      type: ""
+      specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
-      description: "<p>Tide of Traitors: spend 1 Ruin at the start of a Round to roll Tier d6; that many Chaos Cultists enter the battlefield. One Cultist in ten may take a Flamer, Grenade Launcher or Heavy Stubber.</p>"
+      description: <p>Spend 1 Ruin at the start of a Round to roll a number of d6 equal to the game’s Tier. A number of Chaos Cultists equal to the total rolled enter the battlefield.</p>
       display: true
+      abilityType: ruin
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
     effects: []
     folder: null
     sort: 0
@@ -718,6 +846,23 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!qp3eLMoQzueuJUnQ.hqYDleNBVk9TkXBu"
+  - name: Special Weapons
+    type: talent
+    _id: bQhJsuNANmfGISMe
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    system:
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: "<p>One Chaos Cultist in every ten may replace their Autopistol with one of the following: Flamer, Grenade Launcher, Heavy Stubber</p>"
+      display: true
+    effects: []
+    folder: null
+    sort: 0
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!qp3eLMoQzueuJUnQ.bQhJsuNANmfGISMe"
   - name: Determination
     type: ability
     _id: ESNUFkRghripEEPN

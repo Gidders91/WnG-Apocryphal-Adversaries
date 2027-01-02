@@ -221,7 +221,7 @@ system:
       bonus: 0
       max: 12
     resolve:
-      bonus: 1
+      bonus: 0
       total: 0
     conviction:
       bonus: 0
@@ -244,7 +244,7 @@ system:
       fourth: A
       fifth: A
   resources:
-    ruin: 0
+    ruin: 5
   corruption:
     current: 0
   notes: <p>Malignant Plaguecaster — a warp-rotted Death Guard sorcerer who belches lethal plague-clouds across the battlefield.</p>
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: CHAOS
     type: keyword
     _id: bFCQvq22kW4D9AAH
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A servant of the Dark Gods.</p>
     effects: []
@@ -297,7 +298,7 @@ items:
   - name: HERETIC ASTARTES
     type: keyword
     _id: XyRsJQhvYOb6Zdue
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A traitor Space Marine.</p>
     effects: []
@@ -310,9 +311,10 @@ items:
   - name: DEATH GUARD
     type: keyword
     _id: rr82sq6AENLPCXiB
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
-      description: <p>Of the Death Guard Legion.</p>
+      description: <p>The Death Guard trudge towards the enemy at a relentless pace, guns hammering in a staccato roar.</p><p>When a DEATH GUARD Threat makes a ranged attack, they count as if the attack was stationary and the Threat aimed, even if they moved. Must have the Mark of NURGLE.</p>
+      group: LEGION
     effects: []
     folder: null
     sort: 0
@@ -323,9 +325,10 @@ items:
   - name: NURGLE
     type: keyword
     _id: MyFRwKH793QxphnB
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>Bears the Mark of Nurgle.</p>
+      group: MARK OF CHAOS
     effects: []
     folder: null
     sort: 0
@@ -336,7 +339,7 @@ items:
   - name: PSYKER
     type: keyword
     _id: NuO8lNi58Df2DHQu
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A psyker who may manifest psychic powers.</p>
     effects: []
@@ -349,7 +352,7 @@ items:
   - name: CHAMPION
     type: keyword
     _id: nkFYViTsbWk06ld7
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A champion who may take Ruin Actions.</p>
     effects: []
@@ -444,7 +447,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 12
+        base: 4
         bonus: 0
         rank: none
       ed:
@@ -468,8 +471,7 @@ items:
         - name: brutal
         - name: force
         - name: inflict
-          custom: true
-          display: Inflict (Poisoned 4)
+          rating: Poisoned 4
       upgrades: []
     effects: []
     folder: null
@@ -486,7 +488,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>This Threat may use Ruin Actions and has 5 Personal Ruin. Also see Dark Pacts.</p>
+      description: <p>The Threat may use Ruin Actions and has 5 personal Ruin. Also, see @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.ODFLcR2IorotSapl]{Dark Pacts}.</p>
       display: true
     effects: []
     folder: null
@@ -495,7 +497,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!dD0iF3XnHWlyNl4q.OlwUYSpRBM6sNqwm"
-  - name: "Contagion: Nurgle’s Gift"
+  - name: Nurgle’s Gift [Contagion]
     type: talent
     _id: naN792KVIkS0PP35
     img: modules/wng-core/assets/icons/talents/talent.webp
@@ -503,7 +505,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>While an enemy is within Contagion Range (metres = the GM’s current Ruin) of a Threat with this Contagion, they reduce their Resilience by 1 and roll 1 fewer die when rolling Determination.</p>
+      description: <p>While an enemy is within Contagion Range of one or more Threats with this Contagion, they reduce their Resilience by 1, and roll 1 fewer dice when rolling Determination.</p>
       display: true
     effects: []
     folder: null
@@ -520,7 +522,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>A NURGLE Threat does not need to spend Ruin to roll Determination and gains bonus dice on it equal to the attack’s ED. NURGLE Threats are immune to the Poisoned condition.</p>
+      description: <p>Some pledged to Nurgle bear insectile appendages or boils in the shape of his sigil; others are swollen with corruption.</p><p>A NURGLE Threat does not need to spend Ruin to roll Determination, and gains bonus dice on the Determination roll equal to the attack’s ED.</p>
       display: true
     effects: []
     folder: null
@@ -537,7 +539,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>When this Threat rolls Determination, wounds are negated rather than converted into Shock.</p>
+      description: <p>Those favoured by Nurgle are inured to pain, their rotting bodies shrugging off all but the most traumatic damage with ease.</p><p>When a Threat with this rule rolls Determination, wounds are negated rather than being converted into Shock.</p>
       display: true
     effects: []
     folder: null
@@ -554,7 +556,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>When making a ranged attack with a BOLT weapon with the Rapid Fire (X) trait, the Threat increases the trait’s rating by +Tier.</p>
+      description: <p>To a Chaos Space Marine, the boltgun is more than a weapon—it is an instrument of his anger and the bringer of death to his foes.</p><p>When making a ranged attack with a BOLT weapon with the Rapid Fire (X) trait, the Threat increases the trait’s rating by +Tier.</p>
       display: true
     effects: []
     folder: null
@@ -571,7 +573,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Any weapon this Threat wields with the Inflict (Poisoned X) trait is coated in virulent disease — a Poisoned character suffers 1d3 Mortal Wounds at the start of each turn. Flamer weapons inflict Poisoned 4 instead of On Fire.</p>
+      description: <p>Revolting toxins and infectious slime weeps from this weapon in a ceaseless stream. Even shallow cuts or glancing blows will leave the enemy’s flesh seething with incurable diseases.</p><p>Any Weapon wielded by a NURGLE Threat which has the Inflict (Poisoned X) Trait is coated in a mixture of virulent diseases and deadly warp-toxins. Weapons with the Flamer trait wielded by NURGLE Threats do not inflict the On Fire condition. Rather, they inflict the Poisoned 4 condition. A character Poisoned by an attack or effect from a NURGLE threat suffers 1d3 Mortal Wounds at the start of each of their turns.</p>
       display: true
     effects: []
     folder: null
@@ -588,7 +590,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>DEATH GUARD Threats may re-roll any failures on Resolve tests.</p>
+      description: <p>The Death Guard are never perturbed, for there are few things more horrifying than they, and they know the Plague God smiles down upon them.</p><p>DEATH GUARD Threats may re-roll any failures on Resolve tests.</p>
       display: true
     effects: []
     folder: null
@@ -622,7 +624,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>This Threat has the bio-engineered implants of a Space Marine (W&G core rulebook), allowing unusual actions or a bonus die on certain actions.</p>
+      description: <p>Space Marines have an assortment of additional bioengineered implants and transgenic modifications which enable their superhuman feats.</p><p>As described in the Wrath &amp; Glory core rulebook, the @UUID[Compendium.wng-core.items.Item.aj0A4AgbByfcYXld]{Implants of a Space Marine} may allow them to take unusual actions or gain a bonus die on certain actions.</p>
       display: true
     effects: []
     folder: null
@@ -642,7 +644,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>The Malignant Plaguecaster attempts to activate a psychic power. It knows Smite, Deny the Witch, Psyniscience, and two powers from the Contagion discipline (items pack).</p>
+      description: "<p>The Malignant Plaguecaster attempts to activate a psychic power he knows. The Malignant Plaguecaster knows Smite, Deny the Witch, Psyniscience, and two powers from the Contagion discipline.</p><p>Contagion discipline: @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.f6LCVjbjAX8rMxm3]{Curse of the Leper}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.Mseg2yQXoIHQEgAi]{Gift of Contagion}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.v1ZTyBahtSbqahSE]{Plague Wind}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.n0SKJuLrUwZi1u50]{Putrescent Vitality}</p>"
       display: true
       abilityType: action
       traits: []
@@ -672,7 +674,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!dD0iF3XnHWlyNl4q.i4YI9njfOmyQrrKa"
-  - name: "Wrath: Pestilential Fallout"
+  - name: Pestilential Fallout
     type: ability
     _id: Q00UOThhKFAoomsR
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -683,7 +685,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>When the Plaguecaster rolls one or more Exalted Icons on Wrath Dice when activating a psychic power, one enemy within 14m gains the Poisoned 4 condition.</p>
+      description: <p>When the Malignant Plaguecaster rolls one or more Exalted Icons on Wrath Dice when activating a psychic power, one enemy within 14m gains the Poisoned 4 condition.</p>
       display: true
       abilityType: wrath
       traits: []
@@ -724,7 +726,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Disgustingly Resilient. Roll 8d6 (no Ruin needed — Mark of Nurgle). Wounds are negated rather than converted to Shock.</p>
+      description: <p>@UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-threats.Actor.dD0iF3XnHWlyNl4q.Item.DsL1Pjw8h4E78jIH]{Disgustingly Resilient}. Spend 1 Ruin to roll 8d6.</p>
       display: true
       abilityType: determination
       traits: []
@@ -754,6 +756,47 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!dD0iF3XnHWlyNl4q.GDG1tFkVhHhpdKtE"
+  - name: Dark Pacts
+    type: ability
+    _id: q3NjiuwxihGlv7ES
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: "<p>Beseeching the Chaos Gods with fanatical fervour, the vile Heretic Astartes pray for diabolic boons, promising the vilest of offerings in return for their power.</p><p>HERETIC ASTARTES Threats may invoke a Dark Pact as a Ruin Action. Choose one of the Pact Boons listed below, and roll 1d6: if the roll is a 1, the Threat suffers 1d3+Tier Mortal Wounds, as the Gods’ favours exact a deadly price. Determination may not be rolled against Mortal Wounds suffered in this way, even if the Threat could normally roll Determination against Mortal Wounds.</p><p>Some of the Boons below grant additional benefits if the Threat possesses a particular [MARK OF CHAOS].</p><p>Blood for the Blood God: The Threat makes a Charge action. KHORNE Threats also add +Tier dice to the attack.</p><p>Graceful Killer: The Threat makes a melee attack, and the weapon used gains the Rending (2) trait for this attack. SLAANESH Threats add +2ED to the attack’s damage for each Exalted Icon shifted to increase damage.</p><p>Implacable: The Threat makes a normal move. Until the end of the Threat’s next turn, they ignore the effects of being Wounded, and cannot suffer the Hindered or Vulnerable conditions. NURGLE Threats also recover 1d3+Tier Wounds.</p><p>Protected by Fate: The Threat makes a normal move. Their Defence is increased by +1 against ranged attacks until the start of their next turn. Ranged attacks against TZEENTCH Threats suffer a Complication if the Wrath Die rolls any Failure.</p>"
+      display: true
+      abilityType: ruin
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 1
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!dD0iF3XnHWlyNl4q.q3NjiuwxihGlv7ES"
 effects: []
 sort: 0
 ownership:

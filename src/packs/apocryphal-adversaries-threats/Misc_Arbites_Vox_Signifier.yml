@@ -244,7 +244,7 @@ system:
       fourth: T
       fifth: T
   resources:
-    ruin: 0
+    ruin: 1
   corruption:
     current: 0
   notes: <p>Arbites Vox-Signifier — listens for coded missives on a precinct vox-relay and calls in reinforcements.</p>
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: IMPERIUM
     type: keyword
     _id: DKZPRh6SENQt3ls5
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/ui/aquila-white.webp
     system:
       description: <p>A servant of the Imperium.</p>
     effects: []
@@ -297,7 +298,7 @@ items:
   - name: ADEPTUS ARBITES
     type: keyword
     _id: K5sFSVgl5mxQGkbr
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/ui/aquila-white.webp
     system:
       description: <p>An officer of the Adeptus Arbites — the Imperium’s law enforcement.</p>
     effects: []
@@ -432,7 +433,7 @@ items:
     system:
       quantity: 1
       rarity: common
-      description: ""
+      description: "<p>Fixed damage: Strength is not added.</p>"
       value: 0
       keywords: ""
       equipped: true
@@ -441,6 +442,7 @@ items:
         bonus: 0
         rank: none
       damage:
+        attribute: ""
         base: 3
         bonus: 0
         rank: none
@@ -505,7 +507,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!dw7evIisOTs8eKWq.J31Q7vS2LABHDqUk"
-  - name: "Battlecry: Fist of Justice"
+  - name: Fist of Justice
     type: ability
     _id: SWvAlzK3fRTpUYoZ
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -537,8 +539,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        self: false
+        dn: 3
+        type: resolve
+        specification: fear
     effects: []
     folder: null
     sort: 0
@@ -578,8 +582,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        dn: 3
+        type: skill
+        self: true
+        specification: tech
     effects: []
     folder: null
     sort: 0
@@ -587,7 +593,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!dw7evIisOTs8eKWq.73G8ZMLTgqEwEwyy"
-  - name: "Ruin: Backup"
+  - name: Backup
     type: ability
     _id: JYE2yDXe6RsPMg0F
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -596,9 +602,9 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
-      description: "<p>As a Ruin Action, spend 1 Ruin to call for reinforcements: a number of ADEPTUS ARBITES Elites equal to the game’s Tier, or an ADEPTUS ARBITES mob of 3× Tier Troops.</p>"
+      description: "<p>As a Ruin Action, spend 1 Ruin to call for reinforcements: a number of ADEPTUS ARBITES Elites equal to the game’s Tier, or an ADEPTUS ARBITES mob consisting of 3x Tier Troops.</p>"
       display: true
       abilityType: ruin
       traits: []

@@ -201,10 +201,10 @@ system:
       total: 0
   combat:
     defense:
-      bonus: 1
+      bonus: 0
       total: 0
     defence:
-      bonus: 1
+      bonus: 0
       total: 0
     resilience:
       bonus: 0
@@ -244,7 +244,7 @@ system:
       fourth: E
       fifth: E
   resources:
-    ruin: 0
+    ruin: 3
   corruption:
     current: 0
   notes: <p>Pestilens Plague Priest — a shrieking Clan Pestilens cleric of decay who unleashes dark diseases upon the foe.</p>
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -358,7 +359,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 9
+        base: 4
         bonus: 0
         rank: none
       ed:
@@ -381,11 +382,8 @@ items:
       traits:
         - name: brutal
         - name: corrupting
-          custom: true
-          display: Corrupting
         - name: inflict
-          custom: true
-          display: Inflict (Poisoned 3)
+          rating: Poisoned 3
       upgrades: []
     effects: []
     folder: null
@@ -436,7 +434,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Hrud increase their Defence by +1 due to a pall of darkness (already included). They may also re-roll 2 dice on Stealth tests.</p>
+      description: <p>Hrud increase their Defence by +1 due to a pall of darkness. They may also re-roll 2 dice on Stealth tests.</p>
       display: true
     effects: []
     folder: null
@@ -470,7 +468,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>The Threat is wreathed in a toxic fog; any foe who begins their turn within 3m of the Threat becomes Poisoned 3.</p>
+      description: <p>The Threat is wreathed in a toxic fog, and any foe who begins their turn within 3m of the Threat becomes Poisoned 3.</p>
       display: true
     effects: []
     folder: null
@@ -490,7 +488,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>The Plague Priest invokes its entropic gods: a DN 3 Persuasion test that inflicts 1d3 Shock on itself. If successful, select one creature within 13m — it suffers 1d3 Mortal Wounds and becomes Poisoned 3. If the creature is PESTILENS, it instead heals 1d3 Wounds.</p>"
+      description: <p>The Plague Priest invokes its entropic gods. This is a DN3 Persuasion test, and inflicts 1d3 Shock on the Plague Priest. If successful, select one creature within 13m. It suffers 1d3 Mortal Wounds and becomes Poisoned 3. If the creature is PESTILENS, it instead heals 1d3 Wounds.</p>
       display: true
       abilityType: action
       traits: []
@@ -511,8 +509,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        dn: 3
+        type: skill
+        self: true
+        specification: persuasion
     effects: []
     folder: null
     sort: 0
@@ -520,7 +520,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!XxLzfMu8L5psf3f8.BTkzv6JJVkN2K7qG"
-  - name: "Ruin: Loathe the Uninfected!"
+  - name: Loathe the Uninfected!
     type: ability
     _id: VMYYh2OPUvTZa7QK
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -529,7 +529,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>Spend 1 Ruin to become Frenzied and Charge as a Ruin Action.</p>
       display: true

@@ -204,7 +204,7 @@ system:
       bonus: 0
       total: 0
     defence:
-      bonus: 2
+      bonus: 0
       total: 0
     resilience:
       bonus: 0
@@ -256,13 +256,14 @@ prototypeToken:
   prependAdjective: false
   texture:
     src: modules/wng-xenos/assets/tokens/necron-destroyer.webp
-    scaleX: 2
-    scaleY: 2
+    scaleX: 1
+    scaleY: 1
     offsetX: 0
     offsetY: 0
     rotation: 0
   width: 2
   height: 2
+  depth: 2
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -313,6 +314,7 @@ items:
     img: modules/wng-xenos/assets/tokens/popout/necron-dynasties.webp
     system:
       description: <p>Replace with the Necron's dynasty keyword (Mephrit, Nephrekh, Nihilakh, Novokh, Sautekh, Szarekhan&hellip;).</p>
+      group: DYNASTY
     effects: []
     folder: null
     sort: 0
@@ -358,7 +360,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 12
+        base: 6
         bonus: 0
         rank: none
       ed:
@@ -473,8 +475,7 @@ items:
       traits:
         - name: assault
         - name: mortal
-          custom: true
-          display: Mortal (3)
+          rating: "3"
       upgrades: []
     effects: []
     folder: null
@@ -499,7 +500,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 9
+        base: 3
         bonus: 0
         rank: none
       ed:
@@ -521,8 +522,6 @@ items:
       salvo: 0
       traits:
         - name: reaping
-          custom: true
-          display: Reaping
       upgrades: []
     effects: []
     folder: null
@@ -539,7 +538,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Ancient Machines: Necrons cannot suffer Shock. When a Necron rolls Determination, negated Wounds are ignored rather than causing Shock.</p>"
+      description: <p>The frailties of flesh are a distant memory at best for the Necrons.</p><p>Necrons cannot suffer Shock. When a Necron rolls Determination, negated Wounds are ignored, rather than causing Shock.</p>
       display: true
     effects: []
     folder: null
@@ -556,7 +555,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Living Metal: when rolling Determination, if this Threat rolls more Icons than needed to negate the damage, it heals one previously lost Wound for each surplus Icon, up to its maximum Wounds.</p>"
+      description: <p>The composite materials that comprise this Necron’s skeletal form are all but impervious to destruction, and even reform over time, ensuring that little can lay these ancient beings low.</p><p>When rolling Determination, if this Threat rolls more Icons than are needed to negate the damage dealt, the Threat heals one previously lost Wound for each surplus Icon, up to their normal maximum Wounds.</p>
       display: true
     effects: []
     folder: null
@@ -590,7 +589,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>This Threat may move freely through all obstacles and terrain. In addition, it increases its Defence by +2 (included) and may roll Determination against Mortal Wounds.</p>
+      description: <p>This Threat may move freely through all obstacles and terrain features. In addition, it increases its Defence by +2 (included above) and it may roll Determination against Mortal Wounds.</p>
       display: true
     effects: []
     folder: null
@@ -610,7 +609,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Spend 1 Ruin to roll 7d6. This Threat may roll Determination against Mortal Wounds. Ancient Machines. Living Metal.</p>
+      description: <p>Spend 1 Ruin to roll 7d6. It may roll Determination against Mortal Wounds. @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-threats.Actor.llTeNsiZ4XgcosoJ.Item.kblHsvYVA31vnPSc]{Ancient Machines}. @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-threats.Actor.llTeNsiZ4XgcosoJ.Item.DpMBM0j9wH9aKrr7]{Living Metal}. Excess Icons rolled heal previously suffered Wounds.</p>
       display: true
       abilityType: determination
       traits: []
@@ -640,7 +639,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!llTeNsiZ4XgcosoJ.xezMXWlawjNbo2kY"
-  - name: "Annihilation: Reanimation Protocols"
+  - name: Reanimation Protocols
     type: ability
     _id: boLSbChq8RMpawkF
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -651,9 +650,9 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Reanimation Protocols. When this Threat dies, roll 3d6; it heals 1 Wound for each Icon rolled (Exalted Icons heal 2). If it heals none, its remains vanish.</p>
+      description: <p>Roll 3d6 when this Threat dies; it heals 1 Wound for each Icon rolled.</p>
       display: true
-      abilityType: ""
+      abilityType: annihilation
       traits: []
       damage:
         base: 0

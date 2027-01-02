@@ -228,7 +228,7 @@ system:
       total: 0
     size: large
     speed: 10
-    fly: 0
+    fly: 10
     passiveAwareness:
       bonus: 0
       total: 0
@@ -256,13 +256,14 @@ prototypeToken:
   prependAdjective: false
   texture:
     src: icons/creatures/magical/construct-iron-stomping-yellow.webp
-    scaleX: 2
-    scaleY: 2
+    scaleX: 1
+    scaleY: 1
     offsetX: 0
     offsetY: 0
     rotation: 0
   width: 2
   height: 2
+  depth: 2
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: CHAOS
     type: keyword
     _id: z4IAMKiPF2VyBg96
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A servant of the Dark Gods.</p>
     effects: []
@@ -297,9 +298,10 @@ items:
   - name: NURGLE
     type: keyword
     _id: y0ww0VkakRCmF9k0
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>Bears the Mark of Nurgle.</p>
+      group: MARK OF CHAOS
     effects: []
     folder: null
     sort: 0
@@ -310,7 +312,7 @@ items:
   - name: DAEMON
     type: keyword
     _id: gtU3vnyhN4X7KKyC
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A daemon of the warp.</p>
     effects: []
@@ -323,7 +325,7 @@ items:
   - name: DAEMON ENGINE
     type: keyword
     _id: osJuu2lLIVnGW8PO
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>An ensorcelled war-machine animated by a bound daemon.</p>
     effects: []
@@ -336,7 +338,7 @@ items:
   - name: HERETIC ASTARTES
     type: keyword
     _id: 0yzsb0dA3brByCXN
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A traitor Space Marine.</p>
     effects: []
@@ -349,9 +351,10 @@ items:
   - name: DEATH GUARD
     type: keyword
     _id: U6Mfv7NKXoAwa4eJ
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
-      description: <p>Of the Death Guard Legion.</p>
+      description: <p>The Death Guard trudge towards the enemy at a relentless pace, guns hammering in a staccato roar.</p><p>When a DEATH GUARD Threat makes a ranged attack, they count as if the attack was stationary and the Threat aimed, even if they moved. Must have the Mark of NURGLE.</p>
+      group: LEGION
     effects: []
     folder: null
     sort: 0
@@ -397,7 +400,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 14
+        base: 5
         bonus: 0
         rank: none
       ed:
@@ -419,11 +422,8 @@ items:
       salvo: 0
       traits:
         - name: inflict
-          custom: true
-          display: Inflict (Poisoned 3)
+          rating: Poisoned 3
         - name: reaping
-          custom: true
-          display: Reaping
         - name: sustained
       upgrades: []
     effects: []
@@ -449,7 +449,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 12
+        base: 3
         bonus: 0
         rank: none
       ed:
@@ -471,8 +471,7 @@ items:
       salvo: 0
       traits:
         - name: inflict
-          custom: true
-          display: Inflict (Poisoned 3)
+          rating: Poisoned 3
       upgrades: []
     effects: []
     folder: null
@@ -523,8 +522,7 @@ items:
           custom: true
           display: Mounted (Large)
         - name: inflict
-          custom: true
-          display: Inflict (Poisoned 4)
+          rating: Poisoned 4
       upgrades: []
     effects: []
     folder: null
@@ -572,16 +570,13 @@ items:
       traits:
         - name: assault
         - name: barrage
-          custom: true
-          display: Barrage
         - name: blast
           rating: 2
         - name: mounted
           custom: true
           display: Mounted (Large)
         - name: inflict
-          custom: true
-          display: Inflict (Poisoned 4)
+          rating: Poisoned 4
       upgrades: []
     effects: []
     folder: null
@@ -590,7 +585,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!uDpckYr4mOxZlsL0.uhespegByJ9SfqXL"
-  - name: "Contagion: Nurgle’s Gift"
+  - name: Nurgle’s Gift [Contagion]
     type: talent
     _id: f5CX7uP9xsJ2JBv0
     img: modules/wng-core/assets/icons/talents/talent.webp
@@ -598,7 +593,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>While an enemy is within Contagion Range (metres = the GM’s current Ruin) of a Threat with this Contagion, they reduce their Resilience by 1 and roll 1 fewer die when rolling Determination.</p>
+      description: <p>While an enemy is within Contagion Range of one or more Threats with this Contagion, they reduce their Resilience by 1, and roll 1 fewer dice when rolling Determination.</p>
       display: true
     effects: []
     folder: null
@@ -615,7 +610,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>This Threat heals 1d3 Wounds at the start of each of its turns unless already dead, and may roll Determination against Mortal Wounds. It counts as a Vehicle for Arc and Melta weapons.</p>
+      description: <p>Ensorcelled war machines animated through the malevolent sentience of a possessing daemon, these iron-wrought abominations resist the most powerful attacks, and their sigil-inscribed hulls can regenerate as if they were living flesh.</p><p>This Threat heals 1d3 Wounds at the start of each of its turns unless it is already dead. Additionally, it may roll Determination against Mortal Wounds. It counts as a Vehicle for the purposes of Arc and Melta weapons.</p>
       display: true
     effects: []
     folder: null
@@ -649,7 +644,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Any weapon this Threat wields with the Inflict (Poisoned X) trait is coated in virulent disease — a Poisoned character suffers 1d3 Mortal Wounds at the start of each turn. Flamer weapons inflict Poisoned 4 instead of On Fire.</p>
+      description: <p>Revolting toxins and infectious slime weeps from this weapon in a ceaseless stream. Even shallow cuts or glancing blows will leave the enemy’s flesh seething with incurable diseases.</p><p>Any Weapon wielded by a NURGLE Threat which has the Inflict (Poisoned X) Trait is coated in a mixture of virulent diseases and deadly warp-toxins. Weapons with the Flamer trait wielded by NURGLE Threats do not inflict the On Fire condition. Rather, they inflict the Poisoned 4 condition. A character Poisoned by an attack or effect from a NURGLE threat suffers 1d3 Mortal Wounds at the start of each of their turns.</p>
       display: true
     effects: []
     folder: null
@@ -658,7 +653,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!uDpckYr4mOxZlsL0.1E1B3RL6OG7WYn82"
-  - name: "Battlecry: Terrifying Presence"
+  - name: Terrifying Presence
     type: ability
     _id: ijc4rV72R8j9Z47M
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -690,8 +685,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        self: false
+        dn: 3
+        type: resolve
+        specification: terror
     effects: []
     folder: null
     sort: 0
@@ -699,7 +696,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!uDpckYr4mOxZlsL0.ijc4rV72R8j9Z47M"
-  - name: "Ruin: Dark Cravings"
+  - name: Dark Cravings
     type: ability
     _id: aFmR8K9IZg8lZmrq
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -708,7 +705,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>When the Threat kills an enemy with a melee attack, spend 1 Ruin to heal a number of Wounds equal to the game’s Tier.</p>
       display: true
@@ -740,7 +737,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!uDpckYr4mOxZlsL0.aFmR8K9IZg8lZmrq"
-  - name: "Annihilation: Putrid Explosion"
+  - name: Putrid Explosion
     type: ability
     _id: 8VlB1jGSypkJkxNY
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -751,14 +748,23 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>When destroyed, roll 1d6; on a Complication it explodes: 11 +4ED / Blast (7) / Inflict (Poisoned 3-4).</p>"
+      description: "<p>When this Threat is destroyed, roll 1d6. If you roll a Complication, the Threat explodes: Bloat-Drone Explosion: 11 +4ED / Blast (7), Inflict (Poisoned 3)</p>"
       display: true
       abilityType: annihilation
-      traits: []
+      traits:
+        - name: blast
+          rating: "7"
+        - name: inflict
+          rating: Poisoned 3
       damage:
-        base: 0
+        base: 11
         bonus: 0
         rank: none
+        enabled: true
+        ed:
+          base: 4
+        ap:
+          base: 0
       ed:
         base: 0
         bonus: 0
@@ -792,7 +798,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Disgustingly Resilient. Roll 11d6 (no Ruin needed — Mark of Nurgle). Wounds are negated rather than converted to Shock.</p>
+      description: <p>@UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.FUrhKJY7MAR0BXF8]{Disgustingly Resilient}. Spend 1 Ruin to roll 11d6.</p>
       display: true
       abilityType: determination
       traits: []

@@ -244,7 +244,7 @@ system:
       fourth: E
       fifth: E
   resources:
-    ruin: 0
+    ruin: 3
   corruption:
     current: 0
   notes: <p>Cult Demagogue — heretic priests and orators whose words found and command Chaos cults.</p>
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: CHAOS
     type: keyword
     _id: Q0Ix6znl5IIqVCMR
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A servant of the Dark Gods.</p>
     effects: []
@@ -297,9 +298,10 @@ items:
   - name: "[MARK OF CHAOS]"
     type: keyword
     _id: wNsucC2ySXIcGpg9
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>Replace with the Mark of a Dark God (Khorne/Tzeentch/Slaanesh/Nurgle), or UNDIVIDED — see common rules for the granted benefit.</p>
+      group: MARK OF CHAOS
     effects: []
     folder: null
     sort: 0
@@ -310,7 +312,7 @@ items:
   - name: HERETIC
     type: keyword
     _id: kkA1aXXJWSSEYibz
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A heretic of the Lost and Damned.</p>
     effects: []
@@ -323,7 +325,7 @@ items:
   - name: CULTIST
     type: keyword
     _id: yiauxlcxwBxWa1Ml
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A Chaos cultist.</p>
     effects: []
@@ -336,7 +338,7 @@ items:
   - name: DARK COMMUNE
     type: keyword
     _id: rGv1cMkf6Ihuk9Eo
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A leader-figure of a Chaos cult.</p>
     effects: []
@@ -349,7 +351,7 @@ items:
   - name: PRIEST
     type: keyword
     _id: 9QBe0CQ4z66pBzMa
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A priest who may invoke Chaos Prayers.</p>
     effects: []
@@ -443,7 +445,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 7
+        base: 4
         bonus: 0
         rank: none
       ed:
@@ -466,8 +468,7 @@ items:
       traits:
         - name: brutal
         - name: inflict
-          custom: true
-          display: Inflict (Staggered)
+          rating: Staggered
       upgrades: []
     effects: []
     folder: null
@@ -484,7 +485,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>This Threat may use Ruin Actions and has 3 personal Ruin.</p>
+      description: <p>The Threat may use Ruin Actions and has 3 personal Ruin.</p>
       display: true
     effects: []
     folder: null
@@ -527,7 +528,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!hv0PxoRMGAHGvVno.TxMBLpiHsqx0tOoL"
-  - name: "Battlecry: For the Dark Gods!"
+  - name: For the Dark Gods!
     type: ability
     _id: Eq4gUnwUuAHob9Rg
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -579,7 +580,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>As a Simple Action, attempt a Persuasion test to perform a Chaos Prayer (items pack). The Cult Demagogue knows Dark Zealotry and one other Prayer.</p>
+      description: "<p>The Cult Demagogue may attempt a Persuasion test as a Simple Action to perform a Chaos Prayer. The Cult Demagogue knows Dark Zealotry and one other Prayer.</p><p>Chaos Prayer: @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.YtZFtQXDli0FeREV]{Benediction of Darkness}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.UrHhldaRJOuR4hUf]{Blissful Devotion (Slaanesh)}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.51HMr14fqqIS1yU4]{Dark Zealotry}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.PlmuVEUXucqJ6f0M]{Feculent Beseechment (Nurgle)}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.xV50lMBJT47ALYv5]{Illusory Supplication}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.U1hEcSf7elL1BF9l]{Litany of Despair}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.UI3HqUmt6i3MxYu5]{Mutating Invocation (Tzeentch)}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.szoIcwBfpyckmHG4]{Omen of Potency}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.F0PpWHD8daxAafGN]{Soultearer Portent}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.lWwvzxKcZw0VP7KL]{Warp-sight Plea}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.SvIhihtoreikVkoe]{Wrathful Entreaty (Khorne)}</p>"
       display: true
       abilityType: action
       traits: []
@@ -600,8 +601,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        dn: 3
+        type: skill
+        self: true
+        specification: persuasion
     effects: []
     folder: null
     sort: 0
@@ -609,7 +612,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!hv0PxoRMGAHGvVno.Lwt3SlxvnMWAzFHn"
-  - name: "Ruin: Ruinous Invocation"
+  - name: Ruinous Invocation
     type: ability
     _id: xVYCWtfEpkNLgVez
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -650,7 +653,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!hv0PxoRMGAHGvVno.xVYCWtfEpkNLgVez"
-  - name: "Reaction: Sacrifice"
+  - name: Sacrifice
     type: ability
     _id: uCcxLx6zLYNFcHtX
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -661,7 +664,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>When this Threat is the target of a ranged attack, select a HERETIC Threat within 3m; that Threat becomes the target of the attack instead.</p>
+      description: <p>Sacrifice When this Threat is the target of a ranged attack, select a HERETIC Threat within 3m. That Threat becomes the target of the attack instead.</p>
       display: true
       abilityType: reaction
       traits: []

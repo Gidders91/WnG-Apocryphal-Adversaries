@@ -201,10 +201,10 @@ system:
       total: 0
   combat:
     defense:
-      bonus: 2
+      bonus: 0
       total: 0
     defence:
-      bonus: 2
+      bonus: 0
       total: 0
     resilience:
       bonus: 0
@@ -230,7 +230,7 @@ system:
     speed: 7
     fly: 0
     passiveAwareness:
-      bonus: 1
+      bonus: 0
       total: 0
     stealth: 0
   bio:
@@ -244,7 +244,7 @@ system:
       fourth: A
       fifth: A
   resources:
-    ruin: 0
+    ruin: 4
   corruption:
     current: 0
   notes: <p>Darkstrider (El’Myamoto) — an unconventional Pathfinder sub-commander who attacks from unexpected angles and exposes enemy weaknesses with his Structural Analyser; a favourite of Shadowsun.</p>
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -312,7 +313,8 @@ items:
     _id: PgGUdGzbrhQSEhET
     img: icons/svg/target.svg
     system:
-      description: <p>Of the T’au Sept — the homeworld and heart of the Empire.</p>
+      description: <p>The birthworld of the species which shares its name, T’au is a world of traditions, for everything within the T’au Empire has an origin there. Its people have a reputation for wisdom and reverence, building upon the experiences of whose who founded the T’au Empire in everything they do.</p><p>All T’au from the T’au Sept grant +1 additional die when they assist an ally. Further, whenever they use an ability which affects a number of allied T’au, it affects up to 2 more, and the range is increased by +3m.</p>
+      group: SEPT
     effects: []
     folder: null
     sort: 0
@@ -396,7 +398,7 @@ items:
     system:
       quantity: 1
       rarity: common
-      description: "<p>Special: places the Marked condition on a hit. Darkstrider suffers no DN increase for firing a Markerlight as part of a Multi-Action. See page 6.</p>"
+      description: "<p>Special: A successful attack with a Markerlight inflicts one instance of the Marked condition on the target. A character with a markerlight may fire the markerlight as part of a multi-action which includes another ranged attack with a different weapon.</p><p>Darkstrider suffers no DN increase for firing a Markerlight as part of a Multi-Action.</p><p>MARKED: A ranged attack against a Marked character gains an additional +2 bonus dice. An instance of the Marked condition is removed when a ranged attack is made using a T’AU EMPIRE weapon against the character. A character removes all instances of the Marked condition on them at the end of their turn.</p>"
       value: 0
       keywords: ""
       equipped: true
@@ -427,8 +429,6 @@ items:
       salvo: 0
       traits:
         - name: markerlight
-          custom: true
-          display: Markerlight
       upgrades: []
     effects: []
     folder: null
@@ -442,7 +442,7 @@ items:
     _id: YHnQqMXARWic9Llm
     img: modules/wng-core/assets/icons/weapons/ranged-weapon.webp
     system:
-      quantity: 1
+      quantity: 2
       rarity: common
       description: <p>2 ammo. Range 16m. Salvo —. Enemies hit are Blinded until the end of their next turn.</p>
       value: 0
@@ -464,15 +464,15 @@ items:
         base: 0
         bonus: 0
         rank: none
-      category: ranged
+      category: grenade-missile
       range:
-        short: 16
+        short: 0
         medium: 16
         long: 16
         melee: 0
-        thrown: null
+        thrown: 4
       ammo: ""
-      salvo: null
+      salvo: 0
       traits:
         - name: blast
           rating: "6"
@@ -492,7 +492,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Darkstrider’s Defence is increased by +2, and he adds +1 to his Speed and may move at full speed while he has a Stealth Score (all included).</p>
+      description: <p>The Adversary’s Defence is increased by +2. In addition, this Adversary adds +1 to their Speed and may move at full speed while they have a Stealth Score.</p>
       display: true
     effects: []
     folder: null
@@ -543,7 +543,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Ta’lissera Bonding Ritual: when this Threat attempts a Resolve or Conviction test and rolls a 6 on its Wrath die, the test automatically succeeds regardless of icons. See page 6.</p>"
+      description: <p>The Ta’lissera is a T’au ceremony which bonds teams of colleagues or comrades together, whereby unity and loyalty are pledged to one another. This is commonly performed by Fire caste warriors and Earth caste work teams.</p><p>Whenever a T’AU EMPIRE Threat with this ability attempts a Resolve or Conviction test, and rolls a 6 on their Wrath die, then the test is automatically successful, regardless of how many icons were rolled.</p>
       display: true
     effects: []
     folder: null
@@ -569,7 +569,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!XxnFCLSHvmDxu3nK.sE2Ul5kWi1GGamjH"
-  - name: "Battlecry: Vanguard"
+  - name: Vanguard
     type: ability
     _id: BQgV9Wa3f0yOkJQm
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -610,7 +610,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!XxnFCLSHvmDxu3nK.BQgV9Wa3f0yOkJQm"
-  - name: "Ruin: Structural Analyser"
+  - name: Structural Analyser
     type: ability
     _id: 1yTZzUlBgWA6hx9u
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -619,9 +619,9 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
-      description: <p>As a Simple Action, spend 1 Ruin to select a group of enemies within a Blast (10) in line of sight. Until the end of Darkstrider’s next turn, all ranged attacks from Darkstrider and T’AU SEPT FIRE CASTE allies within 6m against the chosen enemies gain the Brutal trait.</p>
+      description: <p>As a Simple Action, you may spend 1 Ruin select a group of enemies within a Blast (10) within Darkstrider’s line of sight. Until the end of Darkstrider’s next turn, all ranged attacks from Darkstrider and T’AU SEPT FIRE CASTE allies within 6m against the chosen enemies gain the Brutal trait.</p>
       display: true
       abilityType: ruin
       traits: []

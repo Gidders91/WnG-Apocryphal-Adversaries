@@ -244,7 +244,7 @@ system:
       fourth: T
       fifth: T
   resources:
-    ruin: 0
+    ruin: 1
   corruption:
     current: 0
   notes: <p>Aquilon Gunner — tackles vehicles and elites with a Plasma Carbine or Melta Carbine.</p>
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: IMPERIUM
     type: keyword
     _id: CtoRFuRqjCRWZ2aw
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/ui/aquila-white.webp
     system:
       description: <p>A servant of the Imperium.</p>
     effects: []
@@ -297,7 +298,7 @@ items:
   - name: ASTRA MILITARUM
     type: keyword
     _id: odhSddMRhOBI2Yk4
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/astra-militarum.svg
     system:
       description: <p>A soldier of the Imperial Guard.</p>
     effects: []
@@ -310,7 +311,7 @@ items:
   - name: MILITARUM TEMPESTUS
     type: keyword
     _id: l73AwY6piPzemcs5
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/astra-militarum.svg
     system:
       description: <p>An elite Tempestus Scion (Storm Trooper).</p>
     effects: []
@@ -405,7 +406,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 7
+        base: 3
         bonus: 0
         rank: none
       ed:
@@ -441,7 +442,7 @@ items:
     _id: Ix2eTXfIObOGFEc9
     img: modules/wng-core/assets/icons/weapons/grenade.webp
     system:
-      quantity: 1
+      quantity: 2
       rarity: common
       description: <p>2 grenades. Thrown 16m. Salvo —.</p>
       value: 0
@@ -463,15 +464,15 @@ items:
         base: 0
         bonus: 0
         rank: none
-      category: ranged
+      category: grenade-missile
       range:
         short: 0
-        medium: 0
-        long: 0
+        medium: 16
+        long: 16
         melee: 0
-        thrown: null
+        thrown: 4
       ammo: ""
-      salvo: null
+      salvo: 0
       traits:
         - name: blast
           rating: 6
@@ -510,15 +511,15 @@ items:
         base: -2
         bonus: 0
         rank: none
-      category: ranged
+      category: grenade-missile
       range:
         short: 0
-        medium: 0
-        long: 0
+        medium: 16
+        long: 16
         melee: 0
-        thrown: null
+        thrown: 4
       ammo: ""
-      salvo: null
+      salvo: 0
       traits:
         - name: blast
           rating: 2
@@ -645,7 +646,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!NH45Tu7ft5JmRtPU.Gb6YvVS5CS98pBqN"
-  - name: "Battlecry: Rapid Insertion"
+  - name: Rapid Insertion
     type: ability
     _id: LHWBffy44VM39cwX
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -656,7 +657,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Nominate up to three Drop Points anywhere under open sky. Deploy Tempestus Aquilons within 3m of any one point via grav-chute. Any landing out of enemy line of sight may attempt a Stealth test to gain a Stealth Score.</p>
+      description: <p>Nominate up to three Drop Points anywhere on the battlefield under open sky. Deploy any Tempestus Aquilons to within 3m of any one of those points, using their grav-chute. Any which land out of line of sight of the enemy may attempt a Stealth test to gain a Stealth Score.</p>
       display: true
       abilityType: battlecry
       traits: []
@@ -686,7 +687,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!NH45Tu7ft5JmRtPU.LHWBffy44VM39cwX"
-  - name: "Ruin: Decisive Volley"
+  - name: Decisive Volley
     type: ability
     _id: TiDrkYxpJYTIJlYd
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -695,7 +696,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>When this Threat makes a ranged attack, you may spend 1 Ruin to make a second attack immediately. The Threat must reload after this attack.</p>
       display: true

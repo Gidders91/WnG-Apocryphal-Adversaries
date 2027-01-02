@@ -256,13 +256,14 @@ prototypeToken:
   prependAdjective: false
   texture:
     src: icons/creatures/invertebrates/fly-wasp-mosquito-green.webp
-    scaleX: 2
-    scaleY: 2
+    scaleX: 1
+    scaleY: 1
     offsetX: 0
     offsetY: 0
     rotation: 0
   width: 2
   height: 2
+  depth: 2
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: CHAOS
     type: keyword
     _id: 4tQDPJVydUAKq47G
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A creature of Chaos.</p>
     effects: []
@@ -297,7 +298,7 @@ items:
   - name: DAEMON
     type: keyword
     _id: 3epMeBziuZiJ0zTs
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A daemon of the Warp.</p>
     effects: []
@@ -310,7 +311,7 @@ items:
   - name: BEAST
     type: keyword
     _id: fWC6R9fHeQEhtWTV
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A daemonic beast.</p>
     effects: []
@@ -323,9 +324,10 @@ items:
   - name: NURGLE
     type: keyword
     _id: 57EqW7zVeRy4IoI9
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A daemon of Nurgle, the Plague God.</p>
+      group: MARK OF CHAOS
     effects: []
     folder: null
     sort: 0
@@ -371,7 +373,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 12
+        base: 4
         bonus: 0
         rank: none
       ed:
@@ -416,7 +418,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 10
+        base: 2
         bonus: 0
         rank: none
       ed:
@@ -438,11 +440,9 @@ items:
       salvo: 0
       traits:
         - name: inflict
-          custom: true
-          display: Inflict (Poisoned 5)
+          rating: Poisoned 5
         - name: mortal
-          custom: true
-          display: Mortal (1)
+          rating: "1"
         - name: parry
       upgrades: []
     effects: []
@@ -479,21 +479,20 @@ items:
         base: -1
         bonus: 0
         rank: none
-      category: ranged
+      category: grenade-missile
       range:
         short: 0
-        medium: 0
-        long: 0
+        medium: 28
+        long: 28
         melee: 0
-        thrown: 28
+        thrown: 3.5
       ammo: ""
       salvo: 0
       traits:
         - name: blast
           rating: 7
         - name: inflict
-          custom: true
-          display: Inflict (Poisoned 5)
+          rating: Poisoned 5
       upgrades: []
     effects: []
     folder: null
@@ -518,7 +517,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 10
+        base: 2
         bonus: 0
         rank: none
       ed:
@@ -540,8 +539,6 @@ items:
       salvo: 0
       traits:
         - name: reaping
-          custom: true
-          display: Reaping
       upgrades: []
     effects: []
     folder: null
@@ -558,7 +555,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>DAEMON Threats with this ability have two Resilience values — one against melee attacks, one against ranged — neither modified by an attack's AP (they may be replaced by other armour). DAEMONS may roll Determination against Mortal Wounds; wounds negated by Determination are ignored instead of being converted to Shock. See page 7.</p>
+      description: <p>The denizens of the warp do not have a true physical form; they are beings of energy, given fell shape and terrible purpose. Such a creature defies the natural laws of the universe, and many of the most powerful weapons are all but useless against them.</p><p>All DAEMON Threats with this ability have two Resilience values, one which applies against melee attacks, the other of which applies against shooting attacks. These Resilience values are not modified by an attack’s AP but may be replaced by other armour. In addition, DAEMONS may roll Determination against Mortal Wounds, and any Wounds negated by Determination are ignored instead of being converted to Shock.</p>
       display: true
     effects: []
     folder: null
@@ -575,7 +572,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>A Plague Drone is ridden by a Plaguebearer. The Drone and rider take a single shared turn (one set of actions). The rider may be targeted with a Called Shot (+2 DN). If the rider is slain, the Drone becomes Frenzied and can only be calmed by another NURGLE DAEMON.</p>
+      description: <p>A Plague Drone is ridden by a @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-threats.Actor.9KmNn6xNliZv1qCb]{Plaguebearer}. The Plague Drone and rider take a single shared turn in combat, with one set of actions between them. The rider may be targeted separately with a Called Shot, requiring +2 DN. If the rider is slain, the Plague Drone becomes Frenzied, and can only be calmed by another NURGLE DAEMON.</p>
       display: true
     effects: []
     folder: null
@@ -601,7 +598,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!Hbay5crc2zw7PR80.WV7UwV6f8ERIMLD1"
-  - name: "Battlecry: Daemonic Terror"
+  - name: Daemonic Terror
     type: ability
     _id: yblfOlXOVqKupOdK
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -612,7 +609,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Anyone who can see this Threat must make a DN 5 Terror Test. See page 7.</p>
+      description: <p>Anyone who can see this Threat must make a DN5 Terror Test.</p>
       display: true
       abilityType: battlecry
       traits: []
@@ -633,8 +630,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        self: false
+        dn: 5
+        type: resolve
+        specification: terror
     effects: []
     folder: null
     sort: 0
@@ -653,7 +652,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Disgustingly Resilient. Daemonic Aura: roll 9d6 — you do not need to spend Ruin. This Threat may roll Determination against Mortal Wounds; wounds negated are ignored instead of being converted to Shock.</p>"
+      description: <p>Disgustingly Resilient @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-threats.Actor.Hbay5crc2zw7PR80.Item.0KB5zzQEhcJbzewI]{Daemonic Aura}. Roll 9d6; you do not need to spend Ruin.</p>
       display: true
       abilityType: determination
       traits: []

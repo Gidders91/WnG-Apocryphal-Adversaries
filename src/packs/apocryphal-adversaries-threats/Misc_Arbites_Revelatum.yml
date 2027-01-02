@@ -244,7 +244,7 @@ system:
       fourth: T
       fifth: T
   resources:
-    ruin: 0
+    ruin: 1
   corruption:
     current: 0
   notes: <p>Arbites Revelatum — scouts who reconnoitre targets in advance and use soulguilt scanners to lead Arbitrators to the guilty.</p>
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: IMPERIUM
     type: keyword
     _id: 8rMqDW2Ug2XNNddi
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/ui/aquila-white.webp
     system:
       description: <p>A servant of the Imperium.</p>
     effects: []
@@ -297,7 +298,7 @@ items:
   - name: ADEPTUS ARBITES
     type: keyword
     _id: 3o2R4bag2xp3xHsl
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/ui/aquila-white.webp
     system:
       description: <p>An officer of the Adeptus Arbites — the Imperium’s law enforcement.</p>
     effects: []
@@ -386,7 +387,7 @@ items:
     system:
       quantity: 1
       rarity: common
-      description: ""
+      description: "<p>Fixed damage: Strength is not added.</p>"
       value: 0
       keywords: ""
       equipped: true
@@ -395,6 +396,7 @@ items:
         bonus: 0
         rank: none
       damage:
+        attribute: ""
         base: 3
         bonus: 0
         rank: none
@@ -459,7 +461,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!AVZCxgMLtoPWKznk.31hd2tAjXkH3Vv5x"
-  - name: "Battlecry: Reconnoitre"
+  - name: Reconnoitre
     type: ability
     _id: jTdPFSY4wdAN4Dd5
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -532,8 +534,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        dn: 3
+        type: skill
+        self: true
+        specification: tech
     effects: []
     folder: null
     sort: 0
@@ -541,7 +545,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!AVZCxgMLtoPWKznk.YSuDdFoQIBuSlp6Y"
-  - name: "Ruin: Scan"
+  - name: Scan
     type: ability
     _id: spdBrKhFej9HFKBB
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -552,7 +556,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>As a Ruin Action, take the Soulguilt Scanner action.</p>
+      description: <p>As a Ruin Action, take the Soulguilt Scanner action above.</p>
       display: true
       abilityType: ruin
       traits: []

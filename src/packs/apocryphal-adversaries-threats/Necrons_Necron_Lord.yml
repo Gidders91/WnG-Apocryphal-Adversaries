@@ -244,7 +244,7 @@ system:
       fourth: A
       fifth: E
   resources:
-    ruin: 0
+    ruin: 3
   corruption:
     current: 0
   notes: <p>A Necron Lord is a high-ranking noble who rules an entire Tomb World, directing his Warriors in unnatural silence amid arcs of viridian energy.</p>
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -313,6 +314,7 @@ items:
     img: modules/wng-xenos/assets/tokens/popout/necron-dynasties.webp
     system:
       description: <p>Replace with the Necron's dynasty keyword (Mephrit, Nephrekh, Nihilakh, Novokh, Sautekh, Szarekhan&hellip;).</p>
+      group: DYNASTY
     effects: []
     folder: null
     sort: 0
@@ -358,7 +360,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 11
+        base: 3
         bonus: 0
         rank: none
       ed:
@@ -448,7 +450,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 13
+        base: 5
         bonus: 0
         rank: none
       ed:
@@ -469,8 +471,7 @@ items:
       ammo: ""
       salvo: 0
       traits:
-        - &ref_0
-          name: parry
+        - name: parry
       upgrades: []
     effects: []
     folder: null
@@ -495,7 +496,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 11
+        base: 3
         bonus: 0
         rank: none
       ed:
@@ -516,10 +517,9 @@ items:
       ammo: ""
       salvo: 0
       traits:
-        - *ref_0
+        - name: parry
         - name: mortal
-          custom: true
-          display: Mortal (1)
+          rating: "1"
       upgrades: []
     effects: []
     folder: null
@@ -544,7 +544,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 13
+        base: 5
         bonus: 0
         rank: none
       ed:
@@ -582,7 +582,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Ancient Machines: Necrons cannot suffer Shock. When a Necron rolls Determination, negated Wounds are ignored rather than causing Shock.</p>"
+      description: <p>The frailties of flesh are a distant memory at best for the Necrons.</p><p>Necrons cannot suffer Shock. When a Necron rolls Determination, negated Wounds are ignored, rather than causing Shock.</p>
       display: true
     effects: []
     folder: null
@@ -599,7 +599,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Living Metal: when rolling Determination, if this Threat rolls more Icons than needed to negate the damage, it heals one previously lost Wound for each surplus Icon, up to its maximum Wounds.</p>"
+      description: <p>The composite materials that comprise this Necron’s skeletal form are all but impervious to destruction, and even reform over time, ensuring that little can lay these ancient beings low.</p><p>When rolling Determination, if this Threat rolls more Icons than are needed to negate the damage dealt, the Threat heals one previously lost Wound for each surplus Icon, up to their normal maximum Wounds.</p>
       display: true
     effects: []
     folder: null
@@ -659,7 +659,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!G2Xo018tLLRGHlbs.CnDapczd9V2ert6w"
-  - name: "Ruin: Resurrection Orb"
+  - name: Resurrection Orb
     type: ability
     _id: fEnhXTFn7XPL1DEy
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -670,9 +670,9 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Once per scene, as a Simple Action, all [DYNASTY] NECRONS within 12m may immediately make a Reanimation Protocols roll, if they have that rule.</p>
+      description: <p>Once per scene, this Threat may use its Resurrection Orb as a Simple Action. All [DYNASTY] NECRONS within 12m may immediately make a Reanimation Protocols roll, if they have that rule.</p>
       display: true
-      abilityType: ""
+      abilityType: ruin
       traits: []
       damage:
         base: 0
@@ -711,7 +711,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Roll 8d6. Ancient Machines. Living Metal.</p>
+      description: <p>Roll 8d6. @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-threats.Actor.G2Xo018tLLRGHlbs.Item.tnTP7BqDVfsgIFYU]{Ancient Machines}. @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-threats.Actor.G2Xo018tLLRGHlbs.Item.nqIg6GGv0pR66YE3]{Living Metal}. Excess Icons rolled heal previously suffered Wounds.</p>
       display: true
       abilityType: determination
       traits: []
@@ -741,7 +741,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!G2Xo018tLLRGHlbs.N4gGhURvi1obt3Ar"
-  - name: "Annihilation: Resurrection Protocols"
+  - name: Resurrection Protocols
     type: ability
     _id: 94SxgfVe7vRRDZoQ
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -750,11 +750,11 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
-      description: <p>Resurrection Protocols. Spend 1 Ruin to roll 4d6 when this Threat dies; it heals 1 Wound for each Icon rolled. Once per scene.</p>
+      description: <p>Spend 1 Ruin to roll 4d6 when this Threat dies; it heals 1 Wound for each Icon rolled. This ability may only be used once per scene.</p>
       display: true
-      abilityType: ""
+      abilityType: annihilation
       traits: []
       damage:
         base: 0

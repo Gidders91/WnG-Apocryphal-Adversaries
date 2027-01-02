@@ -201,10 +201,10 @@ system:
       total: 0
   combat:
     defense:
-      bonus: 1
+      bonus: 0
       total: 0
     defence:
-      bonus: 1
+      bonus: 0
       total: 0
     resilience:
       bonus: 0
@@ -248,6 +248,14 @@ system:
   corruption:
     current: 0
   notes: <p>Hrud Verminkin — the rank-and-file of a Hrud migration, herded into battle in great numbers and reinforced as a seething swarm.</p>
+  mob:
+    value: null
+    abilities:
+      list:
+        - uuid: ""
+          id: f9xmwrJ3DM4JVDDF
+          name: Seething Swarm
+          requiredMob: 1
 prototypeToken:
   name: Hrud Verminkin
   displayName: 20
@@ -263,6 +271,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -355,9 +364,7 @@ items:
       traits:
         - name: assault
         - name: supercharge
-        - name: warpweapon
-          custom: true
-          display: Warp Weapon
+        - name: warpWeapons
       upgrades: []
     effects: []
     folder: null
@@ -382,7 +389,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 6
+        base: 3
         bonus: 0
         rank: none
       ed:
@@ -440,27 +447,22 @@ items:
         base: 0
         bonus: 0
         rank: none
-      category: ranged
+      category: grenade-missile
       range:
         short: 0
-        medium: 0
-        long: 0
+        medium: 12
+        long: 12
         melee: 0
-        thrown: null
+        thrown: 4
       ammo: ""
-      salvo: null
+      salvo: 0
       traits:
         - name: blast
           rating: 4
         - name: fleshbane
-          custom: true
-          display: Fleshbane
         - name: gas
-          custom: true
-          display: Gas
         - name: inflict
-          custom: true
-          display: Inflict (Poisoned 3)
+          rating: Poisoned 3
       upgrades: []
     effects: []
     folder: null
@@ -477,7 +479,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Hrud increase their Defence by +1 due to a pall of darkness (already included). They may also re-roll 2 dice on Stealth tests.</p>
+      description: <p>Hrud increase their Defence by +1 due to a pall of darkness. They may also re-roll 2 dice on Stealth tests.</p>
       display: true
     effects: []
     folder: null
@@ -486,7 +488,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!8AHqZzABtpXYTOuO.vABp9yfiEOs8V43O"
-  - name: "Mob: Seething Swarm"
+  - name: Seething Swarm
     type: talent
     _id: f9xmwrJ3DM4JVDDF
     img: modules/wng-core/assets/icons/talents/talent.webp
@@ -503,7 +505,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!8AHqZzABtpXYTOuO.f9xmwrJ3DM4JVDDF"
-  - name: "Wrath: Shoot and Skitter"
+  - name: Shoot and Skitter
     type: ability
     _id: Fxc1Xrh2etiFl5Gy
     img: modules/wng-core/assets/icons/abilities/ability.webp

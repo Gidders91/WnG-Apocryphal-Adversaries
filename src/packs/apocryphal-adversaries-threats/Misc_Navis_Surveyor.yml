@@ -43,7 +43,7 @@ system:
     intellect:
       label: ATTRIBUTE.INTELLECT
       rating: 0
-      base: 2
+      base: 3
       bonus: 0
       cost: 0
       total: 0
@@ -66,7 +66,7 @@ system:
     awareness:
       label: SKILL.AWARENESS
       attribute: intellect
-      rating: 4
+      rating: 3
       base: 0
       bonus: 0
       cost: 0
@@ -114,7 +114,7 @@ system:
     investigation:
       label: SKILL.INVESTIGATION
       attribute: intellect
-      rating: 3
+      rating: 2
       base: 0
       bonus: 0
       cost: 0
@@ -130,7 +130,7 @@ system:
     medicae:
       label: SKILL.MEDICAE
       attribute: intellect
-      rating: 3
+      rating: 2
       base: 0
       bonus: 0
       cost: 0
@@ -162,7 +162,7 @@ system:
     scholar:
       label: SKILL.SCHOLAR
       attribute: intellect
-      rating: 3
+      rating: 2
       base: 0
       bonus: 0
       cost: 0
@@ -186,7 +186,7 @@ system:
     tech:
       label: SKILL.TECH
       attribute: intellect
-      rating: 5
+      rating: 4
       base: 0
       bonus: 0
       cost: 0
@@ -244,7 +244,7 @@ system:
       fourth: T
       fifth: T
   resources:
-    ruin: 0
+    ruin: 1
   corruption:
     current: 0
   notes: <p>Navis Surveyor — directs CAT units to scout ahead and mark enemies for the kill team.</p>
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: IMPERIUM
     type: keyword
     _id: IuM8yTovGXIV1yrN
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/ui/aquila-white.webp
     system:
       description: <p>A servant of the Imperium.</p>
     effects: []
@@ -297,7 +298,7 @@ items:
   - name: NAVIS IMPERIALIS
     type: keyword
     _id: lsMHzXiXKmGjIWBi
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/ui/aquila-white.webp
     system:
       description: <p>Crew of the Imperial Navy (a voidship Breacher).</p>
     effects: []
@@ -369,8 +370,6 @@ items:
         - name: assault
         - name: spread
         - name: reliable
-          custom: true
-          display: Reliable
       upgrades: []
     effects: []
     folder: null
@@ -395,7 +394,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 6
+        base: 3
         bonus: 0
         rank: none
       ed:
@@ -441,7 +440,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 7
+        base: 4
         bonus: 0
         rank: none
       ed:
@@ -481,7 +480,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Once per round, when this Threat takes a turn, they may Seize the Initiative without spending Ruin.</p>
+      description: <p>Once per round, when a Threat with this ability takes a turn, they may Seize the Initiative without spending Ruin.</p>
       display: true
     effects: []
     folder: null
@@ -515,7 +514,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>This Threat reduces the AP of incoming attacks by one step (e.g. from AP -1 to AP 0).</p>
+      description: <p>This Threat reduces the AP of incoming attacks by one step (i.e., from AP -1 to AP 0, or from AP -2 to AP -1).</p>
       display: true
     effects: []
     folder: null
@@ -535,7 +534,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>As a simple action, the Threat exchanges ammunition types: this removes the Spread trait from their Navis Shotgun and adds Brutal. Using this again reverses it.</p>"
+      description: <p>As a simple action, the Threat exchanges ammunition types. This removes the Spread trait from their Navis Shotguns and adds the Brutal trait. Using this action again reverses this.</p>
       display: true
       abilityType: action
       traits: []
@@ -606,7 +605,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!xVPgmd4bSHp5JgZF.U4havIH11bsJjfvC"
-  - name: "Ruin: Surveillance"
+  - name: Surveillance
     type: ability
     _id: 0Lxpu7rQB4bHOdjb
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -615,7 +614,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>Spend 1 Ruin as a Ruin Action to scan around a CAT Unit. Until the Surveyor’s next turn, enemies within 6m of the CAT Unit are Vulnerable.</p>
       display: true

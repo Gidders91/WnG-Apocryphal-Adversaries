@@ -214,7 +214,7 @@ system:
       bonus: 0
       max: 14
     determination:
-      bonus: 1
+      bonus: 0
       total: 0
     shock:
       value: 0
@@ -244,7 +244,7 @@ system:
       fourth: A
       fifth: A
   resources:
-    ruin: 0
+    ruin: 5
   corruption:
     current: 0
   notes: <p>Eversor Assassin — a drug-fuelled engine of shock and terror that detonates in a bio-meltdown when finally slain.</p>
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: IMPERIUM
     type: keyword
     _id: V72ay4drlu3qQFD4
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/ui/aquila-white.webp
     system:
       description: <p>A servant of the Imperium.</p>
     effects: []
@@ -297,7 +298,7 @@ items:
   - name: OFFICIO ASSASSINORUM
     type: keyword
     _id: PzMBgOSolg5FIGxk
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/ui/aquila-white.webp
     system:
       description: <p>An Imperial assassin of the Officio Assassinorum.</p>
     effects: []
@@ -345,7 +346,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 12
+        base: 6
         bonus: 0
         rank: none
       ed:
@@ -367,8 +368,7 @@ items:
       salvo: 0
       traits:
         - name: inflict
-          custom: true
-          display: Inflict (Poisoned 5)
+          rating: Poisoned 5
       upgrades: []
     effects: []
     folder: null
@@ -393,7 +393,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 11
+        base: 5
         bonus: 0
         rank: none
       ed:
@@ -510,8 +510,7 @@ items:
       traits:
         - name: agonising
         - name: inflict
-          custom: true
-          display: Inflict (Poisoned 4)
+          rating: Poisoned 4
         - name: pistol
         - name: silent
       upgrades: []
@@ -620,7 +619,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!dqKzvLiWirH7SX59.Tvx02PMANqvWZ9sk"
-  - name: "Reaction: Sentinel Array"
+  - name: Sentinel Array
     type: ability
     _id: K67YiERplKRZTo6X
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -661,7 +660,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!dqKzvLiWirH7SX59.K67YiERplKRZTo6X"
-  - name: "Annihilation: Bio-Meltdown"
+  - name: Bio-Meltdown
     type: ability
     _id: A7bI5eEugi5YFp3s
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -672,14 +671,21 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>When slain, the Eversor remains alive until the end of its next turn, then explodes (Eversor Explosion: 12 +5ED / AP -2 / Blast (6)).</p>"
+      description: "<p>When slain, the Eversor remains alive until the end of its next turn, and then explodes. Eversor Explosion: 12 +5ED / AP -2 / Blast (6)</p>"
       display: true
       abilityType: annihilation
-      traits: []
+      traits:
+        - name: blast
+          rating: "6"
       damage:
-        base: 0
+        base: 12
         bonus: 0
         rank: none
+        enabled: true
+        ed:
+          base: 5
+        ap:
+          base: -2
       ed:
         base: 0
         bonus: 0

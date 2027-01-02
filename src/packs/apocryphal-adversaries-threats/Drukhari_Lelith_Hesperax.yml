@@ -214,17 +214,17 @@ system:
       bonus: 0
       max: 11
     determination:
-      bonus: 8
+      bonus: 0
       total: 0
     shock:
       value: 0
       bonus: 0
       max: 12
     resolve:
-      bonus: -2
+      bonus: 0
       total: 0
     conviction:
-      bonus: -2
+      bonus: 0
       total: 0
     size: average
     speed: 10
@@ -244,10 +244,10 @@ system:
       fourth: A
       fifth: A
   resources:
-    ruin: 0
+    ruin: 7
   corruption:
     current: 0
-  notes: <p>Lelith Hesperax, the Queen of Knives — the undisputed master of the gladiatorial arenas, who uses no combat drugs, only edged steel. (Printed Conviction 6 / Resolve 5 reproduced via −2 bonuses.)</p>
+  notes: <p>Lelith Hesperax, the Queen of Knives — the undisputed master of the gladiatorial arenas, who uses no combat drugs, only edged steel.</p>
 prototypeToken:
   name: Lelith Hesperax
   displayName: 20
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: AELDARI
     type: keyword
     _id: 1O4xfaKEZJUpkbSp
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/aeldari.svg
     system:
       description: <p>A member of the ancient Aeldari race.</p>
     effects: []
@@ -297,7 +298,7 @@ items:
   - name: DRUKHARI
     type: keyword
     _id: efu0fAT1ZLGOBmfY
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/aeldari.svg
     system:
       description: <p>A Dark Eldar of Commorragh — a raider, torturer, and soul-thief.</p>
     effects: []
@@ -310,7 +311,7 @@ items:
   - name: WYCH
     type: keyword
     _id: 1S7VKbXZWQ5qVtQI
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/aeldari.svg
     system:
       description: <p>A gladiator of a Drukhari Wych Cult.</p>
     effects: []
@@ -323,9 +324,10 @@ items:
   - name: CULT OF STRIFE
     type: keyword
     _id: VvspMgyczaSEczY8
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/aeldari.svg
     system:
-      description: <p>Lelith’s Wych Cult.</p>
+      description: <p>The mightiest and most respected of Wych Cults, the Cult of Strife are exemplars of the spectacle of bloodshed, and they do not hesitate to show their skill.</p><p>The character may Seize the Initiative without spending Ruin. They may do this a number of times per scene equal to Tier.</p>
+      group: WYCH
     effects: []
     folder: null
     sort: 0
@@ -371,7 +373,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 9
+        base: 5
         bonus: 0
         rank: none
       ed:
@@ -394,8 +396,7 @@ items:
       traits:
         - name: parry
         - name: mortal
-          custom: true
-          display: Mortal (1)
+          rating: "1"
       upgrades: []
     effects: []
     folder: null
@@ -412,7 +413,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Against Player Characters and Adversary Threats, Lelith may re-roll any failures when making an attack, or on ED when rolling for damage.</p>
+      description: <p>Lelith seeks to test herself against the strongest foes. Against Player Characters and Adversary Threats, Lelith may re-roll any failures when making an attack, or on ED when rolling for damage.</p>
       display: true
     effects: []
     folder: null
@@ -429,7 +430,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Blade Artist: when this Drukhari makes a melee attack, increase the weapon’s AP by 1 (e.g. −1 to −2) if they shift one or more Icons on the attack. Stacks with Rending. See page 6.</p>"
+      description: <p>Even the least of Drukhari are experts with a blade, for any amongst their kind who do not master it are liable to find themselves slain by those who do.</p><p>When a Drukhari threat makes an attack with a melee weapon, increase the weapon’s AP by 1 (i.e., from -1 to -2) if they shift one or more Icons on the attack. This stacks with effects such as the Rending weapon trait.</p>
       display: true
     effects: []
     folder: null
@@ -480,7 +481,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Lelith may Fall Back as a free action. After each melee attack she makes, she may move up to 3m so long as she ends engaged with an enemy; up to Tier times each round.</p>
+      description: <p>Lelith may Fall Back as a free action. After each melee attack she makes, Lelith may move up to 3m so long as she ends this move engaged with an enemy. She may make this move up a number of times each round equal to the game’s Tier.</p>
       display: true
     effects: []
     folder: null
@@ -497,7 +498,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Lelith reduces the Multi-Attack penalty by 2DN, as though she had the Dual Wield Talent.</p>
+      description: <p>Lelith reduces the Multi-Attack penalty by 2DN, as though she had the @UUID[Compendium.wng-core.items.Item.aX9bq2t854Kb7L0i]{Dual Wield} Talent.</p>
       display: true
     effects: []
     folder: null
@@ -514,7 +515,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Enemies engaged with Lelith attempting to Fall Back must pass an Agility test (DN 2+Double Tier) or they cannot Fall Back this turn.</p>
+      description: <p>Enemies engaged with Lelith attempting to Fall Back must pass an Agility test (DN 2+ Double Tier); failure means that they cannot Fall Back this turn.</p>
       display: true
     effects: []
     folder: null
@@ -531,7 +532,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p><strong>Power Through Pain.</strong> <em>Harvesting Pain:</em> each time a DRUKHARI Threat or Mob kills an enemy, or causes one to become Wounded, Exhausted, Pinned, or to suffer the Fear or Terror condition, gain 1 Pain Token — a general pool usable by any DRUKHARI Threat or Mob in the scene (never gained from unliving enemies).</p><p><em>Spending Pain Tokens:</em> <strong>Tormentor’s Fury</strong> (charge: +Tier Speed and +Tier dice); <strong>Tormentor’s Majesty</strong> (Intimidation attack: +Tier dice and inflict Fear); <strong>Tormentor’s Might</strong> (melee: +Tier Strength); <strong>Tormentor’s Supremacy</strong> (Determination: +Tier dice, wounds negated ignored not converted to Shock); <strong>Tormentor’s Vigour</strong> (start of turn: recover 1d3+Tier Wounds and all Shock); <strong>Tormentor’s Will</strong> (Resolve/Conviction Test: auto-succeed). See page 7.</p>"
+      description: "<p>To the Drukhari, the sweet nectar of other thinking beings’ horror and suffering is as pleasing as the act of murder itself. But this is not merely satisfaction in their craft, but a deep metaphysical need, for the Drukhari feed on such anguish and suffering, revitalising themselves and staving off their eventual demise by drinking deep of the pain and despair of others, even as She Who Thirsts gnaws away at their souls.</p><p>Each time a DRUKHARI Threat or Mob kills an enemy, or causes an enemy to become Wounded, Exhausted, Pinned, or suffer the Fear or Terror conditions, gain 1 Pain Token—this is a general pool that can be used by any DRUKHARI Threat or Mob in the scene. They cannot gain Pain Tokens from unliving enemies.</p><p>DRUKHARI Threats and Mobs may spend Pain Tokens to gain various bonuses, listed below.</p><p>Tormentor’s Fury: When the DRUKHARI Threat or Mob charges, spend 1 Pain Token to add +Tier to their Speed and +Tier dice to the attack.</p><p>Tormentor’s Majesty: When the DRUKHARI Threat or Mob makes an Intimidation Interaction Attack, spend 1 Pain Token to add +Tier dice to the attack, and cause the target to suffer the Fear condition in addition to other effects.</p><p>Tormentor’s Might: When the DRUKHARI Threat or Mob makes a melee attack, spend 1 Pain Token to increase their Strength by +Tier. This also increases their melee damage.</p><p>Tormentor’s Supremacy: When the DRUKHARI Threat rolls Determination, spend 1 Pain Token to add +Tier dice, and any wounds negated are ignored rather than converted to Shock.</p><p>Tormentor’s Vigour: At the start of the DRUKHARI Threat’s turn, spend 1 Pain Token to recover 1d3+Tier Wounds and recover all Shock.</p><p>Tormentor’s Will: When the DRUKHARI Threat or Mob attempts a Resolve or Conviction Test, spend 1 Pain Token to automatically succeed.</p>"
       display: true
     effects: []
     folder: null
@@ -581,7 +582,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!0UbQnbGgPh23Evk5.HD6fQOuLGX4jQYbC"
-  - name: "Wrath: Blood Dancer"
+  - name: Blood Dancer
     type: ability
     _id: xuPNRzazQmsWGCTX
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -592,7 +593,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>When Lelith scores a Wrath Critical on a melee attack, she may forego scoring a critical hit or other Wrath effect to make a second attack after the first resolves.</p>
+      description: <p>When Lelith scores a Wrath Critical on a melee attack, she may forego scoring a critical hit or any other Wrath effect from that attack to make a second attack after the first one is resolved.</p>
       display: true
       abilityType: wrath
       traits: []
@@ -622,7 +623,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!0UbQnbGgPh23Evk5.xuPNRzazQmsWGCTX"
-  - name: "Reaction: Lightning-Fast Reactions"
+  - name: Lightning-Fast Reactions
     type: ability
     _id: w9p3KchNIQN1C9GU
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -631,9 +632,9 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
-      description: <p>Spend 1 Ruin as a Reflexive Action after Lelith is selected as the target of an attack; she increases her Defence by +Tier until the start of her next turn.</p>
+      description: <p>Spend 1 Ruin as a Reflexive Action, after Lelith is selected as the target of an attack. Lelith increases her Defence by +Tier until the start of her next Turn.</p>
       display: true
       abilityType: reaction
       traits: []
@@ -663,7 +664,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!0UbQnbGgPh23Evk5.w9p3KchNIQN1C9GU"
-  - name: "Annihilation: Deathless Vendetta"
+  - name: Deathless Vendetta
     type: ability
     _id: T4gYOxQ1WGSKlImP
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -674,7 +675,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>When this Threat dies, the GM gains 2 Ruin.</p>
+      description: <p>The Haemonculi long ago unlocked the secrets of revivification, restoring the dead to life even from only a few scraps of flesh and the tiniest wisp of soul. Such immortality is costly, however, and only the most powerful Commorrites can forge the pacts with Haemonculi covens necessary. Death is not the end for the wealthiest and most powerful Drukhari, and worlds have burned by Archons seeking to redress the indignity of a death at the hands of their lessers.</p><p>When this Threat dies, the GM gains 2 Ruin.</p>
       display: true
       abilityType: annihilation
       traits: []
@@ -715,7 +716,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Quicksilver Dodge: Roll 11d6; Lelith does not need to spend Ruin. She may roll Determination against Mortal Wounds, then move up to half her Speed in any direction.</p>"
+      description: "<p>Quicksilver Dodge: Roll 11d6; Lelith does not need to spend Ruin to roll Determination. Lelith may roll Determination against Mortal Wounds. Then, she may move up to half her Speed in any direction.</p>"
       display: true
       abilityType: determination
       traits: []

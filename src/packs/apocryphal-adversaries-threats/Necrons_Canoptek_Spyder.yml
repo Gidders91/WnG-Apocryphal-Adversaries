@@ -74,7 +74,7 @@ system:
     ballisticSkill:
       label: SKILL.BALLISTIC_SKILL
       attribute: agility
-      rating: 0
+      rating: 3
       base: 0
       bonus: 0
       cost: 0
@@ -82,7 +82,7 @@ system:
     cunning:
       label: SKILL.CUNNING
       attribute: fellowship
-      rating: 2
+      rating: 5
       base: 0
       bonus: 0
       cost: 0
@@ -90,7 +90,7 @@ system:
     deception:
       label: SKILL.DECEPTION
       attribute: fellowship
-      rating: 2
+      rating: 5
       base: 0
       bonus: 0
       cost: 0
@@ -98,7 +98,7 @@ system:
     insight:
       label: SKILL.INSIGHT
       attribute: fellowship
-      rating: 2
+      rating: 5
       base: 0
       bonus: 0
       cost: 0
@@ -114,7 +114,7 @@ system:
     investigation:
       label: SKILL.INVESTIGATION
       attribute: intellect
-      rating: 1
+      rating: 4
       base: 0
       bonus: 0
       cost: 0
@@ -130,7 +130,7 @@ system:
     medicae:
       label: SKILL.MEDICAE
       attribute: intellect
-      rating: 1
+      rating: 4
       base: 0
       bonus: 0
       cost: 0
@@ -138,7 +138,7 @@ system:
     persuasion:
       label: SKILL.PERSUASION
       attribute: fellowship
-      rating: 2
+      rating: 5
       base: 0
       bonus: 0
       cost: 0
@@ -146,7 +146,7 @@ system:
     pilot:
       label: SKILL.PILOT
       attribute: agility
-      rating: 0
+      rating: 3
       base: 0
       bonus: 0
       cost: 0
@@ -162,7 +162,7 @@ system:
     scholar:
       label: SKILL.SCHOLAR
       attribute: intellect
-      rating: 1
+      rating: 4
       base: 0
       bonus: 0
       cost: 0
@@ -170,7 +170,7 @@ system:
     stealth:
       label: SKILL.STEALTH
       attribute: agility
-      rating: 0
+      rating: 3
       base: 0
       bonus: 0
       cost: 0
@@ -214,7 +214,7 @@ system:
       bonus: 0
       max: 17
     determination:
-      bonus: -1
+      bonus: 0
       total: 0
     shock:
       value: 0
@@ -256,13 +256,14 @@ prototypeToken:
   prependAdjective: false
   texture:
     src: modules/wng-xenos/assets/tokens/necron-destroyer.webp
-    scaleX: 3
-    scaleY: 3
+    scaleX: 1
+    scaleY: 1
     offsetX: 0
     offsetY: 0
     rotation: 0
   width: 3
   height: 3
+  depth: 3
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -313,6 +314,7 @@ items:
     img: modules/wng-xenos/assets/tokens/popout/necron-dynasties.webp
     system:
       description: <p>Replace with the Necron's dynasty keyword (Mephrit, Nephrekh, Nihilakh, Novokh, Sautekh, Szarekhan&hellip;).</p>
+      group: DYNASTY
     effects: []
     folder: null
     sort: 0
@@ -371,7 +373,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 16
+        base: 5
         bonus: 0
         rank: none
       ed:
@@ -455,7 +457,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Ancient Machines: Necrons cannot suffer Shock. When a Necron rolls Determination, negated Wounds are ignored rather than causing Shock.</p>"
+      description: <p>The frailties of flesh are a distant memory at best for the Necrons.</p><p>Necrons cannot suffer Shock. When a Necron rolls Determination, negated Wounds are ignored, rather than causing Shock.</p>
       display: true
     effects: []
     folder: null
@@ -472,7 +474,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Living Metal: when rolling Determination, if this Threat rolls more Icons than needed to negate the damage, it heals one previously lost Wound for each surplus Icon, up to its maximum Wounds.</p>"
+      description: <p>The composite materials that comprise this Necron’s skeletal form are all but impervious to destruction, and even reform over time, ensuring that little can lay these ancient beings low.</p><p>When rolling Determination, if this Threat rolls more Icons than are needed to negate the damage dealt, the Threat heals one previously lost Wound for each surplus Icon, up to their normal maximum Wounds.</p>
       display: true
     effects: []
     folder: null
@@ -506,7 +508,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Equipped with either a Fabricator Claw Array (Full Action to repair 1d3+1 Wounds on a NECRON Vehicle within 3m) or a Gloom Prism (as a Reflexive Action, if an enemy PSYKER attempts a psychic power, the Spyder may Deny the Witch using its Tech skill instead of Psychic Mastery).</p>
+      description: "<p>Fabricator Claw Array: The Canoptek Spyder may take a Full Action to repair 1d3+1 Wounds on a NECRON Vehicle within 3m. Gloom Prism: As a Reflexive Action, if an enemy PSYKER attempts to use a psychic power, the Canoptek Spyder may attempt to Deny the Witch, but using its Tech skill instead of Psychic Mastery.</p>"
       display: true
     effects: []
     folder: null
@@ -515,7 +517,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!4ksnE7sEC8CFpw78.Jo5bVPJxhYg55lsN"
-  - name: "Battlecry: Terrifying Presence"
+  - name: Terrifying Presence
     type: ability
     _id: YftX9zqi4HTcQjRG
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -528,7 +530,7 @@ items:
       requirements: ""
       description: <p>Anyone that can see this Threat must make a DN 3 Terror Test.</p>
       display: true
-      abilityType: ""
+      abilityType: battlecry
       traits: []
       damage:
         base: 0
@@ -547,8 +549,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        self: false
+        dn: 3
+        type: resolve
+        specification: terror
     effects: []
     folder: null
     sort: 0
@@ -556,7 +560,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!4ksnE7sEC8CFpw78.YftX9zqi4HTcQjRG"
-  - name: "Ruin: Scarab Hive"
+  - name: Scarab Hive
     type: ability
     _id: DnFlt8p517j9fjSQ
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -565,11 +569,11 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
-      description: <p>Spend 1 Ruin as a Simple Action to spawn a Mob of 5+Tier Canoptek Scarabs within 6m, or add that many Scarabs to an existing Mob within range.</p>
+      description: <p>Spend 1 Ruin as a Simple Action to spawn a Mob of 5+Tier Canoptek Scarabs within 6m, or to add that many Scarabs to an existing Mob within range.</p>
       display: true
-      abilityType: ""
+      abilityType: ruin
       traits: []
       damage:
         base: 0
@@ -608,7 +612,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Spend 1 Ruin to roll 10d6. Ancient Machines. Living Metal.</p>
+      description: <p>Spend 1 Ruin to roll 11d6. @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-threats.Actor.4ksnE7sEC8CFpw78.Item.L9NGM5N1qPXFxxvi]{Ancient Machines}. @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-threats.Actor.4ksnE7sEC8CFpw78.Item.ddSolC15SHg84rt2]{Living Metal}. Excess Icons rolled heal previously suffered Wounds.</p>
       display: true
       abilityType: determination
       traits: []
@@ -638,7 +642,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!4ksnE7sEC8CFpw78.DcxgvNHhrNwoebDk"
-  - name: "Annihilation: Explodes"
+  - name: Explodes
     type: ability
     _id: oyACEh1twWZwOcWG
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -649,9 +653,9 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>When this Threat is destroyed, roll 1d6. On an Icon, each creature within 6m suffers 1d3 Mortal Wounds.</p>
+      description: <p>When this Threat is destroyed, roll 1d6. On a roll of a 6, each creature within 6m suffers 1d3 Mortal Wounds.</p>
       display: true
-      abilityType: ""
+      abilityType: annihilation
       traits: []
       damage:
         base: 0

@@ -8,10 +8,10 @@ system:
   dn: "5"
   type: ""
   specification: ""
-  description: <p>Affects enemies within a Blast (6). Each enemy hit suffers 1d3 Mortal Wounds and the Poisoned (4) condition; while Poisoned they suffer 1d3 Mortal Wounds at the start of each turn. <em>Potency:</em> [1] +1 Poisoned rating. [3] +1 Mortal Wound (initial and each turn).</p>
+  description: <p>The Psyker belches forth a wind of plague that blows through his foes, choking them and leaving only diseased, maggot-bloated corpses in its wake. This affects enemies within a Blast (6). Each enemy hit suffers 1d3 Mortal Wounds and the Poisoned (4) condition. While they remain Poisoned, creatures affected suffer 1d3 Mortal Wounds at the start of each turn.</p>
   effect: ""
   cost: 0
-  activation: Full Action
+  activation: full
   duration: Instant
   range: 18m
   multiTarget: false
@@ -21,6 +21,11 @@ system:
     base: 0
     bonus: 0
     rank: none
+    enabled: true
+    otherDamage:
+      mortal: 1d3
+      wounds: "0"
+      shock: "0"
   ed:
     base: 0
     bonus: 0
@@ -36,7 +41,19 @@ system:
     mortalWounds: ""
     wounds: ""
     shock: ""
-  potency: []
+  potency:
+    - cost: 1
+      description: Add +1 to the rating of the Poisoned effect.
+      initial: ""
+      property: ""
+      single: false
+      value: ""
+    - cost: 3
+      description: Add +1 to the number of Mortal Wounds inflicted by the power’s initial effect, and each turn.
+      initial: "0"
+      property: damage.bonus.mortal
+      single: false
+      value: "1"
   test:
     dn: null
     type: ""

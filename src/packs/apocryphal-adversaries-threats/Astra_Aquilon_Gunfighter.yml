@@ -244,7 +244,7 @@ system:
       fourth: T
       fifth: T
   resources:
-    ruin: 0
+    ruin: 1
   corruption:
     current: 0
   notes: <p>Aquilon Gunfighter — a close-quarters duellist wielding paired Hot-Shot Laspistols.</p>
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: IMPERIUM
     type: keyword
     _id: dDxWEiGDgQhwNhqW
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/ui/aquila-white.webp
     system:
       description: <p>A servant of the Imperium.</p>
     effects: []
@@ -297,7 +298,7 @@ items:
   - name: ASTRA MILITARUM
     type: keyword
     _id: SAgzg0JAMl8etfLX
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/astra-militarum.svg
     system:
       description: <p>A soldier of the Imperial Guard.</p>
     effects: []
@@ -310,7 +311,7 @@ items:
   - name: MILITARUM TEMPESTUS
     type: keyword
     _id: 93grav1atelqY8vs
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/astra-militarum.svg
     system:
       description: <p>An elite Tempestus Scion (Storm Trooper).</p>
     effects: []
@@ -381,11 +382,7 @@ items:
       traits:
         - name: pistol
         - name: paired
-          custom: true
-          display: Paired
         - name: reliable
-          custom: true
-          display: Reliable
       upgrades: []
     effects: []
     folder: null
@@ -410,7 +407,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 7
+        base: 3
         bonus: 0
         rank: none
       ed:
@@ -446,7 +443,7 @@ items:
     _id: xBM0seqRPiQLVVc9
     img: modules/wng-core/assets/icons/weapons/grenade.webp
     system:
-      quantity: 1
+      quantity: 2
       rarity: common
       description: <p>2 grenades. Thrown 16m. Salvo —.</p>
       value: 0
@@ -468,15 +465,15 @@ items:
         base: 0
         bonus: 0
         rank: none
-      category: ranged
+      category: grenade-missile
       range:
         short: 0
-        medium: 0
-        long: 0
+        medium: 16
+        long: 16
         melee: 0
-        thrown: null
+        thrown: 4
       ammo: ""
-      salvo: null
+      salvo: 0
       traits:
         - name: blast
           rating: 6
@@ -515,15 +512,15 @@ items:
         base: -2
         bonus: 0
         rank: none
-      category: ranged
+      category: grenade-missile
       range:
         short: 0
-        medium: 0
-        long: 0
+        medium: 16
+        long: 16
         melee: 0
-        thrown: null
+        thrown: 4
       ammo: ""
-      salvo: null
+      salvo: 0
       traits:
         - name: blast
           rating: 2
@@ -603,7 +600,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!fcQFL6mK32TkrYaA.SLK9UoZFBmv7qoMb"
-  - name: "Battlecry: Rapid Insertion"
+  - name: Rapid Insertion
     type: ability
     _id: 5IQlbtOf0RuE8ZPJ
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -614,7 +611,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Nominate up to three Drop Points anywhere under open sky. Deploy Tempestus Aquilons within 3m of any one point via grav-chute. Any landing out of enemy line of sight may attempt a Stealth test to gain a Stealth Score.</p>
+      description: <p>Nominate up to three Drop Points anywhere on the battlefield under open sky. Deploy any Tempestus Aquilons to within 3m of any one of those points, using their grav-chute. Any which land out of line of sight of the enemy may attempt a Stealth test to gain a Stealth Score.</p>
       display: true
       abilityType: battlecry
       traits: []
@@ -644,7 +641,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!fcQFL6mK32TkrYaA.5IQlbtOf0RuE8ZPJ"
-  - name: "Ruin: Overcharged Las-Cells"
+  - name: Overcharged Las-Cells
     type: ability
     _id: 9OS8pWVpZIlBUyjc
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -653,7 +650,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>When this Threat makes a ranged attack, you may spend 1 Ruin to add the Mortal (1) quality to a Hot-Shot Las weapon. The Threat must reload after this attack.</p>
       display: true
@@ -685,7 +682,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!fcQFL6mK32TkrYaA.9OS8pWVpZIlBUyjc"
-  - name: "Reaction: Gunfighter"
+  - name: Gunfighter
     type: ability
     _id: gwxYnG0btT1JzmVT
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -696,7 +693,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>When this Threat is targeted by a ranged attack, it may make a single ranged attack with hot-shot laspistols at the attacker (no attack options). Resolve after determining if the enemy hits, before rolling damage.</p>
+      description: <p>When this Threat is targeted by a ranged attack, they may make a single ranged attack with hot-shot laspistols at the attacker. This may not use any attack options. Resolve this attack after determining if the enemy hits, but before rolling for damage.</p>
       display: true
       abilityType: reaction
       traits: []

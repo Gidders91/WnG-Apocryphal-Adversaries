@@ -15,23 +15,8 @@ system:
   traits:
     list:
       - name: bike
-        rating: ""
-        type: ""
-        custom: "true"
-        display: Bike
-        description: ""
-      - name: gyrostabilised
-        rating: ""
-        type: ""
-        custom: "true"
-        display: Gyro-Stabilised
-        description: ""
-      - name: opentopped
-        rating: ""
-        type: ""
-        custom: "true"
-        display: Open-Topped
-        description: ""
+      - name: gyroStabilised
+      - name: openTopped
   combat:
     defence:
       bonus: 0
@@ -56,13 +41,14 @@ prototypeToken:
   prependAdjective: false
   texture:
     src: icons/svg/target.svg
-    scaleX: 4
-    scaleY: 4
+    scaleX: 1
+    scaleY: 1
     offsetX: 0
     offsetY: 0
     rotation: 0
   width: 4
   height: 4
+  depth: 4
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -84,7 +70,7 @@ items:
   - name: CHAOS
     type: keyword
     _id: 94aOsoO31H8P2cEk
-    img: icons/svg/target.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A creature of Chaos.</p>
     effects: []
@@ -97,7 +83,7 @@ items:
   - name: DAEMON
     type: keyword
     _id: iAC1suvcCpOb3C0z
-    img: icons/svg/target.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A daemon of the Warp.</p>
     effects: []
@@ -110,9 +96,10 @@ items:
   - name: SLAANESH
     type: keyword
     _id: Ivi9kqaSoNLxFSC9
-    img: icons/svg/target.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A daemon of Slaanesh.</p>
+      group: MARK OF CHAOS
     effects: []
     folder: null
     sort: 0
@@ -123,7 +110,7 @@ items:
   - name: CHARIOT
     type: keyword
     _id: rH9IJHv1VQT05Pur
-    img: icons/svg/target.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A daemonic chariot.</p>
     effects: []
@@ -140,7 +127,7 @@ items:
     system:
       quantity: 1
       rarity: rare
-      description: ""
+      description: "<p>Fixed damage: Strength is not added.</p>"
       value: 0
       keywords: ""
       equipped: true
@@ -149,6 +136,7 @@ items:
         bonus: 0
         rank: none
       damage:
+        attribute: ""
         base: 12
         bonus: 0
         rank: none
@@ -172,8 +160,6 @@ items:
       traits:
         - name: spread
         - name: reaping
-          custom: true
-          display: Reaping
       upgrades: []
     effects: []
     folder: null

@@ -248,6 +248,18 @@ system:
   corruption:
     current: 0
   notes: <p>Astra Militarum Vox-Operator — relays orders and coordinates fire; can call down a final artillery strike when slain.</p>
+  mob:
+    value: null
+    abilities:
+      list:
+        - uuid: ""
+          id: wxf2C1vmOzRRcdxf
+          name: Human Waves
+          requiredMob: 1
+        - uuid: ""
+          id: WAXSksuwUYOdzlfN
+          name: Bring It Down!
+          requiredMob: 1
 prototypeToken:
   name: Astra Militarum Vox-Operator
   displayName: 20
@@ -263,6 +275,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +297,7 @@ items:
   - name: IMPERIUM
     type: keyword
     _id: EZ7MdgRBcMMFJEfw
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/ui/aquila-white.webp
     system:
       description: <p>A servant of the Imperium of Man.</p>
     effects: []
@@ -297,7 +310,7 @@ items:
   - name: ASTRA MILITARUM
     type: keyword
     _id: lefNLLP2GHa5Idto
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/astra-militarum.svg
     system:
       description: <p>A soldier of the Imperial Guard.</p>
     effects: []
@@ -310,9 +323,10 @@ items:
   - name: "[REGIMENT]"
     type: keyword
     _id: DSsMVWGM8gb7pt6n
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/astra-militarum.svg
     system:
       description: <p>Replace with the regiment keyword (Cadian, Catachan, Krieg, Mordian, Tallarn, Valhallan, Vostroyan&hellip;).</p>
+      group: REGIMENT
     effects: []
     folder: null
     sort: 0
@@ -323,7 +337,7 @@ items:
   - name: COMMAND SQUAD
     type: keyword
     _id: BzgoZEIHIAZsaVY9
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/astra-militarum.svg
     system:
       description: <p>A member of a Company Command Squad.</p>
     effects: []
@@ -395,8 +409,6 @@ items:
         - name: rapidFire
           rating: 1
         - name: reliable
-          custom: true
-          display: Reliable
       upgrades: []
     effects: []
     folder: null
@@ -421,7 +433,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 5
+        base: 2
         bonus: 0
         rank: none
       ed:
@@ -477,15 +489,15 @@ items:
         base: 0
         bonus: 0
         rank: none
-      category: ranged
+      category: grenade-missile
       range:
         short: 0
-        medium: 0
-        long: 0
+        medium: 12
+        long: 12
         melee: 0
-        thrown: 12
+        thrown: 4
       ammo: ""
-      salvo: null
+      salvo: 0
       traits:
         - name: blast
           rating: 6
@@ -505,7 +517,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>This Threat carries a Master Vox (extends the range of Vox-Caster command effects).</p>
+      description: <p>This Threat carries a @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.icIC4S94Pa7V4okc]{Master Vox}.</p>
       display: true
     effects: []
     folder: null
@@ -546,8 +558,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        dn: 3
+        type: skill
+        self: true
+        specification: tech
     effects: []
     folder: null
     sort: 0
@@ -555,7 +569,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!US7Zl1jfNBJtVupP.L62LEUse8d5nDfl7"
-  - name: "Annihilation: Fire on My Position"
+  - name: Fire on My Position
     type: ability
     _id: U8SmwkVobPmWO3Zz
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -564,16 +578,25 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
-      description: "<p>You may spend 1 Ruin when this Threat is slain to call in an artillery strike aimed at the Vox-Caster — a ranged attack at Ballistic Skill 6: Artillery 12 +4ED / AP -1 / Blast (3d3+1) / Inflict (Pinning).</p>"
+      description: "<p>You may spend 1 Ruin when this Threat is slain to call in an artillery strike aimed at the Vox-Caster. This is a ranged attack with a Ballistic Skill of 6, and the following profile: Artillery: 12 +4ED / AP -1 / Blast (3d3+1), Inflict (Pinning).</p>"
       display: true
       abilityType: annihilation
-      traits: []
+      traits:
+        - name: blast
+          rating: 3d3+1
+        - name: inflict
+          rating: Pinned
       damage:
-        base: 0
+        base: 12
         bonus: 0
         rank: none
+        enabled: true
+        ed:
+          base: 4
+        ap:
+          base: -1
       ed:
         base: 0
         bonus: 0
@@ -596,7 +619,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!US7Zl1jfNBJtVupP.U8SmwkVobPmWO3Zz"
-  - name: "Mob: Human Waves"
+  - name: Human Waves
     type: ability
     _id: wxf2C1vmOzRRcdxf
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -637,7 +660,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!US7Zl1jfNBJtVupP.wxf2C1vmOzRRcdxf"
-  - name: "Mob: Bring It Down!"
+  - name: Bring It Down!
     type: ability
     _id: WAXSksuwUYOdzlfN
     img: modules/wng-core/assets/icons/abilities/ability.webp

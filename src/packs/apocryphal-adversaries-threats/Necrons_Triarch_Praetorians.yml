@@ -58,7 +58,7 @@ system:
     athletics:
       label: SKILL.ATHLETICS
       attribute: strength
-      rating: 0
+      rating: 1
       base: 0
       bonus: 0
       cost: 0
@@ -74,7 +74,7 @@ system:
     ballisticSkill:
       label: SKILL.BALLISTIC_SKILL
       attribute: agility
-      rating: 0
+      rating: 4
       base: 0
       bonus: 0
       cost: 0
@@ -82,7 +82,7 @@ system:
     cunning:
       label: SKILL.CUNNING
       attribute: fellowship
-      rating: 1
+      rating: 6
       base: 0
       bonus: 0
       cost: 0
@@ -90,7 +90,7 @@ system:
     deception:
       label: SKILL.DECEPTION
       attribute: fellowship
-      rating: 1
+      rating: 6
       base: 0
       bonus: 0
       cost: 0
@@ -98,7 +98,7 @@ system:
     insight:
       label: SKILL.INSIGHT
       attribute: fellowship
-      rating: 1
+      rating: 6
       base: 0
       bonus: 0
       cost: 0
@@ -106,7 +106,7 @@ system:
     intimidation:
       label: SKILL.INTIMIDATION
       attribute: willpower
-      rating: 0
+      rating: 3
       base: 0
       bonus: 0
       cost: 0
@@ -114,7 +114,7 @@ system:
     investigation:
       label: SKILL.INVESTIGATION
       attribute: intellect
-      rating: 1
+      rating: 6
       base: 0
       bonus: 0
       cost: 0
@@ -122,7 +122,7 @@ system:
     leadership:
       label: SKILL.LEADERSHIP
       attribute: willpower
-      rating: 0
+      rating: 3
       base: 0
       bonus: 0
       cost: 0
@@ -130,7 +130,7 @@ system:
     medicae:
       label: SKILL.MEDICAE
       attribute: intellect
-      rating: 1
+      rating: 6
       base: 0
       bonus: 0
       cost: 0
@@ -138,7 +138,7 @@ system:
     persuasion:
       label: SKILL.PERSUASION
       attribute: fellowship
-      rating: 1
+      rating: 6
       base: 0
       bonus: 0
       cost: 0
@@ -146,7 +146,7 @@ system:
     pilot:
       label: SKILL.PILOT
       attribute: agility
-      rating: 0
+      rating: 4
       base: 0
       bonus: 0
       cost: 0
@@ -154,7 +154,7 @@ system:
     psychicMastery:
       label: SKILL.PSYCHIC_MASTERY
       attribute: willpower
-      rating: 0
+      rating: 3
       base: 0
       bonus: 0
       cost: 0
@@ -162,7 +162,7 @@ system:
     scholar:
       label: SKILL.SCHOLAR
       attribute: intellect
-      rating: 1
+      rating: 6
       base: 0
       bonus: 0
       cost: 0
@@ -170,7 +170,7 @@ system:
     stealth:
       label: SKILL.STEALTH
       attribute: agility
-      rating: 0
+      rating: 4
       base: 0
       bonus: 0
       cost: 0
@@ -178,7 +178,7 @@ system:
     survival:
       label: SKILL.SURVIVAL
       attribute: willpower
-      rating: 0
+      rating: 3
       base: 0
       bonus: 0
       cost: 0
@@ -186,7 +186,7 @@ system:
     tech:
       label: SKILL.TECH
       attribute: intellect
-      rating: 1
+      rating: 6
       base: 0
       bonus: 0
       cost: 0
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -345,7 +346,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 11
+        base: 3
         bonus: 0
         rank: none
       ed:
@@ -483,7 +484,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 11
+        base: 3
         bonus: 0
         rank: none
       ed:
@@ -506,8 +507,7 @@ items:
       traits:
         - name: parry
         - name: mortal
-          custom: true
-          display: Mortal (1)
+          rating: "1"
       upgrades: []
     effects: []
     folder: null
@@ -524,7 +524,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Ancient Machines: Necrons cannot suffer Shock. When a Necron rolls Determination, negated Wounds are ignored rather than causing Shock.</p>"
+      description: <p>The frailties of flesh are a distant memory at best for the Necrons.</p><p>Necrons cannot suffer Shock. When a Necron rolls Determination, negated Wounds are ignored, rather than causing Shock.</p>
       display: true
     effects: []
     folder: null
@@ -541,7 +541,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Living Metal: when rolling Determination, if this Threat rolls more Icons than needed to negate the damage, it heals one previously lost Wound for each surplus Icon, up to its maximum Wounds.</p>"
+      description: <p>The composite materials that comprise this Necron’s skeletal form are all but impervious to destruction, and even reform over time, ensuring that little can lay these ancient beings low.</p><p>When rolling Determination, if this Threat rolls more Icons than are needed to negate the damage dealt, the Threat heals one previously lost Wound for each surplus Icon, up to their normal maximum Wounds.</p>
       display: true
     effects: []
     folder: null
@@ -567,7 +567,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!zRrCg36CgPf3q2hn.81ZPEQJ463wr4G9J"
-  - name: "Ruin: Judgement of the Triarch"
+  - name: Judgement of the Triarch
     type: ability
     _id: BWjJ2rPzuHEAdaC7
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -576,11 +576,11 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>When the Threat makes a shooting or interaction attack, spend 1 Ruin to add +Tier bonus dice to its attack and the next attacks of all other TRIARCH Threats within 15m.</p>
       display: true
-      abilityType: ""
+      abilityType: ruin
       traits: []
       damage:
         base: 0
@@ -619,7 +619,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Spend 1 Ruin to roll 8d6. Ancient Machines. Living Metal.</p>
+      description: <p>Spend 1 Ruin to roll 8d6. @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-threats.Actor.zRrCg36CgPf3q2hn.Item.DljA0cFlYJE10evY]{Ancient Machines}. @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-threats.Actor.zRrCg36CgPf3q2hn.Item.YeNtgSJfZn6kJWoL]{Living Metal}. Excess Icons rolled heal previously suffered Wounds.</p>
       display: true
       abilityType: determination
       traits: []
@@ -649,7 +649,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!zRrCg36CgPf3q2hn.dSMx9BLhN3Lwxpde"
-  - name: "Annihilation: Reanimation Protocols"
+  - name: Reanimation Protocols
     type: ability
     _id: Sf0VPdu0p8rvdBpI
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -660,9 +660,9 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Reanimation Protocols. When this Threat dies, roll 2d6; it heals 1 Wound for each Icon rolled (Exalted Icons heal 2). If it heals none, its remains vanish.</p>
+      description: <p>Roll 2d6 when this Threat dies; it heals 1 Wound for each Icon rolled.</p>
       display: true
-      abilityType: ""
+      abilityType: annihilation
       traits: []
       damage:
         base: 0

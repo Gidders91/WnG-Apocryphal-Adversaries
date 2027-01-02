@@ -207,14 +207,14 @@ system:
       bonus: 0
       total: 0
     resilience:
-      bonus: -5
+      bonus: 0
       total: 0
     wounds:
       value: 0
       bonus: 0
       max: 23
     determination:
-      bonus: -2
+      bonus: 0
       total: 0
     shock:
       value: 0
@@ -228,7 +228,7 @@ system:
       total: 0
     size: huge
     speed: 12
-    fly: 0
+    fly: 12
     passiveAwareness:
       bonus: 0
       total: 0
@@ -244,10 +244,10 @@ system:
       fourth: A
       fifth: A
   resources:
-    ruin: 0
+    ruin: 13
   corruption:
     current: 0
-  notes: <p>Vashtorr the Arkifane — the daemon demigod of the Forge of Souls, master of Daemon Engines and weapons; serves Chaos Undivided. (Printed Resilience 14, low for its Toughness/armour — reproduced as printed; Daemonic Aura adds a *4 invulnerable AR.)</p>
+  notes: <p>Vashtorr the Arkifane — the daemon demigod of the Forge of Souls, master of Daemon Engines and weapons; serves Chaos Undivided. (Daemonic Aura adds a *4 invulnerable AR.)</p>
 prototypeToken:
   name: Vashtorr the Arkifane
   displayName: 20
@@ -256,13 +256,14 @@ prototypeToken:
   prependAdjective: false
   texture:
     src: icons/creatures/magical/construct-iron-stomping-yellow.webp
-    scaleX: 3
-    scaleY: 3
+    scaleX: 1
+    scaleY: 1
     offsetX: 0
     offsetY: 0
     rotation: 0
   width: 3
   height: 3
+  depth: 3
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: CHAOS
     type: keyword
     _id: UVYU8AMEmZWS3MWM
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A servant of the Dark Gods.</p>
     effects: []
@@ -297,7 +298,7 @@ items:
   - name: DAEMON
     type: keyword
     _id: 0r6sCRFW3XCJpLWr
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A daemon of the warp.</p>
     effects: []
@@ -310,7 +311,7 @@ items:
   - name: MONSTER
     type: keyword
     _id: hQZzwAgW9rThJeHR
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A monstrous creature.</p>
     effects: []
@@ -323,7 +324,7 @@ items:
   - name: DEMIGOD
     type: keyword
     _id: bzg05L0ueRmzPe5u
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A daemonic demigod.</p>
     effects: []
@@ -336,7 +337,7 @@ items:
   - name: HERETEK
     type: keyword
     _id: RSEyYjWOKkxsmDAG
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A master of the Dark Mechanicum.</p>
     effects: []
@@ -384,7 +385,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 21
+        base: 8
         bonus: 0
         rank: none
       ed:
@@ -473,7 +474,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>When an enemy within 18m attempts a ranged attack against Vashtorr, count all the range values of their ranged weapons as half (round up) their normal values.</p>
+      description: <p>When an enemy within 18m attempts to make a ranged attack against Vashtorr, count all the range values of their ranged weapons as half (round up) their normal values.</p>
       display: true
     effects: []
     folder: null
@@ -490,7 +491,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>This Threat may use Ruin Actions and has 13 Personal Ruin. Also see Dark Pacts.</p>
+      description: <p>This Threat may take Ruin Actions and has 13 personal Ruin. Also, see @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.ODFLcR2IorotSapl]{Dark Pacts}.</p>
       display: true
     effects: []
     folder: null
@@ -507,7 +508,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Vashtorr has an Armour Rating of *4 (invulnerable) in addition to its Unholy Artifice armour.</p>
+      description: <p>Vashtorr has an Armour Rating of *4 in addition to its armour listed above.</p>
       display: true
     effects: []
     folder: null
@@ -541,7 +542,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Immune to the Fear, Terror, Pinned, and Staggered conditions.</p>
+      description: <p>This Threat is immune to the Fear, Terror, Pinned, and Staggered conditions.</p>
       display: true
     effects: []
     folder: null
@@ -558,7 +559,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>While an allied DAEMON ENGINE is within 6m of Vashtorr, it adds +Tier ED to the damage of all its weapons.</p>
+      description: <p>While an allied DAEMON ENGINE is within 6m of Vashtorr, it adds +Tier ED to the damage of all of its weapons.</p>
       display: true
     effects: []
     folder: null
@@ -567,7 +568,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!LvJ1M2xkli1RStNb.1KMbEa87C3OfTS08"
-  - name: "Battlecry: Daemonic Terror"
+  - name: Daemonic Terror
     type: ability
     _id: V0DyDvprcF3jIm8f
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -578,7 +579,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Anyone who can see this Threat must make a DN 5 Terror Test.</p>
+      description: <p>Anyone who can see this Threat must make a DN5 Terror Test.</p>
       display: true
       abilityType: battlecry
       traits: []
@@ -599,8 +600,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        self: false
+        dn: 5
+        type: resolve
+        specification: terror
     effects: []
     folder: null
     sort: 0
@@ -619,7 +622,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Tech Interaction Attacks from Vashtorr may target Vehicles, rolling against the Pilot skill of the vehicle’s PILOT; on success the vehicle is also Restrained.</p>
+      description: <p>Tech Interaction Attacks from Vashtorr may target Vehicles, rolling against the Pilot skill of the vehicle’s PILOT. If successful, in addition to other effects, the vehicle is Restrained.</p>
       display: true
       abilityType: action
       traits: []
@@ -649,7 +652,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!LvJ1M2xkli1RStNb.OyU7B0cx1r1K4HIP"
-  - name: "Ruin: Cogitated Fates"
+  - name: Cogitated Fates
     type: ability
     _id: 0xVXSxuRgc0Gp22V
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -660,7 +663,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>As a Ruin Action, select a single CHAOS vehicle, a CHAOS MONSTER, up to 5 CHAOS elites, or a CHAOS mob within 12m. On the selected allies’ next ranged attacks, they gain +Tier bonus dice.</p>
+      description: <p>As a Ruin Action, Vashtorr may select a single CHAOS vehicle, a CHAOS MONSTER, up to 5 CHAOS elites, or a CHAOS mob within 12m. On the selected allies next ranged attacks, they gain +Tier bonus dice.</p>
       display: true
       abilityType: ruin
       traits: []
@@ -690,7 +693,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!LvJ1M2xkli1RStNb.0xVXSxuRgc0Gp22V"
-  - name: "Annihilation: Forge-Hot Demise"
+  - name: Forge-Hot Demise
     type: ability
     _id: lvGtAcNlwb42kEB8
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -701,14 +704,23 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Vashtorr’s physical form detonates: a Blast (6) centred on his body, inflicting 13 +6ED damage, AP -1, Inflict (On Fire).</p>"
+      description: <p>Vashtorr’s physical form detonates. This is a Blast (6) centred on Vashtorr’s body, inflicting 13+ 6ED damage with AP -1, and the Inflict (On Fire) quality.</p>
       display: true
       abilityType: annihilation
-      traits: []
+      traits:
+        - name: blast
+          rating: "6"
+        - name: inflict
+          rating: On Fire
       damage:
-        base: 0
+        base: 13
         bonus: 0
         rank: none
+        enabled: true
+        ed:
+          base: 6
+        ap:
+          base: -1
       ed:
         base: 0
         bonus: 0
@@ -742,7 +754,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Body of Unholy Artifice. Spend 1 Ruin to roll 9d6. The Threat may roll Determination against Mortal Wounds and may re-roll any die which rolls 1.</p>
+      description: <p>Body of Unholy Artifice. Spend 1 Ruin to roll 11d6. The Threat may roll Determination against Mortal Wounds and may re-roll any die which rolls 1.</p>
       display: true
       abilityType: determination
       traits: []
@@ -772,6 +784,47 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!LvJ1M2xkli1RStNb.KWgZ0FeCY9UjDxJC"
+  - name: Dark Pacts
+    type: ability
+    _id: wgzd92Lx3JUDpjlw
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: "<p>Beseeching the Chaos Gods with fanatical fervour, the vile Heretic Astartes pray for diabolic boons, promising the vilest of offerings in return for their power.</p><p>HERETIC ASTARTES Threats may invoke a Dark Pact as a Ruin Action. Choose one of the Pact Boons listed below, and roll 1d6: if the roll is a 1, the Threat suffers 1d3+Tier Mortal Wounds, as the Gods’ favours exact a deadly price. Determination may not be rolled against Mortal Wounds suffered in this way, even if the Threat could normally roll Determination against Mortal Wounds.</p><p>Some of the Boons below grant additional benefits if the Threat possesses a particular [MARK OF CHAOS].</p><p>Blood for the Blood God: The Threat makes a Charge action. KHORNE Threats also add +Tier dice to the attack.</p><p>Graceful Killer: The Threat makes a melee attack, and the weapon used gains the Rending (2) trait for this attack. SLAANESH Threats add +2ED to the attack’s damage for each Exalted Icon shifted to increase damage.</p><p>Implacable: The Threat makes a normal move. Until the end of the Threat’s next turn, they ignore the effects of being Wounded, and cannot suffer the Hindered or Vulnerable conditions. NURGLE Threats also recover 1d3+Tier Wounds.</p><p>Protected by Fate: The Threat makes a normal move. Their Defence is increased by +1 against ranged attacks until the start of their next turn. Ranged attacks against TZEENTCH Threats suffer a Complication if the Wrath Die rolls any Failure.</p>"
+      display: true
+      abilityType: ruin
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 1
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!LvJ1M2xkli1RStNb.wgzd92Lx3JUDpjlw"
 effects: []
 sort: 0
 ownership:

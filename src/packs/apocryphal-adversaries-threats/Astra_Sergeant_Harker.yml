@@ -207,7 +207,7 @@ system:
       bonus: 0
       total: 0
     resilience:
-      bonus: 1
+      bonus: 0
       total: 0
     wounds:
       value: 0
@@ -244,7 +244,7 @@ system:
       fourth: A
       fifth: A
   resources:
-    ruin: 0
+    ruin: 3
   corruption:
     current: 0
   notes: <p>Gunnery Sergeant “Stonetooth” Harker — the impossibly resilient Catachan heavy-weapon specialist who wields his Heavy Bolter “Payback” one-handed.</p>
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: IMPERIUM
     type: keyword
     _id: wrd85x0Ciqd4zMe1
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/ui/aquila-white.webp
     system:
       description: <p>A servant of the Imperium.</p>
     effects: []
@@ -297,7 +298,7 @@ items:
   - name: ASTRA MILITARUM
     type: keyword
     _id: TaILofWhKr2XKSQ3
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/astra-militarum.svg
     system:
       description: <p>A soldier of the Imperial Guard.</p>
     effects: []
@@ -310,9 +311,10 @@ items:
   - name: CATACHAN
     type: keyword
     _id: sotkLCPCiu6bXFii
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/astra-militarum.svg
     system:
-      description: <p>Of a Catachan jungle-fighter regiment.</p>
+      description: <p>Of a Catachan jungle-fighter regiment.</p><p>CATACHAN regiments tend to have the @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.IdlOwxeeIpOq9AXs]{Brutal Strength} Regimental Doctrine.</p>
+      group: REGIMENT
     effects: []
     folder: null
     sort: 0
@@ -323,7 +325,7 @@ items:
   - name: VETERAN
     type: keyword
     _id: 8mpLhqELzzsRGmW4
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/astra-militarum.svg
     system:
       description: <p>A hardened veteran.</p>
     effects: []
@@ -422,7 +424,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 9
+        base: 3
         bonus: 0
         rank: none
       ed:
@@ -458,7 +460,7 @@ items:
     _id: io3RiH5j2Lw12b11
     img: modules/wng-core/assets/icons/weapons/grenade.webp
     system:
-      quantity: 1
+      quantity: 2
       rarity: common
       description: <p>2 grenades. Thrown 20m.</p>
       value: 0
@@ -480,15 +482,15 @@ items:
         base: 0
         bonus: 0
         rank: none
-      category: ranged
+      category: grenade-missile
       range:
         short: 0
-        medium: 0
-        long: 0
+        medium: 20
+        long: 20
         melee: 0
-        thrown: null
+        thrown: 3.3333333333333335
       ammo: ""
-      salvo: null
+      salvo: 0
       traits:
         - name: blast
           rating: 6
@@ -527,15 +529,15 @@ items:
         base: -2
         bonus: 0
         rank: none
-      category: ranged
+      category: grenade-missile
       range:
         short: 0
-        medium: 0
-        long: 0
+        medium: 20
+        long: 20
         melee: 0
-        thrown: null
+        thrown: 3.3333333333333335
       ammo: ""
-      salvo: null
+      salvo: 0
       traits:
         - name: blast
           rating: 2
@@ -623,7 +625,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Harker may issue orders as per Voice of Command, but only to other CATACHAN VETERANs.</p>
+      description: <p>Harker may issue orders as per @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-threats.Actor.pepQ8Rwums4RDlwP.Item.dIF8v9p1YyaJIiHc]{Voice of Command}, but only to other CATACHAN VETERANs.</p>
       display: true
     effects: []
     folder: null
@@ -632,7 +634,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!pepQ8Rwums4RDlwP.YibRf8OYxw1CvOKq"
-  - name: "Battlecry: Scout"
+  - name: Scout
     type: ability
     _id: ObJTTiqW2ebpXoog
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -684,7 +686,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>The Threat issues a single Order as an Action (Regimental Orders).</p>
+      description: <p>The Threat issues a single Order as an Action. The Threat may give Regimental Orders.</p>
       display: true
       abilityType: action
       traits: []
@@ -714,7 +716,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!pepQ8Rwums4RDlwP.dIF8v9p1YyaJIiHc"
-  - name: "Ruin: Into the Shadows"
+  - name: Into the Shadows
     type: ability
     _id: soAzbmbPwhshX1Zl
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -723,7 +725,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>Spend 1 Ruin to move up to the Threat’s Speed and attempt a Stealth test to create a Stealth Score as a Ruin Action.</p>
       display: true
@@ -766,7 +768,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Stonetooth. Roll 6d6. Harker does not need to spend Ruin to roll Determination, and does not suffer Shock for wounds negated.</p>
+      description: <p>Stonetooth. Roll 6d6. Harker does not need to spend Ruin to roll Determination, and he does not suffer Shock for wounds negated.</p>
       display: true
       abilityType: determination
       traits: []
@@ -796,6 +798,252 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!pepQ8Rwums4RDlwP.m2ocwSqvWrCIhiYy"
+  - name: First Rank, Fire! Second Rank, Fire!
+    type: ability
+    _id: KZPOy2pCVwbCuZk6
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The target Threat immediately makes a ranged attack, but they may only make these attacks with lasguns, lascarbines, or hot-shot lasguns. These attacks are counted as a Salvo attack, gain one of the benefits of having spent ammunition, and they gain the Sustained quality (each Exalted Icon rolled on the attack grants the attack one additional die; extra dice may not themselves generate bonus dice).</p>
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 1
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!pepQ8Rwums4RDlwP.KZPOy2pCVwbCuZk6"
+  - name: Take Aim!
+    type: ability
+    _id: TijdfrSf7qrL4cgd
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The target Threat immediately makes a ranged attack, which counts as being aimed. In addition, the attack’s AP is improved by 1 (i.e., from AP -1 to AP -2).</p>
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 2
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!pepQ8Rwums4RDlwP.TijdfrSf7qrL4cgd"
+  - name: Fix Bayonets!
+    type: ability
+    _id: FqYZMFFthm1Tad2B
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The target Threat immediately makes a Charge action. The attack made during this action gains +2ED and improves its AP by 1 (i.e., from AP -1 to AP -2).</p>
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 3
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!pepQ8Rwums4RDlwP.FqYZMFFthm1Tad2B"
+  - name: Take Cover!
+    type: ability
+    _id: yfQR1QQ1LO36oYDB
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The target Threat makes a normal move towards cover. Once in cover, the Threat’s Defence is increased by an additional +1 (over and above the normal benefits of cover) until the start of that Threat’s next turn.</p>
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 4
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!pepQ8Rwums4RDlwP.yfQR1QQ1LO36oYDB"
+  - name: Move! Move! Move!
+    type: ability
+    _id: HR0teyY6QMryTEk0
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The Threat makes an immediate Run move, increasing their Speed by +1d3 for this action.</p>
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 5
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!pepQ8Rwums4RDlwP.HR0teyY6QMryTEk0"
+  - name: Suppression Fire!
+    type: ability
+    _id: 5gvVUfDqi0wcdevM
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The Threat makes an Interaction Attack using Ballistic Skill using one of its ranged weapons, against the enemy’s Resolve. The weapon’s normal range, and range modifiers apply. If the attack is successful, the enemy is Pinned as well as either Hindered or Vulnerable.</p>
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 6
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!pepQ8Rwums4RDlwP.5gvVUfDqi0wcdevM"
 effects: []
 sort: 0
 ownership:

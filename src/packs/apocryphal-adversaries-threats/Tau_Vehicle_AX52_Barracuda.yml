@@ -15,29 +15,10 @@ system:
   traits:
     list:
       - name: flyer
-        rating: ""
-        type: ""
-        custom: "true"
-        display: Flyer
-        description: ""
-      - name: gyrostabilised
-        rating: ""
-        type: ""
-        custom: "true"
-        display: Gyro-Stabilised
-        description: ""
+      - name: gyroStabilised
       - name: sealed
-        rating: ""
-        type: ""
-        custom: "true"
-        display: Sealed
-        description: ""
-      - name: turboboost15
-        rating: ""
-        type: ""
-        custom: "true"
-        display: Turbo-Boost (15)
-        description: ""
+      - name: turboBoost
+        rating: 15
   combat:
     defence:
       bonus: 0
@@ -62,13 +43,14 @@ prototypeToken:
   prependAdjective: false
   texture:
     src: icons/svg/target.svg
-    scaleX: 4
-    scaleY: 4
+    scaleX: 1
+    scaleY: 1
     offsetX: 0
     offsetY: 0
     rotation: 0
   width: 4
   height: 4
+  depth: 4
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -133,7 +115,7 @@ items:
     system:
       quantity: 1
       rarity: common
-      description: <p>Profile from the T’au weapons table.</p>
+      description: ""
       value: 0
       keywords: ""
       equipped: true
@@ -150,22 +132,24 @@ items:
         bonus: 0
         rank: none
       ap:
-        base: -1
+        base: 0
         bonus: 0
         rank: none
       category: ranged
       range:
-        short: 12
-        medium: 24
-        long: 36
+        short: 18
+        medium: 36
+        long: 54
         melee: 0
         thrown: null
       ammo: ""
-      salvo: 6
+      salvo: 4
       traits:
-        - name: assault
         - name: rapidFire
-          rating: 3
+          rating: 2
+        - name: mounted
+          custom: true
+          display: Mounted (Large)
       upgrades: []
     effects: []
     folder: null
@@ -181,7 +165,7 @@ items:
     system:
       quantity: 1
       rarity: common
-      description: <p>Profile from the T’au weapons table.</p>
+      description: ""
       value: 0
       keywords: ""
       equipped: true
@@ -198,22 +182,24 @@ items:
         bonus: 0
         rank: none
       ap:
-        base: -1
+        base: 0
         bonus: 0
         rank: none
       category: ranged
       range:
-        short: 12
-        medium: 24
-        long: 36
+        short: 18
+        medium: 36
+        long: 54
         melee: 0
         thrown: null
       ammo: ""
-      salvo: 6
+      salvo: 4
       traits:
-        - name: assault
         - name: rapidFire
-          rating: 3
+          rating: 2
+        - name: mounted
+          custom: true
+          display: Mounted (Large)
       upgrades: []
     effects: []
     folder: null
@@ -229,7 +215,7 @@ items:
     system:
       quantity: 1
       rarity: common
-      description: <p>Profile from the T’au weapons table.</p>
+      description: ""
       value: 0
       keywords: ""
       equipped: true
@@ -238,7 +224,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 12
+        base: 13
         bonus: 0
         rank: none
       ed:
@@ -251,17 +237,19 @@ items:
         rank: none
       category: ranged
       range:
-        short: 9
-        medium: 18
-        long: 27
+        short: 18
+        medium: 36
+        long: 54
         melee: 0
         thrown: null
       ammo: ""
-      salvo: 6
+      salvo: 12
       traits:
-        - name: assault
         - name: rapidFire
-          rating: 3
+          rating: 6
+        - name: mounted
+          custom: true
+          display: Mounted (Huge)
       upgrades: []
     effects: []
     folder: null
@@ -308,8 +296,6 @@ items:
       salvo: 2
       traits:
         - name: barrage
-          custom: true
-          display: Barrage
         - name: blast
           rating: "2"
         - name: heavy
@@ -360,8 +346,6 @@ items:
       salvo: 2
       traits:
         - name: barrage
-          custom: true
-          display: Barrage
         - name: blast
           rating: "2"
         - name: heavy
@@ -430,7 +414,7 @@ items:
     system:
       quantity: 1
       rarity: common
-      description: "<p>Option: replaces the Railgun. (Profile from the T’au weapons table.)</p>"
+      description: "<p>Option: replaces the Railgun.</p>"
       value: 0
       keywords: ""
       equipped: false
@@ -439,7 +423,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 16
+        base: 15
         bonus: 0
         rank: none
       ed:
@@ -447,21 +431,26 @@ items:
         bonus: 0
         rank: none
       ap:
-        base: -4
+        base: -2
         bonus: 0
         rank: none
       category: ranged
       range:
-        short: 9
-        medium: 18
-        long: 27
+        short: 30
+        medium: 60
+        long: 90
         melee: 0
         thrown: null
       ammo: ""
-      salvo: 1
+      salvo: 4
       traits:
-        - name: assault
-        - name: melta
+        - name: barrage
+        - name: blast
+          rating: 6
+        - name: mounted
+          custom: true
+          display: Mounted (Gargantuan)
+        - name: supercharge
       upgrades: []
     effects: []
     folder: null
@@ -477,7 +466,7 @@ items:
     system:
       quantity: 1
       rarity: common
-      description: <p>Option. (Profile from the T’au weapons table.)</p>
+      description: <p>Option.</p>
       value: 0
       keywords: ""
       equipped: false
@@ -486,28 +475,32 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 12
+        base: 20
         bonus: 0
         rank: none
       ed:
-        base: 1
+        base: 5
         bonus: 0
         rank: none
       ap:
-        base: 0
+        base: -4
         bonus: 0
         rank: none
       category: ranged
       range:
-        short: 6
-        medium: 12
-        long: 18
+        short: 24
+        medium: 48
+        long: 72
         melee: 0
         thrown: null
       ammo: ""
-      salvo: 1
+      salvo: 2
       traits:
-        - name: pistol
+        - name: mortal
+          rating: 1
+        - name: mounted
+          custom: true
+          display: Mounted (Huge)
       upgrades: []
     effects: []
     folder: null
@@ -523,7 +516,7 @@ items:
     system:
       quantity: 1
       rarity: common
-      description: <p>Guided one-shot missile (fired at a Marked target). Profile approximate — verify against the T’au weapons table.</p>
+      description: <p>Guided one-shot missile (fired at a Marked target).</p>
       value: 0
       keywords: ""
       equipped: false
@@ -532,11 +525,11 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 16
+        base: 18
         bonus: 0
         rank: none
       ed:
-        base: 3
+        base: 4
         bonus: 0
         rank: none
       ap:
@@ -554,8 +547,10 @@ items:
       salvo: 0
       traits:
         - name: guided
+        - name: indirect
+        - name: mounted
           custom: true
-          display: Guided
+          display: Mounted (Large)
         - name: oneshot
           custom: true
           display: One Shot Only
@@ -574,7 +569,7 @@ items:
     system:
       quantity: 1
       rarity: common
-      description: "<p>The vehicle is fitted with holographic/electromagnetic decoy projectors: it adds +2 to its Defence.</p>"
+      description: <p>The vehicle is fitted with a system of projectors that cast holographic and electromagnetic decoys over an area around the vehicle, interfering with enemy attacks. The vehicle adds +2 to its Defence.</p>
       value: 0
       keywords: ""
       effect: ""

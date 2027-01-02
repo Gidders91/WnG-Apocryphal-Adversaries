@@ -214,7 +214,7 @@ system:
       bonus: 0
       max: 13
     determination:
-      bonus: 2
+      bonus: 0
       total: 0
     shock:
       value: 0
@@ -244,7 +244,7 @@ system:
       fourth: A
       fifth: A
   resources:
-    ruin: 0
+    ruin: 5
   corruption:
     current: 0
   notes: <p>Callidus Assassin — the most subtle of Imperial assassins, masters of deceit and the shape-changing Polymorphine drug.</p>
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: IMPERIUM
     type: keyword
     _id: VYgjLbmjqujnCoMC
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/ui/aquila-white.webp
     system:
       description: <p>A servant of the Imperium.</p>
     effects: []
@@ -297,7 +298,7 @@ items:
   - name: OFFICIO ASSASSINORUM
     type: keyword
     _id: 5DfYhU3YuQqBWUMI
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/ui/aquila-white.webp
     system:
       description: <p>An Imperial assassin of the Officio Assassinorum.</p>
     effects: []
@@ -345,7 +346,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 10
+        base: 5
         bonus: 0
         rank: none
       ed:
@@ -366,9 +367,7 @@ items:
       ammo: ""
       salvo: 0
       traits:
-        - name: warpweapon
-          custom: true
-          display: Warp Weapon
+        - name: warpWeapons
       upgrades: []
     effects: []
     folder: null
@@ -393,7 +392,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 8
+        base: 3
         bonus: 0
         rank: none
       ed:
@@ -415,11 +414,9 @@ items:
       salvo: 0
       traits:
         - name: inflict
-          custom: true
-          display: Inflict (Poisoned 5)
+          rating: Poisoned 5
         - name: mortal
-          custom: true
-          display: Mortal (1d3)
+          rating: 1d3
         - name: rending
           rating: 3
       upgrades: []
@@ -512,7 +509,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!Mv8slpUU4aWlym2X.k0G1AJJ1WW7ov0Lg"
-  - name: "Battlecry: Polymorphine"
+  - name: Polymorphine
     type: ability
     _id: QSMhEt2YYahUyl7o
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -523,7 +520,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Roll a Deception test and generate a Stealth Score from it. The Threat is in disguise while the Stealth Score is 1 or higher.</p>
+      description: <p>Roll a Deception test and generate a Stealth Score from that test. The Threat is in disguise while the Stealth Score is 1 or higher.</p>
       display: true
       abilityType: battlecry
       traits: []
@@ -553,7 +550,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!Mv8slpUU4aWlym2X.QSMhEt2YYahUyl7o"
-  - name: "Ruin: Hit and Run"
+  - name: Hit and Run
     type: ability
     _id: na6QT7CC5CinqQ20
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -562,7 +559,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>As a Ruin Action, spend 1 Ruin to make a melee attack with a Poisoned Blade, then make a normal move without provoking Reflexive Attacks.</p>
       display: true

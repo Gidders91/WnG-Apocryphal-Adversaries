@@ -114,7 +114,7 @@ system:
     investigation:
       label: SKILL.INVESTIGATION
       attribute: intellect
-      rating: 6
+      rating: 5
       base: 0
       bonus: 0
       cost: 0
@@ -201,20 +201,20 @@ system:
       total: 0
   combat:
     defense:
-      bonus: 1
+      bonus: 0
       total: 0
     defence:
-      bonus: 1
+      bonus: 0
       total: 0
     resilience:
-      bonus: 1
+      bonus: 0
       total: 0
     wounds:
       value: 0
       bonus: 0
       max: 12
     determination:
-      bonus: 2
+      bonus: 0
       total: 0
     shock:
       value: 0
@@ -244,7 +244,7 @@ system:
       fourth: A
       fifth: A
   resources:
-    ruin: 0
+    ruin: 5
   corruption:
     current: 0
   notes: <p>Anathema Psykana Knight-Centura — the null-witch leaders of the Sisters of Silence, peerless hunters of the witch and the sorcerer.</p>
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: IMPERIUM
     type: keyword
     _id: A6LO2nDg7RIWltu9
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/ui/aquila-white.webp
     system:
       description: <p>A servant of the Imperium.</p>
     effects: []
@@ -297,7 +298,7 @@ items:
   - name: ADEPTUS ASTRA TELEPATHICA
     type: keyword
     _id: qqLJq15mzOVtu1DM
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/ui/aquila-white.webp
     system:
       description: <p>Of the Adeptus Astra Telepathica.</p>
     effects: []
@@ -310,7 +311,7 @@ items:
   - name: ANATHEMA PSYKANA
     type: keyword
     _id: quQwi7jEKjwo28WP
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/ui/aquila-white.webp
     system:
       description: <p>A Sister of Silence (Anathema Psykana) — a psychic null.</p>
     effects: []
@@ -320,14 +321,14 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!qdGhfUApK3L60REw.quQwi7jEKjwo28WP"
-  - name: Vratine Armour & Voidsheen Cloak
+  - name: Vratine Armour
     type: armour
     _id: IYK2a2eWUoXfiTbH
     img: modules/wng-core/assets/icons/armour/armour.webp
     system:
       quantity: 1
       rarity: common
-      description: <p>Vratine Armour 5 AR; Voidsheen Cloak adds +2 Resilience vs Blast.</p>
+      description: <p>5 AR.</p>
       value: 0
       keywords: ""
       equipped: true
@@ -342,6 +343,30 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!qdGhfUApK3L60REw.IYK2a2eWUoXfiTbH"
+  - name: Voidsheen Cloak
+    type: armour
+    _id: zS8TivF2i6vUO1QZ
+    img: modules/wng-core/assets/icons/armour/armour.webp
+    system:
+      quantity: 1
+      rarity: common
+      description: <p>*1 AR. Adds +2 Resilience against Blast attacks.</p>
+      value: 0
+      keywords: ""
+      equipped: true
+      rating: 1
+      base: 0
+      traits:
+        - name: powerField
+        - name: shield
+      invulnerable: true
+    effects: []
+    folder: null
+    sort: 0
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!qdGhfUApK3L60REw.zS8TivF2i6vUO1QZ"
   - name: Executioner Greatblade
     type: weapon
     _id: 0XZQqH5bRZGP5zTe
@@ -358,7 +383,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 13
+        base: 6
         bonus: 0
         rank: none
       ed:
@@ -417,15 +442,15 @@ items:
         base: 0
         bonus: 0
         rank: none
-      category: ranged
+      category: grenade-missile
       range:
         short: 0
-        medium: 0
-        long: 0
+        medium: 28
+        long: 28
         melee: 0
-        thrown: null
+        thrown: 4
       ammo: ""
-      salvo: null
+      salvo: 0
       traits:
         - name: blast
           rating: 6
@@ -465,7 +490,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>This Threat may not be affected by Psychic Powers, and any PSYKER attempting or targeting a psychic power within 10m adds +4 DN.</p>
+      description: <p>This Threat may not be affected by Psychic Powers, and any PSYKER attempting or targeting a psychic power within 10m add +4 DN.</p>
       display: true
     effects: []
     folder: null
@@ -525,7 +550,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!qdGhfUApK3L60REw.7D0RgXpKslIKZmPu"
-  - name: "Battlecry: Abomination"
+  - name: Abomination
     type: ability
     _id: YiOYFoAbNfEvmXdf
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -557,8 +582,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        self: false
+        dn: 4
+        type: resolve
+        specification: fear
     effects: []
     folder: null
     sort: 0
@@ -566,7 +593,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!qdGhfUApK3L60REw.YiOYFoAbNfEvmXdf"
-  - name: "Reaction: Creeping Dread"
+  - name: Creeping Dread
     type: ability
     _id: t7SceRsLeItRDOIh
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -575,9 +602,9 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
-      description: <p>When an enemy makes an attack while within 8m, the Threat may spend 1 Ruin to inflict the Hindered (2) condition on the attacker as a Reflexive Action.</p>
+      description: <p>When an enemy makes an attack while within 8 metres, the Threat may spend 1 Ruin to inflict the Hindered (2) condition on the attacker as a Reflexive Action.</p>
       display: true
       abilityType: reaction
       traits: []

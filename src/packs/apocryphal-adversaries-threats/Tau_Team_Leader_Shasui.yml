@@ -244,7 +244,7 @@ system:
       fourth: T
       fifth: T
   resources:
-    ruin: 0
+    ruin: 1
   corruption:
     current: 0
   notes: <p>Fire Caste Team Leader Shas’ui — a veteran Shas’ui who leads a Fire Warriors team rather than piloting a battlesuit (the Strike chassis with leadership and a markerlight option).</p>
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -313,6 +314,7 @@ items:
     img: icons/svg/target.svg
     system:
       description: <p>Replace with the Sept keyword (Bork’an, Dal’yth, Farsight Enclaves, Sa’cea, T’au, Vior’la&hellip;).</p>
+      group: SEPT
     effects: []
     folder: null
     sort: 0
@@ -396,7 +398,7 @@ items:
     system:
       quantity: 1
       rarity: common
-      description: "<p>Special: not a damaging weapon. On a hit, place the Marked condition on the target (a ranged attack vs a Marked target gains +2 bonus dice; Guided weapons can auto-fire at Marked targets). See page 6.</p>"
+      description: "<p>Special: A successful attack with a Markerlight inflicts one instance of the Marked condition on the target. A character with a markerlight may fire the markerlight as part of a multi-action which includes another ranged attack with a different weapon.</p><p>MARKED: A ranged attack against a Marked character gains an additional +2 bonus dice. An instance of the Marked condition is removed when a ranged attack is made using a T’AU EMPIRE weapon against the character. A character removes all instances of the Marked condition on them at the end of their turn.</p>"
       value: 0
       keywords: ""
       equipped: false
@@ -427,8 +429,6 @@ items:
       salvo: 0
       traits:
         - name: markerlight
-          custom: true
-          display: Markerlight
       upgrades: []
     effects: []
     folder: null
@@ -442,7 +442,7 @@ items:
     _id: IAmOVkLh6dcQpPv5
     img: modules/wng-core/assets/icons/weapons/ranged-weapon.webp
     system:
-      quantity: 1
+      quantity: 2
       rarity: common
       description: <p>2 ammo. Salvo —. Enemies hit are Blinded until the end of their next turn.</p>
       value: 0
@@ -464,15 +464,15 @@ items:
         base: 0
         bonus: 0
         rank: none
-      category: ranged
+      category: grenade-missile
       range:
-        short: 8
+        short: 0
         medium: 8
         long: 8
         melee: 0
-        thrown: null
+        thrown: 4
       ammo: ""
-      salvo: null
+      salvo: 0
       traits:
         - name: blast
           rating: "6"
@@ -584,7 +584,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Ta’lissera Bonding Ritual: when this Threat attempts a Resolve or Conviction test and rolls a 6 on its Wrath die, the test automatically succeeds regardless of how many icons were rolled. See page 6.</p>"
+      description: <p>The Ta’lissera is a T’au ceremony which bonds teams of colleagues or comrades together, whereby unity and loyalty are pledged to one another. This is commonly performed by Fire caste warriors and Earth caste work teams.</p><p>Whenever a T’AU EMPIRE Threat with this ability attempts a Resolve or Conviction test, and rolls a 6 on their Wrath die, then the test is automatically successful, regardless of how many icons were rolled.</p>
       display: true
     effects: []
     folder: null
@@ -618,7 +618,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>When this Threat uses the Relentless Fusillade, Breach & Clear, or Recon Sweep ability, it also affects a single mob or up to 6 allies who must also possess that ability.</p>
+      description: <p>When this Threat uses the Relentless Fusillade, Breach and Clear, or Recon Sweep ability, it also affects a single mob or up to 6 allies, who must also possess that ability.</p>
       display: true
     effects: []
     folder: null
@@ -627,7 +627,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!UfbonMgqyIQTmpdw.RfSL87DUPwrjEQmv"
-  - name: "Ruin: Relentless Fusillade"
+  - name: Relentless Fusillade
     type: ability
     _id: jyfznAFtj30ea4WA
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -636,7 +636,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>When this Threat makes a ranged attack with its Pulse Rifle, spend 1 Ruin to add bonus dice equal to the game’s Tier to the attack, and improve the AP by 1.</p>
       display: true
@@ -668,7 +668,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!UfbonMgqyIQTmpdw.jyfznAFtj30ea4WA"
-  - name: "Wrath: Pulse Onslaught"
+  - name: Pulse Onslaught
     type: ability
     _id: pwFZhGgRI6DFvpnN
     img: modules/wng-core/assets/icons/abilities/ability.webp

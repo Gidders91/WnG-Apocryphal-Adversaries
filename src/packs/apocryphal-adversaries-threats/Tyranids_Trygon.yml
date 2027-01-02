@@ -221,10 +221,10 @@ system:
       bonus: 0
       max: 0
     resolve:
-      bonus: 1
+      bonus: 0
       total: 0
     conviction:
-      bonus: -1
+      bonus: 0
       total: 0
     size: gargantuan
     speed: 9
@@ -256,13 +256,14 @@ prototypeToken:
   prependAdjective: false
   texture:
     src: icons/creatures/reptiles/snake-fangs-bite-green-yellow.webp
-    scaleX: 4
-    scaleY: 4
+    scaleX: 1
+    scaleY: 1
     offsetX: 0
     offsetY: 0
     rotation: 0
   width: 4
   height: 4
+  depth: 4
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -300,6 +301,7 @@ items:
     img: icons/svg/biohazard.svg
     system:
       description: <p>Replace with the Hive Fleet keyword (Behemoth, Gorgon, Hydra, Jormungandr, Kraken, Kronos, Leviathan&hellip;).</p>
+      group: HIVE FLEET
     effects: []
     folder: null
     sort: 0
@@ -405,7 +407,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 18
+        base: 4
         bonus: 0
         rank: none
       ed:
@@ -427,8 +429,6 @@ items:
       salvo: 0
       traits:
         - name: paired
-          custom: true
-          display: Paired
         - name: spread
       upgrades: []
     effects: []
@@ -445,7 +445,7 @@ items:
     system:
       quantity: 1
       rarity: common
-      description: <p>Range 3.</p>
+      description: "<p>Range 3.</p><p>Fixed damage: Strength is not added.</p>"
       value: 0
       keywords: ""
       equipped: true
@@ -454,6 +454,7 @@ items:
         bonus: 0
         rank: none
       damage:
+        attribute: ""
         base: 10
         bonus: 0
         rank: none
@@ -476,8 +477,7 @@ items:
       salvo: 0
       traits:
         - name: inflict
-          custom: true
-          display: Inflict (Poisoned 5)
+          rating: Poisoned 5
       upgrades: []
     effects: []
     folder: null
@@ -502,7 +502,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 17
+        base: 3
         bonus: 0
         rank: none
       ed:
@@ -548,7 +548,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 17
+        base: 3
         bonus: 0
         rank: none
       ed:
@@ -585,7 +585,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Instinctive Behaviour (Feed): unless within range of a Synapse Creature, at the start of its turn the creature must pass a DN3 Resolve test or become Frenzied and rampage toward the nearest prey. See page 5.</p>"
+      description: <p>Unless controlled or coordinated by the domineering will of the Hive Mind, many Tyranid organisms will revert to animalistic instincts.</p><p>At the start of the creature’s turn, it must pass a Resolve test (DN 3) or act according to that instinct; if the Resolve test is passed, the creature may act freely. If the creature is part of a mob, then the whole mob makes a single Resolve test.</p><p>Tyranids with the Feed instinct are driven by a voracious need to attack and consume, and they will rampage towards the nearest prey without thought for anything but sating appetites that will never be satisfied. A Tyranid with the Feed instinct becomes Frenzied.</p>
       display: true
     effects: []
     folder: null
@@ -619,7 +619,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Monstrous Creature: This Threat is immune to the Fear, Pinned, and Staggered conditions.</p>"
+      description: <p>This Threat is immune to the Fear, Pinned, and Staggered conditions.</p>
       display: true
     effects: []
     folder: null
@@ -636,7 +636,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Second Strike: this Threat reduces the Multi-Attack penalty by 2 DN, as though it had the Dual Wield Talent.</p>"
+      description: <p>This Threat reduces the Multi-Attack penalty by 2 DN, as though it had the Dual Wield Talent.</p>
       display: true
     effects: []
     folder: null
@@ -653,7 +653,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Trygons burrow at their normal speed and leave behind a tunnel large enough for other creatures to follow; they must surface before they can charge.</p>
+      description: <p>Trygons can travel beneath the ground, burrowing through earth and stone. A Trygon burrows at their normal speed, and it leaves behind a tunnel large and stable enough for other creatures to follow. They must surface before they can charge, however.</p>
       display: true
     effects: []
     folder: null
@@ -662,7 +662,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!qUMKFdKg8mtXPRg2.Hfrhx0TyPh6PV3jX"
-  - name: "Biomorph: Adrenal Glands"
+  - name: Adrenal Glands
     type: talent
     _id: 513SDuxtwMDqBpZP
     img: modules/wng-core/assets/icons/talents/talent.webp
@@ -670,7 +670,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Optional biomorph: +1 Speed.</p>"
+      description: <p>+1 Speed</p>
       display: true
     effects: []
     folder: null
@@ -679,7 +679,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!qUMKFdKg8mtXPRg2.513SDuxtwMDqBpZP"
-  - name: "Biomorph: Toxin Sacs"
+  - name: Toxin Sacs
     type: talent
     _id: 10d57AoHkgM8WgRt
     img: modules/wng-core/assets/icons/talents/talent.webp
@@ -687,7 +687,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Optional biomorph: add +1ED and Inflict (Poisoned 3) to melee attacks.</p>"
+      description: <p>Add +1ED and Inflict (Poisoned 3) to melee attacks.</p>
       display: true
     effects: []
     folder: null
@@ -696,7 +696,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!qUMKFdKg8mtXPRg2.10d57AoHkgM8WgRt"
-  - name: "Battlecry: Terrifying Presence"
+  - name: Terrifying Presence
     type: ability
     _id: AhXv97p1Y6CNohCJ
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -707,7 +707,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Anyone that can see this Threat must make a DN3 Terror test.</p>
+      description: <p>Anyone that can see this Threat must make a DN 3 Terror Test.</p>
       display: true
       abilityType: battlecry
       traits: []
@@ -728,8 +728,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        self: false
+        dn: 3
+        type: resolve
+        specification: terror
     effects: []
     folder: null
     sort: 0
@@ -737,7 +739,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!qUMKFdKg8mtXPRg2.AhXv97p1Y6CNohCJ"
-  - name: "Reaction: Sweeping Tail"
+  - name: Sweeping Tail
     type: ability
     _id: K4TMNWVC07dTJjBU
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -746,9 +748,9 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
-      description: <p>When an enemy moves or attacks while within 3m of the Trygon, it may spend 1 Ruin to make an attack with a Toxinspike, Biostatic Rattle, or Prehensile Pincer.</p>
+      description: <p>When an enemy moves or attacks while within 3m of the Trygon, it may spend 1 Ruin to make an attack with a Toxinspike, a Biostatic Rattle, or a Prehensile Pincer.</p>
       display: true
       abilityType: reaction
       traits: []
@@ -789,7 +791,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>You do not need to spend Ruin to roll Determination. Roll 10d6. Any Wounds negated by Determination are ignored instead of being converted to Shock.</p>
+      description: <p>You do not have to spend Ruin to roll Determination for this Threat. Roll 10d6. Any Wounds negated by Determination are ignored instead of being converted to Shock.</p>
       display: true
       abilityType: determination
       traits: []
@@ -819,7 +821,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!qUMKFdKg8mtXPRg2.fM0OUOs5euk1oHFF"
-  - name: "Annihilation: Death Throes"
+  - name: Death Throes
     type: ability
     _id: GGtd4O4I9iCK1q4Q
     img: modules/wng-core/assets/icons/abilities/ability.webp

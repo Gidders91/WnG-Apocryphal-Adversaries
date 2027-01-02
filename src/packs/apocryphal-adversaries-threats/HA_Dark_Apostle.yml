@@ -221,7 +221,7 @@ system:
       bonus: 0
       max: 12
     resolve:
-      bonus: 1
+      bonus: 0
       total: 0
     conviction:
       bonus: 0
@@ -244,7 +244,7 @@ system:
       fourth: A
       fifth: A
   resources:
-    ruin: 0
+    ruin: 3
   corruption:
     current: 0
   notes: <p>Dark Apostle — the priesthood of the Dark Gods, spreading the unholy word and acting as conduits for the Ruinous Powers.</p>
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: CHAOS
     type: keyword
     _id: DWw7Jn8wjGEGZkgC
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A servant of the Dark Gods.</p>
     effects: []
@@ -297,9 +298,10 @@ items:
   - name: "[MARK OF CHAOS]"
     type: keyword
     _id: y0VUflG90lxQuEcU
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>Replace with the Mark of a Dark God (Khorne/Tzeentch/Slaanesh/Nurgle), or UNDIVIDED — see common rules for the granted benefit.</p>
+      group: MARK OF CHAOS
     effects: []
     folder: null
     sort: 0
@@ -310,7 +312,7 @@ items:
   - name: HERETIC ASTARTES
     type: keyword
     _id: eQOyacrSl5PdmljZ
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A traitor Space Marine.</p>
     effects: []
@@ -323,9 +325,10 @@ items:
   - name: "[LEGION]"
     type: keyword
     _id: 4Z8jXQnRkwBZTRMv
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>Replace with the Legion/Warband keyword (Black Legion, Iron Warriors, Alpha Legion, etc.).</p>
+      group: LEGION
     effects: []
     folder: null
     sort: 0
@@ -336,7 +339,7 @@ items:
   - name: PRIEST
     type: keyword
     _id: MjgNScqv3CA1lusV
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A Dark Apostle who may invoke Chaos Prayers.</p>
     effects: []
@@ -349,7 +352,7 @@ items:
   - name: CHAMPION
     type: keyword
     _id: l6WPnOpzqaECqWFZ
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A champion who may take Ruin Actions.</p>
     effects: []
@@ -359,6 +362,28 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!qdoKIkzivjZ5bdbg.l6WPnOpzqaECqWFZ"
+  - name: Power Armour
+    type: armour
+    _id: cp38MJpxgN8v4kGb
+    img: modules/wng-core/assets/icons/armour/armour.webp
+    system:
+      quantity: 1
+      rarity: common
+      description: <p>5 AR.</p>
+      value: 0
+      keywords: ""
+      equipped: true
+      rating: 5
+      base: 0
+      traits: []
+      invulnerable: false
+    effects: []
+    folder: null
+    sort: 0
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!qdoKIkzivjZ5bdbg.cp38MJpxgN8v4kGb"
   - name: Sigil of Corruption
     type: armour
     _id: Fd2ZUkPjwWmtY1Ql
@@ -372,8 +397,9 @@ items:
       equipped: true
       rating: 4
       base: 0
-      traits: []
-      invulnerable: false
+      traits:
+        - name: powerField
+      invulnerable: true
     effects: []
     folder: null
     sort: 0
@@ -444,7 +470,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 13
+        base: 5
         bonus: 0
         rank: none
       ed:
@@ -467,8 +493,6 @@ items:
       traits:
         - name: brutal
         - name: corrupting
-          custom: true
-          display: Corrupting
       upgrades: []
     effects: []
     folder: null
@@ -482,7 +506,7 @@ items:
     _id: rhIcQArUUWGFRaVo
     img: modules/wng-core/assets/icons/weapons/grenade.webp
     system:
-      quantity: 1
+      quantity: 2
       rarity: common
       description: <p>2 grenades. Thrown 32m.</p>
       value: 0
@@ -504,15 +528,15 @@ items:
         base: 0
         bonus: 0
         rank: none
-      category: ranged
+      category: grenade-missile
       range:
         short: 0
-        medium: 0
-        long: 0
+        medium: 32
+        long: 32
         melee: 0
-        thrown: null
+        thrown: 4
       ammo: ""
-      salvo: null
+      salvo: 0
       traits:
         - name: blast
           rating: 6
@@ -529,7 +553,7 @@ items:
     _id: OTJNf72YTEvbwZlG
     img: modules/wng-core/assets/icons/weapons/grenade.webp
     system:
-      quantity: 1
+      quantity: 2
       rarity: common
       description: <p>2 grenades. Thrown 32m.</p>
       value: 0
@@ -551,15 +575,15 @@ items:
         base: -2
         bonus: 0
         rank: none
-      category: ranged
+      category: grenade-missile
       range:
         short: 0
-        medium: 0
-        long: 0
+        medium: 32
+        long: 32
         melee: 0
-        thrown: null
+        thrown: 4
       ammo: ""
-      salvo: null
+      salvo: 0
       traits:
         - name: blast
           rating: 4
@@ -596,7 +620,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>This Threat may use Ruin Actions and has 3 Personal Ruin. Also see Dark Pacts.</p>
+      description: <p>The Threat may use Ruin Actions and has 3 personal Ruin. Also, see @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.ODFLcR2IorotSapl]{Dark Pacts}.</p>
       display: true
     effects: []
     folder: null
@@ -613,7 +637,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Each time this Threat rolls an Exalted Icon on an attack against an enemy with the IMPERIUM keyword, it may immediately roll one additional die on that attack. These additional dice cannot themselves grant extra dice.</p>
+      description: <p>The seething hatred that Chaos Space Marines harbour for the Corpse Emperor and his weakling Imperium is a weapon unto itself.</p><p>Each time this Threat rolls an Exalted Icon on an attack against an enemy with the IMPERIUM keyword, it may immediately roll one additional die on that attack. These additional dice may not themselves grant extra dice.</p>
       display: true
     effects: []
     folder: null
@@ -630,7 +654,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>When making a ranged attack with a BOLT weapon with the Rapid Fire (X) trait, the Threat increases the trait’s rating by +Tier.</p>
+      description: <p>To a Chaos Space Marine, the boltgun is more than a weapon—it is an instrument of his anger and the bringer of death to his foes.</p><p>When making a ranged attack with a BOLT weapon with the Rapid Fire (X) trait, the Threat increases the trait’s rating by +Tier.</p>
       display: true
     effects: []
     folder: null
@@ -647,7 +671,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>This Threat has the bio-engineered implants of a Space Marine (W&G core rulebook), allowing unusual actions or a bonus die on certain actions.</p>
+      description: <p>Space Marines have an assortment of additional bioengineered implants and transgenic modifications which enable their superhuman feats.</p><p>As described in the Wrath &amp; Glory core rulebook, the @UUID[Compendium.wng-core.items.Item.aj0A4AgbByfcYXld]{Implants of a Space Marine} may allow them to take unusual actions or gain a bonus die on certain actions.</p>
       display: true
     effects: []
     folder: null
@@ -656,7 +680,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!qdoKIkzivjZ5bdbg.STQjfYpBgGgopQk6"
-  - name: "Battlecry: For the Dark Gods!"
+  - name: For the Dark Gods!
     type: ability
     _id: da4ePYYTw0SS7NTw
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -708,7 +732,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>As a Simple Action, attempt a Persuasion test to perform a Chaos Prayer (items pack). The Dark Apostle knows Dark Zealotry and one other Prayer (plus a god-specific prayer if Marked).</p>
+      description: "<p>The Dark Apostle may attempt a Persuasion test as a Simple Action to perform a Chaos Prayer. The Dark Apostle knows Dark Zealotry and one other Prayer.</p><p>Chaos Prayer: @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.YtZFtQXDli0FeREV]{Benediction of Darkness}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.UrHhldaRJOuR4hUf]{Blissful Devotion (Slaanesh)}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.51HMr14fqqIS1yU4]{Dark Zealotry}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.PlmuVEUXucqJ6f0M]{Feculent Beseechment (Nurgle)}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.xV50lMBJT47ALYv5]{Illusory Supplication}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.U1hEcSf7elL1BF9l]{Litany of Despair}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.UI3HqUmt6i3MxYu5]{Mutating Invocation (Tzeentch)}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.szoIcwBfpyckmHG4]{Omen of Potency}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.F0PpWHD8daxAafGN]{Soultearer Portent}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.lWwvzxKcZw0VP7KL]{Warp-sight Plea}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.SvIhihtoreikVkoe]{Wrathful Entreaty (Khorne)}</p>"
       display: true
       abilityType: action
       traits: []
@@ -729,8 +753,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        dn: 3
+        type: skill
+        self: true
+        specification: persuasion
     effects: []
     folder: null
     sort: 0
@@ -738,7 +764,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!qdoKIkzivjZ5bdbg.kTwSVzpHxu0GxsWD"
-  - name: "Ruin: Ruinous Invocation"
+  - name: Ruinous Invocation
     type: ability
     _id: 9Jmi3maBhOkB6iOk
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -820,6 +846,47 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!qdoKIkzivjZ5bdbg.EwkLYYuCVCWvsYOZ"
+  - name: Dark Pacts
+    type: ability
+    _id: BLqDBPYiw3uHpGEL
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: "<p>Beseeching the Chaos Gods with fanatical fervour, the vile Heretic Astartes pray for diabolic boons, promising the vilest of offerings in return for their power.</p><p>HERETIC ASTARTES Threats may invoke a Dark Pact as a Ruin Action. Choose one of the Pact Boons listed below, and roll 1d6: if the roll is a 1, the Threat suffers 1d3+Tier Mortal Wounds, as the Gods’ favours exact a deadly price. Determination may not be rolled against Mortal Wounds suffered in this way, even if the Threat could normally roll Determination against Mortal Wounds.</p><p>Some of the Boons below grant additional benefits if the Threat possesses a particular [MARK OF CHAOS].</p><p>Blood for the Blood God: The Threat makes a Charge action. KHORNE Threats also add +Tier dice to the attack.</p><p>Graceful Killer: The Threat makes a melee attack, and the weapon used gains the Rending (2) trait for this attack. SLAANESH Threats add +2ED to the attack’s damage for each Exalted Icon shifted to increase damage.</p><p>Implacable: The Threat makes a normal move. Until the end of the Threat’s next turn, they ignore the effects of being Wounded, and cannot suffer the Hindered or Vulnerable conditions. NURGLE Threats also recover 1d3+Tier Wounds.</p><p>Protected by Fate: The Threat makes a normal move. Their Defence is increased by +1 against ranged attacks until the start of their next turn. Ranged attacks against TZEENTCH Threats suffer a Complication if the Wrath Die rolls any Failure.</p>"
+      display: true
+      abilityType: ruin
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 1
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!qdoKIkzivjZ5bdbg.BLqDBPYiw3uHpGEL"
 effects: []
 sort: 0
 ownership:

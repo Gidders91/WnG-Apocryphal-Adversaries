@@ -201,20 +201,20 @@ system:
       total: 0
   combat:
     defense:
-      bonus: -1
+      bonus: 0
       total: 0
     defence:
-      bonus: -1
+      bonus: 0
       total: 0
     resilience:
-      bonus: -1
+      bonus: 0
       total: 0
     wounds:
       value: 0
       bonus: 0
       max: 10
     determination:
-      bonus: -1
+      bonus: 0
       total: 0
     shock:
       value: 0
@@ -244,10 +244,10 @@ system:
       fourth: A
       fifth: A
   resources:
-    ruin: 0
+    ruin: 5
   corruption:
     current: 0
-  notes: <p>Knight-Commander Pask — Cadia’s most renowned Leman Russ tank ace, who fights as an extension of his war machine. (Printed Defence 3, Resilience 7.)</p>
+  notes: <p>Knight-Commander Pask — Cadia’s most renowned Leman Russ tank ace, who fights as an extension of his war machine.</p>
 prototypeToken:
   name: Knight-Commander Pask
   displayName: 20
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: IMPERIUM
     type: keyword
     _id: TnYQ7BI54itH95Uy
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/ui/aquila-white.webp
     system:
       description: <p>A servant of the Imperium.</p>
     effects: []
@@ -297,7 +298,7 @@ items:
   - name: ASTRA MILITARUM
     type: keyword
     _id: vcEV9RYoBVWQkUqm
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/astra-militarum.svg
     system:
       description: <p>A soldier of the Imperial Guard.</p>
     effects: []
@@ -310,9 +311,10 @@ items:
   - name: CADIAN
     type: keyword
     _id: 4JAPKhfgt7r2IPl6
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/astra-militarum.svg
     system:
-      description: <p>Of a Cadian regiment.</p>
+      description: <p>Of a Cadian regiment.</p><p>CADIAN regiments tend to have the @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.sfggtkDpqhocxZaW]{Born Soldiers} Regimental Doctrine.</p>
+      group: REGIMENT
     effects: []
     folder: null
     sort: 0
@@ -323,7 +325,7 @@ items:
   - name: OFFICER
     type: keyword
     _id: 9iu2ZpnIDCrRQY3M
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/astra-militarum.svg
     system:
       description: <p>An Astra Militarum officer who may issue Orders.</p>
     effects: []
@@ -333,7 +335,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!284mEMZ1ebtrZgUX.9iu2ZpnIDCrRQY3M"
-  - name: Flak Armour & Refractor Field
+  - name: Flak Armour
     type: armour
     _id: DMdcPMP1i5qeVlG6
     img: modules/wng-core/assets/icons/armour/armour.webp
@@ -347,7 +349,7 @@ items:
       rating: 3
       base: 0
       traits: []
-      invulnerable: true
+      invulnerable: false
     effects: []
     folder: null
     sort: 0
@@ -355,6 +357,29 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!284mEMZ1ebtrZgUX.DMdcPMP1i5qeVlG6"
+  - name: Refractor Field
+    type: armour
+    _id: lW4uwXwG6yteWigB
+    img: modules/wng-core/assets/icons/armour/armour.webp
+    system:
+      quantity: 1
+      rarity: common
+      description: <p>*3 AR.</p>
+      value: 0
+      keywords: ""
+      equipped: true
+      rating: 3
+      base: 0
+      traits:
+        - name: powerField
+      invulnerable: true
+    effects: []
+    folder: null
+    sort: 0
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!284mEMZ1ebtrZgUX.lW4uwXwG6yteWigB"
   - name: Laspistol
     type: weapon
     _id: Kf5iLWw3N0kaDcRn
@@ -394,8 +419,6 @@ items:
       traits:
         - name: pistol
         - name: reliable
-          custom: true
-          display: Reliable
       upgrades: []
     effects: []
     folder: null
@@ -420,7 +443,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 5
+        base: 3
         bonus: 0
         rank: none
       ed:
@@ -525,7 +548,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>The PILOT and CREW of an ASTRA MILITARUM TANK gain bonus dice equal to ½ the number of Tank Crew (rounding up) operating the vehicle, as if they were a mob.</p>
+      description: <p>Due to close teamwork, the PILOT and CREW of an ASTRA MILTARUM TANK gain bonus dice equal to ½ the number of Tank Crew (rounding up) operating the vehicle as if they were a mob.</p>
       display: true
     effects: []
     folder: null
@@ -545,7 +568,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>The Threat issues one or two Orders as an Action (Mechanised Orders).</p>
+      description: <p>The Threat issues one or two Orders as an Action. The Threat may give Mechanised Orders.</p>
       display: true
       abilityType: action
       traits: []
@@ -575,7 +598,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!284mEMZ1ebtrZgUX.6CjAlNZ8mUPoI97R"
-  - name: "Ruin: Inspired Command"
+  - name: Inspired Command
     type: ability
     _id: 4ZoW38u7nNG3X2jX
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -584,9 +607,9 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
-      description: <p>Spend 1 Ruin and issue a single Order as a Ruin Action (Mechanised Orders).</p>
+      description: <p>The Threat spends 1 Ruin and issues a single Order as a Ruin Action. The Threat may give @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-threats.Actor.284mEMZ1ebtrZgUX.Item.6CjAlNZ8mUPoI97R]{Mechanised Orders}.</p>
       display: true
       abilityType: ruin
       traits: []
@@ -625,7 +648,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>When mounted in an ASTRA MILITARUM TANK, Pask may spend 1 Ruin to roll 10d6 against damage to the TANK, as if rolling Determination. Pask suffers 1 Shock for each Wound negated.</p>
       display: true
@@ -657,7 +680,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!284mEMZ1ebtrZgUX.UeI2j53fIlQEZJy2"
-  - name: "Annihilation: A Death Befitting an Officer"
+  - name: A Death Befitting an Officer
     type: ability
     _id: 32uzqsiAGOiOA79L
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -670,7 +693,7 @@ items:
       requirements: ""
       description: <p>If this Threat is slain due to their vehicle being destroyed, they may make a single attack with one of the vehicle’s weapons before they are killed.</p>
       display: true
-      abilityType: reaction
+      abilityType: annihilation
       traits: []
       damage:
         base: 0
@@ -709,7 +732,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Spend 1 Ruin to roll 3d6. This Threat may roll Determination against Mortal Wounds.</p>
+      description: <p>Spend 1 Ruin to roll 4d6. This Threat may roll Determination against Mortal Wounds.</p>
       display: true
       abilityType: determination
       traits: []
@@ -739,6 +762,254 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!284mEMZ1ebtrZgUX.RE0sizu6NSjqeyql"
+  - name: Pound Them to Dust!
+    type: ability
+    _id: 01F2HZqx32V9A5ij
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The vehicle makes a ranged attack with a weapon with the Blast (X) quality. The weapon’s Blast rating is increased by +Tier.</p>
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 1
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!284mEMZ1ebtrZgUX.01F2HZqx32V9A5ij"
+  - name: Full Throttle!
+    type: ability
+    _id: 7d5IptlmZCIhuyns
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The vehicle makes a single Breakneck Speed move and makes a ranged attack.</p>
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 2
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!284mEMZ1ebtrZgUX.7d5IptlmZCIhuyns"
+  - name: Gunners, Kill on Sight!
+    type: ability
+    _id: mY30l4XstBIky6dJ
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The vehicle makes a ranged attack with a weapon. This attack counts as aimed.</p>
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 3
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!284mEMZ1ebtrZgUX.mY30l4XstBIky6dJ"
+  - name: Blitz Them!
+    type: ability
+    _id: eMGgJrNhPpZRK9Ge
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The vehicle makes a single Breakneck Speed move and takes the Ram action.</p>
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 4
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!284mEMZ1ebtrZgUX.eMGgJrNhPpZRK9Ge"
+  - name: Shock and Awe!
+    type: ability
+    _id: AAfvkHXWvhJaXcj4
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The vehicle makes a normal move, and all enemies within 6m must pass a DN3 Terror test.</p>
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        self: false
+        dn: 3
+        type: resolve
+        specification: terror
+    effects: []
+    folder: null
+    sort: 5
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!284mEMZ1ebtrZgUX.AAfvkHXWvhJaXcj4"
+  - name: Pinning Fire!
+    type: ability
+    _id: 7jrpXyLvLtszcBef
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The vehicle makes a ranged attack. For this attack, the weapon gains the Inflict (Pinned) and Inflict (Staggered) qualities.</p>
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 6
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!284mEMZ1ebtrZgUX.7jrpXyLvLtszcBef"
 effects: []
 sort: 0
 ownership:

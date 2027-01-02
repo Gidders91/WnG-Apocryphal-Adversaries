@@ -244,7 +244,7 @@ system:
       fourth: T
       fifth: T
   resources:
-    ruin: 0
+    ruin: 1
   corruption:
     current: 0
   notes: <p>Arbites Gunner — provides heavy firepower with grenade launchers, heavy stubbers or restraining webbers.</p>
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: IMPERIUM
     type: keyword
     _id: aq8rL5TqYiNubJ4w
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/ui/aquila-white.webp
     system:
       description: <p>A servant of the Imperium.</p>
     effects: []
@@ -297,7 +298,7 @@ items:
   - name: ADEPTUS ARBITES
     type: keyword
     _id: cAbyKwZ09JgB1EnC
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/ui/aquila-white.webp
     system:
       description: <p>An officer of the Adeptus Arbites — the Imperium’s law enforcement.</p>
     effects: []
@@ -384,7 +385,7 @@ items:
     system:
       quantity: 1
       rarity: common
-      description: ""
+      description: "<p>Fixed damage: Strength is not added.</p>"
       value: 0
       keywords: ""
       equipped: true
@@ -393,6 +394,7 @@ items:
         bonus: 0
         rank: none
       damage:
+        attribute: ""
         base: 3
         bonus: 0
         rank: none
@@ -430,7 +432,7 @@ items:
     system:
       quantity: 1
       rarity: common
-      description: <p>2 grenades. Thrown 16m. Enemies hit become Blinded and Vulnerable (2).</p>
+      description: <p>2 grenades. Range as Launcher. Enemies hit become Blinded and Vulnerable (2).</p>
       value: 0
       keywords: ""
       equipped: true
@@ -452,13 +454,13 @@ items:
         rank: none
       category: ranged
       range:
-        short: 0
-        medium: 0
-        long: 0
+        short: 12
+        medium: 24
+        long: 36
         melee: 0
         thrown: null
       ammo: ""
-      salvo: null
+      salvo: 0
       traits:
         - name: blast
           rating: 6
@@ -477,7 +479,7 @@ items:
     system:
       quantity: 1
       rarity: common
-      description: <p>2 grenades. Thrown via Launcher.</p>
+      description: <p>2 grenades. Range as Launcher.</p>
       value: 0
       keywords: ""
       equipped: true
@@ -499,13 +501,13 @@ items:
         rank: none
       category: ranged
       range:
-        short: 0
-        medium: 0
-        long: 0
+        short: 12
+        medium: 24
+        long: 36
         melee: 0
         thrown: null
       ammo: ""
-      salvo: null
+      salvo: 0
       traits:
         - name: blast
           rating: 6
@@ -524,7 +526,7 @@ items:
     system:
       quantity: 1
       rarity: common
-      description: <p>2 grenades. Thrown via Launcher.</p>
+      description: <p>2 grenades. Range as Launcher.</p>
       value: 0
       keywords: ""
       equipped: true
@@ -546,13 +548,13 @@ items:
         rank: none
       category: ranged
       range:
-        short: 0
-        medium: 0
-        long: 0
+        short: 12
+        medium: 24
+        long: 36
         melee: 0
         thrown: null
       ammo: ""
-      salvo: null
+      salvo: 0
       traits:
         - name: blast
           rating: 4
@@ -652,8 +654,7 @@ items:
         - name: blast
           rating: 4
         - name: inflict
-          custom: true
-          display: Inflict (Restrained 4)
+          rating: Restrained 4
       upgrades: []
     effects: []
     folder: null
@@ -662,6 +663,54 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!4793pBkVB2MW9USh.EgT1isSf7fwK2Gvt"
+  - name: Grenade Launcher (Krak)
+    type: weapon
+    img: modules/wng-core/assets/icons/weapons/ranged-weapon.webp
+    system:
+      quantity: 1
+      rarity: common
+      description: ""
+      value: 0
+      keywords: ""
+      equipped: false
+      attack:
+        base: 0
+        bonus: 0
+        rank: none
+      damage:
+        base: 14
+        bonus: 0
+        rank: none
+      ed:
+        base: 5
+        bonus: 0
+        rank: none
+      ap:
+        base: -2
+        bonus: 0
+        rank: none
+      category: ranged
+      range:
+        short: 12
+        medium: 24
+        long: 36
+        melee: 0
+        thrown: null
+      ammo: ""
+      salvo: 0
+      traits:
+        - name: assault
+        - name: blast
+          rating: 4
+      upgrades: []
+    _id: qFrBAS6Y61eM7hkg
+    effects: []
+    folder: null
+    sort: 0
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!4793pBkVB2MW9USh.qFrBAS6Y61eM7hkg"
   - name: Champion
     type: talent
     _id: hiuQVddTmUIM2P8K
@@ -696,7 +745,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!4793pBkVB2MW9USh.IjS75nnzAJ0mXAOi"
-  - name: "Battlecry: Fist of Justice"
+  - name: Fist of Justice
     type: ability
     _id: NC0pGQ28tjuBASQ6
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -728,8 +777,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        self: false
+        dn: 3
+        type: resolve
+        specification: fear
     effects: []
     folder: null
     sort: 0

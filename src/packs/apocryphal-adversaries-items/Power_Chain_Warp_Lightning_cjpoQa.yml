@@ -8,7 +8,7 @@ system:
   dn: "6"
   type: ""
   specification: ""
-  description: <p>A ball of warp lightning careens across the battlefield. All enemies within range suffer 1 Mortal Wound. Each Wrath Critical rolled when activating this power increases the Mortal Wounds by +1; each Wrath Complication inflicts 1 Mortal Wound on the psyker. <em>Potency:</em> [3] +1 Mortal Wound.</p>
+  description: <p>The engineer hurls a ball of warp lightning that careens across the battlefield, striking one foe after another. All enemies within range suffer 1 Mortal Wound. Each Wrath Critical rolled when attempting to activate this psychic power increases the number of Mortal Wounds inflicted by +1, but each Wrath Complication rolled when attempting to activate this power inflicts 1 Mortal Wound on the psyker.</p>
   effect: ""
   cost: 0
   activation: action
@@ -21,6 +21,11 @@ system:
     base: 0
     bonus: 0
     rank: none
+    enabled: true
+    otherDamage:
+      mortal: "1"
+      wounds: "0"
+      shock: "0"
   ed:
     base: 0
     bonus: 0
@@ -36,7 +41,13 @@ system:
     mortalWounds: ""
     wounds: ""
     shock: ""
-  potency: []
+  potency:
+    - cost: 3
+      description: +1 Mortal Wound
+      initial: "0"
+      property: damage.bonus.mortal
+      single: false
+      value: "1"
   test:
     dn: null
     type: ""

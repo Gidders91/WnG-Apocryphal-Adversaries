@@ -244,7 +244,7 @@ system:
       fourth: A
       fifth: A
   resources:
-    ruin: 0
+    ruin: 7
   corruption:
     current: 0
   notes: <p>Lord Commander Solar Arcadian Leontus — supreme commander of the Astra Militarum in the Segmentum Solar, who rides to war on his cybernetic stallion Konstantin.</p>
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: IMPERIUM
     type: keyword
     _id: X8J3RZHSmEywXTwL
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/ui/aquila-white.webp
     system:
       description: <p>A servant of the Imperium.</p>
     effects: []
@@ -297,7 +298,7 @@ items:
   - name: ASTRA MILITARUM
     type: keyword
     _id: dUXuHsEm36yufegx
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/astra-militarum.svg
     system:
       description: <p>A soldier of the Imperial Guard.</p>
     effects: []
@@ -310,7 +311,7 @@ items:
   - name: OFFICER
     type: keyword
     _id: CpQij7shAuhwQ72Y
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/astra-militarum.svg
     system:
       description: <p>An Astra Militarum officer who may issue Orders.</p>
     effects: []
@@ -320,14 +321,14 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!A4aWHY7XanuSNWaj.CpQij7shAuhwQ72Y"
-  - name: Artificer Carapace & Refractor Helm
+  - name: Artificer Carapace
     type: armour
     _id: 8VTE5vd6O7NJtUmG
     img: modules/wng-core/assets/icons/armour/armour.webp
     system:
       quantity: 1
       rarity: common
-      description: <p>Artificer Carapace 5 AR; Refractor Helm provides *4 invulnerable AR as an alternative.</p>
+      description: <p>5 AR.</p>
       value: 0
       keywords: ""
       equipped: true
@@ -342,6 +343,29 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!A4aWHY7XanuSNWaj.8VTE5vd6O7NJtUmG"
+  - name: Refractor Helm
+    type: armour
+    _id: GUuzjHzgEHq2Fku6
+    img: modules/wng-core/assets/icons/armour/armour.webp
+    system:
+      quantity: 1
+      rarity: common
+      description: <p>*4 AR.</p>
+      value: 0
+      keywords: ""
+      equipped: true
+      rating: 4
+      base: 0
+      traits:
+        - name: powerField
+      invulnerable: true
+    effects: []
+    folder: null
+    sort: 0
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!A4aWHY7XanuSNWaj.GUuzjHzgEHq2Fku6"
   - name: Sol's Righteous Gaze
     type: weapon
     _id: fVelcN9XWP1VuAlN
@@ -404,7 +428,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 11
+        base: 7
         bonus: 0
         rank: none
       ed:
@@ -476,7 +500,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>ASTRA MILITARUM allies within 12m may use Lord Solar Leontus’ Conviction and Resolve scores instead of their own. Each affected ally may re-roll all 1s rolled on attacks and damage rolls.</p>
+      description: <p>ASTRA MILITARUM allies within 12m may use Lord Solar Leontus’ Conviction and Resolve scores instead of their own. Further, each affected ally may re-roll all 1s rolled on attacks and damage rolls.</p>
       display: true
     effects: []
     folder: null
@@ -496,7 +520,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>The Threat issues one, two, or three Orders as an Action (Regimental, Prefectus, and Mechanised Orders).</p>
+      description: <p>The Threat issues one, two, or three Orders as an Action. The Threat may give Regimental Orders, Prefectus Orders, and Mechanised Orders.</p>
       display: true
       abilityType: action
       traits: []
@@ -537,7 +561,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>As a simple action, choose a single ASTRA MILITARUM mob or vehicle within 6m. That mob or vehicle may re-roll all failures on its attacks in its next turn.</p>
+      description: <p>As a simple action, the Threat chooses a single ASTRA MILITARUM mob or vehicle within 6m. That mob or vehicle may re-roll all failures on its attacks in its next turn.</p>
       display: true
       abilityType: action
       traits: []
@@ -567,7 +591,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!A4aWHY7XanuSNWaj.aHkX2Qtb7ZNC0oEp"
-  - name: "Ruin: Inspired Command"
+  - name: Inspired Command
     type: ability
     _id: kGaWDIWqxNS5ioeR
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -576,9 +600,9 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
-      description: <p>Spend 1 Ruin and issue a single Order as a Ruin Action. The Threat may give Regimental Orders.</p>
+      description: <p>The Threat spends 1 Ruin and issues a single Order as a Ruin Action. The Threat may give @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-threats.Actor.A4aWHY7XanuSNWaj.Item.0r5GnD41KD2QM7Mj]{Regimental Orders}.</p>
       display: true
       abilityType: ruin
       traits: []
@@ -649,6 +673,746 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!A4aWHY7XanuSNWaj.pF1MqhA5yg5kFJwj"
+  - name: First Rank, Fire! Second Rank, Fire!
+    type: ability
+    _id: N1u43m9dAz6hE9jh
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The target Threat immediately makes a ranged attack, but they may only make these attacks with lasguns, lascarbines, or hot-shot lasguns. These attacks are counted as a Salvo attack, gain one of the benefits of having spent ammunition, and they gain the Sustained quality (each Exalted Icon rolled on the attack grants the attack one additional die; extra dice may not themselves generate bonus dice).</p>
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 1
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!A4aWHY7XanuSNWaj.N1u43m9dAz6hE9jh"
+  - name: Take Aim!
+    type: ability
+    _id: IjAv5f4PUa3p2o1Z
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The target Threat immediately makes a ranged attack, which counts as being aimed. In addition, the attack’s AP is improved by 1 (i.e., from AP -1 to AP -2).</p>
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 2
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!A4aWHY7XanuSNWaj.IjAv5f4PUa3p2o1Z"
+  - name: Fix Bayonets!
+    type: ability
+    _id: vEkPC4DShIbgxMME
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The target Threat immediately makes a Charge action. The attack made during this action gains +2ED and improves its AP by 1 (i.e., from AP -1 to AP -2).</p>
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 3
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!A4aWHY7XanuSNWaj.vEkPC4DShIbgxMME"
+  - name: Take Cover!
+    type: ability
+    _id: 0dRFBzeISJCn2huQ
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The target Threat makes a normal move towards cover. Once in cover, the Threat’s Defence is increased by an additional +1 (over and above the normal benefits of cover) until the start of that Threat’s next turn.</p>
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 4
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!A4aWHY7XanuSNWaj.0dRFBzeISJCn2huQ"
+  - name: Move! Move! Move!
+    type: ability
+    _id: puoQN0FAeGb7SJHJ
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The Threat makes an immediate Run move, increasing their Speed by +1d3 for this action.</p>
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 5
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!A4aWHY7XanuSNWaj.puoQN0FAeGb7SJHJ"
+  - name: Suppression Fire!
+    type: ability
+    _id: 3cMXLdy40Hu1piue
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The Threat makes an Interaction Attack using Ballistic Skill using one of its ranged weapons, against the enemy’s Resolve. The weapon’s normal range, and range modifiers apply. If the attack is successful, the enemy is Pinned as well as either Hindered or Vulnerable.</p>
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 6
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!A4aWHY7XanuSNWaj.3cMXLdy40Hu1piue"
+  - name: Forwards, for the Emperor!
+    type: ability
+    _id: TVNSAmrLtC9wlCGb
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The Threat makes a normal move and then makes a ranged attack.</p>
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 7
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!A4aWHY7XanuSNWaj.TVNSAmrLtC9wlCGb"
+  - name: Duty and Honour!
+    type: ability
+    _id: Xu0ivXIq2rq4lt8k
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The Threat attempts a single skill test which isn’t an attack.</p>
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 8
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!A4aWHY7XanuSNWaj.Xu0ivXIq2rq4lt8k"
+  - name: Get Back in the Fight!
+    type: ability
+    _id: 68Z2CfVfiPtLcWwC
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The Threat immediately Falls Back and makes a normal move.</p>
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 9
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!A4aWHY7XanuSNWaj.68Z2CfVfiPtLcWwC"
+  - name: At All Costs!
+    type: ability
+    _id: VhjmbERsbfehHnGz
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The Threat immediately makes a normal move, towards an objective chosen when this order was issued. Until the start of the Threat’s next turn, add +2 to Resilience and +2 dice to Determination.</p>
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 10
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!A4aWHY7XanuSNWaj.VhjmbERsbfehHnGz"
+  - name: Show Them Steel, Show Them Contempt!
+    type: ability
+    _id: t9OHbd7x9ZZmgPoq
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The Threat immediately makes a normal move. Until the start of the Threat’s next turn, add +2 to Resolve and Conviction.</p>
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 11
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!A4aWHY7XanuSNWaj.t9OHbd7x9ZZmgPoq"
+  - name: Remain Vigilant!
+    type: ability
+    _id: ecz9IJogRsZxpRkx
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The Threat immediately makes an Awareness test. Until the start of their next turn, the Threat’s Passive Awareness is increased by +Tier.</p>
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 12
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!A4aWHY7XanuSNWaj.ecz9IJogRsZxpRkx"
+  - name: Pound Them to Dust!
+    type: ability
+    _id: HpbUMOOiBMBchNJ9
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The vehicle makes a ranged attack with a weapon with the Blast (X) quality. The weapon’s Blast rating is increased by +Tier.</p>
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 13
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!A4aWHY7XanuSNWaj.HpbUMOOiBMBchNJ9"
+  - name: Full Throttle!
+    type: ability
+    _id: w08WU1qWXaDQNQ58
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The vehicle makes a single Breakneck Speed move and makes a ranged attack.</p>
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 14
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!A4aWHY7XanuSNWaj.w08WU1qWXaDQNQ58"
+  - name: Gunners, Kill on Sight!
+    type: ability
+    _id: QswmGiPvFSkSvpvy
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The vehicle makes a ranged attack with a weapon. This attack counts as aimed.</p>
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 15
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!A4aWHY7XanuSNWaj.QswmGiPvFSkSvpvy"
+  - name: Blitz Them!
+    type: ability
+    _id: lzxcREXQU9J4hJYG
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The vehicle makes a single Breakneck Speed move and takes the Ram action.</p>
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 16
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!A4aWHY7XanuSNWaj.lzxcREXQU9J4hJYG"
+  - name: Shock and Awe!
+    type: ability
+    _id: 6CHD0LSr0vAY3qZD
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The vehicle makes a normal move, and all enemies within 6m must pass a DN3 Terror test.</p>
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        self: false
+        dn: 3
+        type: resolve
+        specification: terror
+    effects: []
+    folder: null
+    sort: 17
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!A4aWHY7XanuSNWaj.6CHD0LSr0vAY3qZD"
+  - name: Pinning Fire!
+    type: ability
+    _id: M5bK7hAw3OeTSubV
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The vehicle makes a ranged attack. For this attack, the weapon gains the Inflict (Pinned) and Inflict (Staggered) qualities.</p>
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 18
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!A4aWHY7XanuSNWaj.M5bK7hAw3OeTSubV"
 effects: []
 sort: 0
 ownership:

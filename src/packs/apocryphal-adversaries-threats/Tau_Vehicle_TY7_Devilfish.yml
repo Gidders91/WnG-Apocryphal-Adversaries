@@ -14,24 +14,9 @@ system:
   value: 0
   traits:
     list:
-      - name: gyrostabilised
-        rating: ""
-        type: ""
-        custom: "true"
-        display: Gyro-Stabilised
-        description: ""
+      - name: gyroStabilised
       - name: hover
-        rating: ""
-        type: ""
-        custom: "true"
-        display: Hover
-        description: ""
       - name: sealed
-        rating: ""
-        type: ""
-        custom: "true"
-        display: Sealed
-        description: ""
   combat:
     defence:
       bonus: 0
@@ -56,13 +41,14 @@ prototypeToken:
   prependAdjective: false
   texture:
     src: icons/svg/target.svg
-    scaleX: 3
-    scaleY: 3
+    scaleX: 1
+    scaleY: 1
     offsetX: 0
     offsetY: 0
     rotation: 0
   width: 3
   height: 3
+  depth: 3
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -140,11 +126,11 @@ items:
         bonus: 0
         rank: none
       ed:
-        base: 1
+        base: 2
         bonus: 0
         rank: none
       ap:
-        base: 0
+        base: -1
         bonus: 0
         rank: none
       category: ranged
@@ -155,10 +141,11 @@ items:
         melee: 0
         thrown: null
       ammo: ""
-      salvo: 6
+      salvo: 8
       traits:
+        - name: assault
         - name: rapidFire
-          rating: 3
+          rating: 4
         - name: mounted
           custom: true
           display: Mounted (Large)
@@ -208,15 +195,11 @@ items:
       salvo: 4
       traits:
         - name: barrage
-          custom: true
-          display: Barrage
         - name: blast
           rating: "2"
         - name: heavy
           rating: 6
         - name: indirect
-          custom: true
-          display: Indirect
       upgrades: []
     effects: []
     folder: null
@@ -232,7 +215,7 @@ items:
     system:
       quantity: 1
       rarity: common
-      description: <p>Guided one-shot missile (fired at a Marked target). Profile approximate — verify against the T’au weapons table.</p>
+      description: <p>Guided one-shot missile (fired at a Marked target).</p>
       value: 0
       keywords: ""
       equipped: false
@@ -241,11 +224,11 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 16
+        base: 18
         bonus: 0
         rank: none
       ed:
-        base: 3
+        base: 4
         bonus: 0
         rank: none
       ap:
@@ -263,8 +246,10 @@ items:
       salvo: 0
       traits:
         - name: guided
+        - name: indirect
+        - name: mounted
           custom: true
-          display: Guided
+          display: Mounted (Large)
         - name: oneshot
           custom: true
           display: One Shot Only
@@ -283,7 +268,7 @@ items:
     system:
       quantity: 1
       rarity: common
-      description: <p>As a Simple Action, a PILOT or CREW may spend 1 Ruin and target all enemies in a Blast (6) within 24m it can see. Allied [SEPT] FIRE CASTE Threats within 6m may re-roll rolls of 1 on attacks against the targeted enemies until the end of their next turn.</p>
+      description: <p>As a Simple Action, a PILOT or CREW of the vehicle may spend 1 Ruin and target all the enemies in a Blast (6) it can see within 24m. Any allied [SEPT] FIRE CASTE Threats within 6m of the vehicle may re-roll rolls of 1 on attacks against the targeted enemies until the end of their next turn.</p>
       value: 0
       keywords: ""
       effect: ""
@@ -301,7 +286,7 @@ items:
     system:
       quantity: 1
       rarity: common
-      description: <p>Carries up to two MV-1 Tactical Drones as passengers (may detach into AI mode).</p>
+      description: <p>The vehicle has spaces to allow up to two DRONE threats to mount themselves on the vehicle. For FIRE CASTE vehicles, these may only be MV-1 Tactical Drones. For AIR CASTE vehicles, these are Interceptor Drones.</p><p>These drones are mounted in the drone dock by default. The Drones are considered to be passengers, and they can take their own actions and be targeted as if the vehicle was Open-Topped. They increase their skill ratings by the game’s Tier and ignore the Threat Identification Protocol rule while docked. If the vehicle is destroyed, all docked drones are destroyed too.</p>
       value: 0
       keywords: ""
       effect: ""

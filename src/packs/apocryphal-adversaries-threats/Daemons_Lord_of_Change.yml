@@ -244,7 +244,7 @@ system:
       fourth: A
       fifth: A
   resources:
-    ruin: 0
+    ruin: 9
   corruption:
     current: 0
   notes: <p>Lord of Change — the Greater Daemon of Tzeentch, an immense bird-like Supreme Mutator weaving eon-spanning schemes. Knows 2 Pandaemoniac powers.</p>
@@ -256,13 +256,14 @@ prototypeToken:
   prependAdjective: false
   texture:
     src: icons/creatures/unholy/demon-fire-horned-winged-roar.webp
-    scaleX: 4
-    scaleY: 4
+    scaleX: 1
+    scaleY: 1
     offsetX: 0
     offsetY: 0
     rotation: 0
   width: 4
   height: 4
+  depth: 4
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: CHAOS
     type: keyword
     _id: APymd4kcbiWTEviQ
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A creature of Chaos.</p>
     effects: []
@@ -297,7 +298,7 @@ items:
   - name: DAEMON
     type: keyword
     _id: hrMtXb61dV7kTEYq
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A daemon of the Warp.</p>
     effects: []
@@ -310,7 +311,7 @@ items:
   - name: GREATER DAEMON
     type: keyword
     _id: 8YtUIVXkx6xkyuy6
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A towering Greater Daemon.</p>
     effects: []
@@ -323,9 +324,10 @@ items:
   - name: TZEENTCH
     type: keyword
     _id: mizLGCLRhmhdTXZA
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A daemon of Tzeentch, the Changer of Ways.</p>
+      group: MARK OF CHAOS
     effects: []
     folder: null
     sort: 0
@@ -336,7 +338,7 @@ items:
   - name: PSYKER
     type: keyword
     _id: WU2HeSguB78MxwLJ
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A psychically-active being.</p>
     effects: []
@@ -349,7 +351,7 @@ items:
   - name: MONSTER
     type: keyword
     _id: ygFj81g4DGQ330fH
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A monstrous creature.</p>
     effects: []
@@ -397,7 +399,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 17
+        base: 8
         bonus: 0
         rank: none
       ed:
@@ -420,8 +422,6 @@ items:
       traits:
         - name: brutal
         - name: corrupting
-          custom: true
-          display: Corrupting
         - name: force
       upgrades: []
     effects: []
@@ -447,7 +447,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 11
+        base: 2
         bonus: 0
         rank: none
       ed:
@@ -492,7 +492,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 14
+        base: 5
         bonus: 0
         rank: none
       ed:
@@ -514,15 +514,10 @@ items:
       salvo: 0
       traits:
         - name: corrupting
-          custom: true
-          display: Corrupting
         - name: inflict
-          custom: true
-          display: Inflict (On Fire)
+          rating: On Fire
         - name: parry
-        - name: warpweapon
-          custom: true
-          display: Warp Weapon
+        - name: warpWeapons
       upgrades: []
     effects: []
     folder: null
@@ -571,8 +566,7 @@ items:
         - name: blast
           rating: 6
         - name: inflict
-          custom: true
-          display: Inflict (On Fire)
+          rating: On Fire
       upgrades: []
     effects: []
     folder: null
@@ -589,7 +583,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>At the start of each of this Threat’s turns, add 1d3 to Ruin.</p>
+      description: <p>At the start of each of the Lord of Change’s turns, add 1d3 to Ruin.</p>
       display: true
     effects: []
     folder: null
@@ -623,7 +617,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>DAEMON Threats with this ability have two Resilience values — one against melee attacks, one against ranged — neither modified by an attack's AP (they may be replaced by other armour). DAEMONS may roll Determination against Mortal Wounds; wounds negated by Determination are ignored instead of being converted to Shock. See page 7.</p>
+      description: <p>The denizens of the warp do not have a true physical form; they are beings of energy, given fell shape and terrible purpose. Such a creature defies the natural laws of the universe, and many of the most powerful weapons are all but useless against them.</p><p>All DAEMON Threats with this ability have two Resilience values, one which applies against melee attacks, the other of which applies against shooting attacks. These Resilience values are not modified by an attack’s AP but may be replaced by other armour. In addition, DAEMONS may roll Determination against Mortal Wounds, and any Wounds negated by Determination are ignored instead of being converted to Shock.</p>
       display: true
     effects: []
     folder: null
@@ -640,7 +634,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>While friendly TZEENTCH DAEMON Troops are within 6m, they may re-roll any die which rolls a 1 on any attack.</p>
+      description: <p>While friendly TZEENTCH DAEMON Troops are within 6m, they may re-roll any die which rolls a 1 on any attack they attempt.</p>
       display: true
     effects: []
     folder: null
@@ -674,7 +668,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>This Threat may re-roll any dice which roll a 1 on Psychic Mastery tests.</p>
+      description: <p>The Threat’s may re-roll any dice which roll a 1 on Psychic Mastery tests.</p>
       display: true
     effects: []
     folder: null
@@ -691,7 +685,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>This Threat uses Psychic Mastery instead of Ballistic Skill when making ranged attacks.</p>
+      description: <p>The Threat uses Psychic Mastery instead of Ballistic Skill when making ranged attacks.</p>
       display: true
     effects: []
     folder: null
@@ -700,7 +694,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!SXdxzHEW7JAhoDaR.ljAPRciBSk40fsUG"
-  - name: "Battlecry: Daemonic Terror"
+  - name: Daemonic Terror
     type: ability
     _id: Q6eNh2ODjgC91FBS
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -711,7 +705,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Anyone who can see this Threat must make a DN 5 Terror Test. See page 7.</p>
+      description: <p>Anyone who can see this Threat must make a DN5 Terror Test.</p>
       display: true
       abilityType: battlecry
       traits: []
@@ -732,8 +726,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        self: false
+        dn: 5
+        type: resolve
+        specification: terror
     effects: []
     folder: null
     sort: 0
@@ -750,9 +746,9 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
-      description: <p>The Lord of Change may spend 1 Ruin as a Simple Action to summon a mob of 10 Pink Horrors, a mob of 3 Flamers, or a mob of 3 Screamers. See page 7.</p>
+      description: <p>The Lord of Change may spend 1 Ruin as a Simple Action to summon a mob of 10 @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-threats.Actor.wNwxqwbugKb8wI4z]{Pink Horrors} or a mob of 3 @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-threats.Actor.RGG8BYOSKcaSlDBE]{Flamers of Tzeentch}, or a mob of 3 @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-threats.Actor.Hnl9RFMrzcg74bwK]{Screamers of Tzeentch}.</p><p>Whenever a scene contains at least one HERALD, or GREATER DAEMON, (or a unique named DAEMON) you may spend Ruin to have additional DAEMONS manifest in the battle. Manifesting DAEMONS may appear anywhere on the battlefield, but they cannot manifest within 3+Resolve meters of an enemy. The number and type of DAEMONs which can manifest, and how much Ruin they cost to summon, is described in the statblocks of DAEMONs with this ability.</p>
       display: true
       abilityType: action
       traits: []
@@ -793,7 +789,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>This Threat may attempt to activate any psychic power it knows. It knows Smite, Psyniscience, Deny the Witch, and 2 powers from the Pandaemoniac discipline (authored in the items pack).</p>
+      description: "<p>The Lord of Change may attempt to activate any psychic power it knows. It knows Smite, Psyniscience, Deny the Witch, and two powers from the Pandaemoniac discipline.</p><p>Pandaemoniac discipline: @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.jnHiZ9If0GOKEmWp]{Bolt of Change}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.UUx8neWhJhRZApo0]{Boon of Change}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.V96s6ZOgLxoO0cWF]{Gaze of Fate}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.fHmp7jqvpBDlv15F]{Infernal Flames}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.7k2iH8AtqorKMLUL]{Infernal Gateway}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.rJHIM4Stw5qAtUWC]{Treason of Tzeentch}</p>"
       display: true
       abilityType: action
       traits: []
@@ -823,7 +819,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!SXdxzHEW7JAhoDaR.C4kloqGMuoIzDEGp"
-  - name: "Ruin: Magical Boon"
+  - name: Magical Boon
     type: ability
     _id: alIeVDdKkkDMEZ25
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -832,7 +828,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>Spend 1 Ruin to use any Pandaemoniac Discipline psychic power, Smite, or Deny the Witch as a Ruin Action.</p>
       display: true
@@ -875,7 +871,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Daemonic Aura. Spend 1 Ruin to roll 12d6. This Threat may roll Determination against Mortal Wounds; wounds negated are ignored instead of being converted to Shock.</p>
+      description: <p>@UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-threats.Actor.SXdxzHEW7JAhoDaR.Item.5BGxPJK8HaGMfn6f]{Daemonic Aura}. Spend 1 Ruin to roll 12d6.</p>
       display: true
       abilityType: determination
       traits: []

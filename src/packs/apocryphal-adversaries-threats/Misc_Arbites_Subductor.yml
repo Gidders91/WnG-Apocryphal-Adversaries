@@ -201,10 +201,10 @@ system:
       total: 0
   combat:
     defense:
-      bonus: 2
+      bonus: 0
       total: 0
     defence:
-      bonus: 2
+      bonus: 0
       total: 0
     resilience:
       bonus: 0
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: IMPERIUM
     type: keyword
     _id: rFuX5LrfIdCtSXVZ
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/ui/aquila-white.webp
     system:
       description: <p>A servant of the Imperium.</p>
     effects: []
@@ -297,7 +298,7 @@ items:
   - name: ADEPTUS ARBITES
     type: keyword
     _id: 9GQt4uFNS1bAjkR9
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/ui/aquila-white.webp
     system:
       description: <p>An officer of the Adeptus Arbites — the Imperium’s law enforcement.</p>
     effects: []
@@ -307,18 +308,18 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!lRooUCcashOCdTpr.9GQt4uFNS1bAjkR9"
-  - name: Arbites Carapace & Assault Shield
+  - name: Arbites Carapace
     type: armour
     _id: cpywIZNrRghcwIcK
     img: modules/wng-core/assets/icons/armour/armour.webp
     system:
       quantity: 1
       rarity: common
-      description: <p>6 AR.</p>
+      description: <p>4 AR.</p>
       value: 0
       keywords: ""
       equipped: true
-      rating: 6
+      rating: 4
       base: 0
       traits: []
       invulnerable: false
@@ -329,6 +330,29 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!lRooUCcashOCdTpr.cpywIZNrRghcwIcK"
+  - name: Assault Shield
+    type: armour
+    _id: WPHY0dVfYjI9hY6B
+    img: modules/wng-core/assets/icons/armour/armour.webp
+    system:
+      quantity: 1
+      rarity: common
+      description: <p>6 AR together with the Arbites Carapace.</p>
+      value: 0
+      keywords: ""
+      equipped: true
+      rating: 2
+      base: 0
+      traits:
+        - name: shield
+      invulnerable: false
+    effects: []
+    folder: null
+    sort: 0
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!lRooUCcashOCdTpr.WPHY0dVfYjI9hY6B"
   - name: Arbites Shotpistol
     type: weapon
     _id: OgEoNQUtdnKlk6Tl
@@ -392,7 +416,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 8
+        base: 4
         bonus: 0
         rank: none
       ed:
@@ -440,7 +464,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!lRooUCcashOCdTpr.7tqqsp46ZELTaoxJ"
-  - name: "Battlecry: Fist of Justice"
+  - name: Fist of Justice
     type: ability
     _id: 9VGUFOYnIgc3ULlj
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -472,8 +496,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        self: false
+        dn: 3
+        type: resolve
+        specification: fear
     effects: []
     folder: null
     sort: 0
@@ -481,7 +507,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!lRooUCcashOCdTpr.9VGUFOYnIgc3ULlj"
-  - name: "Reaction: Shield Line"
+  - name: Shield Line
     type: ability
     _id: aPnZ871wSM3AaZQP
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -492,7 +518,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>When charged, the Arbitrator may take the Full Defence action as a Reflexive Action, adding +1 Icon for every other ADEPTUS ARBITES ally with a Shield within 1m. The Threat may not move next turn.</p>
+      description: <p>When charged, the Arbitor may take the Full Defence action as a Reflexive Action, adding +1 Icon for every other ADEPTUS ARBITES ally with a Shield within 1m. The Threat may not move next turn.</p>
       display: true
       abilityType: reaction
       traits: []

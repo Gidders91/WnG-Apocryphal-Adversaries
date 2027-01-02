@@ -244,7 +244,7 @@ system:
       fourth: T
       fifth: T
   resources:
-    ruin: 0
+    ruin: 1
   corruption:
     current: 0
   notes: <p>Arbites Castigator — charged with subduing the guilty by any means, their hood-like helms steeling them against curse and plea alike.</p>
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: IMPERIUM
     type: keyword
     _id: jXiMFUJvbrAl1OOj
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/ui/aquila-white.webp
     system:
       description: <p>A servant of the Imperium.</p>
     effects: []
@@ -297,7 +298,7 @@ items:
   - name: ADEPTUS ARBITES
     type: keyword
     _id: n6S1ziH7jNJHwpex
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/ui/aquila-white.webp
     system:
       description: <p>An officer of the Adeptus Arbites — the Imperium’s law enforcement.</p>
     effects: []
@@ -441,7 +442,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 10
+        base: 6
         bonus: 0
         rank: none
       ed:
@@ -477,7 +478,7 @@ items:
     _id: p8RjykK8vUg3Yiaw
     img: modules/wng-core/assets/icons/weapons/grenade.webp
     system:
-      quantity: 1
+      quantity: 2
       rarity: common
       description: <p>2 grenades. Thrown 16m. Enemies hit become Blinded and Vulnerable (2).</p>
       value: 0
@@ -499,15 +500,15 @@ items:
         base: 0
         bonus: 0
         rank: none
-      category: ranged
+      category: grenade-missile
       range:
         short: 0
-        medium: 0
-        long: 0
+        medium: 16
+        long: 16
         melee: 0
-        thrown: null
+        thrown: 4
       ammo: ""
-      salvo: null
+      salvo: 0
       traits:
         - name: blast
           rating: 6
@@ -570,7 +571,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!tKZsEIeImgvihbYD.53Pd9wktzQdyDhP8"
-  - name: "Battlecry: Fist of Justice"
+  - name: Fist of Justice
     type: ability
     _id: 1Xs7YWEXsElVxBGx
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -602,8 +603,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        self: false
+        dn: 3
+        type: resolve
+        specification: fear
     effects: []
     folder: null
     sort: 0
@@ -611,7 +614,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!tKZsEIeImgvihbYD.1Xs7YWEXsElVxBGx"
-  - name: "Ruin: Executioner Shell"
+  - name: Executioner Shell
     type: ability
     _id: xdSWGOcyAn5BZeGC
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -622,7 +625,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>When this Threat makes a ranged attack with a Shotgun, spend 1 Ruin to load an Executioner shell; the weapon gains +1ED but loses Spread, and reverses the normal modifiers for Short and Long range.</p>
+      description: <p>When this Threat makes a ranged attack with a Shotgun, spend 1 to load an Executioner shell; the weapon gains +1ED, but loses Spread. It also reverses the normal modifiers for Short and Long range.</p>
       display: true
       abilityType: ruin
       traits: []

@@ -14,24 +14,9 @@ system:
   value: 0
   traits:
     list:
-      - name: gyrostabilised
-        rating: ""
-        type: ""
-        custom: "true"
-        display: Gyro-Stabilised
-        description: ""
+      - name: gyroStabilised
       - name: hover
-        rating: ""
-        type: ""
-        custom: "true"
-        display: Hover
-        description: ""
       - name: sealed
-        rating: ""
-        type: ""
-        custom: "true"
-        display: Sealed
-        description: ""
   combat:
     defence:
       bonus: 0
@@ -56,13 +41,14 @@ prototypeToken:
   prependAdjective: false
   texture:
     src: icons/svg/target.svg
-    scaleX: 3
-    scaleY: 3
+    scaleX: 1
+    scaleY: 1
     offsetX: 0
     offsetY: 0
     rotation: 0
   width: 3
   height: 3
+  depth: 3
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -161,8 +147,7 @@ items:
           custom: true
           display: Mounted (Gargantuan)
         - name: mortal
-          custom: true
-          display: Mortal (3)
+          rating: "3"
       upgrades: []
     effects: []
     folder: null
@@ -178,7 +163,7 @@ items:
     system:
       quantity: 1
       rarity: common
-      description: "<p>Option: replaces the Railgun. (Profile from the T’au weapons table.)</p>"
+      description: "<p>Option: replaces the Railgun.</p>"
       value: 0
       keywords: ""
       equipped: false
@@ -187,7 +172,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 16
+        base: 15
         bonus: 0
         rank: none
       ed:
@@ -195,21 +180,26 @@ items:
         bonus: 0
         rank: none
       ap:
-        base: -4
+        base: -2
         bonus: 0
         rank: none
       category: ranged
       range:
-        short: 9
-        medium: 18
-        long: 27
+        short: 30
+        medium: 60
+        long: 90
         melee: 0
         thrown: null
       ammo: ""
-      salvo: 1
+      salvo: 4
       traits:
-        - name: assault
-        - name: melta
+        - name: barrage
+        - name: blast
+          rating: 6
+        - name: mounted
+          custom: true
+          display: Mounted (Gargantuan)
+        - name: supercharge
       upgrades: []
     effects: []
     folder: null
@@ -256,15 +246,11 @@ items:
       salvo: 4
       traits:
         - name: barrage
-          custom: true
-          display: Barrage
         - name: blast
           rating: "2"
         - name: heavy
           rating: 6
         - name: indirect
-          custom: true
-          display: Indirect
       upgrades: []
     effects: []
     folder: null
@@ -293,11 +279,11 @@ items:
         bonus: 0
         rank: none
       ed:
-        base: 1
+        base: 2
         bonus: 0
         rank: none
       ap:
-        base: 0
+        base: -1
         bonus: 0
         rank: none
       category: ranged
@@ -308,10 +294,11 @@ items:
         melee: 0
         thrown: null
       ammo: ""
-      salvo: 6
+      salvo: 8
       traits:
+        - name: assault
         - name: rapidFire
-          rating: 3
+          rating: 4
         - name: mounted
           custom: true
           display: Mounted (Large)
@@ -330,7 +317,7 @@ items:
     system:
       quantity: 1
       rarity: common
-      description: <p>Guided one-shot missile (fired at a Marked target). Profile approximate — verify against the T’au weapons table.</p>
+      description: <p>Guided one-shot missile (fired at a Marked target).</p>
       value: 0
       keywords: ""
       equipped: false
@@ -339,11 +326,11 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 16
+        base: 18
         bonus: 0
         rank: none
       ed:
-        base: 3
+        base: 4
         bonus: 0
         rank: none
       ap:
@@ -361,8 +348,10 @@ items:
       salvo: 0
       traits:
         - name: guided
+        - name: indirect
+        - name: mounted
           custom: true
-          display: Guided
+          display: Mounted (Large)
         - name: oneshot
           custom: true
           display: One Shot Only
@@ -381,7 +370,7 @@ items:
     system:
       quantity: 1
       rarity: common
-      description: <p>May exchange its Drone Dock for two Smart Missile Systems or two Accelerator Burst Cannons.</p>
+      description: <p>The vehicle has spaces to allow up to two DRONE threats to mount themselves on the vehicle. For FIRE CASTE vehicles, these may only be MV-1 Tactical Drones. For AIR CASTE vehicles, these are Interceptor Drones. These drones are mounted in the drone dock by default. The Drones are considered to be passengers, and they can take their own actions and be targeted as if the vehicle was Open-Topped. They increase their skill ratings by the game’s Tier and ignore the Threat Identification Protocol rule while docked. If the vehicle is destroyed, all docked drones are destroyed too.</p>
       value: 0
       keywords: ""
       effect: ""

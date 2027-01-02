@@ -244,7 +244,7 @@ system:
       fourth: E
       fifth: T
   resources:
-    ruin: 0
+    ruin: 1
   corruption:
     current: 0
   notes: <p>Incubus — a mercenary devotee of Khaine who has perfected the killing strike with the klaive; sells his loyalty as bodyguard or shock trooper to any who can pay.</p>
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: AELDARI
     type: keyword
     _id: JP9Gu43JAO90GWkR
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/aeldari.svg
     system:
       description: <p>A member of the ancient Aeldari race.</p>
     effects: []
@@ -297,7 +298,7 @@ items:
   - name: DRUKHARI
     type: keyword
     _id: CLPUTghtxiVZpeq8
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/aeldari.svg
     system:
       description: <p>A Drukhari (Dark Eldar) of Commorragh, sustained by the suffering and pain of others.</p>
     effects: []
@@ -310,7 +311,7 @@ items:
   - name: INCUBI
     type: keyword
     _id: MQfz9KIAWfD6YHtl
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/aeldari.svg
     system:
       description: <p>A member of a mercenary war-shrine of Khaine, master of the klaive.</p>
     effects: []
@@ -358,7 +359,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 11
+        base: 7
         bonus: 0
         rank: none
       ed:
@@ -396,7 +397,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Blade Artist: when this Drukhari makes a melee attack, increase the weapon’s AP by 1 (e.g. −1 to −2) if they shift one or more Icons on the attack. Stacks with Rending. See page 6.</p>"
+      description: <p>Even the least of Drukhari are experts with a blade, for any amongst their kind who do not master it are liable to find themselves slain by those who do.</p><p>When a Drukhari threat makes an attack with a melee weapon, increase the weapon’s AP by 1 (i.e., from -1 to -2) if they shift one or more Icons on the attack. This stacks with effects such as the Rending weapon trait.</p>
       display: true
     effects: []
     folder: null
@@ -405,6 +406,23 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!puVNEYBwQZeISbmG.jHiNeT84cGeZgpiw"
+  - name: Champion
+    type: talent
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    system:
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>This Threat may take Ruin actions and has 1 personal Ruin.</p>
+      display: true
+    _id: NM3dSF40o54hptk5
+    effects: []
+    folder: null
+    sort: 0
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!puVNEYBwQZeISbmG.NM3dSF40o54hptk5"
   - name: Lethal Precision
     type: talent
     _id: 5b6Fq0jVofCYB0C1
@@ -430,7 +448,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>The nearest enemy within 2m of this Threat acts last: it cannot take a turn until after all other characters have taken a turn this round.</p>"
+      description: "<p>The nearest enemy within 2m of this Threat acts last: cannot take a turn until after all other characters have taken a turn this round.</p>"
       display: true
     effects: []
     folder: null
@@ -447,7 +465,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p><strong>Power Through Pain.</strong> <em>Harvesting Pain:</em> each time a DRUKHARI Threat or Mob kills an enemy, or causes one to become Wounded, Exhausted, Pinned, or to suffer the Fear or Terror condition, gain 1 Pain Token — a general pool usable by any DRUKHARI Threat or Mob in the scene (never gained from unliving enemies).</p><p><em>Spending Pain Tokens:</em> <strong>Tormentor’s Fury</strong> (on a charge, 1 token: +Tier Speed and +Tier dice to the attack); <strong>Tormentor’s Majesty</strong> (Intimidation Interaction Attack, 1 token: +Tier dice and inflict Fear); <strong>Tormentor’s Might</strong> (melee attack, 1 token: +Tier Strength, increasing melee damage); <strong>Tormentor’s Supremacy</strong> (Determination, 1 token: +Tier dice, and wounds negated are ignored rather than converted to Shock); <strong>Tormentor’s Vigour</strong> (start of turn, 1 token: recover 1d3+Tier Wounds and all Shock); <strong>Tormentor’s Will</strong> (Resolve or Conviction Test, 1 token: automatically succeed). See page 7.</p>"
+      description: "<p>To the Drukhari, the sweet nectar of other thinking beings’ horror and suffering is as pleasing as the act of murder itself. But this is not merely satisfaction in their craft, but a deep metaphysical need, for the Drukhari feed on such anguish and suffering, revitalising themselves and staving off their eventual demise by drinking deep of the pain and despair of others, even as She Who Thirsts gnaws away at their souls.</p><p>Each time a DRUKHARI Threat or Mob kills an enemy, or causes an enemy to become Wounded, Exhausted, Pinned, or suffer the Fear or Terror conditions, gain 1 Pain Token—this is a general pool that can be used by any DRUKHARI Threat or Mob in the scene. They cannot gain Pain Tokens from unliving enemies.</p><p>DRUKHARI Threats and Mobs may spend Pain Tokens to gain various bonuses, listed below.</p><p>Tormentor’s Fury: When the DRUKHARI Threat or Mob charges, spend 1 Pain Token to add +Tier to their Speed and +Tier dice to the attack.</p><p>Tormentor’s Majesty: When the DRUKHARI Threat or Mob makes an Intimidation Interaction Attack, spend 1 Pain Token to add +Tier dice to the attack, and cause the target to suffer the Fear condition in addition to other effects.</p><p>Tormentor’s Might: When the DRUKHARI Threat or Mob makes a melee attack, spend 1 Pain Token to increase their Strength by +Tier. This also increases their melee damage.</p><p>Tormentor’s Supremacy: When the DRUKHARI Threat rolls Determination, spend 1 Pain Token to add +Tier dice, and any wounds negated are ignored rather than converted to Shock.</p><p>Tormentor’s Vigour: At the start of the DRUKHARI Threat’s turn, spend 1 Pain Token to recover 1d3+Tier Wounds and recover all Shock.</p><p>Tormentor’s Will: When the DRUKHARI Threat or Mob attempts a Resolve or Conviction Test, spend 1 Pain Token to automatically succeed.</p>"
       display: true
     effects: []
     folder: null
@@ -456,7 +474,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!puVNEYBwQZeISbmG.b8fGcl3MeECWoUcx"
-  - name: "Wrath: Onslaught"
+  - name: Onslaught
     type: ability
     _id: 49FFSv1N8t4z24Zr
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -467,7 +485,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>When an Incubus scores a Wrath Critical on a melee attack, it may immediately make another melee attack.</p>
+      description: <p>When an Incubus scores a Wrath Critical on a melee attack, they may immediately make another melee attack.</p>
       display: true
       abilityType: wrath
       traits: []
@@ -497,7 +515,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!puVNEYBwQZeISbmG.49FFSv1N8t4z24Zr"
-  - name: "Ruin: Perfect Lethality"
+  - name: Perfect Lethality
     type: ability
     _id: TsoTRItA1yiB7z8t
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -506,7 +524,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>Spend 1 Ruin to add the game’s Tier as ED to all attacks this Threat makes this Round.</p>
       display: true

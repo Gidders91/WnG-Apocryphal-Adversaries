@@ -221,10 +221,10 @@ system:
       bonus: 0
       max: 0
     resolve:
-      bonus: -1
+      bonus: 0
       total: 0
     conviction:
-      bonus: -1
+      bonus: 0
       total: 0
     size: average
     speed: 6
@@ -244,10 +244,10 @@ system:
       fourth: A
       fifth: A
   resources:
-    ruin: 0
+    ruin: 5
   corruption:
     current: 0
-  notes: <p>U’zuhl the Skulltaker — Khorne’s Sacred Executioner, an infamous Bloodletter Herald who seeks single combat with the greatest champions. (Printed Conviction 5 / Resolve 4 reproduced via −1 bonuses.)</p>
+  notes: <p>U’zuhl the Skulltaker — Khorne’s Sacred Executioner, an infamous Bloodletter Herald who seeks single combat with the greatest champions.</p>
 prototypeToken:
   name: U’zuhl the Skulltaker
   displayName: 20
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: CHAOS
     type: keyword
     _id: BWfr34ezJLqDmMkK
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A creature of Chaos.</p>
     effects: []
@@ -297,7 +298,7 @@ items:
   - name: DAEMON
     type: keyword
     _id: RFfqPdpJwgmZnjh6
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A daemon of the Warp.</p>
     effects: []
@@ -310,7 +311,7 @@ items:
   - name: HERALD
     type: keyword
     _id: AHFBdw3NzRWTNVNM
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>An elite daemon champion that leads lesser daemons.</p>
     effects: []
@@ -323,9 +324,10 @@ items:
   - name: KHORNE
     type: keyword
     _id: GFEIoNV6p9gv8Yt1
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A daemon of Khorne, the Blood God.</p>
+      group: MARK OF CHAOS
     effects: []
     folder: null
     sort: 0
@@ -371,7 +373,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 15
+        base: 5
         bonus: 0
         rank: none
       ed:
@@ -395,8 +397,7 @@ items:
         - name: brutal
         - name: parry
         - name: mortal
-          custom: true
-          display: Mortal (1)
+          rating: "1"
       upgrades: []
     effects: []
     folder: null
@@ -447,7 +448,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>DAEMON Threats with this ability have two Resilience values — one against melee attacks, one against ranged — neither modified by an attack's AP (they may be replaced by other armour). DAEMONS may roll Determination against Mortal Wounds; wounds negated by Determination are ignored instead of being converted to Shock. See page 7.</p>
+      description: <p>The denizens of the warp do not have a true physical form; they are beings of energy, given fell shape and terrible purpose. Such a creature defies the natural laws of the universe, and many of the most powerful weapons are all but useless against them.</p><p>All DAEMON Threats with this ability have two Resilience values, one which applies against melee attacks, the other of which applies against shooting attacks. These Resilience values are not modified by an attack’s AP but may be replaced by other armour. In addition, DAEMONS may roll Determination against Mortal Wounds, and any Wounds negated by Determination are ignored instead of being converted to Shock.</p>
       display: true
     effects: []
     folder: null
@@ -464,7 +465,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>While friendly KHORNE DAEMON Troops are within 6m, this Threat may re-roll any ED which roll a 1.</p>
+      description: <p>While friendly KHORNE DAEMON Troops are within 6m, it may re-roll any ED which roll a 1.</p>
       display: true
     effects: []
     folder: null
@@ -481,7 +482,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Skulltaker is sometimes mounted upon a Juggernaut named Khul’tyran, whose Strength and Toughness are both increased by +2 (increase damage, Resilience, Wounds, and Determination accordingly).</p>
+      description: <p>Skulltaker is sometimes mounted upon a @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-threats.Actor.EKCEQZ7jcQAv4lhN]{Juggernaut} named Khul’tyran, whose Strength and Toughness are both increased by +2. Increase damage, Resilience, Wounds, and Determination accordingly.</p>
       display: true
     effects: []
     folder: null
@@ -498,7 +499,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Against an enemy Player Character or Adversary, Skulltaker may re-roll any failures on melee attacks or melee damage rolls. Each time he slays a Player Character or Adversary, add 1 to Ruin.</p>
+      description: <p>Against an enemy Player Character or Adversary, Skulltaker may re-roll any failures on melee attacks or melee damage rolls. Each time Skulltaker slays a Player Character or Adversary, add 1 to Ruin.</p>
       display: true
     effects: []
     folder: null
@@ -507,7 +508,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!o4jKEhJ6aQ9k1jKg.guT4X2nhdzOYO5Qj"
-  - name: "Battlecry: Daemonic Terror"
+  - name: Daemonic Terror
     type: ability
     _id: NkAXNHh4GWStyO9b
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -518,7 +519,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Anyone who can see this Threat must make a DN 4 Fear Test. See page 7.</p>
+      description: "<p>Anyone who can see this Threat must make a DN4 Fear Test.</p><p>Where multiple Daemons are present, do not roll once for each DAEMON. Rather, take the highest Fear or Terror DN from amongst all the Daemons present, and increase it by +1 for each of the following: Each DAEMON Adversary or Elite after the first. Every 10 DAEMON Troops within Mobs. Characters must take a Fear Test, with that adjusted DN at the start of the scene. If any DAEMON present in the scene causes Terror, then the characters must take a Terror test instead.</p>"
       display: true
       abilityType: battlecry
       traits: []
@@ -539,8 +540,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        self: false
+        dn: 4
+        type: resolve
+        specification: fear
     effects: []
     folder: null
     sort: 0
@@ -559,7 +562,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>As a Simple Action, choose a single mob of Bloodletters within 6m. Until the start of Skulltaker’s next turn, the chosen Bloodletters add Mortal (1) to their melee attacks.</p>
+      description: <p>As a Simple Action, Skulltaker may choose a single mob of Bloodletters within 6m. Until the start of Skulltaker’s next turn, the chosen Bloodletters add Mortal (1) to their melee attacks.</p>
       display: true
       abilityType: action
       traits: []
@@ -598,9 +601,9 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
-      description: <p>Skulltaker may spend 1 Ruin as a Simple Action to summon 1d3 Bloodletters. See page 7.</p>
+      description: <p>Skulltaker may spend 1 Ruin as a Simple Action to summon 1d3 @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-threats.Actor.B1on9TPUg7E2po2K]{Bloodletters}.</p><p>Whenever a scene contains at least one HERALD, or GREATER DAEMON, (or a unique named DAEMON) you may spend Ruin to have additional DAEMONS manifest in the battle. Manifesting DAEMONS may appear anywhere on the battlefield, but they cannot manifest within 3+Resolve meters of an enemy. The number and type of DAEMONs which can manifest, and how much Ruin they cost to summon, is described in the statblocks of DAEMONs with this ability.</p>
       display: true
       abilityType: action
       traits: []
@@ -630,7 +633,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!o4jKEhJ6aQ9k1jKg.61J7D2zyZgRCgvIU"
-  - name: "Wrath: Skulls for the Skull Throne"
+  - name: Skulls for the Skull Throne
     type: ability
     _id: QNal6AaHusFDRAo1
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -682,7 +685,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Daemonic Aura. Spend 1 Ruin to roll 10d6 (vs Mortal Wounds; wounds negated ignored, not converted to Shock). Cloak of Skulls: when Skulltaker rolls Determination, re-roll any dice which roll 1.</p>"
+      description: "<p>@UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-threats.Actor.o4jKEhJ6aQ9k1jKg.Item.UEze4JdwtqtGBXUI]{Daemonic Aura}. Spend 1 Ruin to roll 10d6. Cloak of Skulls: When Skulltaker rolls Determination, reroll any dice which roll 1.</p>"
       display: true
       abilityType: determination
       traits: []

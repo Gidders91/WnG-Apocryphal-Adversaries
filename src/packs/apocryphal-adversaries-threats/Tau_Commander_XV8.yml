@@ -244,7 +244,7 @@ system:
       fourth: A
       fifth: A
   resources:
-    ruin: 0
+    ruin: 5
   corruption:
     current: 0
   notes: <p>Fire Caste Commander in XV8 Crisis Battlesuit — a Shas’O/Shas’el hero of the Greater Good leading a Hunter Cadre, with access to special-issue wargear.</p>
@@ -256,13 +256,14 @@ prototypeToken:
   prependAdjective: false
   texture:
     src: modules/wng-xenos/assets/tokens/battlesuit.webp
-    scaleX: 2
-    scaleY: 2
+    scaleX: 1
+    scaleY: 1
     offsetX: 0
     offsetY: 0
     rotation: 0
   width: 2
   height: 2
+  depth: 2
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -313,6 +314,7 @@ items:
     img: icons/svg/target.svg
     system:
       description: <p>Replace with the Sept keyword (Bork’an, Dal’yth, Farsight Enclaves, Sa’cea, T’au, Vior’la&hellip;).</p>
+      group: SEPT
     effects: []
     folder: null
     sort: 0
@@ -471,8 +473,6 @@ items:
         - name: blast
           rating: "6"
         - name: indirect
-          custom: true
-          display: Indirect
         - name: heavy
           rating: 6
       upgrades: []
@@ -617,8 +617,6 @@ items:
       salvo: 2
       traits:
         - name: barrage
-          custom: true
-          display: Barrage
         - name: blast
           rating: "2"
         - name: heavy
@@ -734,7 +732,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Battlesuit: this Threat may make ranged attacks while in engagement range as if its weapons had the Pistol trait (Blast weapons may not be fired in engagement). See page 6.</p>"
+      description: <p>T’au Threats with the BATTLESUIT keyword are warriors wearing the armoured battlesuits. Due to advanced stabilisation systems, T’AU EMPIRE Threats with the BATTLESUIT keyword may make ranged attacks while in engagement range, as if their weapons had the Pistol trait. Weapons with the Blast trait may not be fired in engagement</p>
       display: true
     effects: []
     folder: null
@@ -768,7 +766,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Jump Jets: provides a flight speed; the Threat may Fall Back from engagement as a Simple Action. See page 6.</p>"
+      description: <p>In addition to providing the wearer with a flight speed, T’au Threat with the JUMP JETS keyword may Fall Back from engagement range as a Simple Action, rather than as a Combat Action.</p>
       display: true
     effects: []
     folder: null
@@ -785,7 +783,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Allied [SEPT] FIRE CASTE Troops and Elites within 6m of the Commander may re-roll any dice on an attack which roll 1.</p>
+      description: <p>Allied FIRE CASTE Troops and Elites within 6m of the Commander may re-roll any dice on an attack which roll 1.</p>
       display: true
     effects: []
     folder: null
@@ -802,7 +800,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Ta’lissera Bonding Ritual: when this Threat attempts a Resolve or Conviction test and rolls a 6 on its Wrath die, the test automatically succeeds regardless of icons. See page 6.</p>"
+      description: <p>The Ta’lissera is a T’au ceremony which bonds teams of colleagues or comrades together, whereby unity and loyalty are pledged to one another. This is commonly performed by Fire caste warriors and Earth caste work teams.</p><p>Whenever a T’AU EMPIRE Threat with this ability attempts a Resolve or Conviction test, and rolls a 6 on their Wrath die, then the test is automatically successful, regardless of how many icons were rolled.</p>
       display: true
     effects: []
     folder: null
@@ -819,7 +817,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>May take Battlesuit Support Systems (Counterfire Defence System, Early Warning Override, Iridium/Advanced Armour, Multi-Tracker, Shield Generator, Target Lock, Velocity Tracker&hellip;), each extra system replacing one weapon. See the Support Systems list.</p>
+      description: "<p>An XV8 Crisis Suit may take one of the following Support Systems, and may take additional support systems, each extra system replacing one weapon: @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.sHWLDnfVucqNj41a]{Counterfire Defence System}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.P5QOYAt3AWbgBYiR]{Early Warning Override}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.pQltr6kSwJEsJG0P]{Iridium Battlesuit Armour}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.UuWAxTBrKD4TGVha]{Multi-Tracker}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.xeZxa4NGPgdqLGuu]{Shield Generator}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.B72F4q4o51X8S2pD]{Target Lock}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.6VHD7WVK9Cv7n5Y1]{Velocity Tracker}.</p>"
       display: true
     effects: []
     folder: null
@@ -828,7 +826,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!Yj2Zmia9EeOVgBwg.8BjVCSs0XihydwQO"
-  - name: "Ruin: Tactical Acumen"
+  - name: Tactical Acumen
     type: ability
     _id: p9h6S9RMTRlWsN3g
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -837,9 +835,9 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
-      description: <p>Spend 1 Ruin as a Simple Action to select a number of [SEPT] Crisis Suits equal to the Commander’s Intellect. Until the Commander’s next turn, the affected allies may Fall Back as a Free Action and ignore DN penalties on ranged attacks up to the game’s Tier.</p>
+      description: <p>Spend 1 Ruin as a simple action to select a number of [SEPT] Crisis Suits equal to the Commander’s Intellect. Until the Commander’s next turn, the affected allies may Fall Back from combat as a Free Action, and may ignore DN penalties on ranged attacks up to the game’s Tier.</p>
       display: true
       abilityType: ruin
       traits: []

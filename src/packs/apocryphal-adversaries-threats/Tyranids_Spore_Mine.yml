@@ -248,6 +248,14 @@ system:
   corruption:
     current: 0
   notes: <p>Spore Mine (Boletus minoris) — a living, floating mine grown and launched by Biovores; drifts mindlessly toward heat and sound and detonates within 2m of any non-Tyranid. Speed is Special (Mindless Drifting, 2d6m).</p>
+  mob:
+    value: null
+    abilities:
+      list:
+        - uuid: ""
+          id: MSmMfgH7Bgk8H8iW
+          name: Spore Mine Cluster
+          requiredMob: 1
 prototypeToken:
   name: Spore Mine
   displayName: 20
@@ -263,6 +271,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -300,6 +309,7 @@ items:
     img: icons/svg/biohazard.svg
     system:
       description: <p>Replace with the Hive Fleet keyword (Behemoth, Gorgon, Hydra, Jormungandr, Kraken, Kronos, Leviathan&hellip;).</p>
+      group: HIVE FLEET
     effects: []
     folder: null
     sort: 0
@@ -347,8 +357,7 @@ items:
         - name: blast
           rating: "10"
         - name: inflict
-          custom: true
-          display: Inflict (Poisoned 5)
+          rating: Poisoned 5
       upgrades: []
     effects: []
     folder: null
@@ -444,8 +453,7 @@ items:
         - name: blast
           rating: "10"
         - name: mortal
-          custom: true
-          display: Mortal (1)
+          rating: "1"
       upgrades: []
     effects: []
     folder: null
@@ -462,7 +470,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>A Spore Mine comes in one of three varieties — Poison, Frag, or Bio-Acid — chosen when it is grown/launched. Use the matching detonation profile.</p>
+      description: "<p>Spore Mines come in three varieties:</p><p>Poison: 11 +2ED / AP 0 / Blast (10), Inflict (Poisoned 5)</p><p>Frag: 11 +4ED / AP 0 / Blast (10)</p><p>Bio-Acid: 11 +2ED / AP -2 / Blast (10), Mortal (1)</p>"
       display: true
     effects: []
     folder: null
@@ -471,7 +479,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!IUmqBMsm4rieoll0.cCI3KtDApdUTw8z2"
-  - name: "Mob: Spore Mine Cluster"
+  - name: Spore Mine Cluster
     type: talent
     _id: MSmMfgH7Bgk8H8iW
     img: modules/wng-core/assets/icons/talents/talent.webp
@@ -479,7 +487,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Clustered Spore Mines move and detonate together: +2 to their Blast rating per additional mine, and +1ED for every two mines in the cluster.</p>"
+      description: <p>If multiple spore mines are clustered together, they will move as a group, and detonate all at once. This increases their Blast rating by +2 per additional mine. In addition, for every two mines in the cluster, add +1ED to their damage.</p>
       display: true
     effects: []
     folder: null
@@ -488,7 +496,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!IUmqBMsm4rieoll0.MSmMfgH7Bgk8H8iW"
-  - name: "Battlecry: Drift"
+  - name: Drift
     type: ability
     _id: FBjPh2zFKEuORMrB
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -540,7 +548,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>On its turn, determine the biggest source of heat, light and/or sound on the battlefield and roll on the scatter diagram treating that as the direction; the mine drifts 2d6 metres that way.</p>
+      description: <p>On a Spore Mine’s turn, determine the biggest source of heat, light, and/or sound on the battlefield—vehicle engines, gunfire, shouting, and similar are all good examples of this—and roll on the @UUID[Compendium.wng-core.journals.JournalEntry.FWVnJvg0Gy7IMzO7.JournalEntryPage.AsHliw2YSKdGoy1l#scattering]{scatter diagram} of the Wrath &amp; Glory revised core rulebook, treating the direction of attack as towards the chosen source of heat, etc. They will drift 2d6 metres in that direction.</p>
       display: true
       abilityType: action
       traits: []
@@ -581,7 +589,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>If a Spore Mine comes within 2m of an enemy (creature or vehicle), it explodes.</p>
+      description: <p>If a Spore Mine comes within 2 metres of an enemy (creature or vehicle), it explodes.</p>
       display: true
       abilityType: ""
       traits: []
@@ -611,7 +619,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!IUmqBMsm4rieoll0.7G1j2H5UtZS1LQde"
-  - name: "Reaction: Float to Attacker"
+  - name: Float to Attacker
     type: ability
     _id: ZLM4hZcxtPRBPuMb
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -622,7 +630,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Immediately after an attack against the Spore Mine is made, the mine floats 2d6 metres towards the source of the attack.</p>
+      description: "<p>You may use this ability immediately after an attack against the Spore Mine is made: the Spore Mine immediately floats 2d6 metres towards the source of the attack.</p>"
       display: true
       abilityType: reaction
       traits: []
@@ -693,7 +701,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!IUmqBMsm4rieoll0.1yDtaStUmWC6UQQK"
-  - name: "Annihilation: Detonate"
+  - name: Detonate
     type: ability
     _id: PTvHhUp1vF8KqbaG
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -704,7 +712,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>When a Spore Mine dies, it immediately explodes (use its detonation profile).</p>
+      description: <p>When a Spore Mine dies, it immediately explodes.</p>
       display: true
       abilityType: annihilation
       traits: []

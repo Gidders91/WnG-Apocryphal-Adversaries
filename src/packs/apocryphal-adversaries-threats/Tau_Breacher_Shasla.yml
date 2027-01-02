@@ -248,6 +248,14 @@ system:
   corruption:
     current: 0
   notes: <p>Breacher Shas’la — Fire Warriors specialising in brutal close-range assaults, clearing buildings with short-range Pulse Blasters and photon grenades.</p>
+  mob:
+    value: null
+    abilities:
+      list:
+        - uuid: ""
+          id: LmR9afPYJtJvIN4X
+          name: Turret Support
+          requiredMob: 1
 prototypeToken:
   name: Breacher Shas’la
   displayName: 20
@@ -263,6 +271,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -313,6 +322,7 @@ items:
     img: icons/svg/target.svg
     system:
       description: <p>Replace with the Sept keyword (Bork’an, Dal’yth, Farsight Enclaves, Sa’cea, T’au, Vior’la&hellip;).</p>
+      group: SEPT
     effects: []
     folder: null
     sort: 0
@@ -485,7 +495,7 @@ items:
     _id: IXCITWgNURVBjSwF
     img: modules/wng-core/assets/icons/weapons/ranged-weapon.webp
     system:
-      quantity: 1
+      quantity: 2
       rarity: common
       description: <p>2 ammo. Salvo —. Enemies hit are Blinded until the end of their next turn.</p>
       value: 0
@@ -507,15 +517,15 @@ items:
         base: 0
         bonus: 0
         rank: none
-      category: ranged
+      category: grenade-missile
       range:
-        short: 8
+        short: 0
         medium: 8
         long: 8
         melee: 0
-        thrown: null
+        thrown: 4
       ammo: ""
-      salvo: null
+      salvo: 0
       traits:
         - name: blast
           rating: "6"
@@ -535,7 +545,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Ta’lissera Bonding Ritual: when this Threat attempts a Resolve or Conviction test and rolls a 6 on its Wrath die, the test automatically succeeds regardless of how many icons were rolled. See page 6.</p>"
+      description: <p>The Ta’lissera is a T’au ceremony which bonds teams of colleagues or comrades together, whereby unity and loyalty are pledged to one another. This is commonly performed by Fire caste warriors and Earth caste work teams.</p><p>Whenever a T’AU EMPIRE Threat with this ability attempts a Resolve or Conviction test, and rolls a 6 on their Wrath die, then the test is automatically successful, regardless of how many icons were rolled.</p>
       display: true
     effects: []
     folder: null
@@ -544,16 +554,40 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!vAJC5E0S0MtTGPRU.RmhMJHtCd0CSBV48"
-  - name: "Mob: Turret Support"
-    type: talent
+  - name: Turret Support
+    type: ability
     _id: LmR9afPYJtJvIN4X
-    img: modules/wng-core/assets/icons/talents/talent.webp
+    img: modules/wng-core/assets/icons/abilities/ability.webp
     system:
+      dn: 0
+      type: ""
+      specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
-      description: <p>A mob of Fire Warriors which did not move may spend 1 Ruin to have a DS8 Tactical Support Turret air-dropped on their position (it does not receive a turn this Round).</p>
+      description: <p>A mob of Fire Warriors which did not move may spend 1 Ruin to have a DS8 Tactical Support Turret air-dropped on their position. It does not receive a turn this Round.</p>
       display: true
+      abilityType: ruin
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
     effects: []
     folder: null
     sort: 0
@@ -561,7 +595,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!vAJC5E0S0MtTGPRU.LmR9afPYJtJvIN4X"
-  - name: "Ruin: Breach & Clear"
+  - name: Breach & Clear
     type: ability
     _id: KmUrgbl8QkTICtDK
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -572,7 +606,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>When this Threat makes a ranged attack against enemies with the Blinded or Pinned conditions, the target does not receive the benefits of cover, and all ED may be re-rolled.</p>
+      description: <p>When this Threat makes a ranged attack against enemies with the Blinded or Pinned conditions, the target does not receive the benefits of cover from the attack, and all ED may be re-rolled.</p>
       display: true
       abilityType: ruin
       traits: []
@@ -602,7 +636,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!vAJC5E0S0MtTGPRU.KmUrgbl8QkTICtDK"
-  - name: "Wrath: Pulse Onslaught"
+  - name: Pulse Onslaught
     type: ability
     _id: xABUhgncSiRKe3o1
     img: modules/wng-core/assets/icons/abilities/ability.webp

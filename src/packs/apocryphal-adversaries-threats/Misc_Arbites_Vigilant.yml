@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: IMPERIUM
     type: keyword
     _id: SEMato3jOwzOoEId
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/ui/aquila-white.webp
     system:
       description: <p>A servant of the Imperium.</p>
     effects: []
@@ -297,7 +298,7 @@ items:
   - name: ADEPTUS ARBITES
     type: keyword
     _id: 4PTqYuyH2H7OpmBH
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/ui/aquila-white.webp
     system:
       description: <p>An officer of the Adeptus Arbites — the Imperium’s law enforcement.</p>
     effects: []
@@ -432,7 +433,7 @@ items:
     system:
       quantity: 1
       rarity: common
-      description: ""
+      description: "<p>Fixed damage: Strength is not added.</p>"
       value: 0
       keywords: ""
       equipped: true
@@ -441,6 +442,7 @@ items:
         bonus: 0
         rank: none
       damage:
+        attribute: ""
         base: 3
         bonus: 0
         rank: none
@@ -471,23 +473,6 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!2R4acYfwO4SrYoSx.VzFdpbFxt07Nd43j"
-  - name: Champion
-    type: talent
-    _id: w3M1yCaBgTqGE7lA
-    img: modules/wng-core/assets/icons/talents/talent.webp
-    system:
-      effect: ""
-      cost: 0
-      requirements: ""
-      description: <p>This Threat may take Ruin Actions and has 1 personal Ruin.</p>
-      display: true
-    effects: []
-    folder: null
-    sort: 0
-    ownership:
-      default: 0
-    flags: {}
-    _key: "!actors.items!2R4acYfwO4SrYoSx.w3M1yCaBgTqGE7lA"
   - name: Ruthless Efficiency
     type: talent
     _id: kKP55uIhuClUrBFr
@@ -505,7 +490,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!2R4acYfwO4SrYoSx.kKP55uIhuClUrBFr"
-  - name: "Battlecry: Fist of Justice"
+  - name: Fist of Justice
     type: ability
     _id: PDQe4qeQ1aCZqDtE
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -537,8 +522,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        self: false
+        dn: 3
+        type: resolve
+        specification: fear
     effects: []
     folder: null
     sort: 0
@@ -546,7 +533,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!2R4acYfwO4SrYoSx.PDQe4qeQ1aCZqDtE"
-  - name: "Ruin: Executioner Shell"
+  - name: Executioner Shell
     type: ability
     _id: jhuQ0T31wSg3L5OY
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -557,7 +544,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>When this Threat makes a ranged attack with a Shotgun, spend 1 Ruin to load an Executioner shell; the weapon gains +1ED but loses Spread, and reverses the normal modifiers for Short and Long range.</p>
+      description: <p>When this Threat makes a ranged attack with a Shotgun, spend 1 to load an Executioner shell; the weapon gains +1ED, but loses Spread. It also reverses the normal modifiers for Short and Long range.</p>
       display: true
       abilityType: ruin
       traits: []

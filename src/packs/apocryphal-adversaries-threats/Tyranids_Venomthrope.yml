@@ -256,13 +256,14 @@ prototypeToken:
   prependAdjective: false
   texture:
     src: icons/creatures/eyes/slime-stalk-green.webp
-    scaleX: 2
-    scaleY: 2
+    scaleX: 1
+    scaleY: 1
     offsetX: 0
     offsetY: 0
     rotation: 0
   width: 2
   height: 2
+  depth: 2
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -300,6 +301,7 @@ items:
     img: icons/svg/biohazard.svg
     system:
       description: <p>Replace with the Hive Fleet keyword (Behemoth, Gorgon, Hydra, Jormungandr, Kraken, Kronos, Leviathan&hellip;).</p>
+      group: HIVE FLEET
     effects: []
     folder: null
     sort: 0
@@ -371,7 +373,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 10
+        base: 4
         bonus: 0
         rank: none
       ed:
@@ -393,8 +395,7 @@ items:
       salvo: 0
       traits:
         - name: inflict
-          custom: true
-          display: Inflict (Poisoned 5)
+          rating: Poisoned 5
       upgrades: []
     effects: []
     folder: null
@@ -411,7 +412,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Instinctive Behaviour (Feed): unless within range of a Synapse Creature, at the start of its turn the creature must pass a DN3 Resolve test or become Frenzied and rampage toward the nearest prey. See page 5.</p>"
+      description: <p>Unless controlled or coordinated by the domineering will of the Hive Mind, many Tyranid organisms will revert to animalistic instincts.</p><p>At the start of the creature’s turn, it must pass a Resolve test (DN 3) or act according to that instinct; if the Resolve test is passed, the creature may act freely. If the creature is part of a mob, then the whole mob makes a single Resolve test.</p><p>Tyranids with the Feed instinct are driven by a voracious need to attack and consume, and they will rampage towards the nearest prey without thought for anything but sating appetites that will never be satisfied. A Tyranid with the Feed instinct becomes Frenzied.</p>
       display: true
     effects: []
     folder: null
@@ -428,7 +429,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Monstrous Creature: This Threat is immune to the Fear, Terror, Pinned, and Staggered conditions.</p>"
+      description: <p>This Threat is immune to the Fear, Terror, Pinned, and Staggered conditions.</p>
       display: true
     effects: []
     folder: null
@@ -445,7 +446,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Synapse Creature: Tyranids within 25m auto-pass Resolve tests and cannot suffer Shock; when they roll Determination, negated Wounds are ignored rather than converted to Shock. See page 5.</p>"
+      description: <p>Some Tyranids serve as synaptic conduits or nodal relays through which a portion of the Hive Mind’s iron will flows, overriding the natural instincts of the swarm.</p><p>Tyranids automatically pass Resolve tests if they are within 25m of a friendly Synapse Creature. Further, Tyranids within range of a Synapse Creature cannot suffer Shock, as they are driven to action without regard for fear, pain, fatigue, or the limits of their own bodies. When a Tyranid within range of a Synapse Creature rolls Determination, Wounds negated are ignored rather than being converted into Shock. Naturally, a Synapse Creature also receives these benefits, as they are always considered to be “within range of a Synapse Creature”.</p>
       display: true
     effects: []
     folder: null
@@ -462,7 +463,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>The Venomthrope, and all Tyranids within 15m, add +2 to their Defence as if in cover. Each additional Venomthrope within 15m increases the range by +5m.</p>
+      description: <p>The Venomthrope, and all Tyranids within 15 metres of it, add +2 to their Defence as if in cover. Each Venomthrope within 15 metres increases the range by +5m.</p>
       display: true
     effects: []
     folder: null
@@ -479,7 +480,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Every creature lacking the TYRANID keyword within 3m of a Venomthrope must, at the start of its turn, pass a Toughness Test (TN 5) or suffer the Poisoned condition. Objects/abilities that resist poisons and gases help this test.</p>
+      description: <p>Every creature which lacks the TYRANID keyword within 3 metres of a Venomthrope must, at the start of their turn, must pass a Toughness Test (TN 5) or suffer the Poisoned condition. Objects and abilities which resist poisons and gases help this Toughness test.</p>
       display: true
     effects: []
     folder: null
@@ -496,7 +497,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Any creature that gains the Poisoned condition from a Venomthrope suffers 1 Mortal Wound at the start of each of its turns while so Poisoned.</p>
+      description: <p>Any creature which gains the Poisoned condition from a Venomthrope suffers 1 Mortal Wound at the start of each of their turns while so Poisoned.</p>
       display: true
     effects: []
     folder: null
@@ -505,7 +506,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!sYdem7RkVmjxOcSG.wkxvH8z8M8X0QiKH"
-  - name: "Battlecry: Fearsome Presence"
+  - name: Fearsome Presence
     type: ability
     _id: SJUEqfToeYXVmJJM
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -516,7 +517,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Enemies who can see the Venomthrope must make a DN3 Fear test.</p>
+      description: <p>Enemies who can see the Venomthrope must make a DN 3 Fear Test.</p>
       display: true
       abilityType: battlecry
       traits: []
@@ -537,8 +538,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        self: false
+        dn: 3
+        type: resolve
+        specification: fear
     effects: []
     folder: null
     sort: 0
@@ -557,7 +560,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Spend 1 Ruin to roll 6d6.</p>
+      description: <p>Spend Ruin to roll 6d6.</p>
       display: true
       abilityType: determination
       traits: []

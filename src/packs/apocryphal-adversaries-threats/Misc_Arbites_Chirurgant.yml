@@ -244,7 +244,7 @@ system:
       fourth: T
       fifth: T
   resources:
-    ruin: 0
+    ruin: 1
   corruption:
     current: 0
   notes: <p>Arbites Chirurgant — medical specialists who treat wounds and conduct the tactical interrogation of prisoners.</p>
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: IMPERIUM
     type: keyword
     _id: uxRJtvzT4EuL4Fp2
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/ui/aquila-white.webp
     system:
       description: <p>A servant of the Imperium.</p>
     effects: []
@@ -297,7 +298,7 @@ items:
   - name: ADEPTUS ARBITES
     type: keyword
     _id: wSI7QT8Hbcz9r7fG
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/ui/aquila-white.webp
     system:
       description: <p>An officer of the Adeptus Arbites — the Imperium’s law enforcement.</p>
     effects: []
@@ -432,7 +433,7 @@ items:
     system:
       quantity: 1
       rarity: common
-      description: ""
+      description: "<p>Fixed damage: Strength is not added.</p>"
       value: 0
       keywords: ""
       equipped: true
@@ -441,6 +442,7 @@ items:
         bonus: 0
         rank: none
       damage:
+        attribute: ""
         base: 3
         bonus: 0
         rank: none
@@ -505,7 +507,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!XBlfpwNNOmqtf7GA.K7UuNhTqhiGhJX7u"
-  - name: "Battlecry: Fist of Justice"
+  - name: Fist of Justice
     type: ability
     _id: zsxvFIWGikXW057G
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -537,8 +539,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        self: false
+        dn: 3
+        type: resolve
+        specification: fear
     effects: []
     folder: null
     sort: 0
@@ -557,7 +561,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>As an Action, attempt a Medicae Test (DN 3) to heal an ally. On success, heal 1 Wound, +1 per Exalted Icon shifted.</p>
+      description: <p>As an Action, the Chirurgant attempts a Medicae Test (DN3) to heal an ally. On success, heal 1 Wound, +1 per Exalted Icon shifted.</p>
       display: true
       abilityType: action
       traits: []
@@ -578,8 +582,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        dn: 3
+        type: skill
+        self: true
+        specification: medicae
     effects: []
     folder: null
     sort: 0
@@ -587,7 +593,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!XBlfpwNNOmqtf7GA.8JjcPxSp0n1hlED4"
-  - name: "Reaction: Medic"
+  - name: Medic
     type: ability
     _id: gxkvyd3U97fRce5D
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -598,7 +604,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>When an ADEPTUS ARBITES ally within 6m reaches their Maximum Wounds, this Threat may make a normal move towards them and attempt a DN 5 Medicae test; on success, the patient recovers 1 Wound and survives the attack.</p>
+      description: <p>When an ADEPTUS ARBITES ally within 6m reaches their Maximum Wounds, this Threat may make a normal move towards them and attempt a DN5 Medicae test; on success, the patient recovers 1 Wound and survives the attack.</p>
       display: true
       abilityType: reaction
       traits: []
@@ -619,8 +625,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        dn: 5
+        type: skill
+        self: true
+        specification: medicae
     effects: []
     folder: null
     sort: 0

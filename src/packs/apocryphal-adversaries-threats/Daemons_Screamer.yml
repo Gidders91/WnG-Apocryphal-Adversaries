@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: CHAOS
     type: keyword
     _id: yda8VcHs882u6xPD
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A creature of Chaos.</p>
     effects: []
@@ -297,7 +298,7 @@ items:
   - name: DAEMON
     type: keyword
     _id: zM4hvSraamMli9fr
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A daemon of the Warp.</p>
     effects: []
@@ -310,7 +311,7 @@ items:
   - name: BEAST
     type: keyword
     _id: qMpCiuJGBTyUdeWL
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A daemonic beast.</p>
     effects: []
@@ -323,9 +324,10 @@ items:
   - name: TZEENTCH
     type: keyword
     _id: WD39MIWwQc8nXWHt
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A daemon of Tzeentch, the Changer of Ways.</p>
+      group: MARK OF CHAOS
     effects: []
     folder: null
     sort: 0
@@ -336,7 +338,7 @@ items:
   - name: PSYKER
     type: keyword
     _id: UcmyPIRMh6qCGNHK
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A psychically-active being.</p>
     effects: []
@@ -384,7 +386,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 12
+        base: 6
         bonus: 0
         rank: none
       ed:
@@ -421,7 +423,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>DAEMON Threats with this ability have two Resilience values — one against melee attacks, one against ranged — neither modified by an attack's AP (they may be replaced by other armour). DAEMONS may roll Determination against Mortal Wounds; wounds negated by Determination are ignored instead of being converted to Shock. See page 7.</p>
+      description: <p>The denizens of the warp do not have a true physical form; they are beings of energy, given fell shape and terrible purpose. Such a creature defies the natural laws of the universe, and many of the most powerful weapons are all but useless against them.</p><p>All DAEMON Threats with this ability have two Resilience values, one which applies against melee attacks, the other of which applies against shooting attacks. These Resilience values are not modified by an attack’s AP but may be replaced by other armour. In addition, DAEMONS may roll Determination against Mortal Wounds, and any Wounds negated by Determination are ignored instead of being converted to Shock.</p>
       display: true
     effects: []
     folder: null
@@ -430,7 +432,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!Hnl9RFMrzcg74bwK.TyaAZ5bW3ycJrl7j"
-  - name: "Battlecry: Daemonic Terror"
+  - name: Daemonic Terror
     type: ability
     _id: LxmidgRfV1ezjHt1
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -441,7 +443,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Anyone who can see this Threat must make a DN 4 Fear Test. See page 7.</p>
+      description: "<p>Anyone who can see this Threat must make a DN4 Fear Test.</p><p>Where multiple Daemons are present, do not roll once for each DAEMON. Rather, take the highest Fear or Terror DN from amongst all the Daemons present, and increase it by +1 for each of the following: Each DAEMON Adversary or Elite after the first. Every 10 DAEMON Troops within Mobs. Characters must take a Fear Test, with that adjusted DN at the start of the scene. If any DAEMON present in the scene causes Terror, then the characters must take a Terror test instead.</p>"
       display: true
       abilityType: battlecry
       traits: []
@@ -462,8 +464,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        self: false
+        dn: 4
+        type: resolve
+        specification: fear
     effects: []
     folder: null
     sort: 0
@@ -482,7 +486,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>As a Full Action, the Screamer makes a Charge move, then immediately Falls Back from engagement range with any remaining movement.</p>
+      description: <p>As a Full Action, the Screamer makes a Charge move, and then immediately Falls Back from engagement range with any remaining movement.</p>
       display: true
       abilityType: action
       traits: []
@@ -564,7 +568,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>This Threat attempts to use Psyniscience.</p>
+      description: <p>The Screamer attempts to use Psyniscience.</p>
       display: true
       abilityType: action
       traits: []
@@ -594,7 +598,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!Hnl9RFMrzcg74bwK.FfbxMppGTCUcfznb"
-  - name: "Ruin: Warp Jaws"
+  - name: Warp Jaws
     type: ability
     _id: twn0iCSGbJ9T2pln
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -646,7 +650,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Daemonic Aura. Spend 1 Ruin to roll 5d6. This Threat may roll Determination against Mortal Wounds; wounds negated are ignored instead of being converted to Shock.</p>
+      description: <p>@UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-threats.Actor.Hnl9RFMrzcg74bwK.Item.TyaAZ5bW3ycJrl7j]{Daemonic Aura}. Spend 1 Ruin to roll 5d6.</p>
       display: true
       abilityType: determination
       traits: []

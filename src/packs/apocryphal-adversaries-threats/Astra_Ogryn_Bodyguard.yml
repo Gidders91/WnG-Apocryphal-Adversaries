@@ -221,10 +221,10 @@ system:
       bonus: 0
       max: 6
     resolve:
-      bonus: -1
+      bonus: 0
       total: 0
     conviction:
-      bonus: -1
+      bonus: 0
       total: 0
     size: large
     speed: 6
@@ -256,13 +256,14 @@ prototypeToken:
   prependAdjective: false
   texture:
     src: icons/environment/people/infantry-army.webp
-    scaleX: 2
-    scaleY: 2
+    scaleX: 1
+    scaleY: 1
     offsetX: 0
     offsetY: 0
     rotation: 0
   width: 2
   height: 2
+  depth: 2
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: IMPERIUM
     type: keyword
     _id: SB4mu8t9SbR2m0Lp
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/ui/aquila-white.webp
     system:
       description: <p>A servant of the Imperium.</p>
     effects: []
@@ -297,7 +298,7 @@ items:
   - name: ASTRA MILITARUM
     type: keyword
     _id: vfpL4o91TN5a1dBD
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/astra-militarum.svg
     system:
       description: <p>A soldier of the Imperial Guard.</p>
     effects: []
@@ -310,7 +311,7 @@ items:
   - name: MILITARUM AUXILIA
     type: keyword
     _id: UsQsG5cc702Co7w4
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/astra-militarum.svg
     system:
       description: <p>An Abhuman auxiliary of the Astra Militarum.</p>
     effects: []
@@ -323,7 +324,7 @@ items:
   - name: ABHUMAN
     type: keyword
     _id: XkBDthXmBiaFUFoj
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/ui/aquila-white.webp
     system:
       description: <p>A sanctioned Abhuman.</p>
     effects: []
@@ -355,6 +356,75 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!qMXazruJODjaHRqg.PhMdXRPKejmmL7L7"
+  - name: Brute Shield
+    type: armour
+    _id: O2YUH0Cpujm0rcHo
+    img: modules/wng-core/assets/icons/armour/armour.webp
+    system:
+      quantity: 1
+      rarity: common
+      description: <p>AR *3, Shield</p>
+      value: 0
+      keywords: ""
+      equipped: false
+      rating: 3
+      base: 0
+      traits:
+        - name: shield
+      invulnerable: true
+    effects: []
+    folder: null
+    sort: 0
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!qMXazruJODjaHRqg.O2YUH0Cpujm0rcHo"
+  - name: Slabshield
+    type: armour
+    _id: AGkPqDDOyLQDNZ2I
+    img: modules/wng-core/assets/icons/armour/armour.webp
+    system:
+      quantity: 1
+      rarity: common
+      description: <p>AR 4, Cumbersome, Shield</p>
+      value: 0
+      keywords: ""
+      equipped: false
+      rating: 4
+      base: 0
+      traits:
+        - name: cumbersome
+        - name: shield
+      invulnerable: false
+    effects: []
+    folder: null
+    sort: 0
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!qMXazruJODjaHRqg.AGkPqDDOyLQDNZ2I"
+  - name: Bullgryn Plate
+    type: armour
+    _id: 7JRftgTIro8OOXHE
+    img: modules/wng-core/assets/icons/armour/armour.webp
+    system:
+      quantity: 1
+      rarity: common
+      description: <p>4 AR.</p>
+      value: 0
+      keywords: ""
+      equipped: false
+      rating: 4
+      base: 0
+      traits: []
+      invulnerable: false
+    effects: []
+    folder: null
+    sort: 0
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!qMXazruJODjaHRqg.7JRftgTIro8OOXHE"
   - name: Ripper Gun
     type: weapon
     _id: G6gz7iHPwFo53dqr
@@ -420,7 +490,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 14
+        base: 3
         bonus: 0
         rank: none
       ed:
@@ -442,8 +512,6 @@ items:
       salvo: 0
       traits:
         - name: reliable
-          custom: true
-          display: Reliable
       upgrades: []
     effects: []
     folder: null
@@ -479,15 +547,15 @@ items:
         base: 0
         bonus: 0
         rank: none
-      category: ranged
+      category: grenade-missile
       range:
         short: 0
-        medium: 0
-        long: 0
+        medium: 22
+        long: 22
         melee: 0
-        thrown: null
+        thrown: 2
       ammo: ""
-      salvo: null
+      salvo: 0
       traits:
         - name: blast
           rating: 8
@@ -565,7 +633,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 15
+        base: 4
         bonus: 0
         rank: none
       ed:
@@ -587,8 +655,6 @@ items:
       salvo: 0
       traits:
         - name: reliable
-          custom: true
-          display: Reliable
       upgrades: []
     effects: []
     folder: null
@@ -622,7 +688,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>The Ogryn Bodyguard shields a single ASTRA MILITARUM OFFICER. While that Officer is within 3m, any ranged attack targeting them must target the Ogryn instead.</p>
+      description: <p>The Ogryn Bodyguard will shield a single ASTRA MILITARUM OFFICER. While that OFFICER is within 3m, any ranged attack targeting them must target the Ogryn instead</p>
       display: true
     effects: []
     folder: null
@@ -639,7 +705,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>When armed with a Ripper Gun, this Threat may make ranged attacks while Engaged, as if the weapon had the Pistol quality, adding +Tier bonus dice to the attack.</p>
+      description: <p>When armed with a Ripper Gun, the Ogryn Bodyguard may make ranged attacks while Engaged, as if the weapon had the Pistol quality, adding +Tier bonus dice to the attack.</p>
       display: true
     effects: []
     folder: null
@@ -656,7 +722,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>May replace the Huge Knife with a Brute Shield (*3 invulnerable AR, Shield) or a Slabshield (4 AR, Cumbersome, Shield).</p>
+      description: "<p>The Threat may replace their Huge Knife for a Brute Shield or Slabshield: Brute Shield: AR *3, Shield Slabshield: AR 4, Cumbersome, Shield</p>"
       display: true
     effects: []
     folder: null
@@ -673,7 +739,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>May replace Flak Armour with Bullgryn Plate, increasing Resilience to 12 (4 AR).</p>
+      description: <p>The Threat may replace their Flak Armour with Bullgryn Plate, increasing Resilience to 12 (4 AR).</p>
       display: true
     effects: []
     folder: null
@@ -682,7 +748,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!qMXazruJODjaHRqg.Y3eJBX2WRNwA4Pxk"
-  - name: "Battlecry: Obedience"
+  - name: Obedience
     type: ability
     _id: jcYTjYoWvA4Ua224
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -693,7 +759,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>The Ogryn chooses a single ASTRA MILITARUM OFFICER and makes a normal move towards them. It will protect that Threat with its Big Target ability.</p>
+      description: <p>The Ogryn chooses a single ASTRA MILITARUM OFFICER and makes a normal move towards them. It will protect that Threat with its Big Target ability (above)</p>
       display: true
       abilityType: battlecry
       traits: []

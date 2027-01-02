@@ -2,7 +2,7 @@ folder: 14fv25wdogGvatSN
 name: Farseer
 type: threat
 _id: YPVYX7TMskEY4XDe
-img: modules/wng-xenos/assets/tokens/farseer.webp
+img: modules/wng-xenos/assets/tokens/farseer-warlock.webp
 system:
   attributes:
     strength:
@@ -244,7 +244,7 @@ system:
       fourth: A
       fifth: A
   resources:
-    ruin: 0
+    ruin: 5
   corruption:
     current: 0
   notes: <p>Farseer — the most potent Asuryani psyker, wielding the Runes of Fate to bend the threads of destiny. Knows powers from the Runes of Fate discipline (wng-apocrypha).</p>
@@ -255,7 +255,7 @@ prototypeToken:
   appendNumber: false
   prependAdjective: false
   texture:
-    src: modules/wng-xenos/assets/tokens/farseer.webp
+    src: modules/wng-xenos/assets/tokens/farseer-warlock.webp
     scaleX: 1
     scaleY: 1
     offsetX: 0
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: AELDARI
     type: keyword
     _id: C74NfGR3tvaVwKF0
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/aeldari.svg
     system:
       description: <p>A member of the ancient Aeldari race.</p>
     effects: []
@@ -297,7 +298,7 @@ items:
   - name: ASURYANI
     type: keyword
     _id: iOlefJcPInpjgM8I
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/aeldari.svg
     system:
       description: <p>A Craftworld Aeldari walking the Asuryani Path.</p>
     effects: []
@@ -310,9 +311,10 @@ items:
   - name: "[CRAFTWORLD]"
     type: keyword
     _id: vSXvpNijnW2mfpUD
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/aeldari.svg
     system:
       description: <p>Replace with the Craftworld keyword (Alaitoc, Biel-Tan, Iyanden, Saim-Hann, Ulthwe).</p>
+      group: CRAFTWORLD
     effects: []
     folder: null
     sort: 0
@@ -323,7 +325,7 @@ items:
   - name: PSYKER
     type: keyword
     _id: Mz2bK7D2BBQ6GI1Y
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/aeldari.svg
     system:
       description: <p>A psychically-active being able to wield the powers of the Warp.</p>
     effects: []
@@ -340,14 +342,15 @@ items:
     system:
       quantity: 1
       rarity: common
-      description: <p>Rune Armour *4 AR (invulnerable); counted here as 4 AR to reproduce printed Resilience 8.</p>
+      description: <p>Rune Armour *4 AR (invulnerable).</p>
       value: 0
       keywords: ""
       equipped: true
       rating: 4
       base: 0
-      traits: []
-      invulnerable: false
+      traits:
+        - name: powerField
+      invulnerable: true
     effects: []
     folder: null
     sort: 0
@@ -419,7 +422,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 13
+        base: 10
         bonus: 0
         rank: none
       ed:
@@ -442,9 +445,7 @@ items:
       traits:
         - name: force
         - name: parry
-        - name: warpweapon
-          custom: true
-          display: Warp Weapon
+        - name: warpWeapons
       upgrades: []
     effects: []
     folder: null
@@ -492,9 +493,7 @@ items:
       traits:
         - name: assault
         - name: force
-        - name: warpweapon
-          custom: true
-          display: Warp Weapon
+        - name: warpWeapons
       upgrades: []
     effects: []
     folder: null
@@ -519,7 +518,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 11
+        base: 8
         bonus: 0
         rank: none
       ed:
@@ -558,7 +557,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>When making a melee attack against a SLAANESH enemy, re-roll failures; but the DN of all Resolve tests within 6m of a SLAANESH enemy is +1. See page 7.</p>
+      description: <p>The Aeldari loathe and fear She Who Thirsts above all else, for in Slaanesh they see their doom made manifest.</p><p>When making a melee attack against an enemy with the SLAANESH keyword, the Threat may re-roll any failures. However, the DN of all Resolve tests attempted within 6 metres of an enemy with the SLAANESH keyword is increased by +1.</p>
       display: true
     effects: []
     folder: null
@@ -575,7 +574,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>On a Sprint action, fire any non-Heavy ranged weapon as if Assault (ignoring the DN increase) and need not move in a straight line. See page 7.</p>
+      description: <p>When the Asuryani don their war masks, they enter a battle trance so focused that they flow across the battlefield like quicksilver, killing their foes without breaking stride.</p><p>When this Threat takes a Sprint action, they may fire any non-Heavy ranged weapon as if it had the Assault trait, ignoring the DN increase. In addition, when this Threat takes the Sprint action, it is not required to move in a straight line.</p>
       display: true
     effects: []
     folder: null
@@ -643,7 +642,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>This psyker may activate psychic powers. See page 7.</p>
+      description: <p>The Asuryani have practised and honed their psychic abilities for aeons, developing a stalwart discipline bolstered by their knowledge of the dangers that lurk within the Immaterium. Aeldari Psychic powers can be found in Abundance of Apocrypha.</p><p>Any AELDARI PSYKER who triggers Perils of the Warp rolls two d6. The higher-rolling die is always the ‘tens’ digit of the d66 roll, and the lower result is the units digit. ASURYANI PSYKERS may re-roll a single Wrath Dice that rolled a Complication once per Psychic Mastery Test.</p>
       display: true
     effects: []
     folder: null
@@ -652,7 +651,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!YPVYX7TMskEY4XDe.VRC4LwWKya53z1Ql"
-  - name: "Battlecry: Foresight"
+  - name: Foresight
     type: ability
     _id: gs6yXKijQQ3AxfPd
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -663,7 +662,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>The Farseer attempts to activate a single Psychic Power.</p>
+      description: <p>The Farseer attempts to activate a Psychic Power.</p>
       display: true
       abilityType: battlecry
       traits: []
@@ -704,7 +703,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>The Farseer attempts to activate a psychic power. The Farseer knows Smite, Psyniscience, Deny the Witch, Prescience, Scrier’s Gaze, and two powers from the Runes of Fate discipline (see wng-apocrypha).</p>
+      description: <p>The Farseer attempts to activate a psychic power. The Farseer knows Smite, Psyniscience, Deny the Witch, Prescience, Scrier’s Gaze, and two powers from the Runes of Fate discipline.</p>
       display: true
       abilityType: action
       traits: []
@@ -734,7 +733,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!YPVYX7TMskEY4XDe.6UyUhKptZk82r4LO"
-  - name: "Reaction: Runes of Warding"
+  - name: Runes of Warding
     type: ability
     _id: Qhxg1EBQqJuwKxXS
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -745,7 +744,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>When an enemy PSYKER attempts to use a psychic power within 18m, the Farseer may use its Reaction to increase the DN of that Psychic Mastery test by the game’s Tier.</p>
+      description: <p>When an enemy PSYKER attempts to use a psychic power within 18m, the Farseer may use their Reaction to increase the DN of that Psychic Mastery test by the game’s Tier.</p>
       display: true
       abilityType: reaction
       traits: []
@@ -775,7 +774,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!YPVYX7TMskEY4XDe.Qhxg1EBQqJuwKxXS"
-  - name: "Ruin: Unparalleled Mastery"
+  - name: Unparalleled Mastery
     type: ability
     _id: jurelBgLtY1emMLd
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -784,7 +783,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: "<p>Spend 1 Ruin as a Ruin Action: the Farseer attempts to activate a Psychic Power.</p>"
       display: true
@@ -816,7 +815,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!YPVYX7TMskEY4XDe.jurelBgLtY1emMLd"
-  - name: "Wrath: Psychic Supremacy"
+  - name: Psychic Supremacy
     type: ability
     _id: 3kGj1WUuW0W6kjEq
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -827,7 +826,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>When one or more Wrath Criticals are rolled on the Farseer’s Psychic Mastery Tests, choose one: the power gains additional Exalted Icons equal to the game’s Tier; or the Farseer may attempt to activate another psychic power; or the Farseer recovers 2d3 Shock.</p>"
+      description: <p>When one or more Wrath Criticals are rolled on the Farseer’s Psychic Mastery Tests, the Farseer may gain one of the following benefits:</p><p>• The Psychic Power activated gains additional Exalted Icons equal to the game’s Tier.</p><p>• The Farseer may attempt to activate another psychic power.</p><p>• The Farseer immediately recovers 2d3 Shock.</p>
       display: true
       abilityType: wrath
       traits: []
@@ -868,7 +867,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Fated Survival: Spend 1 Ruin to roll 8d6. Determination may be rolled against Mortal Wounds, and Wounds are negated rather than converted to Shock.</p>"
+      description: <p>Fated Survival. Spend 1 Ruin to roll 8d6. Determination may be rolled against Mortal Wounds, and Wounds are negated rather than being converted to Shock.</p>
       display: true
       abilityType: determination
       traits: []

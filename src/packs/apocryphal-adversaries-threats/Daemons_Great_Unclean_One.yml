@@ -244,7 +244,7 @@ system:
       fourth: A
       fifth: A
   resources:
-    ruin: 0
+    ruin: 7
   corruption:
     current: 0
   notes: <p>Great Unclean One — the corpulent Greater Daemon of Nurgle, harbinger of plagues, spilling Nurglings from its rotting belly. Knows 2 Warprot powers.</p>
@@ -256,13 +256,14 @@ prototypeToken:
   prependAdjective: false
   texture:
     src: icons/creatures/slimes/slime-giant-face-eyes.webp
-    scaleX: 4
-    scaleY: 4
+    scaleX: 1
+    scaleY: 1
     offsetX: 0
     offsetY: 0
     rotation: 0
   width: 4
   height: 4
+  depth: 4
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: CHAOS
     type: keyword
     _id: V7FJTcciZ6MHWhiR
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A creature of Chaos.</p>
     effects: []
@@ -297,7 +298,7 @@ items:
   - name: DAEMON
     type: keyword
     _id: Iuja3DuocnCxgMqU
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A daemon of the Warp.</p>
     effects: []
@@ -310,7 +311,7 @@ items:
   - name: GREATER DAEMON
     type: keyword
     _id: thfSrA3YiCpjJJvJ
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A towering Greater Daemon.</p>
     effects: []
@@ -323,9 +324,10 @@ items:
   - name: NURGLE
     type: keyword
     _id: X0nFItrUeP3rzhyr
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A daemon of Nurgle, the Plague God.</p>
+      group: MARK OF CHAOS
     effects: []
     folder: null
     sort: 0
@@ -336,7 +338,7 @@ items:
   - name: PSYKER
     type: keyword
     _id: YdYlmErYqwzDLel4
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A psychically-active being.</p>
     effects: []
@@ -349,7 +351,7 @@ items:
   - name: MONSTER
     type: keyword
     _id: dROMKvKVAQuPGz2U
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A monstrous creature.</p>
     effects: []
@@ -443,7 +445,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 16
+        base: 5
         bonus: 0
         rank: none
       ed:
@@ -465,12 +467,10 @@ items:
       salvo: 0
       traits:
         - name: inflict
-          custom: true
-          display: Inflict (Poisoned 7)
+          rating: Poisoned 7
         - name: brutal
         - name: mortal
-          custom: true
-          display: Mortal (1)
+          rating: "1"
       upgrades: []
     effects: []
     folder: null
@@ -495,7 +495,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 14
+        base: 3
         bonus: 0
         rank: none
       ed:
@@ -517,11 +517,8 @@ items:
       salvo: 0
       traits:
         - name: inflict
-          custom: true
-          display: Inflict (Poisoned 5)
+          rating: Poisoned 5
         - name: reaping
-          custom: true
-          display: Reaping
       upgrades: []
     effects: []
     folder: null
@@ -569,8 +566,7 @@ items:
       traits:
         - name: flamer
         - name: inflict
-          custom: true
-          display: Inflict (Poisoned 7)
+          rating: Poisoned 7
       upgrades: []
     effects: []
     folder: null
@@ -595,7 +591,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 16
+        base: 5
         bonus: 0
         rank: none
       ed:
@@ -616,9 +612,8 @@ items:
       ammo: ""
       salvo: 0
       traits:
-        - name: inflict2
-          custom: true
-          display: Inflict (Staggered)
+        - name: inflict
+          rating: Staggered
       upgrades: []
     effects: []
     folder: null
@@ -643,7 +638,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 14
+        base: 3
         bonus: 0
         rank: none
       ed:
@@ -665,8 +660,7 @@ items:
       salvo: 0
       traits:
         - name: inflict
-          custom: true
-          display: Inflict (Poisoned 5)
+          rating: Poisoned 5
       upgrades: []
     effects: []
     folder: null
@@ -683,7 +677,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>At the start of each of this Threat’s turns, add 1d3 to Ruin.</p>
+      description: <p>At the start of each of the Great Unclean One’s turns, add 1d3 to Ruin.</p>
       display: true
     effects: []
     folder: null
@@ -717,7 +711,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>DAEMON Threats with this ability have two Resilience values — one against melee attacks, one against ranged — neither modified by an attack's AP (they may be replaced by other armour). DAEMONS may roll Determination against Mortal Wounds; wounds negated by Determination are ignored instead of being converted to Shock. See page 7.</p>
+      description: <p>The denizens of the warp do not have a true physical form; they are beings of energy, given fell shape and terrible purpose. Such a creature defies the natural laws of the universe, and many of the most powerful weapons are all but useless against them.</p><p>All DAEMON Threats with this ability have two Resilience values, one which applies against melee attacks, the other of which applies against shooting attacks. These Resilience values are not modified by an attack’s AP but may be replaced by other armour. In addition, DAEMONS may roll Determination against Mortal Wounds, and any Wounds negated by Determination are ignored instead of being converted to Shock.</p>
       display: true
     effects: []
     folder: null
@@ -734,7 +728,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>While friendly NURGLE DAEMON Troops are within 6m, they may re-roll any die which rolls a 1 on any attack.</p>
+      description: <p>While friendly NURGLE DAEMON Troops are within 6m, they may re-roll any die which rolls a 1 on any attack they attempt.</p>
       display: true
     effects: []
     folder: null
@@ -768,7 +762,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>At the start of each round, roll a number of dice equal to the current Ruin. For each Icon rolled, a single Nurgling is spawned within the Great Unclean One’s guts (counted as a single mob).</p>
+      description: <p>At the start of each round, roll a number of dice equal to the current Ruin. For each Icon rolled, a single Nurgling is spawned within the Great Unclean One’s guts. These Nurglings are counted as a single mob.</p>
       display: true
     effects: []
     folder: null
@@ -794,7 +788,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!AeV6wS7qGvY57o2U.vt5mCQ9iJjVtgElR"
-  - name: "Battlecry: Daemonic Terror"
+  - name: Daemonic Terror
     type: ability
     _id: fZFP9qaYriGeHCvr
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -805,7 +799,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Anyone who can see this Threat must make a DN 5 Terror Test. See page 7.</p>
+      description: <p>Anyone who can see this Threat must make a DN5 Terror Test.</p>
       display: true
       abilityType: battlecry
       traits: []
@@ -826,8 +820,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        self: false
+        dn: 5
+        type: resolve
+        specification: terror
     effects: []
     folder: null
     sort: 0
@@ -844,9 +840,9 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
-      description: <p>The Great Unclean One may spend 1 Ruin as a Simple Action to summon a mob of 10 Plaguebearers or a mob of 3 Plague Drones. See page 7.</p>
+      description: <p>The Great Unclean One may spend 1 Ruin as a Simple Action to summon a mob of 10 @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-threats.Actor.9KmNn6xNliZv1qCb]{Plaguebearers} or a mob of 3 @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-threats.Actor.Hbay5crc2zw7PR80]{Plague Drones}.</p><p>Whenever a scene contains at least one HERALD, or GREATER DAEMON, (or a unique named DAEMON) you may spend Ruin to have additional DAEMONS manifest in the battle. Manifesting DAEMONS may appear anywhere on the battlefield, but they cannot manifest within 3+Resolve meters of an enemy. The number and type of DAEMONs which can manifest, and how much Ruin they cost to summon, is described in the statblocks of DAEMONs with this ability.</p>
       display: true
       abilityType: action
       traits: []
@@ -887,7 +883,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>This Threat may attempt to activate any psychic power it knows. It knows Smite, Psyniscience, Deny the Witch, and 2 powers from the Warprot discipline (authored in the items pack).</p>
+      description: "<p>The Great Unclean One may attempt to activate any psychic power it knows. It knows Smite, Psyniscience, Deny the Witch, and two powers from the Warprot discipline.</p><p>Warprot discipline: @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.XCKvUBTEsGbIFlae]{Fleshy Abundance}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.KXptFyGa1cCttU17]{Malodorous Pall}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.WixXOtU6M01wNAfy]{Nurgle’s Rot}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.56ByNsP1jaeTw3xq]{Shrivelling Pox}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.G1BYaabcQeSfLIYS]{Stream of Corruption}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.HaV5hxKXr38o5nee]{Virulent Blessing}</p>"
       display: true
       abilityType: action
       traits: []
@@ -917,7 +913,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!AeV6wS7qGvY57o2U.l8EvJKt32x5aCcKr"
-  - name: "Ruin: Pestilent Inspiration"
+  - name: Pestilent Inspiration
     type: ability
     _id: LqZWyv6MP8rkhdKs
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -926,7 +922,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>Spend 1 Ruin to use any Warprot Discipline psychic power, Smite, or Deny the Witch as a Ruin Action.</p>
       display: true
@@ -969,7 +965,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Disgustingly Resilient. Daemonic Aura: roll 14d6 — you do not need to spend Ruin. This Threat may roll Determination against Mortal Wounds; wounds negated are ignored instead of being converted to Shock.</p>"
+      description: <p>Disgustingly Resilient @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-threats.Actor.AeV6wS7qGvY57o2U.Item.DnpODVvIfHyUDpBx]{Daemonic Aura}. Roll 14d6; you do not need to spend Ruin.</p>
       display: true
       abilityType: determination
       traits: []
@@ -999,6 +995,88 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!AeV6wS7qGvY57o2U.mG8CGR3YAv4XnB0c"
+  - name: The Bell Tolls
+    type: ability
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>As a Simple Action, a Great Unclean One with a Doomsday Bell may select one mob of NURGLE LESSER DAEMONS within 12m. Roll 7d6. For each Icon rolled, a new member of that mob appears.</p>
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    _id: q1vx9SuU8fhIGDRl
+    effects: []
+    folder: null
+    sort: 0
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!AeV6wS7qGvY57o2U.q1vx9SuU8fhIGDRl"
+  - name: Vile Offering
+    type: ability
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>When a Great Unclean One with a Bileblade attempts to activate a Psychic Power, it may suffer 1d3 Mortal Wounds (Determination may not be rolled) to add bonus dice equal to the game’s Tier to that Psychic Mastery test.</p>
+      display: true
+      abilityType: ""
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    _id: sOeUW5l2pshTpswe
+    effects: []
+    folder: null
+    sort: 0
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!AeV6wS7qGvY57o2U.sOeUW5l2pshTpswe"
 effects: []
 sort: 0
 ownership:

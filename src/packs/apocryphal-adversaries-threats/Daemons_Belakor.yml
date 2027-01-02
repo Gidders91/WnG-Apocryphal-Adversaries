@@ -2,7 +2,7 @@ folder: OfIQWGkRU2Niec83
 name: Be’Lakor, The Dark Master
 type: threat
 _id: c7Au1aFUUaBRYgbk
-img: icons/magic/unholy/spirit-undead-winged-ghost.webp
+img: icons/creatures/unholy/demon-winged-horned-orange.webp
 system:
   attributes:
     strength:
@@ -244,7 +244,7 @@ system:
       fourth: A
       fifth: A
   resources:
-    ruin: 0
+    ruin: 8
   corruption:
     current: 0
   notes: <p>Be’Lakor, The Dark Master — the First-Damned, the very first Daemon Prince, beholden to all four Chaos Gods equally; a master of shadows. Knows all Noctic powers.</p>
@@ -255,14 +255,15 @@ prototypeToken:
   appendNumber: false
   prependAdjective: false
   texture:
-    src: icons/magic/unholy/spirit-undead-winged-ghost.webp
-    scaleX: 4
-    scaleY: 4
+    src: icons/creatures/unholy/demon-winged-horned-orange.webp
+    scaleX: 1
+    scaleY: 1
     offsetX: 0
     offsetY: 0
     rotation: 0
   width: 4
   height: 4
+  depth: 4
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: CHAOS
     type: keyword
     _id: p4zLmieRLc76BsNF
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A creature of Chaos.</p>
     effects: []
@@ -297,7 +298,7 @@ items:
   - name: DAEMON
     type: keyword
     _id: 2J4fFXurQXwTVV7h
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A daemon of the Warp.</p>
     effects: []
@@ -310,7 +311,7 @@ items:
   - name: DAEMON PRINCE
     type: keyword
     _id: JClamP7XoUub6wkc
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A mortal champion elevated to daemonhood.</p>
     effects: []
@@ -323,9 +324,10 @@ items:
   - name: KHORNE
     type: keyword
     _id: I6WWetSQXCWi9QkS
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>Marked by Khorne.</p>
+      group: MARK OF CHAOS
     effects: []
     folder: null
     sort: 0
@@ -336,9 +338,10 @@ items:
   - name: NURGLE
     type: keyword
     _id: 1ghJolmOKBgAFdfN
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>Marked by Nurgle.</p>
+      group: MARK OF CHAOS
     effects: []
     folder: null
     sort: 0
@@ -349,9 +352,10 @@ items:
   - name: TZEENTCH
     type: keyword
     _id: H5750xIHlIQMdSXn
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>Marked by Tzeentch.</p>
+      group: MARK OF CHAOS
     effects: []
     folder: null
     sort: 0
@@ -362,9 +366,10 @@ items:
   - name: SLAANESH
     type: keyword
     _id: oQE7ZJn5ZYR4EIEs
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>Marked by Slaanesh.</p>
+      group: MARK OF CHAOS
     effects: []
     folder: null
     sort: 0
@@ -375,7 +380,7 @@ items:
   - name: MONSTER
     type: keyword
     _id: vabLUn40pHnlA9MH
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A monstrous creature.</p>
     effects: []
@@ -388,7 +393,7 @@ items:
   - name: PSYKER
     type: keyword
     _id: 3Nbv7cX8HbY1l56P
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A psychically-active being.</p>
     effects: []
@@ -436,7 +441,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 15
+        base: 2
         bonus: 0
         rank: none
       ed:
@@ -459,8 +464,6 @@ items:
       traits:
         - name: parry
         - name: reaping
-          custom: true
-          display: Reaping
       upgrades: []
     effects: []
     folder: null
@@ -485,7 +488,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 21
+        base: 8
         bonus: 0
         rank: none
       ed:
@@ -539,7 +542,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>DAEMON Threats with this ability have two Resilience values — one against melee attacks, one against ranged — neither modified by an attack's AP (they may be replaced by other armour). DAEMONS may roll Determination against Mortal Wounds; wounds negated by Determination are ignored instead of being converted to Shock. See page 7.</p>
+      description: <p>The denizens of the warp do not have a true physical form; they are beings of energy, given fell shape and terrible purpose. Such a creature defies the natural laws of the universe, and many of the most powerful weapons are all but useless against them.</p><p>All DAEMON Threats with this ability have two Resilience values, one which applies against melee attacks, the other of which applies against shooting attacks. These Resilience values are not modified by an attack’s AP but may be replaced by other armour. In addition, DAEMONS may roll Determination against Mortal Wounds, and any Wounds negated by Determination are ignored instead of being converted to Shock.</p>
       display: true
     effects: []
     folder: null
@@ -556,7 +559,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>While friendly DAEMON or DISCIPLES OF BE’LAKOR Troops are within 6m, they may re-roll any die which rolls a 1 on any attack. Be’Lakor counts as having the DISCIPLES OF BE’LAKOR keyword (though he is not his own disciple).</p>
+      description: <p>While friendly DAEMON or DISCIPLES OF BE’LAKOR Troops are within 6m, they may re-roll any die which rolls a 1 on any attack they attempt. Be’lakor counts as having the DISCIPLES OF BE’LAKOR keyword, though he is obviously not his own disciple.</p>
       display: true
     effects: []
     folder: null
@@ -616,7 +619,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!c7Au1aFUUaBRYgbk.cnwHLWaJ1HSVXve4"
-  - name: "Battlecry: Daemonic Terror"
+  - name: Daemonic Terror
     type: ability
     _id: 8JmJedzujYCpwRZZ
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -627,7 +630,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Anyone who can see this Threat must make a DN 5 Terror Test. See page 7.</p>
+      description: <p>Anyone who can see this Threat must make a DN5 Terror Test.</p>
       display: true
       abilityType: battlecry
       traits: []
@@ -648,8 +651,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        self: false
+        dn: 5
+        type: resolve
+        specification: terror
     effects: []
     folder: null
     sort: 0
@@ -668,7 +673,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Be’Lakor may attempt to activate any psychic power he knows. He knows Smite, Psyniscience, Deny the Witch, and all powers from the Noctic discipline (authored in the items pack).</p>
+      description: "<p>Be’lakor may attempt to activate any psychic power he knows. He knows Smite, Psyniscience, Deny the Witch, and all powers from the Noctic discipline.</p><p>Noctic discipline: @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.jeVJFPEdAmAvBunx]{Betraying Shades}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.8rolmbxRA2HNnxM0]{Pall of Despair}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.oY7veYpz2RUQZ3qS]{Penumbral Curse}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.2JAwV7bxxFKY7NR4]{Shrouded Step}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.CYMMTH8NDZgOCvHE]{Voidslivers}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.ooJ22eXYWYuvkRca]{Wreathed in Shades}</p>"
       display: true
       abilityType: action
       traits: []
@@ -709,7 +714,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Daemonic Aura. Spend 1 Ruin to roll 11d6 (vs Mortal Wounds; wounds negated ignored, not converted to Shock). Shadow Form: Be’Lakor may re-roll any dice that roll 1 when he rolls Determination.</p>"
+      description: "<p>@UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-threats.Actor.c7Au1aFUUaBRYgbk.Item.BXf2DqRMFHkCU3g2]{Daemonic Aura}. Spend 1 Ruin to roll 11d6. Shadow Form: Be’lakor may re-roll any dice that roll 1 when he rolls Determination.</p>"
       display: true
       abilityType: determination
       traits: []

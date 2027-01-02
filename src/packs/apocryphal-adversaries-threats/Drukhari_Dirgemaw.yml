@@ -201,13 +201,13 @@ system:
       total: 0
   combat:
     defense:
-      bonus: 2
+      bonus: 0
       total: 0
     defence:
-      bonus: 2
+      bonus: 0
       total: 0
     resilience:
-      bonus: 4
+      bonus: 0
       total: 0
     wounds:
       value: 0
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: AELDARI
     type: keyword
     _id: ubx3DqdGx4It2SzH
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/aeldari.svg
     system:
       description: <p>A member of the ancient Aeldari race.</p>
     effects: []
@@ -297,7 +298,7 @@ items:
   - name: DRUKHARI
     type: keyword
     _id: zpO6arQXv3F13waB
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/aeldari.svg
     system:
       description: <p>A Dark Eldar of Commorragh — a raider, torturer, and soul-thief.</p>
     effects: []
@@ -310,7 +311,7 @@ items:
   - name: SHROUDED
     type: keyword
     _id: J37LrFxIkIFAk0Y6
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/aeldari.svg
     system:
       description: <p>A Mandrake — a living-shadow horror of Aelindrach.</p>
     effects: []
@@ -320,6 +321,28 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!08QMCBNRoD05yRcP.J37LrFxIkIFAk0Y6"
+  - name: Umbral Form
+    type: armour
+    _id: bCMa2G5jF95PLMkX
+    img: modules/wng-core/assets/icons/armour/armour.webp
+    system:
+      quantity: 1
+      rarity: common
+      description: <p>*3 AR — invulnerable; Resilience is not modified by AP.</p>
+      value: 0
+      keywords: ""
+      equipped: true
+      rating: 3
+      base: 0
+      traits: []
+      invulnerable: true
+    effects: []
+    folder: null
+    sort: 0
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!08QMCBNRoD05yRcP.bCMa2G5jF95PLMkX"
   - name: Glimmersteel Blade
     type: weapon
     _id: hYM6KVbs01XspHja
@@ -336,7 +359,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 9
+        base: 3
         bonus: 0
         rank: none
       ed:
@@ -405,8 +428,7 @@ items:
       traits:
         - name: assault
         - name: mortal
-          custom: true
-          display: Mortal (1)
+          rating: "1"
         - name: rapidFire
           rating: 2
       upgrades: []
@@ -425,7 +447,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Blade Artist: when this Drukhari makes a melee attack, increase the weapon’s AP by 1 (e.g. −1 to −2) if they shift one or more Icons on the attack. Stacks with Rending. See page 6.</p>"
+      description: <p>Even the least of Drukhari are experts with a blade, for any amongst their kind who do not master it are liable to find themselves slain by those who do.</p><p>When a Drukhari threat makes an attack with a melee weapon, increase the weapon’s AP by 1 (i.e., from -1 to -2) if they shift one or more Icons on the attack. This stacks with effects such as the Rending weapon trait.</p>
       display: true
     effects: []
     folder: null
@@ -442,7 +464,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>At the start of each round, nominate a single enemy. When that enemy chooses to act, the Dirgemaw acts instead, before the enemy’s turn begins. However, the Dirgemaw may not make any attack that does not target the nominated enemy, and does not take a normal place in the action order.</p>
+      description: <p>At the start of each round, nominate a single enemy. When that enemy chooses to act, the Dirgemaw will act instead, before the enemy’s turn begins. However, the Dirgemaw may not make any attack which does not target the nominated enemy and does not take a normal place in the action order.</p>
       display: true
     effects: []
     folder: null
@@ -459,7 +481,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p><strong>Power Through Pain.</strong> <em>Harvesting Pain:</em> each time a DRUKHARI Threat or Mob kills an enemy, or causes one to become Wounded, Exhausted, Pinned, or to suffer the Fear or Terror condition, gain 1 Pain Token — a general pool usable by any DRUKHARI Threat or Mob in the scene (never gained from unliving enemies).</p><p><em>Spending Pain Tokens:</em> <strong>Tormentor’s Fury</strong> (on a charge, 1 token: +Tier Speed and +Tier dice to the attack); <strong>Tormentor’s Majesty</strong> (Intimidation Interaction Attack, 1 token: +Tier dice and inflict Fear); <strong>Tormentor’s Might</strong> (melee attack, 1 token: +Tier Strength, increasing melee damage); <strong>Tormentor’s Supremacy</strong> (Determination, 1 token: +Tier dice, and wounds negated are ignored rather than converted to Shock); <strong>Tormentor’s Vigour</strong> (start of turn, 1 token: recover 1d3+Tier Wounds and all Shock); <strong>Tormentor’s Will</strong> (Resolve or Conviction Test, 1 token: automatically succeed). See page 7.</p>"
+      description: "<p>To the Drukhari, the sweet nectar of other thinking beings’ horror and suffering is as pleasing as the act of murder itself. But this is not merely satisfaction in their craft, but a deep metaphysical need, for the Drukhari feed on such anguish and suffering, revitalising themselves and staving off their eventual demise by drinking deep of the pain and despair of others, even as She Who Thirsts gnaws away at their souls.</p><p>Each time a DRUKHARI Threat or Mob kills an enemy, or causes an enemy to become Wounded, Exhausted, Pinned, or suffer the Fear or Terror conditions, gain 1 Pain Token—this is a general pool that can be used by any DRUKHARI Threat or Mob in the scene. They cannot gain Pain Tokens from unliving enemies.</p><p>DRUKHARI Threats and Mobs may spend Pain Tokens to gain various bonuses, listed below.</p><p>Tormentor’s Fury: When the DRUKHARI Threat or Mob charges, spend 1 Pain Token to add +Tier to their Speed and +Tier dice to the attack.</p><p>Tormentor’s Majesty: When the DRUKHARI Threat or Mob makes an Intimidation Interaction Attack, spend 1 Pain Token to add +Tier dice to the attack, and cause the target to suffer the Fear condition in addition to other effects.</p><p>Tormentor’s Might: When the DRUKHARI Threat or Mob makes a melee attack, spend 1 Pain Token to increase their Strength by +Tier. This also increases their melee damage.</p><p>Tormentor’s Supremacy: When the DRUKHARI Threat rolls Determination, spend 1 Pain Token to add +Tier dice, and any wounds negated are ignored rather than converted to Shock.</p><p>Tormentor’s Vigour: At the start of the DRUKHARI Threat’s turn, spend 1 Pain Token to recover 1d3+Tier Wounds and recover all Shock.</p><p>Tormentor’s Will: When the DRUKHARI Threat or Mob attempts a Resolve or Conviction Test, spend 1 Pain Token to automatically succeed.</p>"
       display: true
     effects: []
     folder: null
@@ -476,7 +498,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Mandrakes can move at full Speed when Moving Stealthily (corebook p182).</p>
+      description: <p>Mandrakes can move at full Speed when @UUID[Compendium.wng-core.journals.JournalEntry.FWVnJvg0Gy7IMzO7.JournalEntryPage.G4In0IxwP7SQC2MW#moving-stealthily]{Moving Stealthily}.</p>
       display: true
     effects: []
     folder: null
@@ -493,7 +515,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Mandrakes always count as being in full cover, adding +2 to their Defence (included). If they are in an area of shadow, their Resilience increases by +Tier.</p>
+      description: <p>Mandrakes always count as being in full cover, adding +2 to their Defence. This is included above. If they are in an area of shadow, their Resilience increases by +Tier.</p>
       display: true
     effects: []
     folder: null
@@ -502,7 +524,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!08QMCBNRoD05yRcP.rCBIF5LuRChbJTZi"
-  - name: "Battlecry: Lurk"
+  - name: Lurk
     type: ability
     _id: sHQQbmSkaOOFJyte
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -584,7 +606,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!08QMCBNRoD05yRcP.oDr3jsWHm3JGiYFD"
-  - name: "Wrath: Vanish"
+  - name: Vanish
     type: ability
     _id: FFfmKUab3szfMmdb
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -595,7 +617,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>When a Mandrake scores a Wrath Critical on any Skill Test, it may immediately make a normal move and then make a Stealth Test to hide.</p>
+      description: <p>When a Mandrake scores a Wrath Critical on any Skill Test, they may immediately make a normal move and then make a Stealth Test to hide.</p>
       display: true
       abilityType: wrath
       traits: []
@@ -625,7 +647,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!08QMCBNRoD05yRcP.FFfmKUab3szfMmdb"
-  - name: "Ruin: Fade Away"
+  - name: Fade Away
     type: ability
     _id: kjkYTl5ckVSIk4hb
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -634,7 +656,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>Spend 1 Ruin to make a normal move as a Ruin Action. If this move ends within an area of shadow, the Threat may instantly move to any other area of shadow out of enemy line of sight. Only one SHROUDED Threat may use this per round.</p>
       display: true
@@ -677,7 +699,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Spend 1 Ruin to roll 3d6. This Threat can roll Determination against Mortal Wounds; after rolling, it may move up to half its Speed after the attack is resolved.</p>
+      description: <p>Spend 1 Ruin to roll 3d6. This Threat can roll Determination against Mortal Wounds; see @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-threats.Actor.08QMCBNRoD05yRcP.Item.rCBIF5LuRChbJTZi]{Umbral Entities}.</p>
       display: true
       abilityType: determination
       traits: []

@@ -248,6 +248,14 @@ system:
   corruption:
     current: 0
   notes: <p>Accursed Mutant — heavily Chaos-warped cultists herded into battle as regenerating shock troops.</p>
+  mob:
+    value: null
+    abilities:
+      list:
+        - uuid: ""
+          id: ZjpCcfq9ueW7uH9U
+          name: Mutant Tide
+          requiredMob: 1
 prototypeToken:
   name: Accursed Mutant
   displayName: 20
@@ -263,6 +271,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +293,7 @@ items:
   - name: CHAOS
     type: keyword
     _id: jkPLAnRVlh83Kwu8
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A servant of the Dark Gods.</p>
     effects: []
@@ -297,9 +306,10 @@ items:
   - name: "[MARK OF CHAOS]"
     type: keyword
     _id: FOOg28lryIpwOlH4
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>Replace with the Mark of a Dark God (Khorne/Tzeentch/Slaanesh/Nurgle), or UNDIVIDED — see common rules for the granted benefit.</p>
+      group: MARK OF CHAOS
     effects: []
     folder: null
     sort: 0
@@ -310,7 +320,7 @@ items:
   - name: HERETIC
     type: keyword
     _id: 7fYdXWJFFcgfNXV1
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A heretic of the Lost and Damned.</p>
     effects: []
@@ -323,7 +333,7 @@ items:
   - name: MUTANT
     type: keyword
     _id: HZGa9rdQZqptqFCI
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A mutated creature.</p>
     effects: []
@@ -336,7 +346,7 @@ items:
   - name: CULTIST
     type: keyword
     _id: VEKL7DxmRMvHGiWw
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A Chaos cultist.</p>
     effects: []
@@ -384,7 +394,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 9
+        base: 3
         bonus: 0
         rank: none
       ed:
@@ -422,7 +432,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>At the start of each round, roll Tier d6s; a number of Accursed Mutants equal to the Icons rolled arrive on the battlefield (forming a new mob or joining one).</p>
+      description: <p>At the start of each round, roll a number of d6s equal to the game’s Tier. A number of Accursed Mutants arrive on the battlefield equal to the number of Icons rolled. They may form a new mob or join an existing one.</p>
       display: true
     effects: []
     folder: null
@@ -431,7 +441,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!1CBp5RiFvrx8m1o0.OdxohZiLzOhiSQD5"
-  - name: "Mob: Mutant Tide"
+  - name: Mutant Tide
     type: talent
     _id: ZjpCcfq9ueW7uH9U
     img: modules/wng-core/assets/icons/talents/talent.webp
@@ -439,7 +449,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>After an attack against this mob, for each Accursed Mutant slain roll 1d6; for each Exalted Icon, one Accursed Mutant returns to the mob.</p>
+      description: <p>After an attack is made against this mob, for each an Accursed Mutant is slain, roll 1d6. For each Exalted Icon rolled, one Accursed Mutant is returned to the mob.</p>
       display: true
     effects: []
     folder: null
@@ -448,7 +458,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!1CBp5RiFvrx8m1o0.ZjpCcfq9ueW7uH9U"
-  - name: "Battlecry: Mutant Horrors"
+  - name: Mutant Horrors
     type: ability
     _id: lTvCdw7p1yeeniUt
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -480,8 +490,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        self: false
+        dn: 3
+        type: resolve
+        specification: fear
     effects: []
     folder: null
     sort: 0
@@ -489,7 +501,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!1CBp5RiFvrx8m1o0.lTvCdw7p1yeeniUt"
-  - name: "Annihilation: Frenzied Demise"
+  - name: Frenzied Demise
     type: ability
     _id: cON4RecY1d3AZze0
     img: modules/wng-core/assets/icons/abilities/ability.webp

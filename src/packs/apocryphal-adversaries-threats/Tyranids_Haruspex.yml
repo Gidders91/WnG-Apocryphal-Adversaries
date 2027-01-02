@@ -29,14 +29,14 @@ system:
     initiative:
       label: ATTRIBUTE.INITIATIVE
       rating: 0
-      base: 3
+      base: 4
       bonus: 0
       cost: 0
       total: 0
     willpower:
       label: ATTRIBUTE.WILLPOWER
       rating: 0
-      base: 7
+      base: 6
       bonus: 0
       cost: 0
       total: 0
@@ -106,7 +106,7 @@ system:
     intimidation:
       label: SKILL.INTIMIDATION
       attribute: willpower
-      rating: 3
+      rating: 4
       base: 0
       bonus: 0
       cost: 0
@@ -122,7 +122,7 @@ system:
     leadership:
       label: SKILL.LEADERSHIP
       attribute: willpower
-      rating: 3
+      rating: 4
       base: 0
       bonus: 0
       cost: 0
@@ -154,7 +154,7 @@ system:
     psychicMastery:
       label: SKILL.PSYCHIC_MASTERY
       attribute: willpower
-      rating: 3
+      rating: 4
       base: 0
       bonus: 0
       cost: 0
@@ -178,7 +178,7 @@ system:
     survival:
       label: SKILL.SURVIVAL
       attribute: willpower
-      rating: 3
+      rating: 4
       base: 0
       bonus: 0
       cost: 0
@@ -194,7 +194,7 @@ system:
     weaponSkill:
       label: SKILL.WEAPON_SKILL
       attribute: initiative
-      rating: 9
+      rating: 8
       base: 0
       bonus: 0
       cost: 0
@@ -230,7 +230,7 @@ system:
     speed: 7
     fly: 0
     passiveAwareness:
-      bonus: -1
+      bonus: 0
       total: 0
     stealth: 0
   bio:
@@ -256,13 +256,14 @@ prototypeToken:
   prependAdjective: false
   texture:
     src: icons/creatures/reptiles/snake-fangs-bite-green.webp
-    scaleX: 4
-    scaleY: 4
+    scaleX: 1
+    scaleY: 1
     offsetX: 0
     offsetY: 0
     rotation: 0
   width: 4
   height: 4
+  depth: 4
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -300,6 +301,7 @@ items:
     img: icons/svg/biohazard.svg
     system:
       description: <p>Replace with the Hive Fleet keyword (Behemoth, Gorgon, Hydra, Jormungandr, Kraken, Kronos, Leviathan&hellip;).</p>
+      group: HIVE FLEET
     effects: []
     folder: null
     sort: 0
@@ -382,8 +384,7 @@ items:
         - name: assault
         - name: pistol
         - name: inflict
-          custom: true
-          display: Inflict (Restrained 5)
+          rating: Restrained 5
       upgrades: []
     effects: []
     folder: null
@@ -408,7 +409,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 17
+        base: 3
         bonus: 0
         rank: none
       ed:
@@ -430,11 +431,8 @@ items:
       salvo: 0
       traits:
         - name: inflict
-          custom: true
-          display: Inflict (Restrained 5)
+          rating: Restrained 5
         - name: reaping
-          custom: true
-          display: Reaping
       upgrades: []
     effects: []
     folder: null
@@ -459,7 +457,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 20
+        base: 6
         bonus: 0
         rank: none
       ed:
@@ -497,7 +495,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Instinctive Behaviour (Feed): unless within range of a Synapse Creature, at the start of its turn the creature must pass a DN3 Resolve test or become Frenzied and rampage toward the nearest prey. See page 5.</p>"
+      description: <p>Unless controlled or coordinated by the domineering will of the Hive Mind, many Tyranid organisms will revert to animalistic instincts.</p><p>At the start of the creature’s turn, it must pass a Resolve test (DN 3) or act according to that instinct; if the Resolve test is passed, the creature may act freely. If the creature is part of a mob, then the whole mob makes a single Resolve test.</p><p>Tyranids with the Feed instinct are driven by a voracious need to attack and consume, and they will rampage towards the nearest prey without thought for anything but sating appetites that will never be satisfied. A Tyranid with the Feed instinct becomes Frenzied.</p>
       display: true
     effects: []
     folder: null
@@ -514,7 +512,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Monstrous Creature: This Threat is immune to the Fear, Terror, Pinned, and Staggered conditions.</p>"
+      description: <p>This Threat is immune to the Fear, Terror, Pinned, and Staggered conditions.</p>
       display: true
     effects: []
     folder: null
@@ -531,7 +529,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Acid Blood: whenever a Haruspex suffers 1 or more Wounds in melee, roll a d6: if the roll is equal to or less than the Wounds inflicted by that melee attack, the attacker suffers a Mortal Wound.</p>"
+      description: "<p>Whenever a Haruspex suffers 1 or more wounds in melee, roll a d6: if the roll is equal to or less than the number of wounds inflicted by that attack, the attacker suffers a Mortal Wound.</p>"
       display: true
     effects: []
     folder: null
@@ -548,7 +546,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>A creature restrained by one of a Haruspex’s attacks is dragged into its mouth: it suffers 1d3 Mortal Wounds at the start of each of the Haruspex’s turns until it removes the Restrained effect or the Haruspex dies. The Haruspex regains 1d3 Wounds whenever it kills a creature it is devouring.</p>"
+      description: <p>A creature restrained by one of a Haruspex’s attacks is dragged into the creature’s mouth to be devoured. Any creature being devoured suffers 1d3 Mortal Wounds at the start of each of the Haruspex’s turns, until they remove the restrained effect or the Haruspex dies. The Haruspex regains 1d3 Wounds whenever it kills a creature it is devouring.</p>
       display: true
     effects: []
     folder: null
@@ -557,24 +555,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!3WFXFxjBrUulKMEi.jQZaBv1gS2ke6wGq"
-  - name: Passive Awareness
-    type: talent
-    _id: rWirb2RjNZSWWcz0
-    img: modules/wng-core/assets/icons/talents/talent.webp
-    system:
-      effect: ""
-      cost: 0
-      requirements: ""
-      description: <p>Printed Passive Awareness 5 reproduced with a −1 bonus (Awareness pool 11 would compute to 6).</p>
-      display: true
-    effects: []
-    folder: null
-    sort: 0
-    ownership:
-      default: 0
-    flags: {}
-    _key: "!actors.items!3WFXFxjBrUulKMEi.rWirb2RjNZSWWcz0"
-  - name: "Battlecry: Monstrous Being"
+  - name: Monstrous Being
     type: ability
     _id: 99fH6hdjVILvNQwL
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -585,7 +566,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Anyone that can see this Threat must make a DN3 Terror test.</p>
+      description: <p>Anyone that can see this Threat must make a DN 3 Terror Test.</p>
       display: true
       abilityType: battlecry
       traits: []
@@ -606,8 +587,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        self: false
+        dn: 3
+        type: resolve
+        specification: terror
     effects: []
     folder: null
     sort: 0
@@ -656,7 +639,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!3WFXFxjBrUulKMEi.nSPh77czlrFelbUQ"
-  - name: "Annihilation: Death Throes"
+  - name: Death Throes
     type: ability
     _id: cba5QznhdKgQInEZ
     img: modules/wng-core/assets/icons/abilities/ability.webp

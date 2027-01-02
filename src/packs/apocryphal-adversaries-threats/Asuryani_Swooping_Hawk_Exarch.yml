@@ -244,7 +244,7 @@ system:
       fourth: A
       fifth: A
   resources:
-    ruin: 0
+    ruin: 2
   corruption:
     current: 0
   notes: <p>Swooping Hawk Exarch — leads devastating fly-by attacks and teaches skyleaps and aerial guerrilla tactics.</p>
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: AELDARI
     type: keyword
     _id: u4id9ItxNVWxPuOU
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/aeldari.svg
     system:
       description: <p>A member of the ancient Aeldari race.</p>
     effects: []
@@ -297,7 +298,7 @@ items:
   - name: ASURYANI
     type: keyword
     _id: sVxpxNkjP88rZv41
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/aeldari.svg
     system:
       description: <p>A Craftworld Aeldari walking the Asuryani Path.</p>
     effects: []
@@ -310,9 +311,10 @@ items:
   - name: "[CRAFTWORLD]"
     type: keyword
     _id: dSVwnOhfJbZwxYLI
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/aeldari.svg
     system:
       description: <p>Replace with the Craftworld keyword (Alaitoc, Biel-Tan, Iyanden, Saim-Hann, Ulthwe).</p>
+      group: CRAFTWORLD
     effects: []
     folder: null
     sort: 0
@@ -323,7 +325,7 @@ items:
   - name: ASPECT WARRIOR
     type: keyword
     _id: ChgduYnwVoZxMfJJ
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/aeldari.svg
     system:
       description: <p>A warrior of an Aspect Shrine of Khaine.</p>
     effects: []
@@ -336,7 +338,7 @@ items:
   - name: EXARCH
     type: keyword
     _id: GofwHrjrUBkRhopD
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/aeldari.svg
     system:
       description: <p>A high priest of Khaine permanently bound to the Path of the Warrior.</p>
     effects: []
@@ -359,7 +361,8 @@ items:
       equipped: true
       rating: 5
       base: 0
-      traits: []
+      traits:
+        - name: powerField
       invulnerable: false
     effects: []
     folder: null
@@ -430,7 +433,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 7
+        base: 3
         bonus: 0
         rank: none
       ed:
@@ -525,7 +528,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 9
+        base: 5
         bonus: 0
         rank: none
       ed:
@@ -643,8 +646,7 @@ items:
       traits:
         - name: assault
         - name: inflict
-          custom: true
-          display: Inflict (Blinded)
+          rating: Blinded
       upgrades: []
     effects: []
     folder: null
@@ -661,7 +663,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>May Fall Back as a Simple Action.</p>
+      description: <p>The Threat may Fall Back as a Simple Action rather than a Combat Action.</p>
       display: true
     effects: []
     folder: null
@@ -678,7 +680,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>When making a melee attack against a SLAANESH enemy, re-roll failures; but the DN of all Resolve tests within 6m of a SLAANESH enemy is +1. See page 7.</p>
+      description: <p>The Aeldari loathe and fear She Who Thirsts above all else, for in Slaanesh they see their doom made manifest.</p><p>When making a melee attack against an enemy with the SLAANESH keyword, the Threat may re-roll any failures. However, the DN of all Resolve tests attempted within 6 metres of an enemy with the SLAANESH keyword is increased by +1.</p>
       display: true
     effects: []
     folder: null
@@ -695,7 +697,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>On a Sprint action, fire any non-Heavy ranged weapon as if Assault (ignoring the DN increase) and need not move in a straight line. See page 7.</p>
+      description: <p>When the Asuryani don their war masks, they enter a battle trance so focused that they flow across the battlefield like quicksilver, killing their foes without breaking stride.</p><p>When this Threat takes a Sprint action, they may fire any non-Heavy ranged weapon as if it had the Assault trait, ignoring the DN increase. In addition, when this Threat takes the Sprint action, it is not required to move in a straight line.</p>
       display: true
     effects: []
     folder: null
@@ -738,7 +740,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!pSamTicHiKfDu6VJ.A4AAFh6AoAcTLLfg"
-  - name: "Battlecry: Children of Baharroth"
+  - name: Children of Baharroth
     type: ability
     _id: OLlcHSKQkLordj7d
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -749,7 +751,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Moves its Speed upwards and adds +2 Defence (as cover) until its next turn.</p>
+      description: <p>The Threat moves their Speed upwards into the air and adds +2 to their Defence as if they were in cover until the start of their next turn.</p>
       display: true
       abilityType: battlecry
       traits: []
@@ -790,7 +792,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>May make two attacks (two melee, two ranged, or one of each) as a Multi-Action without an increase in DN.</p>
+      description: <p>The Threat may make two attacks— two melee, two ranged, or one of each—as part of a multi-action without an increase in DN.</p>
       display: true
       abilityType: action
       traits: []
@@ -831,7 +833,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>On a Full Defence action, move up to twice Speed into the air instead of halving Speed.</p>
+      description: <p>When the Threat takes a Full Defence action, they immediately move up to twice their Speed into the air, rather than halving their Speed.</p>
       display: true
       abilityType: action
       traits: []
@@ -861,7 +863,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!pSamTicHiKfDu6VJ.AvwBCsx22rA4WuyK"
-  - name: "Ruin: Bombing Run"
+  - name: Bombing Run
     type: ability
     _id: PFcIHD6VzOdxhiyC
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -870,9 +872,9 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
-      description: <p>When flying over an enemy, spend 1 Ruin to attack with the Grenade Pack against an enemy below.</p>
+      description: <p>When Flying over an enemy, the Threat may spend 1 Ruin as a Ruin Action to make an attack with their Swooping Hawk Grenade Pack against an enemy below.</p>
       display: true
       abilityType: ruin
       traits: []

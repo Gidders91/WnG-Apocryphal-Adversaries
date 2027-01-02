@@ -214,20 +214,20 @@ system:
       bonus: 0
       max: 12
     determination:
-      bonus: 3
+      bonus: 0
       total: 0
     shock:
       value: 0
       bonus: 0
       max: 0
     resolve:
-      bonus: 1
+      bonus: 0
       total: 0
     conviction:
       bonus: 0
       total: 0
     size: large
-    speed: 7
+    speed: 6
     fly: 0
     passiveAwareness:
       bonus: 0
@@ -256,13 +256,14 @@ prototypeToken:
   prependAdjective: false
   texture:
     src: icons/environment/people/infantry-army.webp
-    scaleX: 2
-    scaleY: 2
+    scaleX: 1
+    scaleY: 1
     offsetX: 0
     offsetY: 0
     rotation: 0
   width: 2
   height: 2
+  depth: 2
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: CHAOS
     type: keyword
     _id: OdiYzreOcjXeZvDl
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A servant of the Dark Gods.</p>
     effects: []
@@ -297,9 +298,10 @@ items:
   - name: TZEENTCH
     type: keyword
     _id: w0IwAsw10Jf7k5uE
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>Bears the Mark of Tzeentch.</p>
+      group: MARK OF CHAOS
     effects: []
     folder: null
     sort: 0
@@ -310,7 +312,7 @@ items:
   - name: HERETIC ASTARTES
     type: keyword
     _id: Zoe9gowcsM5Qc4Uy
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A traitor Space Marine.</p>
     effects: []
@@ -323,9 +325,10 @@ items:
   - name: THOUSAND SONS
     type: keyword
     _id: tRJeFCkYeYVbMeKJ
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
-      description: <p>Of the Thousand Sons Legion.</p>
+      description: <p>The Thousand Sons have spent countless years honing their psychic abilities to sublime perfection and deepening their sorcerous wisdom. Such favoured warriors enjoy a measure of Tzeentch’s mystical protection.</p><p>A THOUSAND SONS Threat adds +2 to its Psychic Mastery skill, +2 dice to its Determination, and it may roll Determination against Mortal Wounds. Must have the Mark of TZEENTCH.</p>
+      group: LEGION
     effects: []
     folder: null
     sort: 0
@@ -336,7 +339,7 @@ items:
   - name: RUBRICAE
     type: keyword
     _id: CU62vM9VibZ3EEc7
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A dust-and-armour Rubric automaton.</p>
     effects: []
@@ -349,7 +352,7 @@ items:
   - name: TERMINATOR
     type: keyword
     _id: GuSCIJzFGoZ3N64J
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A warrior in Terminator Armour.</p>
     effects: []
@@ -447,7 +450,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 15
+        base: 6
         bonus: 0
         rank: none
       ed:
@@ -564,8 +567,7 @@ items:
       salvo: 2
       traits:
         - name: inflict
-          custom: true
-          display: Inflict (Blind)
+          rating: Blinded
       upgrades: []
     effects: []
     folder: null
@@ -574,6 +576,54 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!a7quceEAjUGUBrBJ.RNIohsPWz3VtspMn"
+  - name: Soulreaper Cannon
+    type: weapon
+    img: modules/wng-core/assets/icons/weapons/ranged-weapon.webp
+    system:
+      quantity: 1
+      rarity: common
+      description: ""
+      value: 0
+      keywords: ""
+      equipped: false
+      attack:
+        base: 0
+        bonus: 0
+        rank: none
+      damage:
+        base: 13
+        bonus: 0
+        rank: none
+      ed:
+        base: 1
+        bonus: 0
+        rank: none
+      ap:
+        base: -3
+        bonus: 0
+        rank: none
+      category: ranged
+      range:
+        short: 12
+        medium: 24
+        long: 36
+        melee: 0
+        thrown: null
+      ammo: ""
+      salvo: 5
+      traits:
+        - name: heavy
+          rating: 7
+        - name: sustained
+      upgrades: []
+    _id: hynDxNPoTcjmKoli
+    effects: []
+    folder: null
+    sort: 0
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!a7quceEAjUGUBrBJ.hynDxNPoTcjmKoli"
   - name: Arcane Automata
     type: talent
     _id: YqsD4k5YCZl22o6L
@@ -582,7 +632,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>This Threat is unaffected by abilities which target the mind and automatically succeeds at all Resolve and Conviction tests. It adds +2 DN to any skill test attempted when there is no THOUSAND SONS PSYKER within 6m.</p>
+      description: <p>The mystical spirit animating this armour is not subject to the weaknesses of mortal minds.</p><p>This Threat is unaffected by abilities which target the mind, and it automatically succeeds at all Resolve and Conviction tests. It adds +2 DN to the difficulty of any skill test attempted when there is no THOUSAND SONS PSYKER within 6m.</p>
       display: true
     effects: []
     folder: null
@@ -599,7 +649,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>When making a ranged attack with a BOLT weapon with the Rapid Fire (X) trait, the Threat increases the trait’s rating by +Tier.</p>
+      description: <p>To a Chaos Space Marine, the boltgun is more than a weapon—it is an instrument of his anger and the bringer of death to his foes.</p><p>When making a ranged attack with a BOLT weapon with the Rapid Fire (X) trait, the Threat increases the trait’s rating by +Tier.</p>
       display: true
     effects: []
     folder: null
@@ -616,7 +666,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Once per scene, when rolling Determination, a TZEENTCH Threat may instantly reduce an attack’s damage to 0 without rolling. TZEENTCH PSYKERS know one additional psychic power.</p>
+      description: <p>The duplicitous worshippers of Tzeentch may bear multitudinous eyes, multi-hued avian mutations, sentient serpentine tattoos or glittering crystalline flesh.</p><p>Once per scene, when rolling Determination, a TZEENTCH Threat may instantly reduce an attack’s damage to 0 without rolling. TZEENTCH PSYKERS know one additional psychic power.</p>
       display: true
     effects: []
     folder: null
@@ -633,7 +683,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>This Threat has the bio-engineered implants of a Space Marine (W&G core rulebook), allowing unusual actions or a bonus die on certain actions.</p>
+      description: <p>Space Marines have an assortment of additional bioengineered implants and transgenic modifications which enable their superhuman feats.</p><p>As described in the Wrath &amp; Glory core rulebook, the @UUID[Compendium.wng-core.items.Item.aj0A4AgbByfcYXld]{Implants of a Space Marine} may allow them to take unusual actions or gain a bonus die on certain actions.</p>
       display: true
     effects: []
     folder: null
@@ -670,7 +720,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>All is Dust. Spend 1 Ruin to roll 9d6. Re-roll any dice which roll 1s; may roll Determination against Mortal Wounds.</p>
+      description: <p>@UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.IN17UO0C81dRH1zo]{All is Dust}. Spend 1 Ruin to roll 9d6. The Threat may re-roll any dice which roll 1s, and they may roll Determination against Mortal Wounds.</p>
       display: true
       abilityType: determination
       traits: []

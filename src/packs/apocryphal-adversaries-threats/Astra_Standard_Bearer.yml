@@ -248,6 +248,18 @@ system:
   corruption:
     current: 0
   notes: <p>Astra Militarum Standard Bearer — bears the Company or Regimental Standard, steadying nearby troops to fight with duty and honour.</p>
+  mob:
+    value: null
+    abilities:
+      list:
+        - uuid: ""
+          id: WOzVLR6w9UuTHLzt
+          name: Human Waves
+          requiredMob: 1
+        - uuid: ""
+          id: siRTQEMYN4pztuF5
+          name: Bring It Down!
+          requiredMob: 1
 prototypeToken:
   name: Astra Militarum Standard Bearer
   displayName: 20
@@ -263,6 +275,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +297,7 @@ items:
   - name: IMPERIUM
     type: keyword
     _id: 5n0xxTFHIdHucDTA
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/ui/aquila-white.webp
     system:
       description: <p>A servant of the Imperium of Man.</p>
     effects: []
@@ -297,7 +310,7 @@ items:
   - name: ASTRA MILITARUM
     type: keyword
     _id: KUHIvYRRkTC7SqDo
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/astra-militarum.svg
     system:
       description: <p>A soldier of the Imperial Guard.</p>
     effects: []
@@ -310,9 +323,10 @@ items:
   - name: "[REGIMENT]"
     type: keyword
     _id: 28rGE4RUM4dnbw7s
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/astra-militarum.svg
     system:
       description: <p>Replace with the regiment keyword (Cadian, Catachan, Krieg, Mordian, Tallarn, Valhallan, Vostroyan&hellip;).</p>
+      group: REGIMENT
     effects: []
     folder: null
     sort: 0
@@ -323,7 +337,7 @@ items:
   - name: COMMAND SQUAD
     type: keyword
     _id: fl3JzegH7GmBGUu1
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/astra-militarum.svg
     system:
       description: <p>A member of a Company Command Squad.</p>
     effects: []
@@ -395,8 +409,6 @@ items:
         - name: rapidFire
           rating: 1
         - name: reliable
-          custom: true
-          display: Reliable
       upgrades: []
     effects: []
     folder: null
@@ -421,7 +433,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 5
+        base: 2
         bonus: 0
         rank: none
       ed:
@@ -477,15 +489,15 @@ items:
         base: 0
         bonus: 0
         rank: none
-      category: ranged
+      category: grenade-missile
       range:
         short: 0
-        medium: 0
-        long: 0
+        medium: 12
+        long: 12
         melee: 0
-        thrown: 12
+        thrown: 4
       ammo: ""
-      salvo: null
+      salvo: 0
       traits:
         - name: blast
           rating: 6
@@ -525,7 +537,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>As an Action, the Standard Bearer plants and unfurls the banner. Until it moves, the Regimental Standard ability’s range is doubled.</p>
+      description: <p>As an Action, the Standard Bearer plants the banner and unfurls it. Until the Standard Bearer moves, the Regimental Standard ability’s range is doubled.</p>
       display: true
       abilityType: action
       traits: []
@@ -555,7 +567,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!p978bV0AzWVEPSvt.SbfOgzktpzR2DBfQ"
-  - name: "Mob: Human Waves"
+  - name: Human Waves
     type: ability
     _id: WOzVLR6w9UuTHLzt
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -596,7 +608,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!p978bV0AzWVEPSvt.WOzVLR6w9UuTHLzt"
-  - name: "Mob: Bring It Down!"
+  - name: Bring It Down!
     type: ability
     _id: siRTQEMYN4pztuF5
     img: modules/wng-core/assets/icons/abilities/ability.webp

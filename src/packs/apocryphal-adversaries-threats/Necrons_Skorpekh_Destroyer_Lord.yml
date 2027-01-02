@@ -244,7 +244,7 @@ system:
       fourth: A
       fifth: A
   resources:
-    ruin: 0
+    ruin: 3
   corruption:
     current: 0
   notes: <p>A Skorpekh Destroyer Lord lurches forward on a tripod body, Enmitic Annihilator blasting victims apart as its blades reap a crimson harvest.</p>
@@ -256,13 +256,14 @@ prototypeToken:
   prependAdjective: false
   texture:
     src: modules/wng-xenos/assets/tokens/necron-lord.webp
-    scaleX: 2
-    scaleY: 2
+    scaleX: 1
+    scaleY: 1
     offsetX: 0
     offsetY: 0
     rotation: 0
   width: 2
   height: 2
+  depth: 2
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -326,6 +327,7 @@ items:
     img: modules/wng-xenos/assets/tokens/popout/necron-dynasties.webp
     system:
       description: <p>Replace with the Necron's dynasty keyword (Mephrit, Nephrekh, Nihilakh, Novokh, Sautekh, Szarekhan&hellip;).</p>
+      group: DYNASTY
     effects: []
     folder: null
     sort: 0
@@ -333,14 +335,14 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!RE9U94wAPD1oyW3L.3sgofsmmiIaQNeeX"
-  - name: Necrodermis & Phase Shifter
+  - name: Necrodermis
     type: armour
     _id: UKEcubJjjz9WQeJJ
     img: modules/wng-core/assets/icons/armour/armour.webp
     system:
       quantity: 1
       rarity: common
-      description: ""
+      description: <p>5 AR.</p>
       value: 0
       keywords: ""
       equipped: true
@@ -355,6 +357,28 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!RE9U94wAPD1oyW3L.UKEcubJjjz9WQeJJ"
+  - name: Phase Shifter
+    type: armour
+    _id: lWtIvLH6jU2J1BSL
+    img: modules/wng-core/assets/icons/armour/armour.webp
+    system:
+      quantity: 1
+      rarity: common
+      description: <p>*3 AR.</p>
+      value: 0
+      keywords: ""
+      equipped: true
+      rating: 3
+      base: 0
+      traits: []
+      invulnerable: true
+    effects: []
+    folder: null
+    sort: 0
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!RE9U94wAPD1oyW3L.lWtIvLH6jU2J1BSL"
   - name: Enmitic Annihilator
     type: weapon
     _id: PkUo5NHmSj7iEt6z
@@ -419,7 +443,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 14
+        base: 3
         bonus: 0
         rank: none
       ed:
@@ -464,7 +488,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 16
+        base: 5
         bonus: 0
         rank: none
       ed:
@@ -504,7 +528,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Ancient Machines: Necrons cannot suffer Shock. When a Necron rolls Determination, negated Wounds are ignored rather than causing Shock.</p>"
+      description: <p>The frailties of flesh are a distant memory at best for the Necrons.</p><p>Necrons cannot suffer Shock. When a Necron rolls Determination, negated Wounds are ignored, rather than causing Shock.</p>
       display: true
     effects: []
     folder: null
@@ -521,7 +545,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Living Metal: when rolling Determination, if this Threat rolls more Icons than needed to negate the damage, it heals one previously lost Wound for each surplus Icon, up to its maximum Wounds.</p>"
+      description: <p>The composite materials that comprise this Necron’s skeletal form are all but impervious to destruction, and even reform over time, ensuring that little can lay these ancient beings low.</p><p>When rolling Determination, if this Threat rolls more Icons than are needed to negate the damage dealt, the Threat heals one previously lost Wound for each surplus Icon, up to their normal maximum Wounds.</p>
       display: true
     effects: []
     folder: null
@@ -626,7 +650,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Roll 10d6. This Threat may roll Determination against Mortal Wounds. Ancient Machines. Living Metal.</p>
+      description: <p>Roll 10d6. This Threat may roll Determination against Mortal Wounds. @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-threats.Actor.RE9U94wAPD1oyW3L.Item.eeN31gocY1pgmKaa]{Ancient Machines}. @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-threats.Actor.RE9U94wAPD1oyW3L.Item.Cd2drPqOhiKNbTU0]{Living Metal}. Excess Icons rolled heal previously suffered Wounds.</p>
       display: true
       abilityType: determination
       traits: []
@@ -656,7 +680,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!RE9U94wAPD1oyW3L.Os2joiGSWWTfDEhx"
-  - name: "Annihilation: Resurrection Protocols"
+  - name: Resurrection Protocols
     type: ability
     _id: wfsqyCrV6uDQMwLo
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -665,11 +689,11 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
-      description: <p>Resurrection Protocols. Spend 1 Ruin to roll 6d6 when this Threat dies; it heals 1 Wound for each Icon rolled. Once per scene.</p>
+      description: <p>Spend 1 Ruin to roll 6d6 when this Threat dies; it heals 1 Wound for each Icon rolled.</p>
       display: true
-      abilityType: ""
+      abilityType: annihilation
       traits: []
       damage:
         base: 0

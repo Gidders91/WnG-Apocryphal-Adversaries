@@ -58,7 +58,7 @@ system:
     athletics:
       label: SKILL.ATHLETICS
       attribute: strength
-      rating: 0
+      rating: 2
       base: 0
       bonus: 0
       cost: 0
@@ -82,7 +82,7 @@ system:
     cunning:
       label: SKILL.CUNNING
       attribute: fellowship
-      rating: 0
+      rating: 8
       base: 0
       bonus: 0
       cost: 0
@@ -90,7 +90,7 @@ system:
     deception:
       label: SKILL.DECEPTION
       attribute: fellowship
-      rating: 0
+      rating: 8
       base: 0
       bonus: 0
       cost: 0
@@ -98,7 +98,7 @@ system:
     insight:
       label: SKILL.INSIGHT
       attribute: fellowship
-      rating: 0
+      rating: 8
       base: 0
       bonus: 0
       cost: 0
@@ -106,7 +106,7 @@ system:
     intimidation:
       label: SKILL.INTIMIDATION
       attribute: willpower
-      rating: 0
+      rating: 3
       base: 0
       bonus: 0
       cost: 0
@@ -114,7 +114,7 @@ system:
     investigation:
       label: SKILL.INVESTIGATION
       attribute: intellect
-      rating: 0
+      rating: 7
       base: 0
       bonus: 0
       cost: 0
@@ -122,7 +122,7 @@ system:
     leadership:
       label: SKILL.LEADERSHIP
       attribute: willpower
-      rating: 0
+      rating: 3
       base: 0
       bonus: 0
       cost: 0
@@ -130,7 +130,7 @@ system:
     medicae:
       label: SKILL.MEDICAE
       attribute: intellect
-      rating: 0
+      rating: 7
       base: 0
       bonus: 0
       cost: 0
@@ -138,7 +138,7 @@ system:
     persuasion:
       label: SKILL.PERSUASION
       attribute: fellowship
-      rating: 0
+      rating: 8
       base: 0
       bonus: 0
       cost: 0
@@ -146,7 +146,7 @@ system:
     pilot:
       label: SKILL.PILOT
       attribute: agility
-      rating: 0
+      rating: 2
       base: 0
       bonus: 0
       cost: 0
@@ -154,7 +154,7 @@ system:
     psychicMastery:
       label: SKILL.PSYCHIC_MASTERY
       attribute: willpower
-      rating: 0
+      rating: 3
       base: 0
       bonus: 0
       cost: 0
@@ -162,7 +162,7 @@ system:
     scholar:
       label: SKILL.SCHOLAR
       attribute: intellect
-      rating: 0
+      rating: 7
       base: 0
       bonus: 0
       cost: 0
@@ -170,7 +170,7 @@ system:
     stealth:
       label: SKILL.STEALTH
       attribute: agility
-      rating: 0
+      rating: 2
       base: 0
       bonus: 0
       cost: 0
@@ -178,7 +178,7 @@ system:
     survival:
       label: SKILL.SURVIVAL
       attribute: willpower
-      rating: 0
+      rating: 3
       base: 0
       bonus: 0
       cost: 0
@@ -186,7 +186,7 @@ system:
     tech:
       label: SKILL.TECH
       attribute: intellect
-      rating: 0
+      rating: 7
       base: 0
       bonus: 0
       cost: 0
@@ -194,7 +194,7 @@ system:
     weaponSkill:
       label: SKILL.WEAPON_SKILL
       attribute: initiative
-      rating: 0
+      rating: 4
       base: 0
       bonus: 0
       cost: 0
@@ -244,7 +244,7 @@ system:
       fourth: E
       fifth: E
   resources:
-    ruin: 0
+    ruin: 3
   corruption:
     current: 0
   notes: <p>Hexmark Destroyers are former Deathmarks remade with six arm-mounted disintegrator pistols, each optical sensor locked on a different target.</p>
@@ -256,13 +256,14 @@ prototypeToken:
   prependAdjective: false
   texture:
     src: modules/wng-xenos/assets/tokens/necron-destroyer.webp
-    scaleX: 2
-    scaleY: 2
+    scaleX: 1
+    scaleY: 1
     offsetX: 0
     offsetY: 0
     rotation: 0
   width: 2
   height: 2
+  depth: 2
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -300,6 +301,7 @@ items:
     img: modules/wng-xenos/assets/tokens/popout/necron-dynasties.webp
     system:
       description: <p>Replace with the Necron's dynasty keyword (Mephrit, Nephrekh, Nihilakh, Novokh, Sautekh, Szarekhan&hellip;).</p>
+      group: DYNASTY
     effects: []
     folder: null
     sort: 0
@@ -396,7 +398,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Ancient Machines: Necrons cannot suffer Shock. When a Necron rolls Determination, negated Wounds are ignored rather than causing Shock.</p>"
+      description: <p>The frailties of flesh are a distant memory at best for the Necrons.</p><p>Necrons cannot suffer Shock. When a Necron rolls Determination, negated Wounds are ignored, rather than causing Shock.</p>
       display: true
     effects: []
     folder: null
@@ -413,7 +415,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Living Metal: when rolling Determination, if this Threat rolls more Icons than needed to negate the damage, it heals one previously lost Wound for each surplus Icon, up to its maximum Wounds.</p>"
+      description: <p>The composite materials that comprise this Necron’s skeletal form are all but impervious to destruction, and even reform over time, ensuring that little can lay these ancient beings low.</p><p>When rolling Determination, if this Threat rolls more Icons than are needed to negate the damage dealt, the Threat heals one previously lost Wound for each surplus Icon, up to their normal maximum Wounds.</p>
       display: true
     effects: []
     folder: null
@@ -464,7 +466,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>When performing a ranged attack, this Threat reduces the multi-attack penalty by up to 6DN.</p>
+      description: <p>When performing a ranged attack, this Threat reduces the penalty for multi-attack by up to 6DN.</p>
       display: true
     effects: []
     folder: null
@@ -490,7 +492,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!DCAyCZW574vnmo2i.vF9XbM8FiPxa0VnS"
-  - name: "Ruin: Extermination Protocols"
+  - name: Extermination Protocols
     type: ability
     _id: S25VKeiXJknN0Bvl
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -499,11 +501,11 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>Spend 1 Ruin to add the game's Tier as ED to all the attacks the Destroyer makes this round.</p>
       display: true
-      abilityType: ""
+      abilityType: ruin
       traits: []
       damage:
         base: 0
@@ -531,7 +533,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!DCAyCZW574vnmo2i.S25VKeiXJknN0Bvl"
-  - name: "Ruin: Hyperspace Hunter"
+  - name: Hyperspace Hunter
     type: ability
     _id: wWWzOHNgi4pC9wlL
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -542,9 +544,9 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>As a Ruin Action, the Threat may emerge from its dimensional oubliette, appearing anywhere on the battlefield. Regain 1 Ruin to have it vanish back to that dimension.</p>
+      description: <p>As a Ruin Action, the Threat may emerge from their dimensional oubliette, appearing anywhere on the battlefield. Regain 1 Ruin to have the Threat vanish, returning to that dimension.</p>
       display: true
-      abilityType: ""
+      abilityType: ruin
       traits: []
       damage:
         base: 0
@@ -572,7 +574,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!DCAyCZW574vnmo2i.wWWzOHNgi4pC9wlL"
-  - name: "Reaction: Anti-Charge Fire"
+  - name: Anti-Charge Fire
     type: ability
     _id: u1JQahEX1XZvMG0X
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -581,11 +583,11 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>When an enemy attempts to charge this Threat, it may spend 1 Ruin and use its Reflexive Action to make a ranged attack against the charging enemy before the charge move begins.</p>
       display: true
-      abilityType: ""
+      abilityType: reaction
       traits: []
       damage:
         base: 0
@@ -624,7 +626,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Spend 1 Ruin to roll 7d6. Ancient Machines. Living Metal.</p>
+      description: <p>Spend 1 Ruin to roll 7d6. @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-threats.Actor.DCAyCZW574vnmo2i.Item.nqPl7jvJb17PJfm1]{Ancient Machines}. @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-threats.Actor.DCAyCZW574vnmo2i.Item.KtKSh4DhycOi8V9U]{Living Metal}. Excess Icons rolled heal previously suffered Wounds.</p>
       display: true
       abilityType: determination
       traits: []

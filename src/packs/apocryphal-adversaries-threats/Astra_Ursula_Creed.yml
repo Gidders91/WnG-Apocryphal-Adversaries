@@ -221,10 +221,10 @@ system:
       bonus: 0
       max: 12
     resolve:
-      bonus: -1
+      bonus: 0
       total: 0
     conviction:
-      bonus: -1
+      bonus: 0
       total: 0
     size: average
     speed: 6
@@ -244,7 +244,7 @@ system:
       fourth: A
       fifth: A
   resources:
-    ruin: 0
+    ruin: 7
   corruption:
     current: 0
   notes: <p>Lord Castellan Ursula J. Creed — daughter of Ursarkar Creed and current Lord Castellan of Cadia, a ruthless and intuitive strategist.</p>
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: IMPERIUM
     type: keyword
     _id: X2bYWpDHEtNSiZsV
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/ui/aquila-white.webp
     system:
       description: <p>A servant of the Imperium.</p>
     effects: []
@@ -297,7 +298,7 @@ items:
   - name: ASTRA MILITARUM
     type: keyword
     _id: ckZcVTXZiNjhiLH9
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/astra-militarum.svg
     system:
       description: <p>A soldier of the Imperial Guard.</p>
     effects: []
@@ -310,9 +311,10 @@ items:
   - name: CADIAN
     type: keyword
     _id: MdUnsa3xZkHFjs34
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/astra-militarum.svg
     system:
-      description: <p>Of a Cadian regiment.</p>
+      description: <p>Of a Cadian regiment.</p><p>CADIAN regiments tend to have the @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.sfggtkDpqhocxZaW]{Born Soldiers} Regimental Doctrine.</p>
+      group: REGIMENT
     effects: []
     folder: null
     sort: 0
@@ -323,7 +325,7 @@ items:
   - name: OFFICER
     type: keyword
     _id: OT5I5WEc5lv2RADk
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/astra-militarum.svg
     system:
       description: <p>An Astra Militarum officer who may issue Orders.</p>
     effects: []
@@ -333,14 +335,14 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!yC2IbHrJkADlB23v.OT5I5WEc5lv2RADk"
-  - name: Carapace Armour & Refractor Field
+  - name: Carapace Armour
     type: armour
     _id: et6mFtLd3C0XaM1K
     img: modules/wng-core/assets/icons/armour/armour.webp
     system:
       quantity: 1
       rarity: common
-      description: <p>Carapace 4 AR; Refractor Field provides 3* invulnerable AR.</p>
+      description: <p>4 AR.</p>
       value: 0
       keywords: ""
       equipped: true
@@ -355,6 +357,29 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!yC2IbHrJkADlB23v.et6mFtLd3C0XaM1K"
+  - name: Refractor Field
+    type: armour
+    _id: 8TmA44sNOvklHh8H
+    img: modules/wng-core/assets/icons/armour/armour.webp
+    system:
+      quantity: 1
+      rarity: common
+      description: <p>*3 AR.</p>
+      value: 0
+      keywords: ""
+      equipped: true
+      rating: 3
+      base: 0
+      traits:
+        - name: powerField
+      invulnerable: true
+    effects: []
+    folder: null
+    sort: 0
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!yC2IbHrJkADlB23v.8TmA44sNOvklHh8H"
   - name: Duty & Vengeance
     type: weapon
     _id: nUa9eYmfsO5tUSaC
@@ -394,8 +419,6 @@ items:
       traits:
         - name: pistol
         - name: paired
-          custom: true
-          display: Paired
         - name: sustained
       upgrades: []
     effects: []
@@ -421,7 +444,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 9
+        base: 5
         bonus: 0
         rank: none
       ed:
@@ -502,7 +525,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!yC2IbHrJkADlB23v.XXJnBdqffIoeCAZA"
-  - name: "Battlecry: Tactical Genius"
+  - name: Tactical Genius
     type: ability
     _id: m5q2OaLkSsxq5b4z
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -554,7 +577,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>The Threat issues one, two, or three Orders as an Action (Regimental Orders).</p>
+      description: <p>The Threat issues one, two, or three Orders as an Action. The Threat may give Regimental Orders.</p>
       display: true
       abilityType: action
       traits: []
@@ -584,7 +607,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!yC2IbHrJkADlB23v.QBpYkKRLCQnWBGUv"
-  - name: "Ruin: Inspired Command"
+  - name: Inspired Command
     type: ability
     _id: ziDT1y6vKPRhTVGW
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -593,9 +616,9 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
-      description: <p>Spend 1 Ruin and issue a single Order as a Ruin Action. The Threat may give Regimental Orders.</p>
+      description: <p>The Threat spends 1 Ruin and issues a single Order as a Ruin Action. The Threat may give @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-threats.Actor.yC2IbHrJkADlB23v.Item.QBpYkKRLCQnWBGUv]{Regimental Orders}.</p>
       display: true
       abilityType: ruin
       traits: []
@@ -666,6 +689,252 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!yC2IbHrJkADlB23v.DIlVBpxY0OJWG4bt"
+  - name: First Rank, Fire! Second Rank, Fire!
+    type: ability
+    _id: L00UuxxDkDfO9JrJ
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The target Threat immediately makes a ranged attack, but they may only make these attacks with lasguns, lascarbines, or hot-shot lasguns. These attacks are counted as a Salvo attack, gain one of the benefits of having spent ammunition, and they gain the Sustained quality (each Exalted Icon rolled on the attack grants the attack one additional die; extra dice may not themselves generate bonus dice).</p>
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 1
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!yC2IbHrJkADlB23v.L00UuxxDkDfO9JrJ"
+  - name: Take Aim!
+    type: ability
+    _id: LPyWoZTbghGeYOC3
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The target Threat immediately makes a ranged attack, which counts as being aimed. In addition, the attack’s AP is improved by 1 (i.e., from AP -1 to AP -2).</p>
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 2
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!yC2IbHrJkADlB23v.LPyWoZTbghGeYOC3"
+  - name: Fix Bayonets!
+    type: ability
+    _id: 6GZ4Ljusf83H2iVe
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The target Threat immediately makes a Charge action. The attack made during this action gains +2ED and improves its AP by 1 (i.e., from AP -1 to AP -2).</p>
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 3
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!yC2IbHrJkADlB23v.6GZ4Ljusf83H2iVe"
+  - name: Take Cover!
+    type: ability
+    _id: c4GfwYXW8FLnMMJx
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The target Threat makes a normal move towards cover. Once in cover, the Threat’s Defence is increased by an additional +1 (over and above the normal benefits of cover) until the start of that Threat’s next turn.</p>
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 4
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!yC2IbHrJkADlB23v.c4GfwYXW8FLnMMJx"
+  - name: Move! Move! Move!
+    type: ability
+    _id: RvyHBcQi1zR3KcGX
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The Threat makes an immediate Run move, increasing their Speed by +1d3 for this action.</p>
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 5
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!yC2IbHrJkADlB23v.RvyHBcQi1zR3KcGX"
+  - name: Suppression Fire!
+    type: ability
+    _id: vEo21bQZa2rXSt9v
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The Threat makes an Interaction Attack using Ballistic Skill using one of its ranged weapons, against the enemy’s Resolve. The weapon’s normal range, and range modifiers apply. If the attack is successful, the enemy is Pinned as well as either Hindered or Vulnerable.</p>
+      display: true
+      abilityType: action
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 6
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!yC2IbHrJkADlB23v.vEo21bQZa2rXSt9v"
 effects: []
 sort: 0
 ownership:

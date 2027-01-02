@@ -207,7 +207,7 @@ system:
       bonus: 0
       total: 0
     resilience:
-      bonus: -2
+      bonus: 0
       total: 0
     wounds:
       value: 0
@@ -221,13 +221,13 @@ system:
       bonus: 0
       max: 0
     resolve:
-      bonus: 1
+      bonus: 0
       total: 0
     conviction:
       bonus: 0
       total: 0
     size: large
-    speed: 7
+    speed: 9
     fly: 0
     passiveAwareness:
       bonus: 0
@@ -244,10 +244,10 @@ system:
       fourth: E
       fifth: E
   resources:
-    ruin: 0
+    ruin: 2
   corruption:
     current: 0
-  notes: <p>Eightbound — World Eaters possessed by eight daemons at once, locked in a constant battle for their souls; among the most terrifying combatants in the galaxy. Printed Resilience 12.</p>
+  notes: <p>Eightbound — World Eaters possessed by eight daemons at once, locked in a constant battle for their souls; among the most terrifying combatants in the galaxy.</p>
 prototypeToken:
   name: Eightbound
   displayName: 20
@@ -256,13 +256,14 @@ prototypeToken:
   prependAdjective: false
   texture:
     src: icons/environment/people/infantry-army.webp
-    scaleX: 2
-    scaleY: 2
+    scaleX: 1
+    scaleY: 1
     offsetX: 0
     offsetY: 0
     rotation: 0
   width: 2
   height: 2
+  depth: 2
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: CHAOS
     type: keyword
     _id: TI5gzYfAiOtapdyb
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A servant of the Dark Gods.</p>
     effects: []
@@ -297,9 +298,10 @@ items:
   - name: KHORNE
     type: keyword
     _id: MfU4sfssavl68ggL
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>Bears the Mark of Khorne.</p>
+      group: MARK OF CHAOS
     effects: []
     folder: null
     sort: 0
@@ -310,7 +312,7 @@ items:
   - name: HERETIC ASTARTES
     type: keyword
     _id: ItkmTcpq9OlpMzbV
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A traitor Space Marine.</p>
     effects: []
@@ -323,9 +325,10 @@ items:
   - name: WORLD EATERS
     type: keyword
     _id: N5tFENn0cHGKY0Yv
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
-      description: <p>Of the World Eaters Legion.</p>
+      description: <p>Angron’s sons hurl themselves towards their foe, intent on tearing them apart in a brutal whirlwind of violence.</p><p>When a WORLD EATERS Threat takes the Charge action, add +1 ED to the attack’s damage. Must have the Mark of KHORNE.</p>
+      group: LEGION
     effects: []
     folder: null
     sort: 0
@@ -336,7 +339,7 @@ items:
   - name: DAEMON
     type: keyword
     _id: 5v5iJL7iscfqRpNV
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A daemon of the warp.</p>
     effects: []
@@ -349,7 +352,7 @@ items:
   - name: DAEMONKIN
     type: keyword
     _id: zF2seMzBqZh74xIO
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>Possessed by daemons.</p>
     effects: []
@@ -397,7 +400,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 16
+        base: 5
         bonus: 0
         rank: none
       ed:
@@ -420,8 +423,6 @@ items:
       traits:
         - name: brutal
         - name: paired
-          custom: true
-          display: Paired
         - name: sustained
       upgrades: []
     effects: []
@@ -439,7 +440,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>This Threat may use Ruin Actions and has 2 Personal Ruin. Also see Dark Pacts.</p>
+      description: <p>This Threat may use Ruin Actions and has 2 Personal Ruin. Also, see @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.ODFLcR2IorotSapl]{Dark Pacts}.</p>
       display: true
     effects: []
     folder: null
@@ -456,7 +457,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>This Threat may reduce the DN penalty of a Multi-Attack by 2, as if it had the Dual-Wield talent.</p>
+      description: <p>This Threat may reduce the DN penalty of a Multi-Attack by 2, as if they had the Dual-Wield talent.</p>
       display: true
     effects: []
     folder: null
@@ -473,7 +474,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Each creature or character killed in battle near WORLD EATERS forces (either side) contributes Blood Tithe points: Troop 1, Elite 2, Adversary/Player Character 3, Monster 3, +1 if a Psyker. From the start of the second round, points may be spent for battlefield-wide effects: Spiteful Nullification (2 — psykers +2 DN), Rage-Fuelled Invigoration (3 — +1 Speed on Charge), Wrathful Devotion (4 — re-roll Tier dice on Determination), Warp Blades (4 — melee AP improved by 1), Martial Excellence (5 — melee gains Sustained), Savage Guidance (5 — +2 dice to melee), Total Carnage (6 — melee with an Exalted Icon inflicts min 1 Wound). Carry over unspent points.</p>"
+      description: "<p>Khorne is the god of warfare and slaughter and provides mighty boons to those who consecrate the battlefield in his name.</p><p>Each time a creature or character is killed in battle with WORLD EATERS forces, they contribute one or more points to the Blood Tithe, as shown on the table below:</p><p>Troop Threats: 1</p><p>Elite Threats: 2</p><p>Adversary Threats or Player Characters: 3</p><p>MONSTERS: 3</p><p>PSYKER Threats: +1</p><p>This applies to both sides, and the WORLD EATERS gain Blood Tithe points as much for their own dead as for the enemies they slay: Khorne cares not from whence the blood flows!</p><p>At the start of each round after the first, the Blood Tithe points may be spent to gain one of the following effects, with any remaining points carried over to the next turn. Effects apply to the entire battlefield.</p><p>Effects: @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.cP72ZTO9oDd56hIz]{Spiteful Nullification}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.aG6P5O2tP0WNu8zx]{Warp Blades}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.tWBFeHoDPoxNoLHU]{Rage-Fuelled Invigoration}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.TRJvgkZSIXl3Usr7]{Martial Excellence}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.haWd3Pv6zuLzeKSE]{Savage Guidance}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.Tm3cgqOwVFjj8rx5]{Wrathful Devotion}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.vDQfjXkn2Yb9tsf6]{Total Carnage}</p>"
       display: true
     effects: []
     folder: null
@@ -490,7 +491,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Eightbound may re-roll any Awareness test (and add +2 to Passive Awareness) if any Wounded or Bleeding enemies are present in the scene.</p>
+      description: <p>Eightbound may re-roll any Awareness test (and add +2 to their Passive Awareness) if there are any Wounded or Bleeding enemies present in the scene.</p>
       display: true
     effects: []
     folder: null
@@ -507,7 +508,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>This Threat has the bio-engineered implants of a Space Marine (W&G core rulebook), allowing unusual actions or a bonus die on certain actions.</p>
+      description: <p>Space Marines have an assortment of additional bioengineered implants and transgenic modifications which enable their superhuman feats.</p><p>As described in the Wrath &amp; Glory core rulebook, the @UUID[Compendium.wng-core.items.Item.aj0A4AgbByfcYXld]{Implants of a Space Marine} may allow them to take unusual actions or gain a bonus die on certain actions.</p>
       display: true
     effects: []
     folder: null
@@ -524,7 +525,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>A KHORNE Threat adds +1ED to damage when making an All-Out Attack and may become Frenzied as a simple action. This cannot be taken by a PSYKER.</p>
+      description: <p>The mark of the Blood God may manifest as a skull-shaped brand of black fire, the visage of a snarling canine, blood-red eyes that weep ichor or a brazen halo erupting from the skull.</p><p>A KHORNE Threat adds +1ED to damage when making an All-Out Attack and may become Frenzied as a simple action. This cannot be selected if the Threat is a PSYKER.</p>
       display: true
     effects: []
     folder: null
@@ -533,24 +534,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!BMlmXIvCt1aphT7H.YOPJwAuZia3VanFG"
-  - name: World Eaters [Legion]
-    type: talent
-    _id: VUKUSW0SHhPtHkNq
-    img: modules/wng-core/assets/icons/talents/talent.webp
-    system:
-      effect: ""
-      cost: 0
-      requirements: ""
-      description: <p>When a WORLD EATERS Threat takes the Charge action, add +1ED to the attack’s damage. (Requires the Mark of Khorne.)</p>
-      display: true
-    effects: []
-    folder: null
-    sort: 0
-    ownership:
-      default: 0
-    flags: {}
-    _key: "!actors.items!BMlmXIvCt1aphT7H.VUKUSW0SHhPtHkNq"
-  - name: "Battlecry: Fearsome"
+  - name: Fearsome
     type: ability
     _id: X5G1EmOsSwbpRKDf
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -582,8 +566,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        self: false
+        dn: 3
+        type: resolve
+        specification: fear
     effects: []
     folder: null
     sort: 0
@@ -591,7 +577,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!BMlmXIvCt1aphT7H.X5G1EmOsSwbpRKDf"
-  - name: "Ruin: Red Butcher"
+  - name: Red Butcher
     type: ability
     _id: xMRKUk5K3CIV7dEt
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -600,9 +586,9 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
-      description: <p>When this Threat makes a melee attack, it may spend 1 Ruin to add the Mortal (1) quality to its attack.</p>
+      description: <p>When the Eightbound makes a melee attack, it may spend 1 Ruin to add the Mortal (1) quality to its attack.</p>
       display: true
       abilityType: ruin
       traits: []
@@ -632,7 +618,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!BMlmXIvCt1aphT7H.xMRKUk5K3CIV7dEt"
-  - name: "Wrath: Gory Dismemberment"
+  - name: Gory Dismemberment
     type: ability
     _id: DiL3RUzEmvrRt6wm
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -664,8 +650,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        self: false
+        dn: 3
+        type: resolve
+        specification: fear
     effects: []
     folder: null
     sort: 0
@@ -673,7 +661,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!BMlmXIvCt1aphT7H.DiL3RUzEmvrRt6wm"
-  - name: "Annihilation: Death Throes"
+  - name: Death Throes
     type: ability
     _id: NAH1Asf6fKK9F8qf
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -755,6 +743,334 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!BMlmXIvCt1aphT7H.MqD5wiKZLWUrdfXU"
+  - name: Dark Pacts
+    type: ability
+    _id: CbXtnFNDgX5g6mA5
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: "<p>Beseeching the Chaos Gods with fanatical fervour, the vile Heretic Astartes pray for diabolic boons, promising the vilest of offerings in return for their power.</p><p>HERETIC ASTARTES Threats may invoke a Dark Pact as a Ruin Action. Choose one of the Pact Boons listed below, and roll 1d6: if the roll is a 1, the Threat suffers 1d3+Tier Mortal Wounds, as the Gods’ favours exact a deadly price. Determination may not be rolled against Mortal Wounds suffered in this way, even if the Threat could normally roll Determination against Mortal Wounds.</p><p>Some of the Boons below grant additional benefits if the Threat possesses a particular [MARK OF CHAOS].</p><p>Blood for the Blood God: The Threat makes a Charge action. KHORNE Threats also add +Tier dice to the attack.</p><p>Graceful Killer: The Threat makes a melee attack, and the weapon used gains the Rending (2) trait for this attack. SLAANESH Threats add +2ED to the attack’s damage for each Exalted Icon shifted to increase damage.</p><p>Implacable: The Threat makes a normal move. Until the end of the Threat’s next turn, they ignore the effects of being Wounded, and cannot suffer the Hindered or Vulnerable conditions. NURGLE Threats also recover 1d3+Tier Wounds.</p><p>Protected by Fate: The Threat makes a normal move. Their Defence is increased by +1 against ranged attacks until the start of their next turn. Ranged attacks against TZEENTCH Threats suffer a Complication if the Wrath Die rolls any Failure.</p>"
+      display: true
+      abilityType: ruin
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 1
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!BMlmXIvCt1aphT7H.CbXtnFNDgX5g6mA5"
+  - name: Spiteful Nullification
+    type: ability
+    _id: E57O4jV9asxtdZWq
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>2 Blood Tithe Points.</p><p>During this round, any PSYKER attempting to activate a psychic power adds +2 to the power’s DN.</p>
+      display: true
+      abilityType: ""
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 1
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!BMlmXIvCt1aphT7H.E57O4jV9asxtdZWq"
+  - name: Warp Blades
+    type: ability
+    _id: F9jAK4nKG3A16hir
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>4 Blood Tithe Points.</p><p>During this round, the melee attacks of all WORLD EATERS Threats improve their AP by 1 (i.e., from AP -1 to -2).</p>
+      display: true
+      abilityType: ""
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 2
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!BMlmXIvCt1aphT7H.F9jAK4nKG3A16hir"
+  - name: Rage-Fuelled Invigoration
+    type: ability
+    _id: l0LgZ0XB751bdJ5d
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>3 Blood Tithe Points.</p><p>During this round, WORLD EATERS Threats increase their Speed by +1 when they Charge.</p>
+      display: true
+      abilityType: ""
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 3
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!BMlmXIvCt1aphT7H.l0LgZ0XB751bdJ5d"
+  - name: Martial Excellence
+    type: ability
+    _id: T8MhwTUr16opxgOV
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>5 Blood Tithe Points.</p><p>During this round, the melee attacks made by WORLD EATERS Threats gain the Sustained quality.</p>
+      display: true
+      abilityType: ""
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 4
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!BMlmXIvCt1aphT7H.T8MhwTUr16opxgOV"
+  - name: Savage Guidance
+    type: ability
+    _id: 5VbfXGT429bo8cIX
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>5 Blood Tithe Points.</p><p>During this round, WORLD EATERS add +2 bonus dice to all melee attacks they attempt.</p>
+      display: true
+      abilityType: ""
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 5
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!BMlmXIvCt1aphT7H.5VbfXGT429bo8cIX"
+  - name: Wrathful Devotion
+    type: ability
+    _id: FarqvqMThkHTn6oq
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>4 Blood Tithe Points.</p><p>During this round, WORLD EATERS may re-roll a number of dice on their Determination rolls equal to the game’s Tier.</p>
+      display: true
+      abilityType: ""
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 6
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!BMlmXIvCt1aphT7H.FarqvqMThkHTn6oq"
+  - name: Total Carnage
+    type: ability
+    _id: oJgFRtWcGjOcc1iP
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>6 Blood Tithe Points.</p><p>During this round, when a WORLD EATERS Threat makes a melee attack, the attack inflicts a minimum of 1 Wound as long as at least one Exalted Icon is rolled on the attack.</p>
+      display: true
+      abilityType: ""
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 7
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!BMlmXIvCt1aphT7H.oJgFRtWcGjOcc1iP"
 effects: []
 sort: 0
 ownership:

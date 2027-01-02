@@ -248,6 +248,14 @@ system:
   corruption:
     current: 0
   notes: "<p>Strike Shas’la — the most common Fire Warrior deployment: shock troops who lay down sheets of withering pulse rifle fire, throwing photon grenades and calling in support turrets.</p>"
+  mob:
+    value: null
+    abilities:
+      list:
+        - uuid: ""
+          id: r0VeAbF7xmlYn6JU
+          name: Turret Support
+          requiredMob: 1
 prototypeToken:
   name: Strike Shas’la
   displayName: 20
@@ -263,6 +271,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -313,6 +322,7 @@ items:
     img: icons/svg/target.svg
     system:
       description: <p>Replace with the Sept keyword (Bork’an, Dal’yth, Farsight Enclaves, Sa’cea, T’au, Vior’la&hellip;).</p>
+      group: SEPT
     effects: []
     folder: null
     sort: 0
@@ -394,7 +404,7 @@ items:
     _id: vgsKsdsoVWdKn67d
     img: modules/wng-core/assets/icons/weapons/ranged-weapon.webp
     system:
-      quantity: 1
+      quantity: 2
       rarity: common
       description: <p>2 ammo. Salvo —. Enemies hit are Blinded until the end of their next turn.</p>
       value: 0
@@ -416,15 +426,15 @@ items:
         base: 0
         bonus: 0
         rank: none
-      category: ranged
+      category: grenade-missile
       range:
-        short: 8
+        short: 0
         medium: 8
         long: 8
         melee: 0
-        thrown: null
+        thrown: 4
       ammo: ""
-      salvo: null
+      salvo: 0
       traits:
         - name: blast
           rating: "6"
@@ -536,7 +546,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Ta’lissera Bonding Ritual: when this Threat attempts a Resolve or Conviction test and rolls a 6 on its Wrath die, the test automatically succeeds regardless of how many icons were rolled. See page 6.</p>"
+      description: <p>The Ta’lissera is a T’au ceremony which bonds teams of colleagues or comrades together, whereby unity and loyalty are pledged to one another. This is commonly performed by Fire caste warriors and Earth caste work teams.</p><p>Whenever a T’AU EMPIRE Threat with this ability attempts a Resolve or Conviction test, and rolls a 6 on their Wrath die, then the test is automatically successful, regardless of how many icons were rolled.</p>
       display: true
     effects: []
     folder: null
@@ -545,16 +555,40 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!FYhN6kYFvNb0mTC5.RL9RnBeYdFyQJneV"
-  - name: "Mob: Turret Support"
-    type: talent
+  - name: Turret Support
+    type: ability
     _id: r0VeAbF7xmlYn6JU
-    img: modules/wng-core/assets/icons/talents/talent.webp
+    img: modules/wng-core/assets/icons/abilities/ability.webp
     system:
+      dn: 0
+      type: ""
+      specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
-      description: <p>A mob of Fire Warriors which did not move may spend 1 Ruin to have a DS8 Tactical Support Turret air-dropped on their position (it does not receive a turn this Round).</p>
+      description: <p>A mob of Fire Warriors which did not move may spend 1 Ruin to have a DS8 Tactical Support Turret air-dropped on their position. It does not receive a turn this Round.</p>
       display: true
+      abilityType: ruin
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
     effects: []
     folder: null
     sort: 0
@@ -562,7 +596,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!FYhN6kYFvNb0mTC5.r0VeAbF7xmlYn6JU"
-  - name: "Ruin: Relentless Fusillade"
+  - name: Relentless Fusillade
     type: ability
     _id: rpK5pg40BeHQsVn6
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -571,7 +605,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>When this Threat makes a ranged attack with its Pulse Rifle, spend 1 Ruin to add bonus dice equal to the game’s Tier to the attack, and improve the AP by 1.</p>
       display: true
@@ -603,7 +637,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!FYhN6kYFvNb0mTC5.rpK5pg40BeHQsVn6"
-  - name: "Wrath: Pulse Onslaught"
+  - name: Pulse Onslaught
     type: ability
     _id: dqA7k1HhKTLHIgxp
     img: modules/wng-core/assets/icons/abilities/ability.webp

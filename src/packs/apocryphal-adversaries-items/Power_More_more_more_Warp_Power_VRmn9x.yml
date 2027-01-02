@@ -8,7 +8,7 @@ system:
   dn: "6"
   type: ""
   specification: ""
-  description: <p>Select the Psyker, or a single SKRYRE ally or mob within range. The affected target adds +2 dice to all attacks and +2ED to damage until the end of the psyker’s next turn. When the effect ends, the target suffers 1d3 Mortal Wounds (or 1d3 casualties if a mob). <em>Potency:</em> [2] +1 round duration. [1] +1 die to attacks. [1] +1ED to damage.</p>
+  description: <p>At great risk, the engineer channels raw warp lightning power into nearby allies or himself, with spectacular pyrotechnic results. Select either the Psyker himself, or a single SKRYRE ally or mob within range. The affected target adds +2 dice to all attacks, and +2ED to damage, until the end of the psyker’s next turn. When the power’s effects end, the target suffers 1d3 Mortal Wounds (or suffers 1d3 casualties, if a mob).</p>
   effect: ""
   cost: 0
   activation: action
@@ -36,7 +36,25 @@ system:
     mortalWounds: ""
     wounds: ""
     shock: ""
-  potency: []
+  potency:
+    - cost: 2
+      description: The effect lasts for one additional round.
+      initial: ""
+      property: ""
+      single: false
+      value: ""
+    - cost: 1
+      description: The target adds an extra +1 die to attacks.
+      initial: "0"
+      property: bonusPool
+      single: false
+      value: "1"
+    - cost: 1
+      description: The target adds an extra +1ED to damage.
+      initial: "0"
+      property: bonusED
+      single: false
+      value: "1"
   test:
     dn: null
     type: ""

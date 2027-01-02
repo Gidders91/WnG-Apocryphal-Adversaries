@@ -201,10 +201,10 @@ system:
       total: 0
   combat:
     defense:
-      bonus: 1
+      bonus: 0
       total: 0
     defence:
-      bonus: 1
+      bonus: 0
       total: 0
     resilience:
       bonus: 0
@@ -214,7 +214,7 @@ system:
       bonus: 0
       max: 8
     determination:
-      bonus: 2
+      bonus: 0
       total: 0
     shock:
       value: 0
@@ -244,7 +244,7 @@ system:
       fourth: T
       fifth: T
   resources:
-    ruin: 0
+    ruin: 1
   corruption:
     current: 0
   notes: <p>Eshin Gloom-Runners — silent Clan Eshin enforcers, scouts and saboteurs; the Hrud most commonly encountered outside mass migrations.</p>
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -345,7 +346,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 9
+        base: 5
         bonus: 0
         rank: none
       ed:
@@ -416,8 +417,6 @@ items:
       traits:
         - name: assault
         - name: fleshbane
-          custom: true
-          display: Fleshbane
         - name: silent
       upgrades: []
     effects: []
@@ -432,7 +431,7 @@ items:
     _id: urVxORgp0Bm3zlRj
     img: modules/wng-core/assets/icons/weapons/grenade.webp
     system:
-      quantity: 1
+      quantity: 2
       rarity: common
       description: <p>2 canisters. No damage. Thrown 16m.</p>
       value: 0
@@ -454,24 +453,21 @@ items:
         base: 0
         bonus: 0
         rank: none
-      category: ranged
+      category: grenade-missile
       range:
         short: 0
-        medium: 0
-        long: 0
+        medium: 16
+        long: 16
         melee: 0
-        thrown: null
+        thrown: 4
       ammo: ""
-      salvo: null
+      salvo: 0
       traits:
         - name: blast
           rating: 6
         - name: gas
-          custom: true
-          display: Gas
         - name: inflict
-          custom: true
-          display: Inflict (Blinded)
+          rating: Blinded
       upgrades: []
     effects: []
     folder: null
@@ -505,7 +501,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Hrud increase their Defence by +1 due to a pall of darkness (already included). They may also re-roll 2 dice on Stealth tests.</p>
+      description: <p>Hrud increase their Defence by +1 due to a pall of darkness. They may also re-roll 2 dice on Stealth tests.</p>
       display: true
     effects: []
     folder: null
@@ -514,7 +510,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!U1kIuMsCY9ucWd1y.jdLtCC46KKgchbWB"
-  - name: "Battlecry: Sneaky Infiltrators"
+  - name: Sneaky Infiltrators
     type: ability
     _id: sipZMoCeQ94pvULs
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -555,7 +551,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!U1kIuMsCY9ucWd1y.sipZMoCeQ94pvULs"
-  - name: "Ruin: Skitter-Flee!"
+  - name: Skitter-Flee!
     type: ability
     _id: rtdafXgJjFxqIwdx
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -564,7 +560,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>Spend 1 Ruin as a Ruin Action for the Threat to move up to its Speed and make a Stealth test.</p>
       display: true
@@ -648,7 +644,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Spend 1 Ruin to roll 6d6. The Threat then moves its Speed and makes a Stealth test.</p>
+      description: <p>Spend 1 Ruin to roll 6d6. The Threat moves its Speed and makes a Stealth test.</p>
       display: true
       abilityType: determination
       traits: []

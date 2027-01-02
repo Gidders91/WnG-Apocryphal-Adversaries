@@ -8,7 +8,7 @@ system:
   dn: Target's Toughness
   type: ""
   specification: ""
-  description: <p>A localised gravity well affects enemies within a Blast (4) within range. Affected enemies suffer 8 +2ED damage, AP -2, Grav and Mortal (1). <em>Potency:</em> [1] +1 ED. [2] +2 Blast rating.</p>
+  description: <p>With a brief incantation, the Seraphon conjures a localised gravity well to bury foes under the weight of their own bulk and armour. This affects enemies within a Blast (4) within range. Enemies affected suffer 8 +2ED damage with an AP of -2 and the Grav and Mortal (1) qualities.</p>
   effect: ""
   cost: 0
   activation: action
@@ -17,10 +17,21 @@ system:
   multiTarget: true
   keywords: SERAPHON, PSYCHIC
   prerequisites: Psyker must have the SERAPHON keyword.
+  traits:
+    - name: blast
+      rating: "4"
+    - name: grav
+    - name: mortal
+      rating: "1"
   damage:
-    base: 0
+    base: 8
     bonus: 0
     rank: none
+    enabled: true
+    ed:
+      base: 2
+    ap:
+      base: -2
   ed:
     base: 0
     bonus: 0
@@ -36,7 +47,19 @@ system:
     mortalWounds: ""
     wounds: ""
     shock: ""
-  potency: []
+  potency:
+    - cost: 1
+      description: +1ED
+      initial: "0"
+      property: damage.ed.value
+      single: false
+      value: "1"
+    - cost: 2
+      description: +2 to rating of the Blast.
+      initial: ""
+      property: ""
+      single: false
+      value: ""
   test:
     dn: null
     type: ""

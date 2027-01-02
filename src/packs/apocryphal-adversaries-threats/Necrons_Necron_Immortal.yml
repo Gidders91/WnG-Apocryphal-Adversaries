@@ -58,7 +58,7 @@ system:
     athletics:
       label: SKILL.ATHLETICS
       attribute: strength
-      rating: 0
+      rating: 1
       base: 0
       bonus: 0
       cost: 0
@@ -82,7 +82,7 @@ system:
     cunning:
       label: SKILL.CUNNING
       attribute: fellowship
-      rating: 0
+      rating: 6
       base: 0
       bonus: 0
       cost: 0
@@ -90,7 +90,7 @@ system:
     deception:
       label: SKILL.DECEPTION
       attribute: fellowship
-      rating: 0
+      rating: 6
       base: 0
       bonus: 0
       cost: 0
@@ -98,7 +98,7 @@ system:
     insight:
       label: SKILL.INSIGHT
       attribute: fellowship
-      rating: 0
+      rating: 6
       base: 0
       bonus: 0
       cost: 0
@@ -106,7 +106,7 @@ system:
     intimidation:
       label: SKILL.INTIMIDATION
       attribute: willpower
-      rating: 0
+      rating: 1
       base: 0
       bonus: 0
       cost: 0
@@ -114,7 +114,7 @@ system:
     investigation:
       label: SKILL.INVESTIGATION
       attribute: intellect
-      rating: 0
+      rating: 5
       base: 0
       bonus: 0
       cost: 0
@@ -122,7 +122,7 @@ system:
     leadership:
       label: SKILL.LEADERSHIP
       attribute: willpower
-      rating: 0
+      rating: 1
       base: 0
       bonus: 0
       cost: 0
@@ -130,7 +130,7 @@ system:
     medicae:
       label: SKILL.MEDICAE
       attribute: intellect
-      rating: 0
+      rating: 5
       base: 0
       bonus: 0
       cost: 0
@@ -138,7 +138,7 @@ system:
     persuasion:
       label: SKILL.PERSUASION
       attribute: fellowship
-      rating: 0
+      rating: 6
       base: 0
       bonus: 0
       cost: 0
@@ -146,7 +146,7 @@ system:
     pilot:
       label: SKILL.PILOT
       attribute: agility
-      rating: 0
+      rating: 4
       base: 0
       bonus: 0
       cost: 0
@@ -154,7 +154,7 @@ system:
     psychicMastery:
       label: SKILL.PSYCHIC_MASTERY
       attribute: willpower
-      rating: 0
+      rating: 1
       base: 0
       bonus: 0
       cost: 0
@@ -162,7 +162,7 @@ system:
     scholar:
       label: SKILL.SCHOLAR
       attribute: intellect
-      rating: 0
+      rating: 5
       base: 0
       bonus: 0
       cost: 0
@@ -170,7 +170,7 @@ system:
     stealth:
       label: SKILL.STEALTH
       attribute: agility
-      rating: 0
+      rating: 4
       base: 0
       bonus: 0
       cost: 0
@@ -178,7 +178,7 @@ system:
     survival:
       label: SKILL.SURVIVAL
       attribute: willpower
-      rating: 0
+      rating: 1
       base: 0
       bonus: 0
       cost: 0
@@ -186,7 +186,7 @@ system:
     tech:
       label: SKILL.TECH
       attribute: intellect
-      rating: 0
+      rating: 5
       base: 0
       bonus: 0
       cost: 0
@@ -248,6 +248,18 @@ system:
   corruption:
     current: 0
   notes: <p>Immortals are the elite veteran vanguard of the Necron dynasties, reborn in tireless necrodermis, their hatred of the living undimmed.</p>
+  mob:
+    value: null
+    abilities:
+      list:
+        - uuid: ""
+          id: At6BeO2Tj1gk80eJ
+          name: Disintegration Capacitors
+          requiredMob: 1
+        - uuid: ""
+          id: iWE6L2ZeqqfLV9sC
+          name: Malevolent Arcing
+          requiredMob: 1
 prototypeToken:
   name: Necron Immortal
   displayName: 20
@@ -263,6 +275,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -300,6 +313,7 @@ items:
     img: modules/wng-xenos/assets/tokens/popout/necron-dynasties.webp
     system:
       description: <p>Replace with the Necron's dynasty keyword (Mephrit, Nephrekh, Nihilakh, Novokh, Sautekh, Szarekhan&hellip;).</p>
+      group: DYNASTY
     effects: []
     folder: null
     sort: 0
@@ -367,8 +381,6 @@ items:
       salvo: 2
       traits:
         - name: gauss
-          custom: true
-          display: Gauss
         - name: rapidFire
           rating: 2
       upgrades: []
@@ -395,7 +407,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 11
+        base: 5
         bonus: 0
         rank: none
       ed:
@@ -465,8 +477,6 @@ items:
       traits:
         - name: assault
         - name: tesla
-          custom: true
-          display: Tesla
       upgrades: []
     effects: []
     folder: null
@@ -483,7 +493,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Ancient Machines: Necrons cannot suffer Shock. When a Necron rolls Determination, negated Wounds are ignored rather than causing Shock.</p>"
+      description: <p>The frailties of flesh are a distant memory at best for the Necrons.</p><p>Necrons cannot suffer Shock. When a Necron rolls Determination, negated Wounds are ignored, rather than causing Shock.</p>
       display: true
     effects: []
     folder: null
@@ -500,7 +510,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Gauss Weaponry: for each Exalted Icon rolled on an ED with a Gauss weapon, roll one additional ED (these cannot themselves generate more).</p>"
+      description: <p>Gauss weapons strip away the atoms that comprise their targets, turning flesh, bone, and armour alike to dust with terrifying efficiency.</p><p>For each Exalted Icon rolled on an ED with a Gauss weapon, roll one additional ED. These additional ED may not themselves generate additional ED.</p>
       display: true
     effects: []
     folder: null
@@ -509,7 +519,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!lH2uKfr0pXdENAtq.2ZSk1ugEUCgltWrr"
-  - name: "Ruin: Disruption Field"
+  - name: Disruption Field
     type: ability
     _id: hWsRKgpxcio7LjVx
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -518,11 +528,11 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>When a Necron Immortal attempts a melee attack, spend 1 Ruin to add +2ED to the attack's damage.</p>
       display: true
-      abilityType: ""
+      abilityType: ruin
       traits: []
       damage:
         base: 0
@@ -561,7 +571,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Spend 1 Ruin to roll 7d6. Ancient Machines.</p>
+      description: <p>Spend 1 Ruin to roll 7d6. @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-threats.Actor.lH2uKfr0pXdENAtq.Item.gNVpqyItFyFtpCcu]{Ancient Machines}.</p>
       display: true
       abilityType: determination
       traits: []
@@ -591,7 +601,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!lH2uKfr0pXdENAtq.Mv9SiOp43jSLkaBM"
-  - name: "Annihilation: Reanimation Protocols"
+  - name: Reanimation Protocols
     type: ability
     _id: VYs77hmhiHWrmNK6
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -602,9 +612,9 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Reanimation Protocols. When this Threat dies, roll 2d6; it heals 1 Wound for each Icon rolled (Exalted Icons heal 2). If it heals none, its remains vanish.</p>
+      description: <p>Roll 2d6 when this Threat dies; it heals 1 Wound for each Icon rolled.</p>
       display: true
-      abilityType: ""
+      abilityType: annihilation
       traits: []
       damage:
         base: 0
@@ -632,7 +642,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!lH2uKfr0pXdENAtq.VYs77hmhiHWrmNK6"
-  - name: "Mob Ability: Disintegration Capacitors"
+  - name: Disintegration Capacitors
     type: ability
     _id: At6BeO2Tj1gk80eJ
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -641,11 +651,11 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>When this Mob makes a ranged attack with Gauss Blasters, spend 1 Ruin to add the Mortal (1) trait to the weapon.</p>
       display: true
-      abilityType: ""
+      abilityType: ruin
       traits: []
       damage:
         base: 0
@@ -673,7 +683,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!lH2uKfr0pXdENAtq.At6BeO2Tj1gk80eJ"
-  - name: "Mob Ability: Malevolent Arcing"
+  - name: Malevolent Arcing
     type: ability
     _id: iWE6L2ZeqqfLV9sC
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -682,11 +692,11 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
-      description: <p>When this Mob makes a ranged attack with Tesla Carbines, spend 1 Ruin to make Exalted Icons inflict 1 Mortal Wound to an enemy within 6m of the target, instead of the normal Tesla effect.</p>
+      description: <p>When this Mob makes a ranged attack with Tesla Carbines, spend 1 Ruin to make Exalted Icons rolled inflict 1 Mortal Wound to an enemy within 6m of the initial target, instead of the normal Tesla effect.</p>
       display: true
-      abilityType: ""
+      abilityType: ruin
       traits: []
       damage:
         base: 0

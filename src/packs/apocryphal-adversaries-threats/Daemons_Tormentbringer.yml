@@ -244,7 +244,7 @@ system:
       fourth: E
       fifth: E
   resources:
-    ruin: 0
+    ruin: 3
   corruption:
     current: 0
   notes: <p>Tormentbringer — a Herald of Slaanesh who rides the Chariots of Slaanesh into the foe with joyous abandon. Knows 1 Soulstain power.</p>
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: CHAOS
     type: keyword
     _id: 2ro7u4pjIcxhfixE
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A creature of Chaos.</p>
     effects: []
@@ -297,7 +298,7 @@ items:
   - name: DAEMON
     type: keyword
     _id: LV27paDPyPVexoEY
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A daemon of the Warp.</p>
     effects: []
@@ -310,7 +311,7 @@ items:
   - name: HERALD
     type: keyword
     _id: fyddNQ5qNOb5Qnuk
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>An elite daemon champion that leads lesser daemons.</p>
     effects: []
@@ -323,9 +324,10 @@ items:
   - name: SLAANESH
     type: keyword
     _id: CAZcDPn0Dp7aowaB
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A daemon of Slaanesh, the Prince of Pleasure.</p>
+      group: MARK OF CHAOS
     effects: []
     folder: null
     sort: 0
@@ -336,7 +338,7 @@ items:
   - name: PSYKER
     type: keyword
     _id: vXHk8ZTEwLACU0Av
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A psychically-active being.</p>
     effects: []
@@ -384,7 +386,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 11
+        base: 4
         bonus: 0
         rank: none
       ed:
@@ -431,7 +433,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 11
+        base: 4
         bonus: 0
         rank: none
       ed:
@@ -469,7 +471,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>This Threat may re-roll any dice which roll Failures on attacks and ED against targets of the AELDARI or DRUKHARI species.</p>
+      description: <p>The Threat may re-roll any dice which roll Failures on attacks and ED against targets of the AELDARI or DRUKHARI species.</p>
       display: true
     effects: []
     folder: null
@@ -503,7 +505,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>DAEMON Threats with this ability have two Resilience values — one against melee attacks, one against ranged — neither modified by an attack's AP (they may be replaced by other armour). DAEMONS may roll Determination against Mortal Wounds; wounds negated by Determination are ignored instead of being converted to Shock. See page 7.</p>
+      description: <p>The denizens of the warp do not have a true physical form; they are beings of energy, given fell shape and terrible purpose. Such a creature defies the natural laws of the universe, and many of the most powerful weapons are all but useless against them.</p><p>All DAEMON Threats with this ability have two Resilience values, one which applies against melee attacks, the other of which applies against shooting attacks. These Resilience values are not modified by an attack’s AP but may be replaced by other armour. In addition, DAEMONS may roll Determination against Mortal Wounds, and any Wounds negated by Determination are ignored instead of being converted to Shock.</p>
       display: true
     effects: []
     folder: null
@@ -520,7 +522,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>While friendly SLAANESH DAEMON Troops are within 6m, this Threat may re-roll any ED which roll a 1.</p>
+      description: <p>While friendly SLAANESH DAEMON Troops are within 6m, it may re-roll any ED which roll a 1.</p>
       display: true
     effects: []
     folder: null
@@ -554,7 +556,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>A Tormentbringer is mounted upon a Seeker Chariot, Exalted Seeker Chariot, or Hellflayer, acting as the vehicle’s PILOT.</p>
+      description: <p>A Tormentbringer is mounted upon a Seeker Chariot, Exalted Seeker Chariot, or Hellflayer, replacing one of the normal crew and acting as the vehicle’s PILOT.</p>
       display: true
     effects: []
     folder: null
@@ -563,7 +565,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!A3xslqpBP3VYjmvR.7ZL1b9mOTpOH8kbg"
-  - name: "Battlecry: Swift Daemonic Terror"
+  - name: Swift Daemonic Terror
     type: ability
     _id: zn62EBmPkJeD3LZb
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -574,7 +576,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Anyone who can see this Threat must make a DN 4 Fear Test. After this is resolved, the Daemon makes a normal move. See page 7.</p>
+      description: "<p>Anyone who can see this Threat must make a DN4 Fear Test. After this is resolved, the Daemon makes a normal move.</p><p>Where multiple Daemons are present, do not roll once for each DAEMON. Rather, take the highest Fear or Terror DN from amongst all the Daemons present, and increase it by +1 for each of the following: Each DAEMON Adversary or Elite after the first. Every 10 DAEMON Troops within Mobs. Characters must take a Fear Test, with that adjusted DN at the start of the scene. If any DAEMON present in the scene causes Terror, then the characters must take a Terror test instead.</p>"
       display: true
       abilityType: battlecry
       traits: []
@@ -595,8 +597,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        self: false
+        dn: 4
+        type: resolve
+        specification: fear
     effects: []
     folder: null
     sort: 0
@@ -656,7 +660,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>As a Simple Action, choose a single mob of Daemonettes within 6m. Until the start of the Tormentbringer’s next turn, the chosen Daemonettes add +2 dice to all melee attacks.</p>
+      description: <p>As a Simple Action, the Tormentbringer may choose a single mob of Daemonettes within 6m. Until the start of the Tormentbringer’s next turn, the chosen Daemonettes add +2 dice to all melee attacks they attempt.</p>
       display: true
       abilityType: action
       traits: []
@@ -695,9 +699,9 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
-      description: <p>The Tormentbringer may spend 1 Ruin as a Simple Action to summon 1d3 Daemonettes. See page 7.</p>
+      description: <p>The Tormentbringer may spend 1 Ruin as a Simple Action to summon 1d3 @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-threats.Actor.TjD8MNEaYHEmfyVP]{Daemonettes}.</p><p>Whenever a scene contains at least one HERALD, or GREATER DAEMON, (or a unique named DAEMON) you may spend Ruin to have additional DAEMONS manifest in the battle. Manifesting DAEMONS may appear anywhere on the battlefield, but they cannot manifest within 3+Resolve meters of an enemy. The number and type of DAEMONs which can manifest, and how much Ruin they cost to summon, is described in the statblocks of DAEMONs with this ability.</p>
       display: true
       abilityType: action
       traits: []
@@ -738,7 +742,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>This Threat may attempt to activate any psychic power it knows. It knows Smite, Psyniscience, Deny the Witch, and 1 power from the Soulstain discipline (authored in the items pack).</p>
+      description: "<p>The Tormentbringer may attempt to activate any psychic power it knows. It knows Smite, Psyniscience, Deny the Witch, and one power from the Soulstain discipline.</p><p>Soulstain discipline: @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.z9OJEdppFvfTJZi3]{Cacophonic Choir}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.tWLOpq2eRGD8lZKZ]{Delightful Agonies}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.OON2fFgNqkESbNDw]{Hysterical Frenzy}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.h5yJqkLndTUogIJ4]{Pavane of Slaanesh}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.01TEx8QCB9fQLwpX]{Phantasmagoria}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.YH8XP6heFi6IQBMZ]{Symphony of Pain}</p>"
       display: true
       abilityType: action
       traits: []
@@ -768,7 +772,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!A3xslqpBP3VYjmvR.n9YGPpac3Y8S1L1R"
-  - name: "Ruin: Muse of Agony"
+  - name: Muse of Agony
     type: ability
     _id: UXOWNpyhmD5OvQdc
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -777,7 +781,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>Spend 1 Ruin to use any Soulstain Discipline psychic power, Smite, or Deny the Witch as a Ruin Action.</p>
       display: true
@@ -820,7 +824,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Daemonic Aura. Spend 1 Ruin to roll 5d6. This Threat may roll Determination against Mortal Wounds; wounds negated are ignored instead of being converted to Shock.</p>
+      description: <p>@UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-threats.Actor.A3xslqpBP3VYjmvR.Item.BKlyimxpboB91Jd9]{Daemonic Aura}. Spend 1 Ruin to roll 5d6.</p>
       display: true
       abilityType: determination
       traits: []

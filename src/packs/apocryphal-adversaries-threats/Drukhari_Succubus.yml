@@ -214,7 +214,7 @@ system:
       bonus: 0
       max: 8
     determination:
-      bonus: 4
+      bonus: 0
       total: 0
     shock:
       value: 0
@@ -244,7 +244,7 @@ system:
       fourth: A
       fifth: A
   resources:
-    ruin: 0
+    ruin: 4
   corruption:
     current: 0
   notes: <p>Succubus — the ruling elite of a Wych Cult, a hypnotically graceful avatar of murder who feeds on fear and slaughter to preserve her perfect beauty.</p>
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: AELDARI
     type: keyword
     _id: tzsC0mHDVZ7wYDtj
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/aeldari.svg
     system:
       description: <p>A member of the ancient Aeldari race.</p>
     effects: []
@@ -297,7 +298,7 @@ items:
   - name: DRUKHARI
     type: keyword
     _id: yiObPQyGTE9pT0Jg
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/aeldari.svg
     system:
       description: <p>A Drukhari (Dark Eldar) of Commorragh, sustained by the suffering and pain of others.</p>
     effects: []
@@ -310,7 +311,7 @@ items:
   - name: WYCH
     type: keyword
     _id: AZFr5iQxXtdK2Koc
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/aeldari.svg
     system:
       description: <p>A gladiatorial Hekatarii of the Wych Cults.</p>
     effects: []
@@ -323,9 +324,10 @@ items:
   - name: "[CULT]"
     type: keyword
     _id: XbTEgHe025GC2sTV
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/aeldari.svg
     system:
       description: <p>Replace with the Wych Cult keyword (Cult of Strife, Cursed Blade, Red Grief&hellip;). Free agents lack this keyword.</p>
+      group: WYCH
     effects: []
     folder: null
     sort: 0
@@ -371,7 +373,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 7
+        base: 3
         bonus: 0
         rank: none
       ed:
@@ -394,8 +396,6 @@ items:
       traits:
         - name: agonising
         - name: fleshbane
-          custom: true
-          display: Fleshbane
       upgrades: []
     effects: []
     folder: null
@@ -420,7 +420,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 11
+        base: 7
         bonus: 0
         rank: none
       ed:
@@ -458,7 +458,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Blade Artist: when this Drukhari makes a melee attack, increase the weapon’s AP by 1 (e.g. −1 to −2) if they shift one or more Icons on the attack. Stacks with Rending. See page 6.</p>"
+      description: <p>Even the least of Drukhari are experts with a blade, for any amongst their kind who do not master it are liable to find themselves slain by those who do.</p><p>When a Drukhari threat makes an attack with a melee weapon, increase the weapon’s AP by 1 (i.e., from -1 to -2) if they shift one or more Icons on the attack. This stacks with effects such as the Rending weapon trait.</p>
       display: true
     effects: []
     folder: null
@@ -475,7 +475,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Allied Threats with the WYCH keyword within 12m may re-roll all 1s on their damage rolls.</p>
+      description: <p>Allied Threats with the [CULT] keyword within 12m may re-roll all 1s on their damage rolls.</p>
       display: true
     effects: []
     folder: null
@@ -509,7 +509,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Dual Wield: this Threat reduces the Multi-Attack penalty by 2 DN, as though it had the Dual Wield Talent.</p>"
+      description: <p>This Threat reduces the Multi-Attack penalty by 2DN, as though it had the @UUID[Compendium.wng-core.items.Item.aX9bq2t854Kb7L0i]{Dual Wield} Talent.</p>
       display: true
     effects: []
     folder: null
@@ -526,7 +526,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>No Escape: enemies engaged with this Threat attempting to Fall Back must pass an Agility test (DN 2 + Double Tier); failure means they cannot Fall Back this turn.</p>"
+      description: <p>Enemies engaged with the Threat attempting to Fall Back must pass an Agility test (DN 2+ Double Tier); failure means that they cannot Fall Back this turn.</p>
       display: true
     effects: []
     folder: null
@@ -543,7 +543,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p><strong>Power Through Pain.</strong> <em>Harvesting Pain:</em> each time a DRUKHARI Threat or Mob kills an enemy, or causes one to become Wounded, Exhausted, Pinned, or to suffer the Fear or Terror condition, gain 1 Pain Token — a general pool usable by any DRUKHARI Threat or Mob in the scene (never gained from unliving enemies).</p><p><em>Spending Pain Tokens:</em> <strong>Tormentor’s Fury</strong> (on a charge, 1 token: +Tier Speed and +Tier dice to the attack); <strong>Tormentor’s Majesty</strong> (Intimidation Interaction Attack, 1 token: +Tier dice and inflict Fear); <strong>Tormentor’s Might</strong> (melee attack, 1 token: +Tier Strength, increasing melee damage); <strong>Tormentor’s Supremacy</strong> (Determination, 1 token: +Tier dice, and wounds negated are ignored rather than converted to Shock); <strong>Tormentor’s Vigour</strong> (start of turn, 1 token: recover 1d3+Tier Wounds and all Shock); <strong>Tormentor’s Will</strong> (Resolve or Conviction Test, 1 token: automatically succeed). See page 7.</p>"
+      description: "<p>To the Drukhari, the sweet nectar of other thinking beings’ horror and suffering is as pleasing as the act of murder itself. But this is not merely satisfaction in their craft, but a deep metaphysical need, for the Drukhari feed on such anguish and suffering, revitalising themselves and staving off their eventual demise by drinking deep of the pain and despair of others, even as She Who Thirsts gnaws away at their souls.</p><p>Each time a DRUKHARI Threat or Mob kills an enemy, or causes an enemy to become Wounded, Exhausted, Pinned, or suffer the Fear or Terror conditions, gain 1 Pain Token—this is a general pool that can be used by any DRUKHARI Threat or Mob in the scene. They cannot gain Pain Tokens from unliving enemies.</p><p>DRUKHARI Threats and Mobs may spend Pain Tokens to gain various bonuses, listed below.</p><p>Tormentor’s Fury: When the DRUKHARI Threat or Mob charges, spend 1 Pain Token to add +Tier to their Speed and +Tier dice to the attack.</p><p>Tormentor’s Majesty: When the DRUKHARI Threat or Mob makes an Intimidation Interaction Attack, spend 1 Pain Token to add +Tier dice to the attack, and cause the target to suffer the Fear condition in addition to other effects.</p><p>Tormentor’s Might: When the DRUKHARI Threat or Mob makes a melee attack, spend 1 Pain Token to increase their Strength by +Tier. This also increases their melee damage.</p><p>Tormentor’s Supremacy: When the DRUKHARI Threat rolls Determination, spend 1 Pain Token to add +Tier dice, and any wounds negated are ignored rather than converted to Shock.</p><p>Tormentor’s Vigour: At the start of the DRUKHARI Threat’s turn, spend 1 Pain Token to recover 1d3+Tier Wounds and recover all Shock.</p><p>Tormentor’s Will: When the DRUKHARI Threat or Mob attempts a Resolve or Conviction Test, spend 1 Pain Token to automatically succeed.</p>"
       display: true
     effects: []
     folder: null
@@ -560,7 +560,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Hekatarii Combat Drugs: at the start of battle, inject combat drugs — choose one effect or roll two d6: (1) Adrenalight: after charging, may make a second attack by spending 1 Ruin; (2) Grave Lotus: +3 Strength; (3) Hypex: +2 Speed; (4) Painbringer: +2 Resilience; (5) Serpentin: +3 dice on all melee attacks; (6) Splintermind: +2 dice to ranged attacks and +2 Resolve. See page 6.</p>"
+      description: "<p>At the start of battle, a Drukhari with this ability injects themselves with combat drugs, either choosing one result or determining two results randomly by rolling two d6 on the table below.</p><p>1 Adrenalight: After charging, the user may make a second attack by spending 1 Ruin.</p><p>2 Grave Lotus: +3 Strength</p><p>3 Hypex: +2 Speed</p><p>4 Painbringer: +2 Resilience</p><p>5 Serpentin: +3 dice on all melee attacks</p><p>6 Splintermind: +2 dice to ranged attacks and +2 Resolve</p>"
       display: true
     effects: []
     folder: null
@@ -569,7 +569,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!NhGGAE4A12jgRqaZ.0BFCyIOSUp6GTL2s"
-  - name: "Battlecry: Combat Drugs"
+  - name: Combat Drugs
     type: ability
     _id: XFyofmB6PUhuH1kG
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -580,7 +580,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>The Succubus chooses which Combat Drugs it is using (see the Hekatarii Combat Drugs talent) and then makes a normal move.</p>
+      description: <p>The Succubus chooses which @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.2YvvOYAgxsiUKg1v]{Combat Drugs} she is using and then makes a normal move.</p>
       display: true
       abilityType: battlecry
       traits: []
@@ -610,7 +610,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!NhGGAE4A12jgRqaZ.XFyofmB6PUhuH1kG"
-  - name: "Action: Lethal Artistry"
+  - name: Lethal Artistry
     type: ability
     _id: LSvyaItIL7c7jwIA
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -621,7 +621,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>The Succubus may make an Athletics Interaction Attack and a melee attack without suffering the −2 DN Multi-Action penalty.</p>
+      description: <p>The Succubus may make an Athletics Interaction Attack and a melee attack without suffering the -2DN Multi-Action penalty.</p>
       display: true
       abilityType: action
       traits: []
@@ -651,7 +651,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!NhGGAE4A12jgRqaZ.LSvyaItIL7c7jwIA"
-  - name: "Wrath: Invigorating Slaughter"
+  - name: Invigorating Slaughter
     type: ability
     _id: OnMRekeBNyMZMTBe
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -662,7 +662,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>When the Succubus scores a Wrath Critical on a melee attack, she immediately regains 1d3+2 Shock.</p>
+      description: <p>When the Succubus scores a Wrath Critical on a melee attack, she immediately regains 1d3+2 Shock and gains 1 additional Pain Token.</p>
       display: true
       abilityType: wrath
       traits: []
@@ -692,7 +692,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!NhGGAE4A12jgRqaZ.OnMRekeBNyMZMTBe"
-  - name: "Reaction: Lightning-Fast Reactions"
+  - name: Lightning-Fast Reactions
     type: ability
     _id: ohM4voTVVZkAr30E
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -701,9 +701,9 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
-      description: "<p>Spend 1 Ruin as a Reflexive Action after the Succubus is selected as the target of an attack: she increases her Defence by +Tier until the start of her next turn.</p>"
+      description: <p>Spend 1 Ruin as a Reflexive Action, after the Succubus is selected as the target of an attack. The Succubus increases her Defence by +Tier until the start of her next Turn.</p>
       display: true
       abilityType: reaction
       traits: []
@@ -774,7 +774,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!NhGGAE4A12jgRqaZ.m9ULP3d425E2Fo3x"
-  - name: "Annihilation: Deathless Vendetta"
+  - name: Deathless Vendetta
     type: ability
     _id: BXsDvkCgSSjxE1BX
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -785,7 +785,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>When this Threat dies, the GM gains 2 Ruin.</p>
+      description: <p>The Haemonculi long ago unlocked the secrets of revivification, restoring the dead to life even from only a few scraps of flesh and the tiniest wisp of soul. Such immortality is costly, however, and only the most powerful Commorrites can forge the pacts with Haemonculi covens necessary. Death is not the end for the wealthiest and most powerful Drukhari, and worlds have burned by Archons seeking to redress the indignity of a death at the hands of their lessers.</p><p>When this Threat dies, the GM gains 2 Ruin.</p>
       display: true
       abilityType: annihilation
       traits: []

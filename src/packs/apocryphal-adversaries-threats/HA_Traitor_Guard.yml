@@ -248,6 +248,18 @@ system:
   corruption:
     current: 0
   notes: <p>Traitor Guard Trooper — a disloyal mortal of the Militarum Traitoris; the reliable core of the Lost and Damned.</p>
+  mob:
+    value: null
+    abilities:
+      list:
+        - uuid: ""
+          id: PKwIEKZRjMeEK5Cd
+          name: Human Waves
+          requiredMob: 1
+        - uuid: ""
+          id: chVnv7H8l6LUyEfe
+          name: Bring It Down!
+          requiredMob: 1
 prototypeToken:
   name: Traitor Guard Trooper
   displayName: 20
@@ -263,6 +275,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +297,7 @@ items:
   - name: CHAOS
     type: keyword
     _id: jVNjN9iQgnyHIaT1
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A servant of the Dark Gods.</p>
     effects: []
@@ -297,7 +310,7 @@ items:
   - name: MILITARUM TRAITORIS
     type: keyword
     _id: n5x7jpjNj5Q4QVd1
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A traitor of the Imperial Guard / Planetary Defence Forces.</p>
     effects: []
@@ -310,7 +323,7 @@ items:
   - name: HERETIC
     type: keyword
     _id: X0ZLUmiNCTa76vdD
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A heretic of the Lost and Damned.</p>
     effects: []
@@ -382,8 +395,6 @@ items:
         - name: rapidFire
           rating: 1
         - name: reliable
-          custom: true
-          display: Reliable
       upgrades: []
     effects: []
     folder: null
@@ -408,7 +419,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 5
+        base: 2
         bonus: 0
         rank: none
       ed:
@@ -442,7 +453,7 @@ items:
     _id: WC2KlXJV8R3zL6cy
     img: modules/wng-core/assets/icons/weapons/grenade.webp
     system:
-      quantity: 1
+      quantity: 2
       rarity: common
       description: <p>2 grenades. Thrown 12m.</p>
       value: 0
@@ -464,15 +475,15 @@ items:
         base: 0
         bonus: 0
         rank: none
-      category: ranged
+      category: grenade-missile
       range:
         short: 0
-        medium: 0
-        long: 0
+        medium: 12
+        long: 12
         melee: 0
-        thrown: null
+        thrown: 4
       ammo: ""
-      salvo: null
+      salvo: 0
       traits:
         - name: blast
           rating: 6
@@ -484,16 +495,40 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!fG1V3Zf2YcG1cuGC.WC2KlXJV8R3zL6cy"
-  - name: "Mob: Human Waves & Bring It Down!"
-    type: talent
+  - name: Human Waves
+    type: ability
     _id: PKwIEKZRjMeEK5Cd
-    img: modules/wng-core/assets/icons/talents/talent.webp
+    img: modules/wng-core/assets/icons/abilities/ability.webp
     system:
+      dn: 0
+      type: ""
+      specification: ""
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>HUMAN WAVES: The GM gains 1 Ruin whenever this Mob fails a Resolve test or is wiped out. BRING IT DOWN!: The Mob gains +2ED when all members attack the same target.</p>"
+      description: <p>The GM gains 1 Ruin whenever this Mob fails a Resolve test or is wiped out.</p>
       display: true
+      abilityType: ""
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
     effects: []
     folder: null
     sort: 0
@@ -501,6 +536,47 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!fG1V3Zf2YcG1cuGC.PKwIEKZRjMeEK5Cd"
+  - name: Bring It Down!
+    type: ability
+    _id: chVnv7H8l6LUyEfe
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    system:
+      dn: 0
+      type: ""
+      specification: ""
+      effect: ""
+      cost: 0
+      requirements: ""
+      description: <p>The Mob gains +2ED when all members attack the same target.</p>
+      display: true
+      abilityType: ""
+      traits: []
+      damage:
+        base: 0
+        bonus: 0
+        rank: none
+      ed:
+        base: 0
+        bonus: 0
+        rank: none
+      ap:
+        base: 0
+        bonus: 0
+        rank: none
+      otherDamage:
+        mortalWounds: ""
+        wounds: ""
+        shock: ""
+      test:
+        dn: null
+        type: ""
+    effects: []
+    folder: null
+    sort: 0
+    ownership:
+      default: 0
+    flags: {}
+    _key: "!actors.items!fG1V3Zf2YcG1cuGC.chVnv7H8l6LUyEfe"
   - name: Bayonet Charge
     type: ability
     _id: HaQSqmGEPmkuZ993

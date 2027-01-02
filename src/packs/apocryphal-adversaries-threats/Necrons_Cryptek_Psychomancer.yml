@@ -58,7 +58,7 @@ system:
     athletics:
       label: SKILL.ATHLETICS
       attribute: strength
-      rating: 0
+      rating: 2
       base: 0
       bonus: 0
       cost: 0
@@ -74,7 +74,7 @@ system:
     ballisticSkill:
       label: SKILL.BALLISTIC_SKILL
       attribute: agility
-      rating: 2
+      rating: 4
       base: 0
       bonus: 0
       cost: 0
@@ -82,7 +82,7 @@ system:
     cunning:
       label: SKILL.CUNNING
       attribute: fellowship
-      rating: 4
+      rating: 6
       base: 0
       bonus: 0
       cost: 0
@@ -90,7 +90,7 @@ system:
     deception:
       label: SKILL.DECEPTION
       attribute: fellowship
-      rating: 4
+      rating: 6
       base: 0
       bonus: 0
       cost: 0
@@ -98,7 +98,7 @@ system:
     insight:
       label: SKILL.INSIGHT
       attribute: fellowship
-      rating: 4
+      rating: 6
       base: 0
       bonus: 0
       cost: 0
@@ -114,7 +114,7 @@ system:
     investigation:
       label: SKILL.INVESTIGATION
       attribute: intellect
-      rating: 0
+      rating: 2
       base: 0
       bonus: 0
       cost: 0
@@ -122,7 +122,7 @@ system:
     leadership:
       label: SKILL.LEADERSHIP
       attribute: willpower
-      rating: 0
+      rating: 2
       base: 0
       bonus: 0
       cost: 0
@@ -130,7 +130,7 @@ system:
     medicae:
       label: SKILL.MEDICAE
       attribute: intellect
-      rating: 0
+      rating: 2
       base: 0
       bonus: 0
       cost: 0
@@ -138,7 +138,7 @@ system:
     persuasion:
       label: SKILL.PERSUASION
       attribute: fellowship
-      rating: 4
+      rating: 6
       base: 0
       bonus: 0
       cost: 0
@@ -146,7 +146,7 @@ system:
     pilot:
       label: SKILL.PILOT
       attribute: agility
-      rating: 2
+      rating: 4
       base: 0
       bonus: 0
       cost: 0
@@ -154,7 +154,7 @@ system:
     psychicMastery:
       label: SKILL.PSYCHIC_MASTERY
       attribute: willpower
-      rating: 0
+      rating: 2
       base: 0
       bonus: 0
       cost: 0
@@ -162,7 +162,7 @@ system:
     scholar:
       label: SKILL.SCHOLAR
       attribute: intellect
-      rating: 0
+      rating: 2
       base: 0
       bonus: 0
       cost: 0
@@ -170,7 +170,7 @@ system:
     stealth:
       label: SKILL.STEALTH
       attribute: agility
-      rating: 2
+      rating: 4
       base: 0
       bonus: 0
       cost: 0
@@ -178,7 +178,7 @@ system:
     survival:
       label: SKILL.SURVIVAL
       attribute: willpower
-      rating: 0
+      rating: 2
       base: 0
       bonus: 0
       cost: 0
@@ -194,7 +194,7 @@ system:
     weaponSkill:
       label: SKILL.WEAPON_SKILL
       attribute: initiative
-      rating: 1
+      rating: 3
       base: 0
       bonus: 0
       cost: 0
@@ -204,7 +204,7 @@ system:
       bonus: 0
       total: 0
     defence:
-      bonus: 2
+      bonus: 0
       total: 0
     resilience:
       bonus: 0
@@ -244,7 +244,7 @@ system:
       fourth: A
       fifth: A
   resources:
-    ruin: 0
+    ruin: 3
   corruption:
     current: 0
   notes: <p>Psychomancers &mdash; Harbingers of Despair &mdash; shroud themselves in neurostatic phantasms and project fear across the battlefield as a weapon.</p>
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -313,6 +314,7 @@ items:
     img: modules/wng-xenos/assets/tokens/popout/necron-dynasties.webp
     system:
       description: <p>Replace with the Necron's dynasty keyword (Mephrit, Nephrekh, Nihilakh, Novokh, Sautekh, Szarekhan&hellip;).</p>
+      group: DYNASTY
     effects: []
     folder: null
     sort: 0
@@ -358,7 +360,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 6
+        base: 0
         bonus: 0
         rank: none
       ed:
@@ -379,8 +381,7 @@ items:
       ammo: ""
       salvo: 0
       traits:
-        - &ref_0
-          name: agonising
+        - name: agonising
       upgrades: []
     effects: []
     folder: null
@@ -427,7 +428,7 @@ items:
       salvo: 3
       traits:
         - name: assault
-        - *ref_0
+        - name: agonising
         - name: inflict
           rating: Pinned
       upgrades: []
@@ -446,7 +447,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Ancient Machines: Necrons cannot suffer Shock. When a Necron rolls Determination, negated Wounds are ignored rather than causing Shock.</p>"
+      description: <p>The frailties of flesh are a distant memory at best for the Necrons.</p><p>Necrons cannot suffer Shock. When a Necron rolls Determination, negated Wounds are ignored, rather than causing Shock.</p>
       display: true
     effects: []
     folder: null
@@ -463,7 +464,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>Living Metal: when rolling Determination, if this Threat rolls more Icons than needed to negate the damage, it heals one previously lost Wound for each surplus Icon, up to its maximum Wounds.</p>"
+      description: <p>The composite materials that comprise this Necron’s skeletal form are all but impervious to destruction, and even reform over time, ensuring that little can lay these ancient beings low.</p><p>When rolling Determination, if this Threat rolls more Icons than are needed to negate the damage dealt, the Threat heals one previously lost Wound for each surplus Icon, up to their normal maximum Wounds.</p>
       display: true
     effects: []
     folder: null
@@ -497,7 +498,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>The Threat may target multiple enemies with an Intimidate interaction attack, using the highest Resolve among them and +2DN per enemy beyond the first. On success, all affected targets suffer Fear (or Terror if three or more Icons are shifted), until the end of their next turn.</p>
+      description: <p>The Threat may target multiple enemies when making an Intimidate interaction attack, using the highest Resolve from amongst all the targets and adding +2DN for each enemy beyond the first. On a successful Intimidate Interaction Attack, all affected targets suffer the Fear condition, or the Terror condition if three or more Icons are shifted on the attack. These Fear and Terror conditions last only until the end of the affected characters’ next turn.</p>
       display: true
     effects: []
     folder: null
@@ -531,7 +532,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Enemies struck by the Psychomancer's Abyssal Staff reduce damage with their Resolve, rather than their Resilience.</p>
+      description: <p>Enemies struck by an attack from the Psychomancer’s Abyssal Staff reduce damage with their Resolve, rather than their Resilience.</p>
       display: true
     effects: []
     folder: null
@@ -551,7 +552,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Roll 5d6. Ancient Machines. Living Metal.</p>
+      description: <p>Roll 5d6. @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-threats.Actor.5dvx3nKLe0fluFvi.Item.ctBnriseGbTbfIAZ]{Ancient Machines}. @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-threats.Actor.5dvx3nKLe0fluFvi.Item.sZJUKwPfKvE3JsKo]{Living Metal}. Excess Icons rolled heal previously suffered Wounds.</p>
       display: true
       abilityType: determination
       traits: []
@@ -581,7 +582,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!5dvx3nKLe0fluFvi.Ht91g9wJmkicxN49"
-  - name: "Annihilation: Resurrection Protocols"
+  - name: Resurrection Protocols
     type: ability
     _id: TFEX2y5SfB5uuQqN
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -590,11 +591,11 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
-      description: <p>Resurrection Protocols. Spend 1 Ruin to roll 4d6 when this Threat dies; it heals 1 Wound for each Icon rolled. Once per scene.</p>
+      description: <p>Spend 1 Ruin to roll 4d6 when this Threat dies; it heals 1 Wound for each Icon rolled. This ability may only be used once per scene.</p>
       display: true
-      abilityType: ""
+      abilityType: annihilation
       traits: []
       damage:
         base: 0

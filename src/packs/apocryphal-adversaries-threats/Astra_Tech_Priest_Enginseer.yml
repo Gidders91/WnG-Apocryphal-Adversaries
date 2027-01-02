@@ -214,7 +214,7 @@ system:
       bonus: 0
       max: 9
     determination:
-      bonus: 2
+      bonus: 0
       total: 0
     shock:
       value: 0
@@ -244,7 +244,7 @@ system:
       fourth: E
       fifth: E
   resources:
-    ruin: 0
+    ruin: 2
   corruption:
     current: 0
   notes: <p>Tech-Priest Enginseer — an Adeptus Mechanicus engineer-mystic attached to the regiment to maintain its war machines.</p>
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: IMPERIUM
     type: keyword
     _id: ZlnIyizLN81uj8oF
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/ui/aquila-white.webp
     system:
       description: <p>A servant of the Imperium.</p>
     effects: []
@@ -297,7 +298,7 @@ items:
   - name: ADEPTUS MECHANICUS
     type: keyword
     _id: IecVTgeyJXXYB8E6
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/ui/aquila-white.webp
     system:
       description: <p>Of the Cult of the Machine God.</p>
     effects: []
@@ -310,7 +311,7 @@ items:
   - name: CULT MECHANICUS
     type: keyword
     _id: 9mhOHbgsZ3RCzGmZ
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/ui/aquila-white.webp
     system:
       description: <p>Of the Cult Mechanicus.</p>
     effects: []
@@ -323,9 +324,10 @@ items:
   - name: "[FORGE WORLD]"
     type: keyword
     _id: dt3dtKt3cPeIJnVO
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/ui/aquila-white.webp
     system:
       description: <p>Replace with the forge world keyword.</p>
+      group: FORGE WORLD
     effects: []
     folder: null
     sort: 0
@@ -394,8 +396,6 @@ items:
       traits:
         - name: pistol
         - name: reliable
-          custom: true
-          display: Reliable
       upgrades: []
     effects: []
     folder: null
@@ -420,7 +420,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 11
+        base: 5
         bonus: 0
         rank: none
       ed:
@@ -465,7 +465,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 16
+        base: 10
         bonus: 0
         rank: none
       ed:
@@ -717,7 +717,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>As an Action, attempt a Tech Test (DN 3) to heal an allied vehicle or servitor within 3m. On success, repair 1 Wound, +1 per Exalted Icon shifted.</p>
+      description: <p>As an Action, the Enginseer attempts a Tech Test (DN3) to heal an allied vehicle or servitor within 3m. On success, repair 1 Wound, +1 per Exalted Icon shifted.</p>
       display: true
       abilityType: action
       traits: []
@@ -738,8 +738,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        dn: 3
+        type: skill
+        self: true
+        specification: tech
     effects: []
     folder: null
     sort: 0
@@ -747,7 +749,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!tbKe0KpHfVpHDiR6.f8IZ8Ozka3gUQvif"
-  - name: "Reaction: Omnissiah’s Blessing"
+  - name: Omnissiah’s Blessing
     type: ability
     _id: AYHL6YbXNJ8Nw7Ho
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -758,7 +760,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>When an allied ASTRA MILITARUM or ADEPTUS MECHANICUS vehicle within 3m is attacked, the Enginseer may roll Determination on that vehicle’s behalf using his Tech dice pool, suffering Shock for wounds negated.</p>
+      description: <p>When an allied ASTRA MILITARUM or ADEPTUS MECHANICUS vehicle within 3m is attacked, the Enginseer may roll Determination on that vehicle’s behalf, using his Tech dice pool, and suffering Shock for wounds negated.</p>
       display: true
       abilityType: reaction
       traits: []

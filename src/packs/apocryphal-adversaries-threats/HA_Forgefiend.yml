@@ -256,13 +256,14 @@ prototypeToken:
   prependAdjective: false
   texture:
     src: icons/creatures/magical/construct-iron-stomping-yellow.webp
-    scaleX: 3
-    scaleY: 3
+    scaleX: 1
+    scaleY: 1
     offsetX: 0
     offsetY: 0
     rotation: 0
   width: 3
   height: 3
+  depth: 3
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: CHAOS
     type: keyword
     _id: YwCvwociku0dtT7j
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A servant of the Dark Gods.</p>
     effects: []
@@ -297,7 +298,7 @@ items:
   - name: DAEMON
     type: keyword
     _id: 9R2TqtOXejkSlcxd
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A daemon of the warp.</p>
     effects: []
@@ -310,7 +311,7 @@ items:
   - name: DAEMON ENGINE
     type: keyword
     _id: ILRzJApEYWNu30sL
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>An ensorcelled war-machine animated by a bound daemon.</p>
     effects: []
@@ -323,7 +324,7 @@ items:
   - name: HERETIC ASTARTES
     type: keyword
     _id: RtHwiGerUNScYsyn
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A traitor Space Marine.</p>
     effects: []
@@ -336,9 +337,10 @@ items:
   - name: "[LEGION]"
     type: keyword
     _id: iMN2FsxSSxc8xZIb
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>Replace with the Legion/Warband keyword (Black Legion, Iron Warriors, Alpha Legion, etc.).</p>
+      group: LEGION
     effects: []
     folder: null
     sort: 0
@@ -431,7 +433,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 14
+        base: 3
         bonus: 0
         rank: none
       ed:
@@ -476,7 +478,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 14
+        base: 3
         bonus: 0
         rank: none
       ed:
@@ -563,7 +565,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>This Threat heals 1d3 Wounds at the start of each of its turns unless already dead, and may roll Determination against Mortal Wounds. It counts as a Vehicle for the purposes of Arc and Melta weapons.</p>
+      description: <p>Ensorcelled war machines animated through the malevolent sentience of a possessing daemon, these iron-wrought abominations resist the most powerful attacks, and their sigil-inscribed hulls can regenerate as if they were living flesh.</p><p>This Threat heals 1d3 Wounds at the start of each of its turns unless it is already dead. Additionally, it may roll Determination against Mortal Wounds. It counts as a Vehicle for the purposes of Arc and Melta weapons.</p>
       display: true
     effects: []
     folder: null
@@ -580,7 +582,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>This Threat may perform multiple ranged attacks as part of a Multi-Action, so long as each uses a different weapon.</p>
+      description: <p>This Threat may perform multiple ranged attacks as part of a Multi-Action, so long as each attack is using a different weapon.</p>
       display: true
     effects: []
     folder: null
@@ -597,7 +599,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>Each time this Threat rolls an Exalted Icon on an attack against an enemy with the IMPERIUM keyword, it may immediately roll one additional die on that attack. These additional dice cannot themselves grant extra dice.</p>
+      description: <p>The seething hatred that Chaos Space Marines harbour for the Corpse Emperor and his weakling Imperium is a weapon unto itself.</p><p>Each time this Threat rolls an Exalted Icon on an attack against an enemy with the IMPERIUM keyword, it may immediately roll one additional die on that attack. These additional dice may not themselves grant extra dice.</p>
       display: true
     effects: []
     folder: null
@@ -623,7 +625,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!6jVtTT698i4tdmph.YqkUDjYSc5r9gzlm"
-  - name: "Battlecry: Terrifying Presence"
+  - name: Terrifying Presence
     type: ability
     _id: BHpeJ6CcUoBE7SR9
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -655,8 +657,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        self: false
+        dn: 3
+        type: resolve
+        specification: terror
     effects: []
     folder: null
     sort: 0
@@ -664,7 +668,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!6jVtTT698i4tdmph.BHpeJ6CcUoBE7SR9"
-  - name: "Ruin: Daemonforge"
+  - name: Daemonforge
     type: ability
     _id: wHOqs6k3aRjMCyoE
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -673,7 +677,7 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
       description: <p>When the Threat makes a shooting or melee attack, spend 1 Ruin to add +Tier dice to the attack.</p>
       display: true
@@ -705,7 +709,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!6jVtTT698i4tdmph.wHOqs6k3aRjMCyoE"
-  - name: "Annihilation: Explodes"
+  - name: Explodes
     type: ability
     _id: 7xwLhd6Z8DKs7PH4
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -716,14 +720,21 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: "<p>When this Threat is destroyed, roll 1d6; on a Complication it explodes: 12 +5ED / Blast (10).</p>"
+      description: "<p>When this Threat is destroyed, roll 1d6. If you roll a Complication, the Threat explodes: Forgefiend Explosion: 12 +5ED / Blast (10)</p>"
       display: true
       abilityType: annihilation
-      traits: []
+      traits:
+        - name: blast
+          rating: "10"
       damage:
-        base: 0
+        base: 12
         bonus: 0
         rank: none
+        enabled: true
+        ed:
+          base: 5
+        ap:
+          base: 0
       ed:
         base: 0
         bonus: 0

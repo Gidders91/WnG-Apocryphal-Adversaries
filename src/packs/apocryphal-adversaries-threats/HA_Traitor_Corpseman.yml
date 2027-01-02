@@ -244,7 +244,7 @@ system:
       fourth: T
       fifth: T
   resources:
-    ruin: 0
+    ruin: 1
   corruption:
     current: 0
   notes: <p>Traitor Corpseman — a twisted field surgeon doling out addictive combat stimms to drive comrades into battle-frenzy.</p>
@@ -263,6 +263,7 @@ prototypeToken:
     rotation: 0
   width: 1
   height: 1
+  depth: 1
   lockRotation: false
   rotation: 0
   alpha: 1
@@ -284,7 +285,7 @@ items:
   - name: CHAOS
     type: keyword
     _id: FgTV65J2izwUFlts
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A servant of the Dark Gods.</p>
     effects: []
@@ -297,7 +298,7 @@ items:
   - name: MILITARUM TRAITORIS
     type: keyword
     _id: KwiCMcmLivgMiIjS
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A traitor of the Imperial Guard / Planetary Defence Forces.</p>
     effects: []
@@ -310,7 +311,7 @@ items:
   - name: HERETIC
     type: keyword
     _id: 1UpI43KZ5JUevojv
-    img: icons/svg/eye.svg
+    img: modules/wng-core/assets/factions/chaos.svg
     system:
       description: <p>A heretic of the Lost and Damned.</p>
     effects: []
@@ -382,8 +383,6 @@ items:
         - name: rapidFire
           rating: 1
         - name: reliable
-          custom: true
-          display: Reliable
       upgrades: []
     effects: []
     folder: null
@@ -408,7 +407,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 5
+        base: 2
         bonus: 0
         rank: none
       ed:
@@ -453,7 +452,7 @@ items:
         bonus: 0
         rank: none
       damage:
-        base: 3
+        base: 0
         bonus: 0
         rank: none
       ed:
@@ -476,8 +475,6 @@ items:
       traits:
         - name: careful
         - name: fleshbane
-          custom: true
-          display: Fleshbane
         - name: mortal
           rating: 1
         - name: unwieldy
@@ -498,7 +495,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>This Threat may use Ruin Actions and has 1 personal Ruin.</p>
+      description: <p>The Threat may use Ruin Actions and has 1 personal Ruin.</p>
       display: true
     effects: []
     folder: null
@@ -507,7 +504,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!CqHWqeg9BfJrzvcP.RnK0Imt4DtaGuq4Z"
-  - name: "Battlecry: Regular Dosage"
+  - name: Regular Dosage
     type: ability
     _id: rMJbgnsBfXlpOsny
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -559,7 +556,7 @@ items:
       effect: ""
       cost: 0
       requirements: ""
-      description: <p>As an Action, attempt a Medicae Test (DN 3) to heal an ally. On success, heal 1d3 Wounds, +1 per Exalted Icon shifted.</p>
+      description: <p>As an Action, the Corpseman attempts a Medicae Test (DN3) to heal an ally. On success, heal 1d3 Wounds, +1 per Exalted Icon shifted.</p>
       display: true
       abilityType: action
       traits: []
@@ -580,8 +577,10 @@ items:
         wounds: ""
         shock: ""
       test:
-        dn: null
-        type: ""
+        dn: 3
+        type: skill
+        self: true
+        specification: medicae
     effects: []
     folder: null
     sort: 0
@@ -589,7 +588,7 @@ items:
       default: 0
     flags: {}
     _key: "!actors.items!CqHWqeg9BfJrzvcP.mBBnAwqDmmkkRGY7"
-  - name: "Ruin: Stimms"
+  - name: Stimms
     type: ability
     _id: mx2SU38GgK9S5qD9
     img: modules/wng-core/assets/icons/abilities/ability.webp
@@ -598,9 +597,9 @@ items:
       type: ""
       specification: ""
       effect: ""
-      cost: 0
+      cost: 1
       requirements: ""
-      description: <p>As a Ruin Action, spend 1 Ruin to move to a Wounded MILITARUM TRAITORIS ally and attempt the Medicae action; on success, the patient heals twice as many Wounds and either becomes Frenzied or adds +2 dice to Determination for the rest of the battle.</p>
+      description: <p>As a Ruin Action, spend 1 Ruin to move to a Wounded MILITARUM TRAITORIS ally and attempt the Medicae action (above). If the action succeeds, the patient heals twice as many Wounds, and either become Frenzied or add +2 dice to their Determination for the rest of the battle.</p>
       display: true
       abilityType: ruin
       traits: []
