@@ -1,0 +1,870 @@
+# Daemonic Legions
+folders: "^Daemonic"
+scripts:
+  RangedResilience: |
+    // The bonus is the number in this effect's name
+    if (args.test?.weapon?.isRanged) args.modifiers.resilience.push({ label: this.effect.name, value: parseInt(this.effect.specifier) });
+  FrightenedTarget: return ["fear", "terror", "pinned"].some(c => args.target?.statuses.has(c));
+
+rules:
+  # ---- Daemonic Aura: higher Resilience against ranged attacks, as printed on each armour
+  DaemonicAura1:
+    types: [armour]
+    text: vs Ranged attacks
+    skipActors: [Blue Horror of Tzeentch, Kairos Fateweaver, Lord of Change, The Blue Scribes, The Changeling, "Changecaster, Herald of Tzeentch", Disc of Tzeentch, Exalted Flamer of Tzeentch, "Fateskimmer, Herald of Tzeentch", Flamer of Tzeentch, "Fluxmaster, Herald of Tzeentch", Pink Horror of Tzeentch, Screamer of Tzeentch]
+    effects:
+      - name: "Daemonic Aura [+1 vs ranged]"
+        scripts: &aura
+          - { trigger: preTakeDamage, label: Daemonic Aura, script: $RangedResilience }
+  DaemonicAura2:
+    types: [armour]
+    text: vs Ranged attacks
+    only: [Blue Horror of Tzeentch, Kairos Fateweaver, Lord of Change, The Blue Scribes, The Changeling]
+    effects:
+      - { name: "Daemonic Aura [+2 vs ranged]", scripts: *aura }
+  DaemonicAura3:
+    types: [armour]
+    text: vs Ranged attacks
+    only: ["Changecaster, Herald of Tzeentch", Disc of Tzeentch, Exalted Flamer of Tzeentch, "Fateskimmer, Herald of Tzeentch", Flamer of Tzeentch, "Fluxmaster, Herald of Tzeentch", Pink Horror of Tzeentch, Screamer of Tzeentch]
+    effects:
+      - { name: "Daemonic Aura [+3 vs ranged]", scripts: *aura }
+
+  DaemonicAuraShock:
+    # "Any Wounds negated by Determination are ignored instead of being converted to Shock" (p.7)
+    ability: determination
+    text: Daemonic Aura
+    skip: Disgustingly Resilient # says so itself, see DetIgnoreShock
+    scripts: [{ trigger: dialog, label: Ignore Shock, script: $IgnoreShock, hide: $NotDetermination, activate: $IsDetermination }]
+
+  # ---- Khorne
+  DeepeningFury:
+    rules: [Deepening Fury, Rage Unchained]
+    text: \+Tier (bonus dice )?to (all|its) melee attacks while (it is )?wounded
+    effects:
+      - scripts:
+          - { trigger: dialog, label: Ignore Wounded Penalty, script: $IgnoreWounded, hide: $NotWounded, activate: $IsWounded }
+          - { trigger: dialog, label: Bonus Dice while Wounded, script: $TierDice, hide: return !args.weapon?.isMelee || !args.actor.statuses.has("wounded");, activate: return true; }
+  ImmensePower:
+    rules: [Immense Power]
+    effects:
+      - scripts:
+          - trigger: prepareOwnedItemBaseData
+            label: Add Brutal
+            script: |
+              if (args.item.type != "weapon" || !args.item.system.isMelee) return;
+              let traits = args.item.system.traits.list;
+              if (!traits.some(t => t.name == "brutal")) traits.push({ name: "brutal" });
+          - trigger: dialog
+            label: Already Brutal
+            script: args.fields.ed.value += 2;
+            hide: return !args.weapon?.isMelee || !args.weapon._source.system.traits.list.some(t => t.name == "brutal");
+            activate: return true;
+  RageIncarnateSkarbrand:
+    rules: [Rage Incarnate]
+    text: whether friend or foe
+    effects:
+      - { condition: frenzied, transfer: self }
+      - { condition: frenzied, transfer: { area: 8 } }
+  RageIncarnate:
+    rules: [Rage Incarnate]
+    text: All KHORNE DAEMONS within 8m
+    effects:
+      - { condition: frenzied, transfer: self }
+      - { condition: frenzied, transfer: { area: 8, filter: 'return !this.actor.hasKeyword("KHORNE") || !this.actor.hasKeyword("DAEMON")' } }
+  IndomitableOnslaught:
+    rules: [Indomitable Onslaught, Praise of Khorne]
+    effects:
+      - scripts:
+          - trigger: takeDamage
+            label: Maximum 8 Wounds a Turn
+            script: |
+              if (!game.combat) return;
+              let turn = `${game.combat.id}.${game.combat.round}.${game.combat.turn}`;
+              let flags = this.actor.flags.world || {};
+              let taken = flags.onslaughtTurn == turn ? (flags.onslaughtWounds || 0) : 0;
+
+              args.wounds = Math.min(args.wounds, Math.max(0, 8 - taken));
+              args.updateObj["flags.world.onslaughtTurn"] = turn;
+              args.updateObj["flags.world.onslaughtWounds"] = taken + args.wounds;
+  BloodDrinkerTalisman:
+    rules: [Blood-Drinker Talisman]
+    effects:
+      - scripts:
+          - trigger: applyDamage
+            label: Heal 1 Wound for Each Exalted Icon
+            script: |
+              if (!args.test?.weapon?.isMelee) return;
+              let exalted = args.damageRoll?.result.dice.filter(d => d.result == 6).length || 0;
+              let healed = Math.min(exalted, this.actor.system.combat.wounds.value);
+              if (healed) this.actor.applyHealing({ wounds: healed }, { messageData: this.script.getChatData() });
+
+  # ---- Nurgle
+  SlimeTrail:
+    rules: [Slime Trail]
+    set: { cost: 1, test: { self: false, dn: 5, type: attribute, specification: toughness } }
+    effects:
+      - { condition: poisoned 5, transfer: target }
+  GooeyDemise:
+    rules: [Gooey Demise]
+    effects:
+      - transfer: { area: 3, filter: 'return this.actor.hasKeyword("NURGLE")' }
+        scripts:
+          - trigger: immediate
+            label: 1d3 Mortal Wounds and Poisoned
+            script: |
+              let roll = await new Roll("1d3").evaluate();
+              let mortal = roll.total;
+              $DealMortal
+              await this.actor.addCondition("poisoned", { "wrath-and-glory": { value: 5 } });
+              this.script.message(`<strong>${this.actor.name}</strong> suffers ${roll.total} Mortal Wounds and is Poisoned`);
+              return false;
+  CloudOfFlies:
+    rules: [Cloud of Flies]
+    text: add \+2 to Defence \(as if from cover\)
+    set: { cost: 1 }
+    effects:
+      - scripts:
+          - { trigger: dialog, label: Cloud of Flies, script: args.fields.difficulty += 2;, hide: $NotAttack, targeter: true }
+  JollyGutpipes:
+    rules: [Jolly Gutpipes]
+    effects:
+      - transfer: target
+        changes: [[system.combat.speed, add, 1]]
+        scripts: &until
+          - { trigger: updateCombat, label: Ends on the Source's Next Turn, script: $UntilSourceTurn }
+  DiseaseOfMirth:
+    rules: [Disease of Mirth]
+    effects:
+      - { conditions: [poisoned 5, staggered], transfer: target }
+  KeepCounting:
+    rules: ["Keep Counting!"]
+    effects:
+      - transfer: target
+        changes: [[system.combat.resolve.bonus, add, 2]]
+        scripts:
+          - { trigger: dialog, label: Keep Counting!, script: args.fields.pool += 2;, hide: return !args.skill;, activate: return args.skill; }
+          - { trigger: updateCombat, label: Ends on the Scrivener's Next Turn, script: $UntilSourceTurn }
+  HeavingMass:
+    rules: [Heaving Mass]
+    text: Increase the Adversary's Maximum Wounds
+    effects:
+      - scripts:
+          - { trigger: prepareDerivedData, label: Maximum Wounds, script: this.actor.system.combat.wounds.max += Math.ceil(this.actor.system.attributes.toughness.total / 2); }
+
+  # ---- Slaanesh
+  ShiningAegis:
+    # Switch on when the Daemon carries one
+    rules: [Shining Aegis (option)]
+    effects:
+      - { disabled: true, changes: [[system.combat.defence.bonus, add, 1], [system.combat.resilience.bonus, add, 1]] }
+  HinderingAura:
+    rules: [Soporific Musk]
+    effects:
+      - transfer: { aura: 3, filter: 'return this.actor.hasKeyword("SLAANESH")' }
+        scripts: &hinder
+          - { trigger: startTurn, label: Hindered (2), script: 'await this.actor.addCondition("hindered", { "wrath-and-glory": { value: 2 } });' }
+  PlagueFlyHive:
+    rules: [Plague Fly Hive]
+    effects:
+      - transfer: { aura: 6, filter: return this.actor.sameSideAs(this.effect.sourceActor); }
+        scripts: *hinder
+  AuraOfBewitchment:
+    rules: [Aura of Bewitchment]
+    effects:
+      - transfer: { aura: 6, filter: 'return this.actor.hasKeyword("SLAANESH")' }
+        scripts:
+          - trigger: startTurn
+            label: Hindered and Vulnerable
+            script: |
+              await this.actor.addCondition("hindered");
+              await this.actor.addCondition("vulnerable");
+  QuicksilverDuellist:
+    rules: [Quicksilver Duellist]
+    effects:
+      - scripts:
+          - { note: May re-roll 1s, when: melee }
+  EvasiveSpeed:
+    rules: [Evasive Speed, Architect of Deception]
+    effects:
+      - scripts:
+          - { trigger: dialog, label: Ranged Attack, script: args.fields.difficulty += 2;, hide: $NotRanged, activate: $IsRanged, targeter: true }
+  HeraldsSong:
+    rules: [Tormentbringer, Tranceweaver]
+    text: add \+2 dice to all melee attacks
+    effects:
+      - transfer: target
+        scripts:
+          - { trigger: dialog, label: Herald's Song, script: args.fields.pool += 2;, hide: $NotMelee, activate: $IsMelee }
+          - { trigger: updateCombat, label: Ends on the Herald's Next Turn, script: $UntilSourceTurn }
+  SavageHedonist:
+    rules: [Savage Hedonist]
+    effects:
+      - scripts:
+          - { trigger: dialog, label: Savage Hedonist (+1 Strength and Damage a Round), script: args.fields.damage += 2 * (game.combat.round - 1);, hide: return !args.weapon?.isMelee || !(game.combat?.round > 1);, activate: return true; }
+  MarkOfExcess:
+    rules: [The Mark of Excess]
+    effects:
+      - changes: [[system.skills.weaponSkill.bonus, add, 2]]
+
+  # ---- Tzeentch
+  BlazingWarpfire:
+    rules: [Blazing Warpfire]
+    effects:
+      - transfer: { aura: 6, filter: return !/^flamer of tzeentch/i.test(this.actor.name); }
+        scripts:
+          - { trigger: dialog, label: Blazing Warpfire, script: args.fields.ed.value += 2;, hide: $NotRanged, activate: $IsRanged }
+  FateskimmerMounted:
+    rules: [Mounted]
+    text: grant the Fateskimmer \+3 dice on Psychic Mastery
+    effects:
+      - changes: [[system.skills.psychicMastery.bonus, add, 3]]
+  WarpJaws:
+    rules: [Warp Jaws]
+    effects:
+      - scripts:
+          - { trigger: dialog, label: Warp Jaws (1 Ruin), script: args.fields.ed.value += 2;, hide: $NotMelee, submission: $SpendRuin }
+  SorcerousSyphon:
+    rules: ["P'tarix's Sorcerous Syphon"]
+    effects:
+      - transfer: { aura: 12, filter: 'return !this.actor.hasKeyword("PSYKER") || this.actor.sameSideAs(this.effect.sourceActor);' }
+        scripts:
+          - { trigger: dialog, label: Sorcerous Syphon, script: args.fields.difficulty += 2;, hide: $NotPsychic, activate: $IsPsychic }
+  WarpTether:
+    rules: [Warp Tether]
+    effects:
+      - transfer: { aura: 12, filter: 'return !this.actor.hasKeyword("TZEENTCH") || !this.actor.hasKeyword("DAEMON") || !this.actor.sameSideAs(this.effect.sourceActor);' }
+        scripts:
+          - { trigger: dialog, label: Use the Daemon's Resolve, script: $UseLeaderResolve, hide: $HideLeaderResolve, activate: return true; }
+  NexusOfFate:
+    rules: [Nexus of Fate]
+    effects:
+      - scripts:
+          - trigger: startTurn
+            label: Gain Ruin
+            script: |
+              let roll = await new Roll("1d3 + 1").evaluate();
+              game.wng.RuinGloryCounter.changeCounter(roll.total, "ruin");
+              this.script.notification(`Gained ${roll.total} Ruin`);
+
+  # ---- Legions of the Warp
+  LordOfTorment:
+    rules: [Lord of Torment]
+    effects:
+      - transfer: { aura: 6, filter: return this.actor.sameSideAs(this.effect.sourceActor); }
+        changes: [[system.combat.resolve.bonus, add, -1], [system.combat.conviction.bonus, add, -1]]
+  DaemonicAllegiance:
+    # Switch on the one that matches the Mark of Chaos
+    rules: ["Daemonic Allegiance & Mark of Chaos"]
+    effects:
+      - { name: Champion of Khorne, disabled: true, changes: [[system.attributes.strength.bonus, add, 2], [system.skills.weaponSkill.bonus, add, 2]] }
+      - { name: Champion of Nurgle, disabled: true, changes: [[system.attributes.toughness.bonus, add, 2]] }
+      - { name: Champion of Slaanesh, disabled: true, changes: [[system.attributes.initiative.bonus, add, 2], [system.combat.speed, add, 2]] }
+      - { name: Champion of Tzeentch, disabled: true, changes: [[system.attributes.willpower.bonus, add, 2], [system.skills.psychicMastery.bonus, add, 2]] }
+  PreyOnTheWeak:
+    rules: [Prey on the Weak]
+    text: affected by Fear, Terror, or Pinning
+    effects:
+      - scripts:
+          - { trigger: dialog, label: Prey on the Weak, script: args.fields.ed.value += 2;, hide: $NotAttack, activate: $FrightenedTarget }
+
+  # ---- Psychic powers
+  Phantasmagoria:
+    # A vehicle has no Resolve
+    rules: [Phantasmagoria]
+    transfer: { area: 10, filter: 'return this.actor.type == "vehicle" || this.actor.sameSideAs(this.effect.sourceActor);' }
+    scripts:
+      - trigger: immediate
+        label: DN 5 Terror Test
+        script: |
+          // Whoever fails gains Terror from the system, which does not wait for it. So Frenzied comes first, and Terror goes after it
+          let before = this.actor.hasCondition("terror");
+          let test = await this.actor.setupGenericTest("terror", { fields: { difficulty: 5 }, appendTitle: ` - ${this.effect.name}` });
+          if (!test || test.result.isSuccess) return false;
+          let roll = await new Roll("1d6").evaluate();
+          await roll.toMessage(this.script.getChatData({ flavor: `${this.effect.name}: ${this.actor.name}` }));
+          if (roll.total > 4) {
+              await this.actor.addCondition("frenzied");
+              if (!before) await this.actor.removeCondition("terror");
+          }
+          else if (roll.total > 2) await this.actor.addCondition("restrained");
+          else {
+              let mortal = (await new Roll("1d3").evaluate()).total;
+              $DealMortal
+              this.script.message(`<strong>${this.actor.name}</strong> suffers ${mortal} Mortal Wounds`);
+          }
+          return false;
+  PallOfDespair:
+    rules: [Pall of Despair]
+    effects:
+      - { conditions: [fear, pinned], transfer: { area: 10, filter: return this.actor.sameSideAs(this.effect.sourceActor); } }
+  PenumbralCurse:
+    rules: [Penumbral Curse]
+    effects:
+      - transfer: { area: 6, filter: return this.actor.sameSideAs(this.effect.sourceActor); }
+        scripts:
+          - trigger: dialog
+            label: Penumbral Curse
+            hide: $NotMelee
+            activate: $IsMelee
+            script: |
+              $TotalED
+              $TotalAP
+              if (ed > 1) args.fields.ed.value -= 1;
+              if (ap < 0) args.fields.ap.value += 1;
+  GazeOfFate:
+    rules: [Gaze of Fate]
+    effects:
+      - transfer: self
+        scripts:
+          - trigger: immediate
+            label: Gain 2 Ruin
+            script: |
+              game.wng.RuinGloryCounter.changeCounter(2, "ruin");
+              this.script.notification("Gained 2 Ruin");
+              return false;
+  BoonOfChange:
+    # Roll 1d3, then apply that boon to the target
+    rules: [Boon of Change]
+    effects:
+      - name: "Boon 1: Extra Limbs"
+        transfer: target
+        changes: [[system.combat.speed, add, 2]]
+        scripts:
+          - { trigger: dialog, label: Extra Limbs, script: $MultiAttackLess2, hide: $NotMulti, activate: $IsMulti }
+          - &boon { trigger: updateCombat, label: Ends on the Psyker's Next Turn, script: $UntilSourceTurn }
+      - name: "Boon 2: Mystical Strength"
+        transfer: target
+        changes: [[system.attributes.strength.bonus, add, 1]]
+        scripts:
+          - { trigger: dialog, label: Mystical Strength, script: args.fields.damage += 1;, hide: $NotMelee, activate: $IsMelee }
+          - *boon
+      - name: "Boon 3: Resilient Hide"
+        transfer: target
+        changes: [[system.attributes.toughness.bonus, add, 1]]
+        scripts: [*boon]
+  InfernalFlames:
+    rules: [Infernal Flames]
+    effects:
+      - transfer: target
+        scripts:
+          - { trigger: dialog, label: Infernal Flames, script: args.fields.ed.value += 2;, hide: $NotRanged, activate: $IsRanged }
+          - { trigger: updateCombat, label: Ends on the Psyker's Next Turn, script: $UntilSourceTurn }
+  VirulentBlessing:
+    rules: [Virulent Blessing]
+    effects:
+      - transfer: target
+        scripts:
+          - { trigger: dialog, label: Virulent Blessing, script: args.fields.ed.value += 2;, hide: $NotMelee, activate: $IsMelee }
+          - { trigger: updateCombat, label: Ends on the Psyker's Next Turn, script: $UntilSourceTurn }
+  InfernalGateway:
+    rules: [Infernal Gateway]
+    effects:
+      - condition: staggered
+        transfer: { area: 3, filter: return this.actor.sameSideAs(this.effect.sourceActor); }
+        avoid: { value: custom, opposed: false, prevention: true, reversed: false, dn: "3", type: attribute, specification: strength }
+  FleshyAbundance:
+    rules: [Fleshy Abundance]
+    effects:
+      - transfer: target
+        changes: [[system.combat.resilience.bonus, add, 2]]
+  MalodorousPall:
+    rules: [Malodorous Pall]
+    effects:
+      - transfer: { area: 8, filter: 'return this.actor.hasKeyword("NURGLE")' }
+        scripts:
+          - trigger: startTurn
+            label: Blinded and Staggered
+            script: |
+              await this.actor.addCondition("blinded");
+              await this.actor.addCondition("staggered");
+  NurglesRot:
+    rules: ["Nurgle's Rot", Stream of Corruption]
+    types: [psychicPower]
+    effects:
+      - { condition: poisoned 3, transfer: target }
+  PavaneOfSlaanesh:
+    rules: [Pavane of Slaanesh]
+    transfer: target
+    condition: restrained
+    scripts:
+      - trigger: startTurn
+        label: 1d3 Mortal Wounds
+        script: |
+          let roll = await new Roll("1d3").evaluate();
+          $Suffer
+          let report = await suffer(this.actor, roll.total);
+          this.script.message(`Received ${report.wounds} Mortal Wounds`);
+  SymphonyOfPain:
+    rules: [Symphony of Pain]
+    effects:
+      - { condition: hindered 2, transfer: { area: 6, filter: return this.actor.sameSideAs(this.effect.sourceActor); } }
+  HystericalFrenzy:
+    rules: [Hysterical Frenzy]
+    effects:
+      - transfer: target
+        scripts:
+          - { trigger: dialog, label: Hysterical Frenzy, script: args.fields.pool += 2;, hide: $NotMelee, activate: $IsMelee }
+          - trigger: rollWeaponTest
+            label: Extra Dice for Exalted Icons
+            script: |
+              let exalted = args.result.dice.filter(d => d.result == 6).length;
+              if (args.weapon?.isMelee && exalted) this.script.notification(`Roll ${exalted} additional dice for this attack.`);
+          - { trigger: updateCombat, label: Ends on the Psyker's Next Turn, script: $UntilSourceTurn }
+
+  # ---- Every god: Heralds and Lords
+  HeraldReroll:
+    rules: [Herald of Khorne, Herald of Nurgle, Herald of Slaanesh, Herald of Tzeentch]
+    scripts: [{ note: May re-roll ED that roll 1 while a friendly mob of its god is within 6m, when: attack }]
+  TheDarkMaster:
+    rules: [The Dark Master]
+    transfer: { aura: 6, filter: 'return !this.actor.hasKeyword(["DAEMON", "DISCIPLES OF BE''LAKOR", "DISCIPLE OF BE''LAKOR"]) || !this.actor.sameSideAs(this.effect.sourceActor);' }
+    scripts: [{ note: May re-roll 1s, when: attack }]
+  FirstLordOfKhorne:
+    rules: [First Lord of Khorne]
+    transfer: { aura: 12, filter: 'return !this.actor.hasKeyword("KHORNE") || !this.actor.hasKeyword("DAEMON") || !this.actor.sameSideAs(this.effect.sourceActor);' }
+    scripts: [{ note: May re-roll failures, when: attack }]
+  ChampionOrders:
+    rules: [Bloodmaster, Poxbringer, Rendmaster, Skullmaster]
+    transfer: target
+    until: true
+    scripts: [{ trigger: preComputeDamage, label: Extra Damage, script: "if (args.test?.weapon?.isMelee) {\n    $DoubleShiftedED\n}" }]
+  HorrorOrders:
+    rules: [Changecaster, Fateskimmer]
+    transfer: target
+    until: true
+    scripts:
+      - trigger: applyDamage
+        label: Minimum Damage
+        script: |
+          if (!args.test?.weapon?.isMelee || args.report.determination) return;
+          args.wounds = Math.max(args.wounds, args.damageRoll?.result.dice.filter(d => d.result == 6).length || 0);
+  FluxmasterOrders:
+    rules: [Fluxmaster]
+    transfer: target
+    until: true
+    scripts:
+      - trigger: applyDamage
+        label: Minimum Damage
+        script: |
+          if (!args.test?.weapon?.isRanged || args.report.determination) return;
+          args.wounds = Math.max(args.wounds, args.damageRoll?.result.dice.filter(d => d.result == 6).length || 0);
+
+  # ---- Khorne
+  LordOfDecapitations:
+    rules: [Lord of Decapitations]
+    transfer: target
+    until: true
+    scripts: [{ trait: [mortal, 1], when: melee }]
+  GloriousDecapitation:
+    rules: [Glorious Decapitation]
+    transfer: target
+    scripts: [{ trait: [mortal, 1], when: melee }]
+  ChampionSlayer:
+    rules: [Champion Slayer, Skulls for Khorne]
+    scripts: [{ note: "May re-roll failed ED against a Player Character, Adversary or Monster", when: melee }]
+  PackLeader:
+    rules: [Pack Leader]
+    transfer: { aura: 6, filter: 'return !/^flesh hound/i.test(this.actor.name);' }
+    scripts: [{ note: "May re-roll ED that roll 1, or any failed ED against a PSYKER", when: attack }]
+  WitchBane:
+    rules: [Witch-Bane]
+    scripts: [{ note: May re-roll failed ED, when: attack, if: target PSYKER }]
+  AspectOfDeath:
+    rules: [Aspect of Death]
+    name: Aspect of Death
+    transfer: { aura: 6, filter: return this.actor.sameSideAs(this.effect.sourceActor); }
+    scripts:
+      - trigger: rollTest
+        label: Failed Resolve Test
+        script: |
+          if (args.context.rollClass != "ResolveTest" || args.result.isSuccess) return;
+          let roll = await new Roll(`1d3 + ${game.settings.get("wrath-and-glory", "tier")}`).evaluate();
+          await this.actor.applyDamage(0, { shock: roll.total });
+          args.result.text[this.effect.id] = { label: this.effect.name, description: `Suffered ${roll.total} Shock` };
+  SavagePounce:
+    rules: [Savage Pounce]
+    scripts: [{ add: { ed: tier }, gain: prone, when: melee, ruin: 1 }]
+  FreneticBloodlust:
+    rules: [Frenetic Bloodlust]
+    scripts: [{ penalty: 2, ruin: 1 }]
+  AncientEnmity:
+    rules: [Ancient Enmity]
+    scripts: [{ note: May re-roll failures, when: attack, if: target SLAANESH }]
+  MasterOfTheBloodTide:
+    rules: [Master of the Blood Tide]
+    scripts: [{ add: { pool: tier }, when: melee, if: charging }]
+  DevastatingBlow:
+    rules: [Devastating Blow]
+    scripts: [{ trigger: preApplyDamage, label: No Determination, script: if (args.test?.weapon?.isMelee) args.allowDetermination = false; }]
+  RuneOfBrass:
+    rules: [Rune of Brass]
+    transfer: { aura: 12, filter: 'return !this.actor.hasKeyword("PSYKER");' }
+    scripts: [{ trigger: rollTest, label: Complications on 1 and 6, script: $ComplicationOnSix }]
+  ArmourOfScorn:
+    rules: [Armour of Scorn, Tyrant of the Warp]
+    scripts: [{ note: May re-roll 1s against damage from a psychic power, when: determination }]
+  SkulltakerMounted:
+    # Switch on while he rides Khul'tyran
+    rules: [Mounted (optional)]
+    text: Khul'tyran
+    effects: [{ disabled: true, changes: [[system.attributes.strength.bonus, add, 2], [system.attributes.toughness.bonus, add, 2]] }]
+
+  # ---- Nurgle
+  Pestilential:
+    rules: [Pestilential]
+    text: suffers (1) Mortal Wound at the start
+    effects: &poisonRider
+      - scripts: [{ trigger: applyDamage, label: Poisoned Targets, script: $ApplyPoisonRider }]
+      - { name: "Pestilential [{1}]", transfer: other, scripts: [{ trigger: startTurn, label: Pestilential, script: $PoisonRider }] }
+  EmbodimentOfPestilence:
+    rules: [Embodiment of Pestilence]
+    text: suffers (1d3) Mortal Wounds at the start
+    effects: *poisonRider
+  PutridSlime:
+    rules: [Putrid Slime]
+    text: suffers (1d3) Mortal Wounds at the start
+    effects:
+      - scripts: [{ trigger: applyDamage, label: Poisoned Targets, script: $ApplyPoisonRider }]
+      - name: "Putrid Slime [{1}]"
+        transfer: other
+        scripts:
+          - { trigger: immediate, label: Staggered, script: 'await this.actor.addCondition("staggered");' }
+          - { trigger: startTurn, label: Putrid Slime, script: $PoisonRider }
+  GrotesqueRegeneration:
+    rules: [Grotesque Regeneration]
+    scripts: [{ trigger: startTurn, label: Heal Twice Tier, script: $HealTwiceTier }]
+  Innumerable:
+    rules: [Innumerable]
+    scripts:
+      - trigger: startTurn
+        label: 1d3 More
+        script: |
+          let roll = await new Roll("1d3").evaluate();
+          await this.actor.update({ "system.mob.value": this.actor.system.mob.value + roll.total });
+          this.script.message(`${roll.total} more join the Mob`);
+  Mischievous:
+    rules: [Mischievous]
+    scripts: [{ gain: hindered, when: attack, ruin: 1 }]
+  RevoltingConstitution:
+    rules: [Revolting Constitution]
+    scripts: [{ trigger: dialog, label: "Add the Attack's ED (1 Ruin)", script: $AddAttackED, hide: $NotDetermination, submission: $SpendRuin }]
+  DelugeOfNurgle:
+    rules: [Deluge of Nurgle]
+    scripts:
+      - trigger: rollTest
+        label: Wrath Critical
+        script: |
+          if (args.testData.skill != "psychicMastery" || !args.result.isWrathCritical) return;
+          $GainRuin
+  AcidicIchor:
+    rules: [Acidic Ichor]
+    scripts:
+      - trigger: takeDamage
+        label: Mortal Wounds to the Attacker
+        script: |
+          if (!args.test?.weapon?.isMelee || args.wounds <= 0) return;
+          let roll = await new Roll(`${args.wounds}dp`).roll();
+          $CountIcons
+          await roll.toMessage(this.script.getChatData({ flavor: this.effect.name }));
+          $Suffer
+          if (icons) await suffer(args.test.actor, icons);
+  OverflowingFecundity:
+    rules: [Overflowing Fecundity]
+    scripts: [{ trigger: takeDamage, label: Maximum Wounds, script: 'if (args.damageRoll) args.wounds = Math.min(args.wounds, args.damageRoll.result.rolledValue);' }]
+  EndlessGift:
+    rules: [The Endless Gift]
+    scripts:
+      - trigger: startRound
+        label: Heal Wounds Equal to Ruin
+        script: |
+          let healed = Math.min(game.counter.ruin, this.actor.system.combat.wounds.value);
+          if (healed) this.actor.applyHealing({ wounds: healed }, { messageData: this.script.getChatData() });
+  RelicCorruption:
+    rules: [Corruption]
+    text: That weapon adds \+2 ED
+    scripts: [{ add: { ed: 2 }, gain: poisoned 5, when: melee, ask: true }]
+
+  # ---- Slaanesh
+  SheWhoThirsts:
+    rules: [She Who Thirsts]
+    scripts: [{ note: May re-roll failures on the attack and its ED, when: attack, if: "target AELDARI, ASURYANI, DRUKHARI" }]
+  MasqueThirsts:
+    rules: [She Who Thirsts]
+    text: \+2 bonus dice on all attacks against HARLEQUINS
+    effects: [{ name: She Who Thirsts (Harlequins), scripts: [{ add: { pool: 2 }, when: attack, if: "target HARLEQUIN, HARLEQUINS" }] }]
+  DanceOfDeath2:
+    rules: [Dance of Death]
+    text: reducing the DN penalty by 2
+    scripts: [{ penalty: 2 }]
+  DanceOfDeath4:
+    rules: [Dance of Death]
+    text: reducing the DN penalty by 4
+    scripts: [{ penalty: 4 }]
+  EndlessDance:
+    rules: [The Endless Dance]
+    scripts: [{ penalty: 4, ruin: 1 }]
+  TheMurderdance:
+    rules: [The Murderdance]
+    scripts: [{ penalty: 2 * tier, if: charging }]
+  TheDanceEternal:
+    rules: [The Dance Eternal]
+    scripts:
+      - { penalty: 2 }
+      - { label: Dance Eternal - Vulnerable, gain: vulnerable, when: melee, ask: true }
+      - { label: Dance Eternal - Hindered, gain: hindered, when: melee, ask: true }
+  ImpossibleElegance:
+    rules: [Impossible Elegance]
+    scripts:
+      - { trigger: dialog, label: Impossible Elegance (1 Ruin), targeter: true, hide: $NotMelee, submission: $SpendRuin, script: 'args.fields.difficulty = Math.max(args.fields.difficulty, Math.ceil(args.fields.pool / 2));' }
+  MelodicDelirium:
+    rules: [Melodic Delirium]
+    transfer: { aura: 12, filter: 'return !this.actor.hasKeyword("PSYKER") || this.actor.sameSideAs(this.effect.sourceActor);' }
+    scripts: [{ add: { dn: tier }, when: psychic, ruin: 1 }]
+  MelodicDesolation:
+    rules: [Melodic Desolation]
+    scripts: [{ label: Use Persuasion, add: { pool: args.actor.system.skills.persuasion.total - args.actor.system.skills.ballisticSkill.total }, when: ranged }]
+  DiscordantDisruption:
+    rules: [Discordant Disruption]
+    transfer: { aura: 24, filter: 'return !this.actor.hasKeyword("PSYKER") || this.actor.sameSideAs(this.effect.sourceActor);' }
+    scripts:
+      - &complicationOn3
+        trigger: rollTest
+        label: Complication on 1, 2 or 3
+        script: |
+          if (args.testData.skill != "psychicMastery" || !args.result.dice.some(d => d.isWrath && d.result <= 3)) return;
+          args.result.isWrathComplication = true;
+          args.result.text[this.effect.id] = { label: this.effect.name, description: "A Wrath Die rolled 3 or less: Complication" };
+  HarmonicAlignment:
+    rules: [Harmonic Alignment]
+    transfer: target
+    scripts:
+      - trigger: immediate
+        label: Roll 6d6
+        script: |
+          $Heal
+          let roll = await new Roll("6dp").roll();
+          let icons = roll.dice[0].results.reduce((total, die) => total + die.value, 0);
+          await roll.toMessage(this.script.getChatData({ flavor: this.effect.name }));
+          if (this.actor.isMob) await this.actor.update({ "system.mob.value": this.actor.system.mob.value + icons });
+          else await heal(this.actor, { wounds: icons });
+          return false;
+  FatalCaress:
+    rules: [Fatal Caress]
+    scripts: [{ trigger: preApplyDamage, label: No Determination on a Wrath Critical, script: if (args.test?.weapon?.isMelee && args.test.result.isWrathCritical) args.allowDetermination = false; }]
+  EpicureanOfAgonies:
+    rules: [Epicurean of Agonies]
+    scripts: [{ note: Roll 1 bonus die for each Exalted Icon, when: melee }]
+  DiaphanousPanoply:
+    rules: [Diaphanous Panoply]
+    scripts: [{ trigger: dialog, label: Diaphanous Panoply, targeter: true, hide: $NotRanged, activate: $IsRanged, script: "$TotalED\nargs.fields.ed.value -= Math.floor(ed / 2);" }]
+  SlothfulClaws:
+    rules: [Slothful Claws]
+    scripts:
+      - { add: { ed: 2 }, when: melee, if: /claws/i.test(args.weapon.name) }
+      - { trait: [agonising], when: melee, weapon: claws }
+  WhipOfAgony:
+    rules: [Whip of Agony]
+    scripts:
+      - { trait: [fleshbane], when: melee, weapon: whip|lash }
+      - { label: Whip of Agony (Reaping), trait: [reaping], when: melee, weapon: whip|lash }
+
+  # ---- Tzeentch
+  FlamesOfTzeentch:
+    rules: [Flames of Tzeentch]
+    scripts: [{ label: Use Psychic Mastery, add: { pool: args.actor.system.skills.psychicMastery.total - args.actor.system.skills.ballisticSkill.total }, when: ranged }]
+  MinionsOfMagic:
+    rules: [Minions of Magic]
+    scripts: [{ gain: rending 3, when: ranged, ruin: 1 }]
+  MasteryOfMagic:
+    rules: [Mastery of Magic]
+    scripts: [{ note: May re-roll 1s, when: psychic }]
+  BornOfSorcery:
+    rules: [Born of Sorcery]
+    scripts: [{ note: "May re-roll dice equal to the game's Tier", when: psychic }]
+  IncorporealForm:
+    rules: [Incorporeal Form]
+    scripts: [{ note: May re-roll 1s, when: determination }]
+  WarpfireBlade:
+    rules: [Warpfire Blade]
+    scripts: [{ add: { ed: 2 }, gain: mortal, when: melee, ask: true }]
+
+  # ---- Legions of the Warp
+  HideousVisage:
+    rules: [Hideous Visage]
+    transfer: { aura: 6, filter: return this.actor.sameSideAs(this.effect.sourceActor); }
+    scripts: [{ note: "The Wrath Die rolled 3 or less: this Test fails", if: '["ResolveTest", "CorruptionTest"].includes(args.context.rollClass) && args.result.dice.some(d => d.isWrath && d.result <= 3)' }]
+  DisciplesOfShadows:
+    rules: [Disciples of Shadows]
+    scripts:
+      - { note: May re-roll failures, when: resolve }
+      - { label: Attacker is 12m or More Away, add: { dn: 2 }, when: ranged, if: args.fields.distance >= 12, targeter: true }
+  ShrivellingPox:
+    rules: [Shrivelling Pox]
+    transfer: target
+    scripts: [{ trigger: preTakeDamage, label: No Determination, script: $NoDetermination }]
+  MortalPowers1d3:
+    rules: [Voidslivers, Treason of Tzeentch, "Nurgle's Rot"]
+    types: [psychicPower]
+    mortal: 1d3
+  StreamOfCorruptionMortal:
+    rules: [Stream of Corruption]
+    types: [psychicPower]
+    mortal: 3d3
+
+  # ---- Second pass
+  TallyOfPestilence: { rules: [Tally of Pestilence], scripts: [{ trigger: manual, label: Seven Enemies Slain, script: $GainRuin }] }
+  RelentlessCarnage:
+    rules: [Relentless Carnage]
+    text: dealing (\d+) \+3ED
+    name: "Relentless Carnage [{1}]"
+    transfer: { area: 3 }
+    scripts:
+      - trigger: immediate
+        label: Damage +3 ED
+        script: |
+          let roll = await new Roll("3dp").roll();
+          await roll.toMessage(this.script.getChatData({ flavor: this.effect.name }));
+          let extra = roll.dice[0].results.reduce((total, die) => total + die.value, 0);
+          let report = await this.actor.applyDamage(Number(this.effect.specifier) + extra);
+          this.script.message(`<strong>${this.actor.name}</strong> is hit for ${Number(this.effect.specifier) + extra} damage`);
+          return false;
+  PestilentMiasma:
+    rules: [Pestilent Miasma]
+    name: Pestilent Miasma
+    transfer: { aura: 2, enemy: any }
+    scripts:
+      - trigger: startTurn
+        label: Roll 7d6
+        script: |
+          let roll = await new Roll("7dp").roll();
+          $CountIcons
+          await roll.toMessage(this.script.getChatData({ flavor: this.effect.name }));
+          if (!icons) return;
+          let mortal = icons;
+          $DealMortal
+  WarpfireAgain: { rules: [Burning Warpfire], scripts: [{ note: May make a second Pink Fire attack, when: ranged, if: "/pink fire/i.test(args.item.name)" }] }
+
+  # ---- Bonuses the stat block already includes
+  HeavyCoverOrMesmerising: { rules: [Palanquin, Mesmerising Form], changes: [[system.combat.defence.bonus, add, 2]] }
+  TheBellTolls:
+    rules: [The Bell Tolls]
+    transfer: { target: true, filter: 'return !this.actor.hasKeyword("NURGLE") || !this.actor.hasKeyword("LESSER DAEMON")' }
+    scripts:
+      - trigger: immediate
+        label: A New Member for Each Icon on 7d6
+        script: |
+          let roll = await new Roll("7d6").evaluate();
+          let icons = roll.dice[0].results.reduce((total, die) => total + (die.result == 6 ? 2 : die.result > 3 ? 1 : 0), 0);
+          if (icons) await this.actor.update({ "system.mob.value": (this.actor.system.mob.value || 1) + icons });
+          this.script.message(`${icons} more join the Mob`);
+          return false;
+  VileOffering:
+    rules: [Vile Offering]
+    scripts:
+      - trigger: dialog
+        label: Vile Offering (1d3 Mortal Wounds)
+        script: $TierDice
+        hide: $NotPsychic
+        submission: |
+          $Suffer
+          new Roll("1d3").evaluate().then((roll) => suffer(args.actor, roll.total));
+
+  # ---- The Warp Storm: what Ruin can buy at the start of a round (p.7-8). Apply it to the tokens it covers.
+  # Lightning Speed, Mesmerising Dance, Otherworldly Tread and Primeval Terror have nothing to apply
+  WarpDarkInvigoration:
+    rules: ["Dark Invigoration"]
+    transfer: { target: true, ally: DAEMON }
+    scripts:
+      - trigger: immediate
+        label: Regain Wounds
+        script: |
+          $Heal
+          let regained = game.settings.get("wrath-and-glory", "tier");
+          if (this.actor.isMob) await this.actor.update({ "system.mob.value": this.actor.system.mob.value + regained });
+          else await heal(this.actor, { wounds: regained });
+          return false;
+  WarpDescendingShadow:
+    rules: ["Descending Shadow"]
+    transfer: { target: true, ally: DAEMON }
+    scripts:
+      - trigger: dialog
+        label: Descending Shadow
+        targeter: true
+        hide: $NotRanged
+        activate: $IsRanged
+        script: |
+          // As if in full cover, so it does not add to the cover the Daemon already has
+          let cover = this.actor.statuses.has("fullCover") ? 2 : this.actor.statuses.has("halfCover") ? 1 : 0;
+          args.fields.difficulty += 2 - cover;
+      - &thisRound { trigger: endRound, label: Until the End of the Round, script: this.effect.delete(); }
+  WarpInsidiousWhispers:
+    rules: ["Insidious Whispers"]
+    transfer: { target: true, filter: 'return !this.actor.hasKeyword("PSYKER");' }
+    scripts: [*complicationOn3, *thisRound]
+  WarpMusk:
+    rules: ["Musk of the Warp"]
+    transfer: &notDaemons { target: true, filter: 'return this.actor.hasKeyword("DAEMON");' }
+    changes: [[system.combat.resolve.bonus, add, -1]]
+    scripts: [*thisRound]
+  WarpFuryOfKhorne:
+    rules: ["Fury of Khorne"]
+    transfer: { target: true, ally: KHORNE & DAEMON }
+    scripts: [{ note: "May re-roll dice equal to the game's Tier", when: melee }, *thisRound]
+  WarpBurningTerror:
+    rules: ["Burning Terror"]
+    transfer: *notDaemons
+    scripts:
+      - trigger: immediate
+        label: Roll a d6
+        script: |
+          let roll = await new Roll("1d6").roll();
+          await roll.toMessage(this.script.getChatData({ flavor: this.effect.name }));
+          if (roll.total == 1) {
+              let mortal = (await new Roll("1d3").evaluate()).total;
+              $DealMortal
+              await this.actor.addCondition("onfire");
+              this.script.message(`<strong>${this.actor.name}</strong> suffers ${mortal} Mortal Wounds and is On Fire`);
+          }
+          return false;
+  WarpSwarmingInsects:
+    rules: ["Swarming Insects"]
+    transfer: { target: true, filter: 'return this.actor.hasKeyword("NURGLE") && this.actor.hasKeyword("DAEMON");' }
+    scripts: [{ label: Swarming Insects, add: { dn: -2 }, when: melee, targeter: true }, *thisRound]
+  WarpPlagueOfRust:
+    rules: ["Plague of Rust"]
+    transfer: { target: true, ally: NURGLE & DAEMON }
+    scripts: [{ label: Plague of Rust, add: { ap: -1 }, when: melee, if: args.target?.type == "vehicle" }, *thisRound]
+  WarpWaveOfSickness:
+    rules: ["Wave of Sickness"]
+    name: "Wave of Sickness [1d3]"
+    transfer: *notDaemons
+    avoid: { value: custom, opposed: false, prevention: true, reversed: false, dn: "3", type: attribute, specification: toughness }
+    condition: poisoned 5
+    inflicts: 1d3
+  WarpDarkHallucinations:
+    rules: ["Dark Hallucinations"]
+    transfer: *notDaemons
+    scripts:
+      - trigger: immediate
+        label: DN 3 Willpower Test
+        script: |
+          let test = await this.actor.setupAttributeTest("willpower", { fields: { difficulty: 3 }, appendTitle: ` - ${this.effect.name}` });
+          if (test && !test.result.isSuccess) await this.actor.addCondition("pinned");
+          if (test?.result.isWrathComplication) {
+              let mortal = (await new Roll("1d3").evaluate()).total;
+              $DealMortal
+              this.script.message(`<strong>${this.actor.name}</strong> suffers ${mortal} Mortal Wounds`);
+          }
+          return false;
+  WarpDelugeOfFire:
+    rules: ["Deluge of Fire"]
+    transfer: { target: true, ally: TZEENTCH & DAEMON }
+    scripts: [{ note: "May re-roll dice equal to the game's Tier", when: ranged }, *thisRound]
+  WarpSorcerousWinds:
+    rules: ["Sorcerous Winds"]
+    transfer: { target: true, ally: TZEENTCH & DAEMON & PSYKER }
+    scripts: [{ label: Sorcerous Winds, add: { pool: tier }, when: psychic }, *thisRound]
+  WarpRampantMutation:
+    rules: ["Rampant Mutation"]
+    transfer: { target: true, ally: TZEENTCH & DAEMON }
+    scripts: [{ trait: [mortal, 1], when: melee }, { trait: [corrupting], when: melee }, *thisRound]

@@ -1,0 +1,609 @@
+# T'au Empire
+folders: "^T.au"
+rules:
+  # ---- Common rules
+  TalisseraBondingRitual:
+    rules: ["Ta'lissera Bonding Ritual"]
+    scripts:
+      - { trigger: rollTest, label: Succeeds on a Wrath Critical, script: $SucceedOnCritical }
+  Battlesuit:
+    rules: [Battlesuit]
+    scripts:
+      - trigger: prepareOwnedItemBaseData
+        label: Fires in Engagement
+        script: |
+          if (args.item.type != "weapon" || !args.item.system.isRanged) return;
+          let traits = args.item.system.traits;
+          if (!traits.has("blast") && !traits.has("pistol")) traits.list.push({ name: "pistol" });
+  ArtificialIntelligence:
+    rules: [Artificial Intelligence]
+    immune: [fear, terror]
+  SaviourProtocols:
+    rules: [Saviour Protocols]
+    set: { test: { self: true, dn: 3, type: attribute, specification: agility } }
+  StealthField:
+    rules: [Stealth Field]
+    changes: [[system.combat.defence.bonus, add, 2]]
+    scripts: [{ label: Detecting a Stealth Field, add: { dn: 2 }, when: skill awareness, targeter: true }]
+
+  # ---- Commanders
+  MasterOfWar:
+    rules: [Master of War]
+    transfer: { aura: 6, ally: FIRE CASTE }
+    scripts: [{ note: May re-roll 1s, when: attack }]
+  ExemplarOfTheMontka:
+    rules: ["Exemplar of the Mont'ka"]
+    transfer: { target: true, ally: FIRE CASTE }
+    until: true
+    scripts: [{ note: May re-roll ED that roll a failure, when: ranged, if: short }]
+  WayOfTheShortBlade:
+    rules: [Way of the Short Blade]
+    transfer: { target: true, ally: FARSIGHT ENCLAVES }
+    until: true
+    scripts: [{ add: { pool: 2 }, when: melee }]
+  DefenderOfTheGreaterGood:
+    rules: [Defender of the Greater Good]
+    transfer: { target: true, ally: "T’AU EMPIRE" }
+    until: true
+    scripts: [{ note: May re-roll failures, when: attack }]
+  TacticalAcumen:
+    rules: [Tactical Acumen]
+    transfer: { target: true, ally: BATTLESUIT }
+    until: true
+    scripts: [{ label: Ignore Penalties up to Tier, add: { dn: -tier }, when: ranged, ask: true }]
+  ResoluteFirebase:
+    rules: [Resolute Firebase]
+    transfer: { target: true, ally: FIRE CASTE }
+    until: true
+    scripts:
+      - trigger: prepareBaseData
+        label: Resilience and Resolve
+        script: |
+          let { resilience, resolve } = this.actor.system.combat;
+          resilience.bonus += game.settings.get("wrath-and-glory", "tier");
+          if (resolve) resolve.bonus += game.settings.get("wrath-and-glory", "tier"); // A vehicle has no Resolve
+  StrategicConqueror:
+    rules: ["Strategic Conqueror (Sa'cea)"]
+    transfer: { target: true, ally: FIRE CASTE }
+    until: true
+    scripts:
+      - trigger: prepareBaseData
+        label: Defence and Resolve
+        script: |
+          let { defence, resolve } = this.actor.system.combat;
+          defence.bonus += game.settings.get("wrath-and-glory", "tier");
+          if (resolve) resolve.bonus += game.settings.get("wrath-and-glory", "tier"); // A vehicle has no Resolve
+  ThroughBoldnessVictory:
+    rules: ["Through Boldness, Victory"]
+    transfer: { target: true, ally: FIRE CASTE }
+    until: true
+    scripts:
+      - trigger: applyDamage
+        label: Minimum Damage
+        script: |
+          if (!args.test?.weapon?.isRanged || args.report.determination) return;
+          args.wounds = Math.max(args.wounds, args.damageRoll?.result.dice.filter(d => d.result == 6).length || 0);
+  ThroughUnityDevastation:
+    rules: ["Through Unity, Devastation"]
+    transfer: { aura: 6, ally: FIRE CASTE }
+    scripts:
+      - trigger: preApplyDamage
+        label: Improve AP
+        script: 'if (args.test?.weapon && args.damageRoll?.result.dice.some(d => d.result == 6)) args.modifiers.ap.push({ label: this.effect.name, value: 1 });'
+  StructuralAnalyser:
+    rules: [Structural Analyser]
+    transfer: target
+    until: true
+    scripts:
+      - { trigger: dialog, targeter: true, label: Structural Analyser (Brutal), hide: 'return !args.weapon?.isRanged || !args.actor.hasKeyword("T’AU SEPT") || args.weapon.traitList.brutal;', activate: return true;, script: $BrutalAttack }
+  TargetUplink:
+    rules: [Target Uplink]
+    transfer: { target: true, ally: "T’AU SEPT" }
+    until: true
+    scripts: [{ add: { pool: 2 }, when: attack }]
+  TargetSighted:
+    rules: [Target Sighted]
+    transfer: { target: true, ally: FIRE CASTE }
+    until: true
+    scripts: [{ note: May re-roll 1s, when: ranged }]
+  VolleyFire:
+    rules: [Volley Fire]
+    transfer: { aura: 6, ally: FIRE CASTE }
+    scripts: [{ note: "PULSE weapons: roll one more die for each Exalted Icon", when: ranged, if: "/pulse|burst/i.test(args.item.name)" }]
+  DroneFamiliarCluster:
+    rules: [Drone Familiar Cluster]
+    scripts: [{ note: "May re-roll dice equal to the game's Tier, on the attack and on its ED", when: ranged }]
+  GunshipAce:
+    rules: [Gunship Ace]
+    scripts: [{ note: May re-roll ED that roll 1 against a Monstrous Creature or Vehicle, when: ranged }]
+  TargetingArray:
+    rules: [Targeting Array]
+    scripts: [{ note: "Once a turn, may re-roll failures", when: ranged }]
+  LongstrikesBattlesuit:
+    rules: [XV02 Pilot Battlesuit]
+    types: [talent]
+    scripts: [{ label: Marked Target, add: { pool: 1 }, when: ranged, if: 'args.target?.effects.some(e => e.name == "Marked")' }]
+
+  # ---- Ethereals
+  LeadersResolveAndConviction:
+    rules: [Failure Is Not An Option, Wisest of Their Kind]
+    transfer: { aura: 12, ally: "T’AU EMPIRE, KROOT" }
+    scripts:
+      - { trigger: dialog, label: "Use the Leader's Resolve", script: $UseLeaderResolve, hide: $HideLeaderResolve, activate: return true; }
+      - { trigger: dialog, label: "Use the Leader's Conviction", script: $UseLeaderConviction, hide: $HideLeaderConviction, activate: return true; }
+  Shame:
+    rules: [Shame]
+    condition: pinned
+    transfer: { area: 12, ally: "T’AU EMPIRE" }
+    avoid: { value: custom, opposed: false, prevention: true, reversed: false, dn: "3", type: resolve }
+  InspireToGreatness:
+    rules: [Inspire to Greatness]
+    transfer: { target: true, ally: "T’AU EMPIRE" }
+    scripts:
+      - { note: "May re-roll dice equal to the game's Tier", when: skill }
+      - { trigger: endTurn, label: Until the End of Its Turn, script: this.effect.delete(); }
+  # The Ethereal tests Persuasion, then applies the Invocation's effect
+  Invocations:
+    rules: [Storm of Fire, Sense of Stone, Power of Tides, Unifying Mantra, "Zephyr's Grace"]
+    set: { test: { self: true, dn: 3, type: skill, specification: persuasion } }
+    name: Suffer Shock
+    transfer: item
+    scripts: [{ trigger: rollTest, label: Suffer Shock, script: $SufferShock }]
+  StormOfFire:
+    rules: [Storm of Fire]
+    transfer: { target: true, ally: "T’AU EMPIRE" }
+    until: true
+    scripts: [{ label: Multi-Action, add: { dn: -tier }, when: attack, ask: true }]
+  SenseOfStone:
+    rules: [Sense of Stone]
+    transfer: { target: true, ally: "T’AU EMPIRE" }
+    until: true
+    scripts: [{ trigger: dialog, label: Ignore Shock, script: $IgnoreShock, hide: $NotDetermination, activate: $IsDetermination }]
+  PowerOfTides:
+    # Threats have no Rank, so it uses the Tier
+    rules: [Power of Tides]
+    transfer: { target: true, ally: "T’AU AUXILIARIES" }
+    until: true
+    scripts: [{ add: { ed: tier }, when: attack }]
+  UnifyingMantra:
+    rules: [Unifying Mantra]
+    transfer: { target: true, ally: "T’AU EMPIRE" }
+    until: true
+    scripts:
+      - trigger: prepareBaseData
+        label: Resolve and Conviction
+        script: |
+          let { resolve, conviction } = this.actor.system.combat;
+          if (!resolve) return; // A vehicle has no Resolve
+          resolve.bonus += game.settings.get("wrath-and-glory", "tier");
+          conviction.bonus += game.settings.get("wrath-and-glory", "tier");
+  ZephyrsGrace:
+    rules: ["Zephyr's Grace"]
+    transfer: { target: true, ally: "T’AU EMPIRE" }
+    until: true
+    scripts: [{ label: Moved in Its Previous Turn, add: { dn: tier }, when: attack, ask: true, targeter: true }]
+  ParadoxOfDuality:
+    rules: [Paradox of Duality]
+    scripts:
+      - { trigger: dialog, targeter: true, label: Paradox of Duality, hide: return !args.weapon;, activate: return true;, script: "$TotalED\nargs.fields.ed.value -= Math.min(game.settings.get(\"wrath-and-glory\", \"tier\"), Math.max(0, ed - 1));" }
+
+  # ---- Drones
+  Aide:
+    rules: [Aide]
+    transfer: target
+    scripts: [{ label: Escort Drone within 5m, add: { pool: 2 }, when: skill, if: '["awareness", "insight", "scholar"].includes(args.skill)' }]
+  TechnicalAssistant:
+    rules: [Technical Assistant]
+    transfer: target
+    scripts: [{ label: Assisted by a Drone, add: { pool: 2 }, when: skill, if: '["awareness", "tech"].includes(args.skill)' }]
+  AdvancedShieldGenerator:
+    rules: [Advanced Shield Generator]
+    changes: [[system.combat.resilience.bonus, add, 2]]
+    scripts: [{ trigger: takeDamage, label: Survives on a 5, script: $SurviveOnA5 }]
+  ShieldedMissileDrone:
+    rules: [Shield Generator]
+    text: on a 5, the Shield Drone has 1 Wound
+    scripts: [{ trigger: takeDamage, label: Survives on a 5, script: $SurviveOnA5 }]
+  ShieldDroneWounds:
+    rules: [Shield Generator]
+    text: maximum Wounds are increased
+    scripts: [{ trigger: prepareDerivedData, label: Maximum Wounds, script: 'this.actor.system.combat.wounds.max += game.settings.get("wrath-and-glory", "tier");' }]
+  GuardianField:
+    rules: [Guardian Field]
+    effects:
+      - { transfer: { aura: 10, ally: FIRE CASTE }, changes: [[system.combat.resilience.bonus, add, 1]] }
+      - { changes: [[system.combat.resilience.bonus, add, 2]] }
+  StealthFieldProjector:
+    # The first is for the drones' user, who gets +2 Defence while within 5m of one of them
+    rules: [Stealth Field Projector]
+    effects:
+      - { transfer: target, changes: [[system.combat.defence.bonus, add, 2]] }
+      - { changes: [[system.combat.defence.bonus, add, 2]] }
+  SurveillanceProtocol: { rules: [Surveillance Protocol], changes: [[system.combat.passiveAwareness.bonus, add, 2]] }
+  PulseAccelerator:
+    rules: [Pulse Accelerator]
+    transfer: { aura: 5, ally: any }
+    scripts: [{ label: Pulse Accelerator, add: { ap: -1 }, when: ranged, if: "/pulse|burst/i.test(args.weapon.name)" }]
+  ReconSuite:
+    rules: [Recon Suite]
+    transfer: { aura: 5, ally: FIRE CASTE, includeSelf: true }
+    scripts:
+      - { add: { pool: 2 }, when: skill awareness }
+      - { trigger: dialog, label: Ignore Cover within 18m, script: $IgnoreCover, hide: $RangedNotInCover, activate: "return [\"halfCover\", \"fullCover\"].some(c => args.target?.statuses.has(c)) && !(args.fields.distance > 18);" }
+  DroneController:
+    rules: [Drone Controller, Drone Uplink]
+    transfer: { aura: 12, ally: DRONE }
+    scripts: [{ add: { pool: tier }, when: skill }]
+  SniperDrones:
+    rules: [Drone Uplink]
+    name: Sniper Drones
+    transfer: { aura: 12, ally: DRONE, name: sniper }
+    scripts:
+      - { add: { pool: 2 }, when: ranged }
+      - { trait: [mortal, 1], when: ranged, weapon: longshot, label: Mortal (1) }
+
+  # ---- Fire Warriors and battlesuits
+  RelentlessFusillade:
+    rules: [Relentless Fusillade]
+    scripts: [{ trigger: dialog, label: Relentless Fusillade (1 Ruin), hide: 'return !/pulse rifle/i.test(args.weapon?.name);', script: 'args.fields.pool += game.settings.get("wrath-and-glory", "tier"); args.fields.ap.value -= 1;', submission: $SpendRuin }]
+  ReconSweep:
+    rules: [Recon Sweep]
+    scripts: [{ trigger: dialog, label: Recon Sweep (1 Ruin), hide: return !args.weapon?.traitList.markerlight;, script: $TierDice, submission: $SpendRuin }]
+  BreachAndClear:
+    rules: [Breach & Clear]
+    scripts:
+      - { trigger: dialog, label: Breach & Clear (1 Ruin), hide: 'return !args.weapon?.isRanged || !["blinded", "pinned"].some(c => args.target?.statuses.has(c));', activate: "", script: 'if (["halfCover", "fullCover"].some(c => args.target?.statuses.has(c))) args.fields.difficulty -= args.target.statuses.has("fullCover") ? 2 : 1;', submission: $SpendRuin }
+      - { note: "Breach & Clear: may re-roll all ED if Ruin was spent", when: ranged, if: 'args.targetTokens.some(t => ["blinded", "pinned"].some(c => t.actor?.statuses.has(c)))' }
+  PulseOnslaught:
+    rules: [Pulse Onslaught]
+    scripts:
+      - trigger: applyDamage
+        label: Minimum 1 Wound
+        script: 'if (args.test?.weapon?.isRanged && /pulse|burst/i.test(args.test.weapon.name) && args.test.result.isWrathCritical && !args.report.determination) args.wounds = Math.max(1, args.wounds);'
+  SowConfusion:
+    rules: [Sow Confusion]
+    scripts: [{ note: "Wrath Critical: may move up to its Speed and attempt a Stealth test", when: ranged, if: args.result.isWrathCritical }]
+  DynamicOffensive:
+    rules: [Dynamic Offensive]
+    scripts: [{ label: Assault Weapon while Sprinting, add: { dn: -2 }, when: ranged, ruin: 1 }]
+  RainOfFire:
+    rules: [Rain of Fire]
+    scripts: [{ label: Neutron Blaster while Sprinting, add: { dn: -2 }, when: ranged, ruin: 1 }, { note: "Rain of Fire: may re-roll failures if Ruin was spent", when: ranged }]
+  ElectrowarfareSuite:
+    rules: [Electrowarfare Suite]
+    scripts: [{ add: { dn: 2 }, when: ranged, targeter: true }]
+  Stabilisers:
+    rules: [Stabilisers]
+    scripts: [{ label: Moved and Fires a Mounted Weapon, add: { dn: 2 }, when: ranged, ask: true }]
+  NovaReactor:
+    rules: [Nova Reactor]
+    set: { test: { self: true, dn: 3, type: skill, specification: tech } }
+    effects:
+      - name: "Mortal Wounds [1d3]"
+        transfer: self
+        inflicts: 1d3
+      - name: Nova Shield
+        transfer: self
+        until: true
+        scripts:
+          - { trigger: dialog, label: Wounds Are Not Converted to Shock, script: $IgnoreShock, hide: $NotDetermination, activate: $IsDetermination }
+          - { note: May re-roll failures, when: determination }
+      - name: Nova Charge
+        transfer: self
+        until: true
+        scripts:
+          - trigger: prepareOwnedItemBaseData
+            label: Salvo
+            script: |
+              if (/ion accelerator/i.test(args.item.name)) args.item.system.salvo += 2;
+              if (/heavy burst cannon/i.test(args.item.name)) args.item.system.salvo += 4;
+
+  # ---- Other castes and auxiliaries
+  CollaborativeEffort:
+    rules: [Collaborative Effort]
+    scripts: [{ label: Assisted by Tier Allies, add: { pool: 2 * tier }, when: skill, ruin: 1 }]
+  ThreeDimensionalAwareness:
+    rules: [Three-Dimensional Awareness]
+    transfer: target
+    until: true
+    changes: [[system.combat.defence.bonus, add, 2]]
+  SilverTongued:
+    rules: [Silver Tongued]
+    scripts: [{ note: "Wrath Critical: Interaction tests against this target gain +2 dice for the scene", when: skill, if: args.result.isWrathCritical }]
+  KeenSenses:
+    rules: [Keen Senses]
+    scripts: [{ note: May re-roll 1s, if: '["awareness", "survival"].includes(args.testData.skill)' }]
+  MultispectralSight:
+    rules: [Multispectral Sight]
+    scripts: [{ note: May re-roll failures, when: skill awareness }]
+  Arboreal:
+    rules: [Arboreal]
+    scripts:
+      - { label: Arboreal (Forest), add: { pool: 2 }, when: skill stealth, ask: true }
+      - { label: Arboreal (Forest), add: { pool: 2 }, when: skill survival, ask: true }
+  StealthyHunters:
+    rules: [Stealthy Hunters]
+    scripts:
+      - { label: Stealthy Hunters in Cover, add: { pool: 1 }, when: skill stealth, ask: true }
+      - { label: Stealthy Hunters in Cover, add: { dn: 1 }, when: attack, if: 'this.actor.statuses.has("halfCover") || this.actor.statuses.has("fullCover")', targeter: true }
+  Feast:
+    rules: [Feast]
+    transfer: self
+    scripts:
+      - trigger: immediate
+        label: Restore All Shock
+        script: |
+          let shock = this.actor.system.combat.shock.value;
+          if (shock) await this.actor.applyHealing({ shock }, { messageData: this.script.getChatData() });
+      - { add: { pool: 2 }, when: determination }
+  PackHunters:
+    rules: [Pack Hunters]
+    scripts: [{ label: Pack Hunters (Surprised Enemy), add: { ed: 2 }, when: attack, ask: true }]
+  AWellLaidTrap:
+    rules: [A Well-Laid Trap]
+    scripts: [{ add: { pool: 2 }, when: melee, ruin: 1 }]
+  TheScentOfBlood:
+    rules: [The Scent of Blood]
+    scripts:
+      - { label: Tracking Wounded Prey, add: { pool: 2 }, when: skill awareness, ask: true }
+      - { label: Tracking Wounded Prey, add: { pool: 2 }, when: skill survival, ask: true }
+  TheShaperCommands:
+    rules: [The Shaper Commands]
+    transfer: { aura: 6, ally: KROOT }
+    scripts: [{ note: May re-roll 1s, when: attack }]
+  StrainLeader:
+    # Switch on for the one Vespid that leads the strain
+    rules: [Strain Leader (variant)]
+    disabled: true
+    transfer: { aura: 12, ally: VESPID, includeSelf: true }
+    changes: [[system.combat.resolve.bonus, add, 3], [system.combat.conviction.bonus, add, 3]]
+
+  # ---- Adversary Traits
+  AGhostWalksAmongUs:
+    rules: [A Ghost Walks Among Us]
+    skipActors: [Darkstrider]
+    changes: [[system.combat.defence.bonus, add, 2], [system.combat.speed, add, 1]]
+  AGhostWalksAmongUsDarkstrider:
+    # Speed is typed on the sheet, so only the Defence needs an effect
+    rules: [A Ghost Walks Among Us]
+    only: [Darkstrider]
+    changes: [[system.combat.defence.bonus, add, 2]]
+  MasterOfTheHunt:
+    rules: [Master of the Hunt (Kroot)]
+    transfer: { aura: 6, ally: KROOT }
+    scripts: [{ trigger: dialog, label: Ignore Cover within 12m, script: $IgnoreCover, hide: $RangedNotInCover, activate: "return [\"halfCover\", \"fullCover\"].some(c => args.target?.statuses.has(c)) && !(args.fields.distance > 12);" }]
+  NomadicHunter:
+    rules: [Nomadic Hunter (Kroot)]
+    transfer: { aura: 6, ally: KROOT }
+    scripts: [{ label: Counts as Having Aimed, add: { pool: 1 }, when: ranged, if: "!args.fields.aim" }]
+  MasterOfTheKillingBlow:
+    rules: [Master of the Killing Blow (Farsight Enclaves)]
+    scripts:
+      - trigger: preApplyDamage
+        label: Exalted Icons
+        script: |
+          if (!args.test?.weapon || !args.test.result.allDice.some(d => d.value == 2)) return;
+          args.modifiers.ap.push({ label: this.effect.name, value: 3 });
+          args.allowDetermination = false;
+  PrecisionOfTheHunter:
+    rules: [Precision of the Hunter]
+    scripts: [{ note: "May re-roll dice equal to the game's Tier, on the attack and on the damage roll", when: attack }]
+  SeekerOfPerfection:
+    rules: ["Seeker of Perfection (Bork'an)"]
+    scripts:
+      - { add: { ap: -1 }, when: ranged }
+      - { trait: [mortal, 1], when: ranged, label: Mortal (1) }
+  StrengthOfConviction:
+    rules: ["Strength of Conviction (T'au Sept)"]
+    scripts: [{ note: "May re-roll dice equal to the game's Tier", when: determination }]
+  UnifyingInfluence:
+    rules: ["Unifying Influence (Dal'yth)"]
+    transfer: { aura: 6, ally: "DAL’YTH, T’AU AUXILIARIES" }
+    changes: [[system.combat.resolve.bonus, add, 1]]
+
+  # ---- Septs
+  SeptBorkan:
+    types: [keyword]
+    rules: ["BORK'AN"]
+    scripts:
+      - { label: "Bork'an Earth Caste", add: { pool: 2 }, when: skill, if: 'args.actor.hasKeyword("EARTH CASTE") && ["medicae", "scholar", "tech"].includes(args.skill)' }
+      - trigger: prepareOwnedItemBaseData
+        label: Fire Caste Ranges
+        script: |
+          if (args.item.type != "weapon" || !args.item.system.isRanged || !this.actor.hasKeyword("FIRE CASTE")) return;
+          for (let [band, extra] of Object.entries({ short: 2, medium: 4, long: 6 })) if (Number(args.item.system.range[band])) args.item.system.range[band] = Number(args.item.system.range[band]) + extra;
+  SeptDalyth:
+    types: [keyword]
+    rules: ["DAL'YTH"]
+    scripts:
+      - { label: "Dal'yth Water Caste", add: { pool: 2 }, when: skill, if: 'args.actor.hasKeyword("WATER CASTE") && ["cunning", "deception", "insight", "persuasion"].includes(args.skill)' }
+      - { label: "Dal'yth Fire Caste (Did Not Move)", add: { dn: 2 }, when: attack, ask: true, targeter: true }
+  SeptSacea:
+    types: [keyword]
+    rules: ["SA'CEA"]
+    changes: [[system.combat.resolve.bonus, add, 1]]
+    scripts:
+      - { label: "Sa'cea Earth Caste", add: { pool: 2 }, when: skill awareness, if: 'args.actor.hasKeyword("EARTH CASTE")' }
+      - { note: "Fire caste: may re-roll one die", when: ranged, if: 'args.actor.hasKeyword("FIRE CASTE")' }
+  SeptFarsight:
+    types: [keyword]
+    rules: [FARSIGHT ENCLAVES]
+    scripts: [{ label: Farsight Enclaves within 9m, add: { pool: 2 }, when: attack, if: 'args.fields.distance <= 9 && args.actor.hasKeyword("FIRE CASTE")' }]
+  SeptFarsightConviction: { types: [keyword], rules: [FARSIGHT ENCLAVES], skipActors: [Commander Farsight], changes: [[system.combat.conviction.bonus, add, 2]] }
+  # Commander Farsight prints Willpower
+  SeptFarsightCommander: { types: [keyword], rules: [FARSIGHT ENCLAVES], only: [Commander Farsight], scripts: [{ label: Conviction +2, add: { pool: 2 }, when: conviction }] }
+  SeptViorla:
+    # The Fire Caste's +1 Speed in the first round is added by hand
+    types: [keyword]
+    rules: ["VIOR'LA"]
+    scripts:
+      - { label: "Vior'la Earth Caste (Second Wrath Die)", add: { wrath: 1 }, attack: 'args.skill == "tech" && args.actor.hasKeyword("EARTH CASTE")', ask: true }
+      - { label: "Vior'la Water Caste (Second Wrath Die)", add: { wrath: 1 }, attack: 'args.skill == "persuasion" && args.actor.hasKeyword("WATER CASTE")', ask: true }
+      - { speed: 1, label: "Fire Caste: Run or Sprint" }
+
+  # ---- Philosophies of War. Use the ability, target the FIRE CASTE allies, and remove the effect when its rounds are over
+  Montka:
+    rules: [Mont'ka]
+    transfer: { target: true, ally: FIRE CASTE }
+    scripts: [{ note: May re-roll each ED that rolls 1 against the closest foe, when: ranged }]
+  Kauyon:
+    rules: [Kauyon]
+    transfer: { target: true, ally: FIRE CASTE }
+    scripts: [{ note: "Within 12m, and if it did not Fall Back: roll one more die for each Exalted Icon", when: ranged }]
+  PhotonGrenadeTable:
+    # The printed grenade, for the item. The stat blocks name Blinded only, see PhotonGrenade in wargear.yml
+    rules: [Photon Grenade]
+    types: [weapon]
+    items: true
+    transfer: target
+    scripts:
+      - { trigger: immediate, label: Blinded and Staggered, script: 'for (let condition of ["blinded", "staggered"]) await this.actor.addCondition(condition);' }
+      - { trigger: deleteEffect, label: No Longer Blinded and Staggered, script: 'for (let condition of ["blinded", "staggered"]) await this.actor.removeCondition(condition);' }
+      - { trigger: endTurn, label: Until the End of Its Next Turn, script: await this.effect.delete(); }
+
+  # ---- Support systems and prototypes
+  AdvancedTargetingSystem:
+    rules: [Advanced Targeting System]
+    scripts: [{ trigger: preComputeDamage, label: Extra Damage, script: "if (args.test?.weapon?.isRanged) {\n    $DoubleShiftedED\n}" }]
+  CounterfireDefenceSystem:
+    rules: [Counterfire Defence System]
+    scripts:
+      - { trigger: dialog, targeter: true, label: Counterfire Defence System (1 Ruin), hide: return !args.weapon;, script: "$TotalED\nargs.fields.ed.value -= Math.max(0, ed - 1);", submission: $SpendRuin }
+  IridiumArmour:
+    rules: [Iridium Battlesuit Armour]
+    scripts: [{ trigger: prepareOwnedItemBaseData, label: 7 AR, script: 'if (args.item.type == "armour") args.item.system.rating = Math.max(7, args.item.system.rating);' }]
+  TargetLock:
+    rules: [Target Lock]
+    scripts: [{ trigger: dialog, label: Ignore Cover, script: $IgnoreCover, hide: $RangedNotInCover, activate: $InCover }]
+  VelocityTracker:
+    rules: [Velocity Tracker]
+    text: bonus dice
+    skipActors: [TX-78 Skyray Gunship]
+    scripts: &velocityTracker [{ label: Flying or Hovering Target, add: { pool: 2 }, when: ranged, if: 'args.target?.hasKeyword("FLYER") || args.target?.statuses.has("flying")' }]
+  SkyrayVelocityTracker:
+    # The crew fires a vehicle's weapons, and is only offered what is on those weapons
+    types: [weapon]
+    only: TX-78 Skyray Gunship
+    name: Velocity Tracker
+    transfer: item
+    scripts: *velocityTracker
+  MultiTracker:
+    rules: [Multi-Tracker]
+    scripts: [{ note: Each Exalted Icon shifted may hit one more enemy, when: ranged, if: "args.context.multi > 1 || args.targetTokens.some(t => t.actor?.isMob)" }]
+  Injectors:
+    rules: [Stimm Injectors, Stimulant Injector]
+    scripts:
+      - { trigger: dialog, label: Stimulant Injector (Ignore Shock), script: $IgnoreShock, hide: $NotDetermination }
+      - { note: "Once a scene: may re-roll all failures and ignore the Shock", when: determination }
+  BorthrodGland: { rules: [Borthrod Gland (Kroot)], condition: frenzied, transfer: { area: 6, ally: KROOT } }
+  SensoryDiscouragement:
+    rules: [Multi-Sensory Discouragement Array]
+    effects:
+      - { condition: pinned, transfer: target }
+      - { condition: staggered, transfer: target }
+  NeuroEmpathicNullifier:
+    rules: [Neuro-Empathic Nullifier]
+    transfer: target
+    scripts:
+      - trigger: immediate
+        label: Pinned and 1d3 Shock
+        script: |
+          await this.actor.addCondition("pinned");
+          let roll = await new Roll("1d3").evaluate();
+          await this.actor.applyDamage(0, { shock: roll.total });
+          return false;
+  SensoryNegation:
+    rules: [Sensory Negation Countermeasures]
+    scripts: [{ label: Sensory Negation (Once a Scene), add: { dn: tier }, when: melee, ask: true, targeter: true }]
+  StarflareIgnition:
+    rules: [Starflare Ignition System]
+    transfer: { area: 3 }
+    inflicts: 1d3
+
+  # ---- Second pass
+  TurretDetermination: { rules: [No Determination], scripts: [{ trigger: preTakeDamage, label: No Determination, script: $NoDetermination }] }
+  VoidDweller:
+    rules: [Void-Dweller]
+    scripts: [{ trigger: rollTest, label: Mortal Wound on a Complication, script: "if (args.testData.skill != \"athletics\" || !args.result.isWrathComplication) return;\nlet mortal = 1;\n$DealMortal" }]
+
+  # ---- Signature systems (p.61)
+  PuretideNeurochip: { rules: [Puretide Engram Neurochip], scripts: [{ trigger: startTurn, label: Gain Ruin, script: $GainRuin }] }
+  SolidImage:
+    rules: [Solid-Image Projection Unit]
+    transfer: { equip: true }
+    scripts:
+      - trigger: takeDamage
+        label: First Determination Each Turn
+        script: |
+          let turn = game.combat && `${game.combat.id}.${game.combat.round}.${game.combat.turn}`;
+          if (!args.report.determination || !turn || this.actor.getFlag("world", "solidImage") == turn) return;
+          args.wounds = args.shock = args.mortal = 0;
+          args.updateObj["flags.world.solidImage"] = turn;
+          args.report.breakdown.push("<strong>Solid-Image Projection Unit</strong>: an illusory double is struck instead");
+  BegelHuntersPlate:
+    rules: ["The Be'gel Hunter's Plate"]
+    scripts:
+      - { trigger: prepareOwnedItemBaseData, label: +2 AR, script: 'if (args.item.type == "armour" && !args.item.system.traits.has("shield")) args.item.system.rating += 2;' }
+      - { add: { pool: tier }, when: determination }
+  HumbleStave: { rules: [The Humble Stave], changes: [[system.skills.persuasion.bonus, add, 2]] }
+  KindledBlade:
+    rules: [The Kindled Blade]
+    effects:
+      - scripts:
+          - trigger: manual
+            label: Raise the Blade
+            script: |
+              let bond = this.item.effects.find(e => e.system.transferData.type == "other");
+              for (let { actor } of canvas.tokens.placeables) {
+                  if (actor?.sameSideAs(this.actor) && actor.items.some(i => /lissera Bonding Ritual/.test(i.name))) await actor.applyEffect({ effects: [bond] });
+              }
+      - { name: The Kindled Blade (Raised), transfer: other, until: true, scripts: [{ add: { dn: -99 }, when: resolve }] }
+  VectoredThrusters: { rules: ["Vectored Manoeuvring Thrusters (T'au Sept)"], changes: [[system.combat.speed, add, 2]] }
+  AutomatedArmourDefences:
+    rules: ["Automated Armour Defences (Vior'la)"]
+    scripts:
+      - trigger: manual
+        label: Roll Dice Equal to the Tier
+        script: |
+          let self = this.actor.getActiveTokens()[0]?.document;
+          if (!self) return;
+          let distance = t => canvas.grid.measurePath([self, t.document]).distance;
+          let enemies = canvas.tokens.placeables.filter(t => t.actor && !t.actor.sameSideAs(this.actor) && !t.actor.hasCondition("dead")).sort((a, b) => distance(a) - distance(b));
+          let roll = await new Roll(`${game.settings.get("wrath-and-glory", "tier")}d6`).evaluate();
+          await roll.toMessage(this.script.getChatData({ flavor: this.effect.name }));
+          let dice = roll.dice[0].results.map(die => die.result);
+          // An Icon (4 or 5) hits the targeted enemy, or else the closest. An Exalted Icon (6) hits the closest
+          let chosen = [...game.user.targets].find(t => distance(t) <= 18) || enemies.find(t => distance(t) <= 18);
+          let closest = enemies.find(t => distance(t) <= 12);
+          let icons = dice.filter(die => die == 4 || die == 5).length;
+          let exalted = dice.filter(die => die == 6).length;
+          let hits = [[chosen, icons], [closest, exalted && (await new Roll(`${exalted}d3`).evaluate()).total]];
+          $Suffer
+          for (let [enemy, mortal] of hits) {
+              if (!enemy || !mortal) continue;
+              await suffer(enemy.actor, mortal);
+              this.script.message(`<strong>${enemy.name}</strong> suffers ${mortal} Mortal Wounds`);
+          }
+  GravInhibitorField: { rules: ["Grav-Inhibitor Field (Sa'cea)"], scripts: [{ add: { dn: 2 }, when: melee, targeter: true }] }
+  OverdrivePowerSystems:
+    rules: ["Overdrive Power Systems (Bork'an)"]
+    scripts: [{ trigger: dialog, label: Overdrive (One of Two Chosen Weapons), script: $BrutalAttack, hide: 'return !args.weapon?.isRanged || args.fields.range != "short" || !!args.weapon.traitList.brutal;' }]
+  TalismanOfArthasMoloch:
+    rules: [Talisman of Arthas Moloch (Farsight Enclaves)]
+    scripts:
+      - { trigger: manual, label: Deny the Witch, script: 'await this.actor.setupAttributeTest("willpower", { appendTitle: " - Deny the Witch" });' }
+      - { label: Deny the Witch, add: { pool: tier }, when: attribute willpower, ask: true }
+
+  # ---- Vehicle equipment (p.55)
+  DispersionField: { rules: [Dispersion Field], changes: [[system.combat.defence.bonus, add, 2]] }
+  DroneDock:
+    rules: [Drone Dock]
+    name: Docked
+    transfer: { target: true, ally: DRONE }
+    scripts: [{ add: { pool: tier }, when: skill }]
+  SensorSuite:
+    rules: [Sensor Suite]
+    transfer: { area: 6, ally: FIRE CASTE }
+    scripts:
+      - { note: May re-roll 1s against the enemies in the Blast, when: attack }
+      - { trigger: endTurn, label: Until the End of the Next Turn, script: this.effect.delete(); }

@@ -1,0 +1,571 @@
+# Scripts and rules used by more than one faction.
+# "scripts" are named: any rule in this folder can use one by writing $Name.
+scripts:
+  # ---- Conditions for hiding or ticking a dialog option
+  IsMelee: return args.weapon?.isMelee;
+  NotMelee: return !args.weapon?.isMelee;
+  IsRanged: return args.weapon?.isRanged;
+  NotRanged: return !args.weapon?.isRanged;
+  IsAttack: return !!args.weapon;
+  NotAttack: return !args.weapon;
+  IsPsychic: return args.skill == "psychicMastery";
+  NotPsychic: return args.skill != "psychicMastery";
+  IsResolve: return args.context.resolve;
+  NotResolve: return !args.context.resolve;
+  IsWounded: return args.actor.statuses.has("wounded");
+  NotWounded: return !args.actor.statuses.has("wounded");
+  IsMulti: return args.context.multi > 1;
+  NotMulti: return !(args.context.multi > 1);
+
+  # ---- Ruin
+  GainRuin: |
+    game.wng.RuinGloryCounter.changeCounter(1, "ruin");
+    this.script.notification("Gained 1 Ruin");
+  SpendRuin: |
+    // Personal Ruin first, then the GM's pool, as the system does for abilities
+    this.actor.spend("system.resources.ruin", 1).then(paid => paid || game.wng.RuinGloryCounter.changeCounter(-1, "ruin"));
+    this.script.notification("Spent 1 Ruin");
+  GainRuin1d3: |
+    let roll = await new Roll("1d3").evaluate();
+    game.wng.RuinGloryCounter.changeCounter(roll.total, "ruin");
+    this.script.notification(`Gained ${roll.total} Ruin`);
+
+  # ---- Determination
+  MortalDetermination: args.mortalDetermination = true;
+  SurplusIconsHeal: |
+    let det = args.report.determination;
+    let surplus = det ? det.result.success - det.testData.wounds : 0;
+    let current = this.actor.system.combat.wounds.value;
+    if (surplus <= 0 || !current || args.mortal > 0) return;
+    args.updateObj["system.combat.wounds.value"] = Math.max(0, current - surplus);
+    args.report.breakdown.push(`<strong>${this.effect.name}</strong>: Healed ${Math.min(current, surplus)} Wounds`);
+  IgnoreShock: args.fields.ignoreShock = true;
+  IsDetermination: return args.context.determination;
+  NotDetermination: return !args.context.determination;
+  RecoverShock: |
+    // Regain 1 Shock for every Exalted Icon on the Determination roll
+    let det = args.report?.determination;
+    if (!det) return;
+
+    let exalted = det.result.dice.filter(d => d.result == 6).length;
+    let cancel = Math.min(exalted, args.shock);
+    args.shock -= cancel;
+
+    let leftover = exalted - cancel;
+    let current = this.actor.system.combat.shock.value;
+    if (leftover > 0 && current > 0) {
+        args.updateObj["system.combat.shock.value"] = Math.max(0, current - leftover);
+    }
+  AddAttackED: |
+    // The damage card is linked when Determination is rolled from Apply Damage
+    let damage = game.messages.get(args.context.message)?.system.damage;
+    args.fields.pool += damage?.result.ed || 0;
+
+  # ---- Penalties, extra dice and re-rolls
+  IgnoreWounded: |
+    // Counts once, however many rules ignore the penalty
+    if (!args.flags.ignoreWounded) args.fields.difficulty--;
+    args.flags.ignoreWounded = true;
+  # Tier is read from the system setting, because vehicles have none and the dialog's own "tier" fails against them
+  TierDice: args.fields.pool += game.settings.get("wrath-and-glory", "tier");
+  TierED: args.fields.ed.value += game.settings.get("wrath-and-glory", "tier");
+  TierDN: args.fields.difficulty += game.settings.get("wrath-and-glory", "tier");
+  TierDiceAndED: |
+    let tier = game.settings.get("wrath-and-glory", "tier");
+    args.fields.pool += tier;
+    args.fields.ed.value += tier;
+  TakeOffPenalty: |
+    // A Multi-Attack adds 2 DN for each extra target, 1 with a Reaping weapon. No rule takes off more than is left of that
+    let left = args.flags.penalty ?? (args.context.multi - 1) * (args.weapon?.traitList.reaping ? 1 : 2);
+    off = Math.min(off, left);
+    args.flags.penalty = left - off;
+    args.fields.difficulty -= off;
+  MultiAttackLess2: |
+    let off = 2;
+    $TakeOffPenalty
+  BrutalAttack: args.fields.damageDice.values.threes += 1; args.fields.damageDice.values.fives += 1;
+  StealthPool: args.fields.pool = args.actor.system.skills.stealth.total;
+  AfterFirstRound: return game.combat?.round >= 2;
+  # A dialog runs its scripts first and adds the weapon's own numbers afterwards, so these two work out the total
+  TotalED: |
+    let { base, bonus } = args.weapon.system.damage.ed;
+    let ed = args.fields.ed.value + base + bonus;
+  TotalAP: |
+    let weaponAP = args.weapon.system.damage.ap;
+    let ap = args.fields.ap.value + weaponAP.base + weaponAP.bonus;
+
+  # ---- Damage dice
+  DoubleShiftedED: |
+    // Each Exalted Icon shifted for Extra Damage is worth +2 ED rather than +1
+    let shifted = args.test?.testData.shifted?.damage?.dice.length || 0;
+    if (shifted) args.modifiers.ed.push({ label: this.effect.name, value: shifted });
+  ExtraED: |
+    // One more ED for each Exalted Icon. The extra dice do not add more
+    let dice = args.roll.damageData.dice;
+    let exalted = dice.filter(d => d.result == 6).length;
+    if (!exalted) return;
+    let roll = await new Roll(exalted + "dp").roll();
+    await roll.toMessage(this.script.getChatData({ flavor: this.effect.name }));
+    for (let die of roll.dice[0].results) dice.push({ ...die, index: dice.length });
+  MaxWoundsPerRound: |
+    // The limit is the number in this effect's name
+    if (!game.combat) return;
+    let limit = parseInt(this.effect.specifier);
+    let round = game.combat.round;
+    let flags = this.actor.flags.world || {};
+    let taken = flags.woundRound == round ? (flags.woundsTaken || 0) : 0;
+
+    args.wounds = Math.min(args.wounds, Math.max(0, limit - taken));
+    args.updateObj["flags.world.woundRound"] = round;
+    args.updateObj["flags.world.woundsTaken"] = taken + args.wounds;
+
+  SurviveOnA5: |
+    // Would this destroy it? On a 5, one Wound is left
+    let left = this.actor.system.combat.wounds.max - this.actor.system.combat.wounds.value;
+    if (args.wounds + args.mortal < left) return;
+    let roll = await new Roll("1d6").evaluate();
+    await roll.toMessage(this.script.getChatData({ flavor: this.effect.name }));
+    if (roll.total != 5) return;
+    args.mortal = 0;
+    args.wounds = left - 1;
+
+  SucceedOnCritical: |
+    // Resolve and Conviction tests: a 6 on the Wrath Die succeeds whatever the other dice show
+    let bonded = args.context.rollClass == "ResolveTest" || ["CorruptionTest", "MutationTest"].includes(args.context.rollClass);
+    if (!bonded || args.result.isSuccess || !args.result.isWrathCritical) return;
+    args.testData.icons += args.result.dn - args.result.success;
+    args.result.success = args.result.dn;
+    args.result.isSuccess = true;
+    args.result.text[this.effect.id] = { label: this.effect.name, description: "Automatic success on a Wrath Critical" };
+    // The system adds the condition while the test is rolled, so give it time to arrive
+    if (args.fear || args.terror) await new Promise(resolve => setTimeout(resolve, 500));
+    for (let condition of ["fear", "terror"]) if (this.actor.hasCondition(condition)) await this.actor.removeCondition(condition);
+  HealOneWound: |
+    if (!args.result.isSuccess) return;
+    let patient = args.targetTokens?.[0]?.actor || Array.from(game.user.targets)[0]?.actor;
+    if (!patient) return this.script.notification("No target selected.", "warning");
+    $Heal
+    await heal(patient, { wounds: 1 });
+    args.result.text[this.effect.id] = { label: this.effect.name, description: `${patient.name} regains 1 Wound, +1 for each Exalted Icon shifted` };
+
+  # ---- Cover
+  IgnoreCover: |
+    // Counts once, however many rules ignore cover
+    if (!args.flags.ignoreCover) args.fields.difficulty -= args.target.statuses.has("fullCover") ? 2 : 1;
+    args.flags.ignoreCover = true;
+  InCover: 'return ["halfCover", "fullCover"].some(c => args.target?.statuses.has(c));'
+  RangedNotInCover: 'return !args.weapon?.isRanged || !["halfCover", "fullCover"].some(c => args.target?.statuses.has(c));'
+
+  # ---- Healing and Wounds
+  Suffer: |
+    // The system ignores Mortal Wounds to a Mob outside an attack. Each member has 1 Wound (Core p.324)
+    let suffer = async (actor, mortal, options) => {
+        if (!actor.isMob) return actor.applyDamage(0, { mortal }, options);
+        let left = Math.max(0, actor.mob - mortal);
+        await actor.update({ "system.mob.value": left });
+        if (!left) await actor.addCondition("dead");
+        return { wounds: mortal };
+    };
+  DealMortal: |
+    $Suffer
+    await suffer(this.actor, mortal);
+  # An Icon is 1 and an Exalted Icon is 2, unless the text says what an Exalted Icon does
+  CountIcons: let icons = roll.dice[0].results.reduce((total, die) => total + die.value, 0);
+  Heal: |
+    // Heals no more than there is. applyHealing fails on vehicles, because they have no Shock
+    let heal = async (actor, { wounds = 0, shock = 0 }) => {
+        let { combat } = actor.system;
+        wounds = Math.min(wounds, combat.wounds.value);
+        shock = Math.min(shock, combat.shock?.value || 0);
+        if (!wounds && !shock) return;
+        if (actor.type != "vehicle") return actor.applyHealing({ wounds, shock }, { messageData: this.script.getChatData() });
+        await actor.update({ "system.combat.wounds.value": combat.wounds.value - wounds });
+        this.script.message(`<strong>${actor.name}</strong> heals ${wounds} Wounds`);
+    };
+  HealFromName: |
+    // The Wounds healed are in this effect's name, e.g. Heal [1d3 + Tier]
+    let roll = await new Roll(this.effect.specifier.replace("Tier", game.settings.get("wrath-and-glory", "tier"))).evaluate();
+    let current = this.actor.system.combat.wounds.value;
+    let healed = Math.min(roll.total, current);
+    if (healed) {
+        // applyHealing fails on vehicles, because they have no Shock
+        await this.actor.update({ "system.combat.wounds.value": current - healed });
+        this.script.message(`<strong>${this.actor.name}</strong> heals ${healed} Wounds`);
+    }
+    return false;
+  HealAtTurnStart: |
+    // The Wounds are in this effect's name, e.g. Daemon Engine [1d3]
+    if (this.actor.hasCondition("dead")) return;
+    let roll = await new Roll(this.effect.specifier.replace("Tier", game.settings.get("wrath-and-glory", "tier"))).evaluate();
+    let healed = Math.min(roll.total, this.actor.system.combat.wounds.value);
+    if (healed) await this.actor.applyHealing({ wounds: healed }, { messageData: this.script.getChatData() });
+  HealTwiceTier: |
+    let healed = Math.min(2 * game.settings.get("wrath-and-glory", "tier"), this.actor.system.combat.wounds.value);
+    if (healed) this.actor.applyHealing({ wounds: healed }, { messageData: this.script.getChatData() });
+  NoDetermination: args.allowDetermination = false;
+  NoShock: args.shock = 0;
+  Reanimate: |
+    // Roll the dice in this effect's name. Each Icon is 1 Wound left (an Exalted Icon is 2)
+    let roll = await new Roll(`${parseInt(this.effect.specifier)}dp`).roll();
+    let icons = roll.dice[0].results.reduce((total, die) => total + die.value, 0);
+    await roll.toMessage(this.script.getChatData({ flavor: this.effect.name }));
+    if (icons) {
+        for (let condition of ["dead", "dying"]) if (this.actor.hasCondition(condition)) await this.actor.removeCondition(condition);
+        await this.actor.update({ "system.combat.wounds.value": Math.max(0, this.actor.system.combat.wounds.max - icons) });
+    }
+    return false;
+  MortalThenStay: |
+    // The Mortal Wounds are in this effect's name, e.g. Mortal Wounds [1d3 + Tier]
+    let roll = await new Roll(this.effect.specifier.replace("Tier", game.settings.get("wrath-and-glory", "tier"))).evaluate();
+    let mortal = roll.total;
+    $DealMortal
+    this.script.message(`<strong>${this.actor.name}</strong> suffers ${roll.total} Mortal Wounds`);
+  MortalFromName: |
+    $MortalThenStay
+    return false;
+  ApplyPoisonRider: |
+    // When the attack's Inflict (Poisoned) takes hold, so does the other effect on this item
+    let poisons = args.test?.item?.system.traits?.list.some(t => t.name == "inflict" && /poisoned/i.test(t.rating));
+    if (!poisons || args.wounds + args.shock + args.mortal <= 0) return;
+    let rider = this.item.effects.find(e => e.system.transferData.type == "other");
+    if (!args.actor.effects.find(e => e.name == rider.name)) await args.actor.applyEffect({ effects: [rider] });
+  PoisonRider: |
+    // Lasts as long as the poison. The Mortal Wounds are the number or dice in this effect's name
+    if (!this.actor.hasCondition("poisoned")) return this.effect.delete();
+    let roll = await new Roll(this.effect.specifier.replace("Tier", game.settings.get("wrath-and-glory", "tier"))).evaluate();
+    $Suffer
+    let report = await suffer(this.actor, roll.total);
+    this.script.message(`Received ${report.wounds} Mortal Wounds`);
+
+  # ---- Auras that lend the leader's Resolve or Conviction
+  FullResolve: |
+    // A bonus that the sheet does not show is a die on the test: Space Marine Implants, and the keyword of Obyron and Vect
+    let tier = game.settings.get("wrath-and-glory", "tier");
+    let unprinted = { "Resolve +1": 1, "Resolve +Tier": tier };
+    let resolve = actor => actor.system.combat.resolve.total + (actor.itemTypes.talent.some(t => t.name == "Space Marine Implants") ? 1 : 0)
+      + actor.getScripts("dialog").reduce((sum, s) => sum + (unprinted[s.label] || 0), 0);
+  Leaders: |
+    // Everyone nearby who offers this option. An aura can outlast a deleted actor
+    let leaders = this.actor.getScripts("dialog").filter(s => s.label == this.script.label).map(s => s.effect.sourceActor).filter(leader => leader);
+  UseLeaderResolve: |
+    $FullResolve
+    $Leaders
+    // The best leader counts, and only once
+    let more = Math.max(...leaders.map(resolve)) - resolve(args.actor) - (args.flags.lentResolve || 0);
+    if (more <= 0) return;
+    args.fields.pool += more;
+    args.flags.lentResolve = (args.flags.lentResolve || 0) + more;
+  HideLeaderResolve: |
+    $Leaders
+    return !args.context.resolve || !leaders.length;
+  UseLeaderConviction: |
+    $Leaders
+    args.fields.pool = Math.max(args.fields.pool, ...leaders.map(leader => leader.system.combat.conviction.total));
+  HideLeaderConviction: |
+    $Leaders
+    return !args.context.conviction || !leaders.length;
+
+  # ---- Prayers and Invocations
+  SufferShock: |
+    // Attempting one costs 1d3 Shock, unless the test is a Wrath Critical
+    if (args.result.isWrathCritical) return;
+    let roll = await new Roll("1d3").evaluate();
+    await this.actor.applyDamage(0, { shock: roll.total });
+    this.script.message(`Suffered ${roll.total} Shock`);
+
+  # ---- Weapons
+  InflictGiven: |
+    // The system applies the Damage effects of the weapon itself. This one has only the trait, from this rule
+    let weapon = args.test?.item;
+    let inflict = async (rating, id, value) => {
+        if (args.wounds + args.shock + args.mortal <= 0 || weapon?.type != "weapon") return;
+        if (weapon.system.traits.has("inflict")?.rating != rating || weapon.damageEffects.some(e => e.statuses.has(id))) return;
+        await args.actor.addCondition(id, value && { "wrath-and-glory": { value } });
+    };
+  IgnoreHeavy: |
+    if (args.item.type != "weapon") return;
+    let heavy = args.item.system.traits.list.findIndex(t => t.name == "heavy");
+    if (heavy >= 0) args.item.system.traits.list.splice(heavy, 1);
+  ExtendRange: |
+    for (let [band, extra] of Object.entries({ short: 3, medium: 6, long: 9 })) if (Number(args.item.system.range[band])) args.item.system.range[band] = Number(args.item.system.range[band]) + extra;
+
+  # ---- Durations
+  UntilSourceTurn: |
+    // "Until the start of X's next turn"
+    let source = this.effect.sourceActor;
+    if (source && args.combat.combatant?.actor?.uuid == source.uuid) await this.effect.delete();
+  UntilSourceTurnEnds: |
+    // "Until the end of X's next turn"
+    let source = this.effect.sourceActor;
+    if (source && args.combat.combatant?.actor?.uuid == source.uuid) await this.effect.setFlag("world", "nextTurn", true);
+    else if (this.effect.getFlag("world", "nextTurn")) await this.effect.delete();
+
+  RestoredToLife: |
+    // This effect's name holds the roll needed and the Wounds left, e.g. The Phoenix Reborn [4+: 1d3 + 2]
+    let [needed, left] = this.effect.specifier.split("+: ");
+    let roll = await new Roll("1d6").evaluate();
+    await roll.toMessage(this.script.getChatData({ flavor: this.effect.name }));
+    if (roll.total < Number(needed)) return false;
+    left = await new Roll(left.replace("Tier", game.settings.get("wrath-and-glory", "tier"))).evaluate();
+    for (let condition of ["dead", "dying"]) if (this.actor.hasCondition(condition)) await this.actor.removeCondition(condition);
+    await this.actor.update({ "system.combat.wounds.value": Math.max(0, this.actor.system.combat.wounds.max - left.total) });
+    return false;
+  MortalFromNameOnHit: |
+    // Mortal Wounds on top of the attack's damage. The dice are in this effect's name
+    let dice = this.effect.specifier.replace("Tier", game.settings.get("wrath-and-glory", "tier"));
+    args.modifiers.mortal.push({ label: this.effect.name, value: (await new Roll(dice).evaluate()).total });
+
+  ExaltedMortal: |
+    let exalted = args.damageRoll?.result.dice.filter(d => d.result == 6).length || 0;
+    if (exalted) args.modifiers.mortal.push({ label: this.effect.name, value: exalted });
+  MeleeExaltedMortal: |
+    let exalted = args.damageRoll?.result.dice.filter(d => d.result == 6).length || 0;
+    if (args.test?.weapon?.isMelee && exalted) args.modifiers.mortal.push({ label: this.effect.name, value: exalted });
+
+  # ---- The scripts of weapon traits, for a psychic power: the system does not run the traits of a power (fault 18).
+  # Agonising is the system's own script, the others are those of scripts/TGInitialisation.js
+  Agonising: |
+    if (!args.actor.hasCondition("exhausted")) args.modifiers.shock.push({ label: this.script.label, value: args.wounds });
+  Corrupting: |
+    let exalted = args.damageRoll?.result.dice.filter(d => d.result == 6).length || 0;
+    if (!exalted || args.actor.system.corruption == undefined) return;
+    args.updateObj["system.corruption.current"] = args.actor.system.corruption.current + exalted;
+    args.report.breakdown.push(`<strong>${this.script.label}</strong>: +${exalted} Corruption`);
+  Grav: args.fields.ed.value += Math.ceil(args.target.system.combat.resilience.total / 2);
+  GravStaggers: |
+    if (args.wounds || args.shock || args.mortal) await args.actor.addCondition("staggered");
+
+  # ---- Psychic Mastery tests
+  ComplicationOnSix: |
+    // Wrath Dice that roll 6 are Complications as well
+    if (args.testData.skill != "psychicMastery" || !args.result.dice.some(d => d.isWrath && d.result == 6)) return;
+    args.result.isWrathComplication = true;
+    args.result.text[this.effect.id] = { label: this.effect.name, description: "A Wrath Die rolled 6: Complication" };
+
+rules:
+  # ---- Determination abilities, matched on their printed wording
+  DetMortalWounds:
+    types: [ability]
+    # Armour with the Power Field trait does this by itself. A Shadow Field stops doing it once it fails, see drukhari.yml
+    unlessArmour: powerField
+    text: (may|can) roll Determination against Mortal Wounds|Daemonic Aura|Determination may be rolled against Mortal Wounds|vs Mortal Wounds|may cancel Mortal Wounds
+    skip: With a Slabshield|Shadow Field|^Warp Field
+    ability: determination
+    effects:
+      - scripts:
+          - { trigger: preTakeDamage, label: Determination against Mortal Wounds, script: $MortalDetermination }
+  DetIgnoreShock:
+    types: [ability]
+    skip: Shadow Field|^Warp Field
+    text: Disgustingly Resilient|(ignored|negated) (instead of|rather than)( being)? convert(ed)?|ignored, not converted to Shock|not suffer Shock (when rolling Determination|for wounds negated)|does not cost Shock|no Shock or Ruin cost
+    ability: determination
+    effects:
+      - scripts:
+          - { trigger: dialog, label: Ignore Shock, script: $IgnoreShock, hide: $NotDetermination, activate: $IsDetermination }
+  DetRecoverShock:
+    types: [ability]
+    text: (regain(s|ing)?|recover(s|ing)?) 1 Shock for (every|each) Exalted Icon|Each Exalted Icon (rolled recovers|restores) 1 Shock
+    ability: determination
+    effects:
+      - scripts:
+          - { trigger: takeDamage, label: Recover Shock, script: $RecoverShock }
+  DetAddED:
+    types: [ability]
+    text: additional dice equal to the ED of the attack
+    ability: determination
+    effects:
+      - scripts:
+          - { trigger: dialog, label: Add the attack's ED, script: $AddAttackED, hide: $NotDetermination, activate: $IsDetermination }
+
+  # ---- Ruin at the start of the turn
+  StartTurnRuin:
+    types: [talent, gear]
+    text: ^(\([^)]*\) |This may only be given to an? .{1,30} Adversary\. )?At the start of each of .{1,60} turns?,? (gain 1 Ruin|add 1 to Ruin)
+    effects:
+      - scripts:
+          - { trigger: startTurn, label: Gain Ruin, script: $GainRuin }
+  StartTurnRuin1d3:
+    types: [talent]
+    text: ^At the start of each of .{1,60} turns?,? add 1d3 to Ruin
+    effects:
+      - scripts:
+          - { trigger: startTurn, label: Gain Ruin, script: $GainRuin1d3 }
+
+  # ---- Common talents
+  MonstrousTerror:
+    rules: [Monstrous Creature]
+    text: immune to the Fear, Terror, Pinned,? and Staggered conditions
+    effects:
+      - immune: [fear, terror, pinned, staggered]
+  Monstrous:
+    rules: [Monstrous Creature]
+    text: immune to the Fear, Pinned,? and Staggered conditions
+    effects:
+      - immune: [fear, pinned, staggered]
+  SecondStrike:
+    rules: [Second Strike]
+    text: (reduces the DN of a melee Multi-Attack by 2|reduces? the Multi-Attack Penalty by 2)
+    skip: two Dual Blades|If armed with two
+    effects:
+      - scripts:
+          - { trigger: dialog, label: Multi-Attack, script: $MultiAttackLess2, hide: return !args.weapon?.isMelee || !(args.context.multi > 1);, activate: return true; }
+  UnbridledViolence:
+    rules: [Unbridled Violence, Slasha]
+    effects:
+      - scripts:
+          - { trigger: dialog, label: Reduced Multi-Attack Penalty, script: $MultiAttackLess2, hide: $NotMulti, activate: $IsMulti }
+  SecondStrikeWithTwoBlades:
+    # Drazhar and the Klaivex, "when wielding two Dual Blades". The profile is named after them
+    rules: [Second Strike]
+    text: two Dual Blades
+    scripts: [{ trigger: dialog, label: Multi-Attack, script: $MultiAttackLess2, hide: return !args.weapon?.isMelee || !(args.context.multi > 1);, activate: return args.weapon.name.includes("2 Dual Blades"); }]
+  BloodForTheBloodGod:
+    rules: [Blood for the Blood God]
+    text: ^The Threat becomes Frenzied when within 8m of an enemy who is Bleeding
+    effects:
+      - { condition: frenzied, transfer: self }
+  DetRerollOnes:
+    ability: determination
+    skipActors: [Rubric Marine] # All is Dust says it already
+    text: re-?roll(ing)? (all |any )?(rolls of 1|1s|(dice|die) (which|that) rolls? (a )?1)|dice which roll 1s? may be re-rolled
+    scripts: [{ note: May re-roll 1s, when: determination }]
+  DetRerollFailures:
+    ability: determination
+    text: re-?roll(ing)? any failures
+    scripts: [{ note: May re-roll failures, when: determination }]
+  DetRerollTier:
+    ability: determination
+    text: re-?roll (a number of dice equal to the game's Tier|up to Tier dice)
+    scripts: [{ note: "May re-roll dice equal to the game's Tier", when: determination }]
+  GainRuinTest:
+    # "Make a Tech test with a DN of 3. If successful, add 1 to Ruin"
+    types: [ability]
+    text: Tech test with a DN of 3\. If successful, add 1 to Ruin
+    set: { test: { self: true, dn: 3, type: skill, specification: tech } }
+    effects:
+      - transfer: item
+        scripts:
+          - trigger: rollTest
+            label: Gain Ruin on a Success
+            script: |
+              if (!args.result.isSuccess) return;
+              $GainRuin
+
+  TechRepairs:
+    # "Tech test (DN 3)" that restores 1 Wound, +1 for each Exalted Icon shifted
+    types: [ability]
+    text: Tech Test (\(DN ?3\)|with a DN of 3\.) .*1 Wound,? (plus )?(\+1|one additional Wound) (per|for each)
+    set: { test: { self: true, dn: 3, type: skill, specification: tech } }
+    effects: [{ transfer: item, scripts: [{ trigger: rollTest, label: Restore a Wound, script: $HealOneWound }] }]
+  MedicaeTest:
+    types: [ability]
+    text: Medicae Test \(DN ?3\) .*1 Wound,? \+1 per
+    set: { test: { self: true, dn: 3, type: skill, specification: medicae } }
+    effects: [{ transfer: item, scripts: [{ trigger: rollTest, label: Heal a Wound, script: $HealOneWound }] }]
+  MedicReaction:
+    types: [ability]
+    text: attempt a DN ?5 Medicae test; on success, the patient recovers 1 Wound
+    set: { test: { self: true, dn: 5, type: skill, specification: medicae } }
+    effects: [{ transfer: item, scripts: [{ trigger: rollTest, label: Recover 1 Wound, script: $HealOneWound }] }]
+  LeadersPresence:
+    # "CADIAN allies within 6m may use the Officer's Conviction and Resolve scores instead of their own"
+    text: "^(\\S+(?: MILITARUM)?) allies within (\\d+)m may use (?:\\S+ ){1,4}(?:Conviction and Resolve|Resolve and Conviction) scores"
+    effects:
+      - transfer: { aura: "{2}", ally: "{1}" }
+        scripts:
+          - { trigger: dialog, label: "Use the Leader's Resolve", script: $UseLeaderResolve, hide: $HideLeaderResolve, activate: return true; }
+          - { trigger: dialog, label: "Use the Leader's Conviction", script: $UseLeaderConviction, hide: $HideLeaderConviction, activate: return true; }
+
+  # ---- Printed in more than one book
+  AvalancheOfMuscle:
+    rules: [Avalanche of Muscle]
+    effects:
+      - scripts:
+          - { trigger: dialog, label: Avalanche of Muscle, script: $TierDice, hide: $NotMelee, activate: return args.fields.charging; }
+  SkullsForTheSkullThrone:
+    rules: [Skulls for the Skull Throne]
+    text: 3 Glory
+    scripts: [{ note: "Critical Hit: improve it as if 3 Glory had been spent", when: attack, if: args.result.isWrathCritical }]
+  BrassStampede:
+    rules: [Brass Stampede]
+    scripts: [{ gain: mortal, when: melee, ruin: 1 }]
+  BrazenHide:
+    rules: [Brazen Hide, Revoltingly Resilient]
+    text: Tier
+    scripts: [{ note: "May re-roll dice equal to the game's Tier", when: determination }]
+  FromWhenceTheBloodFlows:
+    rules: [From Whence the Blood Flows]
+    scripts: [{ crit: bleeding }]
+  GloryOfBattle:
+    rules: [Glory of Battle]
+    scripts:
+      - trigger: dialog
+        label: Enemies within 3m
+        hide: $NotMulti
+        activate: $IsMulti
+        script: |
+          let self = args.actor.getActiveTokens()[0]?.document;
+          if (!self) return;
+          let near = t => canvas.grid.measurePath([{ x: self.x, y: self.y }, { x: t.document.x, y: t.document.y }], { gridSpaces: true }).distance <= 3;
+          let off = canvas.tokens.placeables.filter(t => t.actor && !t.actor.sameSideAs(args.actor) && near(t)).length;
+          $TakeOffPenalty
+  VirulentTouch:
+    rules: [Virulent Touch]
+    scripts:
+      - trigger: applyDamage
+        label: Minimum Wounds
+        script: if (args.test?.weapon?.isMelee && !args.report.determination) args.wounds = Math.max(args.wounds, game.settings.get("wrath-and-glory", "tier"));
+  LordOfKhorne:
+    rules: [Lord of Khorne]
+    text: DAEMON
+    transfer: { aura: 6, filter: 'return !this.actor.hasKeyword("KHORNE") || !this.actor.hasKeyword("DAEMON") || !this.actor.sameSideAs(this.effect.sourceActor);' }
+    scripts: [{ note: May re-roll 1s, when: attack }]
+  LordOfNurgle:
+    rules: [Lord of Nurgle]
+    text: DAEMON
+    transfer: { aura: 6, filter: 'return !this.actor.hasKeyword("NURGLE") || !this.actor.hasKeyword("DAEMON") || !this.actor.sameSideAs(this.effect.sourceActor);' }
+    scripts: [{ note: May re-roll 1s, when: attack }]
+  LordOfSlaanesh:
+    rules: [Lord of Slaanesh]
+    text: DAEMON
+    transfer: { aura: 6, filter: 'return !this.actor.hasKeyword("SLAANESH") || !this.actor.hasKeyword("DAEMON") || !this.actor.sameSideAs(this.effect.sourceActor);' }
+    scripts: [{ note: May re-roll 1s, when: attack }]
+  LordOfTzeentch:
+    rules: [Lord of Tzeentch]
+    text: DAEMON
+    transfer: { aura: 6, filter: 'return !this.actor.hasKeyword("TZEENTCH") || !this.actor.hasKeyword("DAEMON") || !this.actor.sameSideAs(this.effect.sourceActor);' }
+    scripts: [{ note: May re-roll 1s, when: attack }]
+  PrinceOfChaos:
+    rules: [Prince of Chaos]
+    text: DAEMON
+    transfer: { aura: 6, filter: 'return !this.actor.hasKeyword("DAEMON") || !this.actor.sameSideAs(this.effect.sourceActor);' }
+    scripts: [{ note: May re-roll 1s, when: attack }]
+  Deadshot:
+    rules: [Deadshot, Mark of the Incomparable Hunter]
+    effects:
+      - scripts:
+          - { trigger: dialog, label: Called Shot while Aiming, script: "[Script.ime58RCjvZ2u1LNH]", hide: "[Script.QD4ZJ2Sd9iITaEib]", activate: "[Script.ff5frSeyo5vLemR4]" }
+  FavouredOfKhaine:
+    rules: [Favoured of Khaine, Ancient Warrior]
+    text: maximum of 5 Wounds in any single Round
+    effects:
+      - name: "Favoured of Khaine [5]"
+        scripts:
+          - { trigger: takeDamage, label: Maximum Wounds a Round, script: $MaxWoundsPerRound }
+          - { trigger: takeDamage, label: No Shock, script: $NoShock }
+  # The system stores Salvo as a number, so a rolled one is added when the attack is made
+  DiceSalvo:
+    types: [weapon]
+    match: .
+    text: \bSalvo (\d*d\d+)\.
+    name: "Salvo [{1}]"
+    transfer: item
+    scripts:
+      - trigger: preRollWeaponTest
+        label: Roll the Salvo Rating
+        script: |
+          let times = Number(args.testData.salvo == "fullAuto") + Number(args.testData.range == "short" && !!args.actor.items.getName("Dakka! Dakka! Dakka!"));
+          if (!times) return;
+          let roll = await new Roll(this.effect.specifier).evaluate();
+          args.testData.pool += roll.total * times;
+          this.script.message(`Salvo ${this.effect.specifier}: ${roll.total}. Added ${roll.total * times} dice`);

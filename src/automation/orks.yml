@@ -1,0 +1,869 @@
+# Orks
+folders: "^Orks"
+scripts:
+  NearGhazghkull: |
+    let self = this.actor.getActiveTokens()[0]?.document;
+    if (!self) return false;
+    let near = t => canvas.grid.measurePath([{ x: self.x, y: self.y }, { x: t.document.x, y: t.document.y }], { gridSpaces: true }).distance <= 3;
+    return canvas.tokens.placeables.some(t => t.document.name.includes("Ghazghkull") && near(t));
+  OutsideForceField: |
+    let mek = (this.effect.sourceActor || this.actor).getActiveTokens()[0];
+    let attacker = args.actor?.getActiveTokens()[0];
+    if (!mek || !attacker) return false;
+    return canvas.grid.measurePath([{ x: mek.document.x, y: mek.document.y }, { x: attacker.document.x, y: attacker.document.y }], { gridSpaces: true }).distance > 6;
+  AgainstResolve: |
+    $FullResolve
+    args.fields.difficulty = resolve(args.target);
+  NoResolve: return !args.target?.system.combat.resolve?.total; // a vehicle has none
+  ExaltedMeleeDice: |
+    let exalted = args.result.dice.filter(d => d.result == 6).length;
+    if (!args.weapon?.isMelee || !exalted || args.testData.edit.pool > 0) return;
+    Hooks.once("renderChatMessageHTML", () => args.edit({ pool: exalted }));
+
+rules:
+  SquigHound:
+    rules: [Squig Hound]
+    effects:
+      - transfer: { aura: 3, filter: 'return !this.actor.hasKeyword("GRETCHIN")' }
+        changes: [[system.combat.resolve.bonus, add, 2]]
+  SquigzGoneWild:
+    rules: [Squigz Gone Wild]
+    effects:
+      - { condition: frenzied, transfer: self }
+  BeastSnagga:
+    rules: [Beast Snagga]
+    effects:
+      - scripts:
+          - { trigger: dialog, label: Attacking Monster or Vehicle, script: $TierDice, hide: $NotAttack }
+  MobRule:
+    rules: [Mob Rule]
+    scripts: [{ trigger: dialog, label: Mob Rule, script: args.fields.icons += Math.floor(args.actor.system.mob.value / 10);, hide: return !args.context.resolve || !(args.actor.system.mob?.value >= 10);, activate: return true; }]
+  EreWeGo:
+    rules: ["'Ere We Go!"]
+    effects:
+      - scripts:
+          - { trigger: dialog, label: Began Turn Engaged, script: args.fields.damage += 2;, hide: $NotMelee }
+  DakkaDakkaDakka:
+    rules: ["Dakka! Dakka! Dakka!"]
+    effects:
+      - scripts:
+          - { trigger: dialog, label: "Dakka! Dakka! Dakka!", script: args.fields.pool += Number(args.weapon.system.salvo) || 0;, hide: $NotRanged, activate: return args.fields.range == "short"; }
+  GetStuckIn:
+    rules: ["Get Stuck In!"]
+    text: Vulnerable
+    set: { test: { self: true, dn: null, type: skill, specification: ballisticSkill } }
+    effects:
+      - &againstResolve
+        transfer: item
+        scripts: [{ trigger: dialog, label: DN Equal to the Target's Resolve, script: $AgainstResolve, hide: $NoResolve, activate: return true; }]
+      - { condition: vulnerable 1, transfer: target }
+  Beastboss:
+    rules: [Beastboss]
+    effects:
+      - transfer: { aura: 6, filter: 'return !this.actor.hasKeyword("BEAST SNAGGA") || !this.actor.sharesKeywordGroup(this.effect.sourceActor, "CLAN");' }
+        changes: [[system.skills.weaponSkill.bonus, add, 2]]
+  Warboss:
+    rules: [Warboss]
+    effects:
+      - transfer: { aura: 6, filter: 'return !this.actor.hasKeyword("ORK") || !this.actor.sharesKeywordGroup(this.effect.sourceActor, "CLAN");' }
+        changes: [[system.skills.weaponSkill.bonus, add, 2]]
+  DaClevvaBoss:
+    rules: [Da Clevva Boss]
+    effects:
+      - transfer: { aura: 6, filter: 'return !this.actor.hasKeyword("ORK") || !this.actor.sharesKeywordGroup(this.effect.sourceActor, "CLAN");' }
+        changes: [[system.skills.weaponSkill.bonus, add, 2], [system.skills.ballisticSkill.bonus, add, 2]]
+  Speedboss:
+    rules: [Speedboss]
+    effects:
+      - transfer: { aura: 6, filter: 'return !this.actor.hasKeyword("SPEED FREEK") || !this.actor.sharesKeywordGroup(this.effect.sourceActor, "CLAN");' }
+        changes: [[system.skills.ballisticSkill.bonus, add, 2], [system.skills.pilot.bonus, add, 2]]
+  GrandWarlord:
+    rules: [Grand Warlord]
+    effects:
+      - transfer: { aura: 6, filter: 'return !this.actor.hasKeyword("ORK") || !this.actor.sameSideAs(this.effect.sourceActor);' }
+        changes: [[system.skills.weaponSkill.bonus, add, 2]]
+  TargetingSquig:
+    rules: [Targeting Squig]
+    effects:
+      - scripts:
+          - { trigger: dialog, label: Targeting Squig, script: args.fields.pool += 2;, hide: $NotRanged, activate: $IsRanged }
+  Waaagh:
+    rules: ["WAAAGH!"]
+    effects:
+      - transfer: { aura: 99, filter: 'return !this.actor.hasKeyword(["ORK", "SQUIG"])' }
+        changes: [[system.combat.speed, add, 2], [system.combat.resolve.bonus, add, 2]]
+        scripts:
+          - { trigger: startRound, label: First Round Only, script: 'if (game.combat?.round >= 2) await this.effect.delete();' }
+  MadeItBetterer:
+    # Held on the Mek and handed to the repaired vehicle by Mekaniak, so neither affects the Mek
+    rules: ["Made It Betterer!"]
+    effects:
+      - { name: Speed, transfer: other, changes: [[system.combat.speed, add, 1]] }
+      - { name: Resilience, transfer: other, changes: [[system.combat.resilience.total, add, 2], [system.combat.resilience.bonus, add, 2]] }
+  Mekaniak:
+    rules: [Mekaniak]
+    set: { test: { self: true, dn: 3, type: skill, specification: tech } }
+    effects:
+      - transfer: item
+        scripts:
+          - trigger: rollTest
+            label: Mekaniak
+            script: |
+              let target = args.targetTokens?.[0]?.actor || Array.from(game.user.targets)[0]?.actor;
+              if (!target) return this.script.notification("No target selected.", "warning");
+              if (target.type != "vehicle" && !target.hasKeyword("KAN")) return this.script.notification(`${target.name} is not a Vehicle or Kan.`, "warning");
+
+              let mek = this.actor;
+              let result = args.result;
+              let improvements = mek.items.find(i => i.name.includes("Made It Betterer"));
+
+              // Wait for the Test card, so the repair is shown after it
+              Hooks.once("renderChatMessageHTML", async () => {
+                  let wounds = target.system.combat.wounds;
+                  let exalted = result.dice.filter(d => d.result == 6).length;
+                  let formula = result.isSuccess ? `1d3 + ${mek.system.advances.tier} + ${exalted}` : "1d3";
+                  let roll = await new Roll(formula).evaluate();
+                  await roll.toMessage(this.script.getChatData({ flavor: result.isSuccess ? "Mekaniak: Wounds repaired" : "Mekaniak botched: Mortal Wounds" }));
+
+                  let value = result.isSuccess ? Math.max(0, wounds.value - roll.total) : wounds.value + roll.total;
+                  await target.update({ "system.combat.wounds.value": value });
+
+                  if (!result.isWrathCritical || !improvements) return;
+                  let choice = await foundry.applications.api.Dialog.wait({
+                      window: { title: "Made It Betterer!" },
+                      content: `<p>Wrath Critical! Improve <strong>${target.name}</strong>:</p>`,
+                      buttons: [
+                          { label: "+1 Speed", action: "Speed" },
+                          { label: "+2 Resilience", action: "Resilience" },
+                          { label: "Neither", action: "no" }
+                      ]
+                  });
+                  let effect = improvements.effects.find(e => e.name == choice);
+                  if (effect) await target.applyEffect({ effects: [effect] });
+              });
+  ThroatSlitta:
+    rules: [Throat Slitta, Throat Slittas]
+    effects:
+      - scripts:
+          - { trigger: dialog, label: Melee Surprise Attack, script: $BrutalAttack, hide: $NotMelee }
+  RedSkullKommandos:
+    # A Kommando whose [CLAN] is not filled in yet counts as a Blood Axe
+    rules: [Red Skull Kommandos]
+    transfer: { aura: 6, ally: "KOMMANDO & BLOOD AXE, BLOOD AXES, [CLAN]", includeSelf: true }
+    scripts: [{ trigger: prepareDerivedData, label: Speed, script: if (this.actor.system.combat.stealth > 0) this.actor.system.combat.speed += 2; }]
+  TraktorBlasta:
+    rules: [Traktor Blasta]
+    scripts: [{ label: Flying Target, add: { ed: 2 }, when: ranged, if: 'args.weapon.name == "Traktor Blasta" && (args.target?.hasKeyword("FLYER") || args.target?.statuses.has("flying") || args.target?.system.combat.fly > 0)' }]
+  KunninInfiltrator:
+    rules: ["Kunnin' Infiltrator", Sneaky Gitz]
+    effects:
+      - scripts:
+          - { trigger: dialog, label: Use Stealth Pool, script: $StealthPool, hide: $AfterFirstRound }
+  BloodAxe:
+    # As if in Heavy Cover, so it does not add to the cover the Ork already has
+    types: [keyword]
+    rules: [BLOOD AXE]
+    scripts:
+      - label: Ranged Attack from 18m or More
+        add: { dn: 'this.actor.statuses.has("fullCover") ? 0 : this.actor.statuses.has("halfCover") ? 1 : 2' }
+        when: ranged
+        if: args.fields.distance >= 18
+        targeter: true
+  # The other Clans. Where a named Ork prints the rule in words of its own, "text" tells the two apart
+  ClanBadMoons:
+    types: [keyword]
+    rules: [BAD MOON]
+    skipActors: [Nazdreg Ug Urdgrub]
+    scripts:
+      - trigger: prepareOwnedItemBaseData
+        label: Longer Ranges
+        script: |
+          if (args.item.type != "weapon" || !args.item.system.isRanged) return;
+          $ExtendRange
+      - { trait: [rending, 1], when: ranged, label: Rending (1) }
+  # His Stikkbomb prints neither
+  ClanBadMoonsNazdreg:
+    types: [keyword]
+    rules: [BAD MOON]
+    only: [Nazdreg Ug Urdgrub]
+    scripts:
+      - trigger: prepareOwnedItemBaseData
+        label: Longer Ranges
+        script: |
+          if (args.item.type != "weapon" || !args.item.system.isRanged || args.item.system.category == "grenade-missile") return;
+          $ExtendRange
+      - { trait: [rending, 1], when: ranged, weapon: Blast-X, label: Rending (1) }
+  ClanDeathskulls:
+    types: [keyword]
+    rules: [DEATHSKULLZ]
+    changes: [[system.combat.resilience.bonus, add, 1]]
+    scripts:
+      - { add: { pool: 1 }, when: determination }
+      - { note: "May re-roll one die, on the test or on the damage roll", when: attack }
+      - { note: May re-roll one die, when: skill, if: "!args.weapon" }
+  ClanEvilSunz:
+    types: [keyword]
+    rules: [EVIL SUNZ]
+    changes: [[system.combat.speed, add, 2]]
+  ClanGoffs:
+    types: [keyword]
+    rules: [GOFF]
+    scripts: [{ trigger: rollWeaponTest, label: Roll Again on 6, script: $ExaltedMeleeDice }]
+  ClanGoffsStrength: { types: [keyword], rules: [GOFF], text: "adds \\+1 to its Strength", changes: [[system.attributes.strength.bonus, add, 1]] }
+  ClanSnakebites:
+    types: [keyword]
+    rules: [SNAKEBITE]
+    text: owned, ridden
+    effects:
+      - scripts: [{ add: { pool: tier }, when: determination }]
+      - name: Snakebite (Squigs)
+        transfer: { target: true, ally: SQUIG }
+        scripts: [{ add: { ed: tier }, when: melee, if: charging }]
+  ThunderousImpact:
+    rules: [Thunderous Impact]
+    set: { test: { self: true, dn: null, type: skill, specification: pilot } }
+    effects:
+      - { condition: prone, transfer: target }
+  Kan:
+    rules: [Kan]
+    effects:
+      - immune: [bleeding, exhausted, poisoned]
+  PinningDakka:
+    rules: ["DAKKA!", "Give it Sum Dakka!"]
+    set: { test: { self: true, dn: null, type: skill, specification: ballisticSkill } }
+    effects:
+      - *againstResolve
+      - { condition: pinned, transfer: target }
+  ProphetOfGorkAndMork:
+    rules: [Prophet of Gork and Mork]
+    effects: [{ name: "Prophet of Gork and Mork [7]", scripts: [{ trigger: takeDamage, label: Maximum Wounds a Round, script: $MaxWoundsPerRound }] }]
+  BeastOfArmageddon:
+    # The Ruin at the start of the turn comes from StartTurnRuin in shared.yml
+    rules: [The Beast of Armageddon]
+    effects:
+      - name: The Beast of Armageddon (Aura)
+        transfer: { aura: 99, filter: 'return !this.actor.hasKeyword("IMPERIUM")' }
+        scripts:
+          - { trigger: dialog, label: Penalty to Resolve, script: args.fields.difficulty += 2;, hide: $NotResolve, activate: $IsResolve }
+  DoksOrderly:
+    # Gretchin options. Switch on for a Grot who is one
+    rules: ["Dok's Orderly"]
+    effects:
+      - disabled: true
+        transfer: { aura: 2, filter: 'return !this.actor.hasKeyword("DOK")' }
+        scripts:
+          - { note: May re-roll 1s, when: skill medicae }
+  GrotOiler:
+    rules: [Grot Oiler]
+    effects:
+      - disabled: true
+        transfer: { aura: 2, filter: 'return !this.actor.hasKeyword("MEK")' }
+        scripts:
+          - { note: May re-roll 1s, when: skill tech }
+  GrotShields:
+    rules: [Grot Shields]
+    effects:
+      - transfer: { aura: 6, filter: 'return !this.actor.hasKeyword("ORK")' }
+        scripts:
+          - { trigger: dialog, label: Grot Shields, script: args.fields.difficulty += 2;, hide: $NotAttack, activate: $IsAttack, targeter: true }
+  DaFlashiestGit:
+    rules: [Da Flashiest Git]
+    effects:
+      - transfer: { aura: 6, filter: 'return !this.actor.hasKeyword(["FREEBOOTER", "FREEBOOTERZ"])' }
+        scripts:
+          - { note: May re-roll 1s, when: attack }
+  Freebooter:
+    types: [keyword]
+    rules: [FREEBOOTER]
+    effects:
+      - transfer: { aura: 25, filter: 'return !this.actor.hasKeyword(["FREEBOOTER", "FREEBOOTERZ"])' }
+        scripts:
+          - { trigger: dialog, label: Leader Killed an Enemy This Round, script: $TierDice, hide: $NotAttack }
+  KillerReputation:
+    rules: [Killer Reputation, Killa Reputation]
+    effects:
+      - name: Killer Reputation (Enemies)
+        transfer: { aura: 3, filter: return this.actor.sameSideAs(this.effect.sourceActor); }
+        scripts:
+          - { trigger: dialog, label: Killer Reputation, script: args.fields.difficulty += 1;, hide: $NotResolve, activate: $IsResolve }
+      - name: Killer Reputation (Freebooterz)
+        transfer: { aura: 6, filter: 'return !this.actor.hasKeyword(["FREEBOOTER", "FREEBOOTERZ"])' }
+        changes: [[system.combat.resolve.bonus, add, 1]]
+  Lootin:
+    # Switch on after looting
+    rules: ["Lootin'"]
+    effects:
+      - { disabled: true, changes: [[system.combat.defence.bonus, add, -2]] }
+  OneScalpelShort:
+    rules: [One Scalpel Short of a Medpack]
+    effects:
+      - { condition: frenzied, transfer: self }
+  AccidentalFigurehead:
+    rules: [Accidental Figurehead]
+    effects:
+      - transfer: { aura: 12, filter: 'return !this.actor.hasKeyword("GRETCHIN")' }
+        scripts:
+          - { trigger: dialog, label: Use Makari's Resolve, script: $UseLeaderResolve, hide: $HideLeaderResolve, activate: return true; }
+          - { trigger: dialog, label: Use Makari's Conviction, script: $UseLeaderConviction, hide: $HideLeaderConviction, activate: return true; }
+  BestGrot:
+    rules: ["Da Boss's Best Grot"]
+    effects:
+      - scripts:
+          - trigger: dialog
+            label: Hiding Behind Ghazghkull
+            targeter: true
+            script: args.fields.difficulty += 2;
+            hide: $NotAttack
+            activate: $NearGhazghkull
+  KeepUp:
+    rules: ["Keep Up!"]
+    effects:
+      - { name: Keep Up! (Speed), disabled: true, changes: [[system.combat.speed, add, 2]] }
+      - scripts:
+          - trigger: startTurn
+            label: Check for Ghazghkull
+            script: |
+              let self = this.actor.getActiveTokens()[0]?.document;
+              if (!self) return;
+              let near = t => canvas.grid.measurePath([{ x: self.x, y: self.y }, { x: t.document.x, y: t.document.y }], { gridSpaces: true }).distance <= 3;
+              let besideGhazghkull = canvas.tokens.placeables.some(t => t.document.name.includes("Ghazghkull") && near(t));
+              await this.item.effects.find(e => e.name.includes("(Speed)")).update({ disabled: !besideGhazghkull });
+  HitEmHarder:
+    rules: ["Hit 'Em Harder!"]
+    effects:
+      - scripts:
+          - { trigger: dialog, label: "Hit 'Em Harder! (1 Ruin)", script: $TierED, hide: $NotMelee, submission: $SpendRuin }
+  Killsaw:
+    rules: [Killsaw]
+    only: [Meganob]
+    effects:
+      - transfer: item
+        scripts:
+          - { trigger: dialog, label: Two Killsaws - Single Target, script: args.fields.ed.value += 6;, hide: $IsMulti }
+          - { trigger: dialog, label: Two Killsaws - Multi-Attack, script: $MultiAttackLess2, hide: $NotMulti, activate: $IsMulti }
+  SnakebiteMozrog:
+    types: [keyword]
+    rules: [SNAKEBITE]
+    text: Big Chompa
+    effects:
+      - scripts:
+          - { trigger: prepareBaseData, label: Determination, script: 'this.actor.system.combat.determination.bonus += game.settings.get("wrath-and-glory", "tier");' }
+      # For Big Chompa, who has a sheet of his own
+      - name: Snakebite (Big Chompa)
+        transfer: { aura: 6, filter: 'return !/chompa/i.test(this.actor.name)' }
+        scripts:
+          - { trigger: dialog, label: Charging Big Chompa, script: $TierED, hide: $NotMelee, activate: return args.fields.charging; }
+  Snakebite:
+    types: [keyword]
+    rules: [SNAKEBITE]
+    text: SQUIGS within
+    effects:
+      - scripts:
+          - { trigger: prepareBaseData, label: Determination, script: 'this.actor.system.combat.determination.bonus += game.settings.get("wrath-and-glory", "tier");' }
+      - name: Snakebite (Aura)
+        transfer: { aura: 6, filter: 'return !this.actor.hasKeyword("SQUIG")' }
+        scripts:
+          - { trigger: dialog, label: Charging Squig, script: $TierED, hide: $NotMelee, activate: return args.fields.charging; }
+  BelligerentRoar:
+    rules: ["Belligerent Roar!"]
+    effects:
+      - transfer: target
+        scripts:
+          - { trigger: dialog, label: Belligerent Roar!, script: $TierDice, hide: 'return !args.skill || game.combat?.round >= 2;', activate: return true; }
+  NestOfVipers:
+    rules: [Nest of Vipers]
+    set: { test: { self: false, dn: 4, type: attribute, specification: agility } }
+    effects:
+      - transfer: target
+        scripts:
+          - trigger: immediate
+            label: 1 Mortal Wound and Poisoned
+            script: |
+              let mortal = 1;
+              $DealMortal
+              await this.actor.addCondition("poisoned", { "wrath-and-glory": { value: 4 } });
+              return false;
+  WaaaghEnergy:
+    rules: ["WAAAGH! Energy"]
+    effects:
+      - scripts:
+          - trigger: dialog
+            label: Waaagh! Energy
+            hide: $NotPsychic
+            activate: $IsPsychic
+            script: |
+              // One extra Wrath Die for every five Orks within 20m. A Mob counts as its full number
+              let self = this.actor.getActiveTokens()[0]?.document;
+              if (!self) return;
+              let near = t => canvas.grid.measurePath([{ x: self.x, y: self.y }, { x: t.document.x, y: t.document.y }], { gridSpaces: true }).distance <= 20;
+              let orks = canvas.tokens.placeables
+                  .filter(t => t.actor && t.actor != this.actor && t.actor.hasKeyword("ORK") && near(t))
+                  .reduce((total, t) => total + (t.actor.system.mob?.value || 1), 0);
+              let bonus = Math.floor(orks / 5);
+              args.fields.wrath += bonus;
+              args.fields.pool += bonus;
+  MastersLash:
+    rules: ["Master's Lash"]
+    effects:
+      - transfer: { aura: 3, filter: 'return !this.actor.hasKeyword(["SQUIG", "RUNTS", "RUNT"])' }
+        changes: [[system.combat.speed, add, 1]]
+  Distractable:
+    rules: [Distractable]
+    effects:
+      - scripts:
+          - trigger: dialog
+            label: Easily Distracted
+            script: args.fields.wrath = args.fields.pool;
+            activate: |
+              let self = this.actor.getActiveTokens()[0]?.document;
+              if (!self) return false;
+              let near = t => canvas.grid.measurePath([{ x: self.x, y: self.y }, { x: t.document.x, y: t.document.y }], { gridSpaces: true }).distance <= 6;
+              return !canvas.tokens.placeables.some(t => t.actor?.hasKeyword("RUNTHERD") && near(t));
+  TheyGetEverywhere:
+    rules: [They Get Everywhere]
+    effects:
+      - transfer: { aura: 3 }
+        scripts:
+          - { trigger: dialog, label: Snotlings in the Vehicle!, script: args.fields.wrath += Math.floor((this.effect.sourceActor?.system.mob.value || 0) / 5);, hide: return !args.skill || !(this.effect.sourceActor?.system.mob.value >= 5); }
+  SpeedFreek:
+    rules: [Speed Freek]
+    effects:
+      - scripts:
+          - { trigger: dialog, label: Mounted (+2), script: args.fields.pool += 2;, hide: return !args.context.resolve && !args.context.conviction;, activate: return true; }
+          - { trigger: dialog, label: Breakneck Speed (+3 instead), script: args.fields.pool += 1;, hide: return !args.context.resolve && !args.context.conviction; }
+  CrashinThrough:
+    rules: ["Crashin' Through"]
+    effects:
+      - scripts:
+          - { trigger: dialog, label: Crashin' Through (1 Ruin), script: args.fields.ed.value += 3; args.fields.ap.value -= 1;, hide: $NotMelee, submission: $SpendRuin }
+  CloudOfSmoke:
+    rules: [Cloud of Smoke]
+    effects:
+      - scripts:
+          - { trigger: dialog, label: Target Moved Last Turn, script: args.fields.difficulty += 2;, hide: $NotAttack, targeter: true }
+  GrotGunner:
+    rules: [Big Shoota]
+    only: [Warboss in Mega-Armour]
+    effects:
+      - name: Grot Gunner
+        transfer: item
+        scripts:
+          - { trigger: dialog, label: Grot Gunner, script: args.fields.pool = 6;, activate: return true; }
+  DaNeedForSpeed:
+    rules: ["Da Need for Speed!"]
+    effects:
+      - scripts:
+          - { trigger: dialog, label: Not Travelling at Breakneck Speed, script: args.fields.wrath += 2; }
+          - { trigger: manual, label: Travelled at Breakneck Speed, script: $GainRuin }
+  DontWannaBeHere:
+    rules: ["Don't Wanna Be Here!"]
+    set: { test: { self: true, dn: 3, type: resolve, specification: "" } }
+    effects:
+      - { condition: pinned, transfer: self }
+  Runtboss:
+    rules: [Runtboss]
+    effects:
+      - transfer: { aura: 3, filter: 'return !this.actor.hasKeyword(["SQUIG", "RUNTS", "RUNT"])' }
+        changes: [[system.combat.speed, add, 1]]
+        scripts:
+          - { trigger: dialog, label: Use Zodgrod's Resolve, script: $UseLeaderResolve, hide: $HideLeaderResolve, activate: return true; }
+  SuperRunts:
+    rules: [Super Runts]
+    effects:
+      - transfer: target
+        scripts:
+          - { trigger: dialog, label: Super Runts, script: $TierDice, hide: return !args.skill;, activate: return args.skill; }
+  BullCharge:
+    rules: [Bull Charge]
+    effects:
+      - scripts:
+          - { trigger: dialog, label: Bull Charge, script: args.fields.pool += 2;, hide: return !args.weapon || !args.fields.charging;, activate: return args.fields.charging; }
+  KustomForceField:
+    # Switch on when the Mek is using this option
+    rules: [Kustom Force Field]
+    effects:
+      - name: Kustom Force Field
+        disabled: true
+        transfer: { aura: 6, filter: 'return !this.actor.hasKeyword("ORK")', includeSelf: true }
+        scripts:
+          - trigger: dialog
+            label: Kustom Force Field
+            targeter: true
+            script: args.fields.difficulty += 2;
+            hide: return !args.weapon;
+            activate: $OutsideForceField
+          - trigger: preTakeDamage
+            label: Kustom Force Field
+            script: |
+              let mek = (this.effect.sourceActor || this.actor).getActiveTokens()[0];
+              let attacker = args.test?.actor?.getActiveTokens()[0];
+              if (!mek || !attacker) return;
+              let distance = canvas.grid.measurePath([{ x: mek.document.x, y: mek.document.y }, { x: attacker.document.x, y: attacker.document.y }], { gridSpaces: true }).distance;
+              if (distance > 6) args.modifiers.resilience.push({ label: this.effect.name, value: 2 });
+  ShokkAttackGun:
+    rules: [Shokk Attack Gun]
+    effects:
+      - transfer: item
+        scripts:
+          - trigger: rollWeaponTest
+            label: Shokk Attack Gun
+            script: |
+              let mek = this.actor;
+              let speaker = { alias: mek.name };
+
+              if (args.result.isWrathComplication) {
+                  args.result.blast = 0;
+                  let mishap = await new Roll("1d6").evaluate();
+                  await mishap.toMessage({ flavor: "Shokk Attack Gun: Malfunction!", speaker });
+                  let destroyed = mishap.total <= 2;
+                  let damage = await new Roll(destroyed ? "3d3" : "1d3").evaluate();
+                  await damage.toMessage({ flavor: "Mortal Wounds to the Mek", speaker });
+                  $Suffer
+                  await suffer(mek, damage.total);
+                  this.script.message(destroyed ? "<strong>The gun is destroyed!</strong> The Snotlings are lost in the Warp." : "The Snotlings are lost in the Warp, but the gun still works.");
+                  return;
+              }
+
+              let count = await new Roll("3d3").evaluate();
+              await count.toMessage({ flavor: "Snotlings fired (and Blast rating)", speaker });
+              args.result.blast = count.total;
+
+              let mob = 0, lost = 0, mortal = 0, lines = [];
+              for (let i = 1; i <= count.total; i++) {
+                  let roll = (await new Roll("1d6").evaluate()).total;
+                  if (roll == 1) { lost++; lines.push(`#${i}: never reappears`); continue; }
+                  if (roll <= 3) { mob++; lines.push(`#${i}: joins the frenzied mob`); continue; }
+                  let wounds = (await new Roll(roll == 6 ? "1d3 + 3" : "1d3").evaluate()).total;
+                  mortal += wounds;
+                  lines.push(`#${i}: ${roll == 6 ? "materialises inside" : "lands on"} an enemy, ${wounds} Mortal Wounds`);
+              }
+              this.script.message(`<ul><li>${lines.join("</li><li>")}</li></ul>
+                  <p><strong>${mortal} Mortal Wounds</strong>, spread evenly among enemies in the Blast.</p>
+                  <p>Frenzied mob: ${mob}. Lost: ${lost}.</p>`);
+
+  # ---- Psychic powers
+  Beastscent:
+    rules: [Beastscent]
+    effects:
+      - transfer: { area: 6 }
+        scripts:
+          - trigger: dialog
+            label: Beast Snagga Ignores Cover
+            targeter: true
+            script: 'args.fields.difficulty -= args.target.statuses.has("fullCover") ? 2 : 1;'
+            hide: 'return !args.weapon || !args.actor.hasKeyword("BEAST SNAGGA") || !["halfCover", "fullCover"].some(c => args.target?.statuses.has(c));'
+            activate: return true;
+          - { trigger: updateCombat, label: Ends on the Caster's Next Turn, script: $UntilSourceTurn }
+  FistsOfGork:
+    rules: [Fists of Gork]
+    effects:
+      - transfer: target
+        # Potency raises both the Strength and the ED
+        changes: [[system.attributes.strength.bonus, add, "@test.result.str"], [system.skills.weaponSkill.bonus, add, 2]]
+        scripts: [{ trigger: dialog, label: Fists of Gork, script: args.fields.ed.value += this.effect.sourceTest?.result.melee || 0;, hide: return !args.weapon?.isMelee || !this.effect.sourceTest?.result.melee;, activate: return true; }]
+  RoarOfMorkResolve:
+    rules: [Roar of Mork]
+    text: all enemies within range add \+2 DN to all Resolve tests
+    effects:
+      - transfer: { area: 18, filter: return this.actor.sameSideAs(this.effect.sourceActor); }
+        scripts:
+          - { trigger: dialog, label: Roar of Mork, script: args.fields.difficulty += this.effect.sourceTest?.result.dif || 2;, hide: $NotResolve, activate: $IsResolve }
+  RoarOfMorkSpeed:
+    rules: [Roar of Mork]
+    text: add \+1 to the DN of all Resolve tests
+    effects:
+      - transfer: { area: 18, filter: return this.actor.sameSideAs(this.effect.sourceActor); }
+        scripts:
+          - { trigger: dialog, label: Roar of Mork, script: args.fields.difficulty += 1;, hide: $NotResolve, activate: $IsResolve }
+  SpiritOfGork:
+    rules: [Spirit of Gork]
+    effects:
+      - transfer: target
+        changes: [[system.skills.weaponSkill.bonus, add, 2]]
+        scripts:
+          - { trigger: preApplyDamage, label: Mortal (1) Bite, script: $MeleeExaltedMortal }
+          - { trigger: updateCombat, label: Ends on the Caster's Next Turn, script: $UntilSourceTurn }
+  Warpath:
+    rules: [Warpath]
+    effects:
+      - transfer: target
+        scripts:
+          - { trigger: dialog, label: Warpath, script: args.fields.pool += this.effect.sourceTest?.result.bon || 2;, hide: $NotMelee, activate: $IsMelee }
+          - { trigger: updateCombat, label: Ends on the Caster's Next Turn, script: $UntilSourceTurn }
+  Eadbanger:
+    rules: ["'Eadbanger"]
+    effects:
+      - transfer: target
+        avoid: { value: custom, opposed: false, prevention: true, reversed: false, dn: "3", type: attribute, specification: toughness }
+        scripts:
+          - trigger: immediate
+            label: Head Explodes
+            script: |
+              let wounds = this.actor.system.combat.wounds;
+              $Suffer
+              await suffer(this.actor, this.actor.isMob ? 1 : wounds.max + 1 - wounds.value);
+              this.script.message(`<strong>${this.actor.name}</strong>'s head explodes in a shower of brains and gore!`);
+              return false;
+  MortalWoundPowers:
+    # The old "mortalWounds" field stops the item loading in W&G 8, so use the current one
+    rules: [Da Krunch, "Bitin' Jaws"]
+    set: { damage: { enabled: true, otherDamage: { mortal: 1d3, wounds: "0", shock: "0" } } }
+  DaKrunch:
+    # The Mortal Wounds are the power's damage
+    rules: [Da Krunch]
+    transfer: target
+    scripts:
+      - trigger: immediate
+        label: Prone, or Staggered if Already Prone
+        script: |
+          await this.actor.addCondition(this.actor.hasCondition("prone") ? "staggered" : "prone");
+          return false;
+  SquigglyCurse:
+    rules: [Squiggly Curse]
+    set: { damage: { enabled: true, otherDamage: { mortal: 1d3, wounds: "0", shock: "0" } } }
+    effects:
+      - transfer: item
+        scripts:
+          - { trigger: preComputeDamage, label: Add Tier, script: 'args.modifiers.mortal.push({ label: "Tier", value: this.actor.system.advances.tier });' }
+
+  # ---- Adversary Traits and Shiny Gubbinz (compendium items)
+  Roadkilla:
+    rules: [Roadkilla]
+    name: "Roadkilla [1d3]"
+    transfer: target
+    condition: prone
+    inflicts: 1d3
+    scripts:
+      - trigger: immediate
+        label: 1 Ruin
+        script: |
+          // Paid by the Ork, not by the victim
+          let source = this.effect.sourceActor;
+          if (source) await source.spend("system.resources.ruin", 1) || game.wng.RuinGloryCounter.changeCounter(-1, "ruin");
+          return false;
+  Beastgob:
+    rules: [Beastgob]
+    effects:
+      - transfer: { aura: 6, filter: 'return !this.actor.hasKeyword("SQUIG")' }
+        scripts:
+          - { trigger: dialog, label: Beastgob, script: $TierED, hide: $NotMelee, activate: $IsMelee }
+  BeasthideMantle:
+    rules: [Beasthide Mantle]
+    effects:
+      - scripts:
+          - { trigger: prepareBaseData, label: Weapon Skill, script: 'this.actor.system.skills.weaponSkill.bonus += game.settings.get("wrath-and-glory", "tier");' }
+          - { note: May re-roll failures, when: determination }
+  Bigkilla:
+    rules: [Bigkilla]
+    effects:
+      - scripts:
+          - { trigger: dialog, label: Attacking Monster or Vehicle, script: $TierDiceAndED, hide: $NotMelee }
+  DaBadskullBanna:
+    rules: [Da Badskull Banna]
+    effects:
+      - transfer: { aura: 6, filter: return this.actor.sameSideAs(this.effect.sourceActor); }
+        scripts:
+          - { trigger: dialog, label: Da Badskull Banna, script: $TierDN, hide: $NotResolve, activate: $IsResolve }
+  DaBestArmour:
+    rules: [Da Best Armour Teef Can Buy]
+    effects:
+      - scripts:
+          - { trigger: prepareBaseData, label: Resilience, script: 'this.actor.system.combat.resilience.bonus += game.settings.get("wrath-and-glory", "tier");' }
+  DaIrongob:
+    rules: [Da Irongob]
+    effects:
+      - changes: [[system.combat.resilience.bonus, add, 1], [system.skills.intimidation.bonus, add, 1]]
+      - name: Headbutt
+        transfer: target
+        scripts:
+          - trigger: immediate
+            label: Headbutt
+            script: |
+              let roll = await new Roll("1d3").evaluate();
+              let mortal = roll.total;
+              $DealMortal
+              await this.actor.addCondition("staggered");
+              this.script.message(`<strong>${this.actor.name}</strong> suffers ${roll.total} Mortal Wounds and is Staggered`);
+              return false;
+  HalfChewed:
+    rules: [Half-Chewed]
+    effects:
+      - scripts:
+          - { trigger: dialog, label: Ignore Shock, script: $IgnoreShock, hide: $NotDetermination, activate: $IsDetermination }
+  MightIsRight:
+    rules: [Might is Right]
+    effects:
+      - changes: [[system.attributes.strength.bonus, add, 2]]
+  Opportunist:
+    rules: [Opportunist]
+    text: adds 1 to Ruin each time an enemy
+    effects:
+      - scripts:
+          - { trigger: manual, label: Enemy Killed, script: $GainRuin }
+
+  # ---- More Ork rules
+  Eadbang:
+    rules: ["'Eadbang!"]
+    transfer: { area: 6, filter: 'return !this.actor.hasKeyword("ORK")' }
+    scripts:
+      - trigger: immediate
+        label: 1d3 + Tier Mortal Wounds
+        script: |
+          let roll = await new Roll(`1d3 + ${game.settings.get("wrath-and-glory", "tier")}`).evaluate();
+          let mortal = roll.total;
+          $DealMortal
+          this.script.message(`<strong>${this.actor.name}</strong> suffers ${roll.total} Mortal Wounds`);
+          return false;
+  Animosity:
+    rules: [Animosity]
+    scripts:
+      - trigger: rollTest
+        label: Infighting
+        script: |
+          if (!this.actor.isMob || !args.result.isWrathComplication) return;
+          let roll = await new Roll(`${1 + Math.floor(this.actor.mob / 10)}d3`).evaluate();
+          await this.actor.applyDamage(0, { shock: roll.total });
+          args.result.text[this.effect.id] = { label: this.effect.name, description: `The Mob suffers ${roll.total} Shock` };
+  Cowardly:
+    rules: [Cowardly]
+    text: if the Wrath die rolls a failure
+    scripts:
+      - trigger: rollTest
+        label: Wrath Die Failure
+        script: |
+          if (args.context.rollClass != "ResolveTest" || !args.result.dice.some(d => d.isWrath && d.result <= 3)) return;
+          args.result.isWrathComplication = true;
+          args.result.text[this.effect.id] = { label: this.effect.name, description: "The Wrath Die failed: Complication" };
+  CowardlyKan:
+    rules: [Cowardly]
+    text: for each other Killa Kan
+    scripts:
+      - trigger: dialog
+        label: Other Killa Kans within 12m
+        hide: $NotResolve
+        activate: return true;
+        script: |
+          let self = args.actor.getActiveTokens()[0]?.document;
+          if (!self) return;
+          let near = t => canvas.grid.measurePath([{ x: self.x, y: self.y }, { x: t.document.x, y: t.document.y }], { gridSpaces: true }).distance <= 12;
+          args.fields.pool += canvas.tokens.placeables.filter(t => t.document.id != self.id && t.actor?.name == args.actor.name && near(t)).length;
+      - { note: "The Wrath Die rolled 3 or less: this Test fails", when: resolve, if: args.result.dice.some(d => d.isWrath && d.result <= 3) }
+  DaBurnyDance:
+    rules: [Da Burny Dance]
+    scripts:
+      - trigger: dialog
+        label: Creatures On Fire
+        hide: $NotResolve
+        activate: return true;
+        script: args.fields.pool += canvas.tokens.placeables.filter(t => t.actor?.statuses.has("onfire")).length;
+  DedKilly:
+    rules: [Ded Killy]
+    scripts:
+      - trigger: dialog
+        label: Ded Killy
+        hide: $NotMulti
+        activate: $IsMulti
+        script: |
+          let ranged = args.weapon.isRanged;
+          let weapons = args.actor.itemTypes.weapon.filter(w => w.system.isEquipped && (ranged ? w.isRanged : /dread klaw/i.test(w.name)));
+          let off = 2 + weapons.length;
+          $TakeOffPenalty
+  DrillBoss:
+    rules: [Drill Boss]
+    transfer: { aura: 9, filter: 'return !/^stormboy/i.test(this.actor.name);' }
+    scripts: [{ note: May re-roll failures, when: resolve }]
+  GoffsIzDaBest:
+    rules: [Goffs Iz Da Best]
+    transfer: { aura: 6, filter: 'return !this.actor.hasKeyword("GOFF") || !this.actor.hasKeyword("ORK")' }
+    scripts: [{ note: May re-roll failures, when: melee }]
+  TankHunters:
+    rules: [Tank Hunters]
+    scripts: [{ note: May re-roll failures, when: attack, if: args.targetTokens.some(t => t.actor?.type == "vehicle") }]
+  BouncingCharge:
+    rules: [Bouncing Charge]
+    scripts: [{ gain: prone, when: melee, if: args.fields.charging && args.actor.isMob }]
+  BrutalButKunnin:
+    rules: ["Brutal But Kunnin'"]
+    scripts:
+      - trigger: rollWeaponTest
+        label: Missed a Single Enemy
+        script: |
+          if (!args.weapon?.isMelee || args.result.isSuccess || args.context.multi > 1) return;
+          $GainRuin
+  BurnItAll:
+    rules: ["Burn It All!"]
+    scripts: [{ add: { ed: 2 }, when: attack, if: /burna|cuttin/i.test(args.weapon.name), ask: true }]
+  Sawbones:
+    rules: [Sawbones]
+    set: { test: { self: true, dn: 3, type: skill, specification: medicae } }
+    transfer: item
+    scripts:
+      - trigger: rollTest
+        label: Heal the Patient
+        script: |
+          let patient = args.targetTokens?.[0]?.actor || Array.from(game.user.targets)[0]?.actor;
+          if (!patient) return this.script.notification("No target selected.", "warning");
+          let exalted = args.result.dice.filter(d => d.result == 6).length;
+          let roll = await new Roll(args.result.isSuccess ? `1d3 + ${game.settings.get("wrath-and-glory", "tier")} + ${exalted}` : "1d3").evaluate();
+          if (args.result.isSuccess) await patient.applyHealing({ wounds: Math.min(roll.total, patient.system.combat.wounds.value) }, { messageData: this.script.getChatData() });
+          $Suffer
+          if (!args.result.isSuccess) await suffer(patient, roll.total);
+          args.result.text[this.effect.id] = { label: this.effect.name, description: `${patient.name} ${args.result.isSuccess ? "heals" : "suffers"} ${roll.total} ${args.result.isSuccess ? "Wounds" : "Mortal Wounds"}` };
+  SurlyAsASquiggoth:
+    rules: [Surly as a Squiggoth]
+    transfer: self
+    scripts:
+      - trigger: immediate
+        label: Roll 1d6
+        script: |
+          let roll = await new Roll("1d6").evaluate();
+          await roll.toMessage(this.script.getChatData({ flavor: this.effect.name }));
+          if (roll.total < 4) return false;
+          let healed = await new Roll(`1d3 + ${game.settings.get("wrath-and-glory", "tier")}`).evaluate();
+          for (let condition of ["dead", "dying"]) if (this.actor.hasCondition(condition)) await this.actor.removeCondition(condition);
+          await this.actor.applyHealing({ wounds: healed.total }, { messageData: this.script.getChatData() });
+          return false;
+  WreckaRampage:
+    rules: [Wrecka Rampage]
+    scripts:
+      - trigger: applyDamage
+        label: Exalted Icon on ED
+        script: |
+          if (!args.damageRoll?.result.dice.some(d => d.result == 6)) return;
+          $GainRuin
+
+  # ---- Second pass
+  Backdraft:
+    rules: [Backdraft]
+    scripts: [{ trigger: rollTest, label: On Fire on a Complication, script: 'if (this.actor.isMob && args.result.isWrathComplication) await this.actor.addCondition("onfire");' }]
+  KannedRage:
+    rules: [Kanned Rage]
+    scripts:
+      - trigger: rollTest
+        label: Frenzied on an Icon
+        script: |
+          if (args.context.rollClass != "ResolveTest" || args.result.isSuccess) return;
+          if ((await new Roll("1d6").evaluate()).total >= 4) await this.actor.addCondition("frenzied");
+  BadInfluence: { rules: [Bad Influence], condition: frenzied, transfer: { target: true, ally: ORK } }
+  KillsawRampage:
+    rules: [Killsaw Rampage]
+    scripts:
+      - { label: Two Killsaws, penalty: 2, ask: true }
+      - { label: Two Killsaws (Single Target), add: { ed: 6 }, when: melee, ask: true }
+  Kompetitive: { rules: [Kompetitive], scripts: [{ trigger: manual, label: Hit Another Wrecka's Target, script: $GainRuin }] }
+  RampageAgain: { rules: [Rampage], scripts: [{ note: "Wrath Critical: move up to 2d3m and attack again with a different weapon", when: attack, if: args.result.isWrathCritical }] }
+
+  # ---- Bonuses the stat block already includes
+  Reluctant: { rules: [Reluctant], changes: [[system.combat.resolve.bonus, add, -2]] }
+  EasilyTerrified: { rules: [Easily Terrified], text: have a Resolve of 0, changes: [[system.combat.resolve.bonus, add, -1]] }
+
+  # ---- Determination dice the text prints beyond Toughness, as an option that ticks itself
+  ArdBioniksDice: { ability: determination, only: [Beast Snagga Boy], scripts: [{ label: "'Ard Bioniks", add: { pool: 1 }, when: determination }] }
+  DeadArd: { ability: determination, only: [Kaptin Badrukk], scripts: [{ label: "Dead 'Ard", add: { pool: 1 }, when: determination }] }
+  SuspiciouslyLuckyDice: { ability: determination, only: [Makari], scripts: [{ label: Suspiciously Lucky, add: { pool: -2 }, when: determination }] }
+  Scarper:
+    rules: [Determination]
+    only: Kommando Grot
+    scripts:
+      - { trigger: prepareDerivedData, label: Uses Stealth, script: this.actor.system.combat.determination.total = this.actor.system.skills.stealth.total; }
+      - { trigger: dialog, label: Ignore Shock, script: $IgnoreShock, hide: $NotDetermination, activate: $IsDetermination }

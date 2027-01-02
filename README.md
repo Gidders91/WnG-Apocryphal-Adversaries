@@ -6,20 +6,22 @@ A bestiary module for **Wrath & Glory** (Cubicle 7) on Foundry VTT. It converts
 the threats from Nathan Dowdell's *An Abundance of Apocryphal Adversaries* — the
 bestiary companion to *An Abundance of Apocrypha* — **with his permission**.
 
+The rules of all ten factions are **scripted**: abilities, powers, weapon traits,
+auras, Orders and more. About 430 rules stay as text for the GM: most are
+movement, extra attacks or turns, and summoning.
+
 Drop ready-to-play enemies onto the map: infantry, walkers, grav-tanks, psykers,
 C'tan, daemon primarchs and named warlords, each with weapons, talents, abilities
 and threat-tier options.
 
-**Ten factions.** 594 actors and 580 items in two compendia. The only
+**Ten factions.** 601 actors and 1,031 items in two compendia. The only
 outstanding supplement is the work-in-progress Adeptus Astartes, which will be
 added once Nathan finalises it.
 
-> Compatible with Foundry VTT **v11–v14**, verified on **v14**. Module id:
-> `wng-apocryphal-adversaries`.
+> Requires Foundry VTT **v14**. Module id: `wng-apocryphal-adversaries`.
 >
-> Wrath & Glory **8.0.0+ is Foundry v14 exclusive**, so a current system install
-> is on v14. Older Foundry generations still work with correspondingly older
-> system releases.
+> The scripted abilities need Wrath & Glory **8.1.2 or later**, which is Foundry
+> v14 only.
 >
 > Companion to
 > [An Abundance of Apocrypha](https://github.com/flippelt/WnG-Apocrypha-FoundryVTT)
@@ -44,12 +46,12 @@ https://github.com/flippelt/WnG-Apocryphal-Adversaries/releases/latest/download/
    drag threats onto the canvas.
 
 Requires the [Wrath & Glory](https://github.com/moo-man/WrathAndGlory-FoundryVTT)
-system (`wrath-and-glory`, 4.0.1+, verified on 8.1.2).
+system (`wrath-and-glory`, 8.1.2+, verified on 8.3.0).
 
 Most entries are `threat` actors. Grav-tanks, aircraft and war machines that
 the source prints as vehicles are `vehicle` actors. Adversary traits, relics and
-psychic disciplines live in the items pack — drop them onto an NPC or keep them
-as reference.
+psychic disciplines live in the items pack, in a folder for each faction — drop
+them onto an NPC or keep them as reference.
 
 ## Recommended companions
 
@@ -69,17 +71,17 @@ Install them for the full, linked experience.
 
 | Faction | Actors | Items | Highlights |
 | --- | ---: | ---: | --- |
-| Orks | 55 | 34 | Boyz through Ghazghkull; Kommandos and Wrecka Krews; Shiny Gubbinz |
-| Necrons | 39 | 38 | C'tan Shards; Annihilation Barge, Night Scythe, Monolith |
-| Tyranids | 28 | 39 | Synapse psykers; Powers of the Hive Mind; bio-weapons |
-| Drukhari | 54 | 50 | Kabals, Wych Cults, Covens, Mandrakes; Pain Tokens |
-| T'au Empire | 59 | 50 | Battlesuits, drones, Kroot and Vespid; grav-tanks |
-| Asuryani | 45 | 33 | Aspect shrines, Phoenix Lords, Engines of Vaul |
-| Daemonic Legions | 52 | 86 | Four gods and Be'Lakor; four psychic disciplines |
-| Astra Militarum | 88 | 42 | Cadia, Catachan, Krieg; Tempestus; named heroes |
+| Orks | 60 | 61 | Boyz through Ghazghkull; Kommandos and Wrecka Krews; the Clans; two psychic disciplines; Shiny Gubbinz |
+| Necrons | 39 | 63 | The Dynasties; C'tan Shards and their powers; Annihilation Barge, Night Scythe, Monolith |
+| Tyranids | 28 | 93 | Synapse psykers; Powers of the Hive Mind; bio-weapons, Bio-Artefacts and Adaptive Physiologies |
+| Drukhari | 55 | 66 | Kabals, Wych Cults, Covens, Mandrakes; Pain Tokens |
+| T'au Empire | 59 | 119 | Battlesuits, drones, Kroot and Vespid; grav-tanks; the Philosophies of War; every ranged weapon |
+| Asuryani | 46 | 46 | Aspect shrines, Phoenix Lords, Engines of Vaul |
+| Daemonic Legions | 52 | 107 | Four gods and Be'Lakor; four psychic disciplines; the Warp Storm |
+| Astra Militarum | 88 | 107 | Cadia, Catachan, Krieg; Tempestus; named heroes; Regimental Doctrines; the 18 Orders |
 | Malicious Miscellany | 63 | 27 | Slaugth, Hrud, Seraphon, Agents of the Imperium |
-| Heretic Astartes | 111 | 181 | Base legion plus Death Guard, Emperor's Children, Thousand Sons, World Eaters |
-| **Total** | **594** | **580** | |
+| Heretic Astartes | 111 | 342 | Base legion plus Death Guard, Emperor's Children, Thousand Sons, World Eaters; rules, traits and relics of every Legion and Renegade Warband |
+| **Total** | **601** | **1,031** | |
 
 Source PDF revisions and per-faction conversion notes live in
 [CONVERSION-STATUS.md](CONVERSION-STATUS.md).
@@ -100,7 +102,8 @@ npm run unpack
 ```
 
 Edit or add threats under `src/packs/`. Sources must stay **flat** in each pack
-directory — `compilePack` does not recurse into subfolders.
+directory — `compilePack` does not recurse into subfolders. A folder inside another
+names it in its `folder` field.
 
 ```bash
 npm run validate
@@ -115,6 +118,64 @@ confirm the compendium loads.
 Pack and unpack run on macOS, Linux, and Windows. LevelDB files are marked
 binary in `.gitattributes` so Git does not corrupt them with line-ending
 conversion.
+
+### Automation
+
+Abilities, talents, powers and traits are scripted from one place,
+`src/automation/`. Each rule there names the items it applies to and the effects
+they get. After changing it, or adding a threat, run:
+
+```bash
+npm run automate
+npm run validate
+npm run pack
+npm test
+```
+
+`npm test` runs every script against a stand-in for Foundry, checks a number of
+rules, and checks that `packs/` matches the sources. It needs nothing beyond
+`npm install`. Close the world first, because Foundry locks the packs.
+
+| File | Holds |
+| --- | --- |
+| `src/automation/shared.yml` | Scripts and rules used by every faction |
+| `src/automation/<faction>.yml` | One faction's rules |
+| `tools/automate.mjs` | Adds the effects to `src/packs/` and writes `scripts/library.js` |
+| `tests/` | The stand-in for Foundry, and the tests |
+| `docs/automation-notes.md` | Judgement calls, open questions, and numbers that differ from print |
+| `src/automation/wargear.yml` | Rules that the books print on a single weapon or suit of armour |
+| `scripts/library.js` | Every script, loaded by the module. Generated, so do not edit it |
+| `scripts/TGInitialisation.js` | Weapon traits: *Abundance of Apocrypha* ones such as Fleshbane, faction ones such as Gauss and Markerlight, and Flamer and dice Blast |
+| `scripts/umbral-entities.js` | Umbral Entities: switches the Resilience of Mandrakes in an area of shadow on and off, from the scene's lighting |
+
+- `npm run automate` replaces only the effects it made. Effects added by hand are
+  left alone.
+- Weapon traits need no effect of yours. For Inflict and Flamer, `npm run automate` adds
+  the Damage effects from the trait. For the others, `scripts/TGInitialisation.js` defines what each trait
+  does, including Flamer and dice Blast ratings, for every weapon in the
+  world.
+- A file's `folders` line limits its rules to that faction's outermost compendium folder, so
+  two factions can have different rules with the same name. `shared.yml` covers all.
+- Most rules need one line. These short forms, and the rest, are listed at the top of
+  `tools/automate.mjs`:
+
+  ```yaml
+  FiresOfWrath:
+    rules: [Fires of Wrath]
+    scripts: [{ add: { pool: 2 }, when: melee, if: charging }]
+  AspireToGlory:
+    rules: [Aspire to Glory]
+    transfer: { aura: 6, ally: "[LEGION]" }
+    scripts: [{ add: { ed: 2 }, when: attack }]
+  ```
+
+- Placeholder keywords such as `[LEGION]` or `[REGIMENT]` match any ally of that
+  faction, because the GM replaces them with a real name.
+- Dialog options that are not ticked by themselves need something only the GM knows,
+  such as whether the target was surprised.
+- A bonus that the source calls "included" comes from an effect on the ability that
+  prints it, not from the actor's own bonus fields, so that it can be seen and
+  switched off. `npm run stats` lists the ones that are still stored.
 
 ### Releasing
 
@@ -135,6 +196,7 @@ manually against an existing tag, with a dry-run option.
 ## Authors
 
 - [@flippelt](https://github.com/flippelt)
+- [@Gidders91](https://github.com/Gidders91) — automation
 - [Nathan Dowdell](https://twitter.com/n01h3r3) — author of *An Abundance of Apocryphal Adversaries*
 
 ## License
