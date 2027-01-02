@@ -35,7 +35,9 @@ After changing a rule or a source, in this order:
   weapon or armour, then one file per faction. The short forms are listed at the top of `tools/automate.mjs`.
 - `scripts/library.js`: generated. Do not edit it.
 - `scripts/TGInitialisation.js`: weapon traits. A weapon only needs the trait, never its own script.
-- Keep all automation in this one module.
+- The *Apocrypha* itself is automated in `wng-apocrypha`, the folder beside this one, with the same tool. Each module works alone:
+  this one never loads an item or a script from the other. `scripts/TGInitialisation.js` is the same file in both, and so are helper
+  scripts of the same name in `shared.yml`. Change both. A test in `wng-apocrypha` and one here compare them.
 
 ## Rulings
 
