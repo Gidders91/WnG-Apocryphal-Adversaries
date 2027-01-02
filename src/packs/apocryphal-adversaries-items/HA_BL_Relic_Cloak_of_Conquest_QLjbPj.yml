@@ -12,7 +12,30 @@ system:
   keywords: ""
   equipped: false
   traits: []
-effects: []
+effects:
+  - _id: szjGr8W8VElBWTm1
+    name: Cloak of Conquest [Black Legion]
+    img: modules/wng-core/assets/icons/gear/gear.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "6"
+        filter: return !this.actor.hasKeyword("BLACK LEGION") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Resolve
+          trigger: prePrepareDerivedData
+          script: "[Script.CloakofCoFg2kcn6]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: CloakOfConquest
+    _key: "!items.effects!QLjbPjRWqOyPEQqV.szjGr8W8VElBWTm1"
 ownership:
   default: 0
 flags: {}

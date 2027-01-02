@@ -465,7 +465,33 @@ items:
       requirements: ""
       description: <p>Hrud increase their Defence by +1 due to a pall of darkness. They may also re-roll 2 dice on Stealth tests.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 4MZ2gRZINsfwCCh7
+        name: Gloomshroud
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Gloomshroud
+              trigger: rollTest
+              script: "[Script.Gloomshroud0000m]"
+              options: {}
+          changes:
+            - key: system.combat.defence.bonus
+              type: add
+              value: 1
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Gloomshroud
+        _key: "!actors.items.effects!04cQGD9KPrgAsrWc.5hECeOJGI5zsQx2o.4MZ2gRZINsfwCCh7"
     folder: null
     sort: 0
     ownership:
@@ -499,7 +525,33 @@ items:
       requirements: ""
       description: <p>When the Warplock-Engineer makes an attack or attempts to activate a Psychic Power, they may add extra Wrath Dice equal to the game’s Tier.</p>
       display: true
-    effects: []
+    effects:
+      - _id: auOEvyFiJodZ1Cgx
+        name: Overcharge
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Overcharge
+              trigger: dialog
+              script: "[Script.Overcharge00000m]"
+              options:
+                hideScript: "[Script.Overcharge00000h]"
+            - label: Overcharge
+              trigger: dialog
+              script: "[Script.Overcharge00001m]"
+              options:
+                hideScript: "[Script.Overcharge00001h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Overcharge
+        _key: "!actors.items.effects!04cQGD9KPrgAsrWc.zsdF7pO4ywoAlNeQ.auOEvyFiJodZ1Cgx"
     folder: null
     sort: 0
     ownership:

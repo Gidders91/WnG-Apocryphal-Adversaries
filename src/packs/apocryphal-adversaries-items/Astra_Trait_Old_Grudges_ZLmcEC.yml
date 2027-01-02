@@ -10,7 +10,31 @@ system:
   requirements: ""
   description: <p><strong>Battlecry:</strong> Select a single Keyword possessed by an enemy. For the duration of the scene, while an allied [REGIMENT] Threat or Mob is within 6m of the Adversary, each time they make an attack against an enemy with the chosen Keyword, add +1ED to their attacks’ damage.</p>
   display: true
-effects: []
+effects:
+  - _id: 8DCsuoA9o6uBnPHC
+    name: Old Grudges
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "6"
+        filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Old Grudges (Chosen Keyword)
+          trigger: dialog
+          script: "[Script.OldGrudges00LfFL]"
+          options:
+            hideScript: "[Script.OldGrudges00000h]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: OldGrudges
+    _key: "!items.effects!ZLmcECNy7GLFYMZ3.8DCsuoA9o6uBnPHC"
 ownership:
   default: 0
 flags: {}

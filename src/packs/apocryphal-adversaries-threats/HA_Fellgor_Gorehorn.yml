@@ -464,7 +464,33 @@ items:
       requirements: ""
       description: <p>When one or more enemies are Wounded, and there’s at least one FELLGOR Threat present, add +1 to Ruin at the start of the round. FELLGOR Threats add +2 to their Resolve when one or more enemies are Wounded.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 0t0nqeuEeEWMmmXZ
+        name: Bloodsense
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: An Enemy Is Wounded
+              trigger: dialog
+              script: "[Script.Bloodsense00000m]"
+              options:
+                hideScript: "[Script.Bloodsense00000h]"
+                activateScript: "[Script.Bloodsense00000a]"
+            - label: An Enemy Is Wounded (Once a Round)
+              trigger: manual
+              script: "[Script.GainRuin00000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Bloodsense
+        _key: "!actors.items.effects!2nh5kZZYSXJFxQjy.odZGkYN8EhIUgq9F.0t0nqeuEeEWMmmXZ"
     folder: null
     sort: 0
     ownership:
@@ -498,7 +524,27 @@ items:
       requirements: ""
       description: <p>Each time this Threat inflicts damage in melee, it recovers 1d3 Wounds. This increases by +Tier if damage was inflicted by a Critical Hit.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 6heO9HMJ9lM1rbsL
+        name: Headtaker
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Recover Wounds
+              trigger: applyDamage
+              script: "[Script.GorehornHe2Hh00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: GorehornHeadtaker
+        _key: "!actors.items.effects!2nh5kZZYSXJFxQjy.17jvSaWxHpUvGBQi.6heO9HMJ9lM1rbsL"
     folder: null
     sort: 0
     ownership:

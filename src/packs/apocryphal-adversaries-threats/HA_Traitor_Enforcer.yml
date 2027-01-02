@@ -463,7 +463,32 @@ items:
       requirements: ""
       description: <p>Allied MILITARUM TRAITORIS Threats within 6m may use the Traitor Enforcer’s Resolve instead of their own.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 0oqZxk7mua9tU6RP
+        name: Forward, For the Dark Gods!
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "6"
+            filter: return !this.actor.hasKeyword(["MILITARUM TRAITORIS","HERETIC"]) || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Use the Leader's Resolve
+              trigger: dialog
+              script: "[Script.UseLeaderResolve]"
+              options:
+                hideScript: "[Script.HideLeaderResjFJ]"
+                activateScript: "[Script.LendsResolve000a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: LendsResolve
+        _key: "!actors.items.effects!SXp1taTCfTNDIN3M.gmLEYZ8spbhDYbpP.0oqZxk7mua9tU6RP"
     folder: null
     sort: 0
     ownership:
@@ -504,7 +529,34 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 6yMWqo0LAUlQiGhq
+        name: Enforce
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("MILITARUM TRAITORIS") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Enforce
+              trigger: dialog
+              script: "[Script.Enforce00000000m]"
+              options:
+                hideScript: "[Script.Enforce00000000h]"
+                activateScript: "[Script.Enforce00000000a]"
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Enforce
+        _key: "!actors.items.effects!SXp1taTCfTNDIN3M.0onC1X03DZ6YuW7x.6yMWqo0LAUlQiGhq"
     folder: null
     sort: 0
     ownership:
@@ -586,7 +638,40 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 4SruU2X3KG0Zym2h
+        name: Pinned
+        img: systems/wrath-and-glory/assets/icons/conditions/pinned.svg
+        type: base
+        system:
+          transferData:
+            type: area
+            documentType: Actor
+            area:
+              radius: "12"
+              duration: instantaneous
+            filter: return !this.actor.hasKeyword("MILITARUM TRAITORIS") || !this.actor.sameSideAs(this.effect.sourceActor);
+            avoidTest:
+              value: custom
+              opposed: false
+              prevention: true
+              reversed: false
+              dn: "3"
+              type: resolve
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("pinned");
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: EnforcerFalls
+        _key: "!actors.items.effects!SXp1taTCfTNDIN3M.EBwisnT8UktToN5E.4SruU2X3KG0Zym2h"
     folder: null
     sort: 0
     ownership:

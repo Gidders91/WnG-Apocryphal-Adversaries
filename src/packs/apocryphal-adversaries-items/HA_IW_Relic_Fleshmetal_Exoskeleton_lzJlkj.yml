@@ -12,7 +12,39 @@ system:
   keywords: ""
   equipped: false
   traits: []
-effects: []
+effects:
+  - _id: u5uYijsgePnktXJs
+    name: Fleshmetal Exoskeleton [Iron Warriors]
+    img: modules/wng-core/assets/icons/gear/gear.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Fleshmetal Exoskeleton [Iron Warriors]
+          trigger: dialog
+          script: "[Script.FleshmetalhSF00m]"
+          options:
+            hideScript: "[Script.NotDetermination]"
+            activateScript: "[Script.IsDetermination0]"
+        - label: Wounds Are Negated
+          trigger: dialog
+          script: "[Script.IgnoreShock00000]"
+          options:
+            hideScript: "[Script.NotDetermination]"
+            activateScript: "[Script.IsDetermination0]"
+        - label: Surplus Icons Heal
+          trigger: takeDamage
+          script: "[Script.SurplusIconsHeal]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: FleshmetalExoskeleton
+    _key: "!items.effects!lzJlkjB6us2aE9fZ.u5uYijsgePnktXJs"
 ownership:
   default: 0
 flags: {}

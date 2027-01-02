@@ -10,7 +10,32 @@ system:
   requirements: ""
   description: <p>IRON WARRIORS only.</p><p>Any IRON WARRIORS DAEMON ENGINE, vehicle, or CULT OF DESTRUCTION ally within 6m of the Adversary add +Tier bonus dice on all attacks.</p>
   display: true
-effects: []
+effects:
+  - _id: L4m2rB5hbNEO4uQ1
+    name: Daemonsmith [Iron Warriors]
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "6"
+        filter: return !this.actor.hasKeyword("IRON WARRIORS") || !(this.actor.type == "vehicle" || this.actor.hasKeyword(["DAEMON ENGINE", "CULT OF DESTRUCTION"])) || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Daemonsmith [Iron Warriors]
+          trigger: dialog
+          script: "[Script.Daemonsmif1NezVX]"
+          options:
+            hideScript: "[Script.Daemonsmith0000h]"
+            activateScript: "[Script.Daemonsmith0000a]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: Daemonsmith
+    _key: "!items.effects!2G958ij5xrTwOGlO.L4m2rB5hbNEO4uQ1"
 ownership:
   default: 0
 flags: {}

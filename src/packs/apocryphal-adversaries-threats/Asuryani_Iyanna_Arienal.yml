@@ -315,7 +315,29 @@ items:
     system:
       description: "<p>Stoic Endurance: Iyanna adds +1 to her Resolve, included above. (The rest of this rule is irrelevant as Iyanna has Invulnerable armour)</p>"
       group: CRAFTWORLD
-    effects: []
+    effects:
+      - _id: NE5ZxJaRBwKRC9k7
+        name: Iyanden
+        img: modules/wng-core/assets/factions/aeldari.svg
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData: []
+          changes:
+            - key: system.combat.resolve.bonus
+              type: add
+              value: 1
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: IyandenResolve
+        _key: "!actors.items.effects!QVWiNbjemy9tKfYs.AD4wHSj6J5mpps9y.NE5ZxJaRBwKRC9k7"
     folder: null
     sort: 0
     ownership:
@@ -466,7 +488,32 @@ items:
       requirements: ""
       description: <p>The Aeldari loathe and fear She Who Thirsts above all else, for in Slaanesh they see their doom made manifest.</p><p>When making a melee attack against an enemy with the SLAANESH keyword, the Threat may re-roll any failures. However, the DN of all Resolve tests attempted within 6 metres of an enemy with the SLAANESH keyword is increased by +1.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 5SK8q5hAxyBmwOlE
+        name: Ancient Doom
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ancient Doom
+              trigger: rollTest
+              script: "[Script.AncientDoom0000m]"
+              options: {}
+            - label: Within 6m of a SLAANESH Enemy
+              trigger: dialog
+              script: "[Script.AncientDoom0001m]"
+              options:
+                hideScript: "[Script.AncientDoom0001h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AncientDoom
+        _key: "!actors.items.effects!QVWiNbjemy9tKfYs.iDrSiFVl9DcTMsS5.5SK8q5hAxyBmwOlE"
     folder: null
     sort: 0
     ownership:
@@ -483,7 +530,27 @@ items:
       requirements: ""
       description: <p>This ancient suit of Rune Armour projects a barrier of force as unyielding as the wearer’s courage. The armour provides Invulnerable AR equal to the wearer’s Resolve and allows them to roll Resolve rather than Toughness for Determination. These effects are included.</p>
       display: true
-    effects: []
+    effects:
+      - _id: TUQq7EmFkn43fQvz
+        name: Armour of Vaul
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Uses Resolve
+              trigger: prepareDerivedData
+              script: "[Script.ArmourOfVaul000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ArmourOfVaul
+        _key: "!actors.items.effects!QVWiNbjemy9tKfYs.CXPvWphcOOXpU8YH.TUQq7EmFkn43fQvz"
     folder: null
     sort: 0
     ownership:
@@ -551,7 +618,27 @@ items:
       requirements: ""
       description: <p>The Asuryani have practised and honed their psychic abilities for aeons, developing a stalwart discipline bolstered by their knowledge of the dangers that lurk within the Immaterium. Aeldari Psychic powers can be found in Abundance of Apocrypha.</p><p>Any AELDARI PSYKER who triggers Perils of the Warp rolls two d6. The higher-rolling die is always the ‘tens’ digit of the d66 roll, and the lower result is the units digit. ASURYANI PSYKERS may re-roll a single Wrath Dice that rolled a Complication once per Psychic Mastery Test.</p>
       display: true
-    effects: []
+    effects:
+      - _id: kfC8BZdPMP5TF20s
+        name: The Witch Path
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: The Witch Path
+              trigger: rollTest
+              script: "[Script.TheWitchPath000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TheWitchPath
+        _key: "!actors.items.effects!QVWiNbjemy9tKfYs.MNDM09sKJrkpjyqK.kfC8BZdPMP5TF20s"
     folder: null
     sort: 0
     ownership:
@@ -633,7 +720,28 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: VVuoEezHEGiAe9Hj
+        name: Heal [1d3]
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("WRAITH CONSTRUCT") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Heal
+              trigger: immediate
+              script: "[Script.HealFromName0000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TearsOfIsha
+        _key: "!actors.items.effects!QVWiNbjemy9tKfYs.Yzg2dyBNzlXiBM2Q.VVuoEezHEGiAe9Hj"
     folder: null
     sort: 0
     ownership:

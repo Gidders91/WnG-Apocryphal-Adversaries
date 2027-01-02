@@ -350,7 +350,27 @@ items:
       base: 0
       traits: []
       invulnerable: true
-    effects: []
+    effects:
+      - _id: Uwq9L804QsgkL61D
+        name: Daemonic Aura [+1 vs ranged]
+        img: modules/wng-core/assets/icons/armour/armour.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Daemonic Aura
+              trigger: preTakeDamage
+              script: "[Script.RangedResilience]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DaemonicAura1
+        _key: "!actors.items.effects!tEFFvlLxl3qeFEdg.LrmKEcBRmvHLUFlG.Uwq9L804QsgkL61D"
     folder: null
     sort: 0
     ownership:
@@ -398,7 +418,48 @@ items:
         - name: inflict
           rating: Bleeding
       upgrades: []
-    effects: []
+    effects:
+      - _id: 6yI0FCFs9Z7nbkNH
+        name: Soul-Rending Fangs
+        img: modules/wng-core/assets/icons/weapons/melee-weapon.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Item
+          scriptData:
+            - label: Against Karanak's Prey
+              trigger: dialog
+              script: "[Script.SoulRendinobv00m]"
+              options: {}
+            - label: Mortal (2)
+              trigger: preApplyDamage
+              script: "[Script.SoulRendinobv01m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SoulRendingFangs
+        _key: "!actors.items.effects!tEFFvlLxl3qeFEdg.ETi5AtQyabDPJ8lc.6yI0FCFs9Z7nbkNH"
+      - _id: g2KRcryH10GGtQF0
+        name: Bleeding
+        img: systems/wrath-and-glory/assets/icons/conditions/bleeding.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData: []
+        disabled: false
+        transfer: true
+        statuses:
+          - bleeding
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+        _key: "!actors.items.effects!tEFFvlLxl3qeFEdg.ETi5AtQyabDPJ8lc.g2KRcryH10GGtQF0"
     folder: null
     sort: 0
     ownership:
@@ -415,7 +476,30 @@ items:
       requirements: ""
       description: <p>When an enemy fails a Resolve test within 6m of Karanak, they suffer 1d3+Tier Shock.</p>
       display: true
-    effects: []
+    effects:
+      - _id: KdSp8Qj4u0ebZhDy
+        name: Aspect of Death
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "6"
+            filter: return this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Failed Resolve Test
+              trigger: rollTest
+              script: "[Script.AspectofDqYLQ65N]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AspectOfDeath
+        _key: "!actors.items.effects!tEFFvlLxl3qeFEdg.qMJECJRDfmnKirfj.KdSp8Qj4u0ebZhDy"
     folder: null
     sort: 0
     ownership:
@@ -432,7 +516,31 @@ items:
       requirements: ""
       description: <p>The Threat becomes Frenzied when within 8m of an enemy who is Bleeding.</p>
       display: true
-    effects: []
+    effects:
+      - _id: sIo9tiej8QPe2Wwp
+        name: Frenzied
+        img: systems/wrath-and-glory/assets/icons/conditions/frenzied.svg
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            selfOnly: true
+            testIndependent: true
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("frenzied");
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: BloodForTheBloodGod
+        _key: "!actors.items.effects!tEFFvlLxl3qeFEdg.qNcSfbsa5dcOZX4b.sIo9tiej8QPe2Wwp"
     folder: null
     sort: 0
     ownership:
@@ -483,7 +591,30 @@ items:
       requirements: ""
       description: <p>While friendly Flesh Hound are within 6m, they may re-roll any ED which roll a 1. If they are attacking a PSYKER, they may instead re-roll any ED which roll a failure.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 5sbuohfwdRuAxPN2
+        name: Pack Leader
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "6"
+            filter: return !/^flesh hound/i.test(this.actor.name);
+          scriptData:
+            - label: Pack Leader
+              trigger: rollTest
+              script: "[Script.PackLeader00tDmp]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PackLeader
+        _key: "!actors.items.effects!tEFFvlLxl3qeFEdg.IZbClsAnP5bWliKw.5sbuohfwdRuAxPN2"
     folder: null
     sort: 0
     ownership:
@@ -500,7 +631,27 @@ items:
       requirements: ""
       description: <p>When Karanak makes an attack against a PSYKER, it may re-roll any ED which roll failures.</p>
       display: true
-    effects: []
+    effects:
+      - _id: y4sfgfloGniVleM3
+        name: Witch-Bane
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Witch-Bane
+              trigger: rollTest
+              script: "[Script.WitchBane000000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: WitchBane
+        _key: "!actors.items.effects!tEFFvlLxl3qeFEdg.KySRc9JpHZHDX2l0.y4sfgfloGniVleM3"
     folder: null
     sort: 0
     ownership:
@@ -666,7 +817,33 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: Eg2x1UhpIhCLc8lp
+        name: Savage Pounce
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Savage Pounce (1 Ruin)
+              trigger: dialog
+              script: "[Script.SavagePounce000m]"
+              options:
+                hideScript: "[Script.SavagePounce000h]"
+                submissionScript: "[Script.SavagePounce000s]"
+            - label: Prone
+              trigger: applyDamage
+              script: "[Script.SavagePounce001m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SavagePounce
+        _key: "!actors.items.effects!tEFFvlLxl3qeFEdg.thHSdbd83WdQvXyl.Eg2x1UhpIhCLc8lp"
     folder: null
     sort: 0
     ownership:
@@ -707,7 +884,33 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: I2tVPHZM1tMh39qi
+        name: Determination
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ignore Shock
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDetermi2jU]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DaemonicAuraShock, DetMortalWounds
+        _key: "!actors.items.effects!tEFFvlLxl3qeFEdg.PResuc5qMnZlOzED.I2tVPHZM1tMh39qi"
     folder: null
     sort: 0
     ownership:

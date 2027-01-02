@@ -42,7 +42,46 @@ system:
     - name: inflict
       rating: Poisoned 5
   upgrades: []
-effects: []
+effects:
+  - _id: DEZX45FQuDjnSzJX
+    name: Effluvior
+    img: modules/wng-core/assets/icons/weapons/ranged-weapon.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Item
+      scriptData:
+        - label: Add Strength to the Damage
+          trigger: dialog
+          script: "[Script.Effluvior000000m]"
+          options:
+            activateScript: "[Script.Effluvior000000a]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: Effluvior
+    _key: "!items.effects!Xnja1oESQ1FcB1NZ.DEZX45FQuDjnSzJX"
+  - _id: 5oGF3fGZzKdQU6Tt
+    name: Poisoned [5]
+    img: systems/wrath-and-glory/assets/icons/conditions/poisoned.svg
+    type: base
+    system:
+      transferData:
+        type: damage
+        documentType: Actor
+        filter: "if (args.documentName == \"Actor\") return args.addCondition(\"poisoned\", {\"wrath-and-glory\": {value: 5}}).then(() => true);"
+      scriptData: []
+    disabled: false
+    transfer: true
+    statuses:
+      - poisoned
+    flags:
+      wng-apocryphal-adversaries:
+        automation: Inflict
+    _key: "!items.effects!Xnja1oESQ1FcB1NZ.5oGF3fGZzKdQU6Tt"
 ownership:
   default: 0
 flags: {}

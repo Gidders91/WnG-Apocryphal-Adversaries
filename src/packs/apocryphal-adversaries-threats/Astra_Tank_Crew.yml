@@ -315,7 +315,27 @@ items:
     system:
       description: <p>Replace with the regiment keyword (Cadian, Catachan, Krieg&hellip;).</p>
       group: REGIMENT
-    effects: []
+    effects:
+      - _id: 63dHJqlSYVrWRAf8
+        name: Regiment
+        img: modules/wng-core/assets/factions/astra-militarum.svg
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Choose a Regiment
+              trigger: manual
+              script: "[Script.ChooseRegiment00]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ChooseRegiment
+        _key: "!actors.items.effects!8vowKKwg7xYz1WnD.lB1Whx9rz0QZX35x.63dHJqlSYVrWRAf8"
     folder: null
     sort: 0
     ownership:
@@ -446,7 +466,28 @@ items:
       requirements: ""
       description: <p>This Threat adds +3 to Resolve when operating an ASTRA MILITARUM vehicle.</p>
       display: true
-    effects: []
+    effects:
+      - _id: zpivTLZdP9umMnis
+        name: Iron Bulwark
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Operating a Vehicle
+              trigger: dialog
+              script: "[Script.OperatingAb1X00m]"
+              options:
+                hideScript: "[Script.OperatingAb1X00h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: OperatingATank
+        _key: "!actors.items.effects!8vowKKwg7xYz1WnD.YAY3bS0NPn1Ku7Uf.zpivTLZdP9umMnis"
     folder: null
     sort: 0
     ownership:
@@ -497,7 +538,28 @@ items:
       requirements: ""
       description: <p>In any ASTRA MILITARUM TANK, one CREW will operate the vehicle’s main turret gun (normally the first gun listed in the vehicle’s entry but check with your GM). When making an attack with this weapon, the Tank Crew gains +2 bonus dice and may fire the weapon at enemies engaged with the vehicle.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 92cI8OirRjXtg97i
+        name: Main Gunner
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Main Turret Gun
+              trigger: dialog
+              script: "[Script.MainGunner00000m]"
+              options:
+                hideScript: "[Script.MainGunner00000h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MainGunner
+        _key: "!actors.items.effects!8vowKKwg7xYz1WnD.ENVS3H5Ry4z0gAxq.92cI8OirRjXtg97i"
     folder: null
     sort: 0
     ownership:

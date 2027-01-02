@@ -541,7 +541,28 @@ items:
       requirements: ""
       description: <p>Once a mob of Orks builds up a good head of steam, their sheer momentum carries them into the fight like a green avalanche.</p><p>Once a mob of Orks builds up a good head of steam, their sheer momentum carries them into the fight like a green avalanche. The Threat adds +1 to its Speed when it takes the Charge action. Further, if the Threat begins its turn Engaged, then it adds +2 damage to its melee attacks.</p>
       display: true
-    effects: []
+    effects:
+      - _id: JUQQbhM79aYjllMa
+        name: "'Ere We Go!"
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Began Turn Engaged
+              trigger: dialog
+              script: "[Script.EreWeGo00000000m]"
+              options:
+                hideScript: "[Script.NotMelee00000000]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: EreWeGo
+        _key: "!actors.items.effects!cZz51q0HVGLUy9t7.alMVMBuufFZ2MX1h.JUQQbhM79aYjllMa"
     folder: null
     sort: 0
     ownership:
@@ -664,7 +685,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: wKz2TsV2F91nSQyM
+        name: Thick Hide
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Thick Hide
+              trigger: rollTest
+              script: "[Script.DetRerollOnes00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetRerollOnes
+        _key: "!actors.items.effects!cZz51q0HVGLUy9t7.mdKV4XmYnH81S2c0.wKz2TsV2F91nSQyM"
     folder: null
     sort: 0
     ownership:

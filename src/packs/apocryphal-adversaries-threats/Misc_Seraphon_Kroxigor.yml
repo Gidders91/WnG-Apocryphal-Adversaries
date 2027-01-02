@@ -433,7 +433,27 @@ items:
       requirements: ""
       description: <p>Seraphon may re-roll failures on Resolve and Conviction tests.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 8IbKiz4HBqKwWPXj
+        name: Cold-Blooded
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Cold-Blooded
+              trigger: rollTest
+              script: "[Script.ColdBlooded0000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ColdBlooded
+        _key: "!actors.items.effects!hI3AuskBthssvxX9.9IHH7UrSmEPhUevA.8IbKiz4HBqKwWPXj"
     folder: null
     sort: 0
     ownership:
@@ -450,7 +470,28 @@ items:
       requirements: ""
       description: <p>A Kroxigor adds +Tier to any skill test it attempts while within 6m of one or more SKINK allies.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 8Jt8IV4vAgA3oECq
+        name: Skink Guidance
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Skink within 6m
+              trigger: dialog
+              script: "[Script.SkinkGuidance00m]"
+              options:
+                hideScript: "[Script.SkinkGuidance00h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SkinkGuidance
+        _key: "!actors.items.effects!hI3AuskBthssvxX9.pRcGlnGe3mzSbOZL.8Jt8IV4vAgA3oECq"
     folder: null
     sort: 0
     ownership:
@@ -491,7 +532,30 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: qHBXryD49dgjJsbb
+        name: Frenzied
+        img: systems/wrath-and-glory/assets/icons/conditions/frenzied.svg
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            selfOnly: true
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("frenzied");
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: BecomesFrenzied
+        _key: "!actors.items.effects!hI3AuskBthssvxX9.t8otxF9XODjqY3R6.qHBXryD49dgjJsbb"
     folder: null
     sort: 0
     ownership:
@@ -532,7 +596,29 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: O6AuvGXL0A96SZO7
+        name: Heavy-scaled Skin
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Against a Ranged Attack
+              trigger: dialog
+              script: "[Script.TierDice00000000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.HeavyScale81o00a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: HeavyScaledSkin
+        _key: "!actors.items.effects!hI3AuskBthssvxX9.VgxR9QlK1JPIr13k.O6AuvGXL0A96SZO7"
     folder: null
     sort: 0
     ownership:

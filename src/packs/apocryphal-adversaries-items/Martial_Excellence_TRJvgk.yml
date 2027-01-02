@@ -34,7 +34,32 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: 6q4YU4XmCyNmxtTC
+    name: Martial Excellence
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return !this.actor.hasKeyword("WORLD EATERS") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Sustained
+          trigger: prepareOwnedItemBaseData
+          script: "[Script.MartialExc8CW00m]"
+          options: {}
+        - label: Until the End of the Round
+          trigger: endRound
+          script: "[Script.MartialExc8CW01m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: MartialExcellence
+    _key: "!items.effects!TRJvgkZSIXl3Usr7.6q4YU4XmCyNmxtTC"
 ownership:
   default: 0
 flags: {}

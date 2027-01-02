@@ -34,7 +34,34 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: YIjhIkajlFoTF7Tb
+    name: Warp Blades
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return !this.actor.hasKeyword("WORLD EATERS") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Warp Blades
+          trigger: dialog
+          script: "[Script.WarpBlades00000m]"
+          options:
+            hideScript: "[Script.WarpBlades00000h]"
+            activateScript: "[Script.WarpBlades00000a]"
+        - label: Until the End of the Round
+          trigger: endRound
+          script: "[Script.WarpBlades00001m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: WarpBlades
+    _key: "!items.effects!aG6P5O2tP0WNu8zx.YIjhIkajlFoTF7Tb"
 ownership:
   default: 0
 flags: {}

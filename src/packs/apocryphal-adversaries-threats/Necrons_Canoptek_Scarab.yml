@@ -409,7 +409,33 @@ items:
       requirements: ""
       description: <p>The frailties of flesh are a distant memory at best for the Necrons.</p><p>Necrons cannot suffer Shock. When a Necron rolls Determination, negated Wounds are ignored, rather than causing Shock.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 2U71SSVYSJFesJ60
+        name: Ancient Machines
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ancient Machines
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+            - label: Cannot Suffer Shock
+              trigger: takeDamage
+              script: "[Script.NoShock000000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AncientMachines
+        _key: "!actors.items.effects!xo5hm4yYAfTgBRJp.biQ9P1fs3DpmHib6.2U71SSVYSJFesJ60"
     folder: null
     sort: 0
     ownership:
@@ -467,7 +493,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: S48pFr1MEKNEJtI3
+        name: Mortal Wounds [1d3 + 1]
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+          scriptData:
+            - label: Mortal Wounds
+              trigger: immediate
+              script: "[Script.MortalFromName00]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SelfDestruct
+        _key: "!actors.items.effects!xo5hm4yYAfTgBRJp.sggzdeGuTWHtWQwg.S48pFr1MEKNEJtI3"
     folder: null
     sort: 0
     ownership:
@@ -549,7 +595,28 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: SkOaGIussQ7FQ1oP
+        name: Reanimation [1d6]
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            selfOnly: true
+          scriptData:
+            - label: Reanimate
+              trigger: immediate
+              script: "[Script.Reanimate0000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Reanimation
+        _key: "!actors.items.effects!xo5hm4yYAfTgBRJp.J97UPp6yEydJJyQN.SkOaGIussQ7FQ1oP"
     folder: null
     sort: 0
     ownership:
@@ -590,7 +657,28 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: vRP7Px6jtrKiiAKJ
+        name: Hungering Swarm
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Hungering Swarm (Bonus Attack)
+              trigger: dialog
+              script: "[Script.HungeringS93y00m]"
+              options:
+                hideScript: "[Script.HungeringS93y00h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: HungeringSwarm
+        _key: "!actors.items.effects!xo5hm4yYAfTgBRJp.yhaEpJri3PjDkYGy.vRP7Px6jtrKiiAKJ"
     folder: null
     sort: 0
     ownership:

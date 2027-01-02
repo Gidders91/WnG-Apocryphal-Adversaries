@@ -10,7 +10,35 @@ system:
   requirements: ""
   description: <p>Add +2 to the Archon’s Strength and +2d to all melee attacks the Archon makes.</p>
   display: true
-effects: []
+effects:
+  - _id: lIGb8HF7xG8SpJmd
+    name: Famed Savagery [Flayed Skull] (Archon)
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Famed Savagery [Flayed Skull] (Archon)
+          trigger: dialog
+          script: "[Script.FamedSavagery00m]"
+          options:
+            hideScript: "[Script.FamedSavagery00h]"
+            activateScript: "[Script.FamedSavagery00a]"
+      changes:
+        - key: system.attributes.strength.bonus
+          type: add
+          value: 2
+          phase: initial
+          priority: null
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: FamedSavagery
+    _key: "!items.effects!kd8TUcD5kmRzyu36.lIGb8HF7xG8SpJmd"
 ownership:
   default: 0
 flags: {}

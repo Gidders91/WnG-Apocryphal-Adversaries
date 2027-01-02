@@ -353,7 +353,27 @@ items:
       requirements: ""
       description: <p>A drone is immune to fear, terror, and all interaction-based skills. It can only perform simple actions in accordance with its programming or instructions given by an operator.</p>
       display: true
-    effects: []
+    effects:
+      - _id: MeGNVUlwaNxeOU9P
+        name: Artificial Intelligence
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Condition Immunity
+              trigger: preUpdateDocument
+              script: "[Script.ArtificialViY00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ArtificialIntelligence
+        _key: "!actors.items.effects!HAXIigtHOYasSHNj.NMGz59Fyr8rTu6Ud.MeGNVUlwaNxeOU9P"
     folder: null
     sort: 0
     ownership:
@@ -370,7 +390,32 @@ items:
       requirements: ""
       description: <p>Allied characters within 5m of the Drone improve the AP of all PULSE weapons by 1 (i.e., AP – becomes AP -1, or AP -1 becomes AP -2).</p>
       display: true
-    effects: []
+    effects:
+      - _id: Ue3lodpy7F8qbJ93
+        name: Pulse Accelerator
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "5"
+            filter: return !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Pulse Accelerator
+              trigger: dialog
+              script: "[Script.PulseAcceH6HqdbL]"
+              options:
+                hideScript: "[Script.PulseAccelH6H00h]"
+                activateScript: "[Script.PulseAccelH6H00a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PulseAccelerator
+        _key: "!actors.items.effects!HAXIigtHOYasSHNj.XEXadPYffDzzRi3C.Ue3lodpy7F8qbJ93"
     folder: null
     sort: 0
     ownership:

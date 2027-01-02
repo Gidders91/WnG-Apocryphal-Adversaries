@@ -10,7 +10,30 @@ system:
   requirements: ""
   description: "<p>Any enemy who begins their turn within 7m of the Adversary must roll 1d6: on a 4, 5, or 6, that enemy suffers one Mortal Wound.</p>"
   display: true
-effects: []
+effects:
+  - _id: 597iZHCRZzyAyU7v
+    name: Foul Effluents
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "7"
+        filter: return this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Mortal Wound on a 4+
+          trigger: startTurn
+          script: "[Script.FoulEffluKPZOH32]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: AcidicDefences
+    _key: "!items.effects!1bQqUKLMGG0KQAFR.597iZHCRZzyAyU7v"
 ownership:
   default: 0
 flags: {}

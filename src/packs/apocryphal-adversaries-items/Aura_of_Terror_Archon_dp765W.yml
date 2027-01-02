@@ -10,7 +10,30 @@ system:
   requirements: ""
   description: <p>Enemies which begin their turn engaged with the Archon must pass a DN3 Fear test. This Fear effect lasts only while the creature is engaged with the Archon.</p>
   display: true
-effects: []
+effects:
+  - _id: Vu6x6drUKk2xgYof
+    name: Ancient Evil (Archon)
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "2"
+        filter: return this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Fear Test
+          trigger: startTurn
+          script: "[Script.AncientEvJCUkANI]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: AncientEvil
+    _key: "!items.effects!dp765WKKSYAEv4c9.Vu6x6drUKk2xgYof"
 ownership:
   default: 0
 flags: {}

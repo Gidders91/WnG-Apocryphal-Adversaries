@@ -420,7 +420,27 @@ items:
         - name: volatile
           rating: 1
       upgrades: []
-    effects: []
+    effects:
+      - _id: fTn34E1fioyamXyI
+        name: Salvo [2d3]
+        img: modules/wng-core/assets/icons/weapons/ranged-weapon.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Item
+          scriptData:
+            - label: Roll the Salvo Rating
+              trigger: preRollWeaponTest
+              script: "[Script.DiceSalvo000000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DiceSalvo
+        _key: "!actors.items.effects!upqYr5gt56BqNsEh.uYLNDtjp8EqOKK5H.fTn34E1fioyamXyI"
     folder: null
     sort: 0
     ownership:
@@ -469,7 +489,44 @@ items:
           rating: 5
         - name: supercharge
       upgrades: []
-    effects: []
+    effects:
+      - _id: RaUrR49UL8MYwpjS
+        name: Salvo [1d3]
+        img: modules/wng-core/assets/icons/weapons/ranged-weapon.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Item
+          scriptData:
+            - label: Roll the Salvo Rating
+              trigger: preRollWeaponTest
+              script: "[Script.DiceSalvo000000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DiceSalvo
+        _key: "!actors.items.effects!upqYr5gt56BqNsEh.4jL2vrQODkufXNHJ.RaUrR49UL8MYwpjS"
+      - _id: 4Sjm5PLGRFR1D0QN
+        name: On Fire
+        img: systems/wrath-and-glory/assets/icons/conditions/onfire.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData: []
+        disabled: false
+        transfer: true
+        statuses:
+          - onfire
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+        _key: "!actors.items.effects!upqYr5gt56BqNsEh.4jL2vrQODkufXNHJ.4Sjm5PLGRFR1D0QN"
     folder: null
     sort: 0
     ownership:
@@ -486,7 +543,33 @@ items:
       requirements: ""
       description: <p>Hrud increase their Defence by +1 due to a pall of darkness. They may also re-roll 2 dice on Stealth tests.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 0xERR8UT2141p1xk
+        name: Gloomshroud
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Gloomshroud
+              trigger: rollTest
+              script: "[Script.Gloomshroud0000m]"
+              options: {}
+          changes:
+            - key: system.combat.defence.bonus
+              type: add
+              value: 1
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Gloomshroud
+        _key: "!actors.items.effects!upqYr5gt56BqNsEh.qVthY4w1FT26C1P7.0xERR8UT2141p1xk"
     folder: null
     sort: 0
     ownership:
@@ -503,7 +586,28 @@ items:
       requirements: ""
       description: <p>When the Skryre Gunner makes a ranged attack, they may add additional Wrath dice to their pool equal to the game’s Tier. This may allow them to roll multiple Criticals or Complications (or both) on one roll.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 7joXEddqBBpoWVpz
+        name: More-More Fire!
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: More-More Fire!
+              trigger: dialog
+              script: "[Script.MoreMoreFire000m]"
+              options:
+                hideScript: "[Script.MoreMoreFire000h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MoreMoreFire
+        _key: "!actors.items.effects!upqYr5gt56BqNsEh.tT6an2VtBKTmoxQx.7joXEddqBBpoWVpz"
     folder: null
     sort: 0
     ownership:
@@ -544,7 +648,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 97YrPZwvpejKDvLr
+        name: Sustained Fire
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Sustained Fire
+              trigger: rollTest
+              script: "[Script.SustainedFire00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SustainedFire
+        _key: "!actors.items.effects!upqYr5gt56BqNsEh.O2j7osaeycuAdSrJ.97YrPZwvpejKDvLr"
     folder: null
     sort: 0
     ownership:

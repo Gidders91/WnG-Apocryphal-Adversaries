@@ -7,7 +7,31 @@ sort: 0
 system:
   description: <p>The toxins produced by Hive Fleet Gorgon’s swarm-creatures adapt with terrifying speed to any foe, agonizing and ravaging the bodies of their unfortunate victims.</p><p>Tyranids of GORGON add Inflict (Poisoned X), where X is the game’s Tier, to all their melee attacks. If their melee attacks already have the Inflict (Poisoned X) trait, increase the rating of the trait by the game’s Tier.</p>
   group: HIVE FLEET
-effects: []
+effects:
+  - _id: tqPjUOUQKfj1rVkK
+    name: Gorgon
+    img: icons/svg/biohazard.svg
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Inflict (Poisoned Tier)
+          trigger: prepareOwnedItemBaseData
+          script: "[Script.Gorgon000000000m]"
+          options: {}
+        - label: Poisoned (Tier)
+          trigger: applyDamage
+          script: "[Script.Gorgon000000001m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: Gorgon
+    _key: "!items.effects!iDHT7UZK7RH6nZDq.tqPjUOUQKfj1rVkK"
 ownership:
   default: 0
 flags: {}

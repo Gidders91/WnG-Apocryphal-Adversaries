@@ -7,7 +7,31 @@ sort: 0
 system:
   description: <p>Elysian Drop Troops.</p><p>ELYSIAN regiments tend to have the @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.pZwjgvGYtEvc9eVd]{Drop Troops} Regimental Doctrine.</p>
   group: REGIMENT
-effects: []
+effects:
+  - _id: oVyKU6nVvsAjDeny
+    name: Regimental Doctrine [Drop Troops]
+    img: modules/wng-core/assets/factions/astra-militarum.svg
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Offer Its Doctrine
+          trigger: onCreate
+          script: "[Script.OfferDoctrine000]"
+          options: {}
+        - label: Add Its Doctrine
+          trigger: manual
+          script: "[Script.AddDoctrine00000]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: RegimentElysian
+    _key: "!items.effects!KgaVW363ncNKHZQa.oVyKU6nVvsAjDeny"
 ownership:
   default: 0
 flags: {}

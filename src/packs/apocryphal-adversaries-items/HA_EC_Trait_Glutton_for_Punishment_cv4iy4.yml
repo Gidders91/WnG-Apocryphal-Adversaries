@@ -10,7 +10,27 @@ system:
   requirements: ""
   description: <p>Whenever this Adversary rolls Determination, they regain 1 Shock for every Exalted Icon rolled.</p>
   display: true
-effects: []
+effects:
+  - _id: 1PC0SQ2sPjzgqDJ6
+    name: Glutton for Punishment
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Regain Shock
+          trigger: rollTest
+          script: "[Script.GluttonForcPK00m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: GluttonForPunishment
+    _key: "!items.effects!cv4iy48uNLTGqjFP.1PC0SQ2sPjzgqDJ6"
 ownership:
   default: 0
 flags: {}

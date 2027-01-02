@@ -477,7 +477,35 @@ items:
         - name: blast
           rating: "6"
       upgrades: []
-    effects: []
+    effects:
+      - _id: 2s8x2eIHDhB8G8rr
+        name: Photon Grenade
+        img: modules/wng-core/assets/icons/weapons/ranged-weapon.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+          scriptData:
+            - label: Blinded
+              trigger: immediate
+              script: "[Script.PhotonGrenade00m]"
+              options: {}
+            - label: No Longer Blinded
+              trigger: deleteEffect
+              script: "[Script.PhotonGrenade01m]"
+              options: {}
+            - label: Until the End of Its Next Turn
+              trigger: endTurn
+              script: "[Script.PhotonGrenade02m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PhotonGrenade
+        _key: "!actors.items.effects!QaYK4lnPtQacvdVe.3myANDqE0d5zk505.2s8x2eIHDhB8G8rr"
     folder: null
     sort: 0
     ownership:
@@ -511,7 +539,27 @@ items:
       requirements: ""
       description: <p>The Ta’lissera is a T’au ceremony which bonds teams of colleagues or comrades together, whereby unity and loyalty are pledged to one another. This is commonly performed by Fire caste warriors and Earth caste work teams.</p><p>Whenever a T’AU EMPIRE Threat with this ability attempts a Resolve or Conviction test, and rolls a 6 on their Wrath die, then the test is automatically successful, regardless of how many icons were rolled.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 2bljzqD8MrCCSzCh
+        name: Ta’lissera Bonding Ritual
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Succeeds on a Wrath Critical
+              trigger: rollTest
+              script: "[Script.SucceedOnCritv5t]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TalisseraBondingRitual
+        _key: "!actors.items.effects!QaYK4lnPtQacvdVe.0BSSlQfhCuy5wQkU.2bljzqD8MrCCSzCh"
     folder: null
     sort: 0
     ownership:
@@ -528,7 +576,33 @@ items:
       requirements: ""
       description: <p>At the start of the Threat’s turn, it may select a single Mob of [SEPT] FIRE CASTE Troops within 9m. That mob may re-roll all dice which roll 1 on their next ranged attack.</p>
       display: true
-    effects: []
+    effects:
+      - _id: ye68kIaMpVhXYv2k
+        name: Target Sighted
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("FIRE CASTE") || !this.actor.sameSideAs(this.effect.sourceActor);
+            testIndependent: true
+          scriptData:
+            - label: Target Sighted
+              trigger: rollTest
+              script: "[Script.TargetSighted00m]"
+              options: {}
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TargetSighted
+        _key: "!actors.items.effects!QaYK4lnPtQacvdVe.pmgjgGAIezwU26Vf.ye68kIaMpVhXYv2k"
     folder: null
     sort: 0
     ownership:
@@ -545,7 +619,30 @@ items:
       requirements: ""
       description: <p>When allied [SEPT] FIRE CASTE Troops make a ranged attack with a PULSE weapon within 6m of this Threat, each Exalted Icon rolled on the attack allows one additional die to be rolled. These additional dice cannot themselves grant extra dice.</p>
       display: true
-    effects: []
+    effects:
+      - _id: Uwm1s5lwOER2ofFJ
+        name: Volley Fire
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "6"
+            filter: return !this.actor.hasKeyword("FIRE CASTE") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Volley Fire
+              trigger: rollTest
+              script: "[Script.VolleyFire00JD57]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: VolleyFire
+        _key: "!actors.items.effects!QaYK4lnPtQacvdVe.pDdttdX8xYndYKC2.Uwm1s5lwOER2ofFJ"
     folder: null
     sort: 0
     ownership:
@@ -586,7 +683,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: Fj4naGWZNMbB8NRK
+        name: Pulse Onslaught
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Minimum 1 Wound
+              trigger: applyDamage
+              script: "[Script.PulseOnslao9B00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PulseOnslaught
+        _key: "!actors.items.effects!QaYK4lnPtQacvdVe.1uIhM5EhWnIhlqZU.Fj4naGWZNMbB8NRK"
     folder: null
     sort: 0
     ownership:

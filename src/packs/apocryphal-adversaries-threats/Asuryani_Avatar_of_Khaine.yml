@@ -398,7 +398,24 @@ items:
           rating: On Fire
         - name: reaping
       upgrades: []
-    effects: []
+    effects:
+      - _id: 3aMKPLHxbAewdtl9
+        name: On Fire
+        img: systems/wrath-and-glory/assets/icons/conditions/onfire.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData: []
+        disabled: false
+        transfer: true
+        statuses:
+          - onfire
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+        _key: "!actors.items.effects!nzu1hkYl3955FTwN.zRO2vZ6OQX2RCS63.3aMKPLHxbAewdtl9"
     folder: null
     sort: 0
     ownership:
@@ -447,7 +464,24 @@ items:
         - name: inflict
           rating: On Fire
       upgrades: []
-    effects: []
+    effects:
+      - _id: r89O56VXHBTXUm38
+        name: On Fire
+        img: systems/wrath-and-glory/assets/icons/conditions/onfire.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData: []
+        disabled: false
+        transfer: true
+        statuses:
+          - onfire
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+        _key: "!actors.items.effects!nzu1hkYl3955FTwN.pgsv80gqHVnsh3cK.r89O56VXHBTXUm38"
     folder: null
     sort: 0
     ownership:
@@ -496,7 +530,24 @@ items:
           rating: On Fire
         - name: melta
       upgrades: []
-    effects: []
+    effects:
+      - _id: 2CXfK2Awa6is5oWO
+        name: On Fire
+        img: systems/wrath-and-glory/assets/icons/conditions/onfire.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData: []
+        disabled: false
+        transfer: true
+        statuses:
+          - onfire
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+        _key: "!actors.items.effects!nzu1hkYl3955FTwN.ZBPkc6CpmhOjJrcz.2CXfK2Awa6is5oWO"
     folder: null
     sort: 0
     ownership:
@@ -513,7 +564,32 @@ items:
       requirements: ""
       description: <p>The Aeldari loathe and fear She Who Thirsts above all else, for in Slaanesh they see their doom made manifest.</p><p>When making a melee attack against an enemy with the SLAANESH keyword, the Threat may re-roll any failures. However, the DN of all Resolve tests attempted within 6 metres of an enemy with the SLAANESH keyword is increased by +1.</p>
       display: true
-    effects: []
+    effects:
+      - _id: nITeatnL4qw8Kh6w
+        name: Ancient Doom
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ancient Doom
+              trigger: rollTest
+              script: "[Script.AncientDoom0000m]"
+              options: {}
+            - label: Within 6m of a SLAANESH Enemy
+              trigger: dialog
+              script: "[Script.AncientDoom0001m]"
+              options:
+                hideScript: "[Script.AncientDoom0001h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AncientDoom
+        _key: "!actors.items.effects!nzu1hkYl3955FTwN.LjDSFXr3tsGQYKUG.nITeatnL4qw8Kh6w"
     folder: null
     sort: 0
     ownership:
@@ -547,7 +623,30 @@ items:
       requirements: ""
       description: <p>Roll 1d6 for each creature Engaged with the Threat at the start of their turn; on a 4+ that creature gains the On Fire condition.</p>
       display: true
-    effects: []
+    effects:
+      - _id: YmC06rqtMcwEvzR3
+        name: Burning Aura
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "2"
+            filter: return this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: On Fire on a 4+
+              trigger: startTurn
+              script: "[Script.BurningAura0vnpD]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: BurningAura
+        _key: "!actors.items.effects!nzu1hkYl3955FTwN.HFhwmejk87ofA4wv.YmC06rqtMcwEvzR3"
     folder: null
     sort: 0
     ownership:
@@ -581,7 +680,27 @@ items:
       requirements: ""
       description: <p>Gain 1 Ruin at the start of each of the Avatar’s turns.</p>
       display: true
-    effects: []
+    effects:
+      - _id: AQdNbTcUUDUFb7Nt
+        name: Fragment of a God
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Gain Ruin
+              trigger: startTurn
+              script: "[Script.GainRuin00000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: GainsRuinEachTurn
+        _key: "!actors.items.effects!nzu1hkYl3955FTwN.qw5d6S2ygdSSiaFW.AQdNbTcUUDUFb7Nt"
     folder: null
     sort: 0
     ownership:
@@ -598,7 +717,38 @@ items:
       requirements: ""
       description: <p>Friendly ASURYANI Threats within 18 metres automatically pass all Resolve and Conviction tests.</p>
       display: true
-    effects: []
+    effects:
+      - _id: yZzp6Iqv7lc5n1QT
+        name: Khaine Awakened
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "18"
+            filter: return !this.actor.hasKeyword("ASURYANI") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Khaine Awakened
+              trigger: dialog
+              script: "[Script.KhaineAwaBMm6Glf]"
+              options:
+                hideScript: "[Script.KhaineAwakBMm00h]"
+                activateScript: "[Script.KhaineAwakBMm00a]"
+            - label: Khaine Awakened
+              trigger: dialog
+              script: "[Script.KhaineAwaBMm6Glf]"
+              options:
+                hideScript: "[Script.KhaineAwakBMm01h]"
+                activateScript: "[Script.KhaineAwakBMm01a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: KhaineAwakened
+        _key: "!actors.items.effects!nzu1hkYl3955FTwN.tAWnhGz2CwCAVhLo.yZzp6Iqv7lc5n1QT"
     folder: null
     sort: 0
     ownership:
@@ -632,7 +782,27 @@ items:
       requirements: ""
       description: <p>This Threat is immune to the Fear, Pinned, and Staggered conditions.</p>
       display: true
-    effects: []
+    effects:
+      - _id: HigM3FbL9bqJvuLP
+        name: Monstrous Creature
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Condition Immunity
+              trigger: preUpdateDocument
+              script: "[Script.Monstrous000000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Monstrous
+        _key: "!actors.items.effects!nzu1hkYl3955FTwN.UUXoANDaB9PkhmDl.HigM3FbL9bqJvuLP"
     folder: null
     sort: 0
     ownership:
@@ -716,7 +886,31 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 0Va8oTTNj5fTfRDT
+        name: Burning Omen [1d3]
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: area
+            documentType: Actor
+            area:
+              radius: "6"
+              duration: instantaneous
+            filter: return this.actor.uuid == this.effect.sourceActor?.uuid;
+          scriptData:
+            - label: Mortal Wounds, then a DN 3 Agility Test
+              trigger: immediate
+              script: "[Script.BurningOmen0000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: BurningOmen
+        _key: "!actors.items.effects!nzu1hkYl3955FTwN.tHSDH70MDWo083qH.0Va8oTTNj5fTfRDT"
     folder: null
     sort: 0
     ownership:
@@ -757,7 +951,33 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: SnDkMxtfoq6YRapH
+        name: Determination
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDetermi2jU]"
+              options: {}
+            - label: Ignore Shock
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds, DetIgnoreShock
+        _key: "!actors.items.effects!nzu1hkYl3955FTwN.OQ18HKAxVdJMsOus.SnDkMxtfoq6YRapH"
     folder: null
     sort: 0
     ownership:

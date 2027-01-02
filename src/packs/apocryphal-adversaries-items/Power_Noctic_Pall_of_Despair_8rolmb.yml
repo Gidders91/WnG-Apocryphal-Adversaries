@@ -45,7 +45,34 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: xMEqdb78oMdeD04z
+    name: Fear and Pinned
+    img: systems/wrath-and-glory/assets/icons/conditions/fear.svg
+    type: base
+    system:
+      transferData:
+        type: area
+        documentType: Actor
+        area:
+          radius: "10"
+          duration: instantaneous
+        filter: return this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Add Condition
+          trigger: immediate
+          script: |-
+            await this.actor.addCondition("fear");
+            await this.actor.addCondition("pinned");
+            return false;
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: PallOfDespair
+    _key: "!items.effects!8rolmbxRA2HNnxM0.xMEqdb78oMdeD04z"
 ownership:
   default: 0
 flags: {}

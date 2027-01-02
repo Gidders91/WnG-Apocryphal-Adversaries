@@ -39,7 +39,34 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: p7krXnUc0J9kp7WJ
+    name: Unstoppable Hunger
+    img: modules/wng-core/assets/icons/powers/power.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return !this.actor.hasKeyword("TYRANID") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Unstoppable Hunger
+          trigger: dialog
+          script: "[Script.UnstoppablXK500m]"
+          options:
+            hideScript: "[Script.UnstoppablXK500h]"
+            activateScript: "[Script.UnstoppablXK500a]"
+        - label: Ends on the Source's Next Turn
+          trigger: updateCombat
+          script: "[Script.UntilSourceTurn0]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: UnstoppableHunger
+    _key: "!items.effects!sYLAJZ6znAvJ0opg.p7krXnUc0J9kp7WJ"
 ownership:
   default: 0
 flags: {}

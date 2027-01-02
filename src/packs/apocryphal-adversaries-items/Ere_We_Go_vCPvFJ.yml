@@ -10,7 +10,28 @@ system:
   requirements: ""
   description: <p>Once a mob of Orks builds up a good head of steam, their sheer momentum carries them into the fight like a green avalanche.</p><p>Once a mob of Orks builds up a good head of steam, their sheer momentum carries them into the fight like a green avalanche. The Threat adds +1 to its Speed when it takes the Charge action. Further, if the Threat begins its turn Engaged, then it adds +2 damage to its melee attacks.</p>
   display: true
-effects: []
+effects:
+  - _id: ESrmasXD83qIkGC2
+    name: "'Ere We Go!"
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Began Turn Engaged
+          trigger: dialog
+          script: "[Script.EreWeGo00000000m]"
+          options:
+            hideScript: "[Script.NotMelee00000000]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: EreWeGo
+    _key: "!items.effects!vCPvFJkc2gX1JUla.ESrmasXD83qIkGC2"
 ownership:
   default: 0
 flags: {}

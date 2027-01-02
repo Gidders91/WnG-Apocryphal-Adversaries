@@ -10,7 +10,32 @@ system:
   requirements: ""
   description: <p>When an allied KROOT within 6m of this Adversary makes a ranged attack, they count as having aimed even if they moved.</p>
   display: true
-effects: []
+effects:
+  - _id: gj2bXXMEnL0f7pVe
+    name: Nomadic Hunter (Kroot)
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "6"
+        filter: return !this.actor.hasKeyword("KROOT") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Counts as Having Aimed
+          trigger: dialog
+          script: "[Script.NomadicHulPYSWqI]"
+          options:
+            hideScript: "[Script.NomadicHunter00h]"
+            activateScript: "[Script.NomadicHunter00a]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: NomadicHunter
+    _key: "!items.effects!DWZnJgSRjRVr9FmI.gj2bXXMEnL0f7pVe"
 ownership:
   default: 0
 flags: {}

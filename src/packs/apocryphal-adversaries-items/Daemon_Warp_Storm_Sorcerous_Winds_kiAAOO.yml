@@ -34,7 +34,34 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: 3982RWtM5psd4kCD
+    name: Sorcerous Winds
+    img: modules/wng-core/assets/icons/abilities/chaos.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return !this.actor.hasKeyword("TZEENTCH") || !this.actor.hasKeyword("DAEMON") || !this.actor.hasKeyword("PSYKER") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Sorcerous Winds
+          trigger: dialog
+          script: "[Script.WarpSorcermS400m]"
+          options:
+            hideScript: "[Script.WarpSorcermS400h]"
+            activateScript: "[Script.WarpSorcermS400a]"
+        - label: Until the End of the Round
+          trigger: endRound
+          script: "[Script.WarpSorcermS401m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: WarpSorcerousWinds
+    _key: "!items.effects!kiAAOOn5rUSVif1o.3982RWtM5psd4kCD"
 ownership:
   default: 0
 flags: {}

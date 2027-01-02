@@ -10,7 +10,29 @@ system:
   requirements: ""
   description: <p>As a Ruin action, the Adversary may select a number of ALPHA LEGION Threats (which may include themselves), who may immediately make a normal move and a Stealth test, gaining a Stealth Score as a result.</p>
   display: true
-effects: []
+effects:
+  - _id: 2px1A84D32bov2PW
+    name: Covert Control [Alpha Legion]
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return !this.actor.hasKeyword("ALPHA LEGION") || !this.actor.sameSideAs(this.effect.sourceActor);
+        testIndependent: true
+      scriptData:
+        - label: Stealth Test
+          trigger: immediate
+          script: "[Script.StealthTests000m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: StealthTests
+    _key: "!items.effects!UqWxWqppByPooP8M.2px1A84D32bov2PW"
 ownership:
   default: 0
 flags: {}

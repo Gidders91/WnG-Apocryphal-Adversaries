@@ -10,7 +10,28 @@ system:
   requirements: ""
   description: <p>When a [REGIMENT] Threat makes an attack with an Indirect weapon, it gains +2 bonus dice if there is a [REGIMENT] Threat with a Vox-Caster or mounted in a Sentinel within 12m of the target.</p>
   display: true
-effects: []
+effects:
+  - _id: et83I9RqqcxPhvsb
+    name: Expert Bombardiers
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Vox-Caster or Sentinel within 12m of the Target
+          trigger: dialog
+          script: "[Script.ExpertBomb49e00m]"
+          options:
+            hideScript: "[Script.ExpertBomb49e00h]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: ExpertBombardiers
+    _key: "!items.effects!hM4E7HCWEnPqqy8e.et83I9RqqcxPhvsb"
 ownership:
   default: 0
 flags: {}

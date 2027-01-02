@@ -315,7 +315,31 @@ items:
     system:
       description: <p>Of a Cadian regiment.</p><p>CADIAN regiments tend to have the @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.sfggtkDpqhocxZaW]{Born Soldiers} Regimental Doctrine.</p>
       group: REGIMENT
-    effects: []
+    effects:
+      - _id: zmR6xJPseHbVRrkB
+        name: Regimental Doctrine [Born Soldiers]
+        img: modules/wng-core/assets/factions/astra-militarum.svg
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Offer Its Doctrine
+              trigger: onCreate
+              script: "[Script.OfferDoctrine000]"
+              options: {}
+            - label: Add Its Doctrine
+              trigger: manual
+              script: "[Script.AddDoctrine00000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: RegimentCadian
+        _key: "!actors.items.effects!284mEMZ1ebtrZgUX.4JAPKhfgt7r2IPl6.zmR6xJPseHbVRrkB"
     folder: null
     sort: 0
     ownership:
@@ -499,7 +523,28 @@ items:
       requirements: ""
       description: <p>This Threat adds +3 to Resolve when operating an ASTRA MILITARUM TANK. All Tank Crew in the same vehicle may use the Threat’s Resolve and Conviction and add +2 to all of their Skill ratings.</p>
       display: true
-    effects: []
+    effects:
+      - _id: LLE4N3ZYGruE6KZb
+        name: Ace Crew
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Operating a Vehicle
+              trigger: dialog
+              script: "[Script.OperatingAb1X00m]"
+              options:
+                hideScript: "[Script.OperatingAb1X00h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: OperatingATank
+        _key: "!actors.items.effects!284mEMZ1ebtrZgUX.K1kIYJzyaxJDHHHd.LLE4N3ZYGruE6KZb"
     folder: null
     sort: 0
     ownership:
@@ -516,7 +561,27 @@ items:
       requirements: ""
       description: <p>If Pask’s TANK remains stationary, re-roll all ED which roll a failure on all damage rolls made by the vehicle’s weapons.</p>
       display: true
-    effects: []
+    effects:
+      - _id: QBLS0hB6uMonmeQb
+        name: Crack Shot
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Crack Shot
+              trigger: rollTest
+              script: "[Script.CrackShotTank00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: CrackShotTank
+        _key: "!actors.items.effects!284mEMZ1ebtrZgUX.IgMPFHqb1pQEp1Wj.QBLS0hB6uMonmeQb"
     folder: null
     sort: 0
     ownership:
@@ -796,7 +861,32 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: ajyWa0ZOLZwQSjpK
+        name: Pound Them to Dust!
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Blast
+              trigger: prepareOwnedItemBaseData
+              script: "[Script.PoundThemTxLI00m]"
+              options: {}
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PoundThemToDust
+        _key: "!actors.items.effects!284mEMZ1ebtrZgUX.01F2HZqx32V9A5ij.ajyWa0ZOLZwQSjpK"
     folder: null
     sort: 1
     ownership:
@@ -878,7 +968,34 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: qv9cTifVKS276avs
+        name: Gunners, Kill on Sight!
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Gunners, Kill on Sight!
+              trigger: dialog
+              script: "[Script.GunnersKilVKl00m]"
+              options:
+                hideScript: "[Script.GunnersKilVKl00h]"
+                activateScript: "[Script.GunnersKilVKl00a]"
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: GunnersKillOnSight
+        _key: "!actors.items.effects!284mEMZ1ebtrZgUX.mY30l4XstBIky6dJ.qv9cTifVKS276avs"
     folder: null
     sort: 3
     ownership:
@@ -1003,7 +1120,50 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: ca3uygDLEw2ryMAH
+        name: Pinning Fire!
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Pinning Fire! (Pinned)
+              trigger: dialog
+              script: ""
+              options:
+                hideScript: "[Script.PinningFire0000h]"
+                activateScript: "[Script.PinningFire0000a]"
+                submissionScript: "[Script.PinningFire0000s]"
+            - label: Pinned
+              trigger: applyDamage
+              script: "[Script.PinningFire0001m]"
+              options: {}
+            - label: Pinning Fire! (Staggered)
+              trigger: dialog
+              script: ""
+              options:
+                hideScript: "[Script.PinningFire0002h]"
+                activateScript: "[Script.PinningFire0002a]"
+                submissionScript: "[Script.PinningFire0002s]"
+            - label: Staggered
+              trigger: applyDamage
+              script: "[Script.PinningFire0003m]"
+              options: {}
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PinningFire
+        _key: "!actors.items.effects!284mEMZ1ebtrZgUX.7jrpXyLvLtszcBef.ca3uygDLEw2ryMAH"
     folder: null
     sort: 6
     ownership:

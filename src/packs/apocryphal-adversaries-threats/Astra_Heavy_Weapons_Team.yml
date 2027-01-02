@@ -315,7 +315,27 @@ items:
     system:
       description: <p>Replace with the regiment keyword (Cadian, Catachan, Krieg&hellip;).</p>
       group: REGIMENT
-    effects: []
+    effects:
+      - _id: Kv0wRY06zTjj4s76
+        name: Regiment
+        img: modules/wng-core/assets/factions/astra-militarum.svg
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Choose a Regiment
+              trigger: manual
+              script: "[Script.ChooseRegiment00]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ChooseRegiment
+        _key: "!actors.items.effects!TZ2WXrgOdQN13j27.yNbbLLq6SF5Yg8xe.Kv0wRY06zTjj4s76"
     folder: null
     sort: 0
     ownership:
@@ -627,7 +647,24 @@ items:
         - name: heavy
           rating: 6
       upgrades: []
-    effects: []
+    effects:
+      - _id: aXdWnhjeyENsKuMn
+        name: Pinned
+        img: systems/wrath-and-glory/assets/icons/conditions/pinned.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData: []
+        disabled: false
+        transfer: true
+        statuses:
+          - pinned
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+        _key: "!actors.items.effects!TZ2WXrgOdQN13j27.fj6JpFSa035m9CV4.aXdWnhjeyENsKuMn"
     folder: null
     sort: 0
     ownership:
@@ -742,7 +779,27 @@ items:
       requirements: ""
       description: <p>Heavy Weapons Troopers work in pairs, a gunner and a loader. If a gunner is killed, the loader may take over the gunner’s weapon. While the loader is within 1m of the gunner, the gunner’s heavy weapon gains the Sustained quality and the gunner may make a Salvo Attack, despite being Troops.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 9unmQO3EDc9bmFpT
+        name: Weapon Team
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Sustained
+              trigger: prepareOwnedItemBaseData
+              script: "[Script.WeaponTeam00000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: WeaponTeam
+        _key: "!actors.items.effects!TZ2WXrgOdQN13j27.Yj4FuPEt0cmLgk3v.9unmQO3EDc9bmFpT"
     folder: null
     sort: 0
     ownership:
@@ -759,7 +816,29 @@ items:
       requirements: ""
       description: <p>When their heavy weapon is braced, a heavy weapon team gains +1 Defence.</p>
       display: true
-    effects: []
+    effects:
+      - _id: zGavCtqIo8LTM1yf
+        name: Firing Position
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Braced Heavy Weapon
+              trigger: dialog
+              script: "[Script.FiringPosiReS00m]"
+              options:
+                hideScript: "[Script.FiringPosiReS00h]"
+                targeter: true
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: FiringPosition
+        _key: "!actors.items.effects!TZ2WXrgOdQN13j27.xF2D710XYCj4qI60.zGavCtqIo8LTM1yf"
     folder: null
     sort: 0
     ownership:

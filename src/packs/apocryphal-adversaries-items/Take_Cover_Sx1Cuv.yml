@@ -34,7 +34,35 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: 1n0ozgHjtsYROkDB
+    name: Take Cover!
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Take Cover!
+          trigger: dialog
+          script: "[Script.TakeCover000000m]"
+          options:
+            hideScript: "[Script.TakeCover000000h]"
+            activateScript: "[Script.TakeCover000000a]"
+            targeter: true
+        - label: Until the Start of Its Next Turn
+          trigger: startTurn
+          script: "[Script.TakeCover000001m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: TakeCover
+    _key: "!items.effects!Sx1CuvaDxpUNjTQI.1n0ozgHjtsYROkDB"
 ownership:
   default: 0
 flags: {}

@@ -10,7 +10,27 @@ system:
   requirements: ""
   description: <p>Even the least of Drukhari are experts with a blade, for any amongst their kind who do not master it are liable to find themselves slain by those who do.</p><p>When a Drukhari threat makes an attack with a melee weapon, increase the weapon’s AP by 1 (i.e., from -1 to -2) if they shift one or more Icons on the attack. This stacks with effects such as the Rending weapon trait.</p>
   display: true
-effects: []
+effects:
+  - _id: XdP3wSDdzsuJm1JX
+    name: Blade Artist [1]
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Add AP
+          trigger: preApplyDamage
+          script: "[Script.RendMelee0000000]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: BladeArtist
+    _key: "!items.effects!qm63fhlJSH9gvLxx.XdP3wSDdzsuJm1JX"
 ownership:
   default: 0
 flags: {}

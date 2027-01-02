@@ -12,7 +12,40 @@ system:
   keywords: ""
   equipped: false
   traits: []
-effects: []
+effects:
+  - _id: amkAbpTGjZNfoPZb
+    name: Sightless Helm [Black Legion]
+    img: modules/wng-core/assets/icons/gear/gear.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: CULTIST Gains BLACK LEGION
+          trigger: prePrepareDerivedData
+          script: "[Script.GainsBlackH2q00m]"
+          options: {}
+        - label: Sightless Helm [Black Legion]
+          trigger: dialog
+          script: "[Script.SightlessHelm00m]"
+          options:
+            hideScript: "[Script.SightlessHelm00h]"
+            activateScript: "[Script.SightlessHelm00a]"
+        - label: No DN Penalties
+          trigger: dialog
+          script: "[Script.SightlessHelm01m]"
+          options:
+            hideScript: "[Script.SightlessHelm01h]"
+            activateScript: "[Script.SightlessHelm01a]"
+            submissionScript: "[Script.SightlessHelm01s]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: GainsBlackLegion, SightlessHelm
+    _key: "!items.effects!eNJ2IM8Yrcgv1Bbq.amkAbpTGjZNfoPZb"
 ownership:
   default: 0
 flags: {}

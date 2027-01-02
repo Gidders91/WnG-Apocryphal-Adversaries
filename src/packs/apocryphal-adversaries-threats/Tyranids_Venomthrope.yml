@@ -397,7 +397,25 @@ items:
         - name: inflict
           rating: Poisoned 5
       upgrades: []
-    effects: []
+    effects:
+      - _id: 39ryHqdEPpJ2ooHq
+        name: Poisoned [5]
+        img: systems/wrath-and-glory/assets/icons/conditions/poisoned.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+            filter: "if (args.documentName == \"Actor\") return args.addCondition(\"poisoned\", {\"wrath-and-glory\": {value: 5}}).then(() => true);"
+          scriptData: []
+        disabled: false
+        transfer: true
+        statuses:
+          - poisoned
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+        _key: "!actors.items.effects!sYdem7RkVmjxOcSG.lPfquYL0FWNDo4PZ.39ryHqdEPpJ2ooHq"
     folder: null
     sort: 0
     ownership:
@@ -414,7 +432,27 @@ items:
       requirements: ""
       description: <p>Unless controlled or coordinated by the domineering will of the Hive Mind, many Tyranid organisms will revert to animalistic instincts.</p><p>At the start of the creature’s turn, it must pass a Resolve test (DN 3) or act according to that instinct; if the Resolve test is passed, the creature may act freely. If the creature is part of a mob, then the whole mob makes a single Resolve test.</p><p>Tyranids with the Feed instinct are driven by a voracious need to attack and consume, and they will rampage towards the nearest prey without thought for anything but sating appetites that will never be satisfied. A Tyranid with the Feed instinct becomes Frenzied.</p>
       display: true
-    effects: []
+    effects:
+      - _id: PWTj17WsuUh6TYaT
+        name: Instinctive Behaviour (Feed)
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Feed
+              trigger: startTurn
+              script: "[Script.InstinctivZ7R00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: InstinctiveFeed
+        _key: "!actors.items.effects!sYdem7RkVmjxOcSG.2PcG3TXMQY8uV2LU.PWTj17WsuUh6TYaT"
     folder: null
     sort: 0
     ownership:
@@ -431,7 +469,27 @@ items:
       requirements: ""
       description: <p>This Threat is immune to the Fear, Terror, Pinned, and Staggered conditions.</p>
       display: true
-    effects: []
+    effects:
+      - _id: tNpWkAy2A8ofUBxP
+        name: Monstrous Creature
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Condition Immunity
+              trigger: preUpdateDocument
+              script: "[Script.MonstrousTAZC00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MonstrousTerror
+        _key: "!actors.items.effects!sYdem7RkVmjxOcSG.3E7opRhW3nN6c2gF.tNpWkAy2A8ofUBxP"
     folder: null
     sort: 0
     ownership:
@@ -448,7 +506,74 @@ items:
       requirements: ""
       description: <p>Some Tyranids serve as synaptic conduits or nodal relays through which a portion of the Hive Mind’s iron will flows, overriding the natural instincts of the swarm.</p><p>Tyranids automatically pass Resolve tests if they are within 25m of a friendly Synapse Creature. Further, Tyranids within range of a Synapse Creature cannot suffer Shock, as they are driven to action without regard for fear, pain, fatigue, or the limits of their own bodies. When a Tyranid within range of a Synapse Creature rolls Determination, Wounds negated are ignored rather than being converted into Shock. Naturally, a Synapse Creature also receives these benefits, as they are always considered to be “within range of a Synapse Creature”.</p>
       display: true
-    effects: []
+    effects:
+      - _id: RyHhsITXfNg1DDnU
+        name: Synapse Creature
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "25"
+            filter: return !this.actor.hasKeyword("TYRANID") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Pass Resolve Tests
+              trigger: dialog
+              script: "[Script.SynapseCrUWYdNDH]"
+              options:
+                hideScript: "[Script.NotResolve000000]"
+                activateScript: "[Script.SynapseCreUWY00a]"
+            - label: Ignore Shock
+              trigger: dialog
+              script: "[Script.SynapseCrUWYLMVm]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+            - label: Cannot Suffer Shock
+              trigger: takeDamage
+              script: "[Script.SynapseCrUWYlmh0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SynapseCreature
+        _key: "!actors.items.effects!sYdem7RkVmjxOcSG.NraWkCEFof3DmFJq.RyHhsITXfNg1DDnU"
+      - _id: BfBDJFbGhXQ1t6G1
+        name: Synapse Creature
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Pass Resolve Tests
+              trigger: dialog
+              script: "[Script.SynapseCrUWYdNDH]"
+              options:
+                hideScript: "[Script.NotResolve000000]"
+                activateScript: "[Script.SynapseCreUWY00a]"
+            - label: Ignore Shock
+              trigger: dialog
+              script: "[Script.SynapseCrUWYLMVm]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+            - label: Cannot Suffer Shock
+              trigger: takeDamage
+              script: "[Script.SynapseCrUWYlmh0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SynapseCreature
+        _key: "!actors.items.effects!sYdem7RkVmjxOcSG.NraWkCEFof3DmFJq.BfBDJFbGhXQ1t6G1"
     folder: null
     sort: 0
     ownership:
@@ -465,7 +590,56 @@ items:
       requirements: ""
       description: <p>The Venomthrope, and all Tyranids within 15 metres of it, add +2 to their Defence as if in cover. Each Venomthrope within 15 metres increases the range by +5m.</p>
       display: true
-    effects: []
+    effects:
+      - _id: ZO9tK3hlzJnYSSqE
+        name: Shrouding Spores
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "15"
+            filter: return !this.actor.hasKeyword("TYRANID") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Shrouding Spores
+              trigger: dialog
+              script: "[Script.ShroudingqlCU1yq]"
+              options:
+                hideScript: "[Script.NotAttack0000000]"
+                activateScript: "[Script.ShroudingSqlC00a]"
+                targeter: true
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ShroudingSpores
+        _key: "!actors.items.effects!sYdem7RkVmjxOcSG.UT64ECoYLYd587Pb.ZO9tK3hlzJnYSSqE"
+      - _id: RJGaSz4wBMtkvEJU
+        name: Shrouding Spores
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Shrouding Spores
+              trigger: dialog
+              script: "[Script.ShroudingqlCU1yq]"
+              options:
+                hideScript: "[Script.NotAttack0000000]"
+                activateScript: "[Script.ShroudingSqlC00a]"
+                targeter: true
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ShroudingSpores
+        _key: "!actors.items.effects!sYdem7RkVmjxOcSG.UT64ECoYLYd587Pb.RJGaSz4wBMtkvEJU"
     folder: null
     sort: 0
     ownership:
@@ -482,7 +656,30 @@ items:
       requirements: ""
       description: <p>Every creature which lacks the TYRANID keyword within 3 metres of a Venomthrope must, at the start of their turn, must pass a Toughness Test (TN 5) or suffer the Poisoned condition. Objects and abilities which resist poisons and gases help this Toughness test.</p>
       display: true
-    effects: []
+    effects:
+      - _id: wC0R6hsX9jICyOnT
+        name: Toxic Miasma
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "3"
+            filter: return this.actor.hasKeyword("TYRANID");
+          scriptData:
+            - label: DN 5 Toughness Test
+              trigger: startTurn
+              script: "[Script.ToxicMiasma0RdwC]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Miasma
+        _key: "!actors.items.effects!sYdem7RkVmjxOcSG.F4bXpRMJhB9E1IEB.wC0R6hsX9jICyOnT"
     folder: null
     sort: 0
     ownership:
@@ -499,7 +696,47 @@ items:
       requirements: ""
       description: <p>Any creature which gains the Poisoned condition from a Venomthrope suffers 1 Mortal Wound at the start of each of their turns while so Poisoned.</p>
       display: true
-    effects: []
+    effects:
+      - _id: Rbr5VBtTVticgXWB
+        name: Deadly Toxin
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Poisoned Targets
+              trigger: applyDamage
+              script: "[Script.ApplyPoisonRider]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DeadlyToxin
+        _key: "!actors.items.effects!sYdem7RkVmjxOcSG.wkxvH8z8M8X0QiKH.Rbr5VBtTVticgXWB"
+      - _id: GjVbeuxY3ZE0G89N
+        name: Toxin [1]
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: other
+            documentType: Actor
+          scriptData:
+            - label: Toxin
+              trigger: startTurn
+              script: "[Script.PoisonRider00000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DeadlyToxin
+        _key: "!actors.items.effects!sYdem7RkVmjxOcSG.wkxvH8z8M8X0QiKH.GjVbeuxY3ZE0G89N"
     folder: null
     sort: 0
     ownership:

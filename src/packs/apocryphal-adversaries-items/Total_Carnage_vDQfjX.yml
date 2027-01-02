@@ -34,7 +34,32 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: Pdz7sgHkUm4jY9Jx
+    name: Total Carnage
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return !this.actor.hasKeyword("WORLD EATERS") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Minimum 1 Wound
+          trigger: applyDamage
+          script: "[Script.TotalCarnage000m]"
+          options: {}
+        - label: Until the End of the Round
+          trigger: endRound
+          script: "[Script.TotalCarnage001m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: TotalCarnage
+    _key: "!items.effects!vDQfjXkn2Yb9tsf6.Pdz7sgHkUm4jY9Jx"
 ownership:
   default: 0
 flags: {}

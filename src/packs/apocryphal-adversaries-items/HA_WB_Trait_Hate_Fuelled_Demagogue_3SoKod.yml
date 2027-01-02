@@ -10,7 +10,53 @@ system:
   requirements: ""
   description: <p>WORD BEARERS only. All CULTIST allies within 6m of the Adversary gain the Death to the False Emperor ability. All WORD BEARERS allies within 6m of the Adversary improve Death to the False Emperor, gaining two additional dice for each Exalted Icon rolled on melee attacks.</p>
   display: true
-effects: []
+effects:
+  - _id: eM7N7KUuvnuRDm7w
+    name: Hate-Fuelled Demagogue (CULTIST)
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "6"
+        filter: return !this.actor.hasKeyword("CULTIST") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Hate-Fuelled Demagogue (CULTIST)
+          trigger: rollTest
+          script: "[Script.HateFuellFqHDvp7]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: HateFuelledDemagogue
+    _key: "!items.effects!3SoKodv99Ke8AUpA.eM7N7KUuvnuRDm7w"
+  - _id: I6PpRyt2a2hcWsJz
+    name: Hate-Fuelled Demagogue (WORD BEARERS)
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "6"
+        filter: return !this.actor.hasKeyword("WORD BEARERS") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Hate-Fuelled Demagogue (WORD BEARERS)
+          trigger: rollTest
+          script: "[Script.HateFuelltQvbulz]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: HateFuelledDemagogue
+    _key: "!items.effects!3SoKodv99Ke8AUpA.I6PpRyt2a2hcWsJz"
 ownership:
   default: 0
 flags: {}

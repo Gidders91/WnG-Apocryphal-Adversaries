@@ -10,7 +10,33 @@ system:
   requirements: ""
   description: <p>Famed for their willingness to fight no matter the odds in the manner of the Death Korps of Krieg, or otherwise unafraid of death, the soldiers of this regiment are ready to sacrifice themselves on the field of battle in the Emperor’s name. [REGIMENT] Threats do not suffer the penalties for being Wounded and may re-roll any dice which roll 1 when rolling Determination.</p><p>@UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.PcvYVSubsj29Dyd3]{KRIEG} regiments tend to have the Cult of Sacrifice regimental doctrine.</p>
   display: true
-effects: []
+effects:
+  - _id: VEK7RBTt3MDeOoF5
+    name: Cult of Sacrifice
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Ignore Wounded Penalty
+          trigger: dialog
+          script: "[Script.IgnoreWounded000]"
+          options:
+            hideScript: "[Script.NotWounded000000]"
+            activateScript: "[Script.IsWounded0000000]"
+        - label: Cult of Sacrifice
+          trigger: rollTest
+          script: "[Script.CultOfSacrVON01m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: CultOfSacrifice
+    _key: "!items.effects!ZPYJD1Iv1JHeLGjp.VEK7RBTt3MDeOoF5"
 ownership:
   default: 0
 flags: {}

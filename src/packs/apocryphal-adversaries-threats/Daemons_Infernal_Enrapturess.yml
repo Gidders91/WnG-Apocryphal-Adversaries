@@ -350,7 +350,27 @@ items:
       base: 0
       traits: []
       invulnerable: true
-    effects: []
+    effects:
+      - _id: pdvCKEVl7vxPi6Si
+        name: Daemonic Aura [+1 vs ranged]
+        img: modules/wng-core/assets/icons/armour/armour.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Daemonic Aura
+              trigger: preTakeDamage
+              script: "[Script.RangedResilience]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DaemonicAura1
+        _key: "!actors.items.effects!a7fQwzViyBYEbZDw.CtnlzrzRGHR1FTya.pdvCKEVl7vxPi6Si"
     folder: null
     sort: 0
     ownership:
@@ -506,7 +526,27 @@ items:
       requirements: ""
       description: <p>The Threat may re-roll any dice which roll Failures on attacks and ED against targets of the AELDARI or DRUKHARI species.</p>
       display: true
-    effects: []
+    effects:
+      - _id: ZlTzWhSGXSHXHG1S
+        name: She Who Thirsts
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: She Who Thirsts
+              trigger: rollTest
+              script: "[Script.SheWhoThirsts00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SheWhoThirsts
+        _key: "!actors.items.effects!a7fQwzViyBYEbZDw.yUPnGeCc8I9kB0GL.ZlTzWhSGXSHXHG1S"
     folder: null
     sort: 0
     ownership:
@@ -557,7 +597,27 @@ items:
       requirements: ""
       description: <p>While friendly SLAANESH DAEMON Troops are within 6m, it may re-roll any ED which roll a 1.</p>
       display: true
-    effects: []
+    effects:
+      - _id: Ohiow13JAhCPtt2T
+        name: Herald of Slaanesh
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Herald of Slaanesh
+              trigger: rollTest
+              script: "[Script.HeraldReroll000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: HeraldReroll
+        _key: "!actors.items.effects!a7fQwzViyBYEbZDw.QzQbhEma3XXr71bv.Ohiow13JAhCPtt2T"
     folder: null
     sort: 0
     ownership:
@@ -574,7 +634,30 @@ items:
       requirements: ""
       description: <p>While an enemy PSYKER is within 24m of this Threat, they suffer a Complication on Psychic Mastery tests for each Wrath die which rolls 1, 2, or 3.</p>
       display: true
-    effects: []
+    effects:
+      - _id: UTxTbScw0Y8GT1LW
+        name: Discordant Disruption
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "24"
+            filter: return !this.actor.hasKeyword("PSYKER") || this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Complication on 1, 2 or 3
+              trigger: rollTest
+              script: "[Script.DiscordanhgTDSuF]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DiscordantDisruption
+        _key: "!actors.items.effects!a7fQwzViyBYEbZDw.F7vYBwzqZMsSEPWH.UTxTbScw0Y8GT1LW"
     folder: null
     sort: 0
     ownership:
@@ -658,7 +741,29 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: GjbrgmIQ4MvnoDRr
+        name: Melodic Desolation
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Use Persuasion
+              trigger: dialog
+              script: "[Script.MelodicDes9nw00m]"
+              options:
+                hideScript: "[Script.MelodicDes9nw00h]"
+                activateScript: "[Script.MelodicDes9nw00a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MelodicDesolation
+        _key: "!actors.items.effects!a7fQwzViyBYEbZDw.CFoP1BQtEK69l7K8.GjbrgmIQ4MvnoDRr"
     folder: null
     sort: 0
     ownership:
@@ -699,7 +804,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: hgTc3l5JsEPopdZ6
+        name: Harmonic Alignment
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+          scriptData:
+            - label: Roll 6d6
+              trigger: immediate
+              script: "[Script.HarmonicAlBci00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: HarmonicAlignment
+        _key: "!actors.items.effects!a7fQwzViyBYEbZDw.gIh9MYcZBIbLvmwb.hgTc3l5JsEPopdZ6"
     folder: null
     sort: 0
     ownership:
@@ -740,7 +865,30 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: WJS6oeD27mnG0CML
+        name: Impossible Elegance
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Impossible Elegance (1 Ruin)
+              trigger: dialog
+              script: "[Script.Impossiblev4I00m]"
+              options:
+                hideScript: "[Script.NotMelee00000000]"
+                submissionScript: "[Script.SpendRuin0000000]"
+                targeter: true
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ImpossibleElegance
+        _key: "!actors.items.effects!a7fQwzViyBYEbZDw.DbegaWMgbhUGoPcm.WJS6oeD27mnG0CML"
     folder: null
     sort: 0
     ownership:
@@ -781,7 +929,33 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: P41Y6KvYBrS3YlJK
+        name: Determination
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ignore Shock
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDetermi2jU]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DaemonicAuraShock, DetMortalWounds
+        _key: "!actors.items.effects!a7fQwzViyBYEbZDw.8lbBOTWz599uIqLQ.P41Y6KvYBrS3YlJK"
     folder: null
     sort: 0
     ownership:

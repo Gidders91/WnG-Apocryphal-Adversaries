@@ -337,7 +337,27 @@ items:
       base: 0
       traits: []
       invulnerable: true
-    effects: []
+    effects:
+      - _id: fX7DZTr2zpYC2O0T
+        name: Daemonic Aura [+1 vs ranged]
+        img: modules/wng-core/assets/icons/armour/armour.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Daemonic Aura
+              trigger: preTakeDamage
+              script: "[Script.RangedResilience]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DaemonicAura1
+        _key: "!actors.items.effects!lsC5QE8AqOxFLprB.op2khXehGjh1NiWz.fX7DZTr2zpYC2O0T"
     folder: null
     sort: 0
     ownership:
@@ -435,7 +455,29 @@ items:
       requirements: ""
       description: <p>This Threat inflicts +2ED damage to any enemy affected by Fear, Terror, or Pinning.</p>
       display: true
-    effects: []
+    effects:
+      - _id: cVDllOTkNhcb0k9w
+        name: Prey on the Weak
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Prey on the Weak
+              trigger: dialog
+              script: "[Script.PreyOnTheWeak00m]"
+              options:
+                hideScript: "[Script.NotAttack0000000]"
+                activateScript: "[Script.FrightenedTarget]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PreyOnTheWeak
+        _key: "!actors.items.effects!lsC5QE8AqOxFLprB.yJglb92n5tiH3MPd.cVDllOTkNhcb0k9w"
     folder: null
     sort: 0
     ownership:
@@ -519,7 +561,33 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: bTzyie8rhMApENzp
+        name: Determination
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ignore Shock
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDetermi2jU]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DaemonicAuraShock, DetMortalWounds
+        _key: "!actors.items.effects!lsC5QE8AqOxFLprB.rkOvXLyvk2ntNpnx.bTzyie8rhMApENzp"
     folder: null
     sort: 0
     ownership:

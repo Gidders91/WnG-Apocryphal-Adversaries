@@ -439,7 +439,35 @@ items:
         - name: blast
           rating: "6"
       upgrades: []
-    effects: []
+    effects:
+      - _id: 93SW80YRy2iONJBP
+        name: Photon Grenade
+        img: modules/wng-core/assets/icons/weapons/ranged-weapon.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+          scriptData:
+            - label: Blinded
+              trigger: immediate
+              script: "[Script.PhotonGrenade00m]"
+              options: {}
+            - label: No Longer Blinded
+              trigger: deleteEffect
+              script: "[Script.PhotonGrenade01m]"
+              options: {}
+            - label: Until the End of Its Next Turn
+              trigger: endTurn
+              script: "[Script.PhotonGrenade02m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PhotonGrenade
+        _key: "!actors.items.effects!FYhN6kYFvNb0mTC5.vgsKsdsoVWdKn67d.93SW80YRy2iONJBP"
     folder: null
     sort: 0
     ownership:
@@ -548,7 +576,27 @@ items:
       requirements: ""
       description: <p>The Ta’lissera is a T’au ceremony which bonds teams of colleagues or comrades together, whereby unity and loyalty are pledged to one another. This is commonly performed by Fire caste warriors and Earth caste work teams.</p><p>Whenever a T’AU EMPIRE Threat with this ability attempts a Resolve or Conviction test, and rolls a 6 on their Wrath die, then the test is automatically successful, regardless of how many icons were rolled.</p>
       display: true
-    effects: []
+    effects:
+      - _id: M7m0dz8pkRplf6E7
+        name: Ta’lissera Bonding Ritual
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Succeeds on a Wrath Critical
+              trigger: rollTest
+              script: "[Script.SucceedOnCritv5t]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TalisseraBondingRitual
+        _key: "!actors.items.effects!FYhN6kYFvNb0mTC5.RL9RnBeYdFyQJneV.M7m0dz8pkRplf6E7"
     folder: null
     sort: 0
     ownership:
@@ -630,7 +678,29 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: RsYctyc2u2LYHl8l
+        name: Relentless Fusillade
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Relentless Fusillade (1 Ruin)
+              trigger: dialog
+              script: "[Script.RelentlessfPD00m]"
+              options:
+                hideScript: "[Script.RelentlessfPD00h]"
+                submissionScript: "[Script.SpendRuin0000000]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: RelentlessFusillade
+        _key: "!actors.items.effects!FYhN6kYFvNb0mTC5.rpK5pg40BeHQsVn6.RsYctyc2u2LYHl8l"
     folder: null
     sort: 0
     ownership:
@@ -671,7 +741,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: rq35Hq9GVuhRnU0b
+        name: Pulse Onslaught
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Minimum 1 Wound
+              trigger: applyDamage
+              script: "[Script.PulseOnslao9B00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PulseOnslaught
+        _key: "!actors.items.effects!FYhN6kYFvNb0mTC5.dqA7k1HhKTLHIgxp.rq35Hq9GVuhRnU0b"
     folder: null
     sort: 0
     ownership:

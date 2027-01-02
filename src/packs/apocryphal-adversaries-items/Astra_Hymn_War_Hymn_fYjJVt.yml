@@ -10,7 +10,37 @@ system:
   requirements: ""
   description: "<p>Suffer not the enemies of Mankind to live. Smite them down with all your strength and fury. XP Cost: 20</p><p>If this Prayer is successful, you and all allies with the IMPERIUM keyword within 12m of you may re-roll up to Double Rank dice on melee attacks while the Prayer remains in effect.</p><p>Invoking a Prayer is a Simple Action and requires a Persuasion test with a DN of 3. Further, invoking a Prayer inflicts 1d3 Shock due to the fervour required. If this test is successful, then the Prayer grants the listed effect. If the Wrath die is a 6 when invoking a Prayer, then the Prayer does not inflict any Shock. Each Prayer lasts for a single round: until the start of your next turn. However, if you have shifted one or more Exalted Icons on your Prayer roll, each one increases the duration by one round, to a maximum number of rounds equal to your Persuasion rank.</p>"
   display: true
-effects: []
+effects:
+  - _id: xQ9kp2WEPrOqO1eX
+    name: War Hymn
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: area
+        documentType: Actor
+        area:
+          radius: "12"
+          aura:
+            transferred: true
+        filter: return !this.actor.hasKeyword("IMPERIUM") || !this.actor.sameSideAs(this.effect.sourceActor);
+        testIndependent: true
+      scriptData:
+        - label: War Hymn
+          trigger: rollTest
+          script: "[Script.WarHymn00000000m]"
+          options: {}
+        - label: Ends on the Source's Next Turn
+          trigger: updateCombat
+          script: "[Script.UntilSourceTurn0]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: WarHymn
+    _key: "!items.effects!fYjJVt6plyqoRzNF.xQ9kp2WEPrOqO1eX"
 ownership:
   default: 0
 flags: {}

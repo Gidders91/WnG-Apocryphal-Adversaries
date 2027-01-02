@@ -10,7 +10,47 @@ system:
   requirements: ""
   description: <p>Revolting toxins and infectious slime weeps from this weapon in a ceaseless stream. Even shallow cuts or glancing blows will leave the enemy’s flesh seething with incurable diseases.</p><p>Any Weapon wielded by a NURGLE Threat which has the Inflict (Poisoned X) Trait is coated in a mixture of virulent diseases and deadly warp-toxins. Weapons with the Flamer trait wielded by NURGLE Threats do not inflict the On Fire condition. Rather, they inflict the Poisoned 4 condition. A character Poisoned by an attack or effect from a NURGLE threat suffers 1d3 Mortal Wounds at the start of each of their turns.</p>
   display: true
-effects: []
+effects:
+  - _id: YPwLGRVmKlBUHUHV
+    name: Plague Weapons
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Plague Weapons
+          trigger: applyDamage
+          script: "[Script.PlagueWeapons00m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: PlagueWeapons
+    _key: "!items.effects!yJjrXyapk1RrwRpe.YPwLGRVmKlBUHUHV"
+  - _id: JxvAeFbm94MbPerf
+    name: Plague Weapons [1d3]
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: other
+        documentType: Actor
+      scriptData:
+        - label: Plague Weapons
+          trigger: startTurn
+          script: "[Script.PoisonRider00000]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: PlagueWeapons
+    _key: "!items.effects!yJjrXyapk1RrwRpe.JxvAeFbm94MbPerf"
 ownership:
   default: 0
 flags: {}

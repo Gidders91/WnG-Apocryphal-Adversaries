@@ -10,7 +10,33 @@ system:
   requirements: ""
   description: <p>If the weapon has the Blast (X) quality, increase the rating of the Blast by +2. If the weapon has the Flamer quality, count the wielder’s Ballistic Skill rating as 2 higher.</p><p>When a Plague Weapon is imbued with a Deadly Pathogen, increase the weapon’s damage by +1ED, and apply the effect listed for the specific Deadly Pathogen below.</p>
   display: true
-effects: []
+effects:
+  - _id: BBhdLWeyIRCZrVZD
+    name: Viscous Death [weapon name]
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Deadly Pathogen
+          trigger: prepareOwnedItemBaseData
+          script: "[Script.ViscousDeath000m]"
+          options: {}
+        - label: Viscous Death (Flamer)
+          trigger: dialog
+          script: "[Script.ViscousDeath001m]"
+          options:
+            hideScript: "[Script.ViscousDeath001h]"
+            activateScript: "[Script.ViscousDeath001a]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: ViscousDeath
+    _key: "!items.effects!f7ibfdywjD1WaoNu.BBhdLWeyIRCZrVZD"
 ownership:
   default: 0
 flags: {}

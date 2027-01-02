@@ -417,7 +417,27 @@ items:
       requirements: ""
       description: <p>Seraphon may re-roll failures on Resolve and Conviction tests.</p>
       display: true
-    effects: []
+    effects:
+      - _id: PhaHEmo7rFKDl2sS
+        name: Cold-Blooded
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Cold-Blooded
+              trigger: rollTest
+              script: "[Script.ColdBlooded0000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ColdBlooded
+        _key: "!actors.items.effects!9a98NNwCbDgxQjeD.9hPMKkcA4yhw9XV8.PhaHEmo7rFKDl2sS"
     folder: null
     sort: 0
     ownership:
@@ -499,7 +519,31 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: Er218FQneKhUqpaf
+        name: Serpent Staff
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+          scriptData:
+            - label: Fleshbane or Mortal (1)
+              trigger: prepareOwnedItemBaseData
+              script: "[Script.SerpentStaff000m]"
+              options: {}
+            - label: Ends on the Starpriest's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SerpentStaff
+        _key: "!actors.items.effects!9a98NNwCbDgxQjeD.haUW2WOCewHzZ86R.Er218FQneKhUqpaf"
     folder: null
     sort: 0
     ownership:
@@ -540,7 +584,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 4KTr6R2utYZDZp3x
+        name: Determination
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDetermi2jU]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds
+        _key: "!actors.items.effects!9a98NNwCbDgxQjeD.B56HM7jyusV4fkFW.4KTr6R2utYZDZp3x"
     folder: null
     sort: 0
     ownership:

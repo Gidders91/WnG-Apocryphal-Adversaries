@@ -29,7 +29,35 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: YeDvPLOVsaQ7HF0B
+    name: Sky of Falling Stars
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    type: base
+    system:
+      transferData:
+        type: damage
+        documentType: Actor
+      scriptData:
+        - label: Blinded
+          trigger: immediate
+          script: "[Script.SkyOfFalligGj00m]"
+          options: {}
+        - label: No Longer Blinded
+          trigger: deleteEffect
+          script: "[Script.SkyOfFalligGj01m]"
+          options: {}
+        - label: Until the End of Its Next Turn
+          trigger: endTurn
+          script: "[Script.SkyOfFalligGj02m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: SkyOfFallingStars
+    _key: "!items.effects!4DWXKnEV4TidiPQh.YeDvPLOVsaQ7HF0B"
 ownership:
   default: 0
 flags: {}

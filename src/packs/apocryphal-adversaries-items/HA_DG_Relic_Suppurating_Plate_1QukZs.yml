@@ -12,7 +12,31 @@ system:
   keywords: ""
   equipped: false
   traits: []
-effects: []
+effects:
+  - _id: G3e8osFBrc0gJpdj
+    name: Suppurating Plate
+    img: modules/wng-core/assets/icons/gear/gear.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: 7 AR
+          trigger: prepareOwnedItemBaseData
+          script: "[Script.SevenAR00000000m]"
+          options: {}
+        - label: Mortal Wounds to the Attacker
+          trigger: takeDamage
+          script: "[Script.SuppuratinWfG00m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: SevenAR, SuppuratingPlate
+    _key: "!items.effects!1QukZs4iNBLYarBe.G3e8osFBrc0gJpdj"
 ownership:
   default: 0
 flags: {}

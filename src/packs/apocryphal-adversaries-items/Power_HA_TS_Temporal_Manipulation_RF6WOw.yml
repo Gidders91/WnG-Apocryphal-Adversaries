@@ -52,7 +52,28 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: fITslfpKTMs8dKzc
+    name: Temporal Manipulation
+    img: modules/wng-core/assets/icons/powers/power.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return !this.actor.hasKeyword("CHAOS") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Regain the Psyker's Intellect in Wounds
+          trigger: immediate
+          script: "[Script.TemporalMa2UQ00m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: TemporalManipulation
+    _key: "!items.effects!RF6WOwuKinWTTcl9.fITslfpKTMs8dKzc"
 ownership:
   default: 0
 flags: {}

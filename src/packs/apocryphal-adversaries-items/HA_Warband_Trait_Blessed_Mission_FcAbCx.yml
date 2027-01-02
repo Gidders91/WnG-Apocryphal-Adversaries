@@ -10,7 +10,31 @@ system:
   requirements: ""
   description: <p>THE PURGE only.</p><p>The Adversary may re-roll any ED which roll 1 on all attacks. Further, their weapons gain the Mortal (1) quality.</p>
   display: true
-effects: []
+effects:
+  - _id: 0u7MTTivxMw8pBja
+    name: Blessed Mission [The Purge]
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Blessed Mission [The Purge]
+          trigger: rollTest
+          script: "[Script.BlessedMisSQ800m]"
+          options: {}
+        - label: Mortal (1)
+          trigger: prepareOwnedItemBaseData
+          script: "[Script.BlessedMisSQ801m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: BlessedMission
+    _key: "!items.effects!FcAbCxnuchS9m3ni.0u7MTTivxMw8pBja"
 ownership:
   default: 0
 flags: {}

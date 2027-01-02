@@ -476,7 +476,27 @@ items:
       requirements: ""
       description: <p>Seraphon may re-roll failures on Resolve and Conviction tests.</p>
       display: true
-    effects: []
+    effects:
+      - _id: Qk5Tox7gFSkDTaOv
+        name: Cold-Blooded
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Cold-Blooded
+              trigger: rollTest
+              script: "[Script.ColdBlooded0000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ColdBlooded
+        _key: "!actors.items.effects!FElSSSJBSjiCD6JP.J1Qzgp2U1zp9fXBT.Qk5Tox7gFSkDTaOv"
     folder: null
     sort: 0
     ownership:
@@ -493,7 +513,30 @@ items:
       requirements: ""
       description: <p>Allied SAURUS within 12m of this Threat may re-roll up to Tier dice on attacks.</p>
       display: true
-    effects: []
+    effects:
+      - _id: tLu6Ft8i8dYEfdyd
+        name: Predatory Exemplar
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "12"
+            filter: return !this.actor.hasKeyword("SAURUS")
+          scriptData:
+            - label: Predatory Exemplar
+              trigger: rollTest
+              script: "[Script.Predatory8LpzNlT]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PredatoryExemplar
+        _key: "!actors.items.effects!FElSSSJBSjiCD6JP.OCYujNa3axcXQd2l.tLu6Ft8i8dYEfdyd"
     folder: null
     sort: 0
     ownership:
@@ -534,7 +577,54 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: hzZTPX1pV45smSVJ
+        name: Wrath of the Seraphon
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Wrath of the Seraphon
+              trigger: dialog
+              script: "[Script.WrathOfThexxE00m]"
+              options:
+                hideScript: "[Script.WrathOfThexxE00h]"
+                activateScript: "[Script.WrathOfThexxE00a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: WrathOfTheSeraphon
+        _key: "!actors.items.effects!FElSSSJBSjiCD6JP.0RY116ZTPSP7LUOZ.hzZTPX1pV45smSVJ"
+      - _id: LTSCDwxKefdUWtNN
+        name: Wrath of the Seraphon (Aura)
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "12"
+            filter: return !this.actor.hasKeyword("SAURUS")
+          scriptData:
+            - label: Oldblood Made an All-Out Attack
+              trigger: dialog
+              script: "[Script.Wrathofth6nXE9bS]"
+              options:
+                hideScript: "[Script.NotMelee00000000]"
+                activateScript: "[Script.WrathOfThexxE10a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: WrathOfTheSeraphon
+        _key: "!actors.items.effects!FElSSSJBSjiCD6JP.0RY116ZTPSP7LUOZ.LTSCDwxKefdUWtNN"
     folder: null
     sort: 0
     ownership:
@@ -616,7 +706,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: VniuG30JyDz4ZGB2
+        name: Determination
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination
+              trigger: rollTest
+              script: "[Script.DetRerollOnes00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetRerollOnes
+        _key: "!actors.items.effects!FElSSSJBSjiCD6JP.f2WP8qqajo04YC9E.VniuG30JyDz4ZGB2"
     folder: null
     sort: 0
     ownership:

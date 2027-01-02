@@ -414,7 +414,33 @@ items:
       requirements: ""
       description: <p>The Threat may re-roll any dice which roll Failures on attacks and ED against targets of the AELDARI or DRUKHARI species. The Masque of Slaanesh adds +2 bonus dice on all attacks against HARLEQUINS.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 6h4APHl2tqTV6H8K
+        name: She Who Thirsts
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: She Who Thirsts
+              trigger: rollTest
+              script: "[Script.SheWhoThirsts00m]"
+              options: {}
+            - label: She Who Thirsts (Harlequins)
+              trigger: dialog
+              script: "[Script.MasqueThirsts00m]"
+              options:
+                hideScript: "[Script.MasqueThirsts00h]"
+                activateScript: "[Script.MasqueThirsts00a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SheWhoThirsts, MasqueThirsts
+        _key: "!actors.items.effects!wpWmzYJUSBKo1JTs.gTu7biKwGwiJmjaq.6h4APHl2tqTV6H8K"
     folder: null
     sort: 0
     ownership:
@@ -465,7 +491,27 @@ items:
       requirements: ""
       description: <p>While friendly SLAANESH DAEMON Troops are within 6m, it may re-roll any ED which roll a 1.</p>
       display: true
-    effects: []
+    effects:
+      - _id: MXGziRBz6o7u15aW
+        name: Herald of Slaanesh
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Herald of Slaanesh
+              trigger: rollTest
+              script: "[Script.HeraldReroll000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: HeraldReroll
+        _key: "!actors.items.effects!wpWmzYJUSBKo1JTs.X3fm3bERSWCuAWYX.MXGziRBz6o7u15aW"
     folder: null
     sort: 0
     ownership:
@@ -499,7 +545,29 @@ items:
       requirements: ""
       description: <p>Each time this Adversary takes the Charge action, if they make a Multi-Attack, reduce the DN penalty by twice the game’s Tier.</p>
       display: true
-    effects: []
+    effects:
+      - _id: Mchg64ZfPGzV06pN
+        name: The Murderdance
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: The Murderdance
+              trigger: dialog
+              script: "[Script.TheMurderdldO00m]"
+              options:
+                hideScript: "[Script.TheMurderdldO00h]"
+                activateScript: "[Script.TheMurderdldO00a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TheMurderdance
+        _key: "!actors.items.effects!wpWmzYJUSBKo1JTs.2RniSqjwZatd8ZKV.Mchg64ZfPGzV06pN"
     folder: null
     sort: 0
     ownership:
@@ -583,7 +651,49 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 7CpwrW0PpDRHdvO6
+        name: The Dance Eternal
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: The Dance Eternal
+              trigger: dialog
+              script: "[Script.TheDanceEtwnh00m]"
+              options:
+                hideScript: "[Script.TheDanceEtwnh00h]"
+                activateScript: "[Script.TheDanceEtwnh00a]"
+            - label: Dance Eternal - Vulnerable
+              trigger: dialog
+              script: ""
+              options:
+                hideScript: "[Script.TheDanceEtwnh01h]"
+                submissionScript: "[Script.TheDanceEtwnh01s]"
+            - label: Vulnerable
+              trigger: applyDamage
+              script: "[Script.TheDanceEtwnh02m]"
+              options: {}
+            - label: Dance Eternal - Hindered
+              trigger: dialog
+              script: ""
+              options:
+                hideScript: "[Script.TheDanceEtwnh03h]"
+                submissionScript: "[Script.TheDanceEtwnh03s]"
+            - label: Hindered
+              trigger: applyDamage
+              script: "[Script.TheDanceEtwnh04m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TheDanceEternal
+        _key: "!actors.items.effects!wpWmzYJUSBKo1JTs.dsR2UM6h5fbhv1tP.7CpwrW0PpDRHdvO6"
     folder: null
     sort: 0
     ownership:
@@ -665,7 +775,29 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 9bqIQpbB61qp5CCS
+        name: The Endless Dance
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: The Endless Dance (1 Ruin)
+              trigger: dialog
+              script: "[Script.EndlessDance000m]"
+              options:
+                hideScript: "[Script.EndlessDance000h]"
+                submissionScript: "[Script.SpendRuin0000000]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: EndlessDance
+        _key: "!actors.items.effects!wpWmzYJUSBKo1JTs.F8m3lLRopjlsZFNA.9bqIQpbB61qp5CCS"
     folder: null
     sort: 0
     ownership:
@@ -706,7 +838,30 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: kBbwLPz0XAOjGU2h
+        name: Impossible Elegance
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Impossible Elegance (1 Ruin)
+              trigger: dialog
+              script: "[Script.Impossiblev4I00m]"
+              options:
+                hideScript: "[Script.NotMelee00000000]"
+                submissionScript: "[Script.SpendRuin0000000]"
+                targeter: true
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ImpossibleElegance
+        _key: "!actors.items.effects!wpWmzYJUSBKo1JTs.QmZE5O72aRfPEu3e.kBbwLPz0XAOjGU2h"
     folder: null
     sort: 0
     ownership:
@@ -747,7 +902,33 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: ttVrisJ1dQg1ODsv
+        name: Determination
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ignore Shock
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDetermi2jU]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DaemonicAuraShock, DetMortalWounds
+        _key: "!actors.items.effects!wpWmzYJUSBKo1JTs.CVA2Gmbum5UEcQg9.ttVrisJ1dQg1ODsv"
     folder: null
     sort: 0
     ownership:

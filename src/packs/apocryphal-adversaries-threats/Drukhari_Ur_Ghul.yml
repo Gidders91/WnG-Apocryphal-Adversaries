@@ -364,7 +364,29 @@ items:
       requirements: ""
       description: <p>When the Ur-Ghul charges, it adds +4 bonus dice to the attack.</p>
       display: true
-    effects: []
+    effects:
+      - _id: h9wLMVPvwnqmZsSt
+        name: Ferocious Charge
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ferocious Charge
+              trigger: dialog
+              script: "[Script.FerociousCxML00m]"
+              options:
+                hideScript: "[Script.FerociousCxML00h]"
+                activateScript: "[Script.FerociousCxML00a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: FerociousCharge
+        _key: "!actors.items.effects!ujtEN1fi8p3ocHhw.5zOF4ZLbLOXBapAU.h9wLMVPvwnqmZsSt"
     folder: null
     sort: 0
     ownership:
@@ -446,7 +468,33 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: o0afi7OrO2WLAEz1
+        name: Determination
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDetermi2jU]"
+              options: {}
+            - label: Ignore Shock
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds, DetIgnoreShock
+        _key: "!actors.items.effects!ujtEN1fi8p3ocHhw.lRocPzycqFK9FH9q.o0afi7OrO2WLAEz1"
     folder: null
     sort: 0
     ownership:

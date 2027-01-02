@@ -327,7 +327,27 @@ items:
     system:
       description: <p>Replace with the regiment keyword (Cadian, Catachan, Krieg, Mordian, Tallarn, Valhallan, Vostroyan&hellip;).</p>
       group: REGIMENT
-    effects: []
+    effects:
+      - _id: E9UHz7N40M7Sqnqr
+        name: Regiment
+        img: modules/wng-core/assets/factions/astra-militarum.svg
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Choose a Regiment
+              trigger: manual
+              script: "[Script.ChooseRegiment00]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ChooseRegiment
+        _key: "!actors.items.effects!TdRIBXwJcteDQ3nc.HKZWWaGYCPkZ2auh.E9UHz7N40M7Sqnqr"
     folder: null
     sort: 0
     ownership:
@@ -536,7 +556,24 @@ items:
         - name: assault
         - name: flamer
       upgrades: []
-    effects: []
+    effects:
+      - _id: jZBVWmd7jmt8Ce8l
+        name: On Fire
+        img: systems/wrath-and-glory/assets/icons/conditions/onfire.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData: []
+        disabled: false
+        transfer: true
+        statuses:
+          - onfire
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+        _key: "!actors.items.effects!TdRIBXwJcteDQ3nc.FQ0gU78CD8MtJQoT.jZBVWmd7jmt8Ce8l"
     folder: null
     sort: 0
     ownership:
@@ -768,7 +805,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: u8lBebrc7SqzL9ij
+        name: Human Waves
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Failed Resolve
+              trigger: rollTest
+              script: "[Script.HumanWaves00000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: HumanWaves
+        _key: "!actors.items.effects!TdRIBXwJcteDQ3nc.aY3xhGh5At7vXyua.u8lBebrc7SqzL9ij"
     folder: null
     sort: 0
     ownership:
@@ -809,7 +866,29 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: Z7LlCX77xaswt9PX
+        name: Bring It Down!
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Bring It Down!
+              trigger: dialog
+              script: "[Script.BringItDown0000m]"
+              options:
+                hideScript: "[Script.BringItDown0000h]"
+                activateScript: "[Script.BringItDown0000a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: BringItDown
+        _key: "!actors.items.effects!TdRIBXwJcteDQ3nc.bd5XohzrnboTB1rm.Z7LlCX77xaswt9PX"
     folder: null
     sort: 0
     ownership:

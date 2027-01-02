@@ -12,7 +12,35 @@ system:
   keywords: ""
   equipped: false
   traits: []
-effects: []
+effects:
+  - _id: zTq4YxrKPsADXchR
+    name: The Ymgarl Factor
+    img: modules/wng-core/assets/icons/gear/gear.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Roll 1d3
+          trigger: startTurn
+          script: "[Script.YmgarlFactor000m]"
+          options: {}
+        - label: The Attribute That Was Rolled
+          trigger: prepareBaseData
+          script: "[Script.YmgarlFactor001m]"
+          options: {}
+        - label: Until the End of the Turn
+          trigger: endTurn
+          script: "[Script.YmgarlFactor002m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: YmgarlFactor
+    _key: "!items.effects!RnOGLYpTPiIcqmWi.zTq4YxrKPsADXchR"
 ownership:
   default: 0
 flags: {}

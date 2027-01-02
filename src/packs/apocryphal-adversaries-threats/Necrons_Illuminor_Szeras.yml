@@ -445,7 +445,33 @@ items:
       requirements: ""
       description: <p>The frailties of flesh are a distant memory at best for the Necrons.</p><p>Necrons cannot suffer Shock. When a Necron rolls Determination, negated Wounds are ignored, rather than causing Shock.</p>
       display: true
-    effects: []
+    effects:
+      - _id: qpMpZCrnPDVntwCa
+        name: Ancient Machines
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ancient Machines
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+            - label: Cannot Suffer Shock
+              trigger: takeDamage
+              script: "[Script.NoShock000000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AncientMachines
+        _key: "!actors.items.effects!fZStk23GP9Dr248y.J04Vho6maBuNQus4.qpMpZCrnPDVntwCa"
     folder: null
     sort: 0
     ownership:
@@ -462,7 +488,27 @@ items:
       requirements: ""
       description: <p>The composite materials that comprise this Necron’s skeletal form are all but impervious to destruction, and even reform over time, ensuring that little can lay these ancient beings low.</p><p>When rolling Determination, if this Threat rolls more Icons than are needed to negate the damage dealt, the Threat heals one previously lost Wound for each surplus Icon, up to their normal maximum Wounds.</p>
       display: true
-    effects: []
+    effects:
+      - _id: tVZ9Hnx29rgbg9bv
+        name: Living Metal
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Surplus Icons Heal
+              trigger: takeDamage
+              script: "[Script.SurplusIconsHeal]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: LivingMetal
+        _key: "!actors.items.effects!fZStk23GP9Dr248y.VUFr5pucsTN5GcaM.tVZ9Hnx29rgbg9bv"
     folder: null
     sort: 0
     ownership:
@@ -496,7 +542,30 @@ items:
       requirements: ""
       description: <p>When any enemy PSYKER is within 12m, each time they attempt to use a Psychic Power they suffer a complication for any Wrath die that rolls a 1 or a 6.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 804ghXWHYjX9bQlX
+        name: Empyric Overcharger
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "12"
+            filter: return !this.actor.hasKeyword("PSYKER") || this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Complications on 1 and 6
+              trigger: rollTest
+              script: "[Script.EmpyricOvnFVa0qX]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: EmpyricOvercharger
+        _key: "!actors.items.effects!fZStk23GP9Dr248y.FIFRaT5ije2ppNEY.804ghXWHYjX9bQlX"
     folder: null
     sort: 0
     ownership:
@@ -554,7 +623,76 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: aA5lrfHi0pG4arFe
+        name: Augmented Strength
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("NECRON") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData: []
+          changes:
+            - key: system.attributes.strength.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MechanicalAugmentation
+        _key: "!actors.items.effects!fZStk23GP9Dr248y.HP4EtzF2qow7GvBN.aA5lrfHi0pG4arFe"
+      - _id: ruYuinOrR5UUoa04
+        name: Augmented Toughness
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("NECRON") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData: []
+          changes:
+            - key: system.attributes.toughness.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MechanicalAugmentation
+        _key: "!actors.items.effects!fZStk23GP9Dr248y.HP4EtzF2qow7GvBN.ruYuinOrR5UUoa04"
+      - _id: Y5A8mGsChRS5sPNh
+        name: Augmented Targeting
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("NECRON") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Augmented Targeting
+              trigger: dialog
+              script: "[Script.MechanicalyKW20m]"
+              options:
+                hideScript: "[Script.MechanicalyKW20h]"
+                activateScript: "[Script.MechanicalyKW20a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MechanicalAugmentation
+        _key: "!actors.items.effects!fZStk23GP9Dr248y.HP4EtzF2qow7GvBN.Y5A8mGsChRS5sPNh"
     folder: null
     sort: 0
     ownership:
@@ -595,7 +733,28 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: JN05NHKzRxK1tny4
+        name: Rites of Reanimation
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("NECRON") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Return with 1d3 Wounds
+              trigger: immediate
+              script: "[Script.RitesOfReakoD00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: RitesOfReanimation
+        _key: "!actors.items.effects!fZStk23GP9Dr248y.ffgb6T34RtKkfXL4.JN05NHKzRxK1tny4"
     folder: null
     sort: 0
     ownership:
@@ -636,7 +795,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: yFcrCNAfgKG3OEaj
+        name: Determination
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination
+              trigger: rollTest
+              script: "[Script.DetRerollTier00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetRerollTier
+        _key: "!actors.items.effects!fZStk23GP9Dr248y.CW1VYgnYJSY91SZV.yFcrCNAfgKG3OEaj"
     folder: null
     sort: 0
     ownership:
@@ -677,7 +856,28 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: ZM7YVU5SQyUcSmEe
+        name: Reanimation [4d6]
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            selfOnly: true
+          scriptData:
+            - label: Reanimate
+              trigger: immediate
+              script: "[Script.Reanimate0000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Reanimation
+        _key: "!actors.items.effects!fZStk23GP9Dr248y.AV6XPa7W3uwJtZTP.ZM7YVU5SQyUcSmEe"
     folder: null
     sort: 0
     ownership:

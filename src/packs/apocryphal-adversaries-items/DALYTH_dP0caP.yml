@@ -7,7 +7,35 @@ sort: 0
 system:
   description: "<p>Dal’yth is a hub of trade and commerce for the T’au Empire, and it is home to countless merchant guilds, embassies, and markets. Many of the Water caste hail from this world, and even its warriors have a reputation for misdirection and subtle cunning.</p><p>Air caste T’au from Dal’yth add +2 to the Defence of their vehicles when they take the Evasive Action actions, respectively.</p><p>Earth caste T’au from Dal’yth carry devices which are cunningly wrought with hidden functions or secret countermeasures: double the range of the character’s Tech interaction attacks.</p><p>Fire caste T’au from Dal’yth employ advanced camouflage systems to obscure their presence; if they do not move during their turn, they add +2 to their Defence (as if in cover) until the start of their next turn.</p><p>Water caste T’au from Dal’yth add +2 to their Cunning, Deception, Insight, and Persuasion skills.</p>"
   group: SEPT
-effects: []
+effects:
+  - _id: lygZeXloKGpDpru9
+    name: Dal’yth
+    img: icons/svg/target.svg
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Dal'yth Water Caste
+          trigger: dialog
+          script: "[Script.SeptDalyth00000m]"
+          options:
+            hideScript: "[Script.SeptDalyth00000h]"
+            activateScript: "[Script.SeptDalyth00000a]"
+        - label: Dal'yth Fire Caste (Did Not Move)
+          trigger: dialog
+          script: "[Script.SeptDalyth00001m]"
+          options:
+            hideScript: "[Script.SeptDalyth00001h]"
+            targeter: true
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: SeptDalyth
+    _key: "!items.effects!dP0caPhTIM26AfSI.lygZeXloKGpDpru9"
 ownership:
   default: 0
 flags: {}

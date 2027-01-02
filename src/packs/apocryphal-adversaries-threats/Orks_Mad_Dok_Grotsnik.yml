@@ -302,7 +302,43 @@ items:
     system:
       description: <p>Grotsnik's Resilience is increased by +1, and he rolls +1 die for Determination (both included). Further, the Threat may re-roll a single die on any attack, skill test, or damage roll.</p>
       group: CLAN
-    effects: []
+    effects:
+      - _id: 9yIFVrLXA74LLJE2
+        name: Deathskullz
+        img: modules/wng-core/assets/factions/orks.svg
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Deathskullz
+              trigger: dialog
+              script: "[Script.ClanDeathsn0M00m]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+            - label: Deathskullz
+              trigger: rollTest
+              script: "[Script.ClanDeathsn0M01m]"
+              options: {}
+            - label: Deathskullz
+              trigger: rollTest
+              script: "[Script.ClanDeathsn0M02m]"
+              options: {}
+          changes:
+            - key: system.combat.resilience.bonus
+              type: add
+              value: 1
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ClanDeathskulls
+        _key: "!actors.items.effects!well3ozbjt4VRwwB.rQmJvzZpJFXyzNyb.9yIFVrLXA74LLJE2"
     folder: null
     sort: 0
     ownership:
@@ -435,7 +471,25 @@ items:
           rating: Poisoned 4
         - name: waaagh!
       upgrades: []
-    effects: []
+    effects:
+      - _id: EWJANcHvQuw4Nikr
+        name: Poisoned [4]
+        img: systems/wrath-and-glory/assets/icons/conditions/poisoned.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+            filter: "if (args.documentName == \"Actor\") return args.addCondition(\"poisoned\", {\"wrath-and-glory\": {value: 4}}).then(() => true);"
+          scriptData: []
+        disabled: false
+        transfer: true
+        statuses:
+          - poisoned
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+        _key: "!actors.items.effects!well3ozbjt4VRwwB.aIK4rT84rRKOKadj.EWJANcHvQuw4Nikr"
     folder: null
     sort: 0
     ownership:
@@ -499,7 +553,31 @@ items:
       requirements: ""
       description: <p>ORKS within 6m of Grotsnik may become Frenzied as a Simple Action.</p>
       display: true
-    effects: []
+    effects:
+      - _id: A3alhCqt5qb7XliP
+        name: Frenzied
+        img: systems/wrath-and-glory/assets/icons/conditions/frenzied.svg
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("ORK") || !this.actor.sameSideAs(this.effect.sourceActor);
+            testIndependent: true
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("frenzied");
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: BadInfluence
+        _key: "!actors.items.effects!well3ozbjt4VRwwB.aBEgKUlnuWNbqtvF.A3alhCqt5qb7XliP"
     folder: null
     sort: 0
     ownership:
@@ -533,7 +611,29 @@ items:
       requirements: ""
       description: <p>Nothing aids accuracy like the simple expedient of firing so many shots that you just can’t miss.</p><p>Nothing aids accuracy like the simple expedient of firing so many shots that you just can’t miss. When the Threat makes a ranged attack at an enemy within Short range, add bonus dice equal to the weapon’s Salvo rating to the attack.</p>
       display: true
-    effects: []
+    effects:
+      - _id: oNvF6AeDt0RGeX9S
+        name: Dakka! Dakka! Dakka!
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Dakka! Dakka! Dakka!
+              trigger: dialog
+              script: "[Script.DakkaDakkakxy00m]"
+              options:
+                hideScript: "[Script.NotRanged0000000]"
+                activateScript: "[Script.DakkaDakkakxy00a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DakkaDakkaDakka
+        _key: "!actors.items.effects!well3ozbjt4VRwwB.YlNSDjvsqKjPplki.oNvF6AeDt0RGeX9S"
     folder: null
     sort: 0
     ownership:
@@ -550,7 +650,28 @@ items:
       requirements: ""
       description: <p>Once a mob of Orks builds up a good head of steam, their sheer momentum carries them into the fight like a green avalanche.</p><p>Once a mob of Orks builds up a good head of steam, their sheer momentum carries them into the fight like a green avalanche. The Threat adds +1 to its Speed when it takes the Charge action. Further, if the Threat begins its turn Engaged, then it adds +2 damage to its melee attacks.</p>
       display: true
-    effects: []
+    effects:
+      - _id: rxYLFhBL5F2gwRAf
+        name: "'Ere We Go!"
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Began Turn Engaged
+              trigger: dialog
+              script: "[Script.EreWeGo00000000m]"
+              options:
+                hideScript: "[Script.NotMelee00000000]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: EreWeGo
+        _key: "!actors.items.effects!well3ozbjt4VRwwB.getlpkwQsB0pjR2V.rxYLFhBL5F2gwRAf"
     folder: null
     sort: 0
     ownership:
@@ -567,7 +688,29 @@ items:
       requirements: ""
       description: <p>The more Orks in one place, the more the Waaagh! energy flows, and the more fearless they all become.</p><p>Ork Mobs gain 1 Icon on all Resolve tests for every 10 Orks in the Mob.</p>
       display: true
-    effects: []
+    effects:
+      - _id: X1cWme9hFOKkKvTS
+        name: Mob Rule
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Mob Rule
+              trigger: dialog
+              script: "[Script.MobRule00000000m]"
+              options:
+                hideScript: "[Script.MobRule00000000h]"
+                activateScript: "[Script.MobRule00000000a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MobRule
+        _key: "!actors.items.effects!well3ozbjt4VRwwB.51p9Wc8vGR2WPuk4.X1cWme9hFOKkKvTS"
     folder: null
     sort: 0
     ownership:
@@ -584,7 +727,31 @@ items:
       requirements: ""
       description: <p>At the beginning of each of Grotsnik's turns, roll a d6. On a 1, 2, or 3, Grotsnik is Frenzied that turn.</p>
       display: true
-    effects: []
+    effects:
+      - _id: LtUzi5yJDNvcgRg8
+        name: Frenzied
+        img: systems/wrath-and-glory/assets/icons/conditions/frenzied.svg
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            selfOnly: true
+            testIndependent: true
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("frenzied");
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: OneScalpelShort
+        _key: "!actors.items.effects!well3ozbjt4VRwwB.Ls10QP6oKsyQprr7.LtUzi5yJDNvcgRg8"
     folder: null
     sort: 0
     ownership:
@@ -627,7 +794,27 @@ items:
         type: skill
         self: true
         specification: medicae
-    effects: []
+    effects:
+      - _id: 1vOfF7gM01CTVwPL
+        name: Sawbones
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Item
+          scriptData:
+            - label: Heal the Patient
+              trigger: rollTest
+              script: "[Script.Sawbones0000000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Sawbones
+        _key: "!actors.items.effects!well3ozbjt4VRwwB.2mfLeOfx5thPsciQ.1vOfF7gM01CTVwPL"
     folder: null
     sort: 0
     ownership:
@@ -709,7 +896,33 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 1t2aEUHRIelE9tMl
+        name: Cybork Body
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDetermi2jU]"
+              options: {}
+            - label: Ignore Shock
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds, DetIgnoreShock
+        _key: "!actors.items.effects!well3ozbjt4VRwwB.VLSJxsra1Va5ci9e.1t2aEUHRIelE9tMl"
     folder: null
     sort: 0
     ownership:

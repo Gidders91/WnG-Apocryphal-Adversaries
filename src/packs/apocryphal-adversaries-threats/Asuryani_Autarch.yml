@@ -835,7 +835,24 @@ items:
           rating: 4
       upgrades: []
     _id: iRy9vG4eDUKNAV9f
-    effects: []
+    effects:
+      - _id: yfkl9n4YREIm0vyq
+        name: Restrained
+        img: systems/wrath-and-glory/assets/icons/conditions/restrained.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData: []
+        disabled: false
+        transfer: true
+        statuses:
+          - restrained
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+        _key: "!actors.items.effects!mw4zbWd3CLT3tClp.iRy9vG4eDUKNAV9f.yfkl9n4YREIm0vyq"
     folder: null
     sort: 0
     ownership:
@@ -947,7 +964,32 @@ items:
       requirements: ""
       description: <p>The Aeldari loathe and fear She Who Thirsts above all else, for in Slaanesh they see their doom made manifest.</p><p>When making a melee attack against an enemy with the SLAANESH keyword, the Threat may re-roll any failures. However, the DN of all Resolve tests attempted within 6 metres of an enemy with the SLAANESH keyword is increased by +1.</p>
       display: true
-    effects: []
+    effects:
+      - _id: M20mTve3VU9Rd9nZ
+        name: Ancient Doom
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ancient Doom
+              trigger: rollTest
+              script: "[Script.AncientDoom0000m]"
+              options: {}
+            - label: Within 6m of a SLAANESH Enemy
+              trigger: dialog
+              script: "[Script.AncientDoom0001m]"
+              options:
+                hideScript: "[Script.AncientDoom0001h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AncientDoom
+        _key: "!actors.items.effects!mw4zbWd3CLT3tClp.72ijHPS1tKC3r37e.M20mTve3VU9Rd9nZ"
     folder: null
     sort: 0
     ownership:
@@ -998,7 +1040,30 @@ items:
       requirements: ""
       description: <p>All [CRAFTWORLD] allies within 12 metres may re-roll all 1s rolled on attacks. In addition, whenever an [CRAFTWORLD] Threat spends Ruin, roll 1d6; on a 6, that point of Ruin is refunded.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 04NQ2vZRQKTsvENG
+        name: The Path of Command
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "12"
+            filter: return !this.actor.hasKeyword(["ASURYANI","IYANDEN","ANHRATHE"]) || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: The Path of Command
+              trigger: rollTest
+              script: "[Script.ThePathofrXWw4cN]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ThePathOfCommand
+        _key: "!actors.items.effects!mw4zbWd3CLT3tClp.LI8PyhL0OG9YlwNK.04NQ2vZRQKTsvENG"
     folder: null
     sort: 0
     ownership:

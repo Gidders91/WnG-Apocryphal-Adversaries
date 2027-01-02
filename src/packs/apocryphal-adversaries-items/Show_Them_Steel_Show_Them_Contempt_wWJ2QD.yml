@@ -34,7 +34,39 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: dl9SBLktS6YKCkca
+    name: Show Them Steel, Show Them Contempt!
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Until the Start of Its Next Turn
+          trigger: startTurn
+          script: "[Script.ShowThemSteel00m]"
+          options: {}
+      changes:
+        - key: system.combat.resolve.bonus
+          type: add
+          value: 2
+          phase: initial
+          priority: null
+        - key: system.combat.conviction.bonus
+          type: add
+          value: 2
+          phase: initial
+          priority: null
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: ShowThemSteel
+    _key: "!items.effects!wWJ2QDDP79AtZFhC.dl9SBLktS6YKCkca"
 ownership:
   default: 0
 flags: {}

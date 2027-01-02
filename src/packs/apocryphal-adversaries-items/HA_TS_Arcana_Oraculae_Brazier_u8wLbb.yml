@@ -12,7 +12,33 @@ system:
   keywords: ""
   equipped: false
   traits: []
-effects: []
+effects:
+  - _id: E7VujZnWM5c77sVQ
+    name: Oraculae Brazier
+    img: modules/wng-core/assets/icons/gear/gear.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return !this.actor.hasKeyword("THOUSAND SONS") || !this.actor.sameSideAs(this.effect.sourceActor);
+        testIndependent: true
+      scriptData:
+        - label: Oraculae Brazier
+          trigger: rollTest
+          script: "[Script.OraculaeBrRi900m]"
+          options: {}
+        - label: Ends on the Source's Next Turn
+          trigger: updateCombat
+          script: "[Script.UntilSourceTurn0]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: OraculaeBrazier
+    _key: "!items.effects!u8wLbbwxmPBRj3Kx.E7VujZnWM5c77sVQ"
 ownership:
   default: 0
 flags: {}

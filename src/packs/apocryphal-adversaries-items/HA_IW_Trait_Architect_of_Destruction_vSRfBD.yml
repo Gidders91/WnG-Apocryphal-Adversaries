@@ -10,7 +10,30 @@ system:
   requirements: ""
   description: <p>IRON WARRIORS only. Any IRON WARRIORS ally within 6m of the Adversary gains two additional dice for each Exalted Icon rolled, rather than one, from Death to the False Emperor, so long as the attack was made with a ranged weapon with the Rapid Fire (X) or Heavy qualities.</p>
   display: true
-effects: []
+effects:
+  - _id: KUGglMkDoDLvNkcg
+    name: Architect of Destruction [Iron Warriors]
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "6"
+        filter: return !this.actor.hasKeyword("IRON WARRIORS") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Architect of Destruction [Iron Warriors]
+          trigger: rollTest
+          script: "[Script.ArchitectWpNqM95]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: ArchitectOfDestruction
+    _key: "!items.effects!vSRfBDkbJ4bl7fPW.KUGglMkDoDLvNkcg"
 ownership:
   default: 0
 flags: {}

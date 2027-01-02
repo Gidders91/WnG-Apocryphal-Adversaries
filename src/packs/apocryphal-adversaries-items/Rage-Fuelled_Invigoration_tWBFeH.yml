@@ -34,7 +34,29 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: RTJSZVloL6uTQbv8
+    name: Rage-Fuelled Invigoration
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return !this.actor.hasKeyword("WORLD EATERS") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Until the End of the Round
+          trigger: endRound
+          script: "[Script.RageFuelleRei00m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: RageFuelledInvigoration
+    description: During this round, WORLD EATERS Threats increase their Speed by +1 when they Charge.
+    _key: "!items.effects!tWBFeHoDPoxNoLHU.RTJSZVloL6uTQbv8"
 ownership:
   default: 0
 flags: {}

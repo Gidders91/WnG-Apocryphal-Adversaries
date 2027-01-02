@@ -58,7 +58,33 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: wo4qvvwh7xDJBxGk
+    name: Cacodaemonic Curse
+    img: modules/wng-core/assets/icons/powers/power.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+      scriptData:
+        - label: Cacodaemonic Curse
+          trigger: dialog
+          script: "[Script.CacodaemonCiK00m]"
+          options:
+            hideScript: "[Script.CacodaemonCiK00h]"
+            activateScript: "[Script.CacodaemonCiK00a]"
+        - label: Ends on the Source's Next Turn
+          trigger: updateCombat
+          script: "[Script.UntilSourceTurn0]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: CacodaemonicCurse
+    _key: "!items.effects!273SOVnJvGUxKJBP.wo4qvvwh7xDJBxGk"
 ownership:
   default: 0
 flags: {}

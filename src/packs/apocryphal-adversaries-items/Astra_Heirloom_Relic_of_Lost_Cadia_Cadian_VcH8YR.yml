@@ -10,7 +10,50 @@ system:
   requirements: ""
   description: <p><em>CADIAN Adversaries only.</em> While allied CADIAN Threats are within 6m of this model, they may re-roll any 1s on attacks and damage rolls. Against CHAOS enemies, they may instead re-roll any failures.</p>
   display: true
-effects: []
+effects:
+  - _id: F0SQHkDHcF6GI5eb
+    name: Relic of Lost Cadia [Cadian]
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "6"
+        filter: return !this.actor.hasKeyword("CADIAN") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Relic of Lost Cadia [Cadian]
+          trigger: rollTest
+          script: "[Script.RelicofLozqJVFc3]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: RelicOfLostCadia
+    _key: "!items.effects!VcH8YRBNjZdaUTRH.F0SQHkDHcF6GI5eb"
+  - _id: sMF1mEn2tvuJx3vz
+    name: Relic of Lost Cadia [Cadian]
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Relic of Lost Cadia [Cadian]
+          trigger: rollTest
+          script: "[Script.RelicofLozqJVFc3]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: RelicOfLostCadia
+    _key: "!items.effects!VcH8YRBNjZdaUTRH.sMF1mEn2tvuJx3vz"
 ownership:
   default: 0
 flags: {}

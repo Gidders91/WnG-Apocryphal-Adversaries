@@ -10,7 +10,33 @@ system:
   requirements: ""
   description: <p>As a simple action, select a single [SEPT] FIRE CASTE mob, or a number of [SEPT] FIRE CASTE Threats equal to the Adversary’s Intellect score. Until the start of the Adversary’s next turn, when the selected Threats make a ranged attack at an enemy within short range, they may re-roll any ED which roll a failure.</p>
   display: true
-effects: []
+effects:
+  - _id: Gny0OI6nOQGHjG3v
+    name: Exemplar of the Mont’ka
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return !this.actor.hasKeyword("FIRE CASTE") || !this.actor.sameSideAs(this.effect.sourceActor);
+        testIndependent: true
+      scriptData:
+        - label: Exemplar of the Mont'ka
+          trigger: rollTest
+          script: "[Script.ExemplarOfmQh00m]"
+          options: {}
+        - label: Ends on the Source's Next Turn
+          trigger: updateCombat
+          script: "[Script.UntilSourceTurn0]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: ExemplarOfTheMontka
+    _key: "!items.effects!stojtULgeSnvAXtx.Gny0OI6nOQGHjG3v"
 ownership:
   default: 0
 flags: {}

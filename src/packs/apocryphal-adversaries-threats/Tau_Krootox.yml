@@ -446,7 +446,33 @@ items:
       requirements: ""
       description: <p>This Threat ignores difficult terrain in forests and jungles and can climb at full Speed. In a forested environment, they add a +2d bonus to all Survival and Stealth tests</p>
       display: true
-    effects: []
+    effects:
+      - _id: ykvKno4XCfkKRYaI
+        name: Arboreal
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Arboreal (Forest)
+              trigger: dialog
+              script: "[Script.Arboreal0000000m]"
+              options:
+                hideScript: "[Script.Arboreal0000000h]"
+            - label: Arboreal (Forest)
+              trigger: dialog
+              script: "[Script.Arboreal0000001m]"
+              options:
+                hideScript: "[Script.Arboreal0000001h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Arboreal
+        _key: "!actors.items.effects!j7ViipEWx8N77pXs.6Hv2icT5JpITuAoJ.ykvKno4XCfkKRYaI"
     folder: null
     sort: 0
     ownership:
@@ -463,7 +489,27 @@ items:
       requirements: ""
       description: <p>Kroot may re-roll 1s on all Awareness and Survival tests.</p>
       display: true
-    effects: []
+    effects:
+      - _id: nqWSjTYY3G80LtNf
+        name: Keen Senses
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Keen Senses
+              trigger: rollTest
+              script: "[Script.KeenSenses00000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: KeenSenses
+        _key: "!actors.items.effects!j7ViipEWx8N77pXs.ujkGROxJE74MngNW.nqWSjTYY3G80LtNf"
     folder: null
     sort: 0
     ownership:
@@ -480,7 +526,33 @@ items:
       requirements: ""
       description: <p>Kroot Hounds add +2d to Awareness and Survival tests to detect or track wounded creatures and add +2 to their Speed when they charge a wounded creature.</p>
       display: true
-    effects: []
+    effects:
+      - _id: wSt4TyrGSb1uvj7c
+        name: The Scent of Blood
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Tracking Wounded Prey
+              trigger: dialog
+              script: "[Script.TheScentOfvav00m]"
+              options:
+                hideScript: "[Script.TheScentOfvav00h]"
+            - label: Tracking Wounded Prey
+              trigger: dialog
+              script: "[Script.TheScentOfvav01m]"
+              options:
+                hideScript: "[Script.TheScentOfvav01h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TheScentOfBlood
+        _key: "!actors.items.effects!j7ViipEWx8N77pXs.Yhdiq2DVRnsoam0X.wSt4TyrGSb1uvj7c"
     folder: null
     sort: 0
     ownership:
@@ -579,7 +651,34 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: yMeSCVmO5zIwCnCx
+        name: Feast
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            selfOnly: true
+          scriptData:
+            - label: Restore All Shock
+              trigger: immediate
+              script: "[Script.Feast0000000000m]"
+              options: {}
+            - label: Feast
+              trigger: dialog
+              script: "[Script.Feast0000000001m]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Feast
+        _key: "!actors.items.effects!j7ViipEWx8N77pXs.ggsC1652S4QVczBG.yMeSCVmO5zIwCnCx"
     folder: null
     sort: 0
     ownership:

@@ -10,7 +10,29 @@ system:
   requirements: ""
   description: "<p>ALPHA LEGION only.</p><p>BATTLECRY: Master of Diversion. The Adversary chooses a number of ALPHA LEGION Threats on the battlefield equal to the game’s Tier. They vanish, having only been decoys. The actual Threats are deployed anywhere the Adversary wishes and may immediately make a Stealth test to generate a Stealth Score.</p>"
   display: true
-effects: []
+effects:
+  - _id: XFw5XHKXvH7C1R2o
+    name: Master of Diversion [Alpha Legion]
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return !this.actor.hasKeyword("ALPHA LEGION") || !this.actor.sameSideAs(this.effect.sourceActor);
+        testIndependent: true
+      scriptData:
+        - label: Stealth Test
+          trigger: immediate
+          script: "[Script.StealthTests000m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: StealthTests
+    _key: "!items.effects!6OuwR8mj7SFnofC4.XFw5XHKXvH7C1R2o"
 ownership:
   default: 0
 flags: {}

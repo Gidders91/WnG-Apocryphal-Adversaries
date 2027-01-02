@@ -415,7 +415,27 @@ items:
       salvo: 0
       traits: []
       upgrades: []
-    effects: []
+    effects:
+      - _id: d0QYJG3cwMzOMCXx
+        name: Ritual Blade
+        img: modules/wng-core/assets/icons/weapons/melee-weapon.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Item
+          scriptData:
+            - label: Ritual Blade
+              trigger: applyDamage
+              script: "[Script.RitualBlade0000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: RitualBlade
+        _key: "!actors.items.effects!sQpDqNipA2zSjghM.kirIXamF0TK4Uylc.d0QYJG3cwMzOMCXx"
     folder: null
     sort: 0
     ownership:
@@ -572,7 +592,33 @@ items:
       requirements: ""
       description: <p>This Threat ignores difficult terrain in forests and jungles and can climb at full Speed. In a forested environment, they add a +2d bonus to all Survival and Stealth tests</p>
       display: true
-    effects: []
+    effects:
+      - _id: KYFinveOuXefa0XD
+        name: Arboreal
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Arboreal (Forest)
+              trigger: dialog
+              script: "[Script.Arboreal0000000m]"
+              options:
+                hideScript: "[Script.Arboreal0000000h]"
+            - label: Arboreal (Forest)
+              trigger: dialog
+              script: "[Script.Arboreal0000001m]"
+              options:
+                hideScript: "[Script.Arboreal0000001h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Arboreal
+        _key: "!actors.items.effects!sQpDqNipA2zSjghM.McEkRPbFaTOB0lNp.KYFinveOuXefa0XD"
     folder: null
     sort: 0
     ownership:
@@ -589,7 +635,27 @@ items:
       requirements: ""
       description: <p>Kroot may re-roll 1s on all Awareness and Survival tests.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 50ovPaKytMfDlxgH
+        name: Keen Senses
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Keen Senses
+              trigger: rollTest
+              script: "[Script.KeenSenses00000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: KeenSenses
+        _key: "!actors.items.effects!sQpDqNipA2zSjghM.rNi07lzM002DUBW6.50ovPaKytMfDlxgH"
     folder: null
     sort: 0
     ownership:
@@ -606,7 +672,35 @@ items:
       requirements: ""
       description: <p>When this Threat is within cover, it adds +1 to its Defence and +1d to Stealth tests.</p>
       display: true
-    effects: []
+    effects:
+      - _id: g1G5VmROEm7HAIEa
+        name: Stealthy Hunters
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Stealthy Hunters in Cover
+              trigger: dialog
+              script: "[Script.StealthyHuLe800m]"
+              options:
+                hideScript: "[Script.StealthyHuLe800h]"
+            - label: Stealthy Hunters in Cover
+              trigger: dialog
+              script: "[Script.StealthyHuLe801m]"
+              options:
+                hideScript: "[Script.StealthyHuLe801h]"
+                activateScript: "[Script.StealthyHuLe801a]"
+                targeter: true
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: StealthyHunters
+        _key: "!actors.items.effects!sQpDqNipA2zSjghM.mG6QfUpDkXo7O1fz.g1G5VmROEm7HAIEa"
     folder: null
     sort: 0
     ownership:
@@ -623,7 +717,30 @@ items:
       requirements: ""
       description: <p>Allied KROOT within 6m of this Threat may re-roll any dice which roll a 1 on their attacks.</p>
       display: true
-    effects: []
+    effects:
+      - _id: Tnsa5tvGwYuWPWFf
+        name: The Shaper Commands
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "6"
+            filter: return !this.actor.hasKeyword("KROOT") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: The Shaper Commands
+              trigger: rollTest
+              script: "[Script.TheShaperqMXWYsh]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TheShaperCommands
+        _key: "!actors.items.effects!sQpDqNipA2zSjghM.QUc1Gql7mmtv7vyV.Tnsa5tvGwYuWPWFf"
     folder: null
     sort: 0
     ownership:
@@ -640,7 +757,38 @@ items:
       requirements: ""
       description: <p>Allied KROOT within 12m of the Shaper may use the Shaper’s Resolve and Conviction instead of their own. Further, no Kroot will consume the flesh of a creature if the Shaper has decreed it forbidden.</p>
       display: true
-    effects: []
+    effects:
+      - _id: jHWilGh9gHO5GbJu
+        name: Wisest of Their Kind
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "12"
+            filter: return !this.actor.hasKeyword(["T’AU EMPIRE","T'AU EMPIRE","T’AU","T'AU","KROOT"]) || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Use the Leader's Resolve
+              trigger: dialog
+              script: "[Script.UseLeaderResolve]"
+              options:
+                hideScript: "[Script.HideLeaderResjFJ]"
+                activateScript: "[Script.LeadersResWpe00a]"
+            - label: Use the Leader's Conviction
+              trigger: dialog
+              script: "[Script.UseLeaderConvWS4]"
+              options:
+                hideScript: "[Script.HideLeaderConWic]"
+                activateScript: "[Script.LeadersResWpe01a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: LeadersResolveAndConviction
+        _key: "!actors.items.effects!sQpDqNipA2zSjghM.0IY55sUlFPhAOf9k.jHWilGh9gHO5GbJu"
     folder: null
     sort: 0
     ownership:
@@ -722,7 +870,34 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 637KYsJsvf2hVRC6
+        name: Feast
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            selfOnly: true
+          scriptData:
+            - label: Restore All Shock
+              trigger: immediate
+              script: "[Script.Feast0000000000m]"
+              options: {}
+            - label: Feast
+              trigger: dialog
+              script: "[Script.Feast0000000001m]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Feast
+        _key: "!actors.items.effects!sQpDqNipA2zSjghM.LBYClVKaZgFXg3rb.637KYsJsvf2hVRC6"
     folder: null
     sort: 0
     ownership:

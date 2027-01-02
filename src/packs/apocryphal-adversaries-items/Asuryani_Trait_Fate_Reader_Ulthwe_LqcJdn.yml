@@ -10,7 +10,27 @@ system:
   requirements: ""
   description: <p>Roll 1d6 at the start of the Adversary’s turn. If the roll is a 6, gain 1 Ruin.</p>
   display: true
-effects: []
+effects:
+  - _id: wsBZgRi857AfEuQl
+    name: Fate Reader [Ulthwe]
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Gain Ruin on a 6
+          trigger: startTurn
+          script: "[Script.FateReader00000m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: FateReader
+    _key: "!items.effects!LqcJdnNft2s38Kv4.wsBZgRi857AfEuQl"
 ownership:
   default: 0
 flags: {}

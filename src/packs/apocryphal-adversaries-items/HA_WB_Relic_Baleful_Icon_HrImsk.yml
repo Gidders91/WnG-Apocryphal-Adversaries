@@ -12,7 +12,50 @@ system:
   keywords: ""
   equipped: false
   traits: []
-effects: []
+effects:
+  - _id: SqhdB1bkrLNkfbz4
+    name: Baleful Icon [Word Bearers]
+    img: modules/wng-core/assets/icons/gear/gear.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "6"
+        filter: return !this.actor.hasKeyword("WORD BEARERS") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: No Re-Rolls in Melee
+          trigger: targeted
+          script: "[Script.BalefulIcJrTeUKK]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: BalefulIcon
+    _key: "!items.effects!HrImsklAa5lfVe8f.SqhdB1bkrLNkfbz4"
+  - _id: 8ES5gOFroI4xgBPc
+    name: Baleful Icon [Word Bearers]
+    img: modules/wng-core/assets/icons/gear/gear.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: No Re-Rolls in Melee
+          trigger: targeted
+          script: "[Script.BalefulIcJrTeUKK]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: BalefulIcon
+    _key: "!items.effects!HrImsklAa5lfVe8f.8ES5gOFroI4xgBPc"
 ownership:
   default: 0
 flags: {}

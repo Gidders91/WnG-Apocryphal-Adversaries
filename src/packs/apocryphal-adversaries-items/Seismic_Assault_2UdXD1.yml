@@ -29,7 +29,35 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: pwyRv0NAXx5dTknf
+    name: Seismic Assault
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    type: base
+    system:
+      transferData:
+        type: damage
+        documentType: Actor
+      scriptData:
+        - label: Prone and Restrained
+          trigger: immediate
+          script: "[Script.SeismicAssnsj00m]"
+          options: {}
+        - label: No Longer Restrained
+          trigger: deleteEffect
+          script: "[Script.SeismicAssnsj01m]"
+          options: {}
+        - label: Until the End of Its Next Turn
+          trigger: endTurn
+          script: "[Script.SeismicAssnsj02m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: SeismicAssault
+    _key: "!items.effects!2UdXD1UF2QFaPFIZ.pwyRv0NAXx5dTknf"
 ownership:
   default: 0
 flags: {}

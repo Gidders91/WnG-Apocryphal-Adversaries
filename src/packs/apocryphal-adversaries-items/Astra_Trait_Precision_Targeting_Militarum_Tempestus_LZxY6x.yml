@@ -10,7 +10,32 @@ system:
   requirements: ""
   description: <p>When a friendly MILITARUM TEMPESTUS Threat within 6m of this Adversary makes a ranged attack, the target’s Defence against that attack is not increased by being in Cover.</p>
   display: true
-effects: []
+effects:
+  - _id: AO4LzHrSEmk0r0hr
+    name: Precision Targeting [Militarum Tempestus]
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "6"
+        filter: return !this.actor.hasKeyword("MILITARUM TEMPESTUS") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Ignore Cover
+          trigger: dialog
+          script: "[Script.IgnoreCover00000]"
+          options:
+            hideScript: "[Script.RangedNotInCover]"
+            activateScript: "[Script.InCover000000000]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: PrecisionTargeting
+    _key: "!items.effects!LZxY6xFZX54Bx6ab.AO4LzHrSEmk0r0hr"
 ownership:
   default: 0
 flags: {}

@@ -315,7 +315,35 @@ items:
     system:
       description: <p>The enforcers of Asdrubael Vect’s iron rule of Commorragh, the Kabal of the Black Heart are ruthless and cruel.</p><p>Increase the character’s Resolve and Determination by +Tier.</p>
       group: KABAL
-    effects: []
+    effects:
+      - _id: O8Ie9evJHt5LCGuW
+        name: Kabal of the Black Heart
+        img: modules/wng-core/assets/factions/aeldari.svg
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Kabal of the Black Heart
+              trigger: dialog
+              script: "[Script.KabalBlackKZj00m]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+            - label: Resolve +Tier
+              trigger: dialog
+              script: "[Script.KabalBlackXUr00m]"
+              options:
+                hideScript: "[Script.KabalBlackXUr00h]"
+                activateScript: "[Script.KabalBlackXUr00a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: KabalBlackHeart, KabalBlackHeartVect
+        _key: "!actors.items.effects!c4SgufplLayDMzhz.qjsEKo5F3c7JMs93.O8Ie9evJHt5LCGuW"
     folder: null
     sort: 0
     ownership:
@@ -338,7 +366,40 @@ items:
       traits:
         - name: powerField
       invulnerable: true
-    effects: []
+    effects:
+      - _id: cX7str3Nz7i4WIH5
+        name: Shadow Field
+        img: modules/wng-core/assets/icons/armour/armour.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+            equipTransfer: true
+          scriptData:
+            - label: Shadow Field
+              trigger: dialog
+              script: "[Script.ShadowFielYK200m]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+            - label: Ignore Shock
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+            - label: Shadow Field Fails
+              trigger: takeDamage
+              script: "[Script.ShadowFieldFails]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ShadowFieldToughness4
+        _key: "!actors.items.effects!c4SgufplLayDMzhz.PWRjyJ3xHFoZsgTW.cX7str3Nz7i4WIH5"
     folder: null
     sort: 0
     ownership:
@@ -360,7 +421,28 @@ items:
       base: 0
       traits: []
       invulnerable: false
-    effects: []
+    effects:
+      - _id: 88UofMsa7TAz44k3
+        name: Ghostplate [2]
+        img: modules/wng-core/assets/icons/armour/armour.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+            equipTransfer: true
+          scriptData:
+            - label: AR that AP Cannot Reduce
+              trigger: preTakeDamage
+              script: "[Script.Ghostplate00000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Ghostplate
+        _key: "!actors.items.effects!c4SgufplLayDMzhz.Ux0bCtI22hTS1HXJ.88UofMsa7TAz44k3"
     folder: null
     sort: 0
     ownership:
@@ -518,7 +600,27 @@ items:
       requirements: ""
       description: <p>Vect may re-roll all rolls of 1 on attacks and ED. Against other AELDARI, he may re-roll all failures on attacks and ED instead.</p>
       display: true
-    effects: []
+    effects:
+      - _id: L1DoSvNSNXxwLHKW
+        name: Ancient Nemesis
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ancient Nemesis
+              trigger: rollTest
+              script: "[Script.AncientNemnqf00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AncientNemesis
+        _key: "!actors.items.effects!c4SgufplLayDMzhz.hqPkYCe7KqD1e0P9.L1DoSvNSNXxwLHKW"
     folder: null
     sort: 0
     ownership:
@@ -535,7 +637,27 @@ items:
       requirements: ""
       description: <p>Even the least of Drukhari are experts with a blade, for any amongst their kind who do not master it are liable to find themselves slain by those who do.</p><p>When a Drukhari threat makes an attack with a melee weapon, increase the weapon’s AP by 1 (i.e., from -1 to -2) if they shift one or more Icons on the attack. This stacks with effects such as the Rending weapon trait.</p>
       display: true
-    effects: []
+    effects:
+      - _id: weGcg1B0NlIzJPxi
+        name: Blade Artist [1]
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Add AP
+              trigger: preApplyDamage
+              script: "[Script.RendMelee0000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: BladeArtist
+        _key: "!actors.items.effects!c4SgufplLayDMzhz.BTZnTIurnn4MxVzD.weGcg1B0NlIzJPxi"
     folder: null
     sort: 0
     ownership:
@@ -569,7 +691,27 @@ items:
       requirements: ""
       description: <p>While Vect is present in a scene, each time you spend Ruin, or the PCs spend Wrath, roll 1d6. On the roll of a 6, gain 1 Ruin.</p>
       display: true
-    effects: []
+    effects:
+      - _id: LS07gsnK34SBcaX0
+        name: Labyrinthine Cunning
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ruin or Wrath Was Spent
+              trigger: manual
+              script: "[Script.Labyrinthio0R00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: LabyrinthineCunning
+        _key: "!actors.items.effects!c4SgufplLayDMzhz.AYuxl4OCtJR2HNws.LS07gsnK34SBcaX0"
     folder: null
     sort: 0
     ownership:
@@ -586,7 +728,30 @@ items:
       requirements: ""
       description: <p>Allied threats with the KABAL OF THE BLACK HEART or INCUBI keywords within 12 metres may re-roll rolls of 1 on all attacks.</p>
       display: true
-    effects: []
+    effects:
+      - _id: zntzJtqyBQjC6diV
+        name: Overlord
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "12"
+            filter: return !this.actor.hasKeyword(["INCUBI","[KABAL]","KABAL OF THE BLACK HEART","KABAL OF THE POISONED TONGUE"]) || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Overlord
+              trigger: rollTest
+              script: "[Script.Overlord0000UubC]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Overlord
+        _key: "!actors.items.effects!c4SgufplLayDMzhz.oapGu7LpTnetHMOA.zntzJtqyBQjC6diV"
     folder: null
     sort: 0
     ownership:
@@ -603,7 +768,73 @@ items:
       requirements: ""
       description: "<p>To the Drukhari, the sweet nectar of other thinking beings’ horror and suffering is as pleasing as the act of murder itself. But this is not merely satisfaction in their craft, but a deep metaphysical need, for the Drukhari feed on such anguish and suffering, revitalising themselves and staving off their eventual demise by drinking deep of the pain and despair of others, even as She Who Thirsts gnaws away at their souls.</p><p>Each time a DRUKHARI Threat or Mob kills an enemy, or causes an enemy to become Wounded, Exhausted, Pinned, or suffer the Fear or Terror conditions, gain 1 Pain Token—this is a general pool that can be used by any DRUKHARI Threat or Mob in the scene. They cannot gain Pain Tokens from unliving enemies.</p><p>DRUKHARI Threats and Mobs may spend Pain Tokens to gain various bonuses, listed below.</p><p>Tormentor’s Fury: When the DRUKHARI Threat or Mob charges, spend 1 Pain Token to add +Tier to their Speed and +Tier dice to the attack.</p><p>Tormentor’s Majesty: When the DRUKHARI Threat or Mob makes an Intimidation Interaction Attack, spend 1 Pain Token to add +Tier dice to the attack, and cause the target to suffer the Fear condition in addition to other effects.</p><p>Tormentor’s Might: When the DRUKHARI Threat or Mob makes a melee attack, spend 1 Pain Token to increase their Strength by +Tier. This also increases their melee damage.</p><p>Tormentor’s Supremacy: When the DRUKHARI Threat rolls Determination, spend 1 Pain Token to add +Tier dice, and any wounds negated are ignored rather than converted to Shock.</p><p>Tormentor’s Vigour: At the start of the DRUKHARI Threat’s turn, spend 1 Pain Token to recover 1d3+Tier Wounds and recover all Shock.</p><p>Tormentor’s Will: When the DRUKHARI Threat or Mob attempts a Resolve or Conviction Test, spend 1 Pain Token to automatically succeed.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: JakAEglTUj04WH0H
+        name: Power Through Pain
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Harvesting Pain
+              trigger: applyDamage
+              script: "[Script.HarvestPain00000]"
+              options: {}
+            - label: Tormentor's Vigour
+              trigger: startTurn
+              script: "[Script.TormentorsVigour]"
+              options: {}
+            - label: Tormentor's Fury
+              trigger: dialog
+              script: "[Script.TierDice00000000]"
+              options:
+                hideScript: "[Script.PowerThrouDtr02h]"
+                submissionScript: "[Script.PayPainToken0000]"
+            - label: Tormentor's Majesty
+              trigger: dialog
+              script: "[Script.TierDice00000000]"
+              options:
+                hideScript: "[Script.PowerThrouDtr03h]"
+                submissionScript: "[Script.PayPainToken0000]"
+            - label: Tormentor's Might
+              trigger: dialog
+              script: "[Script.PowerThrouDtr04m]"
+              options:
+                hideScript: "[Script.PowerThrouDtr04h]"
+                submissionScript: "[Script.PayPainToken0000]"
+            - label: Tormentor's Supremacy
+              trigger: dialog
+              script: "[Script.PowerThrouDtr05m]"
+              options:
+                hideScript: "[Script.PowerThrouDtr05h]"
+                submissionScript: "[Script.PayPainToken0000]"
+            - label: Tormentor's Will
+              trigger: dialog
+              script: "[Script.PowerThrouDtr06m]"
+              options:
+                hideScript: "[Script.PowerThrouDtr06h]"
+                submissionScript: "[Script.PayPainToken0000]"
+            - label: Spend Pain Tokens
+              trigger: rollTest
+              script: "[Script.SpendPainTokens0]"
+              options: {}
+            - label: Pain Token Pool
+              trigger: manual
+              script: "[Script.PowerThrouDtr08m]"
+              options: {}
+            - label: Empty the Pool
+              trigger: endCombat
+              script: "[Script.PowerThrouDtr09m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PowerThroughPain
+        _key: "!actors.items.effects!c4SgufplLayDMzhz.C0JBL0MPJTI8fMlq.JakAEglTUj04WH0H"
     folder: null
     sort: 0
     ownership:
@@ -721,7 +952,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: p5co2zFCNdyxc83J
+        name: Deathless Vendetta
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Slain (2 Ruin)
+              trigger: manual
+              script: "[Script.DeathlessVSYv00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DeathlessVendetta
+        _key: "!actors.items.effects!c4SgufplLayDMzhz.JL0jFrOiqXIQYcBj.p5co2zFCNdyxc83J"
     folder: null
     sort: 0
     ownership:

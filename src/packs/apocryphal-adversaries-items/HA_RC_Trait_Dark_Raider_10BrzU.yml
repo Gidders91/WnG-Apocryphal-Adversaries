@@ -10,7 +10,33 @@ system:
   requirements: ""
   description: <p>RED CORSAIRS only.</p><p>Spend 1 Ruin and select a number of RED CORSAIRS allies within 6m equal to the game’s Tier. On their next turn, each of those RED CORSAIRS may immediately move up to their Speed as a free action after making a ranged attack.</p>
   display: true
-effects: []
+effects:
+  - _id: PGMg7lJm6ztXd00h
+    name: Dark Raider [Red Corsairs]
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return !this.actor.hasKeyword("RED CORSAIRS") || !this.actor.sameSideAs(this.effect.sourceActor);
+        testIndependent: true
+      scriptData:
+        - label: Dark Raider [Red Corsairs]
+          trigger: rollTest
+          script: "[Script.DarkRaider00000m]"
+          options: {}
+        - label: Until the End of the Turn
+          trigger: endTurn
+          script: "[Script.DarkRaider00001m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: DarkRaider
+    _key: "!items.effects!10BrzUa3gMMgsxIf.PGMg7lJm6ztXd00h"
 ownership:
   default: 0
 flags: {}

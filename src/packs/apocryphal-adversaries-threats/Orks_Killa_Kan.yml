@@ -561,7 +561,24 @@ items:
         - name: heavy
           rating: 6
       upgrades: []
-    effects: []
+    effects:
+      - _id: FpbejUy3Mus1qiCK
+        name: On Fire
+        img: systems/wrath-and-glory/assets/icons/conditions/onfire.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData: []
+        disabled: false
+        transfer: true
+        statuses:
+          - onfire
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+        _key: "!actors.items.effects!eqCitA1bcRAYQYKS.LwG3vsQTvHIicClD.FpbejUy3Mus1qiCK"
     folder: null
     sort: 0
     ownership:
@@ -628,7 +645,27 @@ items:
       requirements: ""
       description: <p>This Threat is immune to the Bleeding, Exhausted, and Poisoned conditions, and cannot Suffocate. It is treated as a Vehicle.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 5jLpxJhob9QJYfui
+        name: Kan
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Condition Immunity
+              trigger: preUpdateDocument
+              script: "[Script.Kan000000000000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Kan
+        _key: "!actors.items.effects!eqCitA1bcRAYQYKS.OpXw2bPzTNRamq07.5jLpxJhob9QJYfui"
     folder: null
     sort: 0
     ownership:
@@ -645,7 +682,33 @@ items:
       requirements: ""
       description: <p>When a Killa Kan makes a Resolve test, it adds +1d to its test for each other Killa Kan within 12m. However, if the Wrath die of this test is a 1, 2, or 3, the Kill Kan counts the entire test as having failed, regardless of the result.</p>
       display: true
-    effects: []
+    effects:
+      - _id: r5GeC5MF4gO0zRwQ
+        name: Cowardly
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Other Killa Kans within 12m
+              trigger: dialog
+              script: "[Script.CowardlyKan0000m]"
+              options:
+                hideScript: "[Script.NotResolve000000]"
+                activateScript: "[Script.CowardlyKan0000a]"
+            - label: Cowardly
+              trigger: rollTest
+              script: "[Script.CowardlyKan0001m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: CowardlyKan
+        _key: "!actors.items.effects!eqCitA1bcRAYQYKS.SSCiSRStkaO9RdSg.r5GeC5MF4gO0zRwQ"
     folder: null
     sort: 0
     ownership:
@@ -686,7 +749,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: V0JptT316ByY7Sqr
+        name: Kanned Rage
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Frenzied on an Icon
+              trigger: rollTest
+              script: "[Script.KannedRage00000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: KannedRage
+        _key: "!actors.items.effects!eqCitA1bcRAYQYKS.wDAuJzE09ECOQsjV.V0JptT316ByY7Sqr"
     folder: null
     sort: 0
     ownership:
@@ -727,7 +810,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 0qW1atiHIi0ZBYzq
+        name: Ramshackle
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ramshackle
+              trigger: rollTest
+              script: "[Script.DetRerollOnes00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetRerollOnes
+        _key: "!actors.items.effects!eqCitA1bcRAYQYKS.oFRmr4akrjuCbj4W.0qW1atiHIi0ZBYzq"
     folder: null
     sort: 0
     ownership:

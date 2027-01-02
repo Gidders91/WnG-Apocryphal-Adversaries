@@ -467,7 +467,29 @@ items:
       requirements: ""
       description: <p>The Threat reduces the DN of a ranged Multi-Attack by 2, as if they had the Dual Wield talent.</p>
       display: true
-    effects: []
+    effects:
+      - _id: rZzZsIaVAMCb4WBQ
+        name: Second Shot
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Multi-Attack
+              trigger: dialog
+              script: "[Script.MultiAttackLess2]"
+              options:
+                hideScript: "[Script.SecondShot00000h]"
+                activateScript: "[Script.SecondShot00000a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SecondShot
+        _key: "!actors.items.effects!AGfVffqKEGu6Oy1G.ocg1AJglYgGAwxcZ.rZzZsIaVAMCb4WBQ"
     folder: null
     sort: 0
     ownership:
@@ -508,7 +530,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 4kpFQxwNWLsZrbJM
+        name: Fusillade
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Pinned
+              trigger: rollWeaponTest
+              script: "[Script.Fusillade000000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Fusillade
+        _key: "!actors.items.effects!AGfVffqKEGu6Oy1G.42VQpHHvmprsJo4w.4kpFQxwNWLsZrbJM"
     folder: null
     sort: 0
     ownership:

@@ -12,7 +12,33 @@ system:
   keywords: ""
   equipped: false
   traits: []
-effects: []
+effects:
+  - _id: hsP5fJFZyI0uxq2p
+    name: Ironclot Furnace
+    img: modules/wng-core/assets/icons/gear/gear.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return !this.actor.hasKeyword("DAEMON ENGINE") || !this.actor.sameSideAs(this.effect.sourceActor);
+        testIndependent: true
+      scriptData:
+        - label: Ignore AP
+          trigger: preTakeDamage
+          script: "[Script.IronclotFutRo00m]"
+          options: {}
+        - label: Ends on the Source's Next Turn
+          trigger: updateCombat
+          script: "[Script.UntilSourceTurn0]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: IronclotFurnace
+    _key: "!items.effects!OE8CgVziHldodz0l.hsP5fJFZyI0uxq2p"
 ownership:
   default: 0
 flags: {}

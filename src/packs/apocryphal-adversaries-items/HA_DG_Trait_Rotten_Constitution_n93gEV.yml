@@ -10,7 +10,37 @@ system:
   requirements: ""
   description: <p>The Adversary’s Toughness is increased by +2, which also increases his Resilience, Determination, and Maximum Wounds. In addition, each time the Adversary is hit by an attack with an AP of -1 or -2, the AP is treated as 0 instead.</p>
   display: true
-effects: []
+effects:
+  - _id: 7jsfi7tQYFhXsRmJ
+    name: Rotten Constitution
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Count AP -1 or -2 as 0
+          trigger: preTakeDamage
+          script: "[Script.RottenCons6q700m]"
+          options: {}
+        - label: Maximum Wounds
+          trigger: prepareDerivedData
+          script: "[Script.RaisesMaxiH1p00m]"
+          options: {}
+      changes:
+        - key: system.attributes.toughness.bonus
+          type: add
+          value: 2
+          phase: initial
+          priority: null
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: RottenConstitution, RaisesMaximumWounds
+    _key: "!items.effects!n93gEVx2Ozdzv0mh.7jsfi7tQYFhXsRmJ"
 ownership:
   default: 0
 flags: {}

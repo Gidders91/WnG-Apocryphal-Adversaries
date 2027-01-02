@@ -10,7 +10,27 @@ system:
   requirements: ""
   description: <p>At the beginning of each of its turns, roll the dice listed for the Tyranid’s Determination. It heals 1 wound for each Exalted Icon rolled.</p>
   display: true
-effects: []
+effects:
+  - _id: noahek7bf02YKrNV
+    name: Endless Regeneration [Hydra]
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Roll the Determination Dice
+          trigger: startTurn
+          script: "[Script.EndlessReguz400m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: EndlessRegeneration
+    _key: "!items.effects!QFqbX8Pq9nYR3XcH.noahek7bf02YKrNV"
 ownership:
   default: 0
 flags: {}

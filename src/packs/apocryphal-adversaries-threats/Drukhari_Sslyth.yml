@@ -481,7 +481,29 @@ items:
       requirements: ""
       description: <p>This Threat reduces the Multi-Attack penalty by 2DN, as though it had the @UUID[Compendium.wng-core.items.Item.aX9bq2t854Kb7L0i]{Dual Wield} Talent</p>
       display: true
-    effects: []
+    effects:
+      - _id: tFk8WWgLpJsXGp22
+        name: Second Strike
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Multi-Attack
+              trigger: dialog
+              script: "[Script.MultiAttackLess2]"
+              options:
+                hideScript: "[Script.SecondStrike000h]"
+                activateScript: "[Script.SecondStrike000a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SecondStrike
+        _key: "!actors.items.effects!tBhnSzhXXkQ19YQ8.R1uM63a2PczV05y0.tFk8WWgLpJsXGp22"
     folder: null
     sort: 0
     ownership:
@@ -563,7 +585,33 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: WdQk4Wa1s5PW6xmO
+        name: Determination
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDetermi2jU]"
+              options: {}
+            - label: Ignore Shock
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds, DetIgnoreShock
+        _key: "!actors.items.effects!tBhnSzhXXkQ19YQ8.9TCnNzJ60ILsY1Q1.WdQk4Wa1s5PW6xmO"
     folder: null
     sort: 0
     ownership:

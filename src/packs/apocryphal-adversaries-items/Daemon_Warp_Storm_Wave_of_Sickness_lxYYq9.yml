@@ -34,7 +34,42 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: 3Acb50fUCCPnP9CQ
+    name: Wave of Sickness [1d3]
+    img: systems/wrath-and-glory/assets/icons/conditions/poisoned.svg
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return this.actor.hasKeyword("DAEMON");
+        avoidTest:
+          value: custom
+          opposed: false
+          prevention: true
+          reversed: false
+          dn: "3"
+          type: attribute
+          specification: toughness
+      scriptData:
+        - label: Add Condition
+          trigger: immediate
+          script: |-
+            await this.actor.addCondition("poisoned", {"wrath-and-glory": {value: 5}});
+            return false;
+          options: {}
+        - label: Mortal Wounds
+          trigger: immediate
+          script: "[Script.MortalFromName00]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: WarpWaveOfSickness
+    _key: "!items.effects!lxYYq9QRSXXHW5JJ.3Acb50fUCCPnP9CQ"
 ownership:
   default: 0
 flags: {}

@@ -623,7 +623,27 @@ items:
       requirements: ""
       description: <p>T’au Threats with the BATTLESUIT keyword are warriors wearing the armoured battlesuits. Due to advanced stabilisation systems, T’AU EMPIRE Threats with the BATTLESUIT keyword may make ranged attacks while in engagement range, as if their weapons had the Pistol trait. Weapons with the Blast trait may not be fired in engagement</p>
       display: true
-    effects: []
+    effects:
+      - _id: iQmkEHQbUpK93S8l
+        name: Battlesuit
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Fires in Engagement
+              trigger: prepareOwnedItemBaseData
+              script: "[Script.Battlesuit00000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Battlesuit
+        _key: "!actors.items.effects!S1QjyRlQVabRlRKw.EpHXcYdWupHy6sTM.iQmkEHQbUpK93S8l"
     folder: null
     sort: 0
     ownership:
@@ -640,7 +660,28 @@ items:
       requirements: ""
       description: <p>The Broadside can carry weapons with the Mounted (Large) trait, but if it attempts to fire them in a turn in which it moved, the DN of the attack increases by +2.</p>
       display: true
-    effects: []
+    effects:
+      - _id: pEGXC16MHpvNmngc
+        name: Stabilisers
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Moved and Fires a Mounted Weapon
+              trigger: dialog
+              script: "[Script.Stabilisers0000m]"
+              options:
+                hideScript: "[Script.Stabilisers0000h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Stabilisers
+        _key: "!actors.items.effects!S1QjyRlQVabRlRKw.mjf7Ciie3cRYV2p1.pEGXC16MHpvNmngc"
     folder: null
     sort: 0
     ownership:
@@ -657,7 +698,27 @@ items:
       requirements: ""
       description: <p>The Ta’lissera is a T’au ceremony which bonds teams of colleagues or comrades together, whereby unity and loyalty are pledged to one another. This is commonly performed by Fire caste warriors and Earth caste work teams.</p><p>Whenever a T’AU EMPIRE Threat with this ability attempts a Resolve or Conviction test, and rolls a 6 on their Wrath die, then the test is automatically successful, regardless of how many icons were rolled.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 92wHAaVticb6Px21
+        name: Ta’lissera Bonding Ritual
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Succeeds on a Wrath Critical
+              trigger: rollTest
+              script: "[Script.SucceedOnCritv5t]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TalisseraBondingRitual
+        _key: "!actors.items.effects!S1QjyRlQVabRlRKw.WLqSmBMLMNutuCFQ.92wHAaVticb6Px21"
     folder: null
     sort: 0
     ownership:

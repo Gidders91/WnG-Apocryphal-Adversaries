@@ -40,7 +40,35 @@ system:
     - name: blast
       rating: 6
   upgrades: []
-effects: []
+effects:
+  - _id: 5HyQcpFMw24wKQaD
+    name: Photon Grenade
+    img: modules/wng-core/assets/icons/weapons/ranged-weapon.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+      scriptData:
+        - label: Blinded and Staggered
+          trigger: immediate
+          script: "[Script.PhotonGrenoGM00m]"
+          options: {}
+        - label: No Longer Blinded and Staggered
+          trigger: deleteEffect
+          script: "[Script.PhotonGrenoGM01m]"
+          options: {}
+        - label: Until the End of Its Next Turn
+          trigger: endTurn
+          script: "[Script.PhotonGrenoGM02m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: PhotonGrenadeTable
+    _key: "!items.effects!PE36F0XvSMiGJuR6.5HyQcpFMw24wKQaD"
 ownership:
   default: 0
 flags: {}

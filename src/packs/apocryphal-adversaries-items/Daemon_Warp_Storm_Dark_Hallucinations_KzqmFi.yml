@@ -34,7 +34,28 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: ve6PAPn9i8l11ArP
+    name: Dark Hallucinations
+    img: modules/wng-core/assets/icons/abilities/chaos.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return this.actor.hasKeyword("DAEMON");
+      scriptData:
+        - label: DN 3 Willpower Test
+          trigger: immediate
+          script: "[Script.WarpDarkHapty00m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: WarpDarkHallucinations
+    _key: "!items.effects!KzqmFitZobuvCNWF.ve6PAPn9i8l11ArP"
 ownership:
   default: 0
 flags: {}

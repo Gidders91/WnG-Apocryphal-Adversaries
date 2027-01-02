@@ -416,7 +416,31 @@ items:
       requirements: ""
       description: <p>The Threat becomes Frenzied when within 8m of an enemy who is Bleeding.</p>
       display: true
-    effects: []
+    effects:
+      - _id: TyofmxvopgspYRmS
+        name: Frenzied
+        img: systems/wrath-and-glory/assets/icons/conditions/frenzied.svg
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            selfOnly: true
+            testIndependent: true
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("frenzied");
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: BloodForTheBloodGod
+        _key: "!actors.items.effects!o4jKEhJ6aQ9k1jKg.ciHnKQ4GxODsFPMD.TyofmxvopgspYRmS"
     folder: null
     sort: 0
     ownership:
@@ -467,7 +491,27 @@ items:
       requirements: ""
       description: <p>While friendly KHORNE DAEMON Troops are within 6m, it may re-roll any ED which roll a 1.</p>
       display: true
-    effects: []
+    effects:
+      - _id: KRQqHy6f78Np2XtJ
+        name: Herald of Khorne
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Herald of Khorne
+              trigger: rollTest
+              script: "[Script.HeraldReroll000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: HeraldReroll
+        _key: "!actors.items.effects!o4jKEhJ6aQ9k1jKg.w1t8G1FU9Sn9HJB2.KRQqHy6f78Np2XtJ"
     folder: null
     sort: 0
     ownership:
@@ -484,7 +528,34 @@ items:
       requirements: ""
       description: <p>Skulltaker is sometimes mounted upon a @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-threats.Actor.EKCEQZ7jcQAv4lhN]{Juggernaut} named Khul’tyran, whose Strength and Toughness are both increased by +2. Increase damage, Resilience, Wounds, and Determination accordingly.</p>
       display: true
-    effects: []
+    effects:
+      - _id: n9KgGNXkOqURpEZi
+        name: Mounted (optional)
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData: []
+          changes:
+            - key: system.attributes.strength.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+            - key: system.attributes.toughness.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: true
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SkulltakerMounted
+        _key: "!actors.items.effects!o4jKEhJ6aQ9k1jKg.1Jt4Vhz2NT6TF1NX.n9KgGNXkOqURpEZi"
     folder: null
     sort: 0
     ownership:
@@ -501,7 +572,27 @@ items:
       requirements: ""
       description: <p>Against an enemy Player Character or Adversary, Skulltaker may re-roll any failures on melee attacks or melee damage rolls. Each time Skulltaker slays a Player Character or Adversary, add 1 to Ruin.</p>
       display: true
-    effects: []
+    effects:
+      - _id: bCoh0K9ylMT6NDhc
+        name: Skulls for Khorne
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Skulls for Khorne
+              trigger: rollTest
+              script: "[Script.ChampionSl69B00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ChampionSlayer
+        _key: "!actors.items.effects!o4jKEhJ6aQ9k1jKg.guT4X2nhdzOYO5Qj.bCoh0K9ylMT6NDhc"
     folder: null
     sort: 0
     ownership:
@@ -585,7 +676,31 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: YG2zZiB6J1FZL1cY
+        name: Lord of Decapitations
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+          scriptData:
+            - label: Lord of Decapitations
+              trigger: prepareOwnedItemBaseData
+              script: "[Script.LordOfDecazxR00m]"
+              options: {}
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: LordOfDecapitations
+        _key: "!actors.items.effects!o4jKEhJ6aQ9k1jKg.X736p4YwVYg5HBot.YG2zZiB6J1FZL1cY"
     folder: null
     sort: 0
     ownership:
@@ -667,7 +782,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: pEGxOvmGIicdT4xh
+        name: Skulls for the Skull Throne
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Skulls for the Skull Throne
+              trigger: rollTest
+              script: "[Script.SkullsForTXvT00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SkullsForTheSkullThrone
+        _key: "!actors.items.effects!o4jKEhJ6aQ9k1jKg.QNal6AaHusFDRAo1.pEGxOvmGIicdT4xh"
     folder: null
     sort: 0
     ownership:
@@ -708,7 +843,37 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: daBfctzQt4Of419b
+        name: Determination
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ignore Shock
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDetermi2jU]"
+              options: {}
+            - label: Determination
+              trigger: rollTest
+              script: "[Script.DetRerollOnes00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DaemonicAuraShock, DetMortalWounds, DetRerollOnes
+        _key: "!actors.items.effects!o4jKEhJ6aQ9k1jKg.53vKRPR3WQ4HD3t4.daBfctzQt4Of419b"
     folder: null
     sort: 0
     ownership:

@@ -464,7 +464,28 @@ items:
         - name: assault
         - name: pistol
       upgrades: []
-    effects: []
+    effects:
+      - _id: fFAr9Sm9aFMLIgAp
+        name: Flesh Hooks
+        img: modules/wng-core/assets/icons/weapons/ranged-weapon.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Climbing with Flesh Hooks
+              trigger: dialog
+              script: "[Script.FleshHooks00000m]"
+              options:
+                hideScript: "[Script.FleshHooks00000h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: FleshHooks
+        _key: "!actors.items.effects!zBecA8HRAojp01nm.Eax42isTPkWihS5M.fFAr9Sm9aFMLIgAp"
     folder: null
     sort: 0
     ownership:
@@ -481,7 +502,29 @@ items:
       requirements: ""
       description: <p>The Lictor is considered to be in Full Cover at all times, adding +2 to its Defence (included above).</p>
       display: true
-    effects: []
+    effects:
+      - _id: IlYTRtmhNtcne2C1
+        name: Chameleonic Skin
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData: []
+          changes:
+            - key: system.combat.defence.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ChameleonicSkin
+        _key: "!actors.items.effects!zBecA8HRAojp01nm.XlLeKewY12pglWRr.IlYTRtmhNtcne2C1"
     folder: null
     sort: 0
     ownership:
@@ -515,7 +558,29 @@ items:
       requirements: ""
       description: <p>This Threat reduces the Multi-Attack penalty by 2 DN, as though it had the Dual Wield Talent.</p>
       display: true
-    effects: []
+    effects:
+      - _id: NhmY6lhGUM7CY2Vp
+        name: Second Strike
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Multi-Attack
+              trigger: dialog
+              script: "[Script.MultiAttackLess2]"
+              options:
+                hideScript: "[Script.SecondStrike000h]"
+                activateScript: "[Script.SecondStrike000a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SecondStrike
+        _key: "!actors.items.effects!zBecA8HRAojp01nm.izxyLXxdwrpywVRU.NhmY6lhGUM7CY2Vp"
     folder: null
     sort: 0
     ownership:
@@ -614,7 +679,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: ChuoewVdebt2NCKp
+        name: Feeder Tendrils
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Drain Knowledge
+              trigger: manual
+              script: "[Script.GainRuin00000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: FeederTendrils
+        _key: "!actors.items.effects!zBecA8HRAojp01nm.aR1XjcVqEjIm8vAG.ChuoewVdebt2NCKp"
     folder: null
     sort: 0
     ownership:
@@ -737,7 +822,28 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: uh6xgUppr8fR6eoR
+        name: Pheromone Trail
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            selfOnly: true
+          scriptData:
+            - label: Gain 2 Ruin
+              trigger: immediate
+              script: "[Script.PheromoneTSfW00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PheromoneTrail
+        _key: "!actors.items.effects!zBecA8HRAojp01nm.rtC7lMlhuUXTfvky.uh6xgUppr8fR6eoR"
     folder: null
     sort: 0
     ownership:

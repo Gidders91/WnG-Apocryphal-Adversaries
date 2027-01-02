@@ -10,7 +10,32 @@ system:
   requirements: ""
   description: <p>At the start of the Adversary’s turn, select a single BIEL-TAN mob or Threat within 6 metres. The selected mob or Threat may re-roll all failures on their attacks until the start of the Adversary’s next turn.</p>
   display: true
-effects: []
+effects:
+  - _id: JKGLXVpmqsD6POpv
+    name: Natural Leader [Biel-Tan]
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        testIndependent: true
+      scriptData:
+        - label: Natural Leader [Biel-Tan]
+          trigger: rollTest
+          script: "[Script.NaturalLeader00m]"
+          options: {}
+        - label: Ends on the Source's Next Turn
+          trigger: updateCombat
+          script: "[Script.UntilSourceTurn0]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: NaturalLeader
+    _key: "!items.effects!MCOoZLPzURq6kc27.JKGLXVpmqsD6POpv"
 ownership:
   default: 0
 flags: {}

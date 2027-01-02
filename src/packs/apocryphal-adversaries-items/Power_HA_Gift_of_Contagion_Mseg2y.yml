@@ -52,7 +52,33 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: fRPvP4dzD06i0amN
+    name: Gift of Contagion
+    img: modules/wng-core/assets/icons/powers/power.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+      scriptData:
+        - label: Add Condition
+          trigger: immediate
+          script: "await this.actor.addCondition(\"poisoned\", {\"wrath-and-glory\": {value: 4}});"
+          options: {}
+        - label: Gift of Contagion
+          trigger: dialog
+          script: "[Script.GiftOfConta3800m]"
+          options:
+            hideScript: "[Script.GiftOfConta3800h]"
+            activateScript: "[Script.GiftOfConta3800a]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: GiftOfContagion
+    _key: "!items.effects!Mseg2yQXoIHQEgAi.fRPvP4dzD06i0amN"
 ownership:
   default: 0
 flags: {}

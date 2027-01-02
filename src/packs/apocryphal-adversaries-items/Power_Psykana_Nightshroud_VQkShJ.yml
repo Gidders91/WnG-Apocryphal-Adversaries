@@ -58,7 +58,36 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: NqKqwpYDnutpZNYI
+    name: Nightshroud
+    img: modules/wng-core/assets/icons/powers/power.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return !this.actor.hasKeyword("IMPERIUM") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Nightshroud
+          trigger: dialog
+          script: "[Script.Nightshroud0000m]"
+          options:
+            hideScript: "[Script.Nightshroud0000h]"
+            activateScript: "[Script.Nightshroud0000a]"
+      changes:
+        - key: system.combat.defence.bonus
+          type: add
+          value: 2
+          phase: initial
+          priority: null
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: Nightshroud
+    _key: "!items.effects!VQkShJYAeUe50byM.NqKqwpYDnutpZNYI"
 ownership:
   default: 0
 flags: {}

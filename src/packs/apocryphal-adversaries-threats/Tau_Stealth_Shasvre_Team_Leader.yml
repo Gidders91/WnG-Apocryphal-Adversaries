@@ -524,7 +524,27 @@ items:
       requirements: ""
       description: <p>T’au Threats with the BATTLESUIT keyword are warriors wearing the armoured battlesuits. Due to advanced stabilisation systems, T’AU EMPIRE Threats with the BATTLESUIT keyword may make ranged attacks while in engagement range, as if their weapons had the Pistol trait. Weapons with the Blast trait may not be fired in engagement</p>
       display: true
-    effects: []
+    effects:
+      - _id: 3SeLOJAUYdPM9PjW
+        name: Battlesuit
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Fires in Engagement
+              trigger: prepareOwnedItemBaseData
+              script: "[Script.Battlesuit00000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Battlesuit
+        _key: "!actors.items.effects!yv6elLcKRvTM1E4n.teyRGSFyqLzBvD5a.3SeLOJAUYdPM9PjW"
     folder: null
     sort: 0
     ownership:
@@ -558,7 +578,36 @@ items:
       requirements: ""
       description: <p>The Threat’s Defence is increased by +2 (included), and the DN to observe or detect the Threat increases by +2.</p>
       display: true
-    effects: []
+    effects:
+      - _id: ZiqYlqOfOwoOJvk8
+        name: Stealth Field
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Detecting a Stealth Field
+              trigger: dialog
+              script: "[Script.StealthField000m]"
+              options:
+                hideScript: "[Script.StealthField000h]"
+                activateScript: "[Script.StealthField000a]"
+                targeter: true
+          changes:
+            - key: system.combat.defence.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: StealthField
+        _key: "!actors.items.effects!yv6elLcKRvTM1E4n.m4o8rfgSr6EUrwpu.ZiqYlqOfOwoOJvk8"
     folder: null
     sort: 0
     ownership:
@@ -575,7 +624,27 @@ items:
       requirements: ""
       description: <p>The Ta’lissera is a T’au ceremony which bonds teams of colleagues or comrades together, whereby unity and loyalty are pledged to one another. This is commonly performed by Fire caste warriors and Earth caste work teams.</p><p>Whenever a T’AU EMPIRE Threat with this ability attempts a Resolve or Conviction test, and rolls a 6 on their Wrath die, then the test is automatically successful, regardless of how many icons were rolled.</p>
       display: true
-    effects: []
+    effects:
+      - _id: VYWAzsGV2fTqmZK3
+        name: Ta’lissera Bonding Ritual
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Succeeds on a Wrath Critical
+              trigger: rollTest
+              script: "[Script.SucceedOnCritv5t]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TalisseraBondingRitual
+        _key: "!actors.items.effects!yv6elLcKRvTM1E4n.le9usu9k8APN9SBm.VYWAzsGV2fTqmZK3"
     folder: null
     sort: 0
     ownership:
@@ -732,7 +801,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: PdUmhoCJS8m0Hnj0
+        name: Sow Confusion
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Sow Confusion
+              trigger: rollTest
+              script: "[Script.SowConfusion000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SowConfusion
+        _key: "!actors.items.effects!yv6elLcKRvTM1E4n.T2fhGJCmUg4cAKXr.PdUmhoCJS8m0Hnj0"
     folder: null
     sort: 0
     ownership:

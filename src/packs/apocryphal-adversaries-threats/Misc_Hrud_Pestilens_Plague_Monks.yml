@@ -473,7 +473,45 @@ items:
         - name: inflict
           rating: Poisoned 3
       upgrades: []
-    effects: []
+    effects:
+      - _id: CbLkA1cKKHBNHj3y
+        name: Foetid
+        img: modules/wng-core/assets/icons/weapons/ranged-weapon.webp
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData:
+            - label: Foetid
+              trigger: startTurn
+              script: "[Script.Foetid000000000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Foetid
+        _key: "!actors.items.effects!MmyHfdy4rMUrjHNp.B0P4kalXTlcj2bmG.CbLkA1cKKHBNHj3y"
+      - _id: hXDPagEb7Rt2KwcF
+        name: Poisoned [3]
+        img: systems/wrath-and-glory/assets/icons/conditions/poisoned.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+            filter: "if (args.documentName == \"Actor\") return args.addCondition(\"poisoned\", {\"wrath-and-glory\": {value: 3}}).then(() => true);"
+          scriptData: []
+        disabled: false
+        transfer: true
+        statuses:
+          - poisoned
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+        _key: "!actors.items.effects!MmyHfdy4rMUrjHNp.B0P4kalXTlcj2bmG.hXDPagEb7Rt2KwcF"
     folder: null
     sort: 0
     ownership:
@@ -507,7 +545,33 @@ items:
       requirements: ""
       description: <p>Hrud increase their Defence by +1 due to a pall of darkness. They may also re-roll 2 dice on Stealth tests.</p>
       display: true
-    effects: []
+    effects:
+      - _id: JTvq0Wb4aRquGUnk
+        name: Gloomshroud
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Gloomshroud
+              trigger: rollTest
+              script: "[Script.Gloomshroud0000m]"
+              options: {}
+          changes:
+            - key: system.combat.defence.bonus
+              type: add
+              value: 1
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Gloomshroud
+        _key: "!actors.items.effects!MmyHfdy4rMUrjHNp.fIp5LvphlyyJE1wc.JTvq0Wb4aRquGUnk"
     folder: null
     sort: 0
     ownership:
@@ -548,7 +612,30 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: NrC9XGp9GueIE0Rb
+        name: Frenzied
+        img: systems/wrath-and-glory/assets/icons/conditions/frenzied.svg
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            selfOnly: true
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("frenzied");
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PlagueMonkBattlecry
+        _key: "!actors.items.effects!MmyHfdy4rMUrjHNp.sa7aabt2xUReWFKy.NrC9XGp9GueIE0Rb"
     folder: null
     sort: 0
     ownership:
@@ -589,7 +676,47 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: tNFqku5Yma0yG4Ov
+        name: Infectious
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Infectious
+              trigger: rollWeaponTest
+              script: "[Script.Infectious00000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Infectious
+        _key: "!actors.items.effects!MmyHfdy4rMUrjHNp.IqgOz7uRMqQ0WEN8.tNFqku5Yma0yG4Ov"
+      - _id: 3kJLfetv63LmO2ty
+        name: Foetid
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: other
+            documentType: Actor
+          scriptData:
+            - label: Foetid
+              trigger: startTurn
+              script: "[Script.Infectious00010m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Infectious
+        _key: "!actors.items.effects!MmyHfdy4rMUrjHNp.IqgOz7uRMqQ0WEN8.3kJLfetv63LmO2ty"
     folder: null
     sort: 0
     ownership:

@@ -10,7 +10,36 @@ system:
   requirements: ""
   description: <p>While an enemy is within Contagion Range of one or more Threats with this Contagion, they reduce their Resilience by 1, and roll 1 fewer dice when rolling Determination.</p>
   display: true
-effects: []
+effects:
+  - _id: N4bs4lkqiXgOh8nN
+    name: Nurgle’s Gift
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "24"
+        filter: return this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Resilience -1
+          trigger: preTakeDamage
+          script: "[Script.NurglesGift0000m]"
+          options: {}
+        - label: Nurgle's Gift
+          trigger: dialog
+          script: "[Script.NurglesGift0wc42]"
+          options:
+            hideScript: "[Script.NotDetermination]"
+            activateScript: "[Script.NurglesGift0001a]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: NurglesGift
+    _key: "!items.effects!WbDBnyBO5bkCbaOq.N4bs4lkqiXgOh8nN"
 ownership:
   default: 0
 flags: {}

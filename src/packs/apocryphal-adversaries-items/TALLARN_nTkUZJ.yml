@@ -7,7 +7,31 @@ sort: 0
 system:
   description: <p>Tallarn Desert Raiders.</p><p>TALLARN regiments tend to have the @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.eUs23sycwa1AucDY]{Swift as the Wind} Regimental Doctrine.</p>
   group: REGIMENT
-effects: []
+effects:
+  - _id: vhqk1dJIyNkhDThU
+    name: Regimental Doctrine [Swift as the Wind]
+    img: modules/wng-core/assets/factions/astra-militarum.svg
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Offer Its Doctrine
+          trigger: onCreate
+          script: "[Script.OfferDoctrine000]"
+          options: {}
+        - label: Add Its Doctrine
+          trigger: manual
+          script: "[Script.AddDoctrine00000]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: RegimentTallarn
+    _key: "!items.effects!nTkUZJfJyA3WvO72.vhqk1dJIyNkhDThU"
 ownership:
   default: 0
 flags: {}

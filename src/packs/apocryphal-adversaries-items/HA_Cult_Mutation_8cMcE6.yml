@@ -10,7 +10,49 @@ system:
   requirements: ""
   description: <p>During battle, CULTIST Threats may ‘mutate’ as a result of the GM spending Ruin. By spending 1 Ruin at the end of a round, one of the following occurs:</p><p>A number of Chaos Cultists equal to the game’s Tier mutate into Accursed Mutants.</p><p>A single Accursed Mutant mutates into an Accursed Torment.</p><p>A single CULTIST Threat heals 1d3+Tier Wounds and recovers all Shock.</p><p>When mutating into a different type of Threat, the Threat heals all Wounds and Shock. If part of a Mob, the Threats separate from the Mob (and, if their new form are also Troops, may form a new Mob immediately).</p><p>When an Elite Threat mutates (or an Accursed Mutant mutates into an Accursed Torment), they may immediately roll on one of the Mutation tables in the Wrath & Glory core rulebook.</p>
   display: true
-effects: []
+effects:
+  - _id: k8UK1MbhLMbZcN15
+    name: Mutation
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Mutate at the End of a Round
+          trigger: manual
+          script: "[Script.SpendRuin0000000]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: Mutation
+    _key: "!items.effects!8cMcE64DCrdItIHl.k8UK1MbhLMbZcN15"
+  - _id: i4e808K0m1zU8DIr
+    name: Mutation [1d3 + Tier]
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return !this.actor.hasKeyword("CULTIST") || !this.actor.sameSideAs(this.effect.sourceActor);
+        testIndependent: true
+      scriptData:
+        - label: Heal Wounds and All Shock
+          trigger: immediate
+          script: "[Script.Mutation0000010m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: Mutation
+    _key: "!items.effects!8cMcE64DCrdItIHl.i4e808K0m1zU8DIr"
 ownership:
   default: 0
 flags: {}

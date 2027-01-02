@@ -53,7 +53,32 @@ system:
     dn: 3
     type: resolve
     specification: ""
-effects: []
+effects:
+  - _id: 9ppgiWFoxvUT0zP7
+    name: Roar of Mork
+    img: modules/wng-core/assets/icons/powers/power.webp
+    type: base
+    system:
+      transferData:
+        type: area
+        documentType: Actor
+        area:
+          radius: "18"
+        filter: return this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Roar of Mork
+          trigger: dialog
+          script: "[Script.RoarOfMorkavo00m]"
+          options:
+            hideScript: "[Script.NotResolve000000]"
+            activateScript: "[Script.IsResolve0000000]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: RoarOfMorkResolve
+    _key: "!items.effects!AamkSZ7zjUa6IgTX.9ppgiWFoxvUT0zP7"
 ownership:
   default: 0
 flags: {}

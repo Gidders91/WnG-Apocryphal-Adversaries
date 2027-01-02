@@ -10,7 +10,33 @@ system:
   requirements: ""
   description: <p>As a simple action, select a single [SEPT] FIRE CASTE mob, or a number of [SEPT] FIRE CASTE Threats equal to the Adversary’s Intellect score. Until the start of the Adversary’s next turn, whenever the selected Threats succeed at a ranged attack, the attack inflicts a minimum damage equal to the number of Exalted Icons rolled on the ED, regardless of the target’s Resilience.</p>
   display: true
-effects: []
+effects:
+  - _id: GTVjZvQquukzDjru
+    name: Through Boldness, Victory
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return !this.actor.hasKeyword("FIRE CASTE") || !this.actor.sameSideAs(this.effect.sourceActor);
+        testIndependent: true
+      scriptData:
+        - label: Minimum Damage
+          trigger: applyDamage
+          script: "[Script.ThroughBol04b00m]"
+          options: {}
+        - label: Ends on the Source's Next Turn
+          trigger: updateCombat
+          script: "[Script.UntilSourceTurn0]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: ThroughBoldnessVictory
+    _key: "!items.effects!YyFi6aQJWNRJUVU7.GTVjZvQquukzDjru"
 ownership:
   default: 0
 flags: {}

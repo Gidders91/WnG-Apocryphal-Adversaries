@@ -387,7 +387,38 @@ items:
       requirements: ""
       description: <p>Allied GRETCHIN within 12m may use Makari's Conviction and Resolve instead of their own.</p>
       display: true
-    effects: []
+    effects:
+      - _id: tWVZXIlViqALRzh7
+        name: Accidental Figurehead
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "12"
+            filter: return !this.actor.hasKeyword("GRETCHIN")
+          scriptData:
+            - label: Use Makari's Resolve
+              trigger: dialog
+              script: "[Script.UseLeaderResolve]"
+              options:
+                hideScript: "[Script.HideLeaderResjFJ]"
+                activateScript: "[Script.AccidentalZgn00a]"
+            - label: Use Makari's Conviction
+              trigger: dialog
+              script: "[Script.UseLeaderConvWS4]"
+              options:
+                hideScript: "[Script.HideLeaderConWic]"
+                activateScript: "[Script.AccidentalZgn01a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AccidentalFigurehead
+        _key: "!actors.items.effects!WrUv82AxnSZIUOiM.tGXISrtnDQlwfnYM.tWVZXIlViqALRzh7"
     folder: null
     sort: 0
     ownership:
@@ -404,7 +435,30 @@ items:
       requirements: ""
       description: <p>While Makari is within 3m of Ghazghkull, Makari’s Defence increases by +2 (as Makari hides behind Ghazghkull).</p>
       display: true
-    effects: []
+    effects:
+      - _id: yQnQFaqFCS4rcR13
+        name: Da Boss's Best Grot
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Hiding Behind Ghazghkull
+              trigger: dialog
+              script: "[Script.BestGrot0000000m]"
+              options:
+                hideScript: "[Script.NotAttack0000000]"
+                activateScript: "[Script.NearGhazghkull00]"
+                targeter: true
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: BestGrot
+        _key: "!actors.items.effects!WrUv82AxnSZIUOiM.lse9RX4zkvDaefaT.yQnQFaqFCS4rcR13"
     folder: null
     sort: 0
     ownership:
@@ -438,7 +492,49 @@ items:
       requirements: ""
       description: <p>When Makari begins his turn within 3m of Ghazghkull, add +2 to his Speed.</p>
       display: true
-    effects: []
+    effects:
+      - _id: vGkxiKVXzjGcypKn
+        name: Keep Up! (Speed)
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData: []
+          changes:
+            - key: system.combat.speed
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: true
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: KeepUp
+        _key: "!actors.items.effects!WrUv82AxnSZIUOiM.6fcUh2PqwTtVRO4I.vGkxiKVXzjGcypKn"
+      - _id: ThUAlIFg1kFIjGZK
+        name: Keep Up!
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Check for Ghazghkull
+              trigger: startTurn
+              script: "[Script.KeepUp000000010m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: KeepUp
+        _key: "!actors.items.effects!WrUv82AxnSZIUOiM.6fcUh2PqwTtVRO4I.ThUAlIFg1kFIjGZK"
     folder: null
     sort: 0
     ownership:
@@ -520,7 +616,29 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: xfEYiDNh3fWHjX7o
+        name: Suspiciously Lucky
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Suspiciously Lucky
+              trigger: dialog
+              script: "[Script.SuspiciousmZu00m]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SuspiciouslyLuckyDice
+        _key: "!actors.items.effects!WrUv82AxnSZIUOiM.vuQsGJMTTe8yHwoC.xfEYiDNh3fWHjX7o"
     folder: null
     sort: 0
     ownership:

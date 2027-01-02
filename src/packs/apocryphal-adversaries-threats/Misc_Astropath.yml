@@ -457,7 +457,34 @@ items:
       requirements: ""
       description: <p>The Astropath’s Conviction has been increased by +2 (included below). An Astropath is permanently Blinded but can perceive their surroundings well enough to navigate using their psychic powers.</p>
       display: true
-    effects: []
+    effects:
+      - _id: c9pZGosgPvHmzfJU
+        name: Soul-Bound
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Sight Related
+              trigger: dialog
+              script: "[Script.SoulBound000000m]"
+              options:
+                activateScript: "[Script.SoulBound000000a]"
+          changes:
+            - key: system.combat.conviction.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SoulBound
+        _key: "!actors.items.effects!8NO7sBcfVOvTy91P.eU5yzFCnafD7rQUI.c9pZGosgPvHmzfJU"
     folder: null
     sort: 0
     ownership:

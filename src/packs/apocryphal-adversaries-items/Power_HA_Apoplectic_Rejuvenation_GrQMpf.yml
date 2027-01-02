@@ -46,7 +46,28 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: 3voYBYXE8Q2THDf3
+    name: Heal [2d3]
+    img: modules/wng-core/assets/icons/powers/power.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return !this.actor.hasKeyword("FELLGOR") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Heal
+          trigger: immediate
+          script: "[Script.HealFromName0000]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: ApoplecticRejuvenation
+    _key: "!items.effects!GrQMpfW3IAz7esnN.3voYBYXE8Q2THDf3"
 ownership:
   default: 0
 flags: {}

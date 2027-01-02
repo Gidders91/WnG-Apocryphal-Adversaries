@@ -10,7 +10,27 @@ system:
   requirements: ""
   description: <p>The composite materials that comprise this Necron’s skeletal form are all but impervious to destruction, and even reform over time, ensuring that little can lay these ancient beings low.</p><p>When rolling Determination, if this Threat rolls more Icons than are needed to negate the damage dealt, the Threat heals one previously lost Wound for each surplus Icon, up to their normal maximum Wounds.</p>
   display: true
-effects: []
+effects:
+  - _id: KYmZlQ8qU5SzmAlZ
+    name: Living Metal
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Surplus Icons Heal
+          trigger: takeDamage
+          script: "[Script.SurplusIconsHeal]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: LivingMetal
+    _key: "!items.effects!nT0QbPQUFSSUzx8W.KYmZlQ8qU5SzmAlZ"
 ownership:
   default: 0
 flags: {}

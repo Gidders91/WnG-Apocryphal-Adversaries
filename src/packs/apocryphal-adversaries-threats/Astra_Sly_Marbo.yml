@@ -315,7 +315,31 @@ items:
     system:
       description: <p>Of a Catachan jungle-fighter regiment.</p><p>CATACHAN regiments tend to have the @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.IdlOwxeeIpOq9AXs]{Brutal Strength} Regimental Doctrine.</p>
       group: REGIMENT
-    effects: []
+    effects:
+      - _id: PF5Pkh8yfNBrcqK7
+        name: Regimental Doctrine [Brutal Strength]
+        img: modules/wng-core/assets/factions/astra-militarum.svg
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Offer Its Doctrine
+              trigger: onCreate
+              script: "[Script.OfferDoctrine000]"
+              options: {}
+            - label: Add Its Doctrine
+              trigger: manual
+              script: "[Script.AddDoctrine00000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: RegimentCatachan
+        _key: "!actors.items.effects!NIO56I62jJFCGi5d.27quweAVHKZwI2BO.PF5Pkh8yfNBrcqK7"
     folder: null
     sort: 0
     ownership:
@@ -404,7 +428,25 @@ items:
         - name: sniper
           rating: 2
       upgrades: []
-    effects: []
+    effects:
+      - _id: AeBakZmxbegqsZw9
+        name: Poisoned [4]
+        img: systems/wrath-and-glory/assets/icons/conditions/poisoned.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+            filter: "if (args.documentName == \"Actor\") return args.addCondition(\"poisoned\", {\"wrath-and-glory\": {value: 4}}).then(() => true);"
+          scriptData: []
+        disabled: false
+        transfer: true
+        statuses:
+          - poisoned
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+        _key: "!actors.items.effects!NIO56I62jJFCGi5d.qFHhWzTbaZ8QMjwm.AeBakZmxbegqsZw9"
     folder: null
     sort: 0
     ownership:
@@ -454,7 +496,25 @@ items:
         - name: inflict
           rating: Poisoned 4
       upgrades: []
-    effects: []
+    effects:
+      - _id: k32KrSsC7lpLZcFB
+        name: Poisoned [4]
+        img: systems/wrath-and-glory/assets/icons/conditions/poisoned.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+            filter: "if (args.documentName == \"Actor\") return args.addCondition(\"poisoned\", {\"wrath-and-glory\": {value: 4}}).then(() => true);"
+          scriptData: []
+        disabled: false
+        transfer: true
+        statuses:
+          - poisoned
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+        _key: "!actors.items.effects!NIO56I62jJFCGi5d.HF1ENi5fVaJmdf59.k32KrSsC7lpLZcFB"
     folder: null
     sort: 0
     ownership:
@@ -535,7 +595,47 @@ items:
       requirements: ""
       description: <p>Any creature who suffers the Poisoned condition from Sly Marbo’s weapons suffers 1d3 Mortal Wounds at the start of each turn.</p>
       display: true
-    effects: []
+    effects:
+      - _id: XXeML3C3DohzWRHw
+        name: Deathworld Toxins
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Deathworld Toxins
+              trigger: applyDamage
+              script: "[Script.ApplyPoisonRider]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DeathworldToxins
+        _key: "!actors.items.effects!NIO56I62jJFCGi5d.175AsFjOdYC6OK2x.XXeML3C3DohzWRHw"
+      - _id: 73jqkLXQRmq3pSsc
+        name: Deathworld Toxins [1d3]
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: other
+            documentType: Actor
+          scriptData:
+            - label: Deathworld Toxins
+              trigger: startTurn
+              script: "[Script.PoisonRider00000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DeathworldToxins
+        _key: "!actors.items.effects!NIO56I62jJFCGi5d.175AsFjOdYC6OK2x.73jqkLXQRmq3pSsc"
     folder: null
     sort: 0
     ownership:
@@ -552,7 +652,33 @@ items:
       requirements: ""
       description: <p>When this Threat Charges, add +2 ED to the attack’s damage and add the Sustained quality to the attack.</p>
       display: true
-    effects: []
+    effects:
+      - _id: idrV3HWeDU9KHC8t
+        name: Jungle Fighters
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Jungle Fighters
+              trigger: dialog
+              script: "[Script.JungleFighicI00m]"
+              options:
+                hideScript: "[Script.JungleFighicI00h]"
+                activateScript: "[Script.JungleFighicI00a]"
+            - label: Jungle Fighters
+              trigger: rollTest
+              script: "[Script.JungleFighicI01m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: JungleFighters
+        _key: "!actors.items.effects!NIO56I62jJFCGi5d.VnUSuLjx5Z97t0VN.idrV3HWeDU9KHC8t"
     folder: null
     sort: 0
     ownership:
@@ -586,7 +712,33 @@ items:
       requirements: ""
       description: <p>This Threat may move at full speed while it has a Stealth Score. When they make a Surprise Attack, their attacks gain Inflict (Pinning).</p>
       display: true
-    effects: []
+    effects:
+      - _id: 6pju7GhB11srYFsR
+        name: Sudden Ambush
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Surprise Attack (Pinned)
+              trigger: dialog
+              script: ""
+              options:
+                hideScript: "[Script.SuddenAmbush000h]"
+                submissionScript: "[Script.SuddenAmbush000s]"
+            - label: Pinned
+              trigger: applyDamage
+              script: "[Script.SuddenAmbush001m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SuddenAmbush
+        _key: "!actors.items.effects!NIO56I62jJFCGi5d.rh7LX3otV743kmdP.6pju7GhB11srYFsR"
     folder: null
     sort: 0
     ownership:

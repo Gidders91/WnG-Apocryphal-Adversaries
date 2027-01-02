@@ -12,7 +12,33 @@ system:
   keywords: ""
   equipped: false
   traits: []
-effects: []
+effects:
+  - _id: 4NnW38I4hMcOBhJH
+    name: Scourging Chains [Night Lords]
+    img: modules/wng-core/assets/icons/gear/gear.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Range +Tier
+          trigger: prepareOwnedItemBaseData
+          script: "[Script.ScourgingCoB400m]"
+          options: {}
+        - label: Scourging Chains [Night Lords]
+          trigger: dialog
+          script: "[Script.ScourgingCoB401m]"
+          options:
+            hideScript: "[Script.ScourgingCoB401h]"
+            activateScript: "[Script.ScourgingCoB401a]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: ScourgingChains
+    _key: "!items.effects!D1Z6ujJJWk6ss8OV.4NnW38I4hMcOBhJH"
 ownership:
   default: 0
 flags: {}

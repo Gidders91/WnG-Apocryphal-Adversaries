@@ -363,7 +363,27 @@ items:
       base: 0
       traits: []
       invulnerable: true
-    effects: []
+    effects:
+      - _id: h1Rb6697tJD0UZxP
+        name: Daemonic Aura [+1 vs ranged]
+        img: modules/wng-core/assets/icons/armour/armour.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Daemonic Aura
+              trigger: preTakeDamage
+              script: "[Script.RangedResilience]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DaemonicAura1
+        _key: "!actors.items.effects!ei7lfdeaVP4OXDEx.3PARrLXihLOvNqzV.h1Rb6697tJD0UZxP"
     folder: null
     sort: 0
     ownership:
@@ -552,7 +572,110 @@ items:
       requirements: ""
       description: "<p>TOUCHED BY THE WARP: If the Daemon Prince does not have the KHORNE keyword, it gains the PSYKER keyword and a Psychic Mastery skill of 13, and knows the Smite, Psyniscience, and Deny the Witch powers, plus any determined by its [MARK OF CHAOS]. CHAMPION OF KHORNE: If the Daemon Prince has the KHORNE keyword, add +2 to its Strength, and +2 to its Weapon Skill. CHAMPION OF NURGLE: If the Daemon Prince has the NURGLE keyword, add +2 to its Toughness (which also increases Resilience, Wounds, and Determination), and it no longer has to spend Ruin to roll Determination. It knows one power from the Warprot discipline CHAMPION OF SLAANESH: If the Daemon Prince has the SLAANESH keyword, add +2 to its Initiative (which affects Defence) and Speed. It knows one power from the Soulstain discipline. CHAMPION OF TZEENTCH: If the Daemon Prince has the TZEENTCH keyword, add +2 to its Willpower (which increases Resolve and Conviction), adds +2 to Psychic Mastery, and knows two powers from the Pandaemoniac discipline.</p><p>Warprot discipline: @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.XCKvUBTEsGbIFlae]{Fleshy Abundance}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.KXptFyGa1cCttU17]{Malodorous Pall}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.WixXOtU6M01wNAfy]{Nurgle’s Rot}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.56ByNsP1jaeTw3xq]{Shrivelling Pox}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.G1BYaabcQeSfLIYS]{Stream of Corruption}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.HaV5hxKXr38o5nee]{Virulent Blessing}</p><p>Soulstain discipline: @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.z9OJEdppFvfTJZi3]{Cacophonic Choir}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.tWLOpq2eRGD8lZKZ]{Delightful Agonies}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.OON2fFgNqkESbNDw]{Hysterical Frenzy}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.h5yJqkLndTUogIJ4]{Pavane of Slaanesh}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.01TEx8QCB9fQLwpX]{Phantasmagoria}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.YH8XP6heFi6IQBMZ]{Symphony of Pain}</p><p>Pandaemoniac discipline: @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.jnHiZ9If0GOKEmWp]{Bolt of Change}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.UUx8neWhJhRZApo0]{Boon of Change}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.V96s6ZOgLxoO0cWF]{Gaze of Fate}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.fHmp7jqvpBDlv15F]{Infernal Flames}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.7k2iH8AtqorKMLUL]{Infernal Gateway}, @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.rJHIM4Stw5qAtUWC]{Treason of Tzeentch}</p>"
       display: true
-    effects: []
+    effects:
+      - _id: yjUzPCmxZblNQIGT
+        name: Champion of Khorne
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData: []
+          changes:
+            - key: system.attributes.strength.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+            - key: system.skills.weaponSkill.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: true
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DaemonicAllegiance
+        _key: "!actors.items.effects!ei7lfdeaVP4OXDEx.kVhfqunhglzxja6x.yjUzPCmxZblNQIGT"
+      - _id: feKCj8iPLJ7NFbPY
+        name: Champion of Nurgle
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData: []
+          changes:
+            - key: system.attributes.toughness.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: true
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DaemonicAllegiance
+        _key: "!actors.items.effects!ei7lfdeaVP4OXDEx.kVhfqunhglzxja6x.feKCj8iPLJ7NFbPY"
+      - _id: PYotp0MTiUNgF1PA
+        name: Champion of Slaanesh
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData: []
+          changes:
+            - key: system.attributes.initiative.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+            - key: system.combat.speed
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: true
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DaemonicAllegiance
+        _key: "!actors.items.effects!ei7lfdeaVP4OXDEx.kVhfqunhglzxja6x.PYotp0MTiUNgF1PA"
+      - _id: kmbSNUSoZgX4lsRE
+        name: Champion of Tzeentch
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData: []
+          changes:
+            - key: system.attributes.willpower.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+            - key: system.skills.psychicMastery.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: true
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DaemonicAllegiance
+        _key: "!actors.items.effects!ei7lfdeaVP4OXDEx.kVhfqunhglzxja6x.kmbSNUSoZgX4lsRE"
     folder: null
     sort: 0
     ownership:
@@ -569,7 +692,30 @@ items:
       requirements: ""
       description: <p>While friendly [MARK OF CHAOS] DAEMON Troops are within 6m, they may re-roll any die which rolls a 1 on any attack they attempt.</p>
       display: true
-    effects: []
+    effects:
+      - _id: IJqI2zdwerjdd858
+        name: Prince of Chaos
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "6"
+            filter: return !this.actor.hasKeyword("DAEMON") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Prince of Chaos
+              trigger: rollTest
+              script: "[Script.PrinceofCslzhkOy]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PrinceOfChaos
+        _key: "!actors.items.effects!ei7lfdeaVP4OXDEx.mixwIcJgJWBf5MHt.IJqI2zdwerjdd858"
     folder: null
     sort: 0
     ownership:
@@ -586,7 +732,27 @@ items:
       requirements: ""
       description: <p>This Threat is immune to the Fear, Terror, Pinned, and Staggered conditions.</p>
       display: true
-    effects: []
+    effects:
+      - _id: XJInxBDh2P8IT193
+        name: Monstrous Creature
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Condition Immunity
+              trigger: preUpdateDocument
+              script: "[Script.MonstrousTAZC00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MonstrousTerror
+        _key: "!actors.items.effects!ei7lfdeaVP4OXDEx.9X1V2B45w96VgwkY.XJInxBDh2P8IT193"
     folder: null
     sort: 0
     ownership:
@@ -769,7 +935,33 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: IbNBoGpcx71suTzR
+        name: Determination
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ignore Shock
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDetermi2jU]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DaemonicAuraShock, DetMortalWounds
+        _key: "!actors.items.effects!ei7lfdeaVP4OXDEx.yOhXdRmkhRSbA5MV.IbNBoGpcx71suTzR"
     folder: null
     sort: 0
     ownership:

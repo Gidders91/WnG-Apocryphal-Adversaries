@@ -34,7 +34,35 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: kSPyfP3JPE0pxb6Q
+    name: Swarming Insects
+    img: modules/wng-core/assets/icons/abilities/chaos.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return this.actor.hasKeyword("NURGLE") && this.actor.hasKeyword("DAEMON");
+      scriptData:
+        - label: Swarming Insects
+          trigger: dialog
+          script: "[Script.WarpSwarmiPO900m]"
+          options:
+            hideScript: "[Script.WarpSwarmiPO900h]"
+            activateScript: "[Script.WarpSwarmiPO900a]"
+            targeter: true
+        - label: Until the End of the Round
+          trigger: endRound
+          script: "[Script.WarpSwarmiPO901m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: WarpSwarmingInsects
+    _key: "!items.effects!hWkj59BttIjmP8XC.kSPyfP3JPE0pxb6Q"
 ownership:
   default: 0
 flags: {}

@@ -576,7 +576,32 @@ items:
       requirements: ""
       description: <p>The Aeldari loathe and fear She Who Thirsts above all else, for in Slaanesh they see their doom made manifest.</p><p>When making a melee attack against an enemy with the SLAANESH keyword, the Threat may re-roll any failures. However, the DN of all Resolve tests attempted within 6 metres of an enemy with the SLAANESH keyword is increased by +1.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 76zrT8h7Plb9ipGf
+        name: Ancient Doom
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ancient Doom
+              trigger: rollTest
+              script: "[Script.AncientDoom0000m]"
+              options: {}
+            - label: Within 6m of a SLAANESH Enemy
+              trigger: dialog
+              script: "[Script.AncientDoom0001m]"
+              options:
+                hideScript: "[Script.AncientDoom0001h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AncientDoom
+        _key: "!actors.items.effects!2Gb83RziRWFgEQ7V.ZIJOPRA4gD4BBaUJ.76zrT8h7Plb9ipGf"
     folder: null
     sort: 0
     ownership:
@@ -627,7 +652,29 @@ items:
       requirements: ""
       description: <p>This Threat, and other allied Crimson Hunters within 100m, suffer no additional penalties when making skill tests at Breakneck Speed. Additionally, enemies do not benefit from any Defence bonuses from Cover against attacks from this Threat.</p>
       display: true
-    effects: []
+    effects:
+      - _id: NL3IFhogke3Od3d0
+        name: Strafing Assault
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ignore Cover
+              trigger: dialog
+              script: "[Script.IgnoreCover00000]"
+              options:
+                hideScript: "[Script.RangedNotInCover]"
+                activateScript: "[Script.InCover000000000]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: StrafingAssault
+        _key: "!actors.items.effects!2Gb83RziRWFgEQ7V.oseb6hR5EBBfxrCw.NL3IFhogke3Od3d0"
     folder: null
     sort: 0
     ownership:
@@ -644,7 +691,29 @@ items:
       requirements: ""
       description: <p>The Threat adds +2 bonus dice on all attacks made against enemies who are flying, or against vehicles with the FLYER keyword.</p>
       display: true
-    effects: []
+    effects:
+      - _id: dkQzD6cSsHWwMfGV
+        name: Sky Hunter
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Sky Hunter
+              trigger: dialog
+              script: "[Script.SkyHunter000000m]"
+              options:
+                hideScript: "[Script.SkyHunter000000h]"
+                activateScript: "[Script.SkyHunter000000a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SkyHunter
+        _key: "!actors.items.effects!2Gb83RziRWFgEQ7V.VbBdPGMpyEW90D3d.dkQzD6cSsHWwMfGV"
     folder: null
     sort: 0
     ownership:

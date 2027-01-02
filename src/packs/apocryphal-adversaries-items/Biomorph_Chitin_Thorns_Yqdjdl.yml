@@ -10,7 +10,27 @@ system:
   requirements: ""
   description: <p>Enemies who attack the Threat in melee and roll a Complication suffer an immediate Mortal Wound.</p>
   display: true
-effects: []
+effects:
+  - _id: xCG9g11ROtpU0HWl
+    name: Chitin Thorns
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Complication in Melee
+          trigger: targeted
+          script: "[Script.ChitinThorns000m]"
+          options: {}
+    disabled: true
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: ChitinThorns
+    _key: "!items.effects!YqdjdlqgHFkclNmm.xCG9g11ROtpU0HWl"
 ownership:
   default: 0
 flags: {}

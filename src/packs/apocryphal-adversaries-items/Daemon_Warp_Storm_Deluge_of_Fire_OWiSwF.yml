@@ -34,7 +34,32 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: Gnn8ilWeiC02a1Iw
+    name: Deluge of Fire
+    img: modules/wng-core/assets/icons/abilities/chaos.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return !this.actor.hasKeyword("TZEENTCH") || !this.actor.hasKeyword("DAEMON") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Deluge of Fire
+          trigger: rollTest
+          script: "[Script.WarpDeluge6mo00m]"
+          options: {}
+        - label: Until the End of the Round
+          trigger: endRound
+          script: "[Script.WarpDeluge6mo01m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: WarpDelugeOfFire
+    _key: "!items.effects!OWiSwFk7MhzLgjxg.Gnn8ilWeiC02a1Iw"
 ownership:
   default: 0
 flags: {}

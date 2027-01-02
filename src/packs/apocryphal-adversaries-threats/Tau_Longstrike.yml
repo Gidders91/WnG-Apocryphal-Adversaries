@@ -480,7 +480,27 @@ items:
       requirements: ""
       description: <p>The Ta’lissera is a T’au ceremony which bonds teams of colleagues or comrades together, whereby unity and loyalty are pledged to one another. This is commonly performed by Fire caste warriors and Earth caste work teams.</p><p>Whenever a T’AU EMPIRE Threat with this ability attempts a Resolve or Conviction test, and rolls a 6 on their Wrath die, then the test is automatically successful, regardless of how many icons were rolled.</p>
       display: true
-    effects: []
+    effects:
+      - _id: WalX4zEgi4HfZDxz
+        name: Ta’lissera Bonding Ritual
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Succeeds on a Wrath Critical
+              trigger: rollTest
+              script: "[Script.SucceedOnCritv5t]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TalisseraBondingRitual
+        _key: "!actors.items.effects!lfMcHFztAhLcF7JU.86Jjo4vDHdh5rvdW.WalX4zEgi4HfZDxz"
     folder: null
     sort: 0
     ownership:
@@ -497,7 +517,27 @@ items:
       requirements: ""
       description: <p>Whenever Longstrike makes a ranged attack with a vehicle weapon against a Monstrous Creature or Vehicle, he may re-roll any ED that rolls 1 on the damage roll.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 9v9WAZ9haaT42689
+        name: Gunship Ace
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Gunship Ace
+              trigger: rollTest
+              script: "[Script.GunshipAce00000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: GunshipAce
+        _key: "!actors.items.effects!lfMcHFztAhLcF7JU.vlSKKwrdReCcREwi.9v9WAZ9haaT42689"
     folder: null
     sort: 0
     ownership:
@@ -514,7 +554,27 @@ items:
       requirements: ""
       description: <p>Once per turn, when Longstrike makes a ranged attack with a vehicle weapon, he may re-roll any failures on that attack.</p>
       display: true
-    effects: []
+    effects:
+      - _id: M438NAbsZbXBwbYg
+        name: Targeting Array
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Targeting Array
+              trigger: rollTest
+              script: "[Script.TargetingA14M00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TargetingArray
+        _key: "!actors.items.effects!lfMcHFztAhLcF7JU.UYegZR3edyMyaUKq.M438NAbsZbXBwbYg"
     folder: null
     sort: 0
     ownership:
@@ -531,7 +591,29 @@ items:
       requirements: ""
       description: "<p>While Longstrike is piloting a Hammerhead gunship, there are no other crew roles in that vehicle. Longstrike increases the bonus for firing at Marked enemies to +3, and increases the Skill Ratings of the vehicle AI by an amount equal to the game’s Tier.</p><p>Vehicle AI: All T’AU EMPIRE vehicles are equipped with an artificial intelligence to assist the pilot. This drone intellect is a character in a CREW position, with the following Skill Ratings: Default 3, Awareness 4 (Passive 2), Ballistic Skill 4, Pilot 4.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: r0yMRs4OfiAEuUt2
+        name: XV02 Pilot Battlesuit
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Marked Target
+              trigger: dialog
+              script: "[Script.LongstrikeApZ00m]"
+              options:
+                hideScript: "[Script.LongstrikeApZ00h]"
+                activateScript: "[Script.LongstrikeApZ00a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: LongstrikesBattlesuit
+        _key: "!actors.items.effects!lfMcHFztAhLcF7JU.wOVbaVtCXRDY3PWc.r0yMRs4OfiAEuUt2"
     folder: null
     sort: 0
     ownership:
@@ -572,7 +654,34 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: n0nptjxkog18c5Uq
+        name: Target Uplink
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword(["T’AU SEPT","T'AU SEPT"]) || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Target Uplink
+              trigger: dialog
+              script: "[Script.TargetUplink000m]"
+              options:
+                hideScript: "[Script.TargetUplink000h]"
+                activateScript: "[Script.TargetUplink000a]"
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TargetUplink
+        _key: "!actors.items.effects!lfMcHFztAhLcF7JU.sc9vjnCK0pezkSTt.n0nptjxkog18c5Uq"
     folder: null
     sort: 0
     ownership:

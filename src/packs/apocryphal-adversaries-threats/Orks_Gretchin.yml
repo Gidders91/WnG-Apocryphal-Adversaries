@@ -435,7 +435,27 @@ items:
       requirements: ""
       description: <p>When making a Resolve test, if the Wrath die rolls a failure, it is counted as a Complication.</p>
       display: true
-    effects: []
+    effects:
+      - _id: KKmvCHfReQR8XSfx
+        name: Cowardly
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Wrath Die Failure
+              trigger: rollTest
+              script: "[Script.Cowardly0000000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Cowardly
+        _key: "!actors.items.effects!7eP7hzl9TVM0Uk1Q.nhxu9hKpbjprscsp.KKmvCHfReQR8XSfx"
     folder: null
     sort: 0
     ownership:
@@ -452,7 +472,30 @@ items:
       requirements: ""
       description: <p>A Dok's Orderly has a Medicae skill of 5. When a DOK has a Grot Orderly within 2m, they may re-roll any 1s on their Medicae tests.</p>
       display: true
-    effects: []
+    effects:
+      - _id: iT7BHk88eeCzXZuO
+        name: Dok's Orderly
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "2"
+            filter: return !this.actor.hasKeyword("DOK")
+          scriptData:
+            - label: Dok's Orderly
+              trigger: rollTest
+              script: "[Script.DoksOrderly0cEUz]"
+              options: {}
+        disabled: true
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DoksOrderly
+        _key: "!actors.items.effects!7eP7hzl9TVM0Uk1Q.SofoecUWYyqfoHdw.iT7BHk88eeCzXZuO"
     folder: null
     sort: 0
     ownership:
@@ -469,7 +512,30 @@ items:
       requirements: ""
       description: <p>A Grot Oiler has a Tech skill of 5. When a MEK has a Grot Oiler within 2m, they may re-roll any 1s on their Tech tests.</p>
       display: true
-    effects: []
+    effects:
+      - _id: cAr2M1whsjW2hZkF
+        name: Grot Oiler
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "2"
+            filter: return !this.actor.hasKeyword("MEK")
+          scriptData:
+            - label: Grot Oiler
+              trigger: rollTest
+              script: "[Script.GrotOiler000EIMT]"
+              options: {}
+        disabled: true
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: GrotOiler
+        _key: "!actors.items.effects!7eP7hzl9TVM0Uk1Q.L0I4VHvLTgVUPdFc.cAr2M1whsjW2hZkF"
     folder: null
     sort: 0
     ownership:
@@ -510,7 +576,33 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: IH93XxzKDZEBfAiO
+        name: Grot Shields
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "6"
+            filter: return !this.actor.hasKeyword("ORK")
+          scriptData:
+            - label: Grot Shields
+              trigger: dialog
+              script: "[Script.GrotShields0v33Z]"
+              options:
+                hideScript: "[Script.NotAttack0000000]"
+                activateScript: "[Script.IsAttack00000000]"
+                targeter: true
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: GrotShields
+        _key: "!actors.items.effects!7eP7hzl9TVM0Uk1Q.fgEls8bZOZoTNg1h.IH93XxzKDZEBfAiO"
     folder: null
     sort: 0
     ownership:

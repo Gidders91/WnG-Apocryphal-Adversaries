@@ -718,7 +718,32 @@ items:
       requirements: ""
       description: <p>The Aeldari loathe and fear She Who Thirsts above all else, for in Slaanesh they see their doom made manifest.</p><p>When making a melee attack against an enemy with the SLAANESH keyword, the Threat may re-roll any failures. However, the DN of all Resolve tests attempted within 6 metres of an enemy with the SLAANESH keyword is increased by +1.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 9Ngo9BshL4407qx7
+        name: Ancient Doom
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ancient Doom
+              trigger: rollTest
+              script: "[Script.AncientDoom0000m]"
+              options: {}
+            - label: Within 6m of a SLAANESH Enemy
+              trigger: dialog
+              script: "[Script.AncientDoom0001m]"
+              options:
+                hideScript: "[Script.AncientDoom0001h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AncientDoom
+        _key: "!actors.items.effects!ETzCcXjAlhFFd2h6.3LyfxQxrDmslrWxS.9Ngo9BshL4407qx7"
     folder: null
     sort: 0
     ownership:
@@ -769,7 +794,52 @@ items:
       requirements: ""
       description: <p>This Threat, and all Shining Spears within 6m, suffer no extra Wrath dice when moving at Breakneck Speed, and add +Tier bonus dice to melee attacks at Breakneck Speed.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 6JsjkluW14nEbDpb
+        name: Expert Lancers
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "6"
+            filter: return !/^shining spear/i.test(this.actor.name) || !this.actor.hasKeyword("ASURYANI") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: At Breakneck Speed
+              trigger: dialog
+              script: "[Script.ExpertLanwHhFypM]"
+              options:
+                hideScript: "[Script.ExpertLancers00h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ExpertLancers
+        _key: "!actors.items.effects!ETzCcXjAlhFFd2h6.7HLEVPe0EoGDdXX7.6JsjkluW14nEbDpb"
+      - _id: OXQj7h0sYbzkxfoa
+        name: Expert Lancers
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: At Breakneck Speed
+              trigger: dialog
+              script: "[Script.ExpertLanwHhFypM]"
+              options:
+                hideScript: "[Script.ExpertLancers00h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ExpertLancers
+        _key: "!actors.items.effects!ETzCcXjAlhFFd2h6.7HLEVPe0EoGDdXX7.OXQj7h0sYbzkxfoa"
     folder: null
     sort: 0
     ownership:
@@ -786,7 +856,27 @@ items:
       requirements: ""
       description: <p>When this Threat makes a successful melee attack, each Exalted Icon rolled on the damage roll inflicts 1 Mortal Wound.</p>
       display: true
-    effects: []
+    effects:
+      - _id: z9SfkbbYNeS5S2kD
+        name: Heartstrike
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Mortal Wounds
+              trigger: preApplyDamage
+              script: "[Script.MeleeExaltedMJsz]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Heartstrike
+        _key: "!actors.items.effects!ETzCcXjAlhFFd2h6.aVUe4jLgUcmTBQal.z9SfkbbYNeS5S2kD"
     folder: null
     sort: 0
     ownership:
@@ -861,7 +951,29 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: vzhqNLSyuNZEi4Im
+        name: Expert Hunter
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Expert Hunter (1 Ruin)
+              trigger: dialog
+              script: "[Script.ExpertHunter000m]"
+              options:
+                hideScript: "[Script.ExpertHunter000h]"
+                submissionScript: "[Script.SpendRuin0000000]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ExpertHunter
+        _key: "!actors.items.effects!ETzCcXjAlhFFd2h6.TQBmn7vCb0LcwE2V.vzhqNLSyuNZEi4Im"
     folder: null
     sort: 0
     ownership:

@@ -10,7 +10,30 @@ system:
   requirements: ""
   description: "<p>Any creature within Contagion Range of Typhus at the start of their turn must roll 1d6: if an Icon is rolled, they suffer 1 Mortal Wound. If an Exalted Icon is rolled, they instead suffer 1d3 Mortal Wounds.</p>"
   display: true
-effects: []
+effects:
+  - _id: sb2KR9BhjJ70MStt
+    name: Shamblerot
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "24"
+        filter: return this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Roll 1d6
+          trigger: startTurn
+          script: "[Script.Shamblerot00000m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: Shamblerot
+    _key: "!items.effects!GTxldBs9NtiMHWBX.sb2KR9BhjJ70MStt"
 ownership:
   default: 0
 flags: {}

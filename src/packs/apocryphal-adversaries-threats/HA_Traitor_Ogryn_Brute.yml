@@ -471,7 +471,29 @@ items:
       requirements: ""
       description: <p>When this Threat charges, it adds +Tier bonus dice to the melee attack.</p>
       display: true
-    effects: []
+    effects:
+      - _id: M2jNdWb97THeXxiX
+        name: Avalanche of Muscle
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Avalanche of Muscle
+              trigger: dialog
+              script: "[Script.TierDice00000000]"
+              options:
+                hideScript: "[Script.NotMelee00000000]"
+                activateScript: "[Script.AvalancheOA7J00a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AvalancheOfMuscle
+        _key: "!actors.items.effects!CTD0q0Twtc9MNvxU.faU0TedR92tXBQTb.M2jNdWb97THeXxiX"
     folder: null
     sort: 0
     ownership:
@@ -570,7 +592,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: jw93h7nJ38F895bk
+        name: Determination
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination
+              trigger: rollTest
+              script: "[Script.DetRerollOnes00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetRerollOnes
+        _key: "!actors.items.effects!CTD0q0Twtc9MNvxU.p97UiqAyk6mcec8w.jw93h7nJ38F895bk"
     folder: null
     sort: 0
     ownership:

@@ -10,7 +10,35 @@ system:
   requirements: ""
   description: <p>[REGIMENT] Infantry add +2 to their Strength (which will increase melee damage by +2). When they make a Charge attack, the attack inflicts +2ED.</p><p>@UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.0ia98h05lne70olg]{CATACHAN} regiments tend to have the Brutal Strength regimental doctrine.</p>
   display: true
-effects: []
+effects:
+  - _id: tdKMqTcdeUwAbBd6
+    name: Brutal Strength
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Brutal Strength
+          trigger: dialog
+          script: "[Script.BrutalStreGi600m]"
+          options:
+            hideScript: "[Script.BrutalStreGi600h]"
+            activateScript: "[Script.BrutalStreGi600a]"
+      changes:
+        - key: system.attributes.strength.bonus
+          type: add
+          value: 2
+          phase: initial
+          priority: null
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: BrutalStrength
+    _key: "!items.effects!IdlOwxeeIpOq9AXs.tdKMqTcdeUwAbBd6"
 ownership:
   default: 0
 flags: {}

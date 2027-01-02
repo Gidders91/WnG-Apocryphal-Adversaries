@@ -315,7 +315,31 @@ items:
     system:
       description: <p>Of a Catachan jungle-fighter regiment.</p><p>CATACHAN regiments tend to have the @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.IdlOwxeeIpOq9AXs]{Brutal Strength} Regimental Doctrine.</p>
       group: REGIMENT
-    effects: []
+    effects:
+      - _id: jXVJfEFvtSgJmtH3
+        name: Regimental Doctrine [Brutal Strength]
+        img: modules/wng-core/assets/factions/astra-militarum.svg
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Offer Its Doctrine
+              trigger: onCreate
+              script: "[Script.OfferDoctrine000]"
+              options: {}
+            - label: Add Its Doctrine
+              trigger: manual
+              script: "[Script.AddDoctrine00000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: RegimentCatachan
+        _key: "!actors.items.effects!NxGW6FvT0lrJ6XCg.NUvI0Dces6govj6a.jXVJfEFvtSgJmtH3"
     folder: null
     sort: 0
     ownership:
@@ -679,7 +703,24 @@ items:
         - name: assault
         - name: flamer
       upgrades: []
-    effects: []
+    effects:
+      - _id: nNAtfbg7ggdIsKYv
+        name: On Fire
+        img: systems/wrath-and-glory/assets/icons/conditions/onfire.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData: []
+        disabled: false
+        transfer: true
+        statuses:
+          - onfire
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+        _key: "!actors.items.effects!NxGW6FvT0lrJ6XCg.Mc14l8Bx0FHCYv9o.nNAtfbg7ggdIsKYv"
     folder: null
     sort: 0
     ownership:
@@ -951,7 +992,33 @@ items:
       requirements: ""
       description: <p>When this Threat Charges, add +2 ED to the attack’s damage and add the Sustained quality to the attack.</p>
       display: true
-    effects: []
+    effects:
+      - _id: wjc8Ppcf1kyTFNew
+        name: Jungle Fighters
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Jungle Fighters
+              trigger: dialog
+              script: "[Script.JungleFighicI00m]"
+              options:
+                hideScript: "[Script.JungleFighicI00h]"
+                activateScript: "[Script.JungleFighicI00a]"
+            - label: Jungle Fighters
+              trigger: rollTest
+              script: "[Script.JungleFighicI01m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: JungleFighters
+        _key: "!actors.items.effects!NxGW6FvT0lrJ6XCg.cGuSBuWTaBt12dSo.wjc8Ppcf1kyTFNew"
     folder: null
     sort: 0
     ownership:
@@ -968,7 +1035,33 @@ items:
       requirements: ""
       description: <p>This Threat may move at full speed while it has a Stealth Score. When they make a Surprise Attack, their attacks gain Inflict (Pinning).</p>
       display: true
-    effects: []
+    effects:
+      - _id: 7NdbQSRzoznrKLmK
+        name: Sudden Ambush
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Surprise Attack (Pinned)
+              trigger: dialog
+              script: ""
+              options:
+                hideScript: "[Script.SuddenAmbush000h]"
+                submissionScript: "[Script.SuddenAmbush000s]"
+            - label: Pinned
+              trigger: applyDamage
+              script: "[Script.SuddenAmbush001m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SuddenAmbush
+        _key: "!actors.items.effects!NxGW6FvT0lrJ6XCg.cyaxaYwZ4IMHK4QR.7NdbQSRzoznrKLmK"
     folder: null
     sort: 0
     ownership:

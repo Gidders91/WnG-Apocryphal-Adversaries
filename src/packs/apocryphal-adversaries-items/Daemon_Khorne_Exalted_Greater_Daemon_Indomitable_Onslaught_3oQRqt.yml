@@ -10,7 +10,27 @@ system:
   requirements: ""
   description: <p>The Exalted Daemon cannot suffer more than 8 Wounds in a single turn; excess damage is ignored.</p>
   display: true
-effects: []
+effects:
+  - _id: PO2T6C6H9OF766t7
+    name: Indomitable Onslaught
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Maximum 8 Wounds a Turn
+          trigger: takeDamage
+          script: "[Script.IndomitablXvY00m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: IndomitableOnslaught
+    _key: "!items.effects!3oQRqtcR7XkVYCBF.PO2T6C6H9OF766t7"
 ownership:
   default: 0
 flags: {}

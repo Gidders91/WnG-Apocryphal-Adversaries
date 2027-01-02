@@ -12,7 +12,33 @@ system:
   keywords: ""
   equipped: false
   traits: []
-effects: []
+effects:
+  - _id: 1fPrxQr4IXvlvimP
+    name: Talisman of Rage
+    img: modules/wng-core/assets/icons/gear/gear.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return !this.actor.hasKeyword("WORLD EATERS") || !this.actor.sameSideAs(this.effect.sourceActor);
+        testIndependent: true
+      scriptData:
+        - label: Extra Damage
+          trigger: preComputeDamage
+          script: "[Script.TalismanOf89O00m]"
+          options: {}
+        - label: Ends on the Source's Next Turn
+          trigger: updateCombat
+          script: "[Script.UntilSourceTurn0]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: TalismanOfRage
+    _key: "!items.effects!Q7OWkmhykUNuwdv1.1fPrxQr4IXvlvimP"
 ownership:
   default: 0
 flags: {}

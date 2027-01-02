@@ -315,7 +315,30 @@ items:
     system:
       description: "<p>Fieldcraft: Illic counts as in Full Cover (+2 Defence) against any ranged attack from 12 metres or more away.</p>"
       group: CRAFTWORLD
-    effects: []
+    effects:
+      - _id: Ocp2u7AFh3z9Zbvy
+        name: Alaitoc
+        img: modules/wng-core/assets/factions/aeldari.svg
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Attacker Is 12m or More Away
+              trigger: dialog
+              script: "[Script.Fieldcraft00000m]"
+              options:
+                hideScript: "[Script.Fieldcraft00000h]"
+                activateScript: "[Script.Fieldcraft00000a]"
+                targeter: true
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Fieldcraft
+        _key: "!actors.items.effects!OWI600Jl9tv7wFsD.WBA3iTm9iPDonJi5.Ocp2u7AFh3z9Zbvy"
     folder: null
     sort: 0
     ownership:
@@ -498,7 +521,32 @@ items:
       requirements: ""
       description: <p>The Aeldari loathe and fear She Who Thirsts above all else, for in Slaanesh they see their doom made manifest.</p><p>When making a melee attack against an enemy with the SLAANESH keyword, the Threat may re-roll any failures. However, the DN of all Resolve tests attempted within 6 metres of an enemy with the SLAANESH keyword is increased by +1.</p>
       display: true
-    effects: []
+    effects:
+      - _id: znux0PS8TQ1GKMgi
+        name: Ancient Doom
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ancient Doom
+              trigger: rollTest
+              script: "[Script.AncientDoom0000m]"
+              options: {}
+            - label: Within 6m of a SLAANESH Enemy
+              trigger: dialog
+              script: "[Script.AncientDoom0001m]"
+              options:
+                hideScript: "[Script.AncientDoom0001h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AncientDoom
+        _key: "!actors.items.effects!OWI600Jl9tv7wFsD.tLuO2QIb03aJmUyD.znux0PS8TQ1GKMgi"
     folder: null
     sort: 0
     ownership:
@@ -532,7 +580,29 @@ items:
       requirements: ""
       description: <p>Whenever Illic makes an attack against a NECRON, he adds bonus dice to the attack equal to the game’s Tier, and the same number of bonus ED to the attack’s damage roll.</p>
       display: true
-    effects: []
+    effects:
+      - _id: ssM9p6VStVZB944G
+        name: Bringer of the True Death
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Bringer of the True Death
+              trigger: dialog
+              script: "[Script.BringerOfTITd00m]"
+              options:
+                hideScript: "[Script.BringerOfTITd00h]"
+                activateScript: "[Script.BringerOfTITd00a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: BringerOfTheTrueDeath
+        _key: "!actors.items.effects!OWI600Jl9tv7wFsD.tmS7ZIRVDANIsiyS.ssM9p6VStVZB944G"
     folder: null
     sort: 0
     ownership:
@@ -549,7 +619,36 @@ items:
       requirements: ""
       description: <p>Add +1 die to Stealth Tests, and +1 Defence when in cover or shadows.</p>
       display: true
-    effects: []
+    effects:
+      - _id: q0aibdQp1tNqCCMt
+        name: Cameleoline Cloaks
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Cameleoline Cloaks
+              trigger: dialog
+              script: "[Script.Cameleolingm600m]"
+              options:
+                hideScript: "[Script.Cameleolingm600h]"
+                activateScript: "[Script.Cameleolingm600a]"
+            - label: Cameleoline in Cover or Shadows
+              trigger: dialog
+              script: "[Script.Cameleolingm601m]"
+              options:
+                hideScript: "[Script.Cameleolingm601h]"
+                activateScript: "[Script.Cameleolingm601a]"
+                targeter: true
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: CameleolineCloaks
+        _key: "!actors.items.effects!OWI600Jl9tv7wFsD.2A9fjavl4UQCG9Bw.q0aibdQp1tNqCCMt"
     folder: null
     sort: 0
     ownership:
@@ -583,7 +682,29 @@ items:
       requirements: ""
       description: <p>When Illic takes the Aim action and make a Called Shot, double the bonus ED granted.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 0Ho4geKKzSfvKnC9
+        name: Mark of the Incomparable Hunter
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Called Shot while Aiming
+              trigger: dialog
+              script: "[Script.ime58RCjvZ2u1LNH]"
+              options:
+                hideScript: "[Script.QD4ZJ2Sd9iITaEib]"
+                activateScript: "[Script.ff5frSeyo5vLemR4]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Deadshot
+        _key: "!actors.items.effects!OWI600Jl9tv7wFsD.3I6ysl4GC5SGOfvI.0Ho4geKKzSfvKnC9"
     folder: null
     sort: 0
     ownership:
@@ -665,7 +786,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: vHbYhXkxBFwgiX7h
+        name: Cast into the Void
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Wounds Are Mortal
+              trigger: preApplyDamage
+              script: "[Script.SniperMortal000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SniperMortal
+        _key: "!actors.items.effects!OWI600Jl9tv7wFsD.WcyinM02Ep7xF6iH.vHbYhXkxBFwgiX7h"
     folder: null
     sort: 0
     ownership:

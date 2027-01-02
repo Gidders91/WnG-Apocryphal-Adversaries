@@ -503,7 +503,24 @@ items:
         - name: assault
         - name: flamer
       upgrades: []
-    effects: []
+    effects:
+      - _id: 2Mt4gGQX6KiVCKYy
+        name: On Fire
+        img: systems/wrath-and-glory/assets/icons/conditions/onfire.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData: []
+        disabled: false
+        transfer: true
+        statuses:
+          - onfire
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+        _key: "!actors.items.effects!20kUP9sUM3Ov6sCN.8eUx9qv77320CXWv.2Mt4gGQX6KiVCKYy"
     folder: null
     sort: 0
     ownership:
@@ -857,7 +874,32 @@ items:
       requirements: ""
       description: <p>The Aeldari loathe and fear She Who Thirsts above all else, for in Slaanesh they see their doom made manifest.</p><p>When making a melee attack against an enemy with the SLAANESH keyword, the Threat may re-roll any failures. However, the DN of all Resolve tests attempted within 6 metres of an enemy with the SLAANESH keyword is increased by +1.</p>
       display: true
-    effects: []
+    effects:
+      - _id: YK6uQganK2xcIzDG
+        name: Ancient Doom
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ancient Doom
+              trigger: rollTest
+              script: "[Script.AncientDoom0000m]"
+              options: {}
+            - label: Within 6m of a SLAANESH Enemy
+              trigger: dialog
+              script: "[Script.AncientDoom0001m]"
+              options:
+                hideScript: "[Script.AncientDoom0001h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AncientDoom
+        _key: "!actors.items.effects!20kUP9sUM3Ov6sCN.Lhx1ugQYow7rzkwa.YK6uQganK2xcIzDG"
     folder: null
     sort: 0
     ownership:
@@ -874,7 +916,27 @@ items:
       requirements: ""
       description: <p>This Threat is immune to the Fear, Pinned, and Staggered conditions.</p>
       display: true
-    effects: []
+    effects:
+      - _id: fIq5uoOUr86ZeGuF
+        name: Monstrous Creature
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Condition Immunity
+              trigger: preUpdateDocument
+              script: "[Script.Monstrous000000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Monstrous
+        _key: "!actors.items.effects!20kUP9sUM3Ov6sCN.s7MQdkhg8kFhwnam.fIq5uoOUr86ZeGuF"
     folder: null
     sort: 0
     ownership:
@@ -908,7 +970,28 @@ items:
       requirements: ""
       description: <p>If armed with two Ghostswords, this Threat reduces the Multi-Attack Penalty by 2DN, as though they had the Dual Wield Talent.</p>
       display: true
-    effects: []
+    effects:
+      - _id: JLHzmFru6SCUzrzT
+        name: Second Strike
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Armed with Two Weapons
+              trigger: dialog
+              script: "[Script.SecondStriRjv00m]"
+              options:
+                hideScript: "[Script.SecondStriRjv00h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SecondStrikeArmed
+        _key: "!actors.items.effects!20kUP9sUM3Ov6sCN.i0rmCC92ZJ2f5CC3.JLHzmFru6SCUzrzT"
     folder: null
     sort: 0
     ownership:
@@ -925,7 +1008,27 @@ items:
       requirements: ""
       description: <p>This Threat is immune to the Bleeding, Exhausted, and Poisoned conditions, and cannot Suffocate.</p>
       display: true
-    effects: []
+    effects:
+      - _id: bwww12yxdRvtF9WC
+        name: Wraith Construct
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Condition Immunity
+              trigger: preUpdateDocument
+              script: "[Script.WraithConseuE00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: WraithConstruct
+        _key: "!actors.items.effects!20kUP9sUM3Ov6sCN.2AXWo66iR41tVCtk.bwww12yxdRvtF9WC"
     folder: null
     sort: 0
     ownership:
@@ -1026,7 +1129,35 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: i2CWzKeK61njD5Jx
+        name: Determination
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Wraithbone Resilience
+              trigger: dialog
+              script: "[Script.WraithboneDPb00m]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+            - label: Ignore Shock
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: WraithboneResilience, DetIgnoreShock
+        _key: "!actors.items.effects!20kUP9sUM3Ov6sCN.4I42WhDfFEEv9ppk.i2CWzKeK61njD5Jx"
     folder: null
     sort: 0
     ownership:

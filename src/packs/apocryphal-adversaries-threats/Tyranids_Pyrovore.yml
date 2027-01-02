@@ -418,7 +418,24 @@ items:
         - name: pistol
         - name: flamer
       upgrades: []
-    effects: []
+    effects:
+      - _id: KPrzq0PLe18b8jKT
+        name: On Fire
+        img: systems/wrath-and-glory/assets/icons/conditions/onfire.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData: []
+        disabled: false
+        transfer: true
+        statuses:
+          - onfire
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+        _key: "!actors.items.effects!v6gYiR0cyKqd0RgA.CCsEgQyIxUr7ugmG.KPrzq0PLe18b8jKT"
     folder: null
     sort: 0
     ownership:
@@ -435,7 +452,27 @@ items:
       requirements: ""
       description: <p>Unless controlled or coordinated by the domineering will of the Hive Mind, many Tyranid organisms will revert to animalistic instincts.</p><p>At the start of the creature’s turn, it must pass a Resolve test (DN 3) or act according to that instinct; if the Resolve test is passed, the creature may act freely. If the creature is part of a mob, then the whole mob makes a single Resolve test.</p><p>Tyranids with the Feed instinct are driven by a voracious need to attack and consume, and they will rampage towards the nearest prey without thought for anything but sating appetites that will never be satisfied. A Tyranid with the Feed instinct becomes Frenzied.</p>
       display: true
-    effects: []
+    effects:
+      - _id: oLJ3DpQX9WdYfMK8
+        name: Instinctive Behaviour (Feed)
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Feed
+              trigger: startTurn
+              script: "[Script.InstinctivZ7R00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: InstinctiveFeed
+        _key: "!actors.items.effects!v6gYiR0cyKqd0RgA.ttcEpIXp5Myk99aB.oLJ3DpQX9WdYfMK8"
     folder: null
     sort: 0
     ownership:
@@ -452,7 +489,27 @@ items:
       requirements: ""
       description: "<p>Whenever a Pyrovore suffers 1 or more wounds in melee, roll a d6: if the roll is equal to or less than the number of wounds inflicted by that melee attack, the attacker suffers a Mortal Wound.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: f90fOQGfPDPAQBQ6
+        name: Acid Blood
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Mortal Wound to the Attacker
+              trigger: takeDamage
+              script: "[Script.AcidBlood000000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AcidBlood
+        _key: "!actors.items.effects!v6gYiR0cyKqd0RgA.KP2b0dWdThoFZHTw.f90fOQGfPDPAQBQ6"
     folder: null
     sort: 0
     ownership:
@@ -551,7 +608,30 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: r1OEQp4612jdyqlG
+        name: Volatile Ichors
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: area
+            documentType: Actor
+            area:
+              radius: "5"
+              duration: instantaneous
+          scriptData:
+            - label: Roll 1d6
+              trigger: immediate
+              script: "[Script.VolatileIcVjT00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: VolatileIchors
+        _key: "!actors.items.effects!v6gYiR0cyKqd0RgA.YjbpXvsZnFkZF033.r1OEQp4612jdyqlG"
     folder: null
     sort: 0
     ownership:

@@ -10,7 +10,29 @@ system:
   requirements: ""
   description: <p>The more Orks in one place, the more the Waaagh! energy flows, and the more fearless they all become.</p><p>Ork Mobs gain 1 Icon on all Resolve tests for every 10 Orks in the Mob.</p>
   display: true
-effects: []
+effects:
+  - _id: QVwjhq6TkktdRzKj
+    name: Mob Rule
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Mob Rule
+          trigger: dialog
+          script: "[Script.MobRule00000000m]"
+          options:
+            hideScript: "[Script.MobRule00000000h]"
+            activateScript: "[Script.MobRule00000000a]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: MobRule
+    _key: "!items.effects!sz6dfhSUSdPiSu2O.QVwjhq6TkktdRzKj"
 ownership:
   default: 0
 flags: {}

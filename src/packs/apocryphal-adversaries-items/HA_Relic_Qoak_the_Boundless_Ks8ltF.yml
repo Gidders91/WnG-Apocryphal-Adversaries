@@ -12,7 +12,37 @@ system:
   keywords: ""
   equipped: false
   traits: []
-effects: []
+effects:
+  - _id: iW0UGDSBvAK5fDfK
+    name: Q'o'ak, the Boundless
+    img: modules/wng-core/assets/icons/gear/gear.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Daemon Weapon
+          trigger: dialog
+          script: "[Script.DaemonWeapon000m]"
+          options:
+            hideScript: "[Script.DaemonWeapon000h]"
+            activateScript: "[Script.DaemonWeapon000a]"
+        - label: Complication
+          trigger: rollWeaponTest
+          script: "[Script.DaemonWeapon001m]"
+          options: {}
+        - label: Ignore Armour
+          trigger: preApplyDamage
+          script: "[Script.Qoak00000000000m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: DaemonWeapon, Qoak
+    _key: "!items.effects!Ks8ltFO4ObCzusXm.iW0UGDSBvAK5fDfK"
 ownership:
   default: 0
 flags: {}

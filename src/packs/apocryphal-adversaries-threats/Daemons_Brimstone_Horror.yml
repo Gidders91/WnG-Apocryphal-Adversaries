@@ -363,7 +363,27 @@ items:
       base: 0
       traits: []
       invulnerable: true
-    effects: []
+    effects:
+      - _id: l91SyxIfVx1ZelKn
+        name: Daemonic Aura [+1 vs ranged]
+        img: modules/wng-core/assets/icons/armour/armour.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Daemonic Aura
+              trigger: preTakeDamage
+              script: "[Script.RangedResilience]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DaemonicAura1
+        _key: "!actors.items.effects!Wcnd30SWT9NImifY.RhO9UOXKb1ZvsWux.l91SyxIfVx1ZelKn"
     folder: null
     sort: 0
     ownership:
@@ -457,7 +477,24 @@ items:
         - name: inflict
           rating: On Fire
       upgrades: []
-    effects: []
+    effects:
+      - _id: aW7K5TcMygzRtRsK
+        name: On Fire
+        img: systems/wrath-and-glory/assets/icons/conditions/onfire.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData: []
+        disabled: false
+        transfer: true
+        statuses:
+          - onfire
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+        _key: "!actors.items.effects!Wcnd30SWT9NImifY.nefheuRSuDrZ0sPB.aW7K5TcMygzRtRsK"
     folder: null
     sort: 0
     ownership:
@@ -474,7 +511,29 @@ items:
       requirements: ""
       description: <p>The Threat uses Psychic Mastery instead of Ballistic Skill when making ranged attacks.</p>
       display: true
-    effects: []
+    effects:
+      - _id: z4CdVTg4vFekNQRh
+        name: Flames of Tzeentch
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Use Psychic Mastery
+              trigger: dialog
+              script: "[Script.FlamesOfTzUNB00m]"
+              options:
+                hideScript: "[Script.FlamesOfTzUNB00h]"
+                activateScript: "[Script.FlamesOfTzUNB00a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: FlamesOfTzeentch
+        _key: "!actors.items.effects!Wcnd30SWT9NImifY.IxjSvQyIFvHYSuOt.z4CdVTg4vFekNQRh"
     folder: null
     sort: 0
     ownership:
@@ -616,7 +675,33 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: cgGeRGIpH3pnLouE
+        name: Minions of Magic
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Minions of Magic (1 Ruin)
+              trigger: dialog
+              script: ""
+              options:
+                hideScript: "[Script.MinionsOfMI1R00h]"
+                submissionScript: "[Script.MinionsOfMI1R00s]"
+            - label: Rending (3)
+              trigger: preApplyDamage
+              script: "[Script.MinionsOfMI1R01m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MinionsOfMagic
+        _key: "!actors.items.effects!Wcnd30SWT9NImifY.oqi5WaMI2kQZ2wjq.cgGeRGIpH3pnLouE"
     folder: null
     sort: 0
     ownership:
@@ -657,7 +742,33 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: IDwb2i5LDZxHAVVU
+        name: Determination
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ignore Shock
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDetermi2jU]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DaemonicAuraShock, DetMortalWounds
+        _key: "!actors.items.effects!Wcnd30SWT9NImifY.ti7k1ZCXfXvhIRhP.IDwb2i5LDZxHAVVU"
     folder: null
     sort: 0
     ownership:

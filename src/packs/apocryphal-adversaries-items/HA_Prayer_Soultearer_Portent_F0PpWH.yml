@@ -10,7 +10,39 @@ system:
   requirements: ""
   description: "<p>If this Prayer is successful, then while the Prayer remains in effect, the PRIEST and all CHAOS allies within 12m add +Tier ED to all melee attacks.</p><p>Invoking a Prayer is a Simple Action and requires a Persuasion test with a DN of 3. Further, invoking a Prayer inflicts 1d3 Shock due to the fervour required. If this test is successful, then the Prayer grants the listed effect. If the Wrath die is a 6 when invoking a Prayer, then the Prayer does not inflict any Shock. If the Wrath die is a 1 when invoking a Chaos Prayer, then the PRIEST suffers 1 Mortal Wound, as the Dark Gods punish their devotee’s insolence. Each Prayer lasts for a single round: until the start of the Priest’s next turn. However, if they have shifted one or more Exalted Icons on your Prayer roll, each one increases the duration by one round, to a maximum number of rounds equal to the game’s Tier.</p>"
   display: true
-effects: []
+effects:
+  - _id: s6qmx6RCdNJJ5ATD
+    name: Soultearer Portent
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: area
+        documentType: Actor
+        area:
+          radius: "12"
+          aura:
+            transferred: true
+        filter: return !this.actor.hasKeyword("CHAOS") || !this.actor.sameSideAs(this.effect.sourceActor);
+        testIndependent: true
+      scriptData:
+        - label: Soultearer Portent
+          trigger: dialog
+          script: "[Script.SoultearerrdR00m]"
+          options:
+            hideScript: "[Script.SoultearerrdR00h]"
+            activateScript: "[Script.SoultearerrdR00a]"
+        - label: Ends on the Source's Next Turn
+          trigger: updateCombat
+          script: "[Script.UntilSourceTurn0]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: SoultearerPortent
+    _key: "!items.effects!F0PpWHD8daxAafGN.s6qmx6RCdNJJ5ATD"
 ownership:
   default: 0
 flags: {}

@@ -329,7 +329,29 @@ items:
     system:
       description: <p>Angron’s sons hurl themselves towards their foe, intent on tearing them apart in a brutal whirlwind of violence.</p><p>When a WORLD EATERS Threat takes the Charge action, add +1 ED to the attack’s damage. Must have the Mark of KHORNE.</p>
       group: LEGION
-    effects: []
+    effects:
+      - _id: vsE2TGvX9RFa5eNb
+        name: World Eaters
+        img: modules/wng-core/assets/factions/chaos.svg
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: World Eaters
+              trigger: dialog
+              script: "[Script.WorldEaters0000m]"
+              options:
+                hideScript: "[Script.WorldEaters0000h]"
+                activateScript: "[Script.WorldEaters0000a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: WorldEaters
+        _key: "!actors.items.effects!heNoOBUVfp7FavOt.IYxHKHflQmv5E1na.vsE2TGvX9RFa5eNb"
     folder: null
     sort: 0
     ownership:
@@ -547,7 +569,30 @@ items:
       requirements: ""
       description: <p>Enemies who begin their turn within 8m of Angron become Hindered.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 8unk1NIVaA7VGfOU
+        name: The Red Angel
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "8"
+            filter: return this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Hindered
+              trigger: startTurn
+              script: "[Script.TheRedAngel0BAxg]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TheRedAngel
+        _key: "!actors.items.effects!heNoOBUVfp7FavOt.6RN2O7xg0IDygiLW.8unk1NIVaA7VGfOU"
     folder: null
     sort: 0
     ownership:
@@ -564,7 +609,27 @@ items:
       requirements: ""
       description: <p>This Threat is immune to the Fear, Pinned, and Staggered conditions.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 5AWDpTO4CK3l2rbC
+        name: Monstrous Creature
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Condition Immunity
+              trigger: preUpdateDocument
+              script: "[Script.Monstrous000000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Monstrous
+        _key: "!actors.items.effects!heNoOBUVfp7FavOt.oefV1e0xNaODvNcQ.5AWDpTO4CK3l2rbC"
     folder: null
     sort: 0
     ownership:
@@ -581,7 +646,32 @@ items:
       requirements: ""
       description: <p>While allied WORLD EATERS Threats are within 8m of Angron, they add +Tier dice when making an Attack.</p>
       display: true
-    effects: []
+    effects:
+      - _id: zN4gIsOaR9eJlxdz
+        name: Lord of the Arena
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "8"
+            filter: return !this.actor.hasKeyword("WORLD EATERS") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Lord of the Arena
+              trigger: dialog
+              script: "[Script.LordofthezAXhzUg]"
+              options:
+                hideScript: "[Script.LordsOfChaos000h]"
+                activateScript: "[Script.LordsOfChaos000a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: LordsOfChaos
+        _key: "!actors.items.effects!heNoOBUVfp7FavOt.nmWmce7ddLA805nc.zN4gIsOaR9eJlxdz"
     folder: null
     sort: 0
     ownership:
@@ -598,7 +688,55 @@ items:
       requirements: ""
       description: "<p>When Angron makes a Charge action, or begins his turn Engaged with one or more enemies, he may choose a single one of the following options, which applies until the start of his next turn.</p><p>Infectious Rage: WORLD EATERS allies within 8m reduce the DN penalty for multi-attacks by 2.</p><p>Glorious Bloodletting: WORLD EATERS allies within 8m may re-roll 1s on their melee attacks.</p><p>Righteous Slaughter: Enemies within 8m cannot Fall Back.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: XolHBqv7iJa1cmFd
+        name: Infectious Rage
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "8"
+            filter: return !this.actor.hasKeyword("WORLD EATERS") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Infectious Rage
+              trigger: dialog
+              script: "[Script.InfectiouSvlZsa9]"
+              options:
+                hideScript: "[Script.WrathfulPrWbc00h]"
+                activateScript: "[Script.WrathfulPrWbc00a]"
+        disabled: true
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: WrathfulPresence
+        _key: "!actors.items.effects!heNoOBUVfp7FavOt.5IBeIIeu51x28dXw.XolHBqv7iJa1cmFd"
+      - _id: td8OEgJHqM4Kqym1
+        name: Glorious Bloodletting
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "8"
+            filter: return !this.actor.hasKeyword("WORLD EATERS") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Glorious Bloodletting
+              trigger: rollTest
+              script: "[Script.GloriousB58m3kzP]"
+              options: {}
+        disabled: true
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: WrathfulPresence
+        _key: "!actors.items.effects!heNoOBUVfp7FavOt.5IBeIIeu51x28dXw.td8OEgJHqM4Kqym1"
     folder: null
     sort: 0
     ownership:
@@ -615,7 +753,53 @@ items:
       requirements: ""
       description: <p>The mark of the Blood God may manifest as a skull-shaped brand of black fire, the visage of a snarling canine, blood-red eyes that weep ichor or a brazen halo erupting from the skull.</p><p>A KHORNE Threat adds +1ED to damage when making an All-Out Attack and may become Frenzied as a simple action. This cannot be selected if the Threat is a PSYKER.</p>
       display: true
-    effects: []
+    effects:
+      - _id: E5krewjNEAU71Wi0
+        name: Mark of Khorne
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Mark of Khorne (All-Out Attack)
+              trigger: dialog
+              script: "[Script.MarkOfKhorne000m]"
+              options:
+                hideScript: "[Script.MarkOfKhorne000h]"
+                activateScript: "[Script.MarkOfKhorne000a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MarkOfKhorne
+        _key: "!actors.items.effects!heNoOBUVfp7FavOt.wqsmyjvRi3VqI5dM.E5krewjNEAU71Wi0"
+      - _id: x9QiRsIDG0ssz3bF
+        name: Frenzied
+        img: systems/wrath-and-glory/assets/icons/conditions/frenzied.svg
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            selfOnly: true
+            testIndependent: true
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("frenzied");
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MarkOfKhorne
+        _key: "!actors.items.effects!heNoOBUVfp7FavOt.wqsmyjvRi3VqI5dM.x9QiRsIDG0ssz3bF"
     folder: null
     sort: 0
     ownership:
@@ -740,7 +924,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: fxhJ95bVzKCo2CQm
+        name: Add 2 Ruin
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Slain
+              trigger: manual
+              script: "[Script.ReturnsLater000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ReturnsLater
+        _key: "!actors.items.effects!heNoOBUVfp7FavOt.jmq7mCqa0JXhgXIz.fxhJ95bVzKCo2CQm"
     folder: null
     sort: 0
     ownership:
@@ -781,7 +985,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: jZDE4fvsOUUIfDyJ
+        name: Determination
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDetermi2jU]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds
+        _key: "!actors.items.effects!heNoOBUVfp7FavOt.S2EXI6runSP3xFDh.jZDE4fvsOUUIfDyJ"
     folder: null
     sort: 0
     ownership:
@@ -822,7 +1046,171 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: O8ZhV2yrkNEl2c0b
+        name: Dark Pacts
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Swear a Dark Pact
+              trigger: manual
+              script: "[Script.DarkPacts000000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DarkPacts
+        description: "<p>Beseeching the Chaos Gods with fanatical fervour, the vile Heretic Astartes pray for diabolic boons, promising the vilest of offerings in return for their power.</p><p>HERETIC ASTARTES Threats may invoke a Dark Pact as a Ruin Action. Choose one of the Pact Boons listed below, and roll 1d6: if the roll is a 1, the Threat suffers 1d3+Tier Mortal Wounds, as the Gods’ favours exact a deadly price. Determination may not be rolled against Mortal Wounds suffered in this way, even if the Threat could normally roll Determination against Mortal Wounds.</p><p>Some of the Boons below grant additional benefits if the Threat possesses a particular [MARK OF CHAOS].</p>"
+        _key: "!actors.items.effects!heNoOBUVfp7FavOt.HOupTe63709d521U.O8ZhV2yrkNEl2c0b"
+      - _id: htRZbXWpJ0ZERFc4
+        name: "Dark Pact: Blood for the Blood God"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            selfOnly: true
+          scriptData:
+            - label: The Price
+              trigger: immediate
+              script: "[Script.DarkPactPrice000]"
+              options: {}
+            - label: Dark Pact (KHORNE)
+              trigger: dialog
+              script: "[Script.TierDice00000000]"
+              options:
+                hideScript: "[Script.DarkPacts000011h]"
+                activateScript: "[Script.DarkPacts000011a]"
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DarkPacts
+        description: <p>The Threat makes a Charge action. KHORNE Threats also add +Tier dice to the attack.</p>
+        _key: "!actors.items.effects!heNoOBUVfp7FavOt.HOupTe63709d521U.htRZbXWpJ0ZERFc4"
+      - _id: aSpiCtuYqLTdgV0Q
+        name: "Dark Pact: Graceful Killer"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            selfOnly: true
+          scriptData:
+            - label: The Price
+              trigger: immediate
+              script: "[Script.DarkPactPrice000]"
+              options: {}
+            - label: Rending (2)
+              trigger: prepareOwnedItemBaseData
+              script: "[Script.DarkPacts000021m]"
+              options: {}
+            - label: Extra Damage (SLAANESH)
+              trigger: preComputeDamage
+              script: "[Script.DarkPacts000022m]"
+              options: {}
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DarkPacts
+        description: <p>The Threat makes a melee attack, and the weapon used gains the Rending (2) trait for this attack. SLAANESH Threats add +2ED to the attack’s damage for each Exalted Icon shifted to increase damage.</p>
+        _key: "!actors.items.effects!heNoOBUVfp7FavOt.HOupTe63709d521U.aSpiCtuYqLTdgV0Q"
+      - _id: bfLpLo5Lg2mLMbZw
+        name: "Dark Pact: Implacable"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            selfOnly: true
+          scriptData:
+            - label: The Price
+              trigger: immediate
+              script: "[Script.DarkPacts000030m]"
+              options: {}
+            - label: Ignore Wounded Penalty
+              trigger: dialog
+              script: "[Script.IgnoreWounded000]"
+              options:
+                hideScript: "[Script.NotWounded000000]"
+                activateScript: "[Script.IsWounded0000000]"
+            - label: Until the End of the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTup3W]"
+              options: {}
+            - label: Condition Immunity
+              trigger: preUpdateDocument
+              script: "[Script.DarkPacts000033m]"
+              options: {}
+            - label: Condition Immunity
+              trigger: immediate
+              script: "[Script.DarkPacts000034m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DarkPacts
+        description: <p>The Threat makes a normal move. Until the end of the Threat’s next turn, they ignore the effects of being Wounded, and cannot suffer the Hindered or Vulnerable conditions. NURGLE Threats also recover 1d3+Tier Wounds.</p>
+        _key: "!actors.items.effects!heNoOBUVfp7FavOt.HOupTe63709d521U.bfLpLo5Lg2mLMbZw"
+      - _id: 6OPb7vkmYDbMfHF6
+        name: "Dark Pact: Protected by Fate"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            selfOnly: true
+          scriptData:
+            - label: The Price
+              trigger: immediate
+              script: "[Script.DarkPactPrice000]"
+              options: {}
+            - label: Protected by Fate
+              trigger: dialog
+              script: "[Script.DarkPacts000041m]"
+              options:
+                hideScript: "[Script.DarkPacts000041h]"
+                activateScript: "[Script.DarkPacts000041a]"
+                targeter: true
+            - label: Complication (TZEENTCH)
+              trigger: targeted
+              script: "[Script.DarkPacts000042m]"
+              options: {}
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DarkPacts
+        description: <p>The Threat makes a normal move. Their Defence is increased by +1 against ranged attacks until the start of their next turn. Ranged attacks against TZEENTCH Threats suffer a Complication if the Wrath Die rolls any Failure.</p>
+        _key: "!actors.items.effects!heNoOBUVfp7FavOt.HOupTe63709d521U.6OPb7vkmYDbMfHF6"
     folder: null
     sort: 1
     ownership:
@@ -863,7 +1251,34 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: ce9tisYA5hgXt9U2
+        name: Spiteful Nullification
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("PSYKER");
+          scriptData:
+            - label: Spiteful Nullification
+              trigger: dialog
+              script: "[Script.SpitefulNuZft00m]"
+              options:
+                hideScript: "[Script.SpitefulNuZft00h]"
+                activateScript: "[Script.SpitefulNuZft00a]"
+            - label: Until the End of the Round
+              trigger: endRound
+              script: "[Script.SpitefulNuZft01m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SpitefulNullification
+        _key: "!actors.items.effects!heNoOBUVfp7FavOt.NX4zjBUpxTK4jBEi.ce9tisYA5hgXt9U2"
     folder: null
     sort: 1
     ownership:
@@ -904,7 +1319,34 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 8tv9lHdyqyW6k6fF
+        name: Warp Blades
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("WORLD EATERS") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Warp Blades
+              trigger: dialog
+              script: "[Script.WarpBlades00000m]"
+              options:
+                hideScript: "[Script.WarpBlades00000h]"
+                activateScript: "[Script.WarpBlades00000a]"
+            - label: Until the End of the Round
+              trigger: endRound
+              script: "[Script.WarpBlades00001m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: WarpBlades
+        _key: "!actors.items.effects!heNoOBUVfp7FavOt.eoSeH1ZZVlcmgspZ.8tv9lHdyqyW6k6fF"
     folder: null
     sort: 2
     ownership:
@@ -945,7 +1387,29 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: PMEubqoo476B84nG
+        name: Rage-Fuelled Invigoration
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("WORLD EATERS") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Until the End of the Round
+              trigger: endRound
+              script: "[Script.RageFuelleRei00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: RageFuelledInvigoration
+        description: During this round, WORLD EATERS Threats increase their Speed by +1 when they Charge.
+        _key: "!actors.items.effects!heNoOBUVfp7FavOt.mnz0MAWBxO65ibxm.PMEubqoo476B84nG"
     folder: null
     sort: 3
     ownership:
@@ -986,7 +1450,32 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: QV8wsLTJ3rFAFP8G
+        name: Martial Excellence
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("WORLD EATERS") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Sustained
+              trigger: prepareOwnedItemBaseData
+              script: "[Script.MartialExc8CW00m]"
+              options: {}
+            - label: Until the End of the Round
+              trigger: endRound
+              script: "[Script.MartialExc8CW01m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MartialExcellence
+        _key: "!actors.items.effects!heNoOBUVfp7FavOt.DukQ8MECzDaw0KdT.QV8wsLTJ3rFAFP8G"
     folder: null
     sort: 4
     ownership:
@@ -1027,7 +1516,34 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: PytjbsSAeU24emJh
+        name: Savage Guidance
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("WORLD EATERS") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Savage Guidance
+              trigger: dialog
+              script: "[Script.SavageGuidwkb00m]"
+              options:
+                hideScript: "[Script.SavageGuidwkb00h]"
+                activateScript: "[Script.SavageGuidwkb00a]"
+            - label: Until the End of the Round
+              trigger: endRound
+              script: "[Script.SavageGuidwkb01m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SavageGuidance
+        _key: "!actors.items.effects!heNoOBUVfp7FavOt.6pdOpd2dS0GPHJjM.PytjbsSAeU24emJh"
     folder: null
     sort: 5
     ownership:
@@ -1068,7 +1584,32 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: zKdHlAFjh3rUgMF0
+        name: Wrathful Devotion
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("WORLD EATERS") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Wrathful Devotion
+              trigger: rollTest
+              script: "[Script.WrathfulDetYd00m]"
+              options: {}
+            - label: Until the End of the Round
+              trigger: endRound
+              script: "[Script.WrathfulDetYd01m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: WrathfulDevotion
+        _key: "!actors.items.effects!heNoOBUVfp7FavOt.HimfxVooVOvviDCh.zKdHlAFjh3rUgMF0"
     folder: null
     sort: 6
     ownership:
@@ -1109,7 +1650,32 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: JtQAekkNzLmVtwyz
+        name: Total Carnage
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("WORLD EATERS") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Minimum 1 Wound
+              trigger: applyDamage
+              script: "[Script.TotalCarnage000m]"
+              options: {}
+            - label: Until the End of the Round
+              trigger: endRound
+              script: "[Script.TotalCarnage001m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TotalCarnage
+        _key: "!actors.items.effects!heNoOBUVfp7FavOt.uG2QIKRtkKLeMjwd.JtQAekkNzLmVtwyz"
     folder: null
     sort: 7
     ownership:

@@ -44,7 +44,61 @@ system:
       rating: Restrained, Pinned
     - name: spread
   upgrades: []
-effects: []
+effects:
+  - _id: dGRroVXAe24COQK4
+    name: Balethorn Cannon [Kronos]
+    img: modules/wng-core/assets/icons/weapons/ranged-weapon.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Item
+      scriptData:
+        - label: No Determination
+          trigger: preApplyDamage
+          script: "[Script.NoDetermination0]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: WeaponNoDetermination
+    _key: "!items.effects!UELnKVKQby9T3rgR.dGRroVXAe24COQK4"
+  - _id: 3yOKDWrZG3pbLm5A
+    name: Restrained
+    img: systems/wrath-and-glory/assets/icons/conditions/restrained.svg
+    type: base
+    system:
+      transferData:
+        type: damage
+        documentType: Actor
+      scriptData: []
+    disabled: false
+    transfer: true
+    statuses:
+      - restrained
+    flags:
+      wng-apocryphal-adversaries:
+        automation: Inflict
+    _key: "!items.effects!UELnKVKQby9T3rgR.3yOKDWrZG3pbLm5A"
+  - _id: eJJ3RBZ2azIsDBQI
+    name: Pinned
+    img: systems/wrath-and-glory/assets/icons/conditions/pinned.svg
+    type: base
+    system:
+      transferData:
+        type: damage
+        documentType: Actor
+      scriptData: []
+    disabled: false
+    transfer: true
+    statuses:
+      - pinned
+    flags:
+      wng-apocryphal-adversaries:
+        automation: Inflict
+    _key: "!items.effects!UELnKVKQby9T3rgR.eJJ3RBZ2azIsDBQI"
 ownership:
   default: 0
 flags: {}

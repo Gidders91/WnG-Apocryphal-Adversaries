@@ -315,7 +315,27 @@ items:
     system:
       description: <p>Replace with the regiment keyword (Cadian, Catachan, Krieg&hellip;).</p>
       group: REGIMENT
-    effects: []
+    effects:
+      - _id: wFpTvh2uaomTqVVN
+        name: Regiment
+        img: modules/wng-core/assets/factions/astra-militarum.svg
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Choose a Regiment
+              trigger: manual
+              script: "[Script.ChooseRegiment00]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ChooseRegiment
+        _key: "!actors.items.effects!XzM1VfWhAo31P3oQ.MSd72QNgCuqGAFso.wFpTvh2uaomTqVVN"
     folder: null
     sort: 0
     ownership:
@@ -464,7 +484,29 @@ items:
       requirements: ""
       description: <p>Once emplaced, the crew add +2 to their defence, as they are able to take cover behind the gun carriage.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 5cIXXlwTMQtMK0nk
+        name: Gun Shield
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Emplaced Gun Shield
+              trigger: dialog
+              script: "[Script.GunShield000000m]"
+              options:
+                hideScript: "[Script.GunShield000000h]"
+                targeter: true
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: GunShield
+        _key: "!actors.items.effects!XzM1VfWhAo31P3oQ.kzW6miCzj4fu15yt.5cIXXlwTMQtMK0nk"
     folder: null
     sort: 0
     ownership:

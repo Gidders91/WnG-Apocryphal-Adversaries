@@ -10,7 +10,27 @@ system:
   requirements: ""
   description: <p>Once per battle, when the Haemonculus Ancient is slain, roll 1d6. On a result of 1, they die. On any other result, at the start of the Threat’s next turn, roll the Threat’s Determination dice, and heal a number of wounds equal to the number of Icons rolled.</p>
   display: true
-effects: []
+effects:
+  - _id: c6E47R8V4DyJ1apw
+    name: Alchemical Maestro (Haemonculus)
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Slain (Once a Battle)
+          trigger: manual
+          script: "[Script.AlchemicalVN800m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: AlchemicalMaestro
+    _key: "!items.effects!Q0x6WCD1VUt7OnSB.c6E47R8V4DyJ1apw"
 ownership:
   default: 0
 flags: {}

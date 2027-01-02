@@ -10,7 +10,33 @@ system:
   requirements: ""
   description: <p>The Adversary may re-roll any dice which roll a 1 on his melee attacks. Further, each time this Adversary Charges, his melee attacks inflict +Tier ED.</p>
   display: true
-effects: []
+effects:
+  - _id: YCqLjOqjIKpZkHhZ
+    name: Hatred Incarnate
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Hatred Incarnate
+          trigger: rollTest
+          script: "[Script.HatredIncaIs400m]"
+          options: {}
+        - label: Hatred Incarnate
+          trigger: dialog
+          script: "[Script.HatredIncaIs401m]"
+          options:
+            hideScript: "[Script.HatredIncaIs401h]"
+            activateScript: "[Script.HatredIncaIs401a]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: HatredIncarnate
+    _key: "!items.effects!9Rz01wIRg75gCN1g.YCqLjOqjIKpZkHhZ"
 ownership:
   default: 0
 flags: {}

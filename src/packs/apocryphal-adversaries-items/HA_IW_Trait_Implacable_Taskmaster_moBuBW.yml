@@ -10,7 +10,36 @@ system:
   requirements: ""
   description: <p>IRON WARRIORS only.</p><p>Any IRON WARRIORS ally within 6m of this Adversary count their ranged attacks as aimed even if they moved, and they all count Heavy weapons as being Braced.</p>
   display: true
-effects: []
+effects:
+  - _id: iJuRKo0VXj8y43uS
+    name: Implacable Taskmaster [Iron Warriors]
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "6"
+        filter: return !this.actor.hasKeyword("IRON WARRIORS") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Counts as Aimed
+          trigger: dialog
+          script: "[Script.Implacablpw0Q8Za]"
+          options:
+            hideScript: "[Script.NotRanged0000000]"
+            activateScript: "[Script.IsRanged00000000]"
+        - label: Heavy Weapons Are Braced
+          trigger: prepareOwnedItemBaseData
+          script: "[Script.Implacablpw01w4V]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: ImplacableTaskmaster
+    _key: "!items.effects!moBuBWUeFdjaopvB.iJuRKo0VXj8y43uS"
 ownership:
   default: 0
 flags: {}

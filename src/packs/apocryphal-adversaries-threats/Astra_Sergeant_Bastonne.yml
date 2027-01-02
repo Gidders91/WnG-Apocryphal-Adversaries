@@ -315,7 +315,31 @@ items:
     system:
       description: <p>Of a Cadian regiment.</p><p>CADIAN regiments tend to have the @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.sfggtkDpqhocxZaW]{Born Soldiers} Regimental Doctrine.</p>
       group: REGIMENT
-    effects: []
+    effects:
+      - _id: knPNFB4pJTxbGqhd
+        name: Regimental Doctrine [Born Soldiers]
+        img: modules/wng-core/assets/factions/astra-militarum.svg
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Offer Its Doctrine
+              trigger: onCreate
+              script: "[Script.OfferDoctrine000]"
+              options: {}
+            - label: Add Its Doctrine
+              trigger: manual
+              script: "[Script.AddDoctrine00000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: RegimentCadian
+        _key: "!actors.items.effects!InYjjNSQzZu692kk.hM1o5FVB5Z7l8ePX.knPNFB4pJTxbGqhd"
     folder: null
     sort: 0
     ownership:
@@ -494,7 +518,46 @@ items:
       requirements: ""
       description: <p>Any CADIAN VETERAN or KASRKIN Threats within 12m of Sergeant Bastonne may use his Conviction and Resolve scores instead of their own and may re-roll any failures.</p>
       display: true
-    effects: []
+    effects:
+      - _id: H8sQXidFUgtz3tzV
+        name: Never Give Up, Never Surrender!
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "12"
+            filter: return !this.actor.hasKeyword(["VETERAN","KASRKIN"]) || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Use the Sergeant's Resolve
+              trigger: dialog
+              script: "[Script.UseLeaderResolve]"
+              options:
+                hideScript: "[Script.HideLeaderResjFJ]"
+                activateScript: "[Script.NeverGiveUp0000a]"
+            - label: Use the Sergeant's Conviction
+              trigger: dialog
+              script: "[Script.UseLeaderConvWS4]"
+              options:
+                hideScript: "[Script.HideLeaderConWic]"
+                activateScript: "[Script.NeverGiveUp0001a]"
+            - label: Never Give Up, Never Surrender!
+              trigger: rollTest
+              script: "[Script.NeverGive8Zf6Yvt]"
+              options: {}
+            - label: Never Give Up, Never Surrender!
+              trigger: rollTest
+              script: "[Script.NeverGive8ZfYgpL]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: NeverGiveUp
+        _key: "!actors.items.effects!InYjjNSQzZu692kk.a9j1Z7FBh2kH1E0T.H8sQXidFUgtz3tzV"
     folder: null
     sort: 0
     ownership:
@@ -511,7 +574,27 @@ items:
       requirements: ""
       description: <p>Each time this Threat shifts an Exalted Icon for damage when making an attack, it adds +2 ED rather than +1.</p>
       display: true
-    effects: []
+    effects:
+      - _id: HGcJWpWJUIgKwIP1
+        name: Storm Trooper
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Extra Damage
+              trigger: preComputeDamage
+              script: "[Script.StormTrooper000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: StormTrooper
+        _key: "!actors.items.effects!InYjjNSQzZu692kk.WRD6mj7BuSWPkzqr.HGcJWpWJUIgKwIP1"
     folder: null
     sort: 0
     ownership:
@@ -528,7 +611,27 @@ items:
       requirements: ""
       description: <p>Select one Regimental Doctrine, other than Born Warriors. That doctrine applies to the Kasrkin in addition to any other Doctrines in play.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 5buQE1MvbjSPXdtm
+        name: Warrior Elites
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Choose a Regimental Doctrine
+              trigger: manual
+              script: "[Script.WarriorElites00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: WarriorElites
+        _key: "!actors.items.effects!InYjjNSQzZu692kk.nce36fscCAOKtmkb.5buQE1MvbjSPXdtm"
     folder: null
     sort: 0
     ownership:
@@ -692,7 +795,36 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: jIjZU3RRLIbwqwSL
+        name: First Rank, Fire! Second Rank, Fire!
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Sustained
+              trigger: prepareOwnedItemBaseData
+              script: "[Script.FirstRankFire00m]"
+              options: {}
+            - label: First Rank, Fire! Second Rank, Fire!
+              trigger: rollTest
+              script: "[Script.FirstRankFire01m]"
+              options: {}
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: FirstRankFire
+        _key: "!actors.items.effects!InYjjNSQzZu692kk.EIuDINIXvoFylPlA.jIjZU3RRLIbwqwSL"
     folder: null
     sort: 1
     ownership:
@@ -733,7 +865,34 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: TmwamaScPFVdcJ4Q
+        name: Take Aim!
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Take Aim!
+              trigger: dialog
+              script: "[Script.TakeAim00000000m]"
+              options:
+                hideScript: "[Script.TakeAim00000000h]"
+                activateScript: "[Script.TakeAim00000000a]"
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TakeAim
+        _key: "!actors.items.effects!InYjjNSQzZu692kk.aIZMO7AJ2sQm5vlK.TmwamaScPFVdcJ4Q"
     folder: null
     sort: 2
     ownership:
@@ -774,7 +933,34 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 3NvJD2C3UKzjuX4O
+        name: Fix Bayonets!
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Fix Bayonets!
+              trigger: dialog
+              script: "[Script.FixBayonets0000m]"
+              options:
+                hideScript: "[Script.FixBayonets0000h]"
+                activateScript: "[Script.FixBayonets0000a]"
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: FixBayonets
+        _key: "!actors.items.effects!InYjjNSQzZu692kk.0A1bQDzS3a5ZaUvp.3NvJD2C3UKzjuX4O"
     folder: null
     sort: 3
     ownership:
@@ -815,7 +1001,35 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 7CgAFlz3XgyETp29
+        name: Take Cover!
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Take Cover!
+              trigger: dialog
+              script: "[Script.TakeCover000000m]"
+              options:
+                hideScript: "[Script.TakeCover000000h]"
+                activateScript: "[Script.TakeCover000000a]"
+                targeter: true
+            - label: Until the Start of Its Next Turn
+              trigger: startTurn
+              script: "[Script.TakeCover000001m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TakeCover
+        _key: "!actors.items.effects!InYjjNSQzZu692kk.nFBYfyglDfH512c4.7CgAFlz3XgyETp29"
     folder: null
     sort: 4
     ownership:
@@ -856,7 +1070,32 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: cCzjvryssbg2cVDX
+        name: Move! Move! Move!
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Speed
+              trigger: immediate
+              script: "[Script.MoveMoveMove000m]"
+              options: {}
+            - label: For This Action
+              trigger: updateCombat
+              script: "[Script.MoveMoveMove001m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MoveMoveMove
+        _key: "!actors.items.effects!InYjjNSQzZu692kk.4qFKGMtTgapf7R4z.cCzjvryssbg2cVDX"
     folder: null
     sort: 5
     ownership:
@@ -897,7 +1136,43 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: Niwo6Zlt8Cuhoi5w
+        name: Suppression Fire!
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Suppression Fire!
+              trigger: dialog
+              script: "[Script.SuppressioLw800m]"
+              options:
+                hideScript: "[Script.SuppressioLw800h]"
+                activateScript: "[Script.SuppressioLw800a]"
+                submissionScript: "[Script.SuppressioLw800s]"
+            - label: No Damage
+              trigger: preRollWeaponTest
+              script: "[Script.SuppressioLw801m]"
+              options: {}
+            - label: Pinned, and Hindered or Vulnerable
+              trigger: rollWeaponTest
+              script: "[Script.SuppressioLw802m]"
+              options: {}
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SuppressionFire
+        _key: "!actors.items.effects!InYjjNSQzZu692kk.1tAP1MAsVnY8k66W.Niwo6Zlt8Cuhoi5w"
     folder: null
     sort: 6
     ownership:

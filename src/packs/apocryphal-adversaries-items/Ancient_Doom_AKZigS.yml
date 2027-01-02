@@ -10,7 +10,32 @@ system:
   requirements: ""
   description: <p>The Aeldari loathe and fear She Who Thirsts above all else, for in Slaanesh they see their doom made manifest.</p><p>When making a melee attack against an enemy with the SLAANESH keyword, the Threat may re-roll any failures. However, the DN of all Resolve tests attempted within 6 metres of an enemy with the SLAANESH keyword is increased by +1.</p>
   display: true
-effects: []
+effects:
+  - _id: zT6cUDV3K3BvPRNh
+    name: Ancient Doom
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Ancient Doom
+          trigger: rollTest
+          script: "[Script.AncientDoom0000m]"
+          options: {}
+        - label: Within 6m of a SLAANESH Enemy
+          trigger: dialog
+          script: "[Script.AncientDoom0001m]"
+          options:
+            hideScript: "[Script.AncientDoom0001h]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: AncientDoom
+    _key: "!items.effects!AKZigSH3TlHMt48t.zT6cUDV3K3BvPRNh"
 ownership:
   default: 0
 flags: {}

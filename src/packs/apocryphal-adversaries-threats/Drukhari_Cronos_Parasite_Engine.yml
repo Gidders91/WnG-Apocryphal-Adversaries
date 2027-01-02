@@ -385,7 +385,24 @@ items:
         - name: brutal
         - name: flamer
       upgrades: []
-    effects: []
+    effects:
+      - _id: pSpX5HoYGt9SWvhI
+        name: On Fire
+        img: systems/wrath-and-glory/assets/icons/conditions/onfire.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData: []
+        disabled: false
+        transfer: true
+        statuses:
+          - onfire
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+        _key: "!actors.items.effects!KptDARFdfGVgJgLU.eQBn0MUtlQf5eA3v.pSpX5HoYGt9SWvhI"
     folder: null
     sort: 0
     ownership:
@@ -497,7 +514,27 @@ items:
       requirements: ""
       description: <p>Even the least of Drukhari are experts with a blade, for any amongst their kind who do not master it are liable to find themselves slain by those who do.</p><p>When a Drukhari threat makes an attack with a melee weapon, increase the weapon’s AP by 1 (i.e., from -1 to -2) if they shift one or more Icons on the attack. This stacks with effects such as the Rending weapon trait.</p>
       display: true
-    effects: []
+    effects:
+      - _id: Qd8WFAaRzaKFPMqv
+        name: Blade Artist [1]
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Add AP
+              trigger: preApplyDamage
+              script: "[Script.RendMelee0000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: BladeArtist
+        _key: "!actors.items.effects!KptDARFdfGVgJgLU.euf0bAAybw42Oqu9.Qd8WFAaRzaKFPMqv"
     folder: null
     sort: 0
     ownership:
@@ -514,7 +551,27 @@ items:
       requirements: ""
       description: <p>This Threat is immune to the Fear, Pinned, and Staggered conditions.</p>
       display: true
-    effects: []
+    effects:
+      - _id: akpuvIlWL0bttaik
+        name: Monstrous Creature
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Condition Immunity
+              trigger: preUpdateDocument
+              script: "[Script.Monstrous000000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Monstrous
+        _key: "!actors.items.effects!KptDARFdfGVgJgLU.6h2hgRiACvzrsyvW.akpuvIlWL0bttaik"
     folder: null
     sort: 0
     ownership:
@@ -531,7 +588,73 @@ items:
       requirements: ""
       description: "<p>To the Drukhari, the sweet nectar of other thinking beings’ horror and suffering is as pleasing as the act of murder itself. But this is not merely satisfaction in their craft, but a deep metaphysical need, for the Drukhari feed on such anguish and suffering, revitalising themselves and staving off their eventual demise by drinking deep of the pain and despair of others, even as She Who Thirsts gnaws away at their souls.</p><p>Each time a DRUKHARI Threat or Mob kills an enemy, or causes an enemy to become Wounded, Exhausted, Pinned, or suffer the Fear or Terror conditions, gain 1 Pain Token—this is a general pool that can be used by any DRUKHARI Threat or Mob in the scene. They cannot gain Pain Tokens from unliving enemies.</p><p>DRUKHARI Threats and Mobs may spend Pain Tokens to gain various bonuses, listed below.</p><p>Tormentor’s Fury: When the DRUKHARI Threat or Mob charges, spend 1 Pain Token to add +Tier to their Speed and +Tier dice to the attack.</p><p>Tormentor’s Majesty: When the DRUKHARI Threat or Mob makes an Intimidation Interaction Attack, spend 1 Pain Token to add +Tier dice to the attack, and cause the target to suffer the Fear condition in addition to other effects.</p><p>Tormentor’s Might: When the DRUKHARI Threat or Mob makes a melee attack, spend 1 Pain Token to increase their Strength by +Tier. This also increases their melee damage.</p><p>Tormentor’s Supremacy: When the DRUKHARI Threat rolls Determination, spend 1 Pain Token to add +Tier dice, and any wounds negated are ignored rather than converted to Shock.</p><p>Tormentor’s Vigour: At the start of the DRUKHARI Threat’s turn, spend 1 Pain Token to recover 1d3+Tier Wounds and recover all Shock.</p><p>Tormentor’s Will: When the DRUKHARI Threat or Mob attempts a Resolve or Conviction Test, spend 1 Pain Token to automatically succeed.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: Moe78TL57wGrJxNf
+        name: Power Through Pain
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Harvesting Pain
+              trigger: applyDamage
+              script: "[Script.HarvestPain00000]"
+              options: {}
+            - label: Tormentor's Vigour
+              trigger: startTurn
+              script: "[Script.TormentorsVigour]"
+              options: {}
+            - label: Tormentor's Fury
+              trigger: dialog
+              script: "[Script.TierDice00000000]"
+              options:
+                hideScript: "[Script.PowerThrouDtr02h]"
+                submissionScript: "[Script.PayPainToken0000]"
+            - label: Tormentor's Majesty
+              trigger: dialog
+              script: "[Script.TierDice00000000]"
+              options:
+                hideScript: "[Script.PowerThrouDtr03h]"
+                submissionScript: "[Script.PayPainToken0000]"
+            - label: Tormentor's Might
+              trigger: dialog
+              script: "[Script.PowerThrouDtr04m]"
+              options:
+                hideScript: "[Script.PowerThrouDtr04h]"
+                submissionScript: "[Script.PayPainToken0000]"
+            - label: Tormentor's Supremacy
+              trigger: dialog
+              script: "[Script.PowerThrouDtr05m]"
+              options:
+                hideScript: "[Script.PowerThrouDtr05h]"
+                submissionScript: "[Script.PayPainToken0000]"
+            - label: Tormentor's Will
+              trigger: dialog
+              script: "[Script.PowerThrouDtr06m]"
+              options:
+                hideScript: "[Script.PowerThrouDtr06h]"
+                submissionScript: "[Script.PayPainToken0000]"
+            - label: Spend Pain Tokens
+              trigger: rollTest
+              script: "[Script.SpendPainTokens0]"
+              options: {}
+            - label: Pain Token Pool
+              trigger: manual
+              script: "[Script.PowerThrouDtr08m]"
+              options: {}
+            - label: Empty the Pool
+              trigger: endCombat
+              script: "[Script.PowerThrouDtr09m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PowerThroughPain
+        _key: "!actors.items.effects!KptDARFdfGVgJgLU.8MddA7XNkFPoSX0G.Moe78TL57wGrJxNf"
     folder: null
     sort: 0
     ownership:
@@ -548,7 +671,29 @@ items:
       requirements: ""
       description: <p>Each time a Cronos kills an enemy with its Spirit-Leech Tentacles, pick one DRUKHARI Threat or Mob within 12m. A Drukhari Threat heals 1d3 Wounds and recovers all lost Shock. A Mob regains 1 Threat who had previously been slain.</p>
       display: true
-    effects: []
+    effects:
+      - _id: Ax3bZ2FsBPkHKWlm
+        name: Reservoir of Pain
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("DRUKHARI") || !this.actor.sameSideAs(this.effect.sourceActor);
+            testIndependent: true
+          scriptData:
+            - label: Heal 1d3 Wounds and All Shock
+              trigger: immediate
+              script: "[Script.ReservoirOExw00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ReservoirOfPain
+        _key: "!actors.items.effects!KptDARFdfGVgJgLU.ByMdV6CKA83HCN4R.Ax3bZ2FsBPkHKWlm"
     folder: null
     sort: 0
     ownership:
@@ -565,7 +710,30 @@ items:
       requirements: ""
       description: <p>While a DRUKHARI Threat is within 12m of a Cronos with a Spirit Probe, they may re-roll 1s when rolling for damage.</p>
       display: true
-    effects: []
+    effects:
+      - _id: oLqgQ3DQn14bGnLG
+        name: Spirit Probe
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "12"
+            filter: return !this.actor.hasKeyword("DRUKHARI") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Spirit Probe
+              trigger: rollTest
+              script: "[Script.SpiritProbe0s0Wr]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SpiritProbe
+        _key: "!actors.items.effects!KptDARFdfGVgJgLU.p2MxcDs7yeEf1H42.oLqgQ3DQn14bGnLG"
     folder: null
     sort: 0
     ownership:
@@ -649,7 +817,28 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 0FheDKgZn4M7GZ4D
+        name: Pain Syphon [1d3 + Tier]
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            selfOnly: true
+          scriptData:
+            - label: Gain Pain Tokens
+              trigger: immediate
+              script: "[Script.GainPainFromName]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PainSyphon
+        _key: "!actors.items.effects!KptDARFdfGVgJgLU.4f5O6sQovdVztf3Z.0FheDKgZn4M7GZ4D"
     folder: null
     sort: 0
     ownership:
@@ -690,7 +879,33 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: mOgF83W9N8kCpCpd
+        name: Determination
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDetermi2jU]"
+              options: {}
+            - label: Ignore Shock
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds, DetIgnoreShock
+        _key: "!actors.items.effects!KptDARFdfGVgJgLU.yHE01YcqMVTjzg21.mOgF83W9N8kCpCpd"
     folder: null
     sort: 0
     ownership:

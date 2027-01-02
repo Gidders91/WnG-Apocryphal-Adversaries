@@ -355,7 +355,29 @@ items:
     system:
       description: <p>The Death Guard trudge towards the enemy at a relentless pace, guns hammering in a staccato roar.</p><p>When a DEATH GUARD Threat makes a ranged attack, they count as if the attack was stationary and the Threat aimed, even if they moved. Must have the Mark of NURGLE.</p>
       group: LEGION
-    effects: []
+    effects:
+      - _id: nLkvVYvW672pFoPe
+        name: Death Guard
+        img: modules/wng-core/assets/factions/chaos.svg
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Counts as Aimed
+              trigger: dialog
+              script: "[Script.DeathGuard00000m]"
+              options:
+                hideScript: "[Script.NotRanged0000000]"
+                activateScript: "[Script.IsRanged00000000]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DeathGuard
+        _key: "!actors.items.effects!ytRD1BqKfS0AKIKK.guhxt3u9BiHmIB7o.nLkvVYvW672pFoPe"
     folder: null
     sort: 0
     ownership:
@@ -427,7 +449,25 @@ items:
           rating: Poisoned 3
         - name: pistol
       upgrades: []
-    effects: []
+    effects:
+      - _id: jCUF5TowOdAzkZCc
+        name: Poisoned [3]
+        img: systems/wrath-and-glory/assets/icons/conditions/poisoned.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+            filter: "if (args.documentName == \"Actor\") return args.addCondition(\"poisoned\", {\"wrath-and-glory\": {value: 3}}).then(() => true);"
+          scriptData: []
+        disabled: false
+        transfer: true
+        statuses:
+          - poisoned
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+        _key: "!actors.items.effects!ytRD1BqKfS0AKIKK.qjYVotX1LbkD5hFj.jCUF5TowOdAzkZCc"
     folder: null
     sort: 0
     ownership:
@@ -571,7 +611,25 @@ items:
         - name: inflict
           rating: Poisoned 3
       upgrades: []
-    effects: []
+    effects:
+      - _id: TKWApS9V1yjCJASA
+        name: Poisoned [3]
+        img: systems/wrath-and-glory/assets/icons/conditions/poisoned.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+            filter: "if (args.documentName == \"Actor\") return args.addCondition(\"poisoned\", {\"wrath-and-glory\": {value: 3}}).then(() => true);"
+          scriptData: []
+        disabled: false
+        transfer: true
+        statuses:
+          - poisoned
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+        _key: "!actors.items.effects!ytRD1BqKfS0AKIKK.3UVAoxElJi7mwBtq.TKWApS9V1yjCJASA"
     folder: null
     sort: 0
     ownership:
@@ -637,7 +695,36 @@ items:
       requirements: ""
       description: <p>While an enemy is within Contagion Range of one or more Threats with this Contagion, they reduce their Resilience by 1, and roll 1 fewer dice when rolling Determination.</p>
       display: true
-    effects: []
+    effects:
+      - _id: FOatnhE1hVa3kwVY
+        name: Nurgle’s Gift
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "24"
+            filter: return this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Resilience -1
+              trigger: preTakeDamage
+              script: "[Script.NurglesGift0000m]"
+              options: {}
+            - label: Nurgle's Gift
+              trigger: dialog
+              script: "[Script.NurglesGift0wc42]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.NurglesGift0001a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: NurglesGift
+        _key: "!actors.items.effects!ytRD1BqKfS0AKIKK.cdaXeukQTYOS7NdM.FOatnhE1hVa3kwVY"
     folder: null
     sort: 0
     ownership:
@@ -654,7 +741,31 @@ items:
       requirements: ""
       description: <p>Ensorcelled war machines animated through the malevolent sentience of a possessing daemon, these iron-wrought abominations resist the most powerful attacks, and their sigil-inscribed hulls can regenerate as if they were living flesh.</p><p>This Threat heals 1d3 Wounds at the start of each of its turns unless it is already dead. Additionally, it may roll Determination against Mortal Wounds. It counts as a Vehicle for the purposes of Arc and Melta weapons.</p>
       display: true
-    effects: []
+    effects:
+      - _id: fU0OOwFktIgB53FG
+        name: Daemon Engine [1d3]
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Heal 1d3 Wounds
+              trigger: startTurn
+              script: "[Script.HealAtTurnStart0]"
+              options: {}
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDetermi2jU]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DaemonEngine
+        _key: "!actors.items.effects!ytRD1BqKfS0AKIKK.bHP8o0OljBMgWP0s.fU0OOwFktIgB53FG"
     folder: null
     sort: 0
     ownership:
@@ -688,7 +799,30 @@ items:
       requirements: ""
       description: <p>The Blight-Hauler’s Defence is increased by 2 against melee attacks.</p>
       display: true
-    effects: []
+    effects:
+      - _id: xATXGA0q9cU7KfAT
+        name: Foul Stench
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Foul Stench
+              trigger: dialog
+              script: "[Script.FoulStench00000m]"
+              options:
+                hideScript: "[Script.FoulStench00000h]"
+                activateScript: "[Script.FoulStench00000a]"
+                targeter: true
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: FoulStench
+        _key: "!actors.items.effects!ytRD1BqKfS0AKIKK.rwaMd0xPEvCiDE0v.xATXGA0q9cU7KfAT"
     folder: null
     sort: 0
     ownership:
@@ -705,7 +839,27 @@ items:
       requirements: ""
       description: <p>This Threat is immune to the Fear, Pinned, and Staggered conditions.</p>
       display: true
-    effects: []
+    effects:
+      - _id: huU027iyAa1Gkl52
+        name: Monstrous Creature
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Condition Immunity
+              trigger: preUpdateDocument
+              script: "[Script.Monstrous000000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Monstrous
+        _key: "!actors.items.effects!ytRD1BqKfS0AKIKK.HhoXzvUUS3uM8ayc.huU027iyAa1Gkl52"
     folder: null
     sort: 0
     ownership:
@@ -722,7 +876,47 @@ items:
       requirements: ""
       description: <p>Revolting toxins and infectious slime weeps from this weapon in a ceaseless stream. Even shallow cuts or glancing blows will leave the enemy’s flesh seething with incurable diseases.</p><p>Any Weapon wielded by a NURGLE Threat which has the Inflict (Poisoned X) Trait is coated in a mixture of virulent diseases and deadly warp-toxins. Weapons with the Flamer trait wielded by NURGLE Threats do not inflict the On Fire condition. Rather, they inflict the Poisoned 4 condition. A character Poisoned by an attack or effect from a NURGLE threat suffers 1d3 Mortal Wounds at the start of each of their turns.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 6DVEMkaS8wuXTVqr
+        name: Plague Weapons
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Plague Weapons
+              trigger: applyDamage
+              script: "[Script.PlagueWeapons00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PlagueWeapons
+        _key: "!actors.items.effects!ytRD1BqKfS0AKIKK.21YiNrJnLLfXbj2w.6DVEMkaS8wuXTVqr"
+      - _id: o4wxPLP4Kdsz0nru
+        name: Plague Weapons [1d3]
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: other
+            documentType: Actor
+          scriptData:
+            - label: Plague Weapons
+              trigger: startTurn
+              script: "[Script.PoisonRider00000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PlagueWeapons
+        _key: "!actors.items.effects!ytRD1BqKfS0AKIKK.21YiNrJnLLfXbj2w.o4wxPLP4Kdsz0nru"
     folder: null
     sort: 0
     ownership:
@@ -806,7 +1000,35 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 6e1ibkwfAnC5TF7c
+        name: Belching Fumes
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("CHAOS") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Belching Fumes
+              trigger: dialog
+              script: "[Script.InHeavyCover000m]"
+              options:
+                hideScript: "[Script.InHeavyCover000h]"
+                activateScript: "[Script.InHeavyCover000a]"
+                targeter: true
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: InHeavyCover
+        _key: "!actors.items.effects!ytRD1BqKfS0AKIKK.n7d4tacC5q2la9En.6e1ibkwfAnC5TF7c"
     folder: null
     sort: 0
     ownership:
@@ -856,7 +1078,25 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: LOFUq1sOt46jaeX3
+        name: Poisoned [3]
+        img: systems/wrath-and-glory/assets/icons/conditions/poisoned.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+            filter: "if (args.documentName == \"Actor\") return args.addCondition(\"poisoned\", {\"wrath-and-glory\": {value: 3}}).then(() => true);"
+          scriptData: []
+        disabled: false
+        transfer: true
+        statuses:
+          - poisoned
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+        _key: "!actors.items.effects!ytRD1BqKfS0AKIKK.SF7Y7AkYJYBR3ibY.LOFUq1sOt46jaeX3"
     folder: null
     sort: 0
     ownership:
@@ -897,7 +1137,29 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 41ZqdZWC8TKtpIVj
+        name: Determination
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ignore Shock
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetIgnoreShock
+        _key: "!actors.items.effects!ytRD1BqKfS0AKIKK.7SsqtilsrOdyClsB.41ZqdZWC8TKtpIVj"
     folder: null
     sort: 0
     ownership:

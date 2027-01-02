@@ -10,7 +10,33 @@ system:
   requirements: ""
   description: <p>When a [REGIMENT] Threat makes an attack with a Heavy (X) weapon against an enemy MONSTER, the weapon gains the Mortal (1) quality, inflicting 1 Mortal Wound for each Exalted Icon rolled on the damage roll.</p>
   display: true
-effects: []
+effects:
+  - _id: VRWlwsolz5TbE02r
+    name: Monster Hunters
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Monster Hunters (Mortal)
+          trigger: dialog
+          script: "[Script.MonsterHunXB600m]"
+          options:
+            hideScript: "[Script.MonsterHunXB600h]"
+            activateScript: "[Script.IsMonster0000000]"
+        - label: Mortal (1)
+          trigger: preApplyDamage
+          script: "[Script.MonsterHunXB601m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: MonsterHunters
+    _key: "!items.effects!Aj1Ydr67Etnep7aF.VRWlwsolz5TbE02r"
 ownership:
   default: 0
 flags: {}

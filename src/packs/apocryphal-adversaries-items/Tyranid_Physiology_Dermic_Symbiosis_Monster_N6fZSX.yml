@@ -15,7 +15,30 @@ system:
   base: 0
   traits: []
   invulnerable: true
-effects: []
+effects:
+  - _id: H9OnAqLfPfeo8oLd
+    name: Dermic Symbiosis [Monster]
+    img: modules/wng-core/assets/icons/armour/armour.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+        equipTransfer: true
+      scriptData:
+        - label: Ignore Wounded Penalty
+          trigger: dialog
+          script: "[Script.IgnoreWounded000]"
+          options:
+            hideScript: "[Script.NotWounded000000]"
+            activateScript: "[Script.IsWounded0000000]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: DermicSymbiosis
+    _key: "!items.effects!N6fZSXBRqmO9RM6c.H9OnAqLfPfeo8oLd"
 ownership:
   default: 0
 flags: {}

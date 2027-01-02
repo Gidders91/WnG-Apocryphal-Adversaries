@@ -479,7 +479,32 @@ items:
       requirements: ""
       description: <p>The Aeldari loathe and fear She Who Thirsts above all else, for in Slaanesh they see their doom made manifest.</p><p>When making a melee attack against an enemy with the SLAANESH keyword, the Threat may re-roll any failures. However, the DN of all Resolve tests attempted within 6 metres of an enemy with the SLAANESH keyword is increased by +1.</p>
       display: true
-    effects: []
+    effects:
+      - _id: HseLf2zOxVq3T741
+        name: Ancient Doom
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ancient Doom
+              trigger: rollTest
+              script: "[Script.AncientDoom0000m]"
+              options: {}
+            - label: Within 6m of a SLAANESH Enemy
+              trigger: dialog
+              script: "[Script.AncientDoom0001m]"
+              options:
+                hideScript: "[Script.AncientDoom0001h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AncientDoom
+        _key: "!actors.items.effects!mryrN57z1NfLcAjP.KeJwbR2dZUfP3krs.HseLf2zOxVq3T741"
     folder: null
     sort: 0
     ownership:
@@ -496,7 +521,31 @@ items:
       requirements: ""
       description: <p>When this Threat Charges, the target, and all enemies within 3m of the target, are unable to take Reflexive Actions and suffer the Hindered (2) and Vulnerable (2) until the end of their next turn.</p>
       display: true
-    effects: []
+    effects:
+      - _id: Hi4fl7q9ZhgHztEX
+        name: Hindered [2] and Vulnerable [2]
+        img: systems/wrath-and-glory/assets/icons/conditions/hindered.svg
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            testIndependent: true
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("hindered", {"wrath-and-glory": {value: 2}});
+                await this.actor.addCondition("vulnerable", {"wrath-and-glory": {value: 2}});
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: BansheeMask
+        _key: "!actors.items.effects!mryrN57z1NfLcAjP.ejCrdyWaksjjAsQZ.Hi4fl7q9ZhgHztEX"
     folder: null
     sort: 0
     ownership:
@@ -530,7 +579,29 @@ items:
       requirements: ""
       description: <p>This Threat reduces the Multi-Attack Penalty by 2DN, as though they had the Dual Wield Talent.</p>
       display: true
-    effects: []
+    effects:
+      - _id: gP5FvoGD9Bt1OUzd
+        name: Second Strike
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Multi-Attack
+              trigger: dialog
+              script: "[Script.MultiAttackLess2]"
+              options:
+                hideScript: "[Script.SecondStrike000h]"
+                activateScript: "[Script.SecondStrike000a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SecondStrike
+        _key: "!actors.items.effects!mryrN57z1NfLcAjP.tdGDa5t3C8z9Nt9O.gP5FvoGD9Bt1OUzd"
     folder: null
     sort: 0
     ownership:
@@ -653,7 +724,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: gRL6mTndOXZsiywo
+        name: Agile Onslaught
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Agile Onslaught
+              trigger: rollTest
+              script: "[Script.AgileOnslagtF00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AgileOnslaught
+        _key: "!actors.items.effects!mryrN57z1NfLcAjP.Dke4GAew7AZxDkA0.gRL6mTndOXZsiywo"
     folder: null
     sort: 0
     ownership:

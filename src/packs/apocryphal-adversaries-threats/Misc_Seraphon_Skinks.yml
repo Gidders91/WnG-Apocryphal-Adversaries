@@ -527,7 +527,27 @@ items:
       requirements: ""
       description: <p>Seraphon may re-roll failures on Resolve and Conviction tests.</p>
       display: true
-    effects: []
+    effects:
+      - _id: XHGpsL6Egmh0WFlo
+        name: Cold-Blooded
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Cold-Blooded
+              trigger: rollTest
+              script: "[Script.ColdBlooded0000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ColdBlooded
+        _key: "!actors.items.effects!Q8I2Bp4eBNQf4y30.kBjdOvUCiRzq8zGo.XHGpsL6Egmh0WFlo"
     folder: null
     sort: 0
     ownership:
@@ -544,7 +564,34 @@ items:
       requirements: ""
       description: <p>Add +1 to Defence and Resilience.</p>
       display: true
-    effects: []
+    effects:
+      - _id: g0mJiXumawmgLjmv
+        name: Star-Buckler (option)
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData: []
+          changes:
+            - key: system.combat.defence.bonus
+              type: add
+              value: 1
+              phase: initial
+              priority: null
+            - key: system.combat.resilience.bonus
+              type: add
+              value: 1
+              phase: initial
+              priority: null
+        disabled: true
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: StarBuckler
+        _key: "!actors.items.effects!Q8I2Bp4eBNQf4y30.p36yvWclDzU7Licc.g0mJiXumawmgLjmv"
     folder: null
     sort: 0
     ownership:

@@ -34,7 +34,36 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: 6SjjUzKAmwPbsWUG
+    name: First Rank, Fire! Second Rank, Fire!
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Sustained
+          trigger: prepareOwnedItemBaseData
+          script: "[Script.FirstRankFire00m]"
+          options: {}
+        - label: First Rank, Fire! Second Rank, Fire!
+          trigger: rollTest
+          script: "[Script.FirstRankFire01m]"
+          options: {}
+        - label: Ends on the Source's Next Turn
+          trigger: updateCombat
+          script: "[Script.UntilSourceTurn0]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: FirstRankFire
+    _key: "!items.effects!YM3r3XGCt7qgTbjt.6SjjUzKAmwPbsWUG"
 ownership:
   default: 0
 flags: {}

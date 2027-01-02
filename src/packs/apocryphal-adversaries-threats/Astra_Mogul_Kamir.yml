@@ -642,7 +642,27 @@ items:
       requirements: ""
       description: "<p>Kamir’s cybernetic fighting arm. (The source text for this bonus is garbled; reconstructed: his melee attacks gain the Brutal quality.)</p>"
       display: true
-    effects: []
+    effects:
+      - _id: xo5KDcCrU2wc0Z8p
+        name: Crushing Arm of Kamir
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Brutal
+              trigger: prepareOwnedItemBaseData
+              script: "[Script.CrushingArm0000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: CrushingArm
+        _key: "!actors.items.effects!qcLhx4MBJkM5dZ4F.ekVXEKSRSPxG1CuJ.xo5KDcCrU2wc0Z8p"
     folder: null
     sort: 0
     ownership:
@@ -676,7 +696,46 @@ items:
       requirements: ""
       description: <p>ATTILAN allies within 6m may use Kamir’s Conviction and Resolve scores instead of their own and may re-roll any failed Conviction or Resolve tests.</p>
       display: true
-    effects: []
+    effects:
+      - _id: bBQO4Yiwb0cd174P
+        name: Khanasan's Fiercest
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "6"
+            filter: return !this.actor.hasKeyword("ATTILAN") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Khanasan's Fiercest
+              trigger: rollTest
+              script: "[Script.KhanasansTmxiS1r]"
+              options: {}
+            - label: Khanasan's Fiercest
+              trigger: rollTest
+              script: "[Script.KhanasansTmxrOjN]"
+              options: {}
+            - label: Use the Leader's Resolve
+              trigger: dialog
+              script: "[Script.UseLeaderResolve]"
+              options:
+                hideScript: "[Script.HideLeaderResjFJ]"
+                activateScript: "[Script.LeadersPre3Vc00a]"
+            - label: Use the Leader's Conviction
+              trigger: dialog
+              script: "[Script.UseLeaderConvWS4]"
+              options:
+                hideScript: "[Script.HideLeaderConWic]"
+                activateScript: "[Script.LeadersPre3Vc01a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: KhanasansFiercest, LeadersPresence
+        _key: "!actors.items.effects!qcLhx4MBJkM5dZ4F.8sl5Z8wFTFkNHuqg.bBQO4Yiwb0cd174P"
     folder: null
     sort: 0
     ownership:
@@ -693,7 +752,29 @@ items:
       requirements: ""
       description: <p>Kamir adds +Tier bonus dice onto any melee attack made when he charges. Whenever he issues an order to an ATTILAN mob or Threat, that mob or Threat gains this bonus as well until the end of their next turn.</p>
       display: true
-    effects: []
+    effects:
+      - _id: wWCjlCm4PDP21S0p
+        name: Vicious Temperament
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Vicious Temperament
+              trigger: dialog
+              script: "[Script.ChargeDice00000m]"
+              options:
+                hideScript: "[Script.ChargeDice00000h]"
+                activateScript: "[Script.ChargeDice00000a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ChargeDice
+        _key: "!actors.items.effects!qcLhx4MBJkM5dZ4F.b54EeB2deJXEjUuc.wWCjlCm4PDP21S0p"
     folder: null
     sort: 0
     ownership:
@@ -857,7 +938,36 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: XLB0gmq6SsHdx4fG
+        name: First Rank, Fire! Second Rank, Fire!
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Sustained
+              trigger: prepareOwnedItemBaseData
+              script: "[Script.FirstRankFire00m]"
+              options: {}
+            - label: First Rank, Fire! Second Rank, Fire!
+              trigger: rollTest
+              script: "[Script.FirstRankFire01m]"
+              options: {}
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: FirstRankFire
+        _key: "!actors.items.effects!qcLhx4MBJkM5dZ4F.Kn3XTT1jXN2BvZ0L.XLB0gmq6SsHdx4fG"
     folder: null
     sort: 1
     ownership:
@@ -898,7 +1008,34 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: bo7bNmV3CJN55qyX
+        name: Take Aim!
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Take Aim!
+              trigger: dialog
+              script: "[Script.TakeAim00000000m]"
+              options:
+                hideScript: "[Script.TakeAim00000000h]"
+                activateScript: "[Script.TakeAim00000000a]"
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TakeAim
+        _key: "!actors.items.effects!qcLhx4MBJkM5dZ4F.hwDU7LhtHriOBrpl.bo7bNmV3CJN55qyX"
     folder: null
     sort: 2
     ownership:
@@ -939,7 +1076,34 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: arghSzrnG5E1u1lz
+        name: Fix Bayonets!
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Fix Bayonets!
+              trigger: dialog
+              script: "[Script.FixBayonets0000m]"
+              options:
+                hideScript: "[Script.FixBayonets0000h]"
+                activateScript: "[Script.FixBayonets0000a]"
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: FixBayonets
+        _key: "!actors.items.effects!qcLhx4MBJkM5dZ4F.rsRMvV4xmtOIoWzn.arghSzrnG5E1u1lz"
     folder: null
     sort: 3
     ownership:
@@ -980,7 +1144,35 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: uwVZGbvTjHgvIRT7
+        name: Take Cover!
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Take Cover!
+              trigger: dialog
+              script: "[Script.TakeCover000000m]"
+              options:
+                hideScript: "[Script.TakeCover000000h]"
+                activateScript: "[Script.TakeCover000000a]"
+                targeter: true
+            - label: Until the Start of Its Next Turn
+              trigger: startTurn
+              script: "[Script.TakeCover000001m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TakeCover
+        _key: "!actors.items.effects!qcLhx4MBJkM5dZ4F.es6oMWEN6837BgQT.uwVZGbvTjHgvIRT7"
     folder: null
     sort: 4
     ownership:
@@ -1021,7 +1213,32 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: UAKZnTn92IjssB2u
+        name: Move! Move! Move!
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Speed
+              trigger: immediate
+              script: "[Script.MoveMoveMove000m]"
+              options: {}
+            - label: For This Action
+              trigger: updateCombat
+              script: "[Script.MoveMoveMove001m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MoveMoveMove
+        _key: "!actors.items.effects!qcLhx4MBJkM5dZ4F.yGNjZ5ARUYbFF3To.UAKZnTn92IjssB2u"
     folder: null
     sort: 5
     ownership:
@@ -1062,7 +1279,43 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: igx2p5NWPt9iFeO2
+        name: Suppression Fire!
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Suppression Fire!
+              trigger: dialog
+              script: "[Script.SuppressioLw800m]"
+              options:
+                hideScript: "[Script.SuppressioLw800h]"
+                activateScript: "[Script.SuppressioLw800a]"
+                submissionScript: "[Script.SuppressioLw800s]"
+            - label: No Damage
+              trigger: preRollWeaponTest
+              script: "[Script.SuppressioLw801m]"
+              options: {}
+            - label: Pinned, and Hindered or Vulnerable
+              trigger: rollWeaponTest
+              script: "[Script.SuppressioLw802m]"
+              options: {}
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SuppressionFire
+        _key: "!actors.items.effects!qcLhx4MBJkM5dZ4F.pXZGkSN3l7wL2DIM.igx2p5NWPt9iFeO2"
     folder: null
     sort: 6
     ownership:

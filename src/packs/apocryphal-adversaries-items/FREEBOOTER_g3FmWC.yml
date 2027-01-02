@@ -7,7 +7,31 @@ sort: 0
 system:
   description: <p>There’s something a little off about most Freebooterz, and all the other Orks know it. These mercenary loot-hounds are just that bit more mean-spirited, vicious, and sneaky, and certainly substantially more egocentric, self-centred, and competitive than their fellow greenskins. It is no wonder, then, that most become outcasts, for they struggle to fit into the rough and ready hierarchy of Ork society and operate best when knocking around the galaxy with others of their dubious kind. In battle, the Freebooterz’ desire to ‘be da best’ and nab the shiniest loot for themselves sees them strive to outdo their fellow greenskins; if one mob of Freebooterz starts doing well, their comrades will strive all the harder to show them up and grab the glory for themselves.</p><p>When a Threat from this clan kills an enemy, all other Threats from this clan within 25 metres add +Tier to their attacks for the rest of the round.</p>
   group: CLAN
-effects: []
+effects:
+  - _id: U5cQXNmSemY0Yj0i
+    name: Freebooter
+    img: modules/wng-core/assets/factions/orks.svg
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "25"
+        filter: return !this.actor.hasKeyword(["FREEBOOTER", "FREEBOOTERZ"])
+      scriptData:
+        - label: Leader Killed an Enemy This Round
+          trigger: dialog
+          script: "[Script.Freebooter00J4WI]"
+          options:
+            hideScript: "[Script.NotAttack0000000]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: Freebooter
+    _key: "!items.effects!g3FmWCWXyby674dk.U5cQXNmSemY0Yj0i"
 ownership:
   default: 0
 flags: {}

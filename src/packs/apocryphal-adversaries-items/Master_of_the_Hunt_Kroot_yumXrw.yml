@@ -10,7 +10,32 @@ system:
   requirements: ""
   description: <p>When an allied KROOT within 6m of this Adversary makes a ranged attack against an enemy within 12m, the enemy does not benefit from Cover.</p>
   display: true
-effects: []
+effects:
+  - _id: 2dy2M3RFbc081XTc
+    name: Master of the Hunt (Kroot)
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "6"
+        filter: return !this.actor.hasKeyword("KROOT") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Ignore Cover within 12m
+          trigger: dialog
+          script: "[Script.IgnoreCover00000]"
+          options:
+            hideScript: "[Script.RangedNotInCover]"
+            activateScript: "[Script.MasterOfTh3nB00a]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: MasterOfTheHunt
+    _key: "!items.effects!yumXrwwsCe0bptAd.2dy2M3RFbc081XTc"
 ownership:
   default: 0
 flags: {}

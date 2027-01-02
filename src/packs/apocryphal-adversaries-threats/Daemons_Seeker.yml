@@ -350,7 +350,27 @@ items:
       base: 0
       traits: []
       invulnerable: true
-    effects: []
+    effects:
+      - _id: B6Yf0BJD5CYYTIVm
+        name: Daemonic Aura [+1 vs ranged]
+        img: modules/wng-core/assets/icons/armour/armour.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Daemonic Aura
+              trigger: preTakeDamage
+              script: "[Script.RangedResilience]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DaemonicAura1
+        _key: "!actors.items.effects!IS1hUeo1niwnhIno.qGbiaM8O7efuVYfo.B6Yf0BJD5CYYTIVm"
     folder: null
     sort: 0
     ownership:
@@ -460,7 +480,27 @@ items:
       requirements: ""
       description: <p>The Threat may re-roll any dice which roll Failures on attacks and ED against targets of the AELDARI or DRUKHARI species.</p>
       display: true
-    effects: []
+    effects:
+      - _id: JEdIGRqlu8U0tiLO
+        name: She Who Thirsts
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: She Who Thirsts
+              trigger: rollTest
+              script: "[Script.SheWhoThirsts00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SheWhoThirsts
+        _key: "!actors.items.effects!IS1hUeo1niwnhIno.FdAMjcTvba9hYgeB.JEdIGRqlu8U0tiLO"
     folder: null
     sort: 0
     ownership:
@@ -595,7 +635,29 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 31JunVAAWPSujy40
+        name: The Endless Dance
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: The Endless Dance (1 Ruin)
+              trigger: dialog
+              script: "[Script.EndlessDance000m]"
+              options:
+                hideScript: "[Script.EndlessDance000h]"
+                submissionScript: "[Script.SpendRuin0000000]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: EndlessDance
+        _key: "!actors.items.effects!IS1hUeo1niwnhIno.6C1JMMIIAdXbrdBX.31JunVAAWPSujy40"
     folder: null
     sort: 0
     ownership:
@@ -636,7 +698,33 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: QWPjLVfYwaLiXpi1
+        name: Determination
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ignore Shock
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDetermi2jU]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DaemonicAuraShock, DetMortalWounds
+        _key: "!actors.items.effects!IS1hUeo1niwnhIno.vNItaece3PMkuKYh.QWPjLVfYwaLiXpi1"
     folder: null
     sort: 0
     ownership:

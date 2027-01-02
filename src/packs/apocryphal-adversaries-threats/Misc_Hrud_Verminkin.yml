@@ -464,7 +464,25 @@ items:
         - name: inflict
           rating: Poisoned 3
       upgrades: []
-    effects: []
+    effects:
+      - _id: mbmWpY5POtQkwqy4
+        name: Poisoned [3]
+        img: systems/wrath-and-glory/assets/icons/conditions/poisoned.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+            filter: "if (args.documentName == \"Actor\") return args.addCondition(\"poisoned\", {\"wrath-and-glory\": {value: 3}}).then(() => true);"
+          scriptData: []
+        disabled: false
+        transfer: true
+        statuses:
+          - poisoned
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+        _key: "!actors.items.effects!8AHqZzABtpXYTOuO.cY1CqisLu3ZaXZLp.mbmWpY5POtQkwqy4"
     folder: null
     sort: 0
     ownership:
@@ -481,7 +499,33 @@ items:
       requirements: ""
       description: <p>Hrud increase their Defence by +1 due to a pall of darkness. They may also re-roll 2 dice on Stealth tests.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 8p697DgmL4yKtX94
+        name: Gloomshroud
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Gloomshroud
+              trigger: rollTest
+              script: "[Script.Gloomshroud0000m]"
+              options: {}
+          changes:
+            - key: system.combat.defence.bonus
+              type: add
+              value: 1
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Gloomshroud
+        _key: "!actors.items.effects!8AHqZzABtpXYTOuO.vABp9yfiEOs8V43O.8p697DgmL4yKtX94"
     folder: null
     sort: 0
     ownership:
@@ -498,7 +542,27 @@ items:
       requirements: ""
       description: <p>At the end of each round, a Mob of Verminkin regains 1d3+Tier slain creatures.</p>
       display: true
-    effects: []
+    effects:
+      - _id: ZrIUKQA4Lr32sH6F
+        name: Seething Swarm
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Seething Swarm
+              trigger: endRound
+              script: "[Script.SeethingSwarm00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SeethingSwarm
+        _key: "!actors.items.effects!8AHqZzABtpXYTOuO.f9xmwrJ3DM4JVDDF.ZrIUKQA4Lr32sH6F"
     folder: null
     sort: 0
     ownership:

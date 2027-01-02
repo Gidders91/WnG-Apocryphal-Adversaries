@@ -445,7 +445,32 @@ items:
       requirements: ""
       description: <p>Allied TZAANGOR Threats within 6m add +2 dice to any attack they make.</p>
       display: true
-    effects: []
+    effects:
+      - _id: Wq5Wc0s9FlbrhyYR
+        name: Bestial Prophet
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "6"
+            filter: return !this.actor.hasKeyword("TZAANGOR") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Bestial Prophet
+              trigger: dialog
+              script: "[Script.BestialPrIO2DJx5]"
+              options:
+                hideScript: "[Script.BestialProIO200h]"
+                activateScript: "[Script.BestialProIO200a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: BestialProphet
+        _key: "!actors.items.effects!idAvlPqk4FichJBG.msEVclqtXGrVDl4z.Wq5Wc0s9FlbrhyYR"
     folder: null
     sort: 0
     ownership:
@@ -496,7 +521,27 @@ items:
       requirements: ""
       description: <p>The duplicitous worshippers of Tzeentch may bear multitudinous eyes, multi-hued avian mutations, sentient serpentine tattoos or glittering crystalline flesh.</p><p>Once per scene, when rolling Determination, a TZEENTCH Threat may instantly reduce an attack’s damage to 0 without rolling. TZEENTCH PSYKERS know one additional psychic power.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 0NRLQxobNaYeBXIE
+        name: Mark of Tzeentch
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Mark of Tzeentch
+              trigger: rollTest
+              script: "[Script.MarkOfTzeewbm00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MarkOfTzeentch
+        _key: "!actors.items.effects!idAvlPqk4FichJBG.hx3rodGWl3myLyJg.0NRLQxobNaYeBXIE"
     folder: null
     sort: 0
     ownership:
@@ -636,7 +681,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: ZC7hFrKZU5nZgHWZ
+        name: Imbued Manifestation
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Imbued Manifestation
+              trigger: rollTest
+              script: "[Script.ImbuedManiucj00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ImbuedManifestation
+        _key: "!actors.items.effects!idAvlPqk4FichJBG.zqTbcCxntU954qIm.ZC7hFrKZU5nZgHWZ"
     folder: null
     sort: 1
     ownership:
@@ -677,7 +742,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 8vOlXHEpFwH22zP2
+        name: Malevolent Charge [1d3]
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+          scriptData:
+            - label: Mortal Wounds
+              trigger: immediate
+              script: "[Script.MortalFromName00]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MalevolentCharge
+        _key: "!actors.items.effects!idAvlPqk4FichJBG.oARjH2JhVuToMzru.8vOlXHEpFwH22zP2"
     folder: null
     sort: 2
     ownership:
@@ -718,7 +803,28 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: dDyEjupT6dcRlmwZ
+        name: Kindred Sorcerers
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Kindred Sorcerers (5 Ritual Points)
+              trigger: dialog
+              script: "[Script.KindredSorpUd00m]"
+              options:
+                hideScript: "[Script.KindredSorpUd00h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: KindredSorcerers
+        _key: "!actors.items.effects!idAvlPqk4FichJBG.r2iQWiFl5bvqM2MH.dDyEjupT6dcRlmwZ"
     folder: null
     sort: 3
     ownership:
@@ -802,7 +908,27 @@ items:
         type: skill
         self: true
         specification: psychicMastery
-    effects: []
+    effects:
+      - _id: l6TQ01gNbsSGN4tr
+        name: Echoes from the Warp
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Item
+          scriptData:
+            - label: Gain Ruin
+              trigger: rollTest
+              script: "[Script.EchoesFromukt00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: EchoesFromTheWarp
+        _key: "!actors.items.effects!idAvlPqk4FichJBG.9mNh2lL8pEBPYcFW.l6TQ01gNbsSGN4tr"
     folder: null
     sort: 5
     ownership:
@@ -843,7 +969,37 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: p95eFC68rfMKT8M2
+        name: Pact from Beyond
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Pact from Beyond (7 Ritual Points)
+              trigger: dialog
+              script: "[Script.PactFromBepbh00m]"
+              options:
+                hideScript: "[Script.PactFromBepbh00h]"
+                submissionScript: "[Script.PactFromBepbh00s]"
+            - label: No Roll
+              trigger: preRollPowerTest
+              script: "[Script.PactFromBepbh01m]"
+              options: {}
+            - label: Pact from Beyond
+              trigger: rollTest
+              script: "[Script.PactFromBepbh02m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PactFromBeyond
+        _key: "!actors.items.effects!idAvlPqk4FichJBG.zJwjhY5tGClVlQjb.p95eFC68rfMKT8M2"
     folder: null
     sort: 6
     ownership:
@@ -884,7 +1040,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: GJD9JWgd7SUzsMLk
+        name: Cabbalistic Focus
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Cabbalistic Focus
+              trigger: rollTest
+              script: "[Script.CabbalistiM9g00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: CabbalisticFocus
+        _key: "!actors.items.effects!idAvlPqk4FichJBG.RQGxfO4vku8hvVyq.GJD9JWgd7SUzsMLk"
     folder: null
     sort: 7
     ownership:
@@ -966,7 +1142,28 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: M4xOPbVj0P0mrPD6
+        name: Wrath of the Immaterium
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Wrath of the Immaterium (9 Ritual Points)
+              trigger: dialog
+              script: "[Script.WrathOfTheCuD00m]"
+              options:
+                hideScript: "[Script.WrathOfTheCuD00h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: WrathOfTheImmaterium
+        _key: "!actors.items.effects!idAvlPqk4FichJBG.k8jmFQfJQRJteoEP.M4xOPbVj0P0mrPD6"
     folder: null
     sort: 9
     ownership:

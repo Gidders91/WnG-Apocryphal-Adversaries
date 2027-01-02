@@ -384,7 +384,29 @@ items:
         - name: paired
         - name: reliable
       upgrades: []
-    effects: []
+    effects:
+      - _id: iqECwYdpkMBKyTGw
+        name: Hot-Shot Laspistols (paired)
+        img: modules/wng-core/assets/icons/weapons/ranged-weapon.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Item
+          scriptData:
+            - label: Hot-Shot Laspistols (paired)
+              trigger: dialog
+              script: "[Script.WeaponMult5ii00m]"
+              options:
+                hideScript: "[Script.WeaponMult5ii00h]"
+                activateScript: "[Script.WeaponMult5ii00a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: WeaponMultiAttackLess2
+        _key: "!actors.items.effects!fcQFL6mK32TkrYaA.3qBHhoJP27hQ8BCz.iqECwYdpkMBKyTGw"
     folder: null
     sort: 0
     ownership:
@@ -576,7 +598,27 @@ items:
       requirements: ""
       description: <p>When this Threat makes a melee attack, or a ranged attack within short range, during the first round after landing via grav-chute, re-roll Tier dice on that attack.</p>
       display: true
-    effects: []
+    effects:
+      - _id: hy5zg8VYPGvieYWw
+        name: Hot Drop
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Hot Drop
+              trigger: rollTest
+              script: "[Script.HotDrop00000000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: HotDrop
+        _key: "!actors.items.effects!fcQFL6mK32TkrYaA.4P4cYXDFHmpUSiTn.hy5zg8VYPGvieYWw"
     folder: null
     sort: 0
     ownership:
@@ -593,7 +635,27 @@ items:
       requirements: ""
       description: <p>Each time this Threat shifts an Exalted Icon for damage when making an attack, it adds +2 ED rather than +1.</p>
       display: true
-    effects: []
+    effects:
+      - _id: M1I3oKovy0K6p3mo
+        name: Storm Trooper
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Extra Damage
+              trigger: preComputeDamage
+              script: "[Script.StormTrooper000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: StormTrooper
+        _key: "!actors.items.effects!fcQFL6mK32TkrYaA.SLK9UoZFBmv7qoMb.M1I3oKovy0K6p3mo"
     folder: null
     sort: 0
     ownership:
@@ -675,7 +737,33 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: CedFBsJP3vzdI4Iv
+        name: Overcharged Las-Cells
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Overcharged Las-Cells (1 Ruin)
+              trigger: dialog
+              script: ""
+              options:
+                hideScript: "[Script.OverchargeP7c00h]"
+                submissionScript: "[Script.OverchargeP7c00s]"
+            - label: Mortal (1)
+              trigger: preApplyDamage
+              script: "[Script.OverchargeP7c01m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: OverchargedLasCells
+        _key: "!actors.items.effects!fcQFL6mK32TkrYaA.9OS8pWVpZIlBUyjc.CedFBsJP3vzdI4Iv"
     folder: null
     sort: 0
     ownership:

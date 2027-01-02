@@ -400,7 +400,27 @@ items:
       requirements: ""
       description: <p>The Threat ignores any difficulty increases caused by low- or zero-gravity environments. However, they suffer 1 Mortal Wound immediately upon a Complication on any Athletics test in normal gravity.</p>
       display: true
-    effects: []
+    effects:
+      - _id: Kc4pPeeSjwUEnls0
+        name: Void-Dweller
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Mortal Wound on a Complication
+              trigger: rollTest
+              script: "[Script.VoidDweller0000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: VoidDweller
+        _key: "!actors.items.effects!29tKsc9dy69SDcRe.qb6vHWYHWV2ZWvKI.Kc4pPeeSjwUEnls0"
     folder: null
     sort: 0
     ownership:
@@ -458,7 +478,33 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: Qy92Ir569Rvk8MKm
+        name: Three-Dimensional Awareness
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+          scriptData:
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+          changes:
+            - key: system.combat.defence.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ThreeDimensionalAwareness
+        _key: "!actors.items.effects!29tKsc9dy69SDcRe.pMVkU5SXnwGlB459.Qy92Ir569Rvk8MKm"
     folder: null
     sort: 0
     ownership:

@@ -531,7 +531,28 @@ items:
         - name: assault
         - name: pistol
       upgrades: []
-    effects: []
+    effects:
+      - _id: J9ABHJu3ZGKUxssn
+        name: Flesh Hooks
+        img: modules/wng-core/assets/icons/weapons/ranged-weapon.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Climbing with Flesh Hooks
+              trigger: dialog
+              script: "[Script.FleshHooks00000m]"
+              options:
+                hideScript: "[Script.FleshHooks00000h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: FleshHooks
+        _key: "!actors.items.effects!ATjFZgX0aiFTfHNy.ICcDI6YnsS34ilOf.J9ABHJu3ZGKUxssn"
     folder: null
     sort: 0
     ownership:
@@ -548,7 +569,29 @@ items:
       requirements: ""
       description: <p>This Threat reduces the Multi-Attack penalty by 2 DN, as though it had the Dual Wield Talent.</p>
       display: true
-    effects: []
+    effects:
+      - _id: f2KWyQPbxY008ZUr
+        name: Second Strike
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Multi-Attack
+              trigger: dialog
+              script: "[Script.MultiAttackLess2]"
+              options:
+                hideScript: "[Script.SecondStrike000h]"
+                activateScript: "[Script.SecondStrike000a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SecondStrike
+        _key: "!actors.items.effects!ATjFZgX0aiFTfHNy.pmuPysqgsgFtfAdr.f2KWyQPbxY008ZUr"
     folder: null
     sort: 0
     ownership:
@@ -565,7 +608,29 @@ items:
       requirements: ""
       description: "<p>Optional biomorph: +2 Resilience.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: 8NXt3UaypstYWhkv
+        name: Extended Carapace
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData: []
+          changes:
+            - key: system.combat.resilience.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: true
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ExtendedCarapace
+        _key: "!actors.items.effects!ATjFZgX0aiFTfHNy.eSypz3vjqrPUMJNJ.8NXt3UaypstYWhkv"
     folder: null
     sort: 0
     ownership:
@@ -582,7 +647,27 @@ items:
       requirements: ""
       description: <p>As an action, the creature may drain knowledge from the brain of a creature it has killed. This adds 1 to Ruin.</p>
       display: true
-    effects: []
+    effects:
+      - _id: BKt4n2SEdVjKYqys
+        name: Feeder Tendrils
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Drain Knowledge
+              trigger: manual
+              script: "[Script.GainRuin00000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: FeederTendrils
+        _key: "!actors.items.effects!ATjFZgX0aiFTfHNy.RGsuV7OQY9pTWrts.BKt4n2SEdVjKYqys"
     folder: null
     sort: 0
     ownership:
@@ -599,7 +684,37 @@ items:
       requirements: ""
       description: <p>Add +1ED and Inflict (Poisoned 3) to melee attacks.</p>
       display: true
-    effects: []
+    effects:
+      - _id: IZ2ZpVijXu9n0Ler
+        name: Toxin Sacs
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Toxin Sacs
+              trigger: dialog
+              script: "[Script.ToxinSacs000000m]"
+              options:
+                hideScript: "[Script.ToxinSacs000000h]"
+                activateScript: "[Script.ToxinSacs000000a]"
+            - label: Toxin Sacs
+              trigger: prepareOwnedItemBaseData
+              script: "[Script.ToxinSacs000001m]"
+              options: {}
+            - label: Poisoned [3]
+              trigger: applyDamage
+              script: "[Script.ToxinSacs000002m]"
+              options: {}
+        disabled: true
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ToxinSacs
+        _key: "!actors.items.effects!ATjFZgX0aiFTfHNy.Xk0QvrzMimHgi1fY.IZ2ZpVijXu9n0Ler"
     folder: null
     sort: 0
     ownership:
@@ -616,7 +731,29 @@ items:
       requirements: ""
       description: <p>If all individuals in a Mob of Genestealers target the same opponent, they gain +2 bonus dice to the attack Test.</p>
       display: true
-    effects: []
+    effects:
+      - _id: oVlkpKeEAu1fmqH8
+        name: Flurry of Claws
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: All Target the Same Opponent
+              trigger: dialog
+              script: "[Script.FlurryOfClaws00m]"
+              options:
+                hideScript: "[Script.FlurryOfClaws00h]"
+                activateScript: "[Script.FlurryOfClaws00a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: FlurryOfClaws
+        _key: "!actors.items.effects!ATjFZgX0aiFTfHNy.bjfnn3r5hAlKSUYK.oVlkpKeEAu1fmqH8"
     folder: null
     sort: 0
     ownership:
@@ -657,7 +794,28 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: iJzv2993EFfBjUPM
+        name: Swift and Deadly
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Swift and Deadly (First Charge)
+              trigger: dialog
+              script: "[Script.SwiftAndDePVC00m]"
+              options:
+                hideScript: "[Script.SwiftAndDePVC00h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SwiftAndDeadly
+        _key: "!actors.items.effects!ATjFZgX0aiFTfHNy.Zaj4BuYwx2GsiFpX.iJzv2993EFfBjUPM"
     folder: null
     sort: 0
     ownership:
@@ -698,7 +856,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: V7jhW9hC5bIqATir
+        name: Determination
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDetermi2jU]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds
+        _key: "!actors.items.effects!ATjFZgX0aiFTfHNy.TDFYIWvlzCIaezVr.V7jhW9hC5bIqATir"
     folder: null
     sort: 0
     ownership:

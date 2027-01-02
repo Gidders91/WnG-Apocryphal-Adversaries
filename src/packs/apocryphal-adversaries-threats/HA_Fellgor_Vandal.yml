@@ -420,7 +420,33 @@ items:
       requirements: ""
       description: <p>When one or more enemies are Wounded, and there’s at least one FELLGOR Threat present, add +1 to Ruin at the start of the round. FELLGOR Threats add +2 to their Resolve when one or more enemies are Wounded.</p>
       display: true
-    effects: []
+    effects:
+      - _id: cjiFlO7gQgBm44Ff
+        name: Bloodsense
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: An Enemy Is Wounded
+              trigger: dialog
+              script: "[Script.Bloodsense00000m]"
+              options:
+                hideScript: "[Script.Bloodsense00000h]"
+                activateScript: "[Script.Bloodsense00000a]"
+            - label: An Enemy Is Wounded (Once a Round)
+              trigger: manual
+              script: "[Script.GainRuin00000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Bloodsense
+        _key: "!actors.items.effects!gaxxTTb7srfpUCSz.44NUrANH0d0mf61S.cjiFlO7gQgBm44Ff"
     folder: null
     sort: 0
     ownership:

@@ -34,7 +34,28 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: 0IjxgH2UaqyKQhHI
+    name: Dark Invigoration
+    img: modules/wng-core/assets/icons/abilities/chaos.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return !this.actor.hasKeyword("DAEMON") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Regain Wounds
+          trigger: immediate
+          script: "[Script.WarpDarkIn05800m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: WarpDarkInvigoration
+    _key: "!items.effects!idblVKcO0iqATPNZ.0IjxgH2UaqyKQhHI"
 ownership:
   default: 0
 flags: {}

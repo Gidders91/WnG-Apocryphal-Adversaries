@@ -12,7 +12,39 @@ system:
   keywords: ""
   equipped: false
   traits: []
-effects: []
+effects:
+  - _id: baDLT1nrcth2mRbP
+    name: Remnant of the Maraviglia
+    img: modules/wng-core/assets/icons/gear/gear.webp
+    type: base
+    system:
+      transferData:
+        type: area
+        documentType: Actor
+        area:
+          radius: "6"
+          aura:
+            transferred: true
+        filter: return !this.actor.hasKeyword("EMPEROR'S CHILDREN") || !this.actor.sameSideAs(this.effect.sourceActor);
+        testIndependent: true
+      scriptData:
+        - label: Remnant of the Maraviglia
+          trigger: dialog
+          script: "[Script.RemnantOfTr7n00m]"
+          options:
+            hideScript: "[Script.RemnantOfTr7n00h]"
+            activateScript: "[Script.RemnantOfTr7n00a]"
+        - label: Ends on the Source's Next Turn
+          trigger: updateCombat
+          script: "[Script.UntilSourceTurn0]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: RemnantOfTheMaraviglia
+    _key: "!items.effects!o0V9hWZcRmU4yPAr.baDLT1nrcth2mRbP"
 ownership:
   default: 0
 flags: {}

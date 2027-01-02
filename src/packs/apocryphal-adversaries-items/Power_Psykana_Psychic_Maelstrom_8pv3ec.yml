@@ -58,7 +58,31 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: DOpSOFH9EKZ6JeeJ
+    name: Psychic Maelstrom
+    img: modules/wng-core/assets/icons/powers/power.webp
+    type: base
+    system:
+      transferData:
+        type: area
+        documentType: Actor
+        area:
+          radius: "6"
+          duration: instantaneous
+        filter: return this.actor.type == "vehicle" || this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: DN 4 Strength Test
+          trigger: immediate
+          script: "[Script.PsychicMaeXZk00m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: PsychicMaelstrom
+    _key: "!items.effects!8pv3eccwDx1s3fU0.DOpSOFH9EKZ6JeeJ"
 ownership:
   default: 0
 flags: {}

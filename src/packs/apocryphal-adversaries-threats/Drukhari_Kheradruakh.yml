@@ -452,7 +452,27 @@ items:
       requirements: ""
       description: <p>Even the least of Drukhari are experts with a blade, for any amongst their kind who do not master it are liable to find themselves slain by those who do.</p><p>When a Drukhari threat makes an attack with a melee weapon, increase the weapon’s AP by 1 (i.e., from -1 to -2) if they shift one or more Icons on the attack. This stacks with effects such as the Rending weapon trait.</p>
       display: true
-    effects: []
+    effects:
+      - _id: vhri6ZENZIgrrGU8
+        name: Blade Artist [1]
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Add AP
+              trigger: preApplyDamage
+              script: "[Script.RendMelee0000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: BladeArtist
+        _key: "!actors.items.effects!3Ei5QSRt8bNxe8ep.5EPv6ytNKgsHoXos.vhri6ZENZIgrrGU8"
     folder: null
     sort: 0
     ownership:
@@ -469,7 +489,77 @@ items:
       requirements: ""
       description: <p>See @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.ibzAhXZXnnVkAWYX]{Power Through Pain}. Due to Kheradruakh’s altered physique, he generates one extra Pain Token per turn.</p>
       display: true
-    effects: []
+    effects:
+      - _id: CqPejtxwOmTsB9BK
+        name: Power Through Pain (Altered Physique)
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Harvesting Pain
+              trigger: applyDamage
+              script: "[Script.HarvestPain00000]"
+              options: {}
+            - label: Tormentor's Vigour
+              trigger: startTurn
+              script: "[Script.TormentorsVigour]"
+              options: {}
+            - label: Tormentor's Fury
+              trigger: dialog
+              script: "[Script.TierDice00000000]"
+              options:
+                hideScript: "[Script.PowerThrouDtr02h]"
+                submissionScript: "[Script.PayPainToken0000]"
+            - label: Tormentor's Majesty
+              trigger: dialog
+              script: "[Script.TierDice00000000]"
+              options:
+                hideScript: "[Script.PowerThrouDtr03h]"
+                submissionScript: "[Script.PayPainToken0000]"
+            - label: Tormentor's Might
+              trigger: dialog
+              script: "[Script.PowerThrouDtr04m]"
+              options:
+                hideScript: "[Script.PowerThrouDtr04h]"
+                submissionScript: "[Script.PayPainToken0000]"
+            - label: Tormentor's Supremacy
+              trigger: dialog
+              script: "[Script.PowerThrouDtr05m]"
+              options:
+                hideScript: "[Script.PowerThrouDtr05h]"
+                submissionScript: "[Script.PayPainToken0000]"
+            - label: Tormentor's Will
+              trigger: dialog
+              script: "[Script.PowerThrouDtr06m]"
+              options:
+                hideScript: "[Script.PowerThrouDtr06h]"
+                submissionScript: "[Script.PayPainToken0000]"
+            - label: Spend Pain Tokens
+              trigger: rollTest
+              script: "[Script.SpendPainTokens0]"
+              options: {}
+            - label: Pain Token Pool
+              trigger: manual
+              script: "[Script.PowerThrouDtr08m]"
+              options: {}
+            - label: Empty the Pool
+              trigger: endCombat
+              script: "[Script.PowerThrouDtr09m]"
+              options: {}
+            - label: Extra Pain Token
+              trigger: startTurn
+              script: "[Script.GainPainToken000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PowerThroughPain, ExtraPainToken
+        _key: "!actors.items.effects!3Ei5QSRt8bNxe8ep.NoX0lXD9uPFKgZ75.CqPejtxwOmTsB9BK"
     folder: null
     sort: 0
     ownership:
@@ -486,7 +576,27 @@ items:
       requirements: ""
       description: <p>Against his chosen prey (see Shade Stalker, below), Kheradruakh may re-roll all 1s on attack rolls and on ED when determining damage.</p>
       display: true
-    effects: []
+    effects:
+      - _id: RCxeimwHhdxaIBqu
+        name: Hunter of Heads
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Hunter of Heads
+              trigger: rollTest
+              script: "[Script.HunterOfHeads00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: HunterOfHeads
+        _key: "!actors.items.effects!3Ei5QSRt8bNxe8ep.x5Nb42yucM4RivNh.RCxeimwHhdxaIBqu"
     folder: null
     sort: 0
     ownership:
@@ -520,7 +630,53 @@ items:
       requirements: ""
       description: <p>Mandrakes always count as being in full cover, adding +2 to their Defence. This is included above. If they are in an area of shadow, their Resilience increases by +Tier.</p>
       display: true
-    effects: []
+    effects:
+      - _id: xGYPukR1URLvQGyE
+        name: Umbral Entities
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: In or Out of the Shadows
+              trigger: manual
+              script: "[Script.UmbralEntiHPr00m]"
+              options: {}
+          changes:
+            - key: system.combat.defence.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: UmbralEntities
+        _key: "!actors.items.effects!3Ei5QSRt8bNxe8ep.K3vWw1Cgbta2rEFL.xGYPukR1URLvQGyE"
+      - _id: 886TSnasUZHnBLHD
+        name: In Area of Shadow
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Resilience
+              trigger: prepareBaseData
+              script: "[Script.UmbralEntiHPr10m]"
+              options: {}
+        disabled: true
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: UmbralEntities
+        _key: "!actors.items.effects!3Ei5QSRt8bNxe8ep.K3vWw1Cgbta2rEFL.886TSnasUZHnBLHD"
     folder: null
     sort: 0
     ownership:
@@ -561,7 +717,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 6y4mSWrptlNVwB8E
+        name: Chosen Prey
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+          scriptData:
+            - label: Until the End of the Fight
+              trigger: endCombat
+              script: "[Script.ShadeStalker000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ShadeStalker
+        _key: "!actors.items.effects!3Ei5QSRt8bNxe8ep.Su7wTxD7n4Oc53JG.6y4mSWrptlNVwB8E"
     folder: null
     sort: 0
     ownership:
@@ -602,7 +778,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 4HzM6iK4e2GqcvsD
+        name: Vanish
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Vanish
+              trigger: rollTest
+              script: "[Script.Vanish000000000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Vanish
+        _key: "!actors.items.effects!3Ei5QSRt8bNxe8ep.zvOw0NDm0kI5pdbG.4HzM6iK4e2GqcvsD"
     folder: null
     sort: 0
     ownership:
@@ -684,7 +880,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 2l5s780IszHMg4Vf
+        name: Determination
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDetermi2jU]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds
+        _key: "!actors.items.effects!3Ei5QSRt8bNxe8ep.IEvtJoLUlP3hXk1S.2l5s780IszHMg4Vf"
     folder: null
     sort: 0
     ownership:

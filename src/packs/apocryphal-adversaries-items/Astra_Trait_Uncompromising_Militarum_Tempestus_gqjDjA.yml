@@ -10,7 +10,32 @@ system:
   requirements: ""
   description: <p>When a friendly MILITARUM TEMPESTUS Threat within 6m of this Adversary makes a ranged attack against an enemy within Short range, improve the weapon’s AP by 1 (i.e., from AP -2 to AP -3).</p>
   display: true
-effects: []
+effects:
+  - _id: fiHXdELe8Pxm7JfQ
+    name: Uncompromising [Militarum Tempestus]
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "6"
+        filter: return !this.actor.hasKeyword("MILITARUM TEMPESTUS") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Uncompromising [Militarum Tempestus]
+          trigger: dialog
+          script: "[Script.UncompromH4oCwBU]"
+          options:
+            hideScript: "[Script.UncompromiGKK00h]"
+            activateScript: "[Script.UncompromiGKK00a]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: Uncompromising
+    _key: "!items.effects!gqjDjAjII5bjnrNC.fiHXdELe8Pxm7JfQ"
 ownership:
   default: 0
 flags: {}

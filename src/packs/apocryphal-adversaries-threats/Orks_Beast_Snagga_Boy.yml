@@ -504,7 +504,28 @@ items:
       requirements: ""
       description: <p>Add +Tier bonus dice to attacks made against enemy Monstrous Creatures and Vehicles.</p>
       display: true
-    effects: []
+    effects:
+      - _id: r4jJ0U69LxjrcEaN
+        name: Beast Snagga
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Attacking Monster or Vehicle
+              trigger: dialog
+              script: "[Script.TierDice00000000]"
+              options:
+                hideScript: "[Script.NotAttack0000000]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: BeastSnagga
+        _key: "!actors.items.effects!KRwgqyVkDrU2xwcu.OReUgXzt5EAG23VL.r4jJ0U69LxjrcEaN"
     folder: null
     sort: 0
     ownership:
@@ -521,7 +542,28 @@ items:
       requirements: ""
       description: <p>Once a mob of Orks builds up a good head of steam, their sheer momentum carries them into the fight like a green avalanche.</p><p>Once a mob of Orks builds up a good head of steam, their sheer momentum carries them into the fight like a green avalanche. The Threat adds +1 to its Speed when it takes the Charge action. Further, if the Threat begins its turn Engaged, then it adds +2 damage to its melee attacks.</p>
       display: true
-    effects: []
+    effects:
+      - _id: F1GD0tP2m32t71u7
+        name: "'Ere We Go!"
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Began Turn Engaged
+              trigger: dialog
+              script: "[Script.EreWeGo00000000m]"
+              options:
+                hideScript: "[Script.NotMelee00000000]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: EreWeGo
+        _key: "!actors.items.effects!KRwgqyVkDrU2xwcu.x1ZmHGqLFYOrNhGE.F1GD0tP2m32t71u7"
     folder: null
     sort: 0
     ownership:
@@ -538,7 +580,29 @@ items:
       requirements: ""
       description: <p>Nothing aids accuracy like the simple expedient of firing so many shots that you just can’t miss.</p><p>Nothing aids accuracy like the simple expedient of firing so many shots that you just can’t miss. When the Threat makes a ranged attack at an enemy within Short range, add bonus dice equal to the weapon’s Salvo rating to the attack.</p>
       display: true
-    effects: []
+    effects:
+      - _id: h2MXoEMf6NcAhXDW
+        name: Dakka! Dakka! Dakka!
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Dakka! Dakka! Dakka!
+              trigger: dialog
+              script: "[Script.DakkaDakkakxy00m]"
+              options:
+                hideScript: "[Script.NotRanged0000000]"
+                activateScript: "[Script.DakkaDakkakxy00a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DakkaDakkaDakka
+        _key: "!actors.items.effects!KRwgqyVkDrU2xwcu.usHfdqnC8NANjbfB.h2MXoEMf6NcAhXDW"
     folder: null
     sort: 0
     ownership:
@@ -555,7 +619,29 @@ items:
       requirements: ""
       description: <p>The more Orks in one place, the more the Waaagh! energy flows, and the more fearless they all become.</p><p>Ork Mobs gain 1 Icon on all Resolve tests for every 10 Orks in the Mob.</p>
       display: true
-    effects: []
+    effects:
+      - _id: P08jcyf0H6d0dcRT
+        name: Mob Rule
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Mob Rule
+              trigger: dialog
+              script: "[Script.MobRule00000000m]"
+              options:
+                hideScript: "[Script.MobRule00000000h]"
+                activateScript: "[Script.MobRule00000000a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MobRule
+        _key: "!actors.items.effects!KRwgqyVkDrU2xwcu.Bf0mYEUWcqGZQl2Q.P08jcyf0H6d0dcRT"
     folder: null
     sort: 0
     ownership:
@@ -598,7 +684,51 @@ items:
         type: skill
         self: true
         specification: ballisticSkill
-    effects: []
+    effects:
+      - _id: 4XR5seh80Kqctne2
+        name: Get Stuck In!
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Item
+          scriptData:
+            - label: DN Equal to the Target's Resolve
+              trigger: dialog
+              script: "[Script.AgainstResolve00]"
+              options:
+                hideScript: "[Script.NoResolve0000000]"
+                activateScript: "[Script.GetStuckIn00000a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: GetStuckIn
+        _key: "!actors.items.effects!KRwgqyVkDrU2xwcu.BqayAFZes1Hxrza3.4XR5seh80Kqctne2"
+      - _id: UXiU0imzRjGRJfJi
+        name: Vulnerable [1]
+        img: systems/wrath-and-glory/assets/icons/conditions/vulnerable.svg
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("vulnerable", {"wrath-and-glory": {value: 1}});
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: GetStuckIn
+        _key: "!actors.items.effects!KRwgqyVkDrU2xwcu.BqayAFZes1Hxrza3.UXiU0imzRjGRJfJi"
     folder: null
     sort: 0
     ownership:
@@ -639,7 +769,29 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: vhI4YjRDkJ7qDSAw
+        name: "'Ard Bioniks"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: "'Ard Bioniks"
+              trigger: dialog
+              script: "[Script.ArdBioniksp6H00m]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ArdBioniksDice
+        _key: "!actors.items.effects!KRwgqyVkDrU2xwcu.EtmwsaVaroL61XTn.vhI4YjRDkJ7qDSAw"
     folder: null
     sort: 0
     ownership:
@@ -680,7 +832,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: Rdc37pc0MX7MNLaJ
+        name: Animosity
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Infighting
+              trigger: rollTest
+              script: "[Script.Animosity000000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Animosity
+        _key: "!actors.items.effects!KRwgqyVkDrU2xwcu.9zTRjJ1Tpaz6HWCt.Rdc37pc0MX7MNLaJ"
     folder: null
     sort: 0
     ownership:

@@ -453,7 +453,27 @@ items:
       requirements: ""
       description: <p>Unless controlled or coordinated by the domineering will of the Hive Mind, many Tyranid organisms will revert to animalistic instincts.</p><p>At the start of the creature’s turn, it must pass a Resolve test (DN 3) or act according to that instinct; if the Resolve test is passed, the creature may act freely. If the creature is part of a mob, then the whole mob makes a single Resolve test.</p><p>Tyranids with the Feed instinct are driven by a voracious need to attack and consume, and they will rampage towards the nearest prey without thought for anything but sating appetites that will never be satisfied. A Tyranid with the Feed instinct becomes Frenzied.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 3yeN6Twwii47LJji
+        name: Instinctive Behaviour (Feed)
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Feed
+              trigger: startTurn
+              script: "[Script.InstinctivZ7R00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: InstinctiveFeed
+        _key: "!actors.items.effects!rHJNgideXi6JIpPi.2LgBa7FM3BJLah5F.3yeN6Twwii47LJji"
     folder: null
     sort: 0
     ownership:
@@ -470,7 +490,35 @@ items:
       requirements: ""
       description: <p>This mob gains +2 ED and the Brutal trait when making melee attacks. Characters who see an enemy slain by this Mob must pass a DN 3 Fear test.</p>
       display: true
-    effects: []
+    effects:
+      - _id: x4fFsIIdnNdta4gH
+        name: Swarm and Consume
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Swarm and Consume
+              trigger: dialog
+              script: "[Script.SwarmAndCowFr00m]"
+              options:
+                hideScript: "[Script.SwarmAndCowFr00h]"
+                activateScript: "[Script.SwarmAndCowFr00a]"
+            - label: Swarm and Consume (Brutal)
+              trigger: dialog
+              script: "[Script.BrutalAttack0000]"
+              options:
+                hideScript: "[Script.SwarmAndCowFr01h]"
+                activateScript: "[Script.SwarmAndCowFr01a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SwarmAndConsume
+        _key: "!actors.items.effects!rHJNgideXi6JIpPi.lwIeQtn4pTYfjXzL.x4fFsIIdnNdta4gH"
     folder: null
     sort: 0
     ownership:

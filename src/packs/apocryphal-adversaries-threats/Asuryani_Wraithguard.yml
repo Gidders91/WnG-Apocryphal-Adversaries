@@ -525,7 +525,32 @@ items:
       requirements: ""
       description: <p>The Aeldari loathe and fear She Who Thirsts above all else, for in Slaanesh they see their doom made manifest.</p><p>When making a melee attack against an enemy with the SLAANESH keyword, the Threat may re-roll any failures. However, the DN of all Resolve tests attempted within 6 metres of an enemy with the SLAANESH keyword is increased by +1.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 7wrILnE84MEpeBJD
+        name: Ancient Doom
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ancient Doom
+              trigger: rollTest
+              script: "[Script.AncientDoom0000m]"
+              options: {}
+            - label: Within 6m of a SLAANESH Enemy
+              trigger: dialog
+              script: "[Script.AncientDoom0001m]"
+              options:
+                hideScript: "[Script.AncientDoom0001h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AncientDoom
+        _key: "!actors.items.effects!ARCsabuN7ggCVA4b.mlH1XBhe2mjGn7JA.7wrILnE84MEpeBJD"
     folder: null
     sort: 0
     ownership:
@@ -576,7 +601,27 @@ items:
       requirements: ""
       description: <p>This Threat is immune to the Bleeding, Exhausted, and Poisoned conditions, and cannot Suffocate.</p>
       display: true
-    effects: []
+    effects:
+      - _id: iGNfRFGLL6KPiMwK
+        name: Wraith Construct
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Condition Immunity
+              trigger: preUpdateDocument
+              script: "[Script.WraithConseuE00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: WraithConstruct
+        _key: "!actors.items.effects!ARCsabuN7ggCVA4b.fx0O1jyhx8k26S5O.iGNfRFGLL6KPiMwK"
     folder: null
     sort: 0
     ownership:
@@ -634,7 +679,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: YfvxU0kt214r88qS
+        name: Wraithsight Illusion
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Blinded on a Complication
+              trigger: rollTest
+              script: "[Script.WraithsighO0B00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: WraithsightIllusion
+        _key: "!actors.items.effects!ARCsabuN7ggCVA4b.z9XFijSXJhhuU4a1.YfvxU0kt214r88qS"
     folder: null
     sort: 0
     ownership:
@@ -675,7 +740,35 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: da0GOTAb8zyJnrE8
+        name: Determination
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Wraithbone Resilience
+              trigger: dialog
+              script: "[Script.WraithboneDPb00m]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+            - label: Ignore Shock
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: WraithboneResilience, DetIgnoreShock
+        _key: "!actors.items.effects!ARCsabuN7ggCVA4b.47tgyaLYk0RHViig.da0GOTAb8zyJnrE8"
     folder: null
     sort: 0
     ownership:

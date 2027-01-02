@@ -470,7 +470,30 @@ items:
       requirements: ""
       description: <p>MUTANT Threats within 6m of this Threat are Frenzied.</p>
       display: true
-    effects: []
+    effects:
+      - _id: caXgJlYMUf5IBGip
+        name: Mutant Rabble
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "6"
+            filter: return !this.actor.hasKeyword("MUTANT") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Frenzied
+              trigger: startTurn
+              script: "[Script.MutantRabbleI3Ze]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MutantRabble
+        _key: "!actors.items.effects!A5BjxERzaawLdC88.iTPQ62xHjsxPHfEJ.caXgJlYMUf5IBGip"
     folder: null
     sort: 0
     ownership:
@@ -595,7 +618,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: Vuw2xfMFugEJc6QO
+        name: Mortal Wounds [1d3]
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+          scriptData:
+            - label: Mortal Wounds
+              trigger: immediate
+              script: "[Script.FrenziedDe3eS00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: FrenziedDemise
+        _key: "!actors.items.effects!A5BjxERzaawLdC88.UBh6KrrOHf5ECSfh.Vuw2xfMFugEJc6QO"
     folder: null
     sort: 0
     ownership:
@@ -636,7 +679,31 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: b4cQ9DnvGD66N3DY
+        name: Determination
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Heal for Each Exalted Icon
+              trigger: rollTest
+              script: "[Script.Regenerates0000m]"
+              options: {}
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDetermi2jU]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Regenerates, DetMortalWounds
+        _key: "!actors.items.effects!A5BjxERzaawLdC88.b3LTlrPrJVPqKEN1.b4cQ9DnvGD66N3DY"
     folder: null
     sort: 0
     ownership:

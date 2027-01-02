@@ -10,7 +10,28 @@ system:
   requirements: ""
   description: <p>Select one melee weapon the Tyranid possesses. That weapon gains +Tier ED, and improves its AP by 1 (i.e., from -2 to -3).</p>
   display: true
-effects: []
+effects:
+  - _id: hIjdBdnR7rhp8JZh
+    name: Murderous Size [Monster]
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: The Chosen Weapon
+          trigger: dialog
+          script: "[Script.MurderousSize00m]"
+          options:
+            hideScript: "[Script.MurderousSize00h]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: MurderousSize
+    _key: "!items.effects!5VRoA5xznOvRBoF1.hIjdBdnR7rhp8JZh"
 ownership:
   default: 0
 flags: {}

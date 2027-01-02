@@ -452,7 +452,35 @@ items:
       requirements: ""
       description: <p>When this Threat is Wounded, they do not suffer the normal DN penalty. Instead, add +2 dice to all attacks while Wounded.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 3FP2Wo3aNKES59j6
+        name: Cornered Fury
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ignore Wounded Penalty
+              trigger: dialog
+              script: "[Script.IgnoreWounded000]"
+              options:
+                hideScript: "[Script.NotWounded000000]"
+                activateScript: "[Script.IsWounded0000000]"
+            - label: Cornered Fury
+              trigger: dialog
+              script: "[Script.CorneredFury001m]"
+              options:
+                hideScript: "[Script.CorneredFury001h]"
+                activateScript: "[Script.CorneredFury001a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: CorneredFury
+        _key: "!actors.items.effects!o2KWkpBJgCEnmyE7.cnMXSfm2ruYLXbaA.3FP2Wo3aNKES59j6"
     folder: null
     sort: 0
     ownership:
@@ -469,7 +497,33 @@ items:
       requirements: ""
       description: <p>Hrud increase their Defence by +1 due to a pall of darkness. They may also re-roll 2 dice on Stealth tests.</p>
       display: true
-    effects: []
+    effects:
+      - _id: Oamg7uKqBOrMTeLX
+        name: Gloomshroud
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Gloomshroud
+              trigger: rollTest
+              script: "[Script.Gloomshroud0000m]"
+              options: {}
+          changes:
+            - key: system.combat.defence.bonus
+              type: add
+              value: 1
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Gloomshroud
+        _key: "!actors.items.effects!o2KWkpBJgCEnmyE7.XXfk2rvPECQsTYoX.Oamg7uKqBOrMTeLX"
     folder: null
     sort: 0
     ownership:
@@ -527,7 +581,33 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: ALR7iLD0AXBKAoQC
+        name: Gnaw on their Bones!
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+          scriptData:
+            - label: Gnaw on their Bones!
+              trigger: dialog
+              script: "[Script.GnawOnTheiyDN00m]"
+              options:
+                hideScript: "[Script.GnawOnTheiyDN00h]"
+                activateScript: "[Script.GnawOnTheiyDN00a]"
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: GnawOnTheirBones
+        _key: "!actors.items.effects!o2KWkpBJgCEnmyE7.2fm7g8MZWuDCH1vF.ALR7iLD0AXBKAoQC"
     folder: null
     sort: 0
     ownership:
@@ -568,7 +648,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: sB84m6L4tjbxsHUu
+        name: Determination
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDetermi2jU]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds
+        _key: "!actors.items.effects!o2KWkpBJgCEnmyE7.L90xqRm2o4OobBGB.sB84m6L4tjbxsHUu"
     folder: null
     sort: 0
     ownership:

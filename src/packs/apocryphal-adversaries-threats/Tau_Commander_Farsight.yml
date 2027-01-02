@@ -315,7 +315,35 @@ items:
     system:
       description: "<p>The Farsight Enclaves are a series of heavily fortified T'au colony worlds that are independent and indeed opposed to the rule of the T'au Empire. They are led or ruled by the legendary T'au Fire Caste Commander Farsight and lie on the far side of the Damocles Gulf region of the Segmentum Ultima in the Eastern Fringe of the Milky Way Galaxy.</p><p>All T’au from the Farsight Enclaves are rebels, free from the dogma and deceptions of the Ethereals, and add +2 to their Conviction.</p><p>Fire caste T’au from the Farsight Enclaves are drilled to engage enemies at close range: they add an extra +2 to all attacks made against enemies within 9m.</p>"
       group: SEPT
-    effects: []
+    effects:
+      - _id: uREK7b5nGaVd7G5X
+        name: Farsight Enclaves
+        img: icons/svg/target.svg
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Farsight Enclaves within 9m
+              trigger: dialog
+              script: "[Script.SeptFarsight000m]"
+              options:
+                hideScript: "[Script.SeptFarsight000h]"
+                activateScript: "[Script.SeptFarsight000a]"
+            - label: Conviction +2
+              trigger: dialog
+              script: "[Script.SeptFarsigvQ800m]"
+              options:
+                hideScript: "[Script.SeptFarsigvQ800h]"
+                activateScript: "[Script.SeptFarsigvQ800a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SeptFarsight, SeptFarsightCommander
+        _key: "!actors.items.effects!vD8nw3slh8e0MUd3.jAfMdta6WRZpRbsP.uREK7b5nGaVd7G5X"
     folder: null
     sort: 0
     ownership:
@@ -558,7 +586,27 @@ items:
       requirements: ""
       description: <p>T’au Threats with the BATTLESUIT keyword are warriors wearing the armoured battlesuits. Due to advanced stabilisation systems, T’AU EMPIRE Threats with the BATTLESUIT keyword may make ranged attacks while in engagement range, as if their weapons had the Pistol trait. Weapons with the Blast trait may not be fired in engagement</p>
       display: true
-    effects: []
+    effects:
+      - _id: qeJkOHAvGkb0FENG
+        name: Battlesuit
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Fires in Engagement
+              trigger: prepareOwnedItemBaseData
+              script: "[Script.Battlesuit00000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Battlesuit
+        _key: "!actors.items.effects!vD8nw3slh8e0MUd3.l1WTjPf0ykfo3kRI.qeJkOHAvGkb0FENG"
     folder: null
     sort: 0
     ownership:
@@ -609,7 +657,30 @@ items:
       requirements: ""
       description: <p>Allied FIRE CASTE Troops and Elites within 6m of the Commander may re-roll any dice on an attack which roll 1.</p>
       display: true
-    effects: []
+    effects:
+      - _id: T57520NCq0pv3oNz
+        name: Master of War
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "6"
+            filter: return !this.actor.hasKeyword("FIRE CASTE") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Master of War
+              trigger: rollTest
+              script: "[Script.MasterofWar0iELR]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MasterOfWar
+        _key: "!actors.items.effects!vD8nw3slh8e0MUd3.mnch0WaGmZMbM1lo.T57520NCq0pv3oNz"
     folder: null
     sort: 0
     ownership:
@@ -626,7 +697,27 @@ items:
       requirements: ""
       description: <p>The Ta’lissera is a T’au ceremony which bonds teams of colleagues or comrades together, whereby unity and loyalty are pledged to one another. This is commonly performed by Fire caste warriors and Earth caste work teams.</p><p>Whenever a T’AU EMPIRE Threat with this ability attempts a Resolve or Conviction test, and rolls a 6 on their Wrath die, then the test is automatically successful, regardless of how many icons were rolled.</p>
       display: true
-    effects: []
+    effects:
+      - _id: tvj4Kb3YfnwXd2XL
+        name: Ta’lissera Bonding Ritual
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Succeeds on a Wrath Critical
+              trigger: rollTest
+              script: "[Script.SucceedOnCritv5t]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TalisseraBondingRitual
+        _key: "!actors.items.effects!vD8nw3slh8e0MUd3.GKzPMY6lAcGvMJXb.tvj4Kb3YfnwXd2XL"
     folder: null
     sort: 0
     ownership:
@@ -667,7 +758,32 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: YEuXmK7tYTSXMmC7
+        name: Exemplar of the Mont’ka
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("FIRE CASTE") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Exemplar of the Mont'ka
+              trigger: rollTest
+              script: "[Script.ExemplarOfmQh00m]"
+              options: {}
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ExemplarOfTheMontka
+        _key: "!actors.items.effects!vD8nw3slh8e0MUd3.YI4VdE23ISlqWqzx.YEuXmK7tYTSXMmC7"
     folder: null
     sort: 0
     ownership:
@@ -708,7 +824,34 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: wMBxWBezgifZAmoY
+        name: Way of the Short Blade
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("FARSIGHT ENCLAVES") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Way of the Short Blade
+              trigger: dialog
+              script: "[Script.WayOfTheShCVA00m]"
+              options:
+                hideScript: "[Script.WayOfTheShCVA00h]"
+                activateScript: "[Script.WayOfTheShCVA00a]"
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: WayOfTheShortBlade
+        _key: "!actors.items.effects!vD8nw3slh8e0MUd3.fSMQ4I8H4HFTzjIN.wMBxWBezgifZAmoY"
     folder: null
     sort: 0
     ownership:
@@ -749,7 +892,33 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: tEMsTou7KmkciUrJ
+        name: Tactical Acumen
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("BATTLESUIT") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Ignore Penalties up to Tier
+              trigger: dialog
+              script: "[Script.TacticalAcm2I00m]"
+              options:
+                hideScript: "[Script.TacticalAcm2I00h]"
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TacticalAcumen
+        _key: "!actors.items.effects!vD8nw3slh8e0MUd3.r3UEh01FyOCzR2EM.tEMsTou7KmkciUrJ"
     folder: null
     sort: 0
     ownership:

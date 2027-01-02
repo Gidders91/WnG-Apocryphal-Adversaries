@@ -11,7 +11,53 @@ system:
   value: 0
   keywords: ""
   effect: ""
-effects: []
+effects:
+  - _id: OKNfbAJxJ9RoRbGN
+    name: Mortal Wounds [1d3 + Tier]
+    img: modules/wng-core/assets/icons/gear/gear.webp
+    type: base
+    system:
+      transferData:
+        type: area
+        documentType: Actor
+        area:
+          radius: "6"
+          duration: instantaneous
+        testIndependent: true
+      scriptData:
+        - label: Mortal Wounds
+          trigger: immediate
+          script: "[Script.MortalFromName00]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: AnimusVitae
+    _key: "!items.effects!8KAzt5LhNRXHPgTC.OKNfbAJxJ9RoRbGN"
+  - _id: E5SLGWGfE52ZFi8F
+    name: The Animus Vitae (Pain Tokens) [1d3]
+    img: modules/wng-core/assets/icons/gear/gear.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        selfOnly: true
+        testIndependent: true
+      scriptData:
+        - label: Gain 1d3 Pain Tokens
+          trigger: immediate
+          script: "[Script.GainPainFromName]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: AnimusVitae
+    _key: "!items.effects!8KAzt5LhNRXHPgTC.E5SLGWGfE52ZFi8F"
 ownership:
   default: 0
 flags: {}

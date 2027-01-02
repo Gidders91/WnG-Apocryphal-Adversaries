@@ -10,7 +10,27 @@ system:
   requirements: ""
   description: <p>Roll 1d6 for each creature engaged with the Tyranid at the end of its turn. Each roll of an Icon inflicts 1 Mortal Wound.</p>
   display: true
-effects: []
+effects:
+  - _id: 2HPyjiH5Hflqg729
+    name: Lethal Miasma [Gorgon]
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Roll 1d6 for Each Engaged Enemy
+          trigger: endTurn
+          script: "[Script.LethalMiasma000m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: LethalMiasma
+    _key: "!items.effects!nkAuFJDMLozUEpnl.2HPyjiH5Hflqg729"
 ownership:
   default: 0
 flags: {}

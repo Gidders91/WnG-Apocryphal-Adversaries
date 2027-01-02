@@ -11,7 +11,55 @@ system:
   value: 0
   keywords: ""
   effect: ""
-effects: []
+effects:
+  - _id: wms0NlXbKONAK7VB
+    name: Da Irongob
+    img: modules/wng-core/assets/icons/gear/gear.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData: []
+      changes:
+        - key: system.combat.resilience.bonus
+          type: add
+          value: 1
+          phase: initial
+          priority: null
+        - key: system.skills.intimidation.bonus
+          type: add
+          value: 1
+          phase: initial
+          priority: null
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: DaIrongob
+    _key: "!items.effects!IHph7v6YDeyEboOR.wms0NlXbKONAK7VB"
+  - _id: RhdQHP794ZaRTTsW
+    name: Headbutt
+    img: modules/wng-core/assets/icons/gear/gear.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        testIndependent: true
+      scriptData:
+        - label: Headbutt
+          trigger: immediate
+          script: "[Script.DaIrongob000010m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: DaIrongob
+    _key: "!items.effects!IHph7v6YDeyEboOR.RhdQHP794ZaRTTsW"
 ownership:
   default: 0
 flags: {}

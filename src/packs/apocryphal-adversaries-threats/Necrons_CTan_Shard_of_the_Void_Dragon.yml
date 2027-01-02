@@ -459,7 +459,27 @@ items:
       requirements: ""
       description: <p>A C’Tan Shard adds 1 to Ruin at the start of each of its turns.</p>
       display: true
-    effects: []
+    effects:
+      - _id: qOKt1THNcnbIZmSM
+        name: Bending Reality
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Gain Ruin
+              trigger: startTurn
+              script: "[Script.GainRuin00000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: BendingReality
+        _key: "!actors.items.effects!WUGjCz6zVtviaos8.1x4zraX5CtmUviku.qOKt1THNcnbIZmSM"
     folder: null
     sort: 0
     ownership:
@@ -476,7 +496,27 @@ items:
       requirements: ""
       description: <p>This Threat’s Resilience can never be reduced by an attack’s AP.</p>
       display: true
-    effects: []
+    effects:
+      - _id: tvbEa1UDhT322SyX
+        name: Caged God
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ignore AP
+              trigger: preTakeDamage
+              script: "[Script.CagedGod0000000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: CagedGod
+        _key: "!actors.items.effects!WUGjCz6zVtviaos8.XtLJ5lA3naWBE9FL.tvbEa1UDhT322SyX"
     folder: null
     sort: 0
     ownership:
@@ -510,7 +550,27 @@ items:
       requirements: ""
       description: <p>This Threat is immune to the Fear, Pinned, and Staggered conditions.</p>
       display: true
-    effects: []
+    effects:
+      - _id: BrhFed2Gp0ExOkHS
+        name: Monstrous Creature
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Condition Immunity
+              trigger: preUpdateDocument
+              script: "[Script.Monstrous000000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Monstrous
+        _key: "!actors.items.effects!WUGjCz6zVtviaos8.bj4TomLFF7cv9mhg.BrhFed2Gp0ExOkHS"
     folder: null
     sort: 0
     ownership:
@@ -527,7 +587,27 @@ items:
       requirements: ""
       description: <p>The composite materials that comprise this Necron’s skeletal form are all but impervious to destruction, and even reform over time, ensuring that little can lay these ancient beings low.</p><p>When rolling Determination, if this Threat rolls more Icons than are needed to negate the damage dealt, the Threat heals one previously lost Wound for each surplus Icon, up to their normal maximum Wounds.</p>
       display: true
-    effects: []
+    effects:
+      - _id: nqZLc6wuZpV5r4um
+        name: Living Metal
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Surplus Icons Heal
+              trigger: takeDamage
+              script: "[Script.SurplusIconsHeal]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: LivingMetal
+        _key: "!actors.items.effects!WUGjCz6zVtviaos8.fKyc9HoKscwhKTEb.nqZLc6wuZpV5r4um"
     folder: null
     sort: 0
     ownership:
@@ -669,7 +749,33 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: IWwhRiSm8qsPmlOf
+        name: Determination
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDetermi2jU]"
+              options: {}
+            - label: Ignore Shock
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds, DetIgnoreShock
+        _key: "!actors.items.effects!WUGjCz6zVtviaos8.jkc93iVdCvUtSekj.IWwhRiSm8qsPmlOf"
     folder: null
     sort: 0
     ownership:
@@ -710,7 +816,30 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: InVhbw7DMFCM9JdN
+        name: Mortal Wounds [1d3+3]
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: area
+            documentType: Actor
+            area:
+              radius: "6"
+              duration: instantaneous
+          scriptData:
+            - label: Mortal Wounds
+              trigger: immediate
+              script: "[Script.MortalFromName00]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Explodes
+        _key: "!actors.items.effects!WUGjCz6zVtviaos8.wUttfarcjoWVH6bV.InVhbw7DMFCM9JdN"
     folder: null
     sort: 0
     ownership:
@@ -744,7 +873,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: ELD7VepWP5nWrMdn
+        name: Voltaic Storm
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Item
+          scriptData:
+            - label: Tier against a Vehicle
+              trigger: preApplyDamage
+              script: "[Script.VoltaicStorm000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: VoltaicStorm
+        _key: "!actors.items.effects!WUGjCz6zVtviaos8.gyRgTWhhan3VQmtl.ELD7VepWP5nWrMdn"
     folder: null
     sort: 0
     ownership:

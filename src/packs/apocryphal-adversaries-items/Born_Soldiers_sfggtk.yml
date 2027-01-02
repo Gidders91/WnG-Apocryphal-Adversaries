@@ -10,7 +10,31 @@ system:
   requirements: ""
   description: <p>If this Regimental Doctrine is selected, you may not select a second Regimental Doctrine. Each time a [REGIMENT] Threat makes a ranged attack, the attack will inflict a minimum of 1 damage (after all reductions) as long as at least one Exalted Icon was rolled on the attack. [REGIMENT] OFFICERS gain +1 Resolve and +1 Conviction and double the range of any ability which allows other [REGIMENT] Threats to use their Resolve and Conviction.</p><p>@UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.6b6d28MsmFvZ8ER0]{CADIAN} regiments tend to have the Born Soldiers regimental doctrine.</p>
   display: true
-effects: []
+effects:
+  - _id: H9LeN0c7jawCykXU
+    name: Born Soldiers
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Minimum Damage
+          trigger: applyDamage
+          script: "[Script.BornSoldiers000m]"
+          options: {}
+        - label: Officers
+          trigger: prePrepareDerivedData
+          script: "[Script.BornSoldiers001m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: BornSoldiers
+    _key: "!items.effects!sfggtkDpqhocxZaW.H9LeN0c7jawCykXU"
 ownership:
   default: 0
 flags: {}

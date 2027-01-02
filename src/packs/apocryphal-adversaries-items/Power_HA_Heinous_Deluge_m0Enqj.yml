@@ -52,7 +52,51 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: b7CDMJnuEduJwfSm
+    name: Hindered [2]
+    img: systems/wrath-and-glory/assets/icons/conditions/hindered.svg
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+      scriptData:
+        - label: Add Condition
+          trigger: immediate
+          script: |-
+            await this.actor.addCondition("hindered", {"wrath-and-glory": {value: 2}});
+            return false;
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: HeinousDeluge
+    _key: "!items.effects!m0EnqjFjmRkVYjyG.b7CDMJnuEduJwfSm"
+  - _id: BNryKbr7rOQJj5SG
+    name: Vulnerable [2]
+    img: systems/wrath-and-glory/assets/icons/conditions/vulnerable.svg
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+      scriptData:
+        - label: Add Condition
+          trigger: immediate
+          script: |-
+            await this.actor.addCondition("vulnerable", {"wrath-and-glory": {value: 2}});
+            return false;
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: HeinousDeluge
+    _key: "!items.effects!m0EnqjFjmRkVYjyG.BNryKbr7rOQJj5SG"
 ownership:
   default: 0
 flags: {}

@@ -10,7 +10,27 @@ system:
   requirements: ""
   description: <p>Drawing on extensive training, the gunners and spotters of this regiment form extremely effective partnerships that can have devastating consequences for the enemy. [REGIMENT] Threats attacking with Heavy (X) weapons add +3 to their Short Range, +6 to Medium Range, and +9 to Long Range.</p>
   display: true
-effects: []
+effects:
+  - _id: aSVXfECbPovkYlXx
+    name: Spotter Details
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Longer Ranges for Heavy Weapons
+          trigger: prepareOwnedItemBaseData
+          script: "[Script.SpotterDetHCJ00m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: SpotterDetails
+    _key: "!items.effects!Z4f9opO1Uzoi3viq.aSVXfECbPovkYlXx"
 ownership:
   default: 0
 flags: {}

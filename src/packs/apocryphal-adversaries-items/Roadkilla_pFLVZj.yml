@@ -10,7 +10,38 @@ system:
   requirements: ""
   description: <p>When this Adversary moves within 1m of an enemy while they are the PILOT or CREW of a vehicle, spend 1 Ruin to have that enemy suffer 1d3 Mortal Wounds and be knocked Prone.</p>
   display: true
-effects: []
+effects:
+  - _id: F2BB04lLwDGpLx3P
+    name: Roadkilla [1d3]
+    img: systems/wrath-and-glory/assets/icons/conditions/prone.svg
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        testIndependent: true
+      scriptData:
+        - label: Add Condition
+          trigger: immediate
+          script: |-
+            await this.actor.addCondition("prone");
+            return false;
+          options: {}
+        - label: 1 Ruin
+          trigger: immediate
+          script: "[Script.Roadkilla000000m]"
+          options: {}
+        - label: Mortal Wounds
+          trigger: immediate
+          script: "[Script.MortalFromName00]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: Roadkilla
+    _key: "!items.effects!jwO1uIkdvOh3kzrg.F2BB04lLwDGpLx3P"
 ownership:
   default: 0
 flags: {}

@@ -421,7 +421,28 @@ items:
       requirements: ""
       description: <p>This Threat adds +2 bonus dice to all tests to climb or escape from being Restrained.</p>
       display: true
-    effects: []
+    effects:
+      - _id: b0e431zcMFO4nxV9
+        name: Elasticity
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Climbing or Escaping Restrained
+              trigger: dialog
+              script: "[Script.Elasticity00000m]"
+              options:
+                hideScript: "[Script.Elasticity00000h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Elasticity
+        _key: "!actors.items.effects!klLLufg3rI88h818.0omqhMebaywo2VG4.b0e431zcMFO4nxV9"
     folder: null
     sort: 0
     ownership:
@@ -438,7 +459,30 @@ items:
       requirements: ""
       description: <p>This Threat cannot be affected by any TELEPATHY psychic powers and adds +2 to the DN of all other psychic powers.</p>
       display: true
-    effects: []
+    effects:
+      - _id: XeaDUv43RGRliZAX
+        name: Psychic Null
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Psychic Null
+              trigger: dialog
+              script: "[Script.PsychicNull0000m]"
+              options:
+                hideScript: "[Script.NotPsychic000000]"
+                activateScript: "[Script.IsPsychic0000000]"
+                targeter: true
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PsychicNull
+        _key: "!actors.items.effects!klLLufg3rI88h818.GqaKqwvlyRusACGS.XeaDUv43RGRliZAX"
     folder: null
     sort: 0
     ownership:
@@ -455,7 +499,27 @@ items:
       requirements: ""
       description: <p>While wearing this cloak, the Threat cannot be detected by an Auspex or similar device and may re-roll Tier dice on Stealth tests.</p>
       display: true
-    effects: []
+    effects:
+      - _id: L0aLEEkkwkr6866v
+        name: Shroud Cloak
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Shroud Cloak
+              trigger: rollTest
+              script: "[Script.ShroudCloak0000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ShroudCloak
+        _key: "!actors.items.effects!klLLufg3rI88h818.o3cKgsRZh4rR0x1J.L0aLEEkkwkr6866v"
     folder: null
     sort: 0
     ownership:
@@ -472,7 +536,31 @@ items:
       requirements: ""
       description: <p>This Threat suffers no penalties for being Wounded and cannot suffer the Bleeding condition. They heal 1d3+1 Wounds at the start of each turn.</p>
       display: true
-    effects: []
+    effects:
+      - _id: LIXPIPANSiZcp50C
+        name: Undying
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Heal 1d3+1 Wounds
+              trigger: startTurn
+              script: "[Script.UndyingInf7Ye00m]"
+              options: {}
+            - label: Condition Immunity
+              trigger: preUpdateDocument
+              script: "[Script.UndyingInf7Ye01m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: UndyingInfiltrator
+        _key: "!actors.items.effects!klLLufg3rI88h818.23CWvSkVrsTTlHtH.LIXPIPANSiZcp50C"
     folder: null
     sort: 0
     ownership:
@@ -556,7 +644,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: O5ewsIgSd2xNfjeu
+        name: Enunciator
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+          scriptData:
+            - label: 1d3 Shock
+              trigger: immediate
+              script: "[Script.Enunciator00000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Enunciator
+        _key: "!actors.items.effects!klLLufg3rI88h818.PZ4hQzumWwAEpts5.O5ewsIgSd2xNfjeu"
     folder: null
     sort: 0
     ownership:
@@ -597,7 +705,33 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: vTonl9NY05ZkpRIt
+        name: Necrotic Grasp
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: "Necrotic Grasp: Range 5 and Mortal (1) (1 Ruin)"
+              trigger: dialog
+              script: "[Script.NecroticGrasp00m]"
+              options:
+                hideScript: "[Script.NotMelee00000000]"
+                submissionScript: "[Script.SpendRuin0000000]"
+            - label: Mortal (1)
+              trigger: preApplyDamage
+              script: "[Script.NecroticGrasp01m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: NecroticGrasp
+        _key: "!actors.items.effects!klLLufg3rI88h818.HYFZgFGiRskRTJw7.vTonl9NY05ZkpRIt"
     folder: null
     sort: 0
     ownership:
@@ -638,7 +772,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: lx9S8oMUMNItMnPZ
+        name: Necrotic
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Necrotic
+              trigger: rollTest
+              script: "[Script.NecroticDefrW00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: NecroticDetermination
+        _key: "!actors.items.effects!klLLufg3rI88h818.csZSnFHjo6TH3Bmq.lx9S8oMUMNItMnPZ"
     folder: null
     sort: 0
     ownership:

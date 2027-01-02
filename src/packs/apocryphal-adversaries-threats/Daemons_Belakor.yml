@@ -510,7 +510,27 @@ items:
       salvo: 0
       traits: []
       upgrades: []
-    effects: []
+    effects:
+      - _id: QK9XD9Buze5lcOIC
+        name: The Blade of Shadows (Pierce)
+        img: modules/wng-core/assets/icons/weapons/melee-weapon.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Item
+          scriptData:
+            - label: No Determination
+              trigger: preApplyDamage
+              script: "[Script.NoDetermination0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: WeaponNoDetermination
+        _key: "!actors.items.effects!c7Au1aFUUaBRYgbk.0ICL6T8jOR0L4qyd.QK9XD9Buze5lcOIC"
     folder: null
     sort: 0
     ownership:
@@ -561,7 +581,30 @@ items:
       requirements: ""
       description: <p>While friendly DAEMON or DISCIPLES OF BE’LAKOR Troops are within 6m, they may re-roll any die which rolls a 1 on any attack they attempt. Be’lakor counts as having the DISCIPLES OF BE’LAKOR keyword, though he is obviously not his own disciple.</p>
       display: true
-    effects: []
+    effects:
+      - _id: QkYWJiq50XCnBRVt
+        name: The Dark Master
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "6"
+            filter: return !this.actor.hasKeyword(["DAEMON", "DISCIPLES OF BE'LAKOR", "DISCIPLE OF BE'LAKOR"]) || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: The Dark Master
+              trigger: rollTest
+              script: "[Script.TheDarkManhdV7xt]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TheDarkMaster
+        _key: "!actors.items.effects!c7Au1aFUUaBRYgbk.W6wD1rD2PCk4PdJW.QkYWJiq50XCnBRVt"
     folder: null
     sort: 0
     ownership:
@@ -578,7 +621,27 @@ items:
       requirements: ""
       description: <p>This Threat is immune to the Fear, Terror, Pinned, and Staggered conditions.</p>
       display: true
-    effects: []
+    effects:
+      - _id: UXjIS3hMJkMMBN5X
+        name: Monstrous Creature
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Condition Immunity
+              trigger: preUpdateDocument
+              script: "[Script.MonstrousTAZC00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MonstrousTerror
+        _key: "!actors.items.effects!c7Au1aFUUaBRYgbk.lHu9JCh2R61WoxOh.UXjIS3hMJkMMBN5X"
     folder: null
     sort: 0
     ownership:
@@ -612,7 +675,30 @@ items:
       requirements: ""
       description: <p>Enemies within 6m of Be’Lakor reduce their Resolve and Conviction by 1, to a minimum of 1.</p>
       display: true
-    effects: []
+    effects:
+      - _id: hnFcVFNw6ywRB5cB
+        name: Lord of Torment
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "6"
+            filter: return this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Resolve and Conviction
+              trigger: prePrepareDerivedData
+              script: "[Script.LordofTortrlORjf]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: LordOfTorment
+        _key: "!actors.items.effects!c7Au1aFUUaBRYgbk.cnwHLWaJ1HSVXve4.hnFcVFNw6ywRB5cB"
     folder: null
     sort: 0
     ownership:
@@ -737,7 +823,37 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: j4dXNVu6lN2d1Hl6
+        name: Determination
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ignore Shock
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDetermi2jU]"
+              options: {}
+            - label: Determination
+              trigger: rollTest
+              script: "[Script.DetRerollOnes00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DaemonicAuraShock, DetMortalWounds, DetRerollOnes
+        _key: "!actors.items.effects!c7Au1aFUUaBRYgbk.wnSRBQg6xagSqkLl.j4dXNVu6lN2d1Hl6"
     folder: null
     sort: 0
     ownership:

@@ -447,7 +447,31 @@ items:
       requirements: ""
       description: <p>Drazhar can suffer a maximum of 5 Wounds in any single Round of combat and does not suffer Shock damage.</p>
       display: true
-    effects: []
+    effects:
+      - _id: K1ddEm8fXZVG28ld
+        name: Favoured of Khaine [5]
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Maximum Wounds a Round
+              trigger: takeDamage
+              script: "[Script.MaxWoundsPerR9mB]"
+              options: {}
+            - label: No Shock
+              trigger: takeDamage
+              script: "[Script.NoShock000000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: FavouredOfKhaine
+        _key: "!actors.items.effects!ckBG6sPHvf8ykpaE.gNwFCnFcMUyG3pyN.K1ddEm8fXZVG28ld"
     folder: null
     sort: 0
     ownership:
@@ -464,7 +488,27 @@ items:
       requirements: ""
       description: <p>Even the least of Drukhari are experts with a blade, for any amongst their kind who do not master it are liable to find themselves slain by those who do.</p><p>When a Drukhari threat makes an attack with a melee weapon, increase the weapon’s AP by 1 (i.e., from -1 to -2) if they shift one or more Icons on the attack. This stacks with effects such as the Rending weapon trait.</p>
       display: true
-    effects: []
+    effects:
+      - _id: Nm83C7pa4gGY2VzC
+        name: Blade Artist [1]
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Add AP
+              trigger: preApplyDamage
+              script: "[Script.RendMelee0000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: BladeArtist
+        _key: "!actors.items.effects!ckBG6sPHvf8ykpaE.NDZHACAgsyUGrMT3.Nm83C7pa4gGY2VzC"
     folder: null
     sort: 0
     ownership:
@@ -498,7 +542,27 @@ items:
       requirements: ""
       description: <p>Each time Drazhar makes an attack, he may re-roll any failures on the attack and on the damage roll.</p>
       display: true
-    effects: []
+    effects:
+      - _id: lj8mrCnWxtcgkwzK
+        name: Hatred Eternal
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Hatred Eternal
+              trigger: rollTest
+              script: "[Script.HatredEternal00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: HatredEternal
+        _key: "!actors.items.effects!ckBG6sPHvf8ykpaE.WXApf6glCyGU6jLN.lj8mrCnWxtcgkwzK"
     folder: null
     sort: 0
     ownership:
@@ -515,7 +579,27 @@ items:
       requirements: ""
       description: <p>For each Exalted Icon rolled on the damage roll for a melee attack, roll one additional ED. These additional ED cannot themselves generate extra ED.</p>
       display: true
-    effects: []
+    effects:
+      - _id: WZneotCBlUWF4nx0
+        name: Lethal Precision
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Extra ED
+              trigger: computeDamage
+              script: "[Script.LethalPreczfI00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: LethalPrecision
+        _key: "!actors.items.effects!ckBG6sPHvf8ykpaE.IZFK2cuvhv4Jexxo.WZneotCBlUWF4nx0"
     folder: null
     sort: 0
     ownership:
@@ -532,7 +616,32 @@ items:
       requirements: ""
       description: <p>Friendly Incubi within 6m of Drazhar add +1 ED to all successful melee attacks.</p>
       display: true
-    effects: []
+    effects:
+      - _id: StXyhEmIItKbYaAc
+        name: Master of Blades
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "6"
+            filter: return !this.actor.hasKeyword("INCUBI") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Master of Blades
+              trigger: dialog
+              script: "[Script.MasterofBIOgFZic]"
+              options:
+                hideScript: "[Script.MasterOfBlfHy00h]"
+                activateScript: "[Script.MasterOfBlfHy00a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MasterOfBlades
+        _key: "!actors.items.effects!ckBG6sPHvf8ykpaE.hHzn3m3wVJ4Nzbfe.StXyhEmIItKbYaAc"
     folder: null
     sort: 0
     ownership:
@@ -566,7 +675,73 @@ items:
       requirements: ""
       description: "<p>To the Drukhari, the sweet nectar of other thinking beings’ horror and suffering is as pleasing as the act of murder itself. But this is not merely satisfaction in their craft, but a deep metaphysical need, for the Drukhari feed on such anguish and suffering, revitalising themselves and staving off their eventual demise by drinking deep of the pain and despair of others, even as She Who Thirsts gnaws away at their souls.</p><p>Each time a DRUKHARI Threat or Mob kills an enemy, or causes an enemy to become Wounded, Exhausted, Pinned, or suffer the Fear or Terror conditions, gain 1 Pain Token—this is a general pool that can be used by any DRUKHARI Threat or Mob in the scene. They cannot gain Pain Tokens from unliving enemies.</p><p>DRUKHARI Threats and Mobs may spend Pain Tokens to gain various bonuses, listed below.</p><p>Tormentor’s Fury: When the DRUKHARI Threat or Mob charges, spend 1 Pain Token to add +Tier to their Speed and +Tier dice to the attack.</p><p>Tormentor’s Majesty: When the DRUKHARI Threat or Mob makes an Intimidation Interaction Attack, spend 1 Pain Token to add +Tier dice to the attack, and cause the target to suffer the Fear condition in addition to other effects.</p><p>Tormentor’s Might: When the DRUKHARI Threat or Mob makes a melee attack, spend 1 Pain Token to increase their Strength by +Tier. This also increases their melee damage.</p><p>Tormentor’s Supremacy: When the DRUKHARI Threat rolls Determination, spend 1 Pain Token to add +Tier dice, and any wounds negated are ignored rather than converted to Shock.</p><p>Tormentor’s Vigour: At the start of the DRUKHARI Threat’s turn, spend 1 Pain Token to recover 1d3+Tier Wounds and recover all Shock.</p><p>Tormentor’s Will: When the DRUKHARI Threat or Mob attempts a Resolve or Conviction Test, spend 1 Pain Token to automatically succeed.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: OOmWZWTk3ilZk3Rw
+        name: Power Through Pain
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Harvesting Pain
+              trigger: applyDamage
+              script: "[Script.HarvestPain00000]"
+              options: {}
+            - label: Tormentor's Vigour
+              trigger: startTurn
+              script: "[Script.TormentorsVigour]"
+              options: {}
+            - label: Tormentor's Fury
+              trigger: dialog
+              script: "[Script.TierDice00000000]"
+              options:
+                hideScript: "[Script.PowerThrouDtr02h]"
+                submissionScript: "[Script.PayPainToken0000]"
+            - label: Tormentor's Majesty
+              trigger: dialog
+              script: "[Script.TierDice00000000]"
+              options:
+                hideScript: "[Script.PowerThrouDtr03h]"
+                submissionScript: "[Script.PayPainToken0000]"
+            - label: Tormentor's Might
+              trigger: dialog
+              script: "[Script.PowerThrouDtr04m]"
+              options:
+                hideScript: "[Script.PowerThrouDtr04h]"
+                submissionScript: "[Script.PayPainToken0000]"
+            - label: Tormentor's Supremacy
+              trigger: dialog
+              script: "[Script.PowerThrouDtr05m]"
+              options:
+                hideScript: "[Script.PowerThrouDtr05h]"
+                submissionScript: "[Script.PayPainToken0000]"
+            - label: Tormentor's Will
+              trigger: dialog
+              script: "[Script.PowerThrouDtr06m]"
+              options:
+                hideScript: "[Script.PowerThrouDtr06h]"
+                submissionScript: "[Script.PayPainToken0000]"
+            - label: Spend Pain Tokens
+              trigger: rollTest
+              script: "[Script.SpendPainTokens0]"
+              options: {}
+            - label: Pain Token Pool
+              trigger: manual
+              script: "[Script.PowerThrouDtr08m]"
+              options: {}
+            - label: Empty the Pool
+              trigger: endCombat
+              script: "[Script.PowerThrouDtr09m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PowerThroughPain
+        _key: "!actors.items.effects!ckBG6sPHvf8ykpaE.YCcPDc5EY7J4yp4A.OOmWZWTk3ilZk3Rw"
     folder: null
     sort: 0
     ownership:
@@ -583,7 +758,29 @@ items:
       requirements: ""
       description: <p>When wielding two Dual Blades, this Threat reduces the Multi-Attack penalty by 2DN, as though it had the @UUID[Compendium.wng-core.items.Item.aX9bq2t854Kb7L0i]{Dual Wield} Talent</p>
       display: true
-    effects: []
+    effects:
+      - _id: 938Nq0PVF0iO8k3O
+        name: Second Strike
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Multi-Attack
+              trigger: dialog
+              script: "[Script.MultiAttackLess2]"
+              options:
+                hideScript: "[Script.SecondStri9El00h]"
+                activateScript: "[Script.SecondStri9El00a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SecondStrikeWithTwoBlades
+        _key: "!actors.items.effects!ckBG6sPHvf8ykpaE.GeLv9x8fD5qlmKM5.938Nq0PVF0iO8k3O"
     folder: null
     sort: 0
     ownership:
@@ -641,7 +838,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: CgBQ6J1j29cWo0O1
+        name: Onslaught
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Onslaught
+              trigger: rollTest
+              script: "[Script.WrathCriti1iM00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: WrathCriticalNotes
+        _key: "!actors.items.effects!ckBG6sPHvf8ykpaE.Tx99pZmnSystlIEG.CgBQ6J1j29cWo0O1"
     folder: null
     sort: 0
     ownership:
@@ -682,7 +899,34 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 8kPmVENqhnE1P06x
+        name: Perfect Lethality
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            selfOnly: true
+          scriptData:
+            - label: Perfect Lethality
+              trigger: dialog
+              script: "[Script.PerfectLetdgs00m]"
+              options:
+                hideScript: "[Script.PerfectLetdgs00h]"
+                activateScript: "[Script.PerfectLetdgs00a]"
+            - label: Until the End of the Round
+              trigger: endRound
+              script: "[Script.PerfectLetdgs01m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PerfectLethality
+        _key: "!actors.items.effects!ckBG6sPHvf8ykpaE.WDXi8MromXJoKdMX.8kPmVENqhnE1P06x"
     folder: null
     sort: 0
     ownership:
@@ -723,7 +967,33 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 7tZGgoIwlUdeIAyq
+        name: Determination
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDetermi2jU]"
+              options: {}
+            - label: Ignore Shock
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds, DetIgnoreShock
+        _key: "!actors.items.effects!ckBG6sPHvf8ykpaE.1EVlZjKw8u463weW.7tZGgoIwlUdeIAyq"
     folder: null
     sort: 0
     ownership:

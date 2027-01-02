@@ -36,7 +36,53 @@ system:
     type: skill
     self: true
     specification: persuasion
-effects: []
+effects:
+  - _id: baLjAYQny9EW3bjc
+    name: Suffer Shock
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Item
+      scriptData:
+        - label: Suffer Shock
+          trigger: rollTest
+          script: "[Script.SufferShock00000]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: Invocations
+    _key: "!items.effects!gWSdxyQP9Y2iM0DR.baLjAYQny9EW3bjc"
+  - _id: lVV0ORO7M8dEU7u7
+    name: Storm of Fire
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return !this.actor.hasKeyword(["T’AU EMPIRE","T'AU EMPIRE","T’AU","T'AU"]) || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Multi-Action
+          trigger: dialog
+          script: "[Script.StormOfFire0000m]"
+          options:
+            hideScript: "[Script.StormOfFire0000h]"
+        - label: Ends on the Source's Next Turn
+          trigger: updateCombat
+          script: "[Script.UntilSourceTurn0]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: StormOfFire
+    _key: "!items.effects!gWSdxyQP9Y2iM0DR.lVV0ORO7M8dEU7u7"
 ownership:
   default: 0
 flags: {}

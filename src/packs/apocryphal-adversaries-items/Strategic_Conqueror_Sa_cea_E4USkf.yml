@@ -10,7 +10,33 @@ system:
   requirements: ""
   description: <p>As a simple action, select a single SA’CEA FIRE CASTE mob, or a number of SA’CEA FIRE CASTE Threats equal to the Adversary’s Intellect score. Until the start of the Adversary’s next turn, the selected Threats add the game’s Tier to their Defence and Resolve.</p>
   display: true
-effects: []
+effects:
+  - _id: 04W6lyRDN2Ibuo9X
+    name: Strategic Conqueror (Sa’cea)
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return !this.actor.hasKeyword("FIRE CASTE") || !this.actor.sameSideAs(this.effect.sourceActor);
+        testIndependent: true
+      scriptData:
+        - label: Defence and Resolve
+          trigger: prepareBaseData
+          script: "[Script.StrategicCk2j00m]"
+          options: {}
+        - label: Ends on the Source's Next Turn
+          trigger: updateCombat
+          script: "[Script.UntilSourceTurn0]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: StrategicConqueror
+    _key: "!items.effects!E4USkfS7kxzLsEIb.04W6lyRDN2Ibuo9X"
 ownership:
   default: 0
 flags: {}

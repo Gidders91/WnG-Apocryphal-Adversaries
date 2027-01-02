@@ -500,7 +500,27 @@ items:
       requirements: ""
       description: <p>When this Threat makes a ranged attack at short range with a Shotgun or Shotpistol, each Exalted Icon shifted adds +2ED rather than +1.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 24H0TdEjWSZRjYHC
+        name: Ruthless Efficiency
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ruthless Efficiency
+              trigger: preComputeDamage
+              script: "[Script.RuthlessEfE8m00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: RuthlessEfficiency
+        _key: "!actors.items.effects!0zTdWXgICKSwv5Qf.tAuPJdG1gcldQb6T.24H0TdEjWSZRjYHC"
     folder: null
     sort: 0
     ownership:
@@ -586,7 +606,29 @@ items:
         type: skill
         self: true
         specification: tech
-    effects: []
+    effects:
+      - _id: JzK3f3ofF1OJO6KE
+        name: Vulnerable [1]
+        img: systems/wrath-and-glory/assets/icons/conditions/vulnerable.svg
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("vulnerable", {"wrath-and-glory": {value: 1}});
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Veriscant
+        _key: "!actors.items.effects!0zTdWXgICKSwv5Qf.bmiEN5g6DnyGillN.JzK3f3ofF1OJO6KE"
     folder: null
     sort: 0
     ownership:
@@ -629,7 +671,29 @@ items:
         type: skill
         self: true
         specification: tech
-    effects: []
+    effects:
+      - _id: YRw84m6HA5mBw8UQ
+        name: Vulnerable [1]
+        img: systems/wrath-and-glory/assets/icons/conditions/vulnerable.svg
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("vulnerable", {"wrath-and-glory": {value: 1}});
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Surveil
+        _key: "!actors.items.effects!0zTdWXgICKSwv5Qf.iaEgjwrPix5mmtCV.YRw84m6HA5mBw8UQ"
     folder: null
     sort: 0
     ownership:

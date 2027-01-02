@@ -10,7 +10,29 @@ system:
   requirements: ""
   description: <p>Those favoured by Nurgle are inured to pain, their rotting bodies shrugging off all but the most traumatic damage with ease.</p><p>When a Threat with this rule rolls Determination, wounds are negated rather than being converted into Shock.</p>
   display: true
-effects: []
+effects:
+  - _id: AJzZVrbhVISK1JV1
+    name: Disgustingly Resilient
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Wounds Are Negated
+          trigger: dialog
+          script: "[Script.IgnoreShock00000]"
+          options:
+            hideScript: "[Script.NotDetermination]"
+            activateScript: "[Script.IsDetermination0]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: DisgustinglyResilient
+    _key: "!items.effects!FUrhKJY7MAR0BXF8.AJzZVrbhVISK1JV1"
 ownership:
   default: 0
 flags: {}

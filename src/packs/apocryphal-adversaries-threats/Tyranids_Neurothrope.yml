@@ -429,7 +429,34 @@ items:
       requirements: ""
       description: <p>The unfathomable presence of the Hive Mind radiates out from its synapse creatures, smothering the ability of the psykers who stand before them to draw upon their mystic powers.</p><p>Whenever a Psyker uses a psychic power while within 35m of a Tyranid with this ability, they must count all 6s on their Wrath dice as 1s. Psykers with the TYRANID keyword are not affected.</p>
       display: true
-    effects: []
+    effects:
+      - _id: OhWEhDEVoac34Mld
+        name: Shadow in the Warp
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "35"
+            filter: return !this.actor.hasKeyword("PSYKER") || this.actor.hasKeyword("TYRANID");
+          scriptData:
+            - label: No Glory or Ruin
+              trigger: preRollPowerTest
+              script: "[Script.ShadowintNDpr8MH]"
+              options: {}
+            - label: Wrath 6s Count as 1s
+              trigger: rollPowerTest
+              script: "[Script.ShadowintNDpFxbT]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ShadowInTheWarp
+        _key: "!actors.items.effects!DvBnziOskIzmp3CB.sENECG8xmqIysfct.OhWEhDEVoac34Mld"
     folder: null
     sort: 0
     ownership:
@@ -446,7 +473,29 @@ items:
       requirements: ""
       description: <p>Each time the Neurothrope kills using Smite, it heals 1d3 Wounds on itself or another Zoanthrope within 6m.</p>
       display: true
-    effects: []
+    effects:
+      - _id: NkQ8pyNIbycp6rJ0
+        name: Heal [1d3]
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("TYRANID") || !this.actor.sameSideAs(this.effect.sourceActor);
+            testIndependent: true
+          scriptData:
+            - label: Heal
+              trigger: immediate
+              script: "[Script.HealFromName0000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SpiritLeech
+        _key: "!actors.items.effects!DvBnziOskIzmp3CB.Pn5mCiMQZsNFWcFS.NkQ8pyNIbycp6rJ0"
     folder: null
     sort: 0
     ownership:
@@ -463,7 +512,74 @@ items:
       requirements: ""
       description: <p>Some Tyranids serve as synaptic conduits or nodal relays through which a portion of the Hive Mind’s iron will flows, overriding the natural instincts of the swarm.</p><p>Tyranids automatically pass Resolve tests if they are within 25m of a friendly Synapse Creature. Further, Tyranids within range of a Synapse Creature cannot suffer Shock, as they are driven to action without regard for fear, pain, fatigue, or the limits of their own bodies. When a Tyranid within range of a Synapse Creature rolls Determination, Wounds negated are ignored rather than being converted into Shock. Naturally, a Synapse Creature also receives these benefits, as they are always considered to be “within range of a Synapse Creature”.</p>
       display: true
-    effects: []
+    effects:
+      - _id: ou6ohfBashQ5jfdQ
+        name: Synapse Creature
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "25"
+            filter: return !this.actor.hasKeyword("TYRANID") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Pass Resolve Tests
+              trigger: dialog
+              script: "[Script.SynapseCrUWYdNDH]"
+              options:
+                hideScript: "[Script.NotResolve000000]"
+                activateScript: "[Script.SynapseCreUWY00a]"
+            - label: Ignore Shock
+              trigger: dialog
+              script: "[Script.SynapseCrUWYLMVm]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+            - label: Cannot Suffer Shock
+              trigger: takeDamage
+              script: "[Script.SynapseCrUWYlmh0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SynapseCreature
+        _key: "!actors.items.effects!DvBnziOskIzmp3CB.EEQCa0LVOEgmivOY.ou6ohfBashQ5jfdQ"
+      - _id: LAmr6lWVYw7Scspw
+        name: Synapse Creature
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Pass Resolve Tests
+              trigger: dialog
+              script: "[Script.SynapseCrUWYdNDH]"
+              options:
+                hideScript: "[Script.NotResolve000000]"
+                activateScript: "[Script.SynapseCreUWY00a]"
+            - label: Ignore Shock
+              trigger: dialog
+              script: "[Script.SynapseCrUWYLMVm]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+            - label: Cannot Suffer Shock
+              trigger: takeDamage
+              script: "[Script.SynapseCrUWYlmh0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SynapseCreature
+        _key: "!actors.items.effects!DvBnziOskIzmp3CB.EEQCa0LVOEgmivOY.LAmr6lWVYw7Scspw"
     folder: null
     sort: 0
     ownership:
@@ -480,7 +596,43 @@ items:
       requirements: ""
       description: <p>A Neurothrope’s Resilience is not modified by an attack’s AP.</p>
       display: true
-    effects: []
+    effects:
+      - _id: u6RbCcbLuqb283TR
+        name: Warp Field
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ignore AP
+              trigger: preTakeDamage
+              script: "[Script.WarpFieldNOgD00m]"
+              options: {}
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDetermi2jU]"
+              options: {}
+            - label: Ignore Shock
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+            - label: Warp Field
+              trigger: dialog
+              script: "[Script.WarpFieldNOgD03m]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: WarpFieldNeurothrope
+        _key: "!actors.items.effects!DvBnziOskIzmp3CB.c7Xfw48ZSkMQ4auo.u6RbCcbLuqb283TR"
     folder: null
     sort: 0
     ownership:
@@ -497,7 +649,30 @@ items:
       requirements: ""
       description: <p>Zoanthropes within 6m of the Neurothrope may re-roll any rolls of 1 on their Psychic Mastery tests.</p>
       display: true
-    effects: []
+    effects:
+      - _id: UYMNsBQjqTGh9QX7
+        name: Warp Siphon
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "6"
+            filter: return !/^zoanthrope/i.test(this.actor.name) || !this.actor.hasKeyword("TYRANID") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Warp Siphon
+              trigger: rollTest
+              script: "[Script.WarpSiphon00kkMu]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: WarpSiphon
+        _key: "!actors.items.effects!DvBnziOskIzmp3CB.siWTyYgaLGlC8Wjc.UYMNsBQjqTGh9QX7"
     folder: null
     sort: 0
     ownership:
@@ -709,7 +884,34 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: TDSrNnQz0WcHzHTs
+        name: Dominion
+        img: modules/wng-core/assets/icons/powers/power.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("TYRANID") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Dominion
+              trigger: dialog
+              script: "[Script.Dominion0000000m]"
+              options:
+                hideScript: "[Script.Dominion0000000h]"
+                activateScript: "[Script.Dominion0000000a]"
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Dominion
+        _key: "!actors.items.effects!DvBnziOskIzmp3CB.obFRlSv8C5aBicVw.TDSrNnQz0WcHzHTs"
     folder: null
     sort: 0
     ownership:
@@ -758,7 +960,32 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: FLw5A8rlCtkQpVre
+        name: Catalyst
+        img: modules/wng-core/assets/icons/powers/power.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("TYRANID") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDetermi2jU]"
+              options: {}
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Catalyst
+        _key: "!actors.items.effects!DvBnziOskIzmp3CB.p0Fa5ZPxT110stBo.FLw5A8rlCtkQpVre"
     folder: null
     sort: 0
     ownership:
@@ -807,7 +1034,32 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: tOPfKGBGBVXnTiHK
+        name: The Horror
+        img: modules/wng-core/assets/icons/powers/power.webp
+        type: base
+        system:
+          transferData:
+            type: area
+            documentType: Actor
+            area:
+              radius: "10"
+            filter: return this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: The Horror
+              trigger: dialog
+              script: "[Script.TheHorror000000m]"
+              options:
+                hideScript: "[Script.TheHorror000000h]"
+                activateScript: "[Script.TheHorror000000a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TheHorror
+        _key: "!actors.items.effects!DvBnziOskIzmp3CB.MrLuz2SAXeNcovDw.tOPfKGBGBVXnTiHK"
     folder: null
     sort: 0
     ownership:
@@ -856,7 +1108,32 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: J6WEPXEY2m4FmDON
+        name: Onslaught
+        img: modules/wng-core/assets/icons/powers/power.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("TYRANID") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Onslaught
+              trigger: prepareOwnedItemBaseData
+              script: "[Script.Onslaught000000m]"
+              options: {}
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Onslaught
+        _key: "!actors.items.effects!DvBnziOskIzmp3CB.TNa67xJ6bFpzgE54.J6WEPXEY2m4FmDON"
     folder: null
     sort: 0
     ownership:

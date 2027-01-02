@@ -10,7 +10,27 @@ system:
   requirements: ""
   description: <p>When a [REGIMENT] Vehicle makes an attack with the Blast (X) or Flamer qualities, increase its Ballistic Skill by +2.</p>
   display: true
-effects: []
+effects:
+  - _id: 4ZYiRfnUC8seRezc
+    name: Gunnery Experts
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Blast and Flamer Weapons
+          trigger: prepareOwnedItemBaseData
+          script: "[Script.GunneryExptRt00m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: GunneryExperts
+    _key: "!items.effects!4HreUlzMMXvVpKFK.4ZYiRfnUC8seRezc"
 ownership:
   default: 0
 flags: {}

@@ -464,7 +464,27 @@ items:
       requirements: ""
       description: <p>Each time this Threat shifts an Exalted Icon for damage when making an attack, it adds +2 ED rather than +1.</p>
       display: true
-    effects: []
+    effects:
+      - _id: yJTDEI5UxJ2OlnGh
+        name: Storm Trooper
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Extra Damage
+              trigger: preComputeDamage
+              script: "[Script.StormTrooper000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: StormTrooper
+        _key: "!actors.items.effects!7LdXQ8jrtkRF2CIf.jWIAQcYUMlsHjEKr.yJTDEI5UxJ2OlnGh"
     folder: null
     sort: 0
     ownership:
@@ -481,7 +501,52 @@ items:
       requirements: ""
       description: <p>This Threat has a @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.icIC4S94Pa7V4okc]{Vox-Caster}. If accompanying a Tempestor Prime, this may be a Master Vox instead. If there is a Tempestor or Tempestor Prime within 3m of this Threat, all MILITARUM TEMPESTUS threats may use the Tempestor/Tempestor Prime’s Resolve and Conviction instead of their own.</p>
       display: true
-    effects: []
+    effects:
+      - _id: Sxg3cQS2YYzLhslV
+        name: Clarion Vox-Net
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "25"
+            filter: return !this.actor.hasKeyword("MILITARUM TEMPESTUS") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Use a Tempestor's Resolve or Conviction
+              trigger: dialog
+              script: "[Script.ClarionVoeHFofdf]"
+              options:
+                hideScript: "[Script.ClarionVoxNet00h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ClarionVoxNet
+        _key: "!actors.items.effects!7LdXQ8jrtkRF2CIf.5BvzwoUAKeAjD3js.Sxg3cQS2YYzLhslV"
+      - _id: RJEfXRrXj4J4ArUN
+        name: Clarion Vox-Net
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Use a Tempestor's Resolve or Conviction
+              trigger: dialog
+              script: "[Script.ClarionVoeHFofdf]"
+              options:
+                hideScript: "[Script.ClarionVoxNet00h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ClarionVoxNet
+        _key: "!actors.items.effects!7LdXQ8jrtkRF2CIf.5BvzwoUAKeAjD3js.RJEfXRrXj4J4ArUN"
     folder: null
     sort: 0
     ownership:
@@ -565,7 +630,27 @@ items:
         type: skill
         self: true
         specification: tech
-    effects: []
+    effects:
+      - _id: fuoZIzyeDt3c3vvs
+        name: Vox-Link
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Item
+          scriptData:
+            - label: Gain Ruin on a Success
+              trigger: rollTest
+              script: "[Script.GainRuinTest000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: GainRuinTest
+        _key: "!actors.items.effects!7LdXQ8jrtkRF2CIf.8uwmnX7SnRwymDWO.fuoZIzyeDt3c3vvs"
     folder: null
     sort: 0
     ownership:
@@ -606,7 +691,33 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: pAxlA4OxEBEbEDiG
+        name: Overcharged Las-Cells
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Overcharged Las-Cells (1 Ruin)
+              trigger: dialog
+              script: ""
+              options:
+                hideScript: "[Script.OverchargeP7c00h]"
+                submissionScript: "[Script.OverchargeP7c00s]"
+            - label: Mortal (1)
+              trigger: preApplyDamage
+              script: "[Script.OverchargeP7c01m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: OverchargedLasCells
+        _key: "!actors.items.effects!7LdXQ8jrtkRF2CIf.4PTRZvzo0sxvBuol.pAxlA4OxEBEbEDiG"
     folder: null
     sort: 0
     ownership:

@@ -12,7 +12,49 @@ system:
   keywords: ""
   equipped: false
   traits: []
-effects: []
+effects:
+  - _id: 4hFzhGTkFxTWh1rf
+    name: Cranium Malevolus [Iron Warriors]
+    img: modules/wng-core/assets/icons/gear/gear.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: CULTIST Gains IRON WARRIORS
+          trigger: prePrepareDerivedData
+          script: "[Script.GainsIronWeI200m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: GainsIronWarriors
+    _key: "!items.effects!P2FMbOUTJBMjM3Ch.4hFzhGTkFxTWh1rf"
+  - _id: yZwp8DpLOyFTXpDs
+    name: Mortal Wounds [1d3 + Tier]
+    img: modules/wng-core/assets/icons/gear/gear.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return this.actor.type != "vehicle";
+        testIndependent: true
+      scriptData:
+        - label: Mortal Wounds
+          trigger: immediate
+          script: "[Script.MortalFromName00]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: CraniumMalevolus
+    _key: "!items.effects!P2FMbOUTJBMjM3Ch.yZwp8DpLOyFTXpDs"
 ownership:
   default: 0
 flags: {}

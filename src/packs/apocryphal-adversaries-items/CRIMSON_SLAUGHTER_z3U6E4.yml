@@ -7,7 +7,27 @@ sort: 0
 system:
   description: <p>For the Crimson Slaughter, the maddening cries of tormented spirits can only be satiated by the spilling of blood.</p><p>When a CRIMSON SLAUGHTER Threat slays an enemy:</p><ul><li>Roll one D6. On a 5+, you gain 1 Ruin.</li><li>That Threat automatically passes Resolve tests until the end of the turn.</li></ul>
   group: LEGION
-effects: []
+effects:
+  - _id: plpbzfrwWGJPjwdg
+    name: Crimson Slaughter
+    img: modules/wng-core/assets/factions/chaos.svg
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Enemy Slain
+          trigger: manual
+          script: "[Script.CrimsonSlaEoq00m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: CrimsonSlaughter
+    _key: "!items.effects!z3U6E4TjSX4zgoz0.plpbzfrwWGJPjwdg"
 ownership:
   default: 0
 flags: {}

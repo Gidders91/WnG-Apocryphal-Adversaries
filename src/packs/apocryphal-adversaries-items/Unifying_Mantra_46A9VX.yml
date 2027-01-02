@@ -36,7 +36,52 @@ system:
     type: skill
     self: true
     specification: persuasion
-effects: []
+effects:
+  - _id: s0RjtTg7OSzKharj
+    name: Suffer Shock
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Item
+      scriptData:
+        - label: Suffer Shock
+          trigger: rollTest
+          script: "[Script.SufferShock00000]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: Invocations
+    _key: "!items.effects!46A9VXNfrPWqipKF.s0RjtTg7OSzKharj"
+  - _id: iZDYflLbM8SFR4wn
+    name: Unifying Mantra
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return !this.actor.hasKeyword(["T’AU EMPIRE","T'AU EMPIRE","T’AU","T'AU"]) || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Resolve and Conviction
+          trigger: prepareBaseData
+          script: "[Script.UnifyingMava900m]"
+          options: {}
+        - label: Ends on the Source's Next Turn
+          trigger: updateCombat
+          script: "[Script.UntilSourceTurn0]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: UnifyingMantra
+    _key: "!items.effects!46A9VXNfrPWqipKF.iZDYflLbM8SFR4wn"
 ownership:
   default: 0
 flags: {}

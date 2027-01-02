@@ -34,7 +34,28 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: NWxn9QexCcpNSIYV
+    name: Mont’ka
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return !this.actor.hasKeyword("FIRE CASTE") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Mont'ka
+          trigger: rollTest
+          script: "[Script.Montka000000000m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: Montka
+    _key: "!items.effects!mK22euAXHWAd9lTU.NWxn9QexCcpNSIYV"
 ownership:
   default: 0
 flags: {}

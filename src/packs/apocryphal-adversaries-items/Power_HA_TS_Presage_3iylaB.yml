@@ -52,7 +52,34 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: 9hvFB455jOtnIVtA
+    name: Presage
+    img: modules/wng-core/assets/icons/powers/power.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return !this.actor.hasKeyword("CHAOS") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Presage
+          trigger: dialog
+          script: "[Script.Presage00000000m]"
+          options:
+            hideScript: "[Script.Presage00000000h]"
+            activateScript: "[Script.Presage00000000a]"
+        - label: Ends on the Source's Next Turn
+          trigger: updateCombat
+          script: "[Script.UntilSourceTurn0]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: Presage
+    _key: "!items.effects!3iylaBMAEXqMnk6P.9hvFB455jOtnIVtA"
 ownership:
   default: 0
 flags: {}

@@ -7,7 +7,31 @@ sort: 0
 system:
   description: <p>Armageddon Steel Legions.</p><p>ARMAGEDDON regiments tend to have the @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.IWhfAEqyezLuBYh2]{Industrial Efficiency} Regimental Doctrine.</p>
   group: REGIMENT
-effects: []
+effects:
+  - _id: KONf6f9VpF4IawPy
+    name: Regimental Doctrine [Industrial Efficiency]
+    img: modules/wng-core/assets/factions/astra-militarum.svg
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Offer Its Doctrine
+          trigger: onCreate
+          script: "[Script.OfferDoctrine000]"
+          options: {}
+        - label: Add Its Doctrine
+          trigger: manual
+          script: "[Script.AddDoctrine00000]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: RegimentArmageddon
+    _key: "!items.effects!Pg22A2E2ss00QjcK.KONf6f9VpF4IawPy"
 ownership:
   default: 0
 flags: {}

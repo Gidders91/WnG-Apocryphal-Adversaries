@@ -10,7 +10,30 @@ system:
   requirements: ""
   description: <p>Whenever a PSYKER fails a skill test to use a psychic power within 18m of the Tyranid, the Psyker suffers 1d3 Mortal Wounds.</p>
   display: true
-effects: []
+effects:
+  - _id: NLZjN80HdkVC3jFx
+    name: Soul Hunger [Kronos]
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "18"
+        filter: return !this.actor.hasKeyword("PSYKER") || this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: 1d3 Mortal Wounds on a Failure
+          trigger: rollPowerTest
+          script: "[Script.SoulHunge1umxwVk]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: SoulHunger
+    _key: "!items.effects!V9ilSgWMYHYMm1ao.NLZjN80HdkVC3jFx"
 ownership:
   default: 0
 flags: {}

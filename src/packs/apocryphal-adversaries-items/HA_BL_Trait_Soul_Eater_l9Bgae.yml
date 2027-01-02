@@ -10,7 +10,31 @@ system:
   requirements: ""
   description: <p>BLACK LEGION only.</p><p>This Adversary may re-roll any ED which roll failures. Further, each time the Adversary inflicts a Critical Hit in melee, he heals 1d3 Wounds, and recovers Shock equal to the game’s Tier.</p>
   display: true
-effects: []
+effects:
+  - _id: tG9cTabdlGhk6SND
+    name: Soul-Eater [Black Legion]
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Soul-Eater [Black Legion]
+          trigger: rollTest
+          script: "[Script.SoulEater000000m]"
+          options: {}
+        - label: Heal on a Critical Hit
+          trigger: rollWeaponTest
+          script: "[Script.SoulEater000001m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: SoulEater
+    _key: "!items.effects!l9BgaeYPt0DKFwja.tG9cTabdlGhk6SND"
 ownership:
   default: 0
 flags: {}

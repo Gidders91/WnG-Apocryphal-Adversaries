@@ -34,7 +34,32 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: xLdm94f8DKVlQoZh
+    name: Insidious Whispers
+    img: modules/wng-core/assets/icons/abilities/chaos.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return !this.actor.hasKeyword("PSYKER");
+      scriptData:
+        - label: Complication on 1, 2 or 3
+          trigger: rollTest
+          script: "[Script.WarpInsidibnc00m]"
+          options: {}
+        - label: Until the End of the Round
+          trigger: endRound
+          script: "[Script.WarpInsidibnc01m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: WarpInsidiousWhispers
+    _key: "!items.effects!M70Ns9zIFz2AFCty.xLdm94f8DKVlQoZh"
 ownership:
   default: 0
 flags: {}

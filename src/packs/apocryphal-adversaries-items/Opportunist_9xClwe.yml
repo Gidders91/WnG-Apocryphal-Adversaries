@@ -10,7 +10,27 @@ system:
   requirements: ""
   description: <p>This Adversary adds 1 to Ruin each time an enemy PC, Adversary NPC, or Vehicle is killed/destroyed.</p>
   display: true
-effects: []
+effects:
+  - _id: 3zZXKQvd2Ixilxmt
+    name: Opportunist
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Enemy Killed
+          trigger: manual
+          script: "[Script.GainRuin00000000]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: Opportunist
+    _key: "!items.effects!TL9otFNFDEyfYrsr.3zZXKQvd2Ixilxmt"
 ownership:
   default: 0
 flags: {}

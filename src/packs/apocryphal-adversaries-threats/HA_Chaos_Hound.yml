@@ -391,7 +391,24 @@ items:
         - name: inflict
           rating: Bleeding
       upgrades: []
-    effects: []
+    effects:
+      - _id: ExF6SrMEtvMiBHTI
+        name: Bleeding
+        img: systems/wrath-and-glory/assets/icons/conditions/bleeding.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData: []
+        disabled: false
+        transfer: true
+        statuses:
+          - bleeding
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+        _key: "!actors.items.effects!ApB2Qe5fOAQd5DzR.cvNujTJzzu5ijmdr.ExF6SrMEtvMiBHTI"
     folder: null
     sort: 0
     ownership:
@@ -425,7 +442,29 @@ items:
       requirements: ""
       description: <p>When a Mob of Chaos Hounds make a melee attack, their damage is increased by +2ED.</p>
       display: true
-    effects: []
+    effects:
+      - _id: kI1qJEMnDrfqO7cf
+        name: Pack of Hounds
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Pack of Hounds
+              trigger: dialog
+              script: "[Script.PackOfHounds000m]"
+              options:
+                hideScript: "[Script.PackOfHounds000h]"
+                activateScript: "[Script.PackOfHounds000a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PackOfHounds
+        _key: "!actors.items.effects!ApB2Qe5fOAQd5DzR.zmVGY10P0XDlwwt0.kI1qJEMnDrfqO7cf"
     folder: null
     sort: 0
     ownership:
@@ -509,7 +548,33 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: vAX5D1U6ycyXpAIW
+        name: Pounce
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Pounce (Prone)
+              trigger: dialog
+              script: ""
+              options:
+                hideScript: "[Script.Pounce000000000h]"
+                submissionScript: "[Script.Pounce000000000s]"
+            - label: Prone
+              trigger: applyDamage
+              script: "[Script.Pounce000000001m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Pounce
+        _key: "!actors.items.effects!ApB2Qe5fOAQd5DzR.VE5ukPObvylCqJwZ.vAX5D1U6ycyXpAIW"
     folder: null
     sort: 0
     ownership:

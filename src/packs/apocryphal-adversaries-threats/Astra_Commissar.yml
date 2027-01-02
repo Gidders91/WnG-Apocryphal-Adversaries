@@ -641,7 +641,34 @@ items:
       requirements: ""
       description: <p>An ASTRA MILITARUM OFFICER within 6m may re-roll any failures on Resolve or Conviction tests.</p>
       display: true
-    effects: []
+    effects:
+      - _id: FU3bTfAAn0VLPm10
+        name: Political Officer
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "6"
+            filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.hasKeyword("OFFICER") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Political Officer
+              trigger: rollTest
+              script: "[Script.PoliticalxJqIqKr]"
+              options: {}
+            - label: Political Officer
+              trigger: rollTest
+              script: "[Script.PoliticalxJqAPUG]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PoliticalOfficer
+        _key: "!actors.items.effects!YAJOTcKSzsn1t09s.2x5FhPtmSkvSmDPm.FU3bTfAAn0VLPm10"
     folder: null
     sort: 0
     ownership:
@@ -928,7 +955,39 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: enKVdFPnkpD2Vkrt
+        name: At All Costs!
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Until the Start of Its Next Turn
+              trigger: startTurn
+              script: "[Script.AtAllCosts00000m]"
+              options: {}
+          changes:
+            - key: system.combat.resilience.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+            - key: system.combat.determination.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AtAllCosts
+        _key: "!actors.items.effects!YAJOTcKSzsn1t09s.iNFpqBAh6M1mgme3.enKVdFPnkpD2Vkrt"
     folder: null
     sort: 4
     ownership:
@@ -969,7 +1028,39 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: mNqgBV1hYFnUpNOW
+        name: Show Them Steel, Show Them Contempt!
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Until the Start of Its Next Turn
+              trigger: startTurn
+              script: "[Script.ShowThemSteel00m]"
+              options: {}
+          changes:
+            - key: system.combat.resolve.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+            - key: system.combat.conviction.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ShowThemSteel
+        _key: "!actors.items.effects!YAJOTcKSzsn1t09s.3cERZT39yt8cEJUL.mNqgBV1hYFnUpNOW"
     folder: null
     sort: 5
     ownership:
@@ -1010,7 +1101,36 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: Eo9b2vyTlXiIYff3
+        name: Remain Vigilant!
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Awareness Test
+              trigger: immediate
+              script: "[Script.RemainVigiW5f00m]"
+              options: {}
+            - label: Passive Awareness
+              trigger: prepareBaseData
+              script: "[Script.RemainVigiW5f01m]"
+              options: {}
+            - label: Until the Start of Its Next Turn
+              trigger: startTurn
+              script: "[Script.RemainVigiW5f02m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: RemainVigilant
+        _key: "!actors.items.effects!YAJOTcKSzsn1t09s.ojSzRlbDA5aUu3jM.Eo9b2vyTlXiIYff3"
     folder: null
     sort: 6
     ownership:

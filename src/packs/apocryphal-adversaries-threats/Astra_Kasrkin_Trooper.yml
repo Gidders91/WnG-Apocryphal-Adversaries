@@ -315,7 +315,31 @@ items:
     system:
       description: <p>Of a Cadian regiment.</p><p>CADIAN regiments tend to have the @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.sfggtkDpqhocxZaW]{Born Soldiers} Regimental Doctrine.</p>
       group: REGIMENT
-    effects: []
+    effects:
+      - _id: W522HQCAw9TUl78g
+        name: Regimental Doctrine [Born Soldiers]
+        img: modules/wng-core/assets/factions/astra-militarum.svg
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Offer Its Doctrine
+              trigger: onCreate
+              script: "[Script.OfferDoctrine000]"
+              options: {}
+            - label: Add Its Doctrine
+              trigger: manual
+              script: "[Script.AddDoctrine00000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: RegimentCadian
+        _key: "!actors.items.effects!5SKoVSUweKQpzY7d.j35QblG6OWcwkwaR.W522HQCAw9TUl78g"
     folder: null
     sort: 0
     ownership:
@@ -573,7 +597,27 @@ items:
       requirements: ""
       description: <p>Each time this Threat shifts an Exalted Icon for damage when making an attack, it adds +2 ED rather than +1.</p>
       display: true
-    effects: []
+    effects:
+      - _id: G7IY91T4WI7I4Che
+        name: Storm Trooper
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Extra Damage
+              trigger: preComputeDamage
+              script: "[Script.StormTrooper000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: StormTrooper
+        _key: "!actors.items.effects!5SKoVSUweKQpzY7d.xB4pUU0ImwPKdTfm.G7IY91T4WI7I4Che"
     folder: null
     sort: 0
     ownership:
@@ -590,7 +634,27 @@ items:
       requirements: ""
       description: <p>Select one Regimental Doctrine, other than Born Warriors. That doctrine applies to the Kasrkin in addition to any other Doctrines in play.</p>
       display: true
-    effects: []
+    effects:
+      - _id: igVvkHsNShcs1SY8
+        name: Warrior Elites
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Choose a Regimental Doctrine
+              trigger: manual
+              script: "[Script.WarriorElites00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: WarriorElites
+        _key: "!actors.items.effects!5SKoVSUweKQpzY7d.IFBPoH6FMGjzEnpI.igVvkHsNShcs1SY8"
     folder: null
     sort: 0
     ownership:
@@ -631,7 +695,33 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 9ZeAuRJtkwC4DkGM
+        name: Overcharged Las-Cells
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Overcharged Las-Cells (1 Ruin)
+              trigger: dialog
+              script: ""
+              options:
+                hideScript: "[Script.OverchargeP7c00h]"
+                submissionScript: "[Script.OverchargeP7c00s]"
+            - label: Mortal (1)
+              trigger: preApplyDamage
+              script: "[Script.OverchargeP7c01m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: OverchargedLasCells
+        _key: "!actors.items.effects!5SKoVSUweKQpzY7d.qEumvqdEf4CfJkan.9ZeAuRJtkwC4DkGM"
     folder: null
     sort: 0
     ownership:

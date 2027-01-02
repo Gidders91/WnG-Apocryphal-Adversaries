@@ -327,7 +327,31 @@ items:
     system:
       description: <p>Of the Death Korps of Krieg.</p><p>KRIEG regiments tend to have the @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.ZPYJD1Iv1JHeLGjp]{Cult of Sacrifice} Regimental Doctrine.</p>
       group: REGIMENT
-    effects: []
+    effects:
+      - _id: NZh6lBUnd5ITpyiz
+        name: Regimental Doctrine [Cult of Sacrifice]
+        img: modules/wng-core/assets/factions/astra-militarum.svg
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Offer Its Doctrine
+              trigger: onCreate
+              script: "[Script.OfferDoctrine000]"
+              options: {}
+            - label: Add Its Doctrine
+              trigger: manual
+              script: "[Script.AddDoctrine00000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: RegimentKrieg
+        _key: "!actors.items.effects!0iU6mlpMWzJWDsn7.Fy9gUitW6pJU9Nw8.NZh6lBUnd5ITpyiz"
     folder: null
     sort: 0
     ownership:
@@ -535,7 +559,24 @@ items:
         - name: assault
         - name: flamer
       upgrades: []
-    effects: []
+    effects:
+      - _id: jiw7W8gZbLEujIda
+        name: On Fire
+        img: systems/wrath-and-glory/assets/icons/conditions/onfire.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData: []
+        disabled: false
+        transfer: true
+        statuses:
+          - onfire
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+        _key: "!actors.items.effects!0iU6mlpMWzJWDsn7.T2I3LCnwKVS32dux.jiw7W8gZbLEujIda"
     folder: null
     sort: 0
     ownership:
@@ -791,7 +832,33 @@ items:
       requirements: ""
       description: <p>This Threat suffers no penalties for being Wounded. Further, when making a Resolve Test, this Threat automatically succeeds if a Wrath Critical is rolled.</p>
       display: true
-    effects: []
+    effects:
+      - _id: XgWpqcwO4AD3GZGk
+        name: Grim Demeanour
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ignore Wounded Penalty
+              trigger: dialog
+              script: "[Script.IgnoreWounded000]"
+              options:
+                hideScript: "[Script.NotWounded000000]"
+                activateScript: "[Script.IsWounded0000000]"
+            - label: Succeeds on a Wrath Critical
+              trigger: rollTest
+              script: "[Script.SucceedOnCritv5t]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: GrimDemeanour
+        _key: "!actors.items.effects!0iU6mlpMWzJWDsn7.6FcofWltFf5yufF4.XgWpqcwO4AD3GZGk"
     folder: null
     sort: 0
     ownership:
@@ -832,7 +899,30 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: ew3jAkdQ49O5MJ2P
+        name: Entrench
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Entrench
+              trigger: dialog
+              script: "[Script.Entrench0000000m]"
+              options:
+                hideScript: "[Script.Entrench0000000h]"
+                activateScript: "[Script.Entrench0000000a]"
+                targeter: true
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Entrench
+        _key: "!actors.items.effects!0iU6mlpMWzJWDsn7.aqbPV4D48i0eyJCy.ew3jAkdQ49O5MJ2P"
     folder: null
     sort: 0
     ownership:
@@ -873,7 +963,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: VxWEHVhANgGxHyIf
+        name: Human Waves
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Failed Resolve
+              trigger: rollTest
+              script: "[Script.HumanWaves00000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: HumanWaves
+        _key: "!actors.items.effects!0iU6mlpMWzJWDsn7.T3K0uyznCwUsudMR.VxWEHVhANgGxHyIf"
     folder: null
     sort: 0
     ownership:
@@ -914,7 +1024,29 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: m5Iuf2K5SbQdT0LC
+        name: Bring It Down!
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Bring It Down!
+              trigger: dialog
+              script: "[Script.BringItDown0000m]"
+              options:
+                hideScript: "[Script.BringItDown0000h]"
+                activateScript: "[Script.BringItDown0000a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: BringItDown
+        _key: "!actors.items.effects!0iU6mlpMWzJWDsn7.IZX5tgGNEnNUMhNs.m5Iuf2K5SbQdT0LC"
     folder: null
     sort: 0
     ownership:

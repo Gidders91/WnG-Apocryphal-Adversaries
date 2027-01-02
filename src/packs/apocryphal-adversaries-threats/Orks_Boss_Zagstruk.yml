@@ -302,7 +302,27 @@ items:
     system:
       description: <p>When Zagstruk makes a melee attack and rolls 1 or more Exalted Icons on the test, roll an additional die for each Exalted Icon rolled. These extra dice cannot themselves generate more dice.</p>
       group: CLAN
-    effects: []
+    effects:
+      - _id: 5SZz7l4POA6atVng
+        name: Goff
+        img: modules/wng-core/assets/factions/orks.svg
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Roll Again on 6
+              trigger: rollWeaponTest
+              script: "[Script.ExaltedMeleeDice]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ClanGoffs
+        _key: "!actors.items.effects!G0OonDojZ48F6F5O.ytfo3a4DQurAanIf.5SZz7l4POA6atVng"
     folder: null
     sort: 0
     ownership:
@@ -541,7 +561,28 @@ items:
       requirements: ""
       description: <p>Once a mob of Orks builds up a good head of steam, their sheer momentum carries them into the fight like a green avalanche.</p><p>Once a mob of Orks builds up a good head of steam, their sheer momentum carries them into the fight like a green avalanche. The Threat adds +1 to its Speed when it takes the Charge action. Further, if the Threat begins its turn Engaged, then it adds +2 damage to its melee attacks.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 8VFWOBS2w7QRo5bd
+        name: "'Ere We Go!"
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Began Turn Engaged
+              trigger: dialog
+              script: "[Script.EreWeGo00000000m]"
+              options:
+                hideScript: "[Script.NotMelee00000000]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: EreWeGo
+        _key: "!actors.items.effects!G0OonDojZ48F6F5O.RwVMbUc5jaYTke0E.8VFWOBS2w7QRo5bd"
     folder: null
     sort: 0
     ownership:
@@ -575,7 +616,29 @@ items:
       requirements: ""
       description: <p>Nothing aids accuracy like the simple expedient of firing so many shots that you just can’t miss.</p><p>Nothing aids accuracy like the simple expedient of firing so many shots that you just can’t miss. When the Threat makes a ranged attack at an enemy within Short range, add bonus dice equal to the weapon’s Salvo rating to the attack.</p>
       display: true
-    effects: []
+    effects:
+      - _id: sVllySMkvabnxSlS
+        name: Dakka! Dakka! Dakka!
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Dakka! Dakka! Dakka!
+              trigger: dialog
+              script: "[Script.DakkaDakkakxy00m]"
+              options:
+                hideScript: "[Script.NotRanged0000000]"
+                activateScript: "[Script.DakkaDakkakxy00a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DakkaDakkaDakka
+        _key: "!actors.items.effects!G0OonDojZ48F6F5O.sTsHJHuwRqJa2ifp.sVllySMkvabnxSlS"
     folder: null
     sort: 0
     ownership:
@@ -592,7 +655,30 @@ items:
       requirements: ""
       description: <p>Allied GOFF Stormboyz within 9m of Zagstruk may re-roll all failures on Resolve tests.</p>
       display: true
-    effects: []
+    effects:
+      - _id: xdkrGFol4mGwfdiO
+        name: Drill Boss
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "9"
+            filter: return !/^stormboy/i.test(this.actor.name);
+          scriptData:
+            - label: Drill Boss
+              trigger: rollTest
+              script: "[Script.DrillBoss0007r3e]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DrillBoss
+        _key: "!actors.items.effects!G0OonDojZ48F6F5O.x9WRTXX4S7pBEOzD.xdkrGFol4mGwfdiO"
     folder: null
     sort: 0
     ownership:
@@ -626,7 +712,29 @@ items:
       requirements: ""
       description: <p>The more Orks in one place, the more the Waaagh! energy flows, and the more fearless they all become.</p><p>Ork Mobs gain 1 Icon on all Resolve tests for every 10 Orks in the Mob.</p>
       display: true
-    effects: []
+    effects:
+      - _id: DPBR7TLAsOor3hnT
+        name: Mob Rule
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Mob Rule
+              trigger: dialog
+              script: "[Script.MobRule00000000m]"
+              options:
+                hideScript: "[Script.MobRule00000000h]"
+                activateScript: "[Script.MobRule00000000a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MobRule
+        _key: "!actors.items.effects!G0OonDojZ48F6F5O.bETEbAfUED7qKnsn.DPBR7TLAsOor3hnT"
     folder: null
     sort: 0
     ownership:
@@ -643,7 +751,29 @@ items:
       requirements: ""
       description: <p>The Warboss reduces the Multi-Attack penalty by 2DN, as though he had the Dual Wield talent.</p>
       display: true
-    effects: []
+    effects:
+      - _id: uMzSFxaahjBjIwP7
+        name: Unbridled Violence
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Reduced Multi-Attack Penalty
+              trigger: dialog
+              script: "[Script.MultiAttackLess2]"
+              options:
+                hideScript: "[Script.NotMulti00000000]"
+                activateScript: "[Script.IsMulti000000000]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: UnbridledViolence
+        _key: "!actors.items.effects!G0OonDojZ48F6F5O.umeMzNuPom9NGjAv.uMzSFxaahjBjIwP7"
     folder: null
     sort: 0
     ownership:
@@ -686,7 +816,29 @@ items:
         type: skill
         self: true
         specification: pilot
-    effects: []
+    effects:
+      - _id: TOfQBmu4YZOYS1O7
+        name: Prone
+        img: systems/wrath-and-glory/assets/icons/conditions/prone.svg
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("prone");
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ThunderousImpact
+        _key: "!actors.items.effects!G0OonDojZ48F6F5O.TEX33lMXivuLbqep.TOfQBmu4YZOYS1O7"
     folder: null
     sort: 0
     ownership:
@@ -727,7 +879,33 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 2LmFCMPkquK1uAU0
+        name: Cybork Body
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDetermi2jU]"
+              options: {}
+            - label: Ignore Shock
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds, DetIgnoreShock
+        _key: "!actors.items.effects!G0OonDojZ48F6F5O.ctcUZZTnDn1MUIV0.2LmFCMPkquK1uAU0"
     folder: null
     sort: 0
     ownership:

@@ -363,7 +363,27 @@ items:
       base: 0
       traits: []
       invulnerable: true
-    effects: []
+    effects:
+      - _id: ZcSUB7SK9K5SiuIc
+        name: Daemonic Aura [+1 vs ranged]
+        img: modules/wng-core/assets/icons/armour/armour.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Daemonic Aura
+              trigger: preTakeDamage
+              script: "[Script.RangedResilience]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DaemonicAura1
+        _key: "!actors.items.effects!A3xslqpBP3VYjmvR.OTBd0Ruq7QP4YfUy.ZcSUB7SK9K5SiuIc"
     folder: null
     sort: 0
     ownership:
@@ -473,7 +493,27 @@ items:
       requirements: ""
       description: <p>The Threat may re-roll any dice which roll Failures on attacks and ED against targets of the AELDARI or DRUKHARI species.</p>
       display: true
-    effects: []
+    effects:
+      - _id: FZTVjdnzB78kXG9g
+        name: She Who Thirsts
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: She Who Thirsts
+              trigger: rollTest
+              script: "[Script.SheWhoThirsts00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SheWhoThirsts
+        _key: "!actors.items.effects!A3xslqpBP3VYjmvR.HCP8syCX4AVNkKLp.FZTVjdnzB78kXG9g"
     folder: null
     sort: 0
     ownership:
@@ -524,7 +564,27 @@ items:
       requirements: ""
       description: <p>While friendly SLAANESH DAEMON Troops are within 6m, it may re-roll any ED which roll a 1.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 0b4H63qxEyZArIpx
+        name: Herald of Slaanesh
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Herald of Slaanesh
+              trigger: rollTest
+              script: "[Script.HeraldReroll000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: HeraldReroll
+        _key: "!actors.items.effects!A3xslqpBP3VYjmvR.ymYBV40gkfAaudNm.0b4H63qxEyZArIpx"
     folder: null
     sort: 0
     ownership:
@@ -541,7 +601,30 @@ items:
       requirements: ""
       description: <p>Any ranged attack against this Threat, or any vehicle it is piloting, suffers +2 DN.</p>
       display: true
-    effects: []
+    effects:
+      - _id: oxqUt8LpNJ8XtpXm
+        name: Evasive Speed
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ranged Attack
+              trigger: dialog
+              script: "[Script.EvasiveSpeed000m]"
+              options:
+                hideScript: "[Script.NotRanged0000000]"
+                activateScript: "[Script.IsRanged00000000]"
+                targeter: true
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: EvasiveSpeed
+        _key: "!actors.items.effects!A3xslqpBP3VYjmvR.9x8Vv0sPA7TzXLGM.oxqUt8LpNJ8XtpXm"
     folder: null
     sort: 0
     ownership:
@@ -642,7 +725,29 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: Yvt5JMo6cfN6h0oV
+        name: Dance of Death
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Dance of Death
+              trigger: dialog
+              script: "[Script.DanceOfDeath400m]"
+              options:
+                hideScript: "[Script.DanceOfDeath400h]"
+                activateScript: "[Script.DanceOfDeath400a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DanceOfDeath4
+        _key: "!actors.items.effects!A3xslqpBP3VYjmvR.SSpriQw4SNFHgcXf.Yvt5JMo6cfN6h0oV"
     folder: null
     sort: 0
     ownership:
@@ -683,7 +788,33 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: DgJDW3FvgfylW7aT
+        name: Tormentbringer
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+          scriptData:
+            - label: Herald's Song
+              trigger: dialog
+              script: "[Script.HeraldsSong0000m]"
+              options:
+                hideScript: "[Script.NotMelee00000000]"
+                activateScript: "[Script.IsMelee000000000]"
+            - label: Ends on the Herald's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: HeraldsSong
+        _key: "!actors.items.effects!A3xslqpBP3VYjmvR.t6P5FnA6dSQB1A0b.DgJDW3FvgfylW7aT"
     folder: null
     sort: 0
     ownership:
@@ -847,7 +978,33 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 1Vdx6zjbv6r6Zdeg
+        name: Determination
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ignore Shock
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDetermi2jU]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DaemonicAuraShock, DetMortalWounds
+        _key: "!actors.items.effects!A3xslqpBP3VYjmvR.5A5lLLJBIe4SRRDC.1Vdx6zjbv6r6Zdeg"
     folder: null
     sort: 0
     ownership:

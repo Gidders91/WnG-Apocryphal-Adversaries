@@ -10,7 +10,58 @@ system:
   requirements: ""
   description: <p>This Adversary is Frenzied and adds +1 to Speed when it Sprints or Charges. Further, all KHORNE DAEMONS within 8m are also Frenzied and also add +1 to their Speed when they Sprint or Charge.</p>
   display: true
-effects: []
+effects:
+  - _id: 2IbjdR9QSdjAlnxv
+    name: Frenzied
+    img: systems/wrath-and-glory/assets/icons/conditions/frenzied.svg
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        selfOnly: true
+        testIndependent: true
+      scriptData:
+        - label: Add Condition
+          trigger: immediate
+          script: |-
+            await this.actor.addCondition("frenzied");
+            return false;
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: RageIncarnate
+    _key: "!items.effects!gYgkWC5J0u5Pm7jE.2IbjdR9QSdjAlnxv"
+  - _id: f29baEUUz51JFrUD
+    name: Frenzied
+    img: systems/wrath-and-glory/assets/icons/conditions/frenzied.svg
+    type: base
+    system:
+      transferData:
+        type: area
+        documentType: Actor
+        area:
+          radius: "8"
+          duration: instantaneous
+        filter: return !this.actor.hasKeyword("KHORNE") || !this.actor.hasKeyword("DAEMON")
+        testIndependent: true
+      scriptData:
+        - label: Add Condition
+          trigger: immediate
+          script: |-
+            await this.actor.addCondition("frenzied");
+            return false;
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: RageIncarnate
+    _key: "!items.effects!gYgkWC5J0u5Pm7jE.f29baEUUz51JFrUD"
 ownership:
   default: 0
 flags: {}

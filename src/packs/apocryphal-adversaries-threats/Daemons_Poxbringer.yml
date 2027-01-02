@@ -363,7 +363,27 @@ items:
       base: 0
       traits: []
       invulnerable: true
-    effects: []
+    effects:
+      - _id: KxOSKyxTpNTjG4xe
+        name: Daemonic Aura [+1 vs ranged]
+        img: modules/wng-core/assets/icons/armour/armour.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Daemonic Aura
+              trigger: preTakeDamage
+              script: "[Script.RangedResilience]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DaemonicAura1
+        _key: "!actors.items.effects!WrHCdAUy6Sbj4kDC.jRYvgETO1oRZdmGN.KxOSKyxTpNTjG4xe"
     folder: null
     sort: 0
     ownership:
@@ -413,7 +433,25 @@ items:
           rating: "1"
         - name: parry
       upgrades: []
-    effects: []
+    effects:
+      - _id: rXE1V4kDLNPEMBh3
+        name: Poisoned [7]
+        img: systems/wrath-and-glory/assets/icons/conditions/poisoned.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+            filter: "if (args.documentName == \"Actor\") return args.addCondition(\"poisoned\", {\"wrath-and-glory\": {value: 7}}).then(() => true);"
+          scriptData: []
+        disabled: false
+        transfer: true
+        statuses:
+          - poisoned
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+        _key: "!actors.items.effects!WrHCdAUy6Sbj4kDC.HBDY4QVnfaCxcSBy.rXE1V4kDLNPEMBh3"
     folder: null
     sort: 0
     ownership:
@@ -464,7 +502,27 @@ items:
       requirements: ""
       description: <p>While friendly NURGLE DAEMON Troops are within 6m, it may re-roll any ED which roll a 1.</p>
       display: true
-    effects: []
+    effects:
+      - _id: zRDBZPr6uTovkm5z
+        name: Herald of Nurgle
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Herald of Nurgle
+              trigger: rollTest
+              script: "[Script.HeraldReroll000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: HeraldReroll
+        _key: "!actors.items.effects!WrHCdAUy6Sbj4kDC.DES3PSQ7IwdeKzvx.zRDBZPr6uTovkm5z"
     folder: null
     sort: 0
     ownership:
@@ -481,7 +539,47 @@ items:
       requirements: ""
       description: <p>Any character Poisoned by a Daemon of NURGLE suffers 1 Mortal Wound at the start of each of their turns.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 9QyZwnMCiLsN0Iwf
+        name: Pestilential
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Poisoned Targets
+              trigger: applyDamage
+              script: "[Script.ApplyPoisonRider]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Pestilential
+        _key: "!actors.items.effects!WrHCdAUy6Sbj4kDC.DzK0FxCa1bNOIdyq.9QyZwnMCiLsN0Iwf"
+      - _id: mKk45QZiw4w84LA3
+        name: Pestilential [1]
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: other
+            documentType: Actor
+          scriptData:
+            - label: Pestilential
+              trigger: startTurn
+              script: "[Script.PoisonRider00000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Pestilential
+        _key: "!actors.items.effects!WrHCdAUy6Sbj4kDC.DzK0FxCa1bNOIdyq.mKk45QZiw4w84LA3"
     folder: null
     sort: 0
     ownership:
@@ -565,7 +663,31 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: m5wr9dEctZrW7rDL
+        name: Poxbringer
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+          scriptData:
+            - label: Extra Damage
+              trigger: preComputeDamage
+              script: "[Script.ChampionOr3JX00m]"
+              options: {}
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ChampionOrders
+        _key: "!actors.items.effects!WrHCdAUy6Sbj4kDC.2uB76CNYtlhNEVnd.m5wr9dEctZrW7rDL"
     folder: null
     sort: 0
     ownership:
@@ -729,7 +851,33 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: wsKjzroCLuhJxEbw
+        name: Determination
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDetermi2jU]"
+              options: {}
+            - label: Ignore Shock
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds, DetIgnoreShock
+        _key: "!actors.items.effects!WrHCdAUy6Sbj4kDC.yNxjv8FVXwp1lzYE.wsKjzroCLuhJxEbw"
     folder: null
     sort: 0
     ownership:

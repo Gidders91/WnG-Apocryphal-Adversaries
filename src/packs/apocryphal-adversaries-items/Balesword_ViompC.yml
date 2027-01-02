@@ -41,7 +41,25 @@ system:
       rating: Poisoned 4
     - name: parry
   upgrades: []
-effects: []
+effects:
+  - _id: PK6MzVeE9X88Rd1J
+    name: Poisoned [4]
+    img: systems/wrath-and-glory/assets/icons/conditions/poisoned.svg
+    type: base
+    system:
+      transferData:
+        type: damage
+        documentType: Actor
+        filter: "if (args.documentName == \"Actor\") return args.addCondition(\"poisoned\", {\"wrath-and-glory\": {value: 4}}).then(() => true);"
+      scriptData: []
+    disabled: false
+    transfer: true
+    statuses:
+      - poisoned
+    flags:
+      wng-apocryphal-adversaries:
+        automation: Inflict
+    _key: "!items.effects!ViompCdeigN4YyXV.PK6MzVeE9X88Rd1J"
 ownership:
   default: 0
 flags: {}

@@ -302,7 +302,31 @@ items:
     system:
       description: <p>When Badrukk kills an enemy, all other FREEBOOTER ORKS within 25 metres add +Tier dice to their attacks for the rest of the round.</p>
       group: CLAN
-    effects: []
+    effects:
+      - _id: BmCV3Pir0tE4aMjD
+        name: Freebooter
+        img: modules/wng-core/assets/factions/orks.svg
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "25"
+            filter: return !this.actor.hasKeyword(["FREEBOOTER", "FREEBOOTERZ"])
+          scriptData:
+            - label: Leader Killed an Enemy This Round
+              trigger: dialog
+              script: "[Script.Freebooter00J4WI]"
+              options:
+                hideScript: "[Script.NotAttack0000000]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Freebooter
+        _key: "!actors.items.effects!g2pZDWvyfUr3www0.L9kNHmdFCo4inuYx.BmCV3Pir0tE4aMjD"
     folder: null
     sort: 0
     ownership:
@@ -543,7 +567,28 @@ items:
       requirements: ""
       description: <p>Once a mob of Orks builds up a good head of steam, their sheer momentum carries them into the fight like a green avalanche.</p><p>Once a mob of Orks builds up a good head of steam, their sheer momentum carries them into the fight like a green avalanche. The Threat adds +1 to its Speed when it takes the Charge action. Further, if the Threat begins its turn Engaged, then it adds +2 damage to its melee attacks.</p>
       display: true
-    effects: []
+    effects:
+      - _id: wtNAsGJtrXAbFTcJ
+        name: "'Ere We Go!"
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Began Turn Engaged
+              trigger: dialog
+              script: "[Script.EreWeGo00000000m]"
+              options:
+                hideScript: "[Script.NotMelee00000000]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: EreWeGo
+        _key: "!actors.items.effects!g2pZDWvyfUr3www0.RDvzxitlka9qbUhi.wtNAsGJtrXAbFTcJ"
     folder: null
     sort: 0
     ownership:
@@ -577,7 +622,30 @@ items:
       requirements: ""
       description: <p>Allied FREEBOOTER ORKS within 6m of Badrukk may re-roll 1s on all attacks.</p>
       display: true
-    effects: []
+    effects:
+      - _id: bwo5EqVZ0iHdfsGw
+        name: Da Flashiest Git
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "6"
+            filter: return !this.actor.hasKeyword(["FREEBOOTER", "FREEBOOTERZ"])
+          scriptData:
+            - label: Da Flashiest Git
+              trigger: rollTest
+              script: "[Script.DaFlashieaQW6bgV]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DaFlashiestGit
+        _key: "!actors.items.effects!g2pZDWvyfUr3www0.Af13GG6b0jQUVBHR.bwo5EqVZ0iHdfsGw"
     folder: null
     sort: 0
     ownership:
@@ -594,7 +662,29 @@ items:
       requirements: ""
       description: <p>Nothing aids accuracy like the simple expedient of firing so many shots that you just can’t miss.</p><p>Nothing aids accuracy like the simple expedient of firing so many shots that you just can’t miss. When the Threat makes a ranged attack at an enemy within Short range, add bonus dice equal to the weapon’s Salvo rating to the attack.</p>
       display: true
-    effects: []
+    effects:
+      - _id: O7jjaYNA7UU0RFYT
+        name: Dakka! Dakka! Dakka!
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Dakka! Dakka! Dakka!
+              trigger: dialog
+              script: "[Script.DakkaDakkakxy00m]"
+              options:
+                hideScript: "[Script.NotRanged0000000]"
+                activateScript: "[Script.DakkaDakkakxy00a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DakkaDakkaDakka
+        _key: "!actors.items.effects!g2pZDWvyfUr3www0.YBmr1VZj6tMhuuZT.O7jjaYNA7UU0RFYT"
     folder: null
     sort: 0
     ownership:
@@ -611,7 +701,55 @@ items:
       requirements: ""
       description: <p>Enemies within 3m of Badrukk add +1 to the DN to all Resolve tests. FREEBOOTER ORKS within 6m of Badrukk add +1 to their Resolve.</p>
       display: true
-    effects: []
+    effects:
+      - _id: SZZD5HEVPeQ4Scdd
+        name: Killer Reputation (Enemies)
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "3"
+            filter: return this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Killer Reputation
+              trigger: dialog
+              script: "[Script.KillerRepw8QRsxK]"
+              options:
+                hideScript: "[Script.NotResolve000000]"
+                activateScript: "[Script.IsResolve0000000]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: KillerReputation
+        _key: "!actors.items.effects!g2pZDWvyfUr3www0.ZqpAiBJc6LTOmvXj.SZZD5HEVPeQ4Scdd"
+      - _id: 6IYRi2vXXxUw62si
+        name: Killer Reputation (Freebooterz)
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "6"
+            filter: return !this.actor.hasKeyword(["FREEBOOTER", "FREEBOOTERZ"])
+          scriptData:
+            - label: Resolve
+              trigger: prePrepareDerivedData
+              script: "[Script.KillerRep3QnV2EY]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: KillerReputation
+        _key: "!actors.items.effects!g2pZDWvyfUr3www0.ZqpAiBJc6LTOmvXj.6IYRi2vXXxUw62si"
     folder: null
     sort: 0
     ownership:
@@ -628,7 +766,29 @@ items:
       requirements: ""
       description: <p>The more Orks in one place, the more the Waaagh! energy flows, and the more fearless they all become.</p><p>Ork Mobs gain 1 Icon on all Resolve tests for every 10 Orks in the Mob.</p>
       display: true
-    effects: []
+    effects:
+      - _id: e5roV3WfqgMGo60O
+        name: Mob Rule
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Mob Rule
+              trigger: dialog
+              script: "[Script.MobRule00000000m]"
+              options:
+                hideScript: "[Script.MobRule00000000h]"
+                activateScript: "[Script.MobRule00000000a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MobRule
+        _key: "!actors.items.effects!g2pZDWvyfUr3www0.1KxYq3aVu96v9mRz.e5roV3WfqgMGo60O"
     folder: null
     sort: 0
     ownership:
@@ -645,7 +805,29 @@ items:
       requirements: ""
       description: <p>Badrukk reduces the Multi-Attack penalty by 2DN, as though he had the Dual Wield talent.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 3j4eng003LmdfWEy
+        name: Unbridled Violence
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Reduced Multi-Attack Penalty
+              trigger: dialog
+              script: "[Script.MultiAttackLess2]"
+              options:
+                hideScript: "[Script.NotMulti00000000]"
+                activateScript: "[Script.IsMulti000000000]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: UnbridledViolence
+        _key: "!actors.items.effects!g2pZDWvyfUr3www0.pCWhze6VRzKUlodb.3j4eng003LmdfWEy"
     folder: null
     sort: 0
     ownership:
@@ -688,7 +870,51 @@ items:
         type: skill
         self: true
         specification: ballisticSkill
-    effects: []
+    effects:
+      - _id: AmTQJMQI9pcA8oph
+        name: DAKKA!
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Item
+          scriptData:
+            - label: DN Equal to the Target's Resolve
+              trigger: dialog
+              script: "[Script.AgainstResolve00]"
+              options:
+                hideScript: "[Script.NoResolve0000000]"
+                activateScript: "[Script.PinningDakka000a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PinningDakka
+        _key: "!actors.items.effects!g2pZDWvyfUr3www0.rVPwjypwsRS0xFrn.AmTQJMQI9pcA8oph"
+      - _id: c0vJk2b4RAyRm3qA
+        name: Pinned
+        img: systems/wrath-and-glory/assets/icons/conditions/pinned.svg
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("pinned");
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PinningDakka
+        _key: "!actors.items.effects!g2pZDWvyfUr3www0.rVPwjypwsRS0xFrn.c0vJk2b4RAyRm3qA"
     folder: null
     sort: 0
     ownership:
@@ -770,7 +996,37 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 8CVM1Jvgx7obox5i
+        name: Dead 'Ard
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Dead 'Ard
+              trigger: dialog
+              script: "[Script.DeadArd00000000m]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDetermi2jU]"
+              options: {}
+            - label: Recover Shock
+              trigger: takeDamage
+              script: "[Script.RecoverShock0000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DeadArd, DetMortalWounds, DetRecoverShock
+        _key: "!actors.items.effects!g2pZDWvyfUr3www0.D2JkVBYoFdthlKSj.8CVM1Jvgx7obox5i"
     folder: null
     sort: 0
     ownership:

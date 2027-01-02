@@ -10,7 +10,58 @@ system:
   requirements: ""
   description: <p>This Threat, and any allied ASTRA MILITARUM Threats within 3m, increase their Resilience by +2, and their Resilience is Invulnerable.</p>
   display: true
-effects: []
+effects:
+  - _id: THd53FjXibDcOyJI
+    name: Deathmask of Ollanius
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "3"
+        filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Resilience
+          trigger: prePrepareDerivedData
+          script: "[Script.Deathmask63Z78R4]"
+          options: {}
+        - label: Ignore AP
+          trigger: preTakeDamage
+          script: "[Script.Deathmask63ZO5V4]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: DeathmaskOfOllanius
+    _key: "!items.effects!x82R7WjHUnzT5eN6.THd53FjXibDcOyJI"
+  - _id: 8BT1gj13SWxJXFLq
+    name: Deathmask of Ollanius
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Resilience
+          trigger: prePrepareDerivedData
+          script: "[Script.Deathmask63Z78R4]"
+          options: {}
+        - label: Ignore AP
+          trigger: preTakeDamage
+          script: "[Script.Deathmask63ZO5V4]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: DeathmaskOfOllanius
+    _key: "!items.effects!x82R7WjHUnzT5eN6.8BT1gj13SWxJXFLq"
 ownership:
   default: 0
 flags: {}

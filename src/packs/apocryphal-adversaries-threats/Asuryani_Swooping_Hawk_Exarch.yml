@@ -648,7 +648,24 @@ items:
         - name: inflict
           rating: Blinded
       upgrades: []
-    effects: []
+    effects:
+      - _id: PigMhmpJ2v2leAF4
+        name: Blinded
+        img: systems/wrath-and-glory/assets/icons/conditions/blinded.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData: []
+        disabled: false
+        transfer: true
+        statuses:
+          - blinded
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+        _key: "!actors.items.effects!pSamTicHiKfDu6VJ.q8ycIvgC9i9lOQrq.PigMhmpJ2v2leAF4"
     folder: null
     sort: 0
     ownership:
@@ -682,7 +699,32 @@ items:
       requirements: ""
       description: <p>The Aeldari loathe and fear She Who Thirsts above all else, for in Slaanesh they see their doom made manifest.</p><p>When making a melee attack against an enemy with the SLAANESH keyword, the Threat may re-roll any failures. However, the DN of all Resolve tests attempted within 6 metres of an enemy with the SLAANESH keyword is increased by +1.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 7yLjqjaTjnKt9Vdi
+        name: Ancient Doom
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ancient Doom
+              trigger: rollTest
+              script: "[Script.AncientDoom0000m]"
+              options: {}
+            - label: Within 6m of a SLAANESH Enemy
+              trigger: dialog
+              script: "[Script.AncientDoom0001m]"
+              options:
+                hideScript: "[Script.AncientDoom0001h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AncientDoom
+        _key: "!actors.items.effects!pSamTicHiKfDu6VJ.HFcBTekc0AUBnNRd.7yLjqjaTjnKt9Vdi"
     folder: null
     sort: 0
     ownership:
@@ -733,7 +775,27 @@ items:
       requirements: ""
       description: <p>If this Threat, or another Swooping Hawk within 5m, attacks a flying enemy, they may re-roll all failures on the attack.</p>
       display: true
-    effects: []
+    effects:
+      - _id: g7fSVK6BeAt6lV57
+        name: Intercept
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Intercept
+              trigger: rollTest
+              script: "[Script.Intercept000000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Intercept
+        _key: "!actors.items.effects!pSamTicHiKfDu6VJ.A4AAFh6AoAcTLLfg.g7fSVK6BeAt6lV57"
     folder: null
     sort: 0
     ownership:
@@ -774,7 +836,34 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: dYl5lKqcbScxPqOc
+        name: Children of Baharroth
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            selfOnly: true
+          scriptData:
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+          changes:
+            - key: system.combat.defence.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: IntoTheAir
+        _key: "!actors.items.effects!pSamTicHiKfDu6VJ.OLlcHSKQkLordj7d.dYl5lKqcbScxPqOc"
     folder: null
     sort: 0
     ownership:

@@ -399,7 +399,27 @@ items:
       requirements: ""
       description: <p>A drone is immune to fear, terror, and all interaction-based skills. It can only perform simple actions in accordance with its programming or instructions given by an operator.</p>
       display: true
-    effects: []
+    effects:
+      - _id: pSLy7p7ngoxr8Kcw
+        name: Artificial Intelligence
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Condition Immunity
+              trigger: preUpdateDocument
+              script: "[Script.ArtificialViY00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ArtificialIntelligence
+        _key: "!actors.items.effects!bJg6K2p49BFc92Oh.dnm5Q6UpnVLYcw06.pSLy7p7ngoxr8Kcw"
     folder: null
     sort: 0
     ownership:
@@ -416,7 +436,30 @@ items:
       requirements: ""
       description: <p>If the drone’s owner is within 5m of the escort drone, they receive +2d on Awareness, Insight, and Scholar tests.</p>
       display: true
-    effects: []
+    effects:
+      - _id: yAAXZvNgqvkpU2rC
+        name: Aide
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            testIndependent: true
+          scriptData:
+            - label: Escort Drone within 5m
+              trigger: dialog
+              script: "[Script.Aide00000000000m]"
+              options:
+                hideScript: "[Script.Aide00000000000h]"
+                activateScript: "[Script.Aide00000000000a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Aide
+        _key: "!actors.items.effects!bJg6K2p49BFc92Oh.Fz02XSdyRp7ogBfl.yAAXZvNgqvkpU2rC"
     folder: null
     sort: 0
     ownership:

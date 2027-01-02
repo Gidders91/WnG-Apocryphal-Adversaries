@@ -10,7 +10,30 @@ system:
   requirements: ""
   description: <p>This Exalted Daemon’s Defence is increased by +2 against ranged attacks.</p>
   display: true
-effects: []
+effects:
+  - _id: psc8KnJV7bkXiFWj
+    name: Architect of Deception
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Ranged Attack
+          trigger: dialog
+          script: "[Script.EvasiveSpeed000m]"
+          options:
+            hideScript: "[Script.NotRanged0000000]"
+            activateScript: "[Script.IsRanged00000000]"
+            targeter: true
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: EvasiveSpeed
+    _key: "!items.effects!6pYUoIUdDRNZnytD.psc8KnJV7bkXiFWj"
 ownership:
   default: 0
 flags: {}

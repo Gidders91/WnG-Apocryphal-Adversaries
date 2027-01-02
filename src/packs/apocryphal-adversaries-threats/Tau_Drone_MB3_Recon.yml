@@ -403,7 +403,27 @@ items:
       requirements: ""
       description: <p>A drone is immune to fear, terror, and all interaction-based skills. It can only perform simple actions in accordance with its programming or instructions given by an operator.</p>
       display: true
-    effects: []
+    effects:
+      - _id: YeDOjnbUGJxxx0SB
+        name: Artificial Intelligence
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Condition Immunity
+              trigger: preUpdateDocument
+              script: "[Script.ArtificialViY00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ArtificialIntelligence
+        _key: "!actors.items.effects!zMgAo8U3QLq3eTjn.QjfP72URGKenVoYL.YeDOjnbUGJxxx0SB"
     folder: null
     sort: 0
     ownership:
@@ -420,7 +440,66 @@ items:
       requirements: ""
       description: <p>The user, and any of the user’s allies with the FIRE CASTE keyword, within 5 metres of the Recon Drone add +2 bonus dice to Awareness tests, and they may ignore any defence increase from cover when they make shooting attacks against enemies within 18m.</p>
       display: true
-    effects: []
+    effects:
+      - _id: ZfI5ZrfNA1ukIBFn
+        name: Recon Suite
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "5"
+            filter: return !this.actor.hasKeyword("FIRE CASTE") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Recon Suite
+              trigger: dialog
+              script: "[Script.ReconSuite00xtTn]"
+              options:
+                hideScript: "[Script.ReconSuite00000h]"
+                activateScript: "[Script.ReconSuite00000a]"
+            - label: Ignore Cover within 18m
+              trigger: dialog
+              script: "[Script.IgnoreCover00000]"
+              options:
+                hideScript: "[Script.RangedNotInCover]"
+                activateScript: "[Script.ReconSuite00001a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ReconSuite
+        _key: "!actors.items.effects!zMgAo8U3QLq3eTjn.7ymezMpSoVOoKvTQ.ZfI5ZrfNA1ukIBFn"
+      - _id: jxyvWP3bSPQvYVWN
+        name: Recon Suite
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Recon Suite
+              trigger: dialog
+              script: "[Script.ReconSuite00xtTn]"
+              options:
+                hideScript: "[Script.ReconSuite00000h]"
+                activateScript: "[Script.ReconSuite00000a]"
+            - label: Ignore Cover within 18m
+              trigger: dialog
+              script: "[Script.IgnoreCover00000]"
+              options:
+                hideScript: "[Script.RangedNotInCover]"
+                activateScript: "[Script.ReconSuite00001a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ReconSuite
+        _key: "!actors.items.effects!zMgAo8U3QLq3eTjn.7ymezMpSoVOoKvTQ.jxyvWP3bSPQvYVWN"
     folder: null
     sort: 0
     ownership:

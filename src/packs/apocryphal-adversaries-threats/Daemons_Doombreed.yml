@@ -500,7 +500,27 @@ items:
       traits:
         - name: brutal
       upgrades: []
-    effects: []
+    effects:
+      - _id: QammJ3C3O8vuzRJA
+        name: Rod of Khorne
+        img: modules/wng-core/assets/icons/weapons/melee-weapon.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Item
+          scriptData:
+            - label: Mortal (1d3) against PSYKERS
+              trigger: preApplyDamage
+              script: "[Script.RodOfKhorne0000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: RodOfKhorne
+        _key: "!actors.items.effects!wNtJjf5zTfGzck0E.yf8pE9PZBEZO4ymI.QammJ3C3O8vuzRJA"
     folder: null
     sort: 0
     ownership:
@@ -517,7 +537,27 @@ items:
       requirements: ""
       description: <p>Doombreed hates Slaanesh and all servants of the Dark Prince. On any attack any creature with the SLAANESH keyword, Doombreed may re-roll any dice which result in failures.</p>
       display: true
-    effects: []
+    effects:
+      - _id: VQUpSlqN7x99QPyl
+        name: Ancient Enmity
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ancient Enmity
+              trigger: rollTest
+              script: "[Script.AncientEnmity00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AncientEnmity
+        _key: "!actors.items.effects!wNtJjf5zTfGzck0E.3u0wDYhGsAEtfckM.VQUpSlqN7x99QPyl"
     folder: null
     sort: 0
     ownership:
@@ -534,7 +574,27 @@ items:
       requirements: ""
       description: <p>At the start of each of the Bloodthirster’s turns, add 1d3 to Ruin.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 3bERLgAVkOSuN559
+        name: Avatar of Carnage
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Gain Ruin
+              trigger: startTurn
+              script: "[Script.GainRuin1d300000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: StartTurnRuin1d3
+        _key: "!actors.items.effects!wNtJjf5zTfGzck0E.tXMIRwuP3kbjxJ6R.3bERLgAVkOSuN559"
     folder: null
     sort: 0
     ownership:
@@ -551,7 +611,31 @@ items:
       requirements: ""
       description: <p>The Threat becomes Frenzied when within 8m of an enemy who is Bleeding.</p>
       display: true
-    effects: []
+    effects:
+      - _id: OZoLaBJxrz0jxV3M
+        name: Frenzied
+        img: systems/wrath-and-glory/assets/icons/conditions/frenzied.svg
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            selfOnly: true
+            testIndependent: true
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("frenzied");
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: BloodForTheBloodGod
+        _key: "!actors.items.effects!wNtJjf5zTfGzck0E.Zyy2M5mu4rVtN1hP.OZoLaBJxrz0jxV3M"
     folder: null
     sort: 0
     ownership:
@@ -602,7 +686,30 @@ items:
       requirements: ""
       description: <p>While friendly KHORNE DAEMON Troops are within 12m, it may re-roll any die which rolls a failure on any attack they attempt.</p>
       display: true
-    effects: []
+    effects:
+      - _id: rx9eqEDmK6sGsFZH
+        name: First Lord of Khorne
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "12"
+            filter: return !this.actor.hasKeyword("KHORNE") || !this.actor.hasKeyword("DAEMON") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: First Lord of Khorne
+              trigger: rollTest
+              script: "[Script.FirstLordTflTxlG]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: FirstLordOfKhorne
+        _key: "!actors.items.effects!wNtJjf5zTfGzck0E.21b7i0sVX7Cz2B5S.rx9eqEDmK6sGsFZH"
     folder: null
     sort: 0
     ownership:
@@ -619,7 +726,29 @@ items:
       requirements: ""
       description: <p>Doombreed reduces the DN for a multi-attack by an amount equal to the number of enemies within 3m.</p>
       display: true
-    effects: []
+    effects:
+      - _id: mMZDC3L71HVSntDR
+        name: Glory of Battle
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Enemies within 3m
+              trigger: dialog
+              script: "[Script.GloryOfBattle00m]"
+              options:
+                hideScript: "[Script.NotMulti00000000]"
+                activateScript: "[Script.IsMulti000000000]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: GloryOfBattle
+        _key: "!actors.items.effects!wNtJjf5zTfGzck0E.9R41Nuntqjk40iYu.mMZDC3L71HVSntDR"
     folder: null
     sort: 0
     ownership:
@@ -636,7 +765,27 @@ items:
       requirements: ""
       description: <p>This Threat is immune to the Fear, Terror, Pinned, and Staggered conditions.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 5MWIBQHuAWbAqyEQ
+        name: Monstrous Creature
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Condition Immunity
+              trigger: preUpdateDocument
+              script: "[Script.MonstrousTAZC00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MonstrousTerror
+        _key: "!actors.items.effects!wNtJjf5zTfGzck0E.PZW7xWRwClWAB889.5MWIBQHuAWbAqyEQ"
     folder: null
     sort: 0
     ownership:
@@ -653,7 +802,27 @@ items:
       requirements: ""
       description: <p>Doombreed cannot suffer more than 8 Wounds in a single turn.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 6MXcsUpXnGq2yaea
+        name: Praise of Khorne
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Maximum 8 Wounds a Turn
+              trigger: takeDamage
+              script: "[Script.IndomitablXvY00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: IndomitableOnslaught
+        _key: "!actors.items.effects!wNtJjf5zTfGzck0E.DUzsxrFnFIHHaOC4.6MXcsUpXnGq2yaea"
     folder: null
     sort: 0
     ownership:
@@ -670,7 +839,31 @@ items:
       requirements: ""
       description: <p>At the end of the Bloodthirster’s turn, anyone within 3m of it suffers a hit dealing 16 +3ED damage.</p>
       display: true
-    effects: []
+    effects:
+      - _id: kuAhZqteE7B5eSd3
+        name: Relentless Carnage [16]
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: area
+            documentType: Actor
+            area:
+              radius: "3"
+              duration: instantaneous
+            testIndependent: true
+          scriptData:
+            - label: Damage +3 ED
+              trigger: immediate
+              script: "[Script.RelentlessF1G00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: RelentlessCarnage
+        _key: "!actors.items.effects!wNtJjf5zTfGzck0E.O0mYDujRHemyZgLa.kuAhZqteE7B5eSd3"
     folder: null
     sort: 0
     ownership:
@@ -836,7 +1029,33 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: HRltOtK5ROOC7Lkw
+        name: Determination
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ignore Shock
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDetermi2jU]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DaemonicAuraShock, DetMortalWounds
+        _key: "!actors.items.effects!wNtJjf5zTfGzck0E.YMDqisa6sDniJneT.HRltOtK5ROOC7Lkw"
     folder: null
     sort: 0
     ownership:

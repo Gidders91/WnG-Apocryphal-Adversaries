@@ -315,7 +315,35 @@ items:
     system:
       description: <p>Nothing can halt the inexorable march of the Sautekh. These disdainful conquerors will stop at nothing to retake their ancient domain, obliterating any who dare defy them in a storm of death and destruction.</p><p>When a SAUTEK NECRON makes a ranged attack, the weapon counts all attacks within medium range as being within short range. Further, SAUTEKH NECRONS add +1 to their Resolve.</p>
       group: DYNASTY
-    effects: []
+    effects:
+      - _id: bAioxcNB0t0tvPVw
+        name: Sautekh
+        img: modules/wng-xenos/assets/tokens/popout/necron-dynasties.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Medium Range Counts as Short
+              trigger: dialog
+              script: "[Script.DynastySauFTl00m]"
+              options:
+                hideScript: "[Script.DynastySauFTl00h]"
+                activateScript: "[Script.DynastySauFTl00a]"
+          changes:
+            - key: system.combat.resolve.bonus
+              type: add
+              value: 1
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DynastySautekh, DynastySautekhResolve
+        _key: "!actors.items.effects!BfXeLXNXmU0iULHl.rxkHuWkeFTj40mm0.bAioxcNB0t0tvPVw"
     folder: null
     sort: 0
     ownership:
@@ -466,7 +494,33 @@ items:
       requirements: ""
       description: <p>The frailties of flesh are a distant memory at best for the Necrons.</p><p>Necrons cannot suffer Shock. When a Necron rolls Determination, negated Wounds are ignored, rather than causing Shock.</p>
       display: true
-    effects: []
+    effects:
+      - _id: W8RYRj550FvPfz3v
+        name: Ancient Machines
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ancient Machines
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+            - label: Cannot Suffer Shock
+              trigger: takeDamage
+              script: "[Script.NoShock000000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AncientMachines
+        _key: "!actors.items.effects!BfXeLXNXmU0iULHl.p73msdtZaO34qo0T.W8RYRj550FvPfz3v"
     folder: null
     sort: 0
     ownership:
@@ -483,7 +537,27 @@ items:
       requirements: ""
       description: <p>The composite materials that comprise this Necron’s skeletal form are all but impervious to destruction, and even reform over time, ensuring that little can lay these ancient beings low.</p><p>When rolling Determination, if this Threat rolls more Icons than are needed to negate the damage dealt, the Threat heals one previously lost Wound for each surplus Icon, up to their normal maximum Wounds.</p>
       display: true
-    effects: []
+    effects:
+      - _id: Gwm4U4coqShPIPcs
+        name: Living Metal
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Surplus Icons Heal
+              trigger: takeDamage
+              script: "[Script.SurplusIconsHeal]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: LivingMetal
+        _key: "!actors.items.effects!BfXeLXNXmU0iULHl.h3mddnVV0A1fXkLc.Gwm4U4coqShPIPcs"
     folder: null
     sort: 0
     ownership:
@@ -534,7 +608,27 @@ items:
       requirements: ""
       description: <p>Each time a Player Character spends a point of Wrath while Nemesor Zahndrekh is present on the battlefield, the GM gains 1 Ruin.</p>
       display: true
-    effects: []
+    effects:
+      - _id: kACGcdIBOgQMR7Sp
+        name: Counter Tactics
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: A Player Spent Wrath
+              trigger: manual
+              script: "[Script.GainRuin00000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: CounterTactics
+        _key: "!actors.items.effects!BfXeLXNXmU0iULHl.Li3GvIec6MIZhKn9.kACGcdIBOgQMR7Sp"
     folder: null
     sort: 0
     ownership:
@@ -551,7 +645,27 @@ items:
       requirements: ""
       description: <p>Each time Zahndrekh makes a melee attack, he may re-roll any ED on the damage roll.</p>
       display: true
-    effects: []
+    effects:
+      - _id: LPqvSCC3ZK9lHFlg
+        name: Eternal Madness
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Eternal Madness
+              trigger: rollTest
+              script: "[Script.EternalMadIvK00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: EternalMadness
+        _key: "!actors.items.effects!BfXeLXNXmU0iULHl.bx1fvb7LKYLUTh5L.LPqvSCC3ZK9lHFlg"
     folder: null
     sort: 0
     ownership:
@@ -568,7 +682,30 @@ items:
       requirements: ""
       description: <p>SAUTEKH NECRON Troops and Elites which begin their turn within 12m of this Threat add +1 to their Speed for that turn.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 6pFfWNJU1Lyoz6bv
+        name: Relentless March
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "12"
+            filter: return !this.actor.hasKeyword("NECRON") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Speed
+              trigger: prePrepareDerivedData
+              script: "[Script.Relentles7knW3hL]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: RelentlessMarch
+        _key: "!actors.items.effects!BfXeLXNXmU0iULHl.IX5UUQb4JbMOMAta.6pFfWNJU1Lyoz6bv"
     folder: null
     sort: 0
     ownership:
@@ -585,7 +722,35 @@ items:
       requirements: ""
       description: <p>At the start of each of the Threat’s turns, select one mob of SAUTEKH NECRON Troops within 18m. That mob adds +Tier bonus dice to all attacks it makes on its next turn and may re-roll any 1s rolled.</p>
       display: true
-    effects: []
+    effects:
+      - _id: tbqLo48zgyqgQ7Qx
+        name: My Will Be Done
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "18"
+            filter: return !this.actor.hasKeyword("NECRON") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Chosen Mob
+              trigger: dialog
+              script: "[Script.MyWillBeDoneZUyg]"
+              options:
+                hideScript: "[Script.MyWillBeDone000h]"
+            - label: My Will Be Done
+              trigger: rollTest
+              script: "[Script.MyWillBeDonexBJb]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MyWillBeDone
+        _key: "!actors.items.effects!BfXeLXNXmU0iULHl.aXL1KUU62CQUUuik.tbqLo48zgyqgQ7Qx"
     folder: null
     sort: 0
     ownership:
@@ -619,7 +784,27 @@ items:
       requirements: ""
       description: <p>The GM gains 1 point of Ruin at the start of each of this Threat’s turn.</p>
       display: true
-    effects: []
+    effects:
+      - _id: BOEsEpy1ISc8zWD4
+        name: Undying Aristocracy
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Gain Ruin
+              trigger: startTurn
+              script: "[Script.GainRuin00000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: BendingReality
+        _key: "!actors.items.effects!BfXeLXNXmU0iULHl.qkMmKchaW53t9UhI.BOEsEpy1ISc8zWD4"
     folder: null
     sort: 0
     ownership:
@@ -660,7 +845,61 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: ItpqaqBIaKh7LvFI
+        name: Avenge the Fallen
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("SAUTEKH") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Avenge the Fallen
+              trigger: dialog
+              script: "[Script.TransientMFto00m]"
+              options:
+                hideScript: "[Script.TransientMFto00h]"
+                activateScript: "[Script.TransientMFto00a]"
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TransientMadness
+        _key: "!actors.items.effects!BfXeLXNXmU0iULHl.TiHMazfzzTLoA8mq.ItpqaqBIaKh7LvFI"
+      - _id: AxAsRVsDXqbRHcMb
+        name: Quell the Rebellion
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("SAUTEKH") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Quell the Rebellion
+              trigger: dialog
+              script: "[Script.TransientMFto10m]"
+              options:
+                hideScript: "[Script.TransientMFto10h]"
+                activateScript: "[Script.TransientMFto10a]"
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TransientMadness
+        _key: "!actors.items.effects!BfXeLXNXmU0iULHl.TiHMazfzzTLoA8mq.AxAsRVsDXqbRHcMb"
     folder: null
     sort: 0
     ownership:
@@ -701,7 +940,34 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: M87E8TRfpRtJSTtC
+        name: Methodical Destruction
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+          scriptData:
+            - label: Methodical Destruction
+              trigger: dialog
+              script: "[Script.Methodical1ig00m]"
+              options:
+                hideScript: "[Script.Methodical1ig00h]"
+                activateScript: "[Script.Methodical1ig00a]"
+                targeter: true
+            - label: Until the End of the Round
+              trigger: endRound
+              script: "[Script.Methodical1ig01m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MethodicalDestruction
+        _key: "!actors.items.effects!BfXeLXNXmU0iULHl.i4ry939AyTKmCn98.M87E8TRfpRtJSTtC"
     folder: null
     sort: 0
     ownership:
@@ -742,7 +1008,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: xCWrccsdi8dBy9xk
+        name: Determination
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDetermi2jU]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds
+        _key: "!actors.items.effects!BfXeLXNXmU0iULHl.fyDqY9LFuogWiRj7.xCWrccsdi8dBy9xk"
     folder: null
     sort: 0
     ownership:
@@ -783,7 +1069,28 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: JAA3V2E9EqZ6gu84
+        name: Reanimation [5d6]
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            selfOnly: true
+          scriptData:
+            - label: Reanimate
+              trigger: immediate
+              script: "[Script.Reanimate0000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Reanimation
+        _key: "!actors.items.effects!BfXeLXNXmU0iULHl.efU08sxPbSn5W2Fi.JAA3V2E9EqZ6gu84"
     folder: null
     sort: 0
     ownership:

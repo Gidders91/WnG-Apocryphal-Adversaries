@@ -11,7 +11,32 @@ system:
   value: 0
   keywords: ""
   effect: ""
-effects: []
+effects:
+  - _id: 5OKIBG3eEhGLUpTY
+    name: Stimulant Injector
+    img: modules/wng-core/assets/icons/gear/gear.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Stimulant Injector (Ignore Shock)
+          trigger: dialog
+          script: "[Script.IgnoreShock00000]"
+          options:
+            hideScript: "[Script.NotDetermination]"
+        - label: Stimulant Injector
+          trigger: rollTest
+          script: "[Script.Injectors000001m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: Injectors
+    _key: "!items.effects!atBxdwQI7AyXbCc5.5OKIBG3eEhGLUpTY"
 ownership:
   default: 0
 flags: {}

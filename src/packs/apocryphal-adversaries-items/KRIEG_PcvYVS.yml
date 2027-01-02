@@ -7,7 +7,31 @@ sort: 0
 system:
   description: <p>Death Korps of Krieg.</p><p>KRIEG regiments tend to have the @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.ZPYJD1Iv1JHeLGjp]{Cult of Sacrifice} Regimental Doctrine.</p>
   group: REGIMENT
-effects: []
+effects:
+  - _id: ABNrXzdlTU6JpnOk
+    name: Regimental Doctrine [Cult of Sacrifice]
+    img: modules/wng-core/assets/factions/astra-militarum.svg
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Offer Its Doctrine
+          trigger: onCreate
+          script: "[Script.OfferDoctrine000]"
+          options: {}
+        - label: Add Its Doctrine
+          trigger: manual
+          script: "[Script.AddDoctrine00000]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: RegimentKrieg
+    _key: "!items.effects!PcvYVSubsj29Dyd3.ABNrXzdlTU6JpnOk"
 ownership:
   default: 0
 flags: {}

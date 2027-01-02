@@ -10,7 +10,27 @@ system:
   requirements: THOUSAND SONS Adversary only.
   description: <p>THOUSAND SONS Adversary only. When this Adversary activates a psychic power, and rolls one or more 6s on their Wrath dice, he may attempt to activate another psychic power immediately.</p>
   display: true
-effects: []
+effects:
+  - _id: UND788NHkYTfbeSv
+    name: Immaterial Echo
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Immaterial Echo
+          trigger: rollTest
+          script: "[Script.ImmaterialSV400m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: ImmaterialEcho
+    _key: "!items.effects!ns4YERktEzl5VsNH.UND788NHkYTfbeSv"
 ownership:
   default: 0
 flags: {}

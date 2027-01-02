@@ -10,7 +10,28 @@ system:
   requirements: ""
   description: <p>Sonic weapons use destructive wavelengths of sound to tear targets apart, and it is nigh-impossible to hide from them.</p><p>Sonic weapons have the Cacophony trait. Attacks with a Cacophony weapon ignore cover bonuses to defence. In addition, when an attack by a SLAANESH Threat with a Sonic weapon hits its target, if the target has been hit by other Sonic weapons since its last turn, add +1 ED for each Sonic Weapon which has hit that target.</p>
   display: true
-effects: []
+effects:
+  - _id: O1mqVS0sTlduSPhR
+    name: Sonic Weapons
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Target Already Hit by a Sonic Weapon
+          trigger: dialog
+          script: "[Script.SonicWeapons000m]"
+          options:
+            hideScript: "[Script.SonicWeapons000h]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: SonicWeapons
+    _key: "!items.effects!DhH3QNfKPGDneVRa.O1mqVS0sTlduSPhR"
 ownership:
   default: 0
 flags: {}

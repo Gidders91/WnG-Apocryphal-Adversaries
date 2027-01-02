@@ -630,7 +630,27 @@ items:
         - name: blast
           rating: Special
       upgrades: []
-    effects: []
+    effects:
+      - _id: MXBeV84OnqUum3VG
+        name: Shokk Attack Gun
+        img: modules/wng-core/assets/icons/weapons/ranged-weapon.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Item
+          scriptData:
+            - label: Shokk Attack Gun
+              trigger: rollWeaponTest
+              script: "[Script.ShokkAttacMLA00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ShokkAttackGun
+        _key: "!actors.items.effects!iAQ5YeE1WH5344xQ.iFOihOT5qDbLFRDx.MXBeV84OnqUum3VG"
     folder: null
     sort: 0
     ownership:
@@ -679,7 +699,63 @@ items:
         - name: inflict
           rating: Restrained, Prone
       upgrades: []
-    effects: []
+    effects:
+      - _id: AC9TcighsUwF2dLW
+        name: Traktor Blasta
+        img: modules/wng-core/assets/icons/weapons/ranged-weapon.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Flying Target
+              trigger: dialog
+              script: "[Script.TraktorBlasta00m]"
+              options:
+                hideScript: "[Script.TraktorBlasta00h]"
+                activateScript: "[Script.TraktorBlasta00a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TraktorBlasta
+        _key: "!actors.items.effects!iAQ5YeE1WH5344xQ.O0dY6QJXXb8XoOJU.AC9TcighsUwF2dLW"
+      - _id: zK17OuB7TRHs135P
+        name: Restrained
+        img: systems/wrath-and-glory/assets/icons/conditions/restrained.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData: []
+        disabled: false
+        transfer: true
+        statuses:
+          - restrained
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+        _key: "!actors.items.effects!iAQ5YeE1WH5344xQ.O0dY6QJXXb8XoOJU.zK17OuB7TRHs135P"
+      - _id: GtjCmtcm1sNpyoXK
+        name: Prone
+        img: systems/wrath-and-glory/assets/icons/conditions/prone.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData: []
+        disabled: false
+        transfer: true
+        statuses:
+          - prone
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+        _key: "!actors.items.effects!iAQ5YeE1WH5344xQ.O0dY6QJXXb8XoOJU.GtjCmtcm1sNpyoXK"
     folder: null
     sort: 0
     ownership:
@@ -697,7 +773,64 @@ items:
       value: 0
       keywords: ""
       effect: ""
-    effects: []
+    effects:
+      - _id: CilAeGL0hJPZV9n4
+        name: Kustom Force Field
+        img: modules/wng-core/assets/icons/gear/gear.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "6"
+            filter: return !this.actor.hasKeyword("ORK")
+          scriptData:
+            - label: Kustom Force Field
+              trigger: dialog
+              script: "[Script.KustomForPoIuIXe]"
+              options:
+                hideScript: "[Script.KustomForcPoI00h]"
+                activateScript: "[Script.OutsideForceFVuf]"
+                targeter: true
+            - label: Kustom Force Field
+              trigger: preTakeDamage
+              script: "[Script.KustomForPoIAoRk]"
+              options: {}
+        disabled: true
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: KustomForceField
+        _key: "!actors.items.effects!iAQ5YeE1WH5344xQ.rBQ6iXs0VQkBgPou.CilAeGL0hJPZV9n4"
+      - _id: LGHsRrWEStHv7wDW
+        name: Kustom Force Field
+        img: modules/wng-core/assets/icons/gear/gear.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Kustom Force Field
+              trigger: dialog
+              script: "[Script.KustomForPoIuIXe]"
+              options:
+                hideScript: "[Script.KustomForcPoI00h]"
+                activateScript: "[Script.OutsideForceFVuf]"
+                targeter: true
+            - label: Kustom Force Field
+              trigger: preTakeDamage
+              script: "[Script.KustomForPoIAoRk]"
+              options: {}
+        disabled: true
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: KustomForceField
+        _key: "!actors.items.effects!iAQ5YeE1WH5344xQ.rBQ6iXs0VQkBgPou.LGHsRrWEStHv7wDW"
     folder: null
     sort: 0
     ownership:
@@ -732,7 +865,28 @@ items:
       requirements: ""
       description: <p>Once a mob of Orks builds up a good head of steam, their sheer momentum carries them into the fight like a green avalanche.</p><p>Once a mob of Orks builds up a good head of steam, their sheer momentum carries them into the fight like a green avalanche. The Threat adds +1 to its Speed when it takes the Charge action. Further, if the Threat begins its turn Engaged, then it adds +2 damage to its melee attacks.</p>
       display: true
-    effects: []
+    effects:
+      - _id: pmRnQikkwDvIvPes
+        name: "'Ere We Go!"
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Began Turn Engaged
+              trigger: dialog
+              script: "[Script.EreWeGo00000000m]"
+              options:
+                hideScript: "[Script.NotMelee00000000]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: EreWeGo
+        _key: "!actors.items.effects!iAQ5YeE1WH5344xQ.AxRdfqSLLCuwTk4y.pmRnQikkwDvIvPes"
     folder: null
     sort: 0
     ownership:
@@ -766,7 +920,29 @@ items:
       requirements: ""
       description: <p>Nothing aids accuracy like the simple expedient of firing so many shots that you just can’t miss.</p><p>Nothing aids accuracy like the simple expedient of firing so many shots that you just can’t miss. When the Threat makes a ranged attack at an enemy within Short range, add bonus dice equal to the weapon’s Salvo rating to the attack.</p>
       display: true
-    effects: []
+    effects:
+      - _id: at8uY9dUtEsF6Prr
+        name: Dakka! Dakka! Dakka!
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Dakka! Dakka! Dakka!
+              trigger: dialog
+              script: "[Script.DakkaDakkakxy00m]"
+              options:
+                hideScript: "[Script.NotRanged0000000]"
+                activateScript: "[Script.DakkaDakkakxy00a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DakkaDakkaDakka
+        _key: "!actors.items.effects!iAQ5YeE1WH5344xQ.TyqRxSZ1vRZcbSOE.at8uY9dUtEsF6Prr"
     folder: null
     sort: 0
     ownership:
@@ -800,7 +976,29 @@ items:
       requirements: ""
       description: <p>The more Orks in one place, the more the Waaagh! energy flows, and the more fearless they all become.</p><p>Ork Mobs gain 1 Icon on all Resolve tests for every 10 Orks in the Mob.</p>
       display: true
-    effects: []
+    effects:
+      - _id: kshxyrOwBcPbiSvK
+        name: Mob Rule
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Mob Rule
+              trigger: dialog
+              script: "[Script.MobRule00000000m]"
+              options:
+                hideScript: "[Script.MobRule00000000h]"
+                activateScript: "[Script.MobRule00000000a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MobRule
+        _key: "!actors.items.effects!iAQ5YeE1WH5344xQ.GsBL63y9qXVb31k1.kshxyrOwBcPbiSvK"
     folder: null
     sort: 0
     ownership:
@@ -843,7 +1041,27 @@ items:
         type: skill
         self: true
         specification: tech
-    effects: []
+    effects:
+      - _id: eyFsruEv864FQidS
+        name: Mekaniak
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Item
+          scriptData:
+            - label: Mekaniak
+              trigger: rollTest
+              script: "[Script.Mekaniak0000000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Mekaniak
+        _key: "!actors.items.effects!iAQ5YeE1WH5344xQ.JomZRb0ji5p3uuYq.eyFsruEv864FQidS"
     folder: null
     sort: 0
     ownership:
@@ -884,7 +1102,56 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: xCqOoNF02loifCsa
+        name: Speed
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: other
+            documentType: Actor
+          scriptData: []
+          changes:
+            - key: system.combat.speed
+              type: add
+              value: 1
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MadeItBetterer
+        _key: "!actors.items.effects!iAQ5YeE1WH5344xQ.GgQR2DUFGGeiq26m.xCqOoNF02loifCsa"
+      - _id: Hi06GNvspsMuEVog
+        name: Resilience
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: other
+            documentType: Actor
+          scriptData: []
+          changes:
+            - key: system.combat.resilience.total
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+            - key: system.combat.resilience.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MadeItBetterer
+        _key: "!actors.items.effects!iAQ5YeE1WH5344xQ.GgQR2DUFGGeiq26m.Hi06GNvspsMuEVog"
     folder: null
     sort: 0
     ownership:

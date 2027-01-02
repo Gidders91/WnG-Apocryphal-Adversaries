@@ -10,7 +10,39 @@ system:
   requirements: ""
   description: <p>Due to Ahriman’s rubric, this Marine is little more than a spirit bound within armour, and thus surprisingly resistant to harm.</p><p>This Threat rolls 1 additional die when rolling Determination, and they may re-roll any dice which roll 1s. This Threat does not convert Wounds to Shock; each Icon simply negates one Wound suffered.</p>
   display: true
-effects: []
+effects:
+  - _id: IftTgio2rtf7LgV7
+    name: All is Dust
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Wounds Are Negated
+          trigger: dialog
+          script: "[Script.IgnoreShock00000]"
+          options:
+            hideScript: "[Script.NotDetermination]"
+            activateScript: "[Script.IsDetermination0]"
+        - label: All is Dust
+          trigger: rollTest
+          script: "[Script.AllIsDust000001m]"
+          options: {}
+        - label: All is Dust
+          trigger: dialog
+          script: "[Script.AllIsDust000002m]"
+          options:
+            hideScript: "[Script.NotDetermination]"
+            activateScript: "[Script.IsDetermination0]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: AllIsDust
+    _key: "!items.effects!IN17UO0C81dRH1zo.IftTgio2rtf7LgV7"
 ownership:
   default: 0
 flags: {}

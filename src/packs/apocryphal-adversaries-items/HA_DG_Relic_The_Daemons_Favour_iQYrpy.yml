@@ -12,7 +12,53 @@ system:
   keywords: ""
   equipped: false
   traits: []
-effects: []
+effects:
+  - _id: bxoSubm5qECzpx7z
+    name: Poisoned [7]
+    img: systems/wrath-and-glory/assets/icons/conditions/poisoned.svg
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        testIndependent: true
+      scriptData:
+        - label: Add Condition
+          trigger: immediate
+          script: |-
+            await this.actor.addCondition("poisoned", {"wrath-and-glory": {value: 7}});
+            return false;
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: TheDaemonsFavour
+    _key: "!items.effects!iQYrpy14A1Hc6MJs.bxoSubm5qECzpx7z"
+  - _id: SlPPWBQEiOp8GmiI
+    name: Poisoned [3]
+    img: systems/wrath-and-glory/assets/icons/conditions/poisoned.svg
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        testIndependent: true
+      scriptData:
+        - label: Add Condition
+          trigger: immediate
+          script: |-
+            await this.actor.addCondition("poisoned", {"wrath-and-glory": {value: 3}});
+            return false;
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: TheDaemonsFavour
+    _key: "!items.effects!iQYrpy14A1Hc6MJs.SlPPWBQEiOp8GmiI"
 ownership:
   default: 0
 flags: {}

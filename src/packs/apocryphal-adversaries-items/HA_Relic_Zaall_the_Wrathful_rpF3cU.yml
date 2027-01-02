@@ -12,7 +12,43 @@ system:
   keywords: ""
   equipped: false
   traits: []
-effects: []
+effects:
+  - _id: 4BqL9QIMqjIyB0eT
+    name: Zaall, the Wrathful
+    img: modules/wng-core/assets/icons/gear/gear.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Daemon Weapon
+          trigger: dialog
+          script: "[Script.DaemonWeapon000m]"
+          options:
+            hideScript: "[Script.DaemonWeapon000h]"
+            activateScript: "[Script.DaemonWeapon000a]"
+        - label: Complication
+          trigger: rollWeaponTest
+          script: "[Script.DaemonWeapon001m]"
+          options: {}
+        - label: Zaall, the Wrathful
+          trigger: dialog
+          script: "[Script.Zaall0000000000m]"
+          options:
+            hideScript: "[Script.Zaall0000000000h]"
+            activateScript: "[Script.Zaall0000000000a]"
+        - label: Brutal
+          trigger: prepareOwnedItemBaseData
+          script: "[Script.Zaall0000000001m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: DaemonWeapon, Zaall
+    _key: "!items.effects!rpF3cUwEKw2OICUD.4BqL9QIMqjIyB0eT"
 ownership:
   default: 0
 flags: {}

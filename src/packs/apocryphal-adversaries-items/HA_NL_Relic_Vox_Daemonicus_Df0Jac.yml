@@ -12,7 +12,51 @@ system:
   keywords: ""
   equipped: false
   traits: []
-effects: []
+effects:
+  - _id: 6Z7yasRx8VIpqwWQ
+    name: Vox Daemonicus [Night Lords]
+    img: modules/wng-core/assets/icons/gear/gear.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: CULTIST Gains NIGHT LORDS
+          trigger: prePrepareDerivedData
+          script: "[Script.GainsNightdpu00m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: GainsNightLords
+    _key: "!items.effects!Df0JacW7eBuXNnio.6Z7yasRx8VIpqwWQ"
+  - _id: YBnbVkXMvk7feuyX
+    name: Hindered and Vulnerable
+    img: systems/wrath-and-glory/assets/icons/conditions/hindered.svg
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        testIndependent: true
+      scriptData:
+        - label: Add Condition
+          trigger: immediate
+          script: |-
+            await this.actor.addCondition("hindered");
+            await this.actor.addCondition("vulnerable");
+            return false;
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: VoxDaemonicus
+    _key: "!items.effects!Df0JacW7eBuXNnio.YBnbVkXMvk7feuyX"
 ownership:
   default: 0
 flags: {}

@@ -363,7 +363,27 @@ items:
       base: 0
       traits: []
       invulnerable: true
-    effects: []
+    effects:
+      - _id: Gx0SBGQxKTmbTmTb
+        name: Daemonic Aura [+3 vs ranged]
+        img: modules/wng-core/assets/icons/armour/armour.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Daemonic Aura
+              trigger: preTakeDamage
+              script: "[Script.RangedResilience]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DaemonicAura3
+        _key: "!actors.items.effects!48Us4bTX7NvDduZz.CT2tzm0t6HbeJfnf.Gx0SBGQxKTmbTmTb"
     folder: null
     sort: 0
     ownership:
@@ -567,7 +587,33 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: yefv68UCazvbMHBJ
+        name: Determination
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ignore Shock
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDetermi2jU]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DaemonicAuraShock, DetMortalWounds
+        _key: "!actors.items.effects!48Us4bTX7NvDduZz.twByq5aDmkpPoAxi.yefv68UCazvbMHBJ"
     folder: null
     sort: 0
     ownership:

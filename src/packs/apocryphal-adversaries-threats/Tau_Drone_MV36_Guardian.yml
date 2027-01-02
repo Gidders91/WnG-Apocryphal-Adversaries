@@ -353,7 +353,27 @@ items:
       requirements: ""
       description: <p>A drone is immune to fear, terror, and all interaction-based skills. It can only perform simple actions in accordance with its programming or instructions given by an operator.</p>
       display: true
-    effects: []
+    effects:
+      - _id: EzhGWeXDkx7Vy37s
+        name: Artificial Intelligence
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Condition Immunity
+              trigger: preUpdateDocument
+              script: "[Script.ArtificialViY00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ArtificialIntelligence
+        _key: "!actors.items.effects!Lo8H30BXGMx6uL6r.ZKiIE42dQVsCw7Uf.EzhGWeXDkx7Vy37s"
     folder: null
     sort: 0
     ownership:
@@ -370,7 +390,52 @@ items:
       requirements: ""
       description: <p>The drone’s Resilience is increased by +2. The drone can protect up to 10 friendly FIRE CASTE allies within 10m, adding +1 to their Resilience. This bonus is increased to +2 for any ally equipped with a Field Relay Amplifier.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 3PCrImkGgtAQgHoV
+        name: Guardian Field
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "10"
+            filter: return !this.actor.hasKeyword("FIRE CASTE") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Resilience
+              trigger: prePrepareDerivedData
+              script: "[Script.GuardianFXCtNoCv]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: GuardianField
+        _key: "!actors.items.effects!Lo8H30BXGMx6uL6r.Zfsxcbf5uyiBBcL9.3PCrImkGgtAQgHoV"
+      - _id: OmTIcn5splkTD3yB
+        name: Guardian Field
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData: []
+          changes:
+            - key: system.combat.resilience.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: GuardianField
+        _key: "!actors.items.effects!Lo8H30BXGMx6uL6r.Zfsxcbf5uyiBBcL9.OmTIcn5splkTD3yB"
     folder: null
     sort: 0
     ownership:

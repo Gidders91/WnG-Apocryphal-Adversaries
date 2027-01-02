@@ -353,7 +353,27 @@ items:
       requirements: ""
       description: <p>A drone is immune to fear, terror, and all interaction-based skills. It can only perform simple actions in accordance with its programming or instructions given by an operator.</p>
       display: true
-    effects: []
+    effects:
+      - _id: jIieXTU2lyyxOhIO
+        name: Artificial Intelligence
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Condition Immunity
+              trigger: preUpdateDocument
+              script: "[Script.ArtificialViY00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ArtificialIntelligence
+        _key: "!actors.items.effects!OIJgcYQU18PhZ8ts.ezSyxKGs9pvKaFLg.jIieXTU2lyyxOhIO"
     folder: null
     sort: 0
     ownership:
@@ -370,7 +390,33 @@ items:
       requirements: ""
       description: "<p>The Armour Rating of a Drone with a Shield Generator is increased by +2 and is invulnerable, meaning that it cannot be modified by an attack’s AP. In addition, whenever a Shield Drone would be destroyed, roll 1d6: on a 5, the Shield Drone has 1 Wound remaining.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: UW7RZhEKEJsrst7p
+        name: Advanced Shield Generator
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Survives on a 5
+              trigger: takeDamage
+              script: "[Script.SurviveOnA500000]"
+              options: {}
+          changes:
+            - key: system.combat.resilience.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AdvancedShieldGenerator
+        _key: "!actors.items.effects!OIJgcYQU18PhZ8ts.cZN8rl7TL4MQY25Z.UW7RZhEKEJsrst7p"
     folder: null
     sort: 0
     ownership:

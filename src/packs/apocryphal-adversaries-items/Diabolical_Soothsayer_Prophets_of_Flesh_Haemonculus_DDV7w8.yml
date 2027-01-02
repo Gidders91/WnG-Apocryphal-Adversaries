@@ -10,7 +10,62 @@ system:
   requirements: ""
   description: <p>When the battle begins, Urien Rakarth selects one of the following options:</p><p>• The Haemonculus increases their Toughness by +1. This also adds +1 to Resilience and Wounds, and +1d to Determination.</p><p>• The Haemonculus adds +1 to Speed, +1 to Defence, and +1d to all melee attacks.</p>
   display: true
-effects: []
+effects:
+  - _id: hXYQ5x7vUSSy0hHC
+    name: "Soothsayer (a): Toughness"
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData: []
+      changes:
+        - key: system.attributes.toughness.bonus
+          type: add
+          value: 1
+          phase: initial
+          priority: null
+    disabled: true
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: DiabolicalSoothsayer
+    _key: "!items.effects!DDV7w8LrVC7ntlz4.hXYQ5x7vUSSy0hHC"
+  - _id: Y658ya1xvHRO3A86
+    name: "Soothsayer (b): Speed and Defence"
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Diabolical Soothsayer
+          trigger: dialog
+          script: "[Script.Diabolicalfbv10m]"
+          options:
+            hideScript: "[Script.Diabolicalfbv10h]"
+            activateScript: "[Script.Diabolicalfbv10a]"
+      changes:
+        - key: system.combat.speed
+          type: add
+          value: 1
+          phase: initial
+          priority: null
+        - key: system.combat.defence.bonus
+          type: add
+          value: 1
+          phase: initial
+          priority: null
+    disabled: true
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: DiabolicalSoothsayer
+    _key: "!items.effects!DDV7w8LrVC7ntlz4.Y658ya1xvHRO3A86"
 ownership:
   default: 0
 flags: {}

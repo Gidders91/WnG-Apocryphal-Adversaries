@@ -353,7 +353,27 @@ items:
       requirements: ""
       description: <p>A drone is immune to fear, terror, and all interaction-based skills. It can only perform simple actions in accordance with its programming or instructions given by an operator.</p>
       display: true
-    effects: []
+    effects:
+      - _id: meFBbIrZhUAzEyT8
+        name: Artificial Intelligence
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Condition Immunity
+              trigger: preUpdateDocument
+              script: "[Script.ArtificialViY00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ArtificialIntelligence
+        _key: "!actors.items.effects!eoKjjrzIuoy9Vsfu.K3ALT5GEK5E5tMNu.meFBbIrZhUAzEyT8"
     folder: null
     sort: 0
     ownership:
@@ -370,7 +390,29 @@ items:
       requirements: ""
       description: <p>The drone’s Passive Awareness is increased by +2.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 8yO0rUYEyK93R5UW
+        name: Surveillance Protocol
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData: []
+          changes:
+            - key: system.combat.passiveAwareness.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SurveillanceProtocol
+        _key: "!actors.items.effects!eoKjjrzIuoy9Vsfu.BeuilAYmsSkjDQxy.8yO0rUYEyK93R5UW"
     folder: null
     sort: 0
     ownership:
@@ -387,7 +429,30 @@ items:
       requirements: ""
       description: <p>When assisting an Earth caste T’au, the assisted character receives +2d on Awareness and Tech tests.</p>
       display: true
-    effects: []
+    effects:
+      - _id: Uv7Duz7Z0S3bisaw
+        name: Technical Assistant
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            testIndependent: true
+          scriptData:
+            - label: Assisted by a Drone
+              trigger: dialog
+              script: "[Script.TechnicalAnKE00m]"
+              options:
+                hideScript: "[Script.TechnicalAnKE00h]"
+                activateScript: "[Script.TechnicalAnKE00a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TechnicalAssistant
+        _key: "!actors.items.effects!eoKjjrzIuoy9Vsfu.Y38lZGKuHnMktwmH.Uv7Duz7Z0S3bisaw"
     folder: null
     sort: 0
     ownership:
@@ -473,7 +538,27 @@ items:
         type: skill
         self: true
         specification: tech
-    effects: []
+    effects:
+      - _id: yIc0efg8G3kuZGWh
+        name: Repair Protocol
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Item
+          scriptData:
+            - label: Restore a Wound
+              trigger: rollTest
+              script: "[Script.HealOneWound0000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TechRepairs
+        _key: "!actors.items.effects!eoKjjrzIuoy9Vsfu.JkNrDaR337xTWGtX.yIc0efg8G3kuZGWh"
     folder: null
     sort: 0
     ownership:

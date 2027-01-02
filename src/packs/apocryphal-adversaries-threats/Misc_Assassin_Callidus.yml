@@ -420,7 +420,25 @@ items:
         - name: rending
           rating: 3
       upgrades: []
-    effects: []
+    effects:
+      - _id: 1b9BLNPKAGsjIMVD
+        name: Poisoned [5]
+        img: systems/wrath-and-glory/assets/icons/conditions/poisoned.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+            filter: "if (args.documentName == \"Actor\") return args.addCondition(\"poisoned\", {\"wrath-and-glory\": {value: 5}}).then(() => true);"
+          scriptData: []
+        disabled: false
+        transfer: true
+        statuses:
+          - poisoned
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+        _key: "!actors.items.effects!Mv8slpUU4aWlym2X.JLul5OVYML0mZjsa.1b9BLNPKAGsjIMVD"
     folder: null
     sort: 0
     ownership:
@@ -468,7 +486,31 @@ items:
         - name: blast
           rating: 6
       upgrades: []
-    effects: []
+    effects:
+      - _id: gZE6iU5rIYqM1c25
+        name: Neural Shredder
+        img: modules/wng-core/assets/icons/weapons/ranged-weapon.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Item
+          scriptData:
+            - label: Resolve Instead of Resilience
+              trigger: preApplyDamage
+              script: "[Script.NeuralShrejWT00m]"
+              options: {}
+            - label: Mortal Wounds
+              trigger: applyDamage
+              script: "[Script.NeuralShrejWT01m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: NeuralShredder
+        _key: "!actors.items.effects!Mv8slpUU4aWlym2X.Mkagen0EWONeQsyg.gZE6iU5rIYqM1c25"
     folder: null
     sort: 0
     ownership:
@@ -502,7 +544,27 @@ items:
       requirements: ""
       description: <p>While the Callidus still has a Stealth Score, roll 1d6 each time the PCs spend Wrath or Glory; on an Icon, add 1 to Ruin.</p>
       display: true
-    effects: []
+    effects:
+      - _id: oic8WcIbkLkXxD3C
+        name: Reign of Confusion
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: The Players Spent Wrath or Glory
+              trigger: manual
+              script: "[Script.ReignOfCon09300m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ReignOfConfusion
+        _key: "!actors.items.effects!Mv8slpUU4aWlym2X.k0G1AJJ1WW7ov0Lg.oic8WcIbkLkXxD3C"
     folder: null
     sort: 0
     ownership:
@@ -625,7 +687,33 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: ErqngF9dGqT1mh39
+        name: Determination
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Lightning Reflexes
+              trigger: dialog
+              script: "[Script.LightningRH8U00m]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDetermi2jU]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: LightningReflexes, DetMortalWounds
+        _key: "!actors.items.effects!Mv8slpUU4aWlym2X.OckJaGepd3eKhV3m.ErqngF9dGqT1mh39"
     folder: null
     sort: 0
     ownership:

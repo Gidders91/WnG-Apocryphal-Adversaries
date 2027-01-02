@@ -34,7 +34,40 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: GEVdZpD30zdUxHMs
+    name: Capering Imps
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    type: base
+    system:
+      transferData:
+        type: area
+        documentType: Actor
+        area:
+          radius: "9"
+          duration: instantaneous
+          keep: true
+        filter: return this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Capering Imps
+          trigger: dialog
+          script: "[Script.IgnoreCover00000]"
+          options:
+            hideScript: "[Script.CaperingImps000h]"
+            activateScript: "[Script.InCover000000000]"
+            targeter: true
+        - label: Until the End of the Source's Next Turn
+          trigger: updateCombat
+          script: "[Script.UntilSourceTup3W]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: CaperingImps
+    description: <p>Enemies affected cannot benefit from cover, and may not take Reflexive Actions until after the Infernal Master’s next turn.</p>
+    _key: "!items.effects!OSyO9GH2mNmjwqjV.GEVdZpD30zdUxHMs"
 ownership:
   default: 0
 flags: {}

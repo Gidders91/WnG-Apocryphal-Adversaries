@@ -34,7 +34,34 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: jir40WWMvwzI74xr
+    name: Malefic Maelstrom
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return !this.actor.hasKeyword("THOUSAND SONS") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Malefic Maelstrom
+          trigger: dialog
+          script: "[Script.MaleficMaehm300m]"
+          options:
+            hideScript: "[Script.MaleficMaehm300h]"
+            activateScript: "[Script.MaleficMaehm300a]"
+        - label: After the Attack
+          trigger: rollWeaponTest
+          script: "[Script.MaleficMaehm301m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: MaleficMaelstrom
+    _key: "!items.effects!vPgCbUiLQ9q9IkPW.jir40WWMvwzI74xr"
 ownership:
   default: 0
 flags: {}

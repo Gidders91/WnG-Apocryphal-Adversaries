@@ -491,7 +491,27 @@ items:
       requirements: ""
       description: <p>Unless controlled or coordinated by the domineering will of the Hive Mind, many Tyranid organisms will revert to animalistic instincts.</p><p>At the start of the creature’s turn, it must pass a Resolve test (DN 3) or act according to that instinct; if the Resolve test is passed, the creature may act freely. If the creature is part of a mob, then the whole mob makes a single Resolve test.</p><p>Tyranids with the Lurk instinct are driven by their survival instincts to seek out cover, hiding themselves away and attacking only when threatened. A Tyranid with the Lurk instinct becomes pinned.</p>
       display: true
-    effects: []
+    effects:
+      - _id: koR5g3LHoJPLrz3a
+        name: Instinctive Behaviour (Lurk)
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Lurk
+              trigger: startTurn
+              script: "[Script.InstinctivpKh00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: InstinctiveLurk
+        _key: "!actors.items.effects!eWxJKAkeN8FNDBU1.T2rQdFDo2KAVSn27.koR5g3LHoJPLrz3a"
     folder: null
     sort: 0
     ownership:
@@ -508,7 +528,27 @@ items:
       requirements: ""
       description: <p>This Threat is immune to the Fear, Terror, Pinned, and Staggered conditions.</p>
       display: true
-    effects: []
+    effects:
+      - _id: Xzd7paJTQxGGP7O2
+        name: Monstrous Creature
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Condition Immunity
+              trigger: preUpdateDocument
+              script: "[Script.MonstrousTAZC00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MonstrousTerror
+        _key: "!actors.items.effects!eWxJKAkeN8FNDBU1.NLHxbMoDV6Q75FcR.Xzd7paJTQxGGP7O2"
     folder: null
     sort: 0
     ownership:
@@ -525,7 +565,29 @@ items:
       requirements: ""
       description: <p>If the Exocrine gives up its movement to Aim, it adds bonus dice equal to the game’s Tier to all its ranged attacks that turn.</p>
       display: true
-    effects: []
+    effects:
+      - _id: PnrpVxFjgiHyEvSz
+        name: Symbiotic Targeting
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Symbiotic Targeting
+              trigger: dialog
+              script: "[Script.SymbioticTFPG00m]"
+              options:
+                hideScript: "[Script.SymbioticTFPG00h]"
+                activateScript: "[Script.SymbioticTFPG00a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SymbioticTargeting
+        _key: "!actors.items.effects!eWxJKAkeN8FNDBU1.X6Qa117TuYxCMIz7.PnrpVxFjgiHyEvSz"
     folder: null
     sort: 0
     ownership:
@@ -650,7 +712,29 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 2zkeNGqWzpHX0bRM
+        name: Determination
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ignore Shock
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetIgnoreShock
+        _key: "!actors.items.effects!eWxJKAkeN8FNDBU1.BB8lBInU7SyUdkVx.2zkeNGqWzpHX0bRM"
     folder: null
     sort: 0
     ownership:

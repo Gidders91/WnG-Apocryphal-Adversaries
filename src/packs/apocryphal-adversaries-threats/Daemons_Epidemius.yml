@@ -350,7 +350,27 @@ items:
       base: 0
       traits: []
       invulnerable: true
-    effects: []
+    effects:
+      - _id: AMdlqPkfVIBl42eJ
+        name: Daemonic Aura [+1 vs ranged]
+        img: modules/wng-core/assets/icons/armour/armour.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Daemonic Aura
+              trigger: preTakeDamage
+              script: "[Script.RangedResilience]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DaemonicAura1
+        _key: "!actors.items.effects!03ozioIjy75vw4Se.EUMwLYy3xN3xlxA0.AMdlqPkfVIBl42eJ"
     folder: null
     sort: 0
     ownership:
@@ -400,7 +420,25 @@ items:
           rating: "1"
         - name: parry
       upgrades: []
-    effects: []
+    effects:
+      - _id: kMtmVGA77eBaQIWc
+        name: Poisoned [7]
+        img: systems/wrath-and-glory/assets/icons/conditions/poisoned.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+            filter: "if (args.documentName == \"Actor\") return args.addCondition(\"poisoned\", {\"wrath-and-glory\": {value: 7}}).then(() => true);"
+          scriptData: []
+        disabled: false
+        transfer: true
+        statuses:
+          - poisoned
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+        _key: "!actors.items.effects!03ozioIjy75vw4Se.aqtLOsTDTmMAAflC.kMtmVGA77eBaQIWc"
     folder: null
     sort: 0
     ownership:
@@ -451,7 +489,27 @@ items:
       requirements: ""
       description: <p>While friendly NURGLE DAEMON Troops are within 6m, it may re-roll any ED which roll a 1.</p>
       display: true
-    effects: []
+    effects:
+      - _id: mnwnkkjbsteabONz
+        name: Herald of Nurgle
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Herald of Nurgle
+              trigger: rollTest
+              script: "[Script.HeraldReroll000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: HeraldReroll
+        _key: "!actors.items.effects!03ozioIjy75vw4Se.OOGpRYuMcwNI3qlP.mnwnkkjbsteabONz"
     folder: null
     sort: 0
     ownership:
@@ -468,7 +526,29 @@ items:
       requirements: ""
       description: <p>This Threat is carried upon a throne borne aloft by a swarm of Nurglings. This counts as Heavy Cover (included in Defence, above), and there are 21 Nurglings. If the Nurglings are all slain, this Threat’s speed is reduced to 0, but 2d6 new Nurglings appear at the start of each turn.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 9b2E3OeVcJR9oiYm
+        name: Palanquin
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData: []
+          changes:
+            - key: system.combat.defence.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: HeavyCoverOrMesmerising
+        _key: "!actors.items.effects!03ozioIjy75vw4Se.jDmMzgrZAoSo4FLx.9b2E3OeVcJR9oiYm"
     folder: null
     sort: 0
     ownership:
@@ -485,7 +565,47 @@ items:
       requirements: ""
       description: <p>Any character Poisoned by a Daemon of NURGLE suffers 1 Mortal Wound at the start of each of their turns.</p>
       display: true
-    effects: []
+    effects:
+      - _id: wSVaIyCSAXe8lspr
+        name: Pestilential
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Poisoned Targets
+              trigger: applyDamage
+              script: "[Script.ApplyPoisonRider]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Pestilential
+        _key: "!actors.items.effects!03ozioIjy75vw4Se.ok6Dhy8FUwwuksbZ.wSVaIyCSAXe8lspr"
+      - _id: FBDCLFNsfPbRNFqD
+        name: Pestilential [1]
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: other
+            documentType: Actor
+          scriptData:
+            - label: Pestilential
+              trigger: startTurn
+              script: "[Script.PoisonRider00000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Pestilential
+        _key: "!actors.items.effects!03ozioIjy75vw4Se.ok6Dhy8FUwwuksbZ.FBDCLFNsfPbRNFqD"
     folder: null
     sort: 0
     ownership:
@@ -502,7 +622,27 @@ items:
       requirements: ""
       description: <p>While this Threat is present on the battlefield, keep a tally of the number of enemies slain by NURGLE DAEMONS. If this total ever reaches 7, add +1 to Ruin.</p>
       display: true
-    effects: []
+    effects:
+      - _id: qeQqj6Y16WGfbwh1
+        name: Tally of Pestilence
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Seven Enemies Slain
+              trigger: manual
+              script: "[Script.GainRuin00000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TallyOfPestilence
+        _key: "!actors.items.effects!03ozioIjy75vw4Se.tX318VmWLbrocJeO.qeQqj6Y16WGfbwh1"
     folder: null
     sort: 0
     ownership:
@@ -519,7 +659,27 @@ items:
       requirements: ""
       description: <p>Each time this Threat makes a melee attack, if the attack hits, then the target will suffer a minimum number of Wounds equal to the game’s Tier, regardless of the attack’s damage or the target’s Resilience.</p>
       display: true
-    effects: []
+    effects:
+      - _id: jSsvlekB2IaZzUO4
+        name: Virulent Touch
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Minimum Wounds
+              trigger: applyDamage
+              script: "[Script.VirulentTouch00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: VirulentTouch
+        _key: "!actors.items.effects!03ozioIjy75vw4Se.f19MZ2s45tjiwF5R.jSsvlekB2IaZzUO4"
     folder: null
     sort: 0
     ownership:
@@ -644,7 +804,29 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 7iwu2uzDnrAF48GX
+        name: Revolting Constitution
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Add the Attack's ED (1 Ruin)
+              trigger: dialog
+              script: "[Script.AddAttackED00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                submissionScript: "[Script.SpendRuin0000000]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: RevoltingConstitution
+        _key: "!actors.items.effects!03ozioIjy75vw4Se.vdliFBTRLjk6DN9Z.7iwu2uzDnrAF48GX"
     folder: null
     sort: 0
     ownership:
@@ -685,7 +867,33 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 6G4VEklkpoNaccGy
+        name: Determination
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDetermi2jU]"
+              options: {}
+            - label: Ignore Shock
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds, DetIgnoreShock
+        _key: "!actors.items.effects!03ozioIjy75vw4Se.xYZA6I427PagcQSz.6G4VEklkpoNaccGy"
     folder: null
     sort: 0
     ownership:

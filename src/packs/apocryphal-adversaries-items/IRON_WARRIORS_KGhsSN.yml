@@ -7,7 +7,33 @@ sort: 0
 system:
   description: <p>Hardened by the most gruelling theatres of war in the galaxy, the Iron Warriors continue to fight long after others of their ilk have fallen. They are embittered siege lords who are able to gouge out even the most stubbornly entrenched enemies.</p><p>An IRON WARRIORS Threat ignores Defence bonuses for cover when making a ranged attack. Further, if attacked by a weapon with AP -1 or AP -2, they count the AP as one worse (i.e., from AP -2 to -1).</p>
   group: LEGION
-effects: []
+effects:
+  - _id: NzTm9lJPrF41gfFo
+    name: Iron Warriors
+    img: modules/wng-core/assets/factions/chaos.svg
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Ignore Cover
+          trigger: dialog
+          script: "[Script.IgnoreCover00000]"
+          options:
+            hideScript: "[Script.RangedNotInCover]"
+            activateScript: "[Script.InCover000000000]"
+        - label: Count AP as One Lower
+          trigger: preTakeDamage
+          script: "[Script.IronWarriors001m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: IronWarriors
+    _key: "!items.effects!KGhsSN6Sr8slxSiu.NzTm9lJPrF41gfFo"
 ownership:
   default: 0
 flags: {}

@@ -7,7 +7,33 @@ sort: 0
 system:
   description: <p>All Aeldari are psychically attuned, but none more so than those of Ulthwé. Perhaps tainted by their long proximity to the Eye of Terror, their intuition borders well into prescience.</p><p>This Threat may re-roll dice equal to the game’s Tier on their Determination rolls. In addition, if the Threat is a PSYKER, add +Tier dice to all Psychic Mastery skill tests.</p>
   group: CRAFTWORLD
-effects: []
+effects:
+  - _id: DrH4GyP3dLZt4CjE
+    name: Ulthwé
+    img: modules/wng-core/assets/factions/aeldari.svg
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Ulthwé
+          trigger: rollTest
+          script: "[Script.ForesightOA4Y00m]"
+          options: {}
+        - label: Ulthwé
+          trigger: dialog
+          script: "[Script.ForesightOA4Y01m]"
+          options:
+            hideScript: "[Script.ForesightOA4Y01h]"
+            activateScript: "[Script.ForesightOA4Y01a]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: ForesightOfTheDamned
+    _key: "!items.effects!BJH6pHEGJ9fuWQ66.DrH4GyP3dLZt4CjE"
 ownership:
   default: 0
 flags: {}

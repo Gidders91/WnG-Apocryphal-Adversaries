@@ -399,7 +399,24 @@ items:
         - name: inflict
           rating: Bleeding
       upgrades: []
-    effects: []
+    effects:
+      - _id: JsPoAZKZ5WMaC5mt
+        name: Bleeding
+        img: systems/wrath-and-glory/assets/icons/conditions/bleeding.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData: []
+        disabled: false
+        transfer: true
+        statuses:
+          - bleeding
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+        _key: "!actors.items.effects!AFSvxvfkHfwZ37DD.hAit64R7T5iVpWww.JsPoAZKZ5WMaC5mt"
     folder: null
     sort: 0
     ownership:
@@ -416,7 +433,31 @@ items:
       requirements: ""
       description: <p>The Threat becomes Frenzied when within 8m of an enemy who is Bleeding.</p>
       display: true
-    effects: []
+    effects:
+      - _id: mAcN8LNbYVDE3DXn
+        name: Frenzied
+        img: systems/wrath-and-glory/assets/icons/conditions/frenzied.svg
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            selfOnly: true
+            testIndependent: true
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("frenzied");
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: BloodForTheBloodGod
+        _key: "!actors.items.effects!AFSvxvfkHfwZ37DD.NmI4iN7Tk32rMYD9.mAcN8LNbYVDE3DXn"
     folder: null
     sort: 0
     ownership:
@@ -467,7 +508,27 @@ items:
       requirements: ""
       description: <p>While friendly KHORNE DAEMON Troops are within 6m, it may re-roll any ED which roll a 1.</p>
       display: true
-    effects: []
+    effects:
+      - _id: HzmWW0wVPYZwbiih
+        name: Herald of Khorne
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Herald of Khorne
+              trigger: rollTest
+              script: "[Script.HeraldReroll000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: HeraldReroll
+        _key: "!actors.items.effects!AFSvxvfkHfwZ37DD.T3bnGcXL2nHqm0vw.HzmWW0wVPYZwbiih"
     folder: null
     sort: 0
     ownership:
@@ -568,7 +629,31 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: i5PIBZlwZiYFRohg
+        name: Skullmaster
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+          scriptData:
+            - label: Extra Damage
+              trigger: preComputeDamage
+              script: "[Script.ChampionOr3JX00m]"
+              options: {}
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ChampionOrders
+        _key: "!actors.items.effects!AFSvxvfkHfwZ37DD.QfYGnN20qi8fSlFP.i5PIBZlwZiYFRohg"
     folder: null
     sort: 0
     ownership:
@@ -650,7 +735,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 4E3fyVDcGUto3LID
+        name: Skulls for the Skull Throne
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Skulls for the Skull Throne
+              trigger: rollTest
+              script: "[Script.SkullsForTXvT00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SkullsForTheSkullThrone
+        _key: "!actors.items.effects!AFSvxvfkHfwZ37DD.286Q0N6gFBnvBIBt.4E3fyVDcGUto3LID"
     folder: null
     sort: 0
     ownership:
@@ -691,7 +796,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: N2wklxywz487d0OR
+        name: Glorious Decapitation
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+          scriptData:
+            - label: Glorious Decapitation
+              trigger: prepareOwnedItemBaseData
+              script: "[Script.GloriousDeXZG00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: GloriousDecapitation
+        _key: "!actors.items.effects!AFSvxvfkHfwZ37DD.UoSWJa3FBcjCgHSh.N2wklxywz487d0OR"
     folder: null
     sort: 0
     ownership:
@@ -732,7 +857,33 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: Y0SVzvrtjkrIVcml
+        name: Determination
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ignore Shock
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDetermi2jU]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DaemonicAuraShock, DetMortalWounds
+        _key: "!actors.items.effects!AFSvxvfkHfwZ37DD.XOlDKXX8tDgE8hYG.Y0SVzvrtjkrIVcml"
     folder: null
     sort: 0
     ownership:

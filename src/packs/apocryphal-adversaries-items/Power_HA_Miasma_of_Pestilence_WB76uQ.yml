@@ -46,7 +46,35 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: lUgqoIbQV6A1Ghu0
+    name: Miasma of Pestilence
+    img: modules/wng-core/assets/icons/powers/power.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return !this.actor.hasKeyword("NURGLE") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Miasma of Pestilence
+          trigger: dialog
+          script: "[Script.MiasmaOfPeVdU00m]"
+          options:
+            hideScript: "[Script.MiasmaOfPeVdU00h]"
+            activateScript: "[Script.MiasmaOfPeVdU00a]"
+            targeter: true
+        - label: Ends on the Source's Next Turn
+          trigger: updateCombat
+          script: "[Script.UntilSourceTurn0]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: MiasmaOfPestilence
+    _key: "!items.effects!WB76uQ80JL1UxVb6.lUgqoIbQV6A1Ghu0"
 ownership:
   default: 0
 flags: {}

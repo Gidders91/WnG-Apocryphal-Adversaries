@@ -7,7 +7,31 @@ sort: 0
 system:
   description: <p>Mordian Iron Guard.</p><p>MORDIAN regiments tend to have the @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.itXQSigxGr0hDDfC]{Parade Drill} Regimental Doctrine.</p>
   group: REGIMENT
-effects: []
+effects:
+  - _id: aZsiLPZCYxtTCWcw
+    name: Regimental Doctrine [Parade Drill]
+    img: modules/wng-core/assets/factions/astra-militarum.svg
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Offer Its Doctrine
+          trigger: onCreate
+          script: "[Script.OfferDoctrine000]"
+          options: {}
+        - label: Add Its Doctrine
+          trigger: manual
+          script: "[Script.AddDoctrine00000]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: RegimentMordian
+    _key: "!items.effects!W26whZeDckbrmhz4.aZsiLPZCYxtTCWcw"
 ownership:
   default: 0
 flags: {}

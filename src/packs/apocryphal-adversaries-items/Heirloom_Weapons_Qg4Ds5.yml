@@ -10,7 +10,27 @@ system:
   requirements: ""
   description: <p>All ranged weapons used by [REGIMENT] Threats add +2 to their Short Range, +4 to Medium Range, and +6 to Long Range.</p><p>@UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.vIh8802mhnQP0BdK]{VOSTROYAN} regiments tend to have the Heirloom Weapons regimental doctrine.</p>
   display: true
-effects: []
+effects:
+  - _id: LLKZnuSLdKh1S9Hv
+    name: Heirloom Weapons
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Longer Ranges
+          trigger: prepareOwnedItemBaseData
+          script: "[Script.HeirloomWeG0c00m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: HeirloomWeapons
+    _key: "!items.effects!Qg4Ds5rP6b1tIjxV.LLKZnuSLdKh1S9Hv"
 ownership:
   default: 0
 flags: {}

@@ -10,7 +10,29 @@ system:
   requirements: ""
   description: <p>When making an attack against an enemy who is under the effects of Fear, Terror, or Pinning, this mob may spend 1 Ruin to add +Tier bonus dice to the attack.</p>
   display: true
-effects: []
+effects:
+  - _id: 5PsdIWx809iF95Q6
+    name: Prey on the Weak
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Target has Fear (1 Ruin)
+          trigger: dialog
+          script: "[Script.PreyOnTheWfqC00m]"
+          options:
+            hideScript: "[Script.PreyOnTheWfqC00h]"
+            submissionScript: "[Script.SpendRuin0000000]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: PreyOnTheWeakMob
+    _key: "!items.effects!cFCoraAMPh9v9SQH.5PsdIWx809iF95Q6"
 ownership:
   default: 0
 flags: {}

@@ -34,7 +34,36 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: LIVV4EasDm9Kcdnq
+    name: Rampant Mutation
+    img: modules/wng-core/assets/icons/abilities/chaos.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return !this.actor.hasKeyword("TZEENTCH") || !this.actor.hasKeyword("DAEMON") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Rampant Mutation
+          trigger: prepareOwnedItemBaseData
+          script: "[Script.WarpRampanxOJ00m]"
+          options: {}
+        - label: Rampant Mutation
+          trigger: prepareOwnedItemBaseData
+          script: "[Script.WarpRampanxOJ01m]"
+          options: {}
+        - label: Until the End of the Round
+          trigger: endRound
+          script: "[Script.WarpRampanxOJ02m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: WarpRampantMutation
+    _key: "!items.effects!ejzoPxIKlRVqMD45.LIVV4EasDm9Kcdnq"
 ownership:
   default: 0
 flags: {}

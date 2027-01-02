@@ -10,7 +10,50 @@ system:
   requirements: ""
   description: <p>This Adversary may re-roll any dice which roll failures when making a melee attack. Enemies in engagement range at the start of their turn become Hindered.</p>
   display: true
-effects: []
+effects:
+  - _id: I6mLoBJq0khRxKs5
+    name: Faultless Duellist
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Faultless Duellist
+          trigger: rollTest
+          script: "[Script.FaultlessDQcJ00m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: FaultlessDuellist
+    _key: "!items.effects!TyHtWejSyKwIvc4F.I6mLoBJq0khRxKs5"
+  - _id: 3HIAl5rCTduymvGA
+    name: Faultless Duellist (Engaged)
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "2"
+        filter: return this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Hindered
+          trigger: startTurn
+          script: "[Script.Faultless6yKeiBA]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: FaultlessDuellist
+    _key: "!items.effects!TyHtWejSyKwIvc4F.3HIAl5rCTduymvGA"
 ownership:
   default: 0
 flags: {}

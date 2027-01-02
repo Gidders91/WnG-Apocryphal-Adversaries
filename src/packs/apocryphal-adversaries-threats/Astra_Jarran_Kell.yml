@@ -315,7 +315,31 @@ items:
     system:
       description: <p>Of a Cadian regiment.</p><p>CADIAN regiments tend to have the @UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.sfggtkDpqhocxZaW]{Born Soldiers} Regimental Doctrine.</p>
       group: REGIMENT
-    effects: []
+    effects:
+      - _id: 76VQDTRmDNpoFGOw
+        name: Regimental Doctrine [Born Soldiers]
+        img: modules/wng-core/assets/factions/astra-militarum.svg
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Offer Its Doctrine
+              trigger: onCreate
+              script: "[Script.OfferDoctrine000]"
+              options: {}
+            - label: Add Its Doctrine
+              trigger: manual
+              script: "[Script.AddDoctrine00000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: RegimentCadian
+        _key: "!actors.items.effects!F58vavkiS0Dp3qno.Br32BVJ91SLr2Wad.76VQDTRmDNpoFGOw"
     folder: null
     sort: 0
     ownership:
@@ -508,7 +532,34 @@ items:
       requirements: ""
       description: <p>Any CADIAN allies within 12m of Kell may re-roll any dice which roll failures when making an attack or attempting a Resolve test.</p>
       display: true
-    effects: []
+    effects:
+      - _id: fpWTR09DxEFrjEaO
+        name: Colours of the Cadian 8th
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "12"
+            filter: return !this.actor.hasKeyword("CADIAN") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Colours of the Cadian 8th
+              trigger: rollTest
+              script: "[Script.ColoursofQ4n4ICk]"
+              options: {}
+            - label: Colours of the Cadian 8th
+              trigger: rollTest
+              script: "[Script.ColoursofQ4naCsd]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ColoursOfTheCadian8th
+        _key: "!actors.items.effects!F58vavkiS0Dp3qno.C3zPknSnhJYXXuhp.fpWTR09DxEFrjEaO"
     folder: null
     sort: 0
     ownership:

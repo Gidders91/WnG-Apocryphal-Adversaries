@@ -387,7 +387,33 @@ items:
       requirements: ""
       description: <p>The frailties of flesh are a distant memory at best for the Necrons.</p><p>Necrons cannot suffer Shock. When a Necron rolls Determination, negated Wounds are ignored, rather than causing Shock.</p>
       display: true
-    effects: []
+    effects:
+      - _id: gOd0tWqTalwYI2ZS
+        name: Ancient Machines
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ancient Machines
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+            - label: Cannot Suffer Shock
+              trigger: takeDamage
+              script: "[Script.NoShock000000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AncientMachines
+        _key: "!actors.items.effects!BGWqxieGacNFZXvl.RdYEN2m64t8GAgEC.gOd0tWqTalwYI2ZS"
     folder: null
     sort: 0
     ownership:
@@ -404,7 +430,29 @@ items:
       requirements: ""
       description: <p>This Threat reduces the Multi-Attack penalty by 2 DN, as though it had the Dual Wield Talent.</p>
       display: true
-    effects: []
+    effects:
+      - _id: oGExYxwvjyU0M8rf
+        name: Second Strike
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Multi-Attack
+              trigger: dialog
+              script: "[Script.MultiAttackLess2]"
+              options:
+                hideScript: "[Script.SecondStrike000h]"
+                activateScript: "[Script.SecondStrike000a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SecondStrike
+        _key: "!actors.items.effects!BGWqxieGacNFZXvl.jyGLttMWSwvVXT7F.oGExYxwvjyU0M8rf"
     folder: null
     sort: 0
     ownership:
@@ -421,7 +469,29 @@ items:
       requirements: ""
       description: <p>The Threat’s Defence is always increased by +2 as if in Full Cover (this is included above).</p>
       display: true
-    effects: []
+    effects:
+      - _id: cAEjowSLb9uBZzpw
+        name: Shadows of Drazak
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData: []
+          changes:
+            - key: system.combat.defence.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AlwaysInCover
+        _key: "!actors.items.effects!BGWqxieGacNFZXvl.KEgUTp8C2mWr2UUx.cAEjowSLb9uBZzpw"
     folder: null
     sort: 0
     ownership:
@@ -628,7 +698,28 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: IXqetSsESspWl6I3
+        name: Reanimation [1d6]
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            selfOnly: true
+          scriptData:
+            - label: Reanimate
+              trigger: immediate
+              script: "[Script.Reanimate0000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Reanimation
+        _key: "!actors.items.effects!BGWqxieGacNFZXvl.h7AK4e9iV2Xd36bn.IXqetSsESspWl6I3"
     folder: null
     sort: 0
     ownership:

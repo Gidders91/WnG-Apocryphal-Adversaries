@@ -7,7 +7,35 @@ sort: 0
 system:
   description: <p>Each member of a Saim-Hann Wild Host longs to be the first into the fight, the one to win all the glory; nothing stands between them and their quarry.</p><p>This Threat add +1 to their Speed when they Charge. In addition, the speed of all AELDARI vehicles with the Hover trait is increased by +Tier.</p>
   group: CRAFTWORLD
-effects: []
+effects:
+  - _id: Zwq8WFPsq1ovvi2g
+    name: Saim-Hann
+    img: modules/wng-core/assets/factions/aeldari.svg
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Charge (+1 Speed)
+          trigger: manual
+          script: "[Script.SaimHann0000000m]"
+          options: {}
+        - label: Speed Back to Normal
+          trigger: endTurn
+          script: "[Script.SaimHann0000001m]"
+          options: {}
+        - label: Vehicles with Hover
+          trigger: prepareBaseData
+          script: "[Script.SaimHann0000002m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: SaimHann
+    _key: "!items.effects!aa1cLKDxiJHIOSHC.Zwq8WFPsq1ovvi2g"
 ownership:
   default: 0
 flags: {}

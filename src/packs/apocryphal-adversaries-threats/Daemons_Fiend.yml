@@ -350,7 +350,27 @@ items:
       base: 0
       traits: []
       invulnerable: true
-    effects: []
+    effects:
+      - _id: Y0VQqhizGxUAaq3x
+        name: Daemonic Aura [+1 vs ranged]
+        img: modules/wng-core/assets/icons/armour/armour.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Daemonic Aura
+              trigger: preTakeDamage
+              script: "[Script.RangedResilience]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DaemonicAura1
+        _key: "!actors.items.effects!deVjNOhZw9lkvbSd.B6gzIOQMmAFh6I8S.Y0VQqhizGxUAaq3x"
     folder: null
     sort: 0
     ownership:
@@ -395,7 +415,29 @@ items:
       salvo: 0
       traits: []
       upgrades: []
-    effects: []
+    effects:
+      - _id: kgkV4YcoEBXE7q9b
+        name: Dissecting Claws
+        img: modules/wng-core/assets/icons/weapons/melee-weapon.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Item
+          scriptData:
+            - label: Dissecting Claws
+              trigger: dialog
+              script: "[Script.WeaponMult5ii00m]"
+              options:
+                hideScript: "[Script.WeaponMult5ii00h]"
+                activateScript: "[Script.WeaponMult5ii00a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: WeaponMultiAttackLess2
+        _key: "!actors.items.effects!deVjNOhZw9lkvbSd.VXrS18nykpphLAQV.kgkV4YcoEBXE7q9b"
     folder: null
     sort: 0
     ownership:
@@ -444,7 +486,25 @@ items:
           rating: Poisoned 6
         - name: careful
       upgrades: []
-    effects: []
+    effects:
+      - _id: 6IhFIjXpLA9wYdkB
+        name: Poisoned [6]
+        img: systems/wrath-and-glory/assets/icons/conditions/poisoned.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+            filter: "if (args.documentName == \"Actor\") return args.addCondition(\"poisoned\", {\"wrath-and-glory\": {value: 6}}).then(() => true);"
+          scriptData: []
+        disabled: false
+        transfer: true
+        statuses:
+          - poisoned
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+        _key: "!actors.items.effects!deVjNOhZw9lkvbSd.l8WTBcAgxLDv26aM.6IhFIjXpLA9wYdkB"
     folder: null
     sort: 0
     ownership:
@@ -461,7 +521,27 @@ items:
       requirements: ""
       description: <p>The Threat may re-roll any dice which roll Failures on attacks and ED against targets of the AELDARI or DRUKHARI species.</p>
       display: true
-    effects: []
+    effects:
+      - _id: b6t29cdNR2BDjpJU
+        name: She Who Thirsts
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: She Who Thirsts
+              trigger: rollTest
+              script: "[Script.SheWhoThirsts00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SheWhoThirsts
+        _key: "!actors.items.effects!deVjNOhZw9lkvbSd.VHoVmafZT7utJbe6.b6t29cdNR2BDjpJU"
     folder: null
     sort: 0
     ownership:
@@ -478,7 +558,30 @@ items:
       requirements: ""
       description: <p>Any non-SLAANESH creature who begins their turn within 3m of a Fiend of Slaanesh suffers the Hindered (2) condition until the start of their next turn.</p>
       display: true
-    effects: []
+    effects:
+      - _id: XeAVH3Bb7TTznThI
+        name: Soporific Musk
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "3"
+            filter: return this.actor.hasKeyword("SLAANESH")
+          scriptData:
+            - label: Hindered (2)
+              trigger: startTurn
+              script: "[Script.SoporificgxiVvKa]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: HinderingAura
+        _key: "!actors.items.effects!deVjNOhZw9lkvbSd.ZsmBru3asbdYWYb9.XeAVH3Bb7TTznThI"
     folder: null
     sort: 0
     ownership:
@@ -579,7 +682,32 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: yejJJpQpzb8yABZ7
+        name: Melodic Delirium
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "12"
+            filter: return !this.actor.hasKeyword("PSYKER") || this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Melodic Delirium (1 Ruin)
+              trigger: dialog
+              script: "[Script.MelodicDeVbgHXDN]"
+              options:
+                hideScript: "[Script.MelodicDelVbg00h]"
+                submissionScript: "[Script.SpendRuin0000000]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MelodicDelirium
+        _key: "!actors.items.effects!deVjNOhZw9lkvbSd.EZLuW503InCu7SmI.yejJJpQpzb8yABZ7"
     folder: null
     sort: 0
     ownership:
@@ -620,7 +748,33 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 2qznwWQ5oSE8q24k
+        name: Determination
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ignore Shock
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDetermi2jU]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DaemonicAuraShock, DetMortalWounds
+        _key: "!actors.items.effects!deVjNOhZw9lkvbSd.ELqglwo2ucCLPwhN.2qznwWQ5oSE8q24k"
     folder: null
     sort: 0
     ownership:

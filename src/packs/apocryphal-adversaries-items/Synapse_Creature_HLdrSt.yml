@@ -10,7 +10,74 @@ system:
   requirements: ""
   description: <p>Some Tyranids serve as synaptic conduits or nodal relays through which a portion of the Hive Mind’s iron will flows, overriding the natural instincts of the swarm.</p><p>Tyranids automatically pass Resolve tests if they are within 25m of a friendly Synapse Creature. Further, Tyranids within range of a Synapse Creature cannot suffer Shock, as they are driven to action without regard for fear, pain, fatigue, or the limits of their own bodies. When a Tyranid within range of a Synapse Creature rolls Determination, Wounds negated are ignored rather than being converted into Shock. Naturally, a Synapse Creature also receives these benefits, as they are always considered to be “within range of a Synapse Creature”.</p>
   display: true
-effects: []
+effects:
+  - _id: QbQjjBq1G853Shfl
+    name: Synapse Creature
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "25"
+        filter: return !this.actor.hasKeyword("TYRANID") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Pass Resolve Tests
+          trigger: dialog
+          script: "[Script.SynapseCrUWYdNDH]"
+          options:
+            hideScript: "[Script.NotResolve000000]"
+            activateScript: "[Script.SynapseCreUWY00a]"
+        - label: Ignore Shock
+          trigger: dialog
+          script: "[Script.SynapseCrUWYLMVm]"
+          options:
+            hideScript: "[Script.NotDetermination]"
+            activateScript: "[Script.IsDetermination0]"
+        - label: Cannot Suffer Shock
+          trigger: takeDamage
+          script: "[Script.SynapseCrUWYlmh0]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: SynapseCreature
+    _key: "!items.effects!HLdrStXq8BHQrFZ3.QbQjjBq1G853Shfl"
+  - _id: 4S9jpjgHdfchiLRb
+    name: Synapse Creature
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Pass Resolve Tests
+          trigger: dialog
+          script: "[Script.SynapseCrUWYdNDH]"
+          options:
+            hideScript: "[Script.NotResolve000000]"
+            activateScript: "[Script.SynapseCreUWY00a]"
+        - label: Ignore Shock
+          trigger: dialog
+          script: "[Script.SynapseCrUWYLMVm]"
+          options:
+            hideScript: "[Script.NotDetermination]"
+            activateScript: "[Script.IsDetermination0]"
+        - label: Cannot Suffer Shock
+          trigger: takeDamage
+          script: "[Script.SynapseCrUWYlmh0]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: SynapseCreature
+    _key: "!items.effects!HLdrStXq8BHQrFZ3.4S9jpjgHdfchiLRb"
 ownership:
   default: 0
 flags: {}

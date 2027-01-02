@@ -670,7 +670,27 @@ items:
       requirements: ""
       description: <p>T’au Threats with the BATTLESUIT keyword are warriors wearing the armoured battlesuits. Due to advanced stabilisation systems, T’AU EMPIRE Threats with the BATTLESUIT keyword may make ranged attacks while in engagement range, as if their weapons had the Pistol trait. Weapons with the Blast trait may not be fired in engagement</p><p>Due to the XV-104’s size and complexity, it is also considered to be a vehicle for all abilities and effects which affect vehicles differently.</p>
       display: true
-    effects: []
+    effects:
+      - _id: tTyiBhl1n0mvwNyG
+        name: Battlesuit
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Fires in Engagement
+              trigger: prepareOwnedItemBaseData
+              script: "[Script.Battlesuit00000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Battlesuit
+        _key: "!actors.items.effects!XAwL47hXw53YUQ37.fbXXfgdr8KJbSbuz.tTyiBhl1n0mvwNyG"
     folder: null
     sort: 0
     ownership:
@@ -726,7 +746,87 @@ items:
         dn: 3
         type: skill
         specification: tech
-    effects: []
+    effects:
+      - _id: LX39chdDr2gueN3v
+        name: Mortal Wounds [1d3]
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            selfOnly: true
+            testIndependent: true
+          scriptData:
+            - label: Mortal Wounds
+              trigger: immediate
+              script: "[Script.MortalFromName00]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: NovaReactor
+        _key: "!actors.items.effects!XAwL47hXw53YUQ37.XP3lJ31LUUQcpEng.LX39chdDr2gueN3v"
+      - _id: sY1Hc2eMyt65OvNd
+        name: Nova Shield
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            selfOnly: true
+            testIndependent: true
+          scriptData:
+            - label: Wounds Are Not Converted to Shock
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+            - label: Nova Shield
+              trigger: rollTest
+              script: "[Script.NovaReactor0011m]"
+              options: {}
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: NovaReactor
+        _key: "!actors.items.effects!XAwL47hXw53YUQ37.XP3lJ31LUUQcpEng.sY1Hc2eMyt65OvNd"
+      - _id: JwqbnVeLylYn9OjK
+        name: Nova Charge
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            selfOnly: true
+            testIndependent: true
+          scriptData:
+            - label: Salvo
+              trigger: prepareOwnedItemBaseData
+              script: "[Script.NovaReactor0020m]"
+              options: {}
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: NovaReactor
+        _key: "!actors.items.effects!XAwL47hXw53YUQ37.XP3lJ31LUUQcpEng.JwqbnVeLylYn9OjK"
     folder: null
     sort: 0
     ownership:
@@ -743,7 +843,27 @@ items:
       requirements: ""
       description: <p>The Ta’lissera is a T’au ceremony which bonds teams of colleagues or comrades together, whereby unity and loyalty are pledged to one another. This is commonly performed by Fire caste warriors and Earth caste work teams.</p><p>Whenever a T’AU EMPIRE Threat with this ability attempts a Resolve or Conviction test, and rolls a 6 on their Wrath die, then the test is automatically successful, regardless of how many icons were rolled.</p>
       display: true
-    effects: []
+    effects:
+      - _id: zL1pIV0cgXgI4LR6
+        name: Ta’lissera Bonding Ritual
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Succeeds on a Wrath Critical
+              trigger: rollTest
+              script: "[Script.SucceedOnCritv5t]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TalisseraBondingRitual
+        _key: "!actors.items.effects!XAwL47hXw53YUQ37.3znWlbzyl5y6oozX.zL1pIV0cgXgI4LR6"
     folder: null
     sort: 0
     ownership:
@@ -842,7 +962,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 4LuiBxxUznak09Q4
+        name: Determination
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDetermi2jU]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds
+        _key: "!actors.items.effects!XAwL47hXw53YUQ37.GriXLpQdPRZtNnF9.4LuiBxxUznak09Q4"
     folder: null
     sort: 0
     ownership:

@@ -10,7 +10,27 @@ system:
   requirements: ""
   description: <p>Whenever this Adversary suffers one or more Wounds from a melee attack, roll 1d6 for each Wound suffered from that attack; for each Icon rolled, the attacker suffers 1 Mortal Wound.</p>
   display: true
-effects: []
+effects:
+  - _id: DnDn3FyKc7dRqMml
+    name: Acidic Ichor
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Mortal Wounds to the Attacker
+          trigger: takeDamage
+          script: "[Script.AcidicIchor0000m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: AcidicIchor
+    _key: "!items.effects!CvljL1veE4wtyLMr.DnDn3FyKc7dRqMml"
 ownership:
   default: 0
 flags: {}

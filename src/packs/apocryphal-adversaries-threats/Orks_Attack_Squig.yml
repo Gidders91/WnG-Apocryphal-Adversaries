@@ -446,7 +446,30 @@ items:
       requirements: ""
       description: <p>GRETCHIN within 3m of a Squig Hound add +2 to their Resolve.</p>
       display: true
-    effects: []
+    effects:
+      - _id: TILMI7jPEnPfHHIs
+        name: Squig Hound
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "3"
+            filter: return !this.actor.hasKeyword("GRETCHIN")
+          scriptData:
+            - label: Resolve
+              trigger: prePrepareDerivedData
+              script: "[Script.SquigHound00NEW3]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SquigHound
+        _key: "!actors.items.effects!Tz1pFwhGjeH9Vw9j.Mc8qlFiZKVr0sGdV.TILMI7jPEnPfHHIs"
     folder: null
     sort: 0
     ownership:
@@ -463,7 +486,31 @@ items:
       requirements: ""
       description: <p>A Squig which starts its turn without an Ork within 3m, or a RUNTHERD within 6m, becomes Frenzied.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 882qaqupq6dAK1H5
+        name: Frenzied
+        img: systems/wrath-and-glory/assets/icons/conditions/frenzied.svg
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            selfOnly: true
+            testIndependent: true
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("frenzied");
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SquigzGoneWild
+        _key: "!actors.items.effects!Tz1pFwhGjeH9Vw9j.G0VL6aPPZsRBGu7I.882qaqupq6dAK1H5"
     folder: null
     sort: 0
     ownership:
@@ -504,7 +551,34 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 36ohIkseimjbW4FT
+        name: Bouncing Charge
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Bouncing Charge
+              trigger: dialog
+              script: ""
+              options:
+                hideScript: "[Script.BouncingChDGy00h]"
+                activateScript: "[Script.BouncingChDGy00a]"
+                submissionScript: "[Script.BouncingChDGy00s]"
+            - label: Prone
+              trigger: applyDamage
+              script: "[Script.BouncingChDGy01m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: BouncingCharge
+        _key: "!actors.items.effects!Tz1pFwhGjeH9Vw9j.6HdsRIow3bd2fwbG.36ohIkseimjbW4FT"
     folder: null
     sort: 0
     ownership:

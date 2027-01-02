@@ -353,7 +353,27 @@ items:
       requirements: ""
       description: <p>A drone is immune to fear, terror, and all interaction-based skills. It can only perform simple actions in accordance with its programming or instructions given by an operator.</p>
       display: true
-    effects: []
+    effects:
+      - _id: o0I82Pz8fDqOOx17
+        name: Artificial Intelligence
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Condition Immunity
+              trigger: preUpdateDocument
+              script: "[Script.ArtificialViY00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ArtificialIntelligence
+        _key: "!actors.items.effects!qwMYILB2TrdQWtC6.P6DzXW5jAj441D5a.o0I82Pz8fDqOOx17"
     folder: null
     sort: 0
     ownership:
@@ -370,7 +390,52 @@ items:
       requirements: ""
       description: <p>The Stealth Drone’s Defence is increased by +2. In addition, if the drone’s user is within 5 metres of one or more of their Stealth Drones, the user adds +2 to their Defence as well.</p>
       display: true
-    effects: []
+    effects:
+      - _id: EaMzeNTq9k0YnZkN
+        name: Stealth Field Projector
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            testIndependent: true
+          scriptData: []
+          changes:
+            - key: system.combat.defence.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: StealthFieldProjector
+        _key: "!actors.items.effects!qwMYILB2TrdQWtC6.58VnIjOnFHf6dRb7.EaMzeNTq9k0YnZkN"
+      - _id: bOzUNlCl9WpcUJUU
+        name: Stealth Field Projector
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData: []
+          changes:
+            - key: system.combat.defence.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: StealthFieldProjector
+        _key: "!actors.items.effects!qwMYILB2TrdQWtC6.58VnIjOnFHf6dRb7.bOzUNlCl9WpcUJUU"
     folder: null
     sort: 0
     ownership:

@@ -34,7 +34,34 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: 8HSzTIYxvPriRKRZ
+    name: Musk of the Warp
+    img: modules/wng-core/assets/icons/abilities/chaos.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return this.actor.hasKeyword("DAEMON");
+      scriptData:
+        - label: Until the End of the Round
+          trigger: endRound
+          script: "[Script.WarpMusk0000000m]"
+          options: {}
+      changes:
+        - key: system.combat.resolve.bonus
+          type: add
+          value: -1
+          phase: initial
+          priority: null
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: WarpMusk
+    _key: "!items.effects!Ck1SmB9A9kfy1GOr.8HSzTIYxvPriRKRZ"
 ownership:
   default: 0
 flags: {}

@@ -39,7 +39,32 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: qpA1gEdebtBkvTJU
+    name: The Horror
+    img: modules/wng-core/assets/icons/powers/power.webp
+    type: base
+    system:
+      transferData:
+        type: area
+        documentType: Actor
+        area:
+          radius: "10"
+        filter: return this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: The Horror
+          trigger: dialog
+          script: "[Script.TheHorror000000m]"
+          options:
+            hideScript: "[Script.TheHorror000000h]"
+            activateScript: "[Script.TheHorror000000a]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: TheHorror
+    _key: "!items.effects!lOM7b70UPVBgrKHs.qpA1gEdebtBkvTJU"
 ownership:
   default: 0
 flags: {}

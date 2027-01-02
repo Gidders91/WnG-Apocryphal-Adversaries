@@ -7,7 +7,29 @@ sort: 0
 system:
   description: <p>The bodies of the Nephrekh are crafted from metagold. This rare and wondrous alloy allows them to transform into beams of pure light to teleport across the battlefield, even phasing through solid matter.</p><p>If a NEPHREKH NECRON takes a Run or Sprint action, they vanish, and instantly reappear anywhere within a distance equal to twice their Speed, or three times their Speed if they sprinted. They must reappear on solid ground or another surface stable enough to stand upon. NEPHREKH NECRONS also add +1 bonus dice when they roll Determination.</p>
   group: DYNASTY
-effects: []
+effects:
+  - _id: tqb8joYWWPMsHOXX
+    name: Nephrekh
+    img: modules/wng-xenos/assets/tokens/popout/necron-dynasties.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Nephrekh
+          trigger: dialog
+          script: "[Script.DynastyNepRYt00m]"
+          options:
+            hideScript: "[Script.NotDetermination]"
+            activateScript: "[Script.IsDetermination0]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: DynastyNephrekh
+    _key: "!items.effects!dkPtXDDix3tenfOF.tqb8joYWWPMsHOXX"
 ownership:
   default: 0
 flags: {}

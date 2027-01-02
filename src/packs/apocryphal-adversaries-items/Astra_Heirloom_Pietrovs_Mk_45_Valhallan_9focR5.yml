@@ -40,7 +40,30 @@ system:
     - name: brutal
     - name: pistol
   upgrades: []
-effects: []
+effects:
+  - _id: MTdXMaSGKNIP4ZPv
+    name: Pietrov's Mk 45 [Valhallan]
+    img: modules/wng-core/assets/icons/weapons/ranged-weapon.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "6"
+        filter: return !this.actor.hasKeyword("VALHALLAN") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Pietrov's Mk 45 [Valhallan]
+          trigger: rollTest
+          script: "[Script.PietrovsMDscEEYX]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: PietrovsMk45
+    _key: "!items.effects!9focR5PC9yxGaZWe.MTdXMaSGKNIP4ZPv"
 ownership:
   default: 0
 flags: {}

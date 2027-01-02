@@ -7,7 +7,33 @@ sort: 0
 system:
   description: <p>No sadistic art is beyond or beneath these fleshcrafters and their countless, mutated thralls.</p><p>The character adds +Tier to their Determination, and each Exalted Icon rolled when rolling Determination restores a single lost Wound after the attack is resolved.</p>
   group: COVEN
-effects: []
+effects:
+  - _id: 39sxjqZZMcBt6nmS
+    name: Prophets of Flesh
+    img: modules/wng-core/assets/factions/aeldari.svg
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Prophets of Flesh
+          trigger: dialog
+          script: "[Script.ProphetsOfURX00m]"
+          options:
+            hideScript: "[Script.NotDetermination]"
+            activateScript: "[Script.IsDetermination0]"
+        - label: Exalted Icons Restore Wounds
+          trigger: takeDamage
+          script: "[Script.ProphetsOfURX01m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: ProphetsOfFlesh
+    _key: "!items.effects!YlnKWjFndx1QTZz6.39sxjqZZMcBt6nmS"
 ownership:
   default: 0
 flags: {}

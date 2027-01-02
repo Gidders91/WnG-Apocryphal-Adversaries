@@ -10,7 +10,30 @@ system:
   requirements: ""
   description: <p>Any enemy who begins their turn within 6m of this Adversary suffers the Hindered (2) condition until the start of their next turn.</p>
   display: true
-effects: []
+effects:
+  - _id: lUYeryEcD0CKo51J
+    name: Plague Fly Hive
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "6"
+        filter: return this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Hindered (2)
+          trigger: startTurn
+          script: "[Script.PlagueFlyL1UJVbV]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: PlagueFlyHive
+    _key: "!items.effects!IRMLVPBPvhndUzch.lUYeryEcD0CKo51J"
 ownership:
   default: 0
 flags: {}

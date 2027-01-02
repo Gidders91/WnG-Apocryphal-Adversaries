@@ -52,7 +52,31 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: hvkpUZokXI0PwxgY
+    name: Malefic Vortex
+    img: modules/wng-core/assets/icons/powers/power.webp
+    type: base
+    system:
+      transferData:
+        type: area
+        documentType: Actor
+        area:
+          radius: "4"
+          duration: instantaneous
+        filter: return this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Tier Mortal Wounds and Staggered
+          trigger: immediate
+          script: "[Script.MaleficVortex00m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: MaleficVortex
+    _key: "!items.effects!7jj137Fcd44b3RlB.hvkpUZokXI0PwxgY"
 ownership:
   default: 0
 flags: {}

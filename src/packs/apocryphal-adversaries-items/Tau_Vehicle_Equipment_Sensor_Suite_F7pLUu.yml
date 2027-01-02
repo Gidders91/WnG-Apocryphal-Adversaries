@@ -12,7 +12,35 @@ system:
   keywords: ""
   equipped: false
   traits: []
-effects: []
+effects:
+  - _id: 2xu5CLCMaEYFeNfB
+    name: Sensor Suite
+    img: modules/wng-core/assets/icons/gear/gear.webp
+    type: base
+    system:
+      transferData:
+        type: area
+        documentType: Actor
+        area:
+          radius: "6"
+        filter: return !this.actor.hasKeyword("FIRE CASTE") || !this.actor.sameSideAs(this.effect.sourceActor);
+        testIndependent: true
+      scriptData:
+        - label: Sensor Suite
+          trigger: rollTest
+          script: "[Script.SensorSuite0000m]"
+          options: {}
+        - label: Until the End of the Next Turn
+          trigger: endTurn
+          script: "[Script.SensorSuite0001m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: SensorSuite
+    _key: "!items.effects!F7pLUudHeXNSvW8p.2xu5CLCMaEYFeNfB"
 ownership:
   default: 0
 flags: {}

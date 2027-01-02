@@ -34,7 +34,32 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: hxcPC1b545gqqeKy
+    name: Fury of Khorne
+    img: modules/wng-core/assets/icons/abilities/chaos.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return !this.actor.hasKeyword("KHORNE") || !this.actor.hasKeyword("DAEMON") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Fury of Khorne
+          trigger: rollTest
+          script: "[Script.WarpFuryOf9ZF00m]"
+          options: {}
+        - label: Until the End of the Round
+          trigger: endRound
+          script: "[Script.WarpFuryOf9ZF01m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: WarpFuryOfKhorne
+    _key: "!items.effects!Z8xCpD9RQT7KePNi.hxcPC1b545gqqeKy"
 ownership:
   default: 0
 flags: {}

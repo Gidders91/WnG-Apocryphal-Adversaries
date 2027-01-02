@@ -45,7 +45,97 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: GEtq9bZU5635RDOp
+    name: "Boon 1: Extra Limbs"
+    img: modules/wng-core/assets/icons/powers/power.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+      scriptData:
+        - label: Extra Limbs
+          trigger: dialog
+          script: "[Script.MultiAttackLess2]"
+          options:
+            hideScript: "[Script.NotMulti00000000]"
+            activateScript: "[Script.IsMulti000000000]"
+        - label: Ends on the Psyker's Next Turn
+          trigger: updateCombat
+          script: "[Script.UntilSourceTurn0]"
+          options: {}
+      changes:
+        - key: system.combat.speed
+          type: add
+          value: 2
+          phase: initial
+          priority: null
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: BoonOfChange
+    _key: "!items.effects!UUx8neWhJhRZApo0.GEtq9bZU5635RDOp"
+  - _id: s0YAiXfBwXgL8Y6R
+    name: "Boon 2: Mystical Strength"
+    img: modules/wng-core/assets/icons/powers/power.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+      scriptData:
+        - label: Mystical Strength
+          trigger: dialog
+          script: "[Script.BoonOfChange010m]"
+          options:
+            hideScript: "[Script.NotMelee00000000]"
+            activateScript: "[Script.IsMelee000000000]"
+        - label: Ends on the Psyker's Next Turn
+          trigger: updateCombat
+          script: "[Script.UntilSourceTurn0]"
+          options: {}
+      changes:
+        - key: system.attributes.strength.bonus
+          type: add
+          value: 1
+          phase: initial
+          priority: null
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: BoonOfChange
+    _key: "!items.effects!UUx8neWhJhRZApo0.s0YAiXfBwXgL8Y6R"
+  - _id: TOacTdodwJ2kNF19
+    name: "Boon 3: Resilient Hide"
+    img: modules/wng-core/assets/icons/powers/power.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+      scriptData:
+        - label: Ends on the Psyker's Next Turn
+          trigger: updateCombat
+          script: "[Script.UntilSourceTurn0]"
+          options: {}
+      changes:
+        - key: system.attributes.toughness.bonus
+          type: add
+          value: 1
+          phase: initial
+          priority: null
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: BoonOfChange
+    _key: "!items.effects!UUx8neWhJhRZApo0.TOacTdodwJ2kNF19"
 ownership:
   default: 0
 flags: {}

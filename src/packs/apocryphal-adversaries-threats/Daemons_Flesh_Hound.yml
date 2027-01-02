@@ -350,7 +350,27 @@ items:
       base: 0
       traits: []
       invulnerable: true
-    effects: []
+    effects:
+      - _id: 2IWA1jEJOdym5x2A
+        name: Daemonic Aura [+1 vs ranged]
+        img: modules/wng-core/assets/icons/armour/armour.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Daemonic Aura
+              trigger: preTakeDamage
+              script: "[Script.RangedResilience]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DaemonicAura1
+        _key: "!actors.items.effects!Lvab3B43WPyCcEWu.PfCOBBOTfJAreJPY.2IWA1jEJOdym5x2A"
     folder: null
     sort: 0
     ownership:
@@ -398,7 +418,24 @@ items:
         - name: inflict
           rating: Bleeding
       upgrades: []
-    effects: []
+    effects:
+      - _id: In2fktytxzKP6MYq
+        name: Bleeding
+        img: systems/wrath-and-glory/assets/icons/conditions/bleeding.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData: []
+        disabled: false
+        transfer: true
+        statuses:
+          - bleeding
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+        _key: "!actors.items.effects!Lvab3B43WPyCcEWu.tHpLjdnFyUiCWP4Q.In2fktytxzKP6MYq"
     folder: null
     sort: 0
     ownership:
@@ -446,7 +483,41 @@ items:
         - name: inflict
           rating: Fear
       upgrades: []
-    effects: []
+    effects:
+      - _id: rkwRArEYRVvbeS2a
+        name: Fear
+        img: systems/wrath-and-glory/assets/icons/conditions/fear.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData: []
+        disabled: false
+        transfer: true
+        statuses:
+          - fear
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+        _key: "!actors.items.effects!Lvab3B43WPyCcEWu.SdtpFjvdY1NnsbyZ.rkwRArEYRVvbeS2a"
+      - _id: Iikx1GryI3lS9XcB
+        name: On Fire
+        img: systems/wrath-and-glory/assets/icons/conditions/onfire.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData: []
+        disabled: false
+        transfer: true
+        statuses:
+          - onfire
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+        _key: "!actors.items.effects!Lvab3B43WPyCcEWu.SdtpFjvdY1NnsbyZ.Iikx1GryI3lS9XcB"
     folder: null
     sort: 0
     ownership:
@@ -463,7 +534,31 @@ items:
       requirements: ""
       description: <p>The Threat becomes Frenzied when within 8m of an enemy who is Bleeding.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 6dygwEXQSNEVTQY7
+        name: Frenzied
+        img: systems/wrath-and-glory/assets/icons/conditions/frenzied.svg
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            selfOnly: true
+            testIndependent: true
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("frenzied");
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: BloodForTheBloodGod
+        _key: "!actors.items.effects!Lvab3B43WPyCcEWu.SgdFbWqetyITJDzq.6dygwEXQSNEVTQY7"
     folder: null
     sort: 0
     ownership:
@@ -605,7 +700,33 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 6yLF6uLuu2ffLyOF
+        name: Savage Pounce
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Savage Pounce (1 Ruin)
+              trigger: dialog
+              script: "[Script.SavagePounce000m]"
+              options:
+                hideScript: "[Script.SavagePounce000h]"
+                submissionScript: "[Script.SavagePounce000s]"
+            - label: Prone
+              trigger: applyDamage
+              script: "[Script.SavagePounce001m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SavagePounce
+        _key: "!actors.items.effects!Lvab3B43WPyCcEWu.j4fiARewFBk4yzsU.6yLF6uLuu2ffLyOF"
     folder: null
     sort: 0
     ownership:
@@ -646,7 +767,33 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: w03Mu0qNV9r874lL
+        name: Determination
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ignore Shock
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDetermi2jU]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DaemonicAuraShock, DetMortalWounds
+        _key: "!actors.items.effects!Lvab3B43WPyCcEWu.wrzK170bdtyPppby.w03Mu0qNV9r874lL"
     folder: null
     sort: 0
     ownership:

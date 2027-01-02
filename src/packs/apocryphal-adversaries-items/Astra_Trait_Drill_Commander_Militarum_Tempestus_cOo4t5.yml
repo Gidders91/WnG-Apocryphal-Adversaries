@@ -10,7 +10,32 @@ system:
   requirements: ""
   description: <p>When MILITARUM TEMPESTUS allies within 6m of this Adversary make a ranged attack with a Rapid Fire weapon, they gain the benefits of Rapid Fire at any range, not just Short Range.</p>
   display: true
-effects: []
+effects:
+  - _id: CHOiu0slIxXJ7HG4
+    name: Drill Commander [Militarum Tempestus]
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "6"
+        filter: return !this.actor.hasKeyword("MILITARUM TEMPESTUS") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Rapid Fire at Any Range
+          trigger: dialog
+          script: "[Script.DrillCommj4pOBbD]"
+          options:
+            hideScript: "[Script.DrillCommaIcx00h]"
+            activateScript: "[Script.DrillCommaIcx00a]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: DrillCommander
+    _key: "!items.effects!cOo4t5RJaX2K1mey.CHOiu0slIxXJ7HG4"
 ownership:
   default: 0
 flags: {}

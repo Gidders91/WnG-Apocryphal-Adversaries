@@ -10,7 +10,33 @@ system:
   requirements: ""
   description: "<p>KHORNE PRIESTS know this Prayer in addition to any others. If this Prayer is successful, then while the Prayer remains in effect, you add +Tier to your Strength.</p><p>Invoking a Prayer is a Simple Action and requires a Persuasion test with a DN of 3. Further, invoking a Prayer inflicts 1d3 Shock due to the fervour required. If this test is successful, then the Prayer grants the listed effect. If the Wrath die is a 6 when invoking a Prayer, then the Prayer does not inflict any Shock. If the Wrath die is a 1 when invoking a Chaos Prayer, then the PRIEST suffers 1 Mortal Wound, as the Dark Gods punish their devotee’s insolence. Each Prayer lasts for a single round: until the start of the Priest’s next turn. However, if they have shifted one or more Exalted Icons on your Prayer roll, each one increases the duration by one round, to a maximum number of rounds equal to the game’s Tier.</p>"
   display: true
-effects: []
+effects:
+  - _id: 3xttcGRJeiYQgCLZ
+    name: Wrathful Entreaty (Khorne)
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        selfOnly: true
+        testIndependent: true
+      scriptData:
+        - label: Strength
+          trigger: prepareBaseData
+          script: "[Script.WrathfulEnEEl00m]"
+          options: {}
+        - label: Ends on the Source's Next Turn
+          trigger: updateCombat
+          script: "[Script.UntilSourceTurn0]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: WrathfulEntreaty
+    _key: "!items.effects!SvIhihtoreikVkoe.3xttcGRJeiYQgCLZ"
 ownership:
   default: 0
 flags: {}

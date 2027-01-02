@@ -57,7 +57,41 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: XB4sjZd7s2IuPYtr
+    name: Staggered
+    img: systems/wrath-and-glory/assets/icons/conditions/staggered.svg
+    type: base
+    system:
+      transferData:
+        type: area
+        documentType: Actor
+        area:
+          radius: "3"
+          duration: instantaneous
+        filter: return this.actor.sameSideAs(this.effect.sourceActor);
+        avoidTest:
+          value: custom
+          opposed: false
+          prevention: true
+          reversed: false
+          dn: "3"
+          type: attribute
+          specification: strength
+      scriptData:
+        - label: Add Condition
+          trigger: immediate
+          script: |-
+            await this.actor.addCondition("staggered");
+            return false;
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: InfernalGateway
+    _key: "!items.effects!7k2iH8AtqorKMLUL.XB4sjZd7s2IuPYtr"
 ownership:
   default: 0
 flags: {}

@@ -459,7 +459,27 @@ items:
       requirements: ""
       description: <p>Ratlings add +2 to their Resilience when they benefit from Cover. Further, they may move up to their full Speed without affecting their Stealth Score</p>
       display: true
-    effects: []
+    effects:
+      - _id: A0Ne4MXtyp8qwlSk
+        name: Naturally Stealthy
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Resilience in Cover
+              trigger: preTakeDamage
+              script: "[Script.NaturallySuuB00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: NaturallyStealthy
+        _key: "!actors.items.effects!bewFGW4m4m0QlaCP.XDOCICZcYKQwhNmL.A0Ne4MXtyp8qwlSk"
     folder: null
     sort: 0
     ownership:
@@ -541,7 +561,33 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: GZxyH4UGsJa095il
+        name: Killer Shot
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Killer Shot (Aimed Called Shot)
+              trigger: dialog
+              script: ""
+              options:
+                hideScript: "[Script.KillerShot00000h]"
+                submissionScript: "[Script.KillerShot00000s]"
+            - label: Mortal (1)
+              trigger: preApplyDamage
+              script: "[Script.KillerShot00001m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: KillerShot
+        _key: "!actors.items.effects!bewFGW4m4m0QlaCP.dhXpObUefanXLdBf.GZxyH4UGsJa095il"
     folder: null
     sort: 0
     ownership:
@@ -664,7 +710,33 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: LGaHiocFsQrMNNTf
+        name: Determination
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Lucky
+              trigger: dialog
+              script: "[Script.Lucky0000000000m]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDetermi2jU]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Lucky, DetMortalWounds
+        _key: "!actors.items.effects!bewFGW4m4m0QlaCP.eSzGEIgXek4tsaxA.LGaHiocFsQrMNNTf"
     folder: null
     sort: 0
     ownership:

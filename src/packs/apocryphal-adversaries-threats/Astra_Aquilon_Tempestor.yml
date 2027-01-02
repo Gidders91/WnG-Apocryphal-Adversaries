@@ -621,7 +621,27 @@ items:
       requirements: ""
       description: <p>When this Threat makes a melee attack, or a ranged attack within short range, during the first round after landing via grav-chute, re-roll Tier dice on that attack.</p>
       display: true
-    effects: []
+    effects:
+      - _id: sLYjzXWAkEDrF9yB
+        name: Hot Drop
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Hot Drop
+              trigger: rollTest
+              script: "[Script.HotDrop00000000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: HotDrop
+        _key: "!actors.items.effects!SJ4wQghKwjSLB33B.dtva1BNEkLez5W9I.sLYjzXWAkEDrF9yB"
     folder: null
     sort: 0
     ownership:
@@ -638,7 +658,27 @@ items:
       requirements: ""
       description: <p>Each time this Threat shifts an Exalted Icon for damage when making an attack, it adds +2 ED rather than +1.</p>
       display: true
-    effects: []
+    effects:
+      - _id: T8gIWM0uBVn1mQe3
+        name: Storm Trooper
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Extra Damage
+              trigger: preComputeDamage
+              script: "[Script.StormTrooper000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: StormTrooper
+        _key: "!actors.items.effects!SJ4wQghKwjSLB33B.tddPdWVchuzBq72h.T8gIWM0uBVn1mQe3"
     folder: null
     sort: 0
     ownership:

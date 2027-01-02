@@ -555,7 +555,29 @@ items:
       requirements: ""
       description: <p>A Jakhal Dishonoured increases his Strength by +2 (his Jakhal Chainblades inflict 10 +3ED damage), and he is a Champion with 1 Personal Ruin.</p>
       display: true
-    effects: []
+    effects:
+      - _id: k0AROqd7plbUoi2p
+        name: Dishonoured
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData: []
+          changes:
+            - key: system.attributes.strength.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: true
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Dishonoured
+        _key: "!actors.items.effects!wPkk9LGrCnJvwiaP.mfEt9PuNhSfocCBO.k0AROqd7plbUoi2p"
     folder: null
     sort: 0
     ownership:
@@ -572,7 +594,39 @@ items:
       requirements: ""
       description: <p>When a Jakhal begins their turn, they may activate their Stimms. They immediately become Frenzied and inflict +2ED on their melee attacks, but also suffer 1d3 Mortal Wounds at the end of their turn.</p>
       display: true
-    effects: []
+    effects:
+      - _id: mD86hrk30gJiR2p1
+        name: Jakhal Stimms
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            selfOnly: true
+            testIndependent: true
+          scriptData:
+            - label: Frenzied
+              trigger: immediate
+              script: "[Script.JakhalStimms000m]"
+              options: {}
+            - label: Jakhal Stimms
+              trigger: dialog
+              script: "[Script.JakhalStimms001m]"
+              options:
+                hideScript: "[Script.JakhalStimms001h]"
+                activateScript: "[Script.JakhalStimms001a]"
+            - label: 1d3 Mortal Wounds
+              trigger: endTurn
+              script: "[Script.JakhalStimms002m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: JakhalStimms
+        _key: "!actors.items.effects!wPkk9LGrCnJvwiaP.DL8a4mDh8RiUKYZF.mD86hrk30gJiR2p1"
     folder: null
     sort: 0
     ownership:
@@ -630,7 +684,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: yUNyAN6ghWLE507Z
+        name: Blood Spilled
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Bleeding
+              trigger: rollWeaponTest
+              script: "[Script.BloodSpilled000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: BloodSpilled
+        _key: "!actors.items.effects!wPkk9LGrCnJvwiaP.DcyEPGHHKW5FYYHU.yUNyAN6ghWLE507Z"
     folder: null
     sort: 0
     ownership:
@@ -712,7 +786,34 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: SSuuJky20mNBBpOJ
+        name: Spiteful Nullification
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("PSYKER");
+          scriptData:
+            - label: Spiteful Nullification
+              trigger: dialog
+              script: "[Script.SpitefulNuZft00m]"
+              options:
+                hideScript: "[Script.SpitefulNuZft00h]"
+                activateScript: "[Script.SpitefulNuZft00a]"
+            - label: Until the End of the Round
+              trigger: endRound
+              script: "[Script.SpitefulNuZft01m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SpitefulNullification
+        _key: "!actors.items.effects!wPkk9LGrCnJvwiaP.VqWHbry4nP9tVqzN.SSuuJky20mNBBpOJ"
     folder: null
     sort: 1
     ownership:
@@ -753,7 +854,34 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: tCnOl2EYJY7GMMpg
+        name: Warp Blades
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("WORLD EATERS") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Warp Blades
+              trigger: dialog
+              script: "[Script.WarpBlades00000m]"
+              options:
+                hideScript: "[Script.WarpBlades00000h]"
+                activateScript: "[Script.WarpBlades00000a]"
+            - label: Until the End of the Round
+              trigger: endRound
+              script: "[Script.WarpBlades00001m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: WarpBlades
+        _key: "!actors.items.effects!wPkk9LGrCnJvwiaP.QcYAAZk8PkCMKQ1X.tCnOl2EYJY7GMMpg"
     folder: null
     sort: 2
     ownership:
@@ -794,7 +922,29 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: djp2b1y5kfVnhLPR
+        name: Rage-Fuelled Invigoration
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("WORLD EATERS") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Until the End of the Round
+              trigger: endRound
+              script: "[Script.RageFuelleRei00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: RageFuelledInvigoration
+        description: During this round, WORLD EATERS Threats increase their Speed by +1 when they Charge.
+        _key: "!actors.items.effects!wPkk9LGrCnJvwiaP.CgrpP6JHNtMQ0NTG.djp2b1y5kfVnhLPR"
     folder: null
     sort: 3
     ownership:
@@ -835,7 +985,32 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: Z7K42rzmou9xPrWf
+        name: Martial Excellence
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("WORLD EATERS") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Sustained
+              trigger: prepareOwnedItemBaseData
+              script: "[Script.MartialExc8CW00m]"
+              options: {}
+            - label: Until the End of the Round
+              trigger: endRound
+              script: "[Script.MartialExc8CW01m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MartialExcellence
+        _key: "!actors.items.effects!wPkk9LGrCnJvwiaP.GheBtBIJfLlGc8PK.Z7K42rzmou9xPrWf"
     folder: null
     sort: 4
     ownership:
@@ -876,7 +1051,34 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: LF43ubl6frpceF0j
+        name: Savage Guidance
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("WORLD EATERS") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Savage Guidance
+              trigger: dialog
+              script: "[Script.SavageGuidwkb00m]"
+              options:
+                hideScript: "[Script.SavageGuidwkb00h]"
+                activateScript: "[Script.SavageGuidwkb00a]"
+            - label: Until the End of the Round
+              trigger: endRound
+              script: "[Script.SavageGuidwkb01m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SavageGuidance
+        _key: "!actors.items.effects!wPkk9LGrCnJvwiaP.OaBxAMVvQcokUxuK.LF43ubl6frpceF0j"
     folder: null
     sort: 5
     ownership:
@@ -917,7 +1119,32 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 3Oaw5zivySkCv3S0
+        name: Wrathful Devotion
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("WORLD EATERS") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Wrathful Devotion
+              trigger: rollTest
+              script: "[Script.WrathfulDetYd00m]"
+              options: {}
+            - label: Until the End of the Round
+              trigger: endRound
+              script: "[Script.WrathfulDetYd01m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: WrathfulDevotion
+        _key: "!actors.items.effects!wPkk9LGrCnJvwiaP.RU9CxU4ZJwr3ns3K.3Oaw5zivySkCv3S0"
     folder: null
     sort: 6
     ownership:
@@ -958,7 +1185,32 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: ILyPf10j9f5Rt27k
+        name: Total Carnage
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("WORLD EATERS") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Minimum 1 Wound
+              trigger: applyDamage
+              script: "[Script.TotalCarnage000m]"
+              options: {}
+            - label: Until the End of the Round
+              trigger: endRound
+              script: "[Script.TotalCarnage001m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TotalCarnage
+        _key: "!actors.items.effects!wPkk9LGrCnJvwiaP.7OGuSk8CYleNcmeR.ILyPf10j9f5Rt27k"
     folder: null
     sort: 7
     ownership:

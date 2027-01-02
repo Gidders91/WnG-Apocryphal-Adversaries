@@ -41,7 +41,47 @@ system:
     - name: paired
     - name: parry
   upgrades: []
-effects: []
+effects:
+  - _id: syz4ktbSYkgGhZ4a
+    name: Slayer Sabres [Leviathan]
+    img: modules/wng-core/assets/icons/weapons/melee-weapon.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Item
+      scriptData:
+        - label: Wounded but Not Slain
+          trigger: applyDamage
+          script: "[Script.SlayerSabres000m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: SlayerSabres
+    _key: "!items.effects!Zi0m8cmD7CkAjM5R.syz4ktbSYkgGhZ4a"
+  - _id: B4t6rIMauZOikA6F
+    name: Slayer Sabres [1d3]
+    img: modules/wng-core/assets/icons/weapons/melee-weapon.webp
+    type: base
+    system:
+      transferData:
+        type: other
+        documentType: Actor
+      scriptData:
+        - label: At the End of the Tyranid's Turn
+          trigger: updateCombat
+          script: "[Script.SlayerSabres010m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: SlayerSabres
+    _key: "!items.effects!Zi0m8cmD7CkAjM5R.B4t6rIMauZOikA6F"
 ownership:
   default: 0
 flags: {}

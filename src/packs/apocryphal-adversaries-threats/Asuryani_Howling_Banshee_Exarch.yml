@@ -677,7 +677,32 @@ items:
       requirements: ""
       description: <p>The Aeldari loathe and fear She Who Thirsts above all else, for in Slaanesh they see their doom made manifest.</p><p>When making a melee attack against an enemy with the SLAANESH keyword, the Threat may re-roll any failures. However, the DN of all Resolve tests attempted within 6 metres of an enemy with the SLAANESH keyword is increased by +1.</p>
       display: true
-    effects: []
+    effects:
+      - _id: G6PH0RYK2svoLedp
+        name: Ancient Doom
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ancient Doom
+              trigger: rollTest
+              script: "[Script.AncientDoom0000m]"
+              options: {}
+            - label: Within 6m of a SLAANESH Enemy
+              trigger: dialog
+              script: "[Script.AncientDoom0001m]"
+              options:
+                hideScript: "[Script.AncientDoom0001h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AncientDoom
+        _key: "!actors.items.effects!sMGFebvxNfA31NCy.g5HEHdJFB4BMkHIX.G6PH0RYK2svoLedp"
     folder: null
     sort: 0
     ownership:
@@ -728,7 +753,29 @@ items:
       requirements: ""
       description: <p>If this Threat does not make a Multi-Attack, increase the damage inflicted by the attack by +Tier ED.</p>
       display: true
-    effects: []
+    effects:
+      - _id: FSZHe4rp1eJv3Syu
+        name: Piercing Strike
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Piercing Strike
+              trigger: dialog
+              script: "[Script.PiercingStut300m]"
+              options:
+                hideScript: "[Script.PiercingStut300h]"
+                activateScript: "[Script.PiercingStut300a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PiercingStrike
+        _key: "!actors.items.effects!sMGFebvxNfA31NCy.G0iuMXG4SYmONBQs.FSZHe4rp1eJv3Syu"
     folder: null
     sort: 0
     ownership:
@@ -745,7 +792,31 @@ items:
       requirements: ""
       description: <p>When this Threat Charges, the target, and all enemies within 3m of the target, are unable to take Reflexive Actions and suffer the Hindered (4) and Vulnerable (2) until the end of their next turn.</p>
       display: true
-    effects: []
+    effects:
+      - _id: MKh7bAsSW4P1huU1
+        name: Hindered [4] and Vulnerable [2]
+        img: systems/wrath-and-glory/assets/icons/conditions/hindered.svg
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            testIndependent: true
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("hindered", {"wrath-and-glory": {value: 4}});
+                await this.actor.addCondition("vulnerable", {"wrath-and-glory": {value: 2}});
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: WarShout
+        _key: "!actors.items.effects!sMGFebvxNfA31NCy.1nVnGfwCgNpWlmuG.MKh7bAsSW4P1huU1"
     folder: null
     sort: 0
     ownership:
@@ -762,7 +833,29 @@ items:
       requirements: ""
       description: <p>This Threat reduces the Multi-Attack penalty by twice the game’s Tier.</p>
       display: true
-    effects: []
+    effects:
+      - _id: fXqdofz7urBKthLH
+        name: Whirling Blades
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Whirling Blades
+              trigger: dialog
+              script: "[Script.WhirlingBlf8F00m]"
+              options:
+                hideScript: "[Script.WhirlingBlf8F00h]"
+                activateScript: "[Script.WhirlingBlf8F00a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: WhirlingBlades
+        _key: "!actors.items.effects!sMGFebvxNfA31NCy.9SgzwGNOlteQr3v3.fXqdofz7urBKthLH"
     folder: null
     sort: 0
     ownership:
@@ -885,7 +978,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: wUVXMLfhAF9soq4K
+        name: Agile Onslaught
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Agile Onslaught
+              trigger: rollTest
+              script: "[Script.AgileOnslagtF00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AgileOnslaught
+        _key: "!actors.items.effects!sMGFebvxNfA31NCy.4LzcO7Tqvw1XxnOA.wUVXMLfhAF9soq4K"
     folder: null
     sort: 0
     ownership:
@@ -926,7 +1039,29 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 0smWff8DV4bMFUS2
+        name: Determination
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Graceful Avoidance
+              trigger: dialog
+              script: "[Script.GracefulAvDmB00m]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: GracefulAvoidanceExarch
+        _key: "!actors.items.effects!sMGFebvxNfA31NCy.o12zh7zRA3HJu99y.0smWff8DV4bMFUS2"
     folder: null
     sort: 0
     ownership:

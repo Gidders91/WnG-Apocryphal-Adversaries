@@ -329,7 +329,33 @@ items:
     system:
       description: <p>The Thousand Sons have spent countless years honing their psychic abilities to sublime perfection and deepening their sorcerous wisdom. Such favoured warriors enjoy a measure of Tzeentch’s mystical protection.</p><p>A THOUSAND SONS Threat adds +2 to its Psychic Mastery skill, +2 dice to its Determination, and it may roll Determination against Mortal Wounds. Must have the Mark of TZEENTCH.</p>
       group: LEGION
-    effects: []
+    effects:
+      - _id: wJEbIoO0HdI21WAQ
+        name: Thousand Sons
+        img: modules/wng-core/assets/factions/chaos.svg
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDetermi2jU]"
+              options: {}
+            - label: Thousand Sons
+              trigger: dialog
+              script: "[Script.ThousandSons001m]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ThousandSons
+        _key: "!actors.items.effects!PySL518GQN0gJZMS.tR2FtP8ogDUolNmk.wJEbIoO0HdI21WAQ"
     folder: null
     sort: 0
     ownership:
@@ -519,7 +545,24 @@ items:
         - name: flamer
         - name: pistol
       upgrades: []
-    effects: []
+    effects:
+      - _id: ZI0ZkejfUbhqKwte
+        name: On Fire
+        img: systems/wrath-and-glory/assets/icons/conditions/onfire.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData: []
+        disabled: false
+        transfer: true
+        statuses:
+          - onfire
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+        _key: "!actors.items.effects!PySL518GQN0gJZMS.hZUtjH7TGaJpIEK9.ZI0ZkejfUbhqKwte"
     folder: null
     sort: 0
     ownership:
@@ -667,7 +710,27 @@ items:
       requirements: ""
       description: <p>To a Chaos Space Marine, the boltgun is more than a weapon—it is an instrument of his anger and the bringer of death to his foes.</p><p>When making a ranged attack with a BOLT weapon with the Rapid Fire (X) trait, the Threat increases the trait’s rating by +Tier.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 23LRdjSjVAFyXS0m
+        name: Malicious Volleys
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Rapid Fire +Tier
+              trigger: prepareOwnedItemBaseData
+              script: "[Script.MaliciousV37300m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MaliciousVolleys
+        _key: "!actors.items.effects!PySL518GQN0gJZMS.X6PtKUv8umTV5R2e.23LRdjSjVAFyXS0m"
     folder: null
     sort: 0
     ownership:
@@ -684,7 +747,27 @@ items:
       requirements: ""
       description: <p>The duplicitous worshippers of Tzeentch may bear multitudinous eyes, multi-hued avian mutations, sentient serpentine tattoos or glittering crystalline flesh.</p><p>Once per scene, when rolling Determination, a TZEENTCH Threat may instantly reduce an attack’s damage to 0 without rolling. TZEENTCH PSYKERS know one additional psychic power.</p>
       display: true
-    effects: []
+    effects:
+      - _id: ITfYlcVPx3N71LAj
+        name: Mark of Tzeentch
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Mark of Tzeentch
+              trigger: rollTest
+              script: "[Script.MarkOfTzeewbm00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MarkOfTzeentch
+        _key: "!actors.items.effects!PySL518GQN0gJZMS.5fSmfYjoTKncMSWw.ITfYlcVPx3N71LAj"
     folder: null
     sort: 0
     ownership:
@@ -701,7 +784,33 @@ items:
       requirements: ""
       description: <p>Space Marines have an assortment of additional bioengineered implants and transgenic modifications which enable their superhuman feats.</p><p>As described in the Wrath &amp; Glory core rulebook, the @UUID[Compendium.wng-core.items.Item.aj0A4AgbByfcYXld]{Implants of a Space Marine} may allow them to take unusual actions or gain a bonus die on certain actions.</p>
       display: true
-    effects: []
+    effects:
+      - _id: wtFauCvJ9KJaz5uf
+        name: Space Marine Implants
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Space Marine Implants
+              trigger: dialog
+              script: "[Script.SpaceMarinYje00m]"
+              options:
+                hideScript: "[Script.NotResolve000000]"
+                activateScript: "[Script.IsResolve0000000]"
+            - label: Condition Immunity
+              trigger: preUpdateDocument
+              script: "[Script.SpaceMarinYje01m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SpaceMarineImplants
+        _key: "!actors.items.effects!PySL518GQN0gJZMS.soYLDqrKeZSKUB88.wtFauCvJ9KJaz5uf"
     folder: null
     sort: 0
     ownership:
@@ -783,7 +892,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: nTnhv74dbgPQ9HCZ
+        name: Determination
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDetermi2jU]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds
+        _key: "!actors.items.effects!PySL518GQN0gJZMS.PB5yWQ776xAA5JNH.nTnhv74dbgPQ9HCZ"
     folder: null
     sort: 0
     ownership:
@@ -824,7 +953,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 80SPG8sz51oNxMUZ
+        name: Imbued Manifestation
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Imbued Manifestation
+              trigger: rollTest
+              script: "[Script.ImbuedManiucj00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ImbuedManifestation
+        _key: "!actors.items.effects!PySL518GQN0gJZMS.5O65qr40VIPGLNMT.80SPG8sz51oNxMUZ"
     folder: null
     sort: 1
     ownership:
@@ -865,7 +1014,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: AySy6mrgkW2GG1tI
+        name: Malevolent Charge [1d3]
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+          scriptData:
+            - label: Mortal Wounds
+              trigger: immediate
+              script: "[Script.MortalFromName00]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MalevolentCharge
+        _key: "!actors.items.effects!PySL518GQN0gJZMS.wJUBX4fCwfKCPHyi.AySy6mrgkW2GG1tI"
     folder: null
     sort: 2
     ownership:
@@ -906,7 +1075,28 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 241Zgf83RoxVRufg
+        name: Kindred Sorcerers
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Kindred Sorcerers (5 Ritual Points)
+              trigger: dialog
+              script: "[Script.KindredSorpUd00m]"
+              options:
+                hideScript: "[Script.KindredSorpUd00h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: KindredSorcerers
+        _key: "!actors.items.effects!PySL518GQN0gJZMS.8xYjJ9pvoxOk6EZ9.241Zgf83RoxVRufg"
     folder: null
     sort: 3
     ownership:
@@ -990,7 +1180,27 @@ items:
         type: skill
         self: true
         specification: psychicMastery
-    effects: []
+    effects:
+      - _id: 2FUS3WpW0D8M96vh
+        name: Echoes from the Warp
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Item
+          scriptData:
+            - label: Gain Ruin
+              trigger: rollTest
+              script: "[Script.EchoesFromukt00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: EchoesFromTheWarp
+        _key: "!actors.items.effects!PySL518GQN0gJZMS.Q7KRtrjkdK68vESA.2FUS3WpW0D8M96vh"
     folder: null
     sort: 5
     ownership:
@@ -1031,7 +1241,37 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: Uvax8s8QpeWHvY8p
+        name: Pact from Beyond
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Pact from Beyond (7 Ritual Points)
+              trigger: dialog
+              script: "[Script.PactFromBepbh00m]"
+              options:
+                hideScript: "[Script.PactFromBepbh00h]"
+                submissionScript: "[Script.PactFromBepbh00s]"
+            - label: No Roll
+              trigger: preRollPowerTest
+              script: "[Script.PactFromBepbh01m]"
+              options: {}
+            - label: Pact from Beyond
+              trigger: rollTest
+              script: "[Script.PactFromBepbh02m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PactFromBeyond
+        _key: "!actors.items.effects!PySL518GQN0gJZMS.1eZHvkJdS2aeHCod.Uvax8s8QpeWHvY8p"
     folder: null
     sort: 6
     ownership:
@@ -1072,7 +1312,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: V2h2n6pI6csoOsaw
+        name: Cabbalistic Focus
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Cabbalistic Focus
+              trigger: rollTest
+              script: "[Script.CabbalistiM9g00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: CabbalisticFocus
+        _key: "!actors.items.effects!PySL518GQN0gJZMS.ENFHTb27XMpc6RT0.V2h2n6pI6csoOsaw"
     folder: null
     sort: 7
     ownership:
@@ -1154,7 +1414,28 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: b1fIrRhtKR2FjfAw
+        name: Wrath of the Immaterium
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Wrath of the Immaterium (9 Ritual Points)
+              trigger: dialog
+              script: "[Script.WrathOfTheCuD00m]"
+              options:
+                hideScript: "[Script.WrathOfTheCuD00h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: WrathOfTheImmaterium
+        _key: "!actors.items.effects!PySL518GQN0gJZMS.BbH1WRZ4wzXMdOMg.b1fIrRhtKR2FjfAw"
     folder: null
     sort: 9
     ownership:
@@ -1195,7 +1476,171 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: TLJRYIVqEhICNDX7
+        name: Dark Pacts
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Swear a Dark Pact
+              trigger: manual
+              script: "[Script.DarkPacts000000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DarkPacts
+        description: "<p>Beseeching the Chaos Gods with fanatical fervour, the vile Heretic Astartes pray for diabolic boons, promising the vilest of offerings in return for their power.</p><p>HERETIC ASTARTES Threats may invoke a Dark Pact as a Ruin Action. Choose one of the Pact Boons listed below, and roll 1d6: if the roll is a 1, the Threat suffers 1d3+Tier Mortal Wounds, as the Gods’ favours exact a deadly price. Determination may not be rolled against Mortal Wounds suffered in this way, even if the Threat could normally roll Determination against Mortal Wounds.</p><p>Some of the Boons below grant additional benefits if the Threat possesses a particular [MARK OF CHAOS].</p>"
+        _key: "!actors.items.effects!PySL518GQN0gJZMS.oGDBVj4bpXNakHmj.TLJRYIVqEhICNDX7"
+      - _id: 7JWpSl2dbCvfcuK5
+        name: "Dark Pact: Blood for the Blood God"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            selfOnly: true
+          scriptData:
+            - label: The Price
+              trigger: immediate
+              script: "[Script.DarkPactPrice000]"
+              options: {}
+            - label: Dark Pact (KHORNE)
+              trigger: dialog
+              script: "[Script.TierDice00000000]"
+              options:
+                hideScript: "[Script.DarkPacts000011h]"
+                activateScript: "[Script.DarkPacts000011a]"
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DarkPacts
+        description: <p>The Threat makes a Charge action. KHORNE Threats also add +Tier dice to the attack.</p>
+        _key: "!actors.items.effects!PySL518GQN0gJZMS.oGDBVj4bpXNakHmj.7JWpSl2dbCvfcuK5"
+      - _id: u1Zdvpw36eM0lHBJ
+        name: "Dark Pact: Graceful Killer"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            selfOnly: true
+          scriptData:
+            - label: The Price
+              trigger: immediate
+              script: "[Script.DarkPactPrice000]"
+              options: {}
+            - label: Rending (2)
+              trigger: prepareOwnedItemBaseData
+              script: "[Script.DarkPacts000021m]"
+              options: {}
+            - label: Extra Damage (SLAANESH)
+              trigger: preComputeDamage
+              script: "[Script.DarkPacts000022m]"
+              options: {}
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DarkPacts
+        description: <p>The Threat makes a melee attack, and the weapon used gains the Rending (2) trait for this attack. SLAANESH Threats add +2ED to the attack’s damage for each Exalted Icon shifted to increase damage.</p>
+        _key: "!actors.items.effects!PySL518GQN0gJZMS.oGDBVj4bpXNakHmj.u1Zdvpw36eM0lHBJ"
+      - _id: 8PvOT9CjBVthAKIL
+        name: "Dark Pact: Implacable"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            selfOnly: true
+          scriptData:
+            - label: The Price
+              trigger: immediate
+              script: "[Script.DarkPacts000030m]"
+              options: {}
+            - label: Ignore Wounded Penalty
+              trigger: dialog
+              script: "[Script.IgnoreWounded000]"
+              options:
+                hideScript: "[Script.NotWounded000000]"
+                activateScript: "[Script.IsWounded0000000]"
+            - label: Until the End of the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTup3W]"
+              options: {}
+            - label: Condition Immunity
+              trigger: preUpdateDocument
+              script: "[Script.DarkPacts000033m]"
+              options: {}
+            - label: Condition Immunity
+              trigger: immediate
+              script: "[Script.DarkPacts000034m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DarkPacts
+        description: <p>The Threat makes a normal move. Until the end of the Threat’s next turn, they ignore the effects of being Wounded, and cannot suffer the Hindered or Vulnerable conditions. NURGLE Threats also recover 1d3+Tier Wounds.</p>
+        _key: "!actors.items.effects!PySL518GQN0gJZMS.oGDBVj4bpXNakHmj.8PvOT9CjBVthAKIL"
+      - _id: WUEQixYqLCUM4LcD
+        name: "Dark Pact: Protected by Fate"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            selfOnly: true
+          scriptData:
+            - label: The Price
+              trigger: immediate
+              script: "[Script.DarkPactPrice000]"
+              options: {}
+            - label: Protected by Fate
+              trigger: dialog
+              script: "[Script.DarkPacts000041m]"
+              options:
+                hideScript: "[Script.DarkPacts000041h]"
+                activateScript: "[Script.DarkPacts000041a]"
+                targeter: true
+            - label: Complication (TZEENTCH)
+              trigger: targeted
+              script: "[Script.DarkPacts000042m]"
+              options: {}
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DarkPacts
+        description: <p>The Threat makes a normal move. Their Defence is increased by +1 against ranged attacks until the start of their next turn. Ranged attacks against TZEENTCH Threats suffer a Complication if the Wrath Die rolls any Failure.</p>
+        _key: "!actors.items.effects!PySL518GQN0gJZMS.oGDBVj4bpXNakHmj.WUEQixYqLCUM4LcD"
     folder: null
     sort: 1
     ownership:

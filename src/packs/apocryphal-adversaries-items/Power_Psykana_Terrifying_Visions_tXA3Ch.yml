@@ -52,7 +52,55 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: l9KEM78l5tWotnmM
+    name: Terrifying Visions
+    img: modules/wng-core/assets/icons/powers/power.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+      scriptData:
+        - label: Terrifying Visions
+          trigger: dialog
+          script: "[Script.TerrifyingOfM00m]"
+          options:
+            hideScript: "[Script.TerrifyingOfM00h]"
+            activateScript: "[Script.TerrifyingOfM00a]"
+        - label: Ends on the Source's Next Turn
+          trigger: updateCombat
+          script: "[Script.UntilSourceTurn0]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: TerrifyingVisions
+    _key: "!items.effects!tXA3ChuBGLDMKHQ8.l9KEM78l5tWotnmM"
+  - _id: FrJhmnYDmoZ1DAxY
+    name: Hindered
+    img: systems/wrath-and-glory/assets/icons/conditions/hindered.svg
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+      scriptData:
+        - label: Add Condition
+          trigger: immediate
+          script: |-
+            await this.actor.addCondition("hindered");
+            return false;
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: TerrifyingVisions
+    _key: "!items.effects!tXA3ChuBGLDMKHQ8.FrJhmnYDmoZ1DAxY"
 ownership:
   default: 0
 flags: {}

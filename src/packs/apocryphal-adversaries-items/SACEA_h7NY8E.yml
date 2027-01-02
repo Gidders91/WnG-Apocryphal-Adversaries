@@ -7,7 +7,39 @@ sort: 0
 system:
   description: "<p>Sa’cea is a hot, densely populated world, once overrun by fearsome predators which the Fire caste’s warriors had to slay before the settlers could land. A highly militarised world, it contains a large population of Fire caste warriors, and its people are grim and highly-disciplined.</p><p>All T’au from Sa’cea add +1 to their Resolve.</p><p>Air caste T’au from Sa’cea hone their skills in the skies above dense cityscapes, where absolute precision is needed: they may re-roll any 1s rolled (even on a Wrath die) for Pilot tests.</p><p>Earth caste T’au from Sa’cea are keenly observant, almost to a point of wariness, and add +2d to all Awareness tests.</p><p>Fire caste T’au from Sa’cea have exceptional fire discipline: they may re-roll one die on any Ballistic Skill test they attempt.</p>"
   group: SEPT
-effects: []
+effects:
+  - _id: Yc4CTUJQg4BaCy6p
+    name: Sa’cea
+    img: icons/svg/target.svg
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Sa'cea Earth Caste
+          trigger: dialog
+          script: "[Script.SeptSacea000000m]"
+          options:
+            hideScript: "[Script.SeptSacea000000h]"
+            activateScript: "[Script.SeptSacea000000a]"
+        - label: Sa'cea
+          trigger: rollTest
+          script: "[Script.SeptSacea000001m]"
+          options: {}
+      changes:
+        - key: system.combat.resolve.bonus
+          type: add
+          value: 1
+          phase: initial
+          priority: null
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: SeptSacea
+    _key: "!items.effects!h7NY8EdOLHeCgXEn.Yc4CTUJQg4BaCy6p"
 ownership:
   default: 0
 flags: {}

@@ -10,7 +10,29 @@ system:
   requirements: ""
   description: <p>When [REGIMENT] Infantry are the target of an enemy ranged attack, they count as in Light Cover (+1 Defence) if they moved their Speed or less during their last turn.</p>
   display: true
-effects: []
+effects:
+  - _id: e9WNKYuxyz06tCZj
+    name: Wilderness Survivors
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Moved Its Speed or Less
+          trigger: dialog
+          script: "[Script.WildernesswwX00m]"
+          options:
+            hideScript: "[Script.WildernesswwX00h]"
+            targeter: true
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: WildernessSurvivors
+    _key: "!items.effects!5lebY26sgOMXfw7N.e9WNKYuxyz06tCZj"
 ownership:
   default: 0
 flags: {}

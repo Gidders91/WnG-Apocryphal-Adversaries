@@ -34,7 +34,35 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: m72GwqZjkr4bMsfh
+    name: Descending Shadow
+    img: modules/wng-core/assets/icons/abilities/chaos.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return !this.actor.hasKeyword("DAEMON") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Descending Shadow
+          trigger: dialog
+          script: "[Script.WarpDescenR1Y00m]"
+          options:
+            hideScript: "[Script.NotRanged0000000]"
+            activateScript: "[Script.IsRanged00000000]"
+            targeter: true
+        - label: Until the End of the Round
+          trigger: endRound
+          script: "[Script.WarpDescenR1Y01m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: WarpDescendingShadow
+    _key: "!items.effects!t9hC23IIJcpUkvO9.m72GwqZjkr4bMsfh"
 ownership:
   default: 0
 flags: {}

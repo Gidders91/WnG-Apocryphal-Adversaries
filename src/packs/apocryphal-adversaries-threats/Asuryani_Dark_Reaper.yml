@@ -513,7 +513,32 @@ items:
       requirements: ""
       description: <p>The Aeldari loathe and fear She Who Thirsts above all else, for in Slaanesh they see their doom made manifest.</p><p>When making a melee attack against an enemy with the SLAANESH keyword, the Threat may re-roll any failures. However, the DN of all Resolve tests attempted within 6 metres of an enemy with the SLAANESH keyword is increased by +1.</p>
       display: true
-    effects: []
+    effects:
+      - _id: DkywN4a2GmrOGnWU
+        name: Ancient Doom
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ancient Doom
+              trigger: rollTest
+              script: "[Script.AncientDoom0000m]"
+              options: {}
+            - label: Within 6m of a SLAANESH Enemy
+              trigger: dialog
+              script: "[Script.AncientDoom0001m]"
+              options:
+                hideScript: "[Script.AncientDoom0001h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AncientDoom
+        _key: "!actors.items.effects!BDYihOZDqC4Ro6l9.FsNNC1ymMkBTKooJ.DkywN4a2GmrOGnWU"
     folder: null
     sort: 0
     ownership:
@@ -588,7 +613,29 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: DPaHNPoVJ4sp2zsz
+        name: Death from Afar
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Death from Afar (1 Ruin)
+              trigger: dialog
+              script: "[Script.DeathFromAfar00m]"
+              options:
+                hideScript: "[Script.DeathFromAfar00h]"
+                submissionScript: "[Script.SpendRuin0000000]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DeathFromAfar
+        _key: "!actors.items.effects!BDYihOZDqC4Ro6l9.808iqwEYfJ3iRAcd.DPaHNPoVJ4sp2zsz"
     folder: null
     sort: 0
     ownership:

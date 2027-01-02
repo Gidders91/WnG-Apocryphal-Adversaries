@@ -315,7 +315,27 @@ items:
     system:
       description: <p>Replace with the regiment keyword.</p>
       group: REGIMENT
-    effects: []
+    effects:
+      - _id: J4JDTsg9mxtrbphZ
+        name: Regiment
+        img: modules/wng-core/assets/factions/astra-militarum.svg
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Choose a Regiment
+              trigger: manual
+              script: "[Script.ChooseRegiment00]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ChooseRegiment
+        _key: "!actors.items.effects!kJTu2wIko9xEzset.ZjfRLTKGvf2PaK2x.J4JDTsg9mxtrbphZ"
     folder: null
     sort: 0
     ownership:
@@ -529,7 +549,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: fwBK030lbFg6SH64
+        name: Veteran
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Gain Ruin on a Wrath Critical
+              trigger: rollWeaponTest
+              script: "[Script.VeteranRuin0000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: VeteranRuin
+        _key: "!actors.items.effects!kJTu2wIko9xEzset.PFOtDqjMts8Y5sPt.fwBK030lbFg6SH64"
     folder: null
     sort: 0
     ownership:
@@ -570,7 +610,33 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: Q08zcMTAdXQrxFd3
+        name: Determination
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Bionics
+              trigger: dialog
+              script: "[Script.Bionics00000000m]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDetermi2jU]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Bionics, DetMortalWounds
+        _key: "!actors.items.effects!kJTu2wIko9xEzset.GuOEvtSjh3czNj7V.Q08zcMTAdXQrxFd3"
     folder: null
     sort: 0
     ownership:

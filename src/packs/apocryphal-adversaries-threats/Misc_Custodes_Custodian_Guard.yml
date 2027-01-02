@@ -613,7 +613,33 @@ items:
       requirements: ""
       description: <p>A Custodian Guard does not suffer the penalties for being Wounded, or the Bleeding or Exhausted conditions.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 1FqRtVxbpk9sm4Jy
+        name: The Emperor's Chosen
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ignore Wounded Penalty
+              trigger: dialog
+              script: "[Script.IgnoreWounded000]"
+              options:
+                hideScript: "[Script.NotWounded000000]"
+                activateScript: "[Script.IsWounded0000000]"
+            - label: Condition Immunity
+              trigger: preUpdateDocument
+              script: "[Script.EmperorsChEhJ01m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: EmperorsChosen
+        _key: "!actors.items.effects!35TSc3D6Y23FF2Du.OaXhvAbIc8Bo8Ai5.1FqRtVxbpk9sm4Jy"
     folder: null
     sort: 0
     ownership:
@@ -695,7 +721,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 0HSxmU0stPCKzm9N
+        name: Determination
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDetermi2jU]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds
+        _key: "!actors.items.effects!35TSc3D6Y23FF2Du.DMXLUNwv0m9EeDtU.0HSxmU0stPCKzm9N"
     folder: null
     sort: 0
     ownership:

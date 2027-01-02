@@ -34,7 +34,34 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: 8blMm0e58Tj25G3k
+    name: Spiteful Nullification
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return !this.actor.hasKeyword("PSYKER");
+      scriptData:
+        - label: Spiteful Nullification
+          trigger: dialog
+          script: "[Script.SpitefulNuZft00m]"
+          options:
+            hideScript: "[Script.SpitefulNuZft00h]"
+            activateScript: "[Script.SpitefulNuZft00a]"
+        - label: Until the End of the Round
+          trigger: endRound
+          script: "[Script.SpitefulNuZft01m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: SpitefulNullification
+    _key: "!items.effects!cP72ZTO9oDd56hIz.8blMm0e58Tj25G3k"
 ownership:
   default: 0
 flags: {}

@@ -505,7 +505,27 @@ items:
       requirements: ""
       description: <p>Seraphon may re-roll failures on Resolve and Conviction tests.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 4lXdnfdYUiGsODbQ
+        name: Cold-Blooded
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Cold-Blooded
+              trigger: rollTest
+              script: "[Script.ColdBlooded0000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ColdBlooded
+        _key: "!actors.items.effects!J6Rqxf6vPyzDkYAa.b2BxXqkqs4wZVvQQ.4lXdnfdYUiGsODbQ"
     folder: null
     sort: 0
     ownership:
@@ -522,7 +542,30 @@ items:
       requirements: ""
       description: <p>Saurus add +1 to Defence and Resilience if there are one or more Saurus within 1m.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 8pWo3Uyt8EEN9tzk
+        name: Ordered Cohort
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "1"
+            filter: return !this.actor.hasKeyword("SAURUS")
+          scriptData:
+            - label: Defence and Resilience
+              trigger: prePrepareDerivedData
+              script: "[Script.OrderedCojR5Hpqn]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: OrderedCohort
+        _key: "!actors.items.effects!J6Rqxf6vPyzDkYAa.TtJ5a5NYmVvzbQCn.8pWo3Uyt8EEN9tzk"
     folder: null
     sort: 0
     ownership:
@@ -563,7 +606,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 36rzxkQWLyqp1Ygf
+        name: Predatory Aggression
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Predatory Aggression
+              trigger: rollTest
+              script: "[Script.PredatoryAVSA00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PredatoryAggression
+        _key: "!actors.items.effects!J6Rqxf6vPyzDkYAa.tBer5HPbYRqcY28f.36rzxkQWLyqp1Ygf"
     folder: null
     sort: 0
     ownership:

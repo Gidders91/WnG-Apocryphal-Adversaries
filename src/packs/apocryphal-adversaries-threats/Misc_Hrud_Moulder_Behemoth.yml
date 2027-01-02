@@ -386,7 +386,24 @@ items:
         - name: inflict
           rating: Prone
       upgrades: []
-    effects: []
+    effects:
+      - _id: EtY1Igktd11txzCq
+        name: Prone
+        img: systems/wrath-and-glory/assets/icons/conditions/prone.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData: []
+        disabled: false
+        transfer: true
+        statuses:
+          - prone
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+        _key: "!actors.items.effects!YM8u9q1x00DF2EOB.WXXjwNbIa2ISpx2n.EtY1Igktd11txzCq"
     folder: null
     sort: 0
     ownership:
@@ -403,7 +420,29 @@ items:
       requirements: ""
       description: <p>When this Threat charges, it adds +Tier bonus dice to the melee attack.</p>
       display: true
-    effects: []
+    effects:
+      - _id: YhRNlDPsT367P2vN
+        name: Avalanche of Muscle
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Avalanche of Muscle
+              trigger: dialog
+              script: "[Script.TierDice00000000]"
+              options:
+                hideScript: "[Script.NotMelee00000000]"
+                activateScript: "[Script.AvalancheOA7J00a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AvalancheOfMuscle
+        _key: "!actors.items.effects!YM8u9q1x00DF2EOB.9CrQQBSOepp8yC4h.YhRNlDPsT367P2vN"
     folder: null
     sort: 0
     ownership:
@@ -461,7 +500,30 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: LkavwLi486LIWkhx
+        name: Frenzied
+        img: systems/wrath-and-glory/assets/icons/conditions/frenzied.svg
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            selfOnly: true
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("frenzied");
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: BecomesFrenzied
+        _key: "!actors.items.effects!YM8u9q1x00DF2EOB.3Egbu8Eb8FbAT30r.LkavwLi486LIWkhx"
     folder: null
     sort: 0
     ownership:
@@ -502,7 +564,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 8iFXb1DUeWUCgv91
+        name: Rampage
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Rampage
+              trigger: rollTest
+              script: "[Script.RampageBeh2tA00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: RampageBehemoth
+        _key: "!actors.items.effects!YM8u9q1x00DF2EOB.hEDtC3UMbFvJKXdw.8iFXb1DUeWUCgv91"
     folder: null
     sort: 0
     ownership:
@@ -543,7 +625,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: D6LmA34JDoDgJBrx
+        name: Determination
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination
+              trigger: rollTest
+              script: "[Script.DetRerollOnes00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetRerollOnes
+        _key: "!actors.items.effects!YM8u9q1x00DF2EOB.bwn7XCaEE5pCH9LG.D6LmA34JDoDgJBrx"
     folder: null
     sort: 0
     ownership:

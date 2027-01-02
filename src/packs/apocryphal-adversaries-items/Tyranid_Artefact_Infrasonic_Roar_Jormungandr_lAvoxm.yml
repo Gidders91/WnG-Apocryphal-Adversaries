@@ -12,7 +12,54 @@ system:
   keywords: ""
   equipped: false
   traits: []
-effects: []
+effects:
+  - _id: DDkaPkDAlwBcpCRt
+    name: Infrasonic Roar [Jormungandr]
+    img: modules/wng-core/assets/icons/gear/gear.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Intimidation
+          trigger: prepareBaseData
+          script: "[Script.InfrasonicNSg00m]"
+          options: {}
+        - label: Infrasonic Roar [Jormungandr]
+          trigger: rollTest
+          script: "[Script.InfrasonicNSg01m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: InfrasonicRoar
+    _key: "!items.effects!lAvoxmI3ubqn5JiG.DDkaPkDAlwBcpCRt"
+  - _id: sl8zVVHDu0yifzH3
+    name: Staggered
+    img: systems/wrath-and-glory/assets/icons/conditions/staggered.svg
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        testIndependent: true
+      scriptData:
+        - label: Add Condition
+          trigger: immediate
+          script: |-
+            await this.actor.addCondition("staggered");
+            return false;
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: InfrasonicRoar
+    _key: "!items.effects!lAvoxmI3ubqn5JiG.sl8zVVHDu0yifzH3"
 ownership:
   default: 0
 flags: {}

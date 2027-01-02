@@ -7,7 +7,31 @@ sort: 0
 system:
   description: <p>Driven by a Frenzied hunger, Hive Fleet Behemoth unleashes the full might of its swarms in an overwhelming frontal assault.</p><p>Tyranids of BEHEMOTH add the game’s Tier as a bonus to their Speed when they charge.</p>
   group: HIVE FLEET
-effects: []
+effects:
+  - _id: 4bBNi66ahYpmm1xk
+    name: Behemoth
+    img: icons/svg/biohazard.svg
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Charge (+Tier Speed)
+          trigger: manual
+          script: "[Script.Behemoth0000000m]"
+          options: {}
+        - label: Speed Back to Normal
+          trigger: endTurn
+          script: "[Script.Behemoth0000001m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: Behemoth
+    _key: "!items.effects!18AmA9HZUjM8oGQm.4bBNi66ahYpmm1xk"
 ownership:
   default: 0
 flags: {}

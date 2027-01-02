@@ -10,7 +10,33 @@ system:
   requirements: ""
   description: <p><em>VOSTROYAN Adversary only.</em> The bearer’s Maximum Wounds and their Resilience are both increased by +3.</p>
   display: true
-effects: []
+effects:
+  - _id: RAmCGkzBVRvpmYuI
+    name: Armour of Graf Toschenko [Vostroyan]
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Maximum Wounds
+          trigger: prepareDerivedData
+          script: "[Script.ArmourOfGrUE800m]"
+          options: {}
+      changes:
+        - key: system.combat.resilience.bonus
+          type: add
+          value: 3
+          phase: initial
+          priority: null
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: ArmourOfGrafToschenko
+    _key: "!items.effects!JUNn60fTSJkpdfzE.RAmCGkzBVRvpmYuI"
 ownership:
   default: 0
 flags: {}

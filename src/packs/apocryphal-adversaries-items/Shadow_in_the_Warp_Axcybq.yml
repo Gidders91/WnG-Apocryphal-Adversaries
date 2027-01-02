@@ -10,7 +10,34 @@ system:
   requirements: ""
   description: <p>The unfathomable presence of the Hive Mind radiates out from its synapse creatures, smothering the ability of the psykers who stand before them to draw upon their mystic powers.</p><p>Whenever a Psyker uses a psychic power while within 35m of a Tyranid with this ability, they must count all 6s on their Wrath dice as 1s. Psykers with the TYRANID keyword are not affected.</p>
   display: true
-effects: []
+effects:
+  - _id: mWbaFpbyUPTm27j8
+    name: Shadow in the Warp
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "35"
+        filter: return !this.actor.hasKeyword("PSYKER") || this.actor.hasKeyword("TYRANID");
+      scriptData:
+        - label: No Glory or Ruin
+          trigger: preRollPowerTest
+          script: "[Script.ShadowintNDpr8MH]"
+          options: {}
+        - label: Wrath 6s Count as 1s
+          trigger: rollPowerTest
+          script: "[Script.ShadowintNDpFxbT]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: ShadowInTheWarp
+    _key: "!items.effects!AxcybqJthHGAErem.mWbaFpbyUPTm27j8"
 ownership:
   default: 0
 flags: {}

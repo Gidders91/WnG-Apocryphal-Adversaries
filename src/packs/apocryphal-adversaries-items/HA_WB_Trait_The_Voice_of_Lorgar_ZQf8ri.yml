@@ -10,7 +10,31 @@ system:
   requirements: ""
   description: <p>WORD BEARERS only.</p><p>All of the Adversary’s Prayers, and other special abilities which provide a benefit or bonus to allies, increase in range by +3m.</p>
   display: true
-effects: []
+effects:
+  - _id: FpVHbpRe19z7fPsd
+    name: The Voice of Lorgar [Word Bearers]
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Auras +3m
+          trigger: prePrepareDerivedData
+          script: "[Script.WiderAuras00000m]"
+          options: {}
+        - label: The Voice of Lorgar [Word Bearers]
+          trigger: rollTest
+          script: "[Script.TheVoiceOfhcZ00m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: WiderAuras, TheVoiceOfLorgar
+    _key: "!items.effects!ZQf8riQJbEd0V6TW.FpVHbpRe19z7fPsd"
 ownership:
   default: 0
 flags: {}

@@ -402,7 +402,27 @@ items:
       requirements: ""
       description: <p>The Ta’lissera is a T’au ceremony which bonds teams of colleagues or comrades together, whereby unity and loyalty are pledged to one another. This is commonly performed by Fire caste warriors and Earth caste work teams.</p><p>Whenever a T’AU EMPIRE Threat with this ability attempts a Resolve or Conviction test, and rolls a 6 on their Wrath die, then the test is automatically successful, regardless of how many icons were rolled.</p>
       display: true
-    effects: []
+    effects:
+      - _id: RNWiV2zwRfKq2pzt
+        name: Ta’lissera Bonding Ritual
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Succeeds on a Wrath Critical
+              trigger: rollTest
+              script: "[Script.SucceedOnCritv5t]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TalisseraBondingRitual
+        _key: "!actors.items.effects!wOkEemKiwFf976Ts.6eR5JXp3PiiInyIG.RNWiV2zwRfKq2pzt"
     folder: null
     sort: 0
     ownership:
@@ -462,7 +482,27 @@ items:
         type: skill
         self: true
         specification: tech
-    effects: []
+    effects:
+      - _id: KaNOZuYukmvOkrAF
+        name: Field Repairs
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Item
+          scriptData:
+            - label: Restore a Wound
+              trigger: rollTest
+              script: "[Script.HealOneWound0000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TechRepairs
+        _key: "!actors.items.effects!wOkEemKiwFf976Ts.DH1VadpEgtY5fe1B.KaNOZuYukmvOkrAF"
     folder: null
     sort: 0
     ownership:
@@ -503,7 +543,29 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: mJ4ksfRhheLmkOJ1
+        name: Collaborative Effort
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Assisted by Tier Allies (1 Ruin)
+              trigger: dialog
+              script: "[Script.CollaboratMHX00m]"
+              options:
+                hideScript: "[Script.CollaboratMHX00h]"
+                submissionScript: "[Script.SpendRuin0000000]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: CollaborativeEffort
+        _key: "!actors.items.effects!wOkEemKiwFf976Ts.B2jl1y5A8MGEwuiO.mJ4ksfRhheLmkOJ1"
     folder: null
     sort: 0
     ownership:

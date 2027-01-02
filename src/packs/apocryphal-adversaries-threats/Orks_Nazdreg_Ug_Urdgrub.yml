@@ -302,7 +302,31 @@ items:
     system:
       description: <p>Whenever this Threat makes a ranged attack, the attack’s short range is increased by +3, the medium range by +6, and the long range by +9. In addition, the Threat’s ranged attacks gain the Rending (1) trait. These effects are included.</p>
       group: CLAN
-    effects: []
+    effects:
+      - _id: 3QSjpiyfnQPqdGce
+        name: Bad Moon
+        img: modules/wng-core/assets/factions/orks.svg
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Longer Ranges
+              trigger: prepareOwnedItemBaseData
+              script: "[Script.ClanBadMoo87n00m]"
+              options: {}
+            - label: Rending (1)
+              trigger: prepareOwnedItemBaseData
+              script: "[Script.ClanBadMoo87n01m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ClanBadMoonsNazdreg
+        _key: "!actors.items.effects!iJpCtNZQpFO8owaI.TXwl0qqt4bjthUvJ.3QSjpiyfnQPqdGce"
     folder: null
     sort: 0
     ownership:
@@ -502,7 +526,28 @@ items:
       requirements: ""
       description: <p>Once a mob of Orks builds up a good head of steam, their sheer momentum carries them into the fight like a green avalanche.</p><p>Once a mob of Orks builds up a good head of steam, their sheer momentum carries them into the fight like a green avalanche. The Threat adds +1 to its Speed when it takes the Charge action. Further, if the Threat begins its turn Engaged, then it adds +2 damage to its melee attacks.</p>
       display: true
-    effects: []
+    effects:
+      - _id: TX2xUduNnEJXS41E
+        name: "'Ere We Go!"
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Began Turn Engaged
+              trigger: dialog
+              script: "[Script.EreWeGo00000000m]"
+              options:
+                hideScript: "[Script.NotMelee00000000]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: EreWeGo
+        _key: "!actors.items.effects!iJpCtNZQpFO8owaI.n6Fe9GID5EKLQCjA.TX2xUduNnEJXS41E"
     folder: null
     sort: 0
     ownership:
@@ -536,7 +581,30 @@ items:
       requirements: ""
       description: <p>Allied BAD MOON ORKS within 6m of the Warboss add +2 dice on all attacks.</p>
       display: true
-    effects: []
+    effects:
+      - _id: uvdQfaNj6vN0QQ0X
+        name: Da Clevva Boss
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "6"
+            filter: return !this.actor.hasKeyword("ORK") || !this.actor.sharesKeywordGroup(this.effect.sourceActor, "CLAN");
+          scriptData:
+            - label: Weapon Skill and Ballistic Skill
+              trigger: prePrepareDerivedData
+              script: "[Script.DaClevvaBossYVvJ]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DaClevvaBoss
+        _key: "!actors.items.effects!iJpCtNZQpFO8owaI.ou0sTSwSw1q5pXze.uvdQfaNj6vN0QQ0X"
     folder: null
     sort: 0
     ownership:
@@ -553,7 +621,29 @@ items:
       requirements: ""
       description: <p>Nothing aids accuracy like the simple expedient of firing so many shots that you just can’t miss.</p><p>Nothing aids accuracy like the simple expedient of firing so many shots that you just can’t miss. When the Threat makes a ranged attack at an enemy within Short range, add bonus dice equal to the weapon’s Salvo rating to the attack.</p>
       display: true
-    effects: []
+    effects:
+      - _id: qmLzjZdV3SFcjP7R
+        name: Dakka! Dakka! Dakka!
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Dakka! Dakka! Dakka!
+              trigger: dialog
+              script: "[Script.DakkaDakkakxy00m]"
+              options:
+                hideScript: "[Script.NotRanged0000000]"
+                activateScript: "[Script.DakkaDakkakxy00a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DakkaDakkaDakka
+        _key: "!actors.items.effects!iJpCtNZQpFO8owaI.dGsLqeOVSp2ias8e.qmLzjZdV3SFcjP7R"
     folder: null
     sort: 0
     ownership:
@@ -570,7 +660,27 @@ items:
       requirements: ""
       description: <p>At the start of each of Nazdreg's turns, add 1 to Ruin.</p>
       display: true
-    effects: []
+    effects:
+      - _id: fmvM2ZBTwaYrRCQz
+        name: Ekstra Kunnin
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Gain Ruin
+              trigger: startTurn
+              script: "[Script.GainRuin00000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: StartTurnRuin
+        _key: "!actors.items.effects!iJpCtNZQpFO8owaI.nhpBbE2H6bPowowC.fmvM2ZBTwaYrRCQz"
     folder: null
     sort: 0
     ownership:
@@ -587,7 +697,29 @@ items:
       requirements: ""
       description: <p>The more Orks in one place, the more the Waaagh! energy flows, and the more fearless they all become.</p><p>Ork Mobs gain 1 Icon on all Resolve tests for every 10 Orks in the Mob.</p>
       display: true
-    effects: []
+    effects:
+      - _id: sePptSWYaYJcFn7A
+        name: Mob Rule
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Mob Rule
+              trigger: dialog
+              script: "[Script.MobRule00000000m]"
+              options:
+                hideScript: "[Script.MobRule00000000h]"
+                activateScript: "[Script.MobRule00000000a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MobRule
+        _key: "!actors.items.effects!iJpCtNZQpFO8owaI.Fn4dLyAE18YaNUnR.sePptSWYaYJcFn7A"
     folder: null
     sort: 0
     ownership:
@@ -710,7 +842,31 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: qMNn4kk9JNyJsnzT
+        name: Dead 'Ard
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDetermi2jU]"
+              options: {}
+            - label: Recover Shock
+              trigger: takeDamage
+              script: "[Script.RecoverShock0000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds, DetRecoverShock
+        _key: "!actors.items.effects!iJpCtNZQpFO8owaI.EuGTfq2jAvi7mQRS.qMNn4kk9JNyJsnzT"
     folder: null
     sort: 0
     ownership:

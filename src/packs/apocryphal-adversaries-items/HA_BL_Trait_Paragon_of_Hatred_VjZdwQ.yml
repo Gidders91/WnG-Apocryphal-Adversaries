@@ -10,7 +10,29 @@ system:
   requirements: ""
   description: <p>BLACK LEGION only.</p><p>This Adversary adds +2 to Speed when he Charges and reduces the DN increase for a Multi-Attack in melee by an amount equal to the game’s Tier.</p>
   display: true
-effects: []
+effects:
+  - _id: Bw4urBp2CleMPlVA
+    name: Paragon of Hatred [Black Legion]
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Reduced Multi-Attack Penalty
+          trigger: dialog
+          script: "[Script.MultiAttackLeEvL]"
+          options:
+            hideScript: "[Script.LashingAppu5a00h]"
+            activateScript: "[Script.LashingAppu5a00a]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: LashingAppendages
+    _key: "!items.effects!VjZdwQRjbivvZix0.Bw4urBp2CleMPlVA"
 ownership:
   default: 0
 flags: {}

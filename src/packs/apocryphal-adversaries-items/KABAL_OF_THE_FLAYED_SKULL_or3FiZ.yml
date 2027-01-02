@@ -7,7 +7,34 @@ sort: 0
 system:
   description: <p>The Kabal of the Flayed Skull are masters of the skies, bringing death from above to countless worlds.</p><p>The character adds +Tier to all ranged attacks or melee attacks made when they are above their target.</p>
   group: KABAL
-effects: []
+effects:
+  - _id: 2UZUjaKEZLvPyrx5
+    name: Kabal of the Flayed Skull
+    img: modules/wng-core/assets/factions/aeldari.svg
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Kabal of the Flayed Skull
+          trigger: dialog
+          script: "[Script.KabalFlayedNW00m]"
+          options:
+            hideScript: "[Script.KabalFlayedNW00h]"
+            activateScript: "[Script.KabalFlayedNW00a]"
+        - label: Above the Target
+          trigger: dialog
+          script: "[Script.KabalFlayedNW01m]"
+          options:
+            hideScript: "[Script.KabalFlayedNW01h]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: KabalFlayedSkull
+    _key: "!items.effects!or3FiZsASShjQbPr.2UZUjaKEZLvPyrx5"
 ownership:
   default: 0
 flags: {}

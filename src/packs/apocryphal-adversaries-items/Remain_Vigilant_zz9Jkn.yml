@@ -34,7 +34,36 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: KeMCZOzk8FOm5nkJ
+    name: Remain Vigilant!
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Awareness Test
+          trigger: immediate
+          script: "[Script.RemainVigiW5f00m]"
+          options: {}
+        - label: Passive Awareness
+          trigger: prepareBaseData
+          script: "[Script.RemainVigiW5f01m]"
+          options: {}
+        - label: Until the Start of Its Next Turn
+          trigger: startTurn
+          script: "[Script.RemainVigiW5f02m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: RemainVigilant
+    _key: "!items.effects!zz9JknFuAqknDjNb.KeMCZOzk8FOm5nkJ"
 ownership:
   default: 0
 flags: {}

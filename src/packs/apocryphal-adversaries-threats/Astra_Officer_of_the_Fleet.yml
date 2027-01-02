@@ -463,7 +463,30 @@ items:
       requirements: ""
       description: <p>Each turn, as a free action, pick one point on the battlefield this Threat can see. AERONAUTICA IMPERIALIS allies within 30m making an attack which targets within 6m of that point may re-roll any dice which roll 1s on the attack.</p>
       display: true
-    effects: []
+    effects:
+      - _id: dieLFZgCptNpjZp9
+        name: Aeronautica Commander
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "30"
+            filter: return !this.actor.hasKeyword("AERONAUTICA IMPERIALIS") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Aeronautica Commander
+              trigger: rollTest
+              script: "[Script.AeronautipSaM7DE]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: FireSpotting
+        _key: "!actors.items.effects!ZIjCSqDor2IxpKf8.eWDcix00e4A8lZDR.dieLFZgCptNpjZp9"
     folder: null
     sort: 0
     ownership:

@@ -665,7 +665,32 @@ items:
       requirements: ""
       description: <p>The Aeldari loathe and fear She Who Thirsts above all else, for in Slaanesh they see their doom made manifest.</p><p>When making a melee attack against an enemy with the SLAANESH keyword, the Threat may re-roll any failures. However, the DN of all Resolve tests attempted within 6 metres of an enemy with the SLAANESH keyword is increased by +1.</p>
       display: true
-    effects: []
+    effects:
+      - _id: ssrkLGkA6nSL9Dqy
+        name: Ancient Doom
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ancient Doom
+              trigger: rollTest
+              script: "[Script.AncientDoom0000m]"
+              options: {}
+            - label: Within 6m of a SLAANESH Enemy
+              trigger: dialog
+              script: "[Script.AncientDoom0001m]"
+              options:
+                hideScript: "[Script.AncientDoom0001h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AncientDoom
+        _key: "!actors.items.effects!IJRow7IVPDzVAYmS.ZY4Bv5fB0KxKYr4h.ssrkLGkA6nSL9Dqy"
     folder: null
     sort: 0
     ownership:
@@ -716,7 +741,29 @@ items:
       requirements: ""
       description: <p>This Threat reduces the Multi-Attack Penalty by 2DN, as though they had the Dual Wield Talent.</p>
       display: true
-    effects: []
+    effects:
+      - _id: arCospulGVTRxgmI
+        name: Second Strike
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Multi-Attack
+              trigger: dialog
+              script: "[Script.MultiAttackLess2]"
+              options:
+                hideScript: "[Script.SecondStrike000h]"
+                activateScript: "[Script.SecondStrike000a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SecondStrike
+        _key: "!actors.items.effects!IJRow7IVPDzVAYmS.0uhlBcBO2xHQcFKo.arCospulGVTRxgmI"
     folder: null
     sort: 0
     ownership:
@@ -733,7 +780,30 @@ items:
       requirements: ""
       description: <p>The Exarch and all Dire Avengers within 5 metres may roll Determination against Mortal Wounds.</p>
       display: true
-    effects: []
+    effects:
+      - _id: uJiSLUPYnYqDfZLT
+        name: Shimmershield
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "5"
+            filter: return !/^dire avenger/i.test(this.actor.name) || !this.actor.hasKeyword("ASURYANI") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.Shimmershqk6mIoC]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Shimmershield
+        _key: "!actors.items.effects!IJRow7IVPDzVAYmS.MtQxPgMC7N2SuYuD.uJiSLUPYnYqDfZLT"
     folder: null
     sort: 0
     ownership:
@@ -856,7 +926,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: EJscXzavLknaDBVu
+        name: Bladestorm
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Bladestorm
+              trigger: rollTest
+              script: "[Script.Bladestorm00000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Bladestorm
+        _key: "!actors.items.effects!IJRow7IVPDzVAYmS.r1yWawxyfA557Ces.EJscXzavLknaDBVu"
     folder: null
     sort: 0
     ownership:
@@ -897,7 +987,29 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: IHUWms0y0U2E43L4
+        name: Determination
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ignore Shock
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetIgnoreShock
+        _key: "!actors.items.effects!IJRow7IVPDzVAYmS.56Tb4fsj6E8dMwxs.IHUWms0y0U2E43L4"
     folder: null
     sort: 0
     ownership:

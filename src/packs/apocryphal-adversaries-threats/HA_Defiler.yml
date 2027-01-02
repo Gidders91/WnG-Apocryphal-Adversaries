@@ -511,7 +511,24 @@ items:
           custom: true
           display: Mounted (Huge)
       upgrades: []
-    effects: []
+    effects:
+      - _id: 813mDWdarMZgJxJc
+        name: On Fire
+        img: systems/wrath-and-glory/assets/icons/conditions/onfire.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData: []
+        disabled: false
+        transfer: true
+        statuses:
+          - onfire
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+        _key: "!actors.items.effects!JF8TP34jnjsvU4Ov.dxOvo5VnOvnM3zV0.813mDWdarMZgJxJc"
     folder: null
     sort: 0
     ownership:
@@ -773,7 +790,31 @@ items:
       requirements: ""
       description: <p>Ensorcelled war machines animated through the malevolent sentience of a possessing daemon, these iron-wrought abominations resist the most powerful attacks, and their sigil-inscribed hulls can regenerate as if they were living flesh.</p><p>This Threat heals 1d3 Wounds at the start of each of its turns unless it is already dead. Additionally, it may roll Determination against Mortal Wounds. It counts as a Vehicle for the purposes of Arc and Melta weapons.</p>
       display: true
-    effects: []
+    effects:
+      - _id: GYAS9VWR0PeMqqXz
+        name: Daemon Engine [1d3]
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Heal 1d3 Wounds
+              trigger: startTurn
+              script: "[Script.HealAtTurnStart0]"
+              options: {}
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDetermi2jU]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DaemonEngine
+        _key: "!actors.items.effects!JF8TP34jnjsvU4Ov.kVjvHURtnxTFBB9M.GYAS9VWR0PeMqqXz"
     folder: null
     sort: 0
     ownership:
@@ -790,7 +831,27 @@ items:
       requirements: ""
       description: <p>This Threat ignores the Heavy trait on its weapons and may perform multiple ranged attacks as part of a Multi-Action, so long as each attack is using a different weapon.</p>
       display: true
-    effects: []
+    effects:
+      - _id: YqBsSJ2c0iFrhTUH
+        name: Dreadful Barrage
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ignore Heavy
+              trigger: prepareOwnedItemBaseData
+              script: "[Script.IgnoreHeavy00000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: IgnoresHeavy
+        _key: "!actors.items.effects!JF8TP34jnjsvU4Ov.Fah0XAT6hx8Cn71j.YqBsSJ2c0iFrhTUH"
     folder: null
     sort: 0
     ownership:
@@ -807,7 +868,27 @@ items:
       requirements: ""
       description: <p>The seething hatred that Chaos Space Marines harbour for the Corpse Emperor and his weakling Imperium is a weapon unto itself.</p><p>Each time this Threat rolls an Exalted Icon on an attack against an enemy with the IMPERIUM keyword, it may immediately roll one additional die on that attack. These additional dice may not themselves grant extra dice.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 7mN5wRqChiV1OLjQ
+        name: Death to the False Emperor
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Death to the False Emperor
+              trigger: rollTest
+              script: "[Script.DeathToThel1b00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DeathToTheFalseEmperor
+        _key: "!actors.items.effects!JF8TP34jnjsvU4Ov.OmcziDcYXAFR6nHu.7mN5wRqChiV1OLjQ"
     folder: null
     sort: 0
     ownership:
@@ -824,7 +905,27 @@ items:
       requirements: ""
       description: <p>This Threat is immune to the Fear, Pinned, and Staggered conditions.</p>
       display: true
-    effects: []
+    effects:
+      - _id: pVpS8JaROPFzAiOX
+        name: Monstrous Creature
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Condition Immunity
+              trigger: preUpdateDocument
+              script: "[Script.Monstrous000000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Monstrous
+        _key: "!actors.items.effects!JF8TP34jnjsvU4Ov.w8itapnHEMH4tA7P.pVpS8JaROPFzAiOX"
     folder: null
     sort: 0
     ownership:
@@ -908,7 +1009,29 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: pJ41iPe6MNUlFYeC
+        name: Daemonforge
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Daemonforge (1 Ruin)
+              trigger: dialog
+              script: "[Script.Daemonforge0000m]"
+              options:
+                hideScript: "[Script.Daemonforge0000h]"
+                submissionScript: "[Script.SpendRuin0000000]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Daemonforge
+        _key: "!actors.items.effects!JF8TP34jnjsvU4Ov.1Kh2PUipU2LW1mw7.pJ41iPe6MNUlFYeC"
     folder: null
     sort: 0
     ownership:
@@ -997,7 +1120,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: iUMoXP8OSjvuWhvr
+        name: Determination
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDetermi2jU]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds
+        _key: "!actors.items.effects!JF8TP34jnjsvU4Ov.P9Z4VgIVCoaW1irp.iUMoXP8OSjvuWhvr"
     folder: null
     sort: 0
     ownership:

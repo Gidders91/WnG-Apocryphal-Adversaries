@@ -627,7 +627,27 @@ items:
       requirements: ""
       description: <p>T’au Threats with the BATTLESUIT keyword are warriors wearing the armoured battlesuits. Due to advanced stabilisation systems, T’AU EMPIRE Threats with the BATTLESUIT keyword may make ranged attacks while in engagement range, as if their weapons had the Pistol trait. Weapons with the Blast trait may not be fired in engagement</p>
       display: true
-    effects: []
+    effects:
+      - _id: alDVl1S0TyuYmeDC
+        name: Battlesuit
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Fires in Engagement
+              trigger: prepareOwnedItemBaseData
+              script: "[Script.Battlesuit00000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Battlesuit
+        _key: "!actors.items.effects!tBX8BQ9emYpnPUeW.KfYsuHKkH569YM8P.alDVl1S0TyuYmeDC"
     folder: null
     sort: 0
     ownership:
@@ -678,7 +698,29 @@ items:
       requirements: ""
       description: <p>Shadowsun reduces the Multi-Attack penalty by 2DN, as though she had the Dual-Wield talent.</p>
       display: true
-    effects: []
+    effects:
+      - _id: CGy9TyhS59oMresE
+        name: Second Strike
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Multi-Attack
+              trigger: dialog
+              script: "[Script.MultiAttackLess2]"
+              options:
+                hideScript: "[Script.SecondStrike000h]"
+                activateScript: "[Script.SecondStrike000a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SecondStrike
+        _key: "!actors.items.effects!tBX8BQ9emYpnPUeW.XHlkgaf83VAodvRV.CGy9TyhS59oMresE"
     folder: null
     sort: 0
     ownership:
@@ -695,7 +737,36 @@ items:
       requirements: ""
       description: <p>The Threat’s Defence is increased by +2 (included), and the DN to observe or detect the Threat increases by +2.</p>
       display: true
-    effects: []
+    effects:
+      - _id: bA0xHqFoiklRW4gq
+        name: Stealth Field
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Detecting a Stealth Field
+              trigger: dialog
+              script: "[Script.StealthField000m]"
+              options:
+                hideScript: "[Script.StealthField000h]"
+                activateScript: "[Script.StealthField000a]"
+                targeter: true
+          changes:
+            - key: system.combat.defence.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: StealthField
+        _key: "!actors.items.effects!tBX8BQ9emYpnPUeW.DXKaHrakbRbkBoGc.bA0xHqFoiklRW4gq"
     folder: null
     sort: 0
     ownership:
@@ -712,7 +783,30 @@ items:
       requirements: ""
       description: <p>Allied FIRE CASTE Troops and Elites within 6m of the Commander may re-roll any dice on an attack which roll 1.</p>
       display: true
-    effects: []
+    effects:
+      - _id: cdVkFWBmanrInH3t
+        name: Master of War
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "6"
+            filter: return !this.actor.hasKeyword("FIRE CASTE") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Master of War
+              trigger: rollTest
+              script: "[Script.MasterofWar0iELR]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MasterOfWar
+        _key: "!actors.items.effects!tBX8BQ9emYpnPUeW.DzBWASlxIselfAdq.cdVkFWBmanrInH3t"
     folder: null
     sort: 0
     ownership:
@@ -729,7 +823,27 @@ items:
       requirements: ""
       description: <p>The Ta’lissera is a T’au ceremony which bonds teams of colleagues or comrades together, whereby unity and loyalty are pledged to one another. This is commonly performed by Fire caste warriors and Earth caste work teams.</p><p>Whenever a T’AU EMPIRE Threat with this ability attempts a Resolve or Conviction test, and rolls a 6 on their Wrath die, then the test is automatically successful, regardless of how many icons were rolled.</p>
       display: true
-    effects: []
+    effects:
+      - _id: O1JlqKT4wq3d83l4
+        name: Ta’lissera Bonding Ritual
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Succeeds on a Wrath Critical
+              trigger: rollTest
+              script: "[Script.SucceedOnCritv5t]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TalisseraBondingRitual
+        _key: "!actors.items.effects!tBX8BQ9emYpnPUeW.bVVlAxfFMbmRj4ug.O1JlqKT4wq3d83l4"
     folder: null
     sort: 0
     ownership:
@@ -828,7 +942,32 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 1ST2GR3kEyBkKbd9
+        name: Defender of the Greater Good
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword(["T’AU EMPIRE","T'AU EMPIRE","T’AU","T'AU"]) || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Defender of the Greater Good
+              trigger: rollTest
+              script: "[Script.DefenderOf7hM00m]"
+              options: {}
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DefenderOfTheGreaterGood
+        _key: "!actors.items.effects!tBX8BQ9emYpnPUeW.OjmDPjVpdE4TgV9o.1ST2GR3kEyBkKbd9"
     folder: null
     sort: 0
     ownership:
@@ -869,7 +1008,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: qEsOZguouqX2z3BZ
+        name: Determination
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDetermi2jU]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds
+        _key: "!actors.items.effects!tBX8BQ9emYpnPUeW.eSrJOJCisr5nJ5UA.qEsOZguouqX2z3BZ"
     folder: null
     sort: 0
     ownership:

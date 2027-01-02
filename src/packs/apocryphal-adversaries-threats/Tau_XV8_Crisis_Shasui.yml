@@ -704,7 +704,24 @@ items:
         - name: assault
         - name: flamer
       upgrades: []
-    effects: []
+    effects:
+      - _id: STcMCIgmIMOWcY5g
+        name: On Fire
+        img: systems/wrath-and-glory/assets/icons/conditions/onfire.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData: []
+        disabled: false
+        transfer: true
+        statuses:
+          - onfire
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+        _key: "!actors.items.effects!sHYHom7rX9qXXVfD.Xx8FBAzpIfhyEIve.STcMCIgmIMOWcY5g"
     folder: null
     sort: 0
     ownership:
@@ -721,7 +738,27 @@ items:
       requirements: ""
       description: <p>T’au Threats with the BATTLESUIT keyword are warriors wearing the armoured battlesuits. Due to advanced stabilisation systems, T’AU EMPIRE Threats with the BATTLESUIT keyword may make ranged attacks while in engagement range, as if their weapons had the Pistol trait. Weapons with the Blast trait may not be fired in engagement</p>
       display: true
-    effects: []
+    effects:
+      - _id: QLkkXMPE7QT1SK5L
+        name: Battlesuit
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Fires in Engagement
+              trigger: prepareOwnedItemBaseData
+              script: "[Script.Battlesuit00000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Battlesuit
+        _key: "!actors.items.effects!sHYHom7rX9qXXVfD.H5UWV9jRfiGsP40u.QLkkXMPE7QT1SK5L"
     folder: null
     sort: 0
     ownership:
@@ -755,7 +792,27 @@ items:
       requirements: ""
       description: <p>The Ta’lissera is a T’au ceremony which bonds teams of colleagues or comrades together, whereby unity and loyalty are pledged to one another. This is commonly performed by Fire caste warriors and Earth caste work teams.</p><p>Whenever a T’AU EMPIRE Threat with this ability attempts a Resolve or Conviction test, and rolls a 6 on their Wrath die, then the test is automatically successful, regardless of how many icons were rolled.</p>
       display: true
-    effects: []
+    effects:
+      - _id: w8W2hFcEuodghDyy
+        name: Ta’lissera Bonding Ritual
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Succeeds on a Wrath Critical
+              trigger: rollTest
+              script: "[Script.SucceedOnCritv5t]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: TalisseraBondingRitual
+        _key: "!actors.items.effects!sHYHom7rX9qXXVfD.65BNR8qhm90eKZwo.w8W2hFcEuodghDyy"
     folder: null
     sort: 0
     ownership:
@@ -813,7 +870,29 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: AdQbmD00WBMM6HIL
+        name: Dynamic Offensive
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Assault Weapon while Sprinting (1 Ruin)
+              trigger: dialog
+              script: "[Script.DynamicOffMM500m]"
+              options:
+                hideScript: "[Script.DynamicOffMM500h]"
+                submissionScript: "[Script.SpendRuin0000000]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DynamicOffensive
+        _key: "!actors.items.effects!sHYHom7rX9qXXVfD.djIXqMlJhC0BrYKB.AdQbmD00WBMM6HIL"
     folder: null
     sort: 0
     ownership:

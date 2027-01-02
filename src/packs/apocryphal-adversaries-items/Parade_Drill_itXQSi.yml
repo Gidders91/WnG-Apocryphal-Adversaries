@@ -10,7 +10,29 @@ system:
   requirements: ""
   description: <p>If a [REGIMENT] Threat with a lasgun or hot-shot lasgun makes an aimed ranged attack, they may apply the benefits of the Rapid Fire (X) quality at any range, not only short range.</p><p>@UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.W26whZeDckbrmhz4]{MORDIAN} regiments tend to have the Parade Drill regimental doctrine.</p>
   display: true
-effects: []
+effects:
+  - _id: N98di4dSn3uf3yBs
+    name: Parade Drill
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Rapid Fire at Any Range
+          trigger: dialog
+          script: "[Script.ParadeDrill0000m]"
+          options:
+            hideScript: "[Script.ParadeDrill0000h]"
+            activateScript: "[Script.ParadeDrill0000a]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: ParadeDrill
+    _key: "!items.effects!itXQSigxGr0hDDfC.N98di4dSn3uf3yBs"
 ownership:
   default: 0
 flags: {}

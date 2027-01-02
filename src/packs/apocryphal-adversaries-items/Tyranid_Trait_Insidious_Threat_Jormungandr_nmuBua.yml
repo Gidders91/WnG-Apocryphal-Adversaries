@@ -10,7 +10,54 @@ system:
   requirements: ""
   description: <p>Targets do not receive the benefits of cover from any attack made by the Tyranid or by Tyranid Threats or Mobs within 6m of the Tyranid.</p>
   display: true
-effects: []
+effects:
+  - _id: zS0pFieSwh0k1VyX
+    name: Insidious Threat [Jormungandr]
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "6"
+        filter: return !this.actor.hasKeyword("TYRANID") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Ignore Cover
+          trigger: dialog
+          script: "[Script.IgnoreCover00000]"
+          options:
+            hideScript: "[Script.RangedNotInCover]"
+            activateScript: "[Script.InCover000000000]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: InsidiousThreat
+    _key: "!items.effects!nmuBua4OplzDku3w.zS0pFieSwh0k1VyX"
+  - _id: enl08uIA3x3Clpyd
+    name: Insidious Threat [Jormungandr]
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Ignore Cover
+          trigger: dialog
+          script: "[Script.IgnoreCover00000]"
+          options:
+            hideScript: "[Script.RangedNotInCover]"
+            activateScript: "[Script.InCover000000000]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: InsidiousThreat
+    _key: "!items.effects!nmuBua4OplzDku3w.enl08uIA3x3Clpyd"
 ownership:
   default: 0
 flags: {}

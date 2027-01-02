@@ -371,7 +371,38 @@ items:
       requirements: ""
       description: <p>T’AU EMPIRE Threats within 12m of an Ethereal may use the Ethereal’s Resolve and Resolve and Conviction instead of their own.</p>
       display: true
-    effects: []
+    effects:
+      - _id: I8FA3PxQYqUXxrVy
+        name: Failure Is Not An Option
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "12"
+            filter: return !this.actor.hasKeyword(["T’AU EMPIRE","T'AU EMPIRE","T’AU","T'AU","KROOT"]) || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Use the Leader's Resolve
+              trigger: dialog
+              script: "[Script.UseLeaderResolve]"
+              options:
+                hideScript: "[Script.HideLeaderResjFJ]"
+                activateScript: "[Script.LeadersResWpe00a]"
+            - label: Use the Leader's Conviction
+              trigger: dialog
+              script: "[Script.UseLeaderConvWS4]"
+              options:
+                hideScript: "[Script.HideLeaderConWic]"
+                activateScript: "[Script.LeadersResWpe01a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: LeadersResolveAndConviction
+        _key: "!actors.items.effects!UvWhGGAg1wOasGGW.BW0SFw2FAaHlCBR0.I8FA3PxQYqUXxrVy"
     folder: null
     sort: 0
     ownership:
@@ -388,7 +419,30 @@ items:
       requirements: ""
       description: <p>Whenever Aun’Va suffers damage, reduce the number of ED on the attack by an amount equal to the game’s Tier, to a minimum of 1ED.</p>
       display: true
-    effects: []
+    effects:
+      - _id: B4nbsKkmtBEzfKew
+        name: Paradox of Duality
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Paradox of Duality
+              trigger: dialog
+              script: "[Script.ParadoxOfDsOK00m]"
+              options:
+                hideScript: "[Script.ParadoxOfDsOK00h]"
+                activateScript: "[Script.ParadoxOfDsOK00a]"
+                targeter: true
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ParadoxOfDuality
+        _key: "!actors.items.effects!UvWhGGAg1wOasGGW.BnC7FUs7XehwPJFi.B4nbsKkmtBEzfKew"
     folder: null
     sort: 0
     ownership:
@@ -405,7 +459,30 @@ items:
       requirements: ""
       description: <p>While an allied T’AU SEPT FIRE CASTE threat makes a ranged attack while within 6m of Aun’Va, if any of the ED roll an Exalted Icon, then the AP of that attack improves by 1 (i.e., from -1 to -2).</p>
       display: true
-    effects: []
+    effects:
+      - _id: Ofj6KBRR3yPvRz8U
+        name: Through Unity, Devastation
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "6"
+            filter: return !this.actor.hasKeyword("FIRE CASTE") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Improve AP
+              trigger: preApplyDamage
+              script: "[Script.ThroughUn39syUK3]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ThroughUnityDevastation
+        _key: "!actors.items.effects!UvWhGGAg1wOasGGW.0INJs1DJZ67u5zL4.Ofj6KBRR3yPvRz8U"
     folder: null
     sort: 0
     ownership:
@@ -528,7 +605,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: lbE6eBLwMoYj5VA8
+        name: Determination
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDetermi2jU]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds
+        _key: "!actors.items.effects!UvWhGGAg1wOasGGW.8hpgodLi3fIZCW5b.lbE6eBLwMoYj5VA8"
     folder: null
     sort: 0
     ownership:
@@ -569,7 +666,40 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: wYvCMVA3fcUw32Jb
+        name: Pinned
+        img: systems/wrath-and-glory/assets/icons/conditions/pinned.svg
+        type: base
+        system:
+          transferData:
+            type: area
+            documentType: Actor
+            area:
+              radius: "12"
+              duration: instantaneous
+            filter: return !this.actor.hasKeyword(["T’AU EMPIRE","T'AU EMPIRE","T’AU","T'AU"]) || !this.actor.sameSideAs(this.effect.sourceActor);
+            avoidTest:
+              value: custom
+              opposed: false
+              prevention: true
+              reversed: false
+              dn: "3"
+              type: resolve
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("pinned");
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Shame
+        _key: "!actors.items.effects!UvWhGGAg1wOasGGW.JVI1EeQEs74zch8X.wYvCMVA3fcUw32Jb"
     folder: null
     sort: 0
     ownership:
@@ -612,7 +742,53 @@ items:
         type: skill
         self: true
         specification: persuasion
-    effects: []
+    effects:
+      - _id: p1fOhj7d3FulaGUr
+        name: Suffer Shock
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Item
+          scriptData:
+            - label: Suffer Shock
+              trigger: rollTest
+              script: "[Script.SufferShock00000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Invocations
+        _key: "!actors.items.effects!UvWhGGAg1wOasGGW.SnIatwppK0gpWh15.p1fOhj7d3FulaGUr"
+      - _id: 76Mpuus1eb52CeEB
+        name: Storm of Fire
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword(["T’AU EMPIRE","T'AU EMPIRE","T’AU","T'AU"]) || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Multi-Action
+              trigger: dialog
+              script: "[Script.StormOfFire0000m]"
+              options:
+                hideScript: "[Script.StormOfFire0000h]"
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: StormOfFire
+        _key: "!actors.items.effects!UvWhGGAg1wOasGGW.SnIatwppK0gpWh15.76Mpuus1eb52CeEB"
     folder: null
     sort: 1
     ownership:
@@ -655,7 +831,54 @@ items:
         type: skill
         self: true
         specification: persuasion
-    effects: []
+    effects:
+      - _id: F8boyEUdSpKl6TNp
+        name: Suffer Shock
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Item
+          scriptData:
+            - label: Suffer Shock
+              trigger: rollTest
+              script: "[Script.SufferShock00000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Invocations
+        _key: "!actors.items.effects!UvWhGGAg1wOasGGW.cPF37aH0HMLCRR3o.F8boyEUdSpKl6TNp"
+      - _id: T2jQ3u3ke9XMeSGe
+        name: Sense of Stone
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword(["T’AU EMPIRE","T'AU EMPIRE","T’AU","T'AU"]) || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Ignore Shock
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SenseOfStone
+        _key: "!actors.items.effects!UvWhGGAg1wOasGGW.cPF37aH0HMLCRR3o.T2jQ3u3ke9XMeSGe"
     folder: null
     sort: 2
     ownership:
@@ -698,7 +921,54 @@ items:
         type: skill
         self: true
         specification: persuasion
-    effects: []
+    effects:
+      - _id: InKkWfRnr9SF7VzA
+        name: Suffer Shock
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Item
+          scriptData:
+            - label: Suffer Shock
+              trigger: rollTest
+              script: "[Script.SufferShock00000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Invocations
+        _key: "!actors.items.effects!UvWhGGAg1wOasGGW.GbPz7XRdkfNjcSlm.InKkWfRnr9SF7VzA"
+      - _id: xVlxUZlbrf5qiagx
+        name: Power of Tides
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword(["T’AU AUXILIARIES","T'AU AUXILIARIES"]) || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Power of Tides
+              trigger: dialog
+              script: "[Script.PowerOfTides000m]"
+              options:
+                hideScript: "[Script.PowerOfTides000h]"
+                activateScript: "[Script.PowerOfTides000a]"
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PowerOfTides
+        _key: "!actors.items.effects!UvWhGGAg1wOasGGW.GbPz7XRdkfNjcSlm.xVlxUZlbrf5qiagx"
     folder: null
     sort: 3
     ownership:
@@ -741,7 +1011,52 @@ items:
         type: skill
         self: true
         specification: persuasion
-    effects: []
+    effects:
+      - _id: TzEi4NJDahaYjZe4
+        name: Suffer Shock
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Item
+          scriptData:
+            - label: Suffer Shock
+              trigger: rollTest
+              script: "[Script.SufferShock00000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Invocations
+        _key: "!actors.items.effects!UvWhGGAg1wOasGGW.QN0861j08A8tVX0f.TzEi4NJDahaYjZe4"
+      - _id: UyqvbZMrdkcnJ96k
+        name: Unifying Mantra
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword(["T’AU EMPIRE","T'AU EMPIRE","T’AU","T'AU"]) || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Resolve and Conviction
+              trigger: prepareBaseData
+              script: "[Script.UnifyingMava900m]"
+              options: {}
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: UnifyingMantra
+        _key: "!actors.items.effects!UvWhGGAg1wOasGGW.QN0861j08A8tVX0f.UyqvbZMrdkcnJ96k"
     folder: null
     sort: 4
     ownership:
@@ -784,7 +1099,54 @@ items:
         type: skill
         self: true
         specification: persuasion
-    effects: []
+    effects:
+      - _id: PDf9rRI5UAnM3BK4
+        name: Suffer Shock
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Item
+          scriptData:
+            - label: Suffer Shock
+              trigger: rollTest
+              script: "[Script.SufferShock00000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Invocations
+        _key: "!actors.items.effects!UvWhGGAg1wOasGGW.VKMWbTp9JBcTL87r.PDf9rRI5UAnM3BK4"
+      - _id: I1incMAUU7wzHtZB
+        name: Zephyr’s Grace
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword(["T’AU EMPIRE","T'AU EMPIRE","T’AU","T'AU"]) || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Moved in Its Previous Turn
+              trigger: dialog
+              script: "[Script.ZephyrsGrace000m]"
+              options:
+                hideScript: "[Script.ZephyrsGrace000h]"
+                targeter: true
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ZephyrsGrace
+        _key: "!actors.items.effects!UvWhGGAg1wOasGGW.VKMWbTp9JBcTL87r.I1incMAUU7wzHtZB"
     folder: null
     sort: 5
     ownership:

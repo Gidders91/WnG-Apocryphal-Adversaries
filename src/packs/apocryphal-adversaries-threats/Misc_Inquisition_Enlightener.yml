@@ -482,7 +482,29 @@ items:
       requirements: ""
       description: <p>The Threat reduces the DN of a melee Multi-Attack by 2, as if they had the Dual Wield talent.</p>
       display: true
-    effects: []
+    effects:
+      - _id: GgAPXKW4LkShLNte
+        name: Second Strike
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Multi-Attack
+              trigger: dialog
+              script: "[Script.MultiAttackLess2]"
+              options:
+                hideScript: "[Script.SecondStrike000h]"
+                activateScript: "[Script.SecondStrike000a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SecondStrike
+        _key: "!actors.items.effects!AsQtEHcDY1kj61sv.P44mcF2jUZcHCcZZ.GgAPXKW4LkShLNte"
     folder: null
     sort: 0
     ownership:
@@ -523,7 +545,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 3kd0O4lyCpUL0kTu
+        name: Disseminate
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Bleeding
+              trigger: rollWeaponTest
+              script: "[Script.Disseminate0000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Disseminate
+        _key: "!actors.items.effects!AsQtEHcDY1kj61sv.TQuDBGaBpqAWPbLj.3kd0O4lyCpUL0kTu"
     folder: null
     sort: 0
     ownership:

@@ -7,7 +7,30 @@ sort: 0
 system:
   description: <p>Through a combination of stealth, superior scouting reports and peerless camouflage, Alaitoc units can obscure themselves upon the battlefield.</p><p>This Threat counts as in Full Cover (+2 Defence) against any ranged attack from 12 metres or more away.</p>
   group: CRAFTWORLD
-effects: []
+effects:
+  - _id: u3IHw6BTCpYJ3yVF
+    name: Alaitoc
+    img: modules/wng-core/assets/factions/aeldari.svg
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Attacker Is 12m or More Away
+          trigger: dialog
+          script: "[Script.Fieldcraft00000m]"
+          options:
+            hideScript: "[Script.Fieldcraft00000h]"
+            activateScript: "[Script.Fieldcraft00000a]"
+            targeter: true
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: Fieldcraft
+    _key: "!items.effects!FWCyrY7bWEM7UbOy.u3IHw6BTCpYJ3yVF"
 ownership:
   default: 0
 flags: {}

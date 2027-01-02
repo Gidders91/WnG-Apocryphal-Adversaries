@@ -376,7 +376,27 @@ items:
       base: 0
       traits: []
       invulnerable: true
-    effects: []
+    effects:
+      - _id: u7nJfT8uIOT2zm4d
+        name: Daemonic Aura [+2 vs ranged]
+        img: modules/wng-core/assets/icons/armour/armour.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Daemonic Aura
+              trigger: preTakeDamage
+              script: "[Script.RangedResilience]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DaemonicAura2
+        _key: "!actors.items.effects!Ig6wrCiECTVwIpLv.br39TjRatKZT3uP8.u7nJfT8uIOT2zm4d"
     folder: null
     sort: 0
     ownership:
@@ -487,7 +507,27 @@ items:
       requirements: ""
       description: <p>At the start of each of Kairos’ turns, add 1d3 to Ruin.</p>
       display: true
-    effects: []
+    effects:
+      - _id: fVDdohIvEBtfGxV6
+        name: Avatar of Prophecy
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Gain Ruin
+              trigger: startTurn
+              script: "[Script.GainRuin1d300000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: StartTurnRuin1d3
+        _key: "!actors.items.effects!Ig6wrCiECTVwIpLv.UYrGZG4UyfvLS9VV.fVDdohIvEBtfGxV6"
     folder: null
     sort: 0
     ownership:
@@ -538,7 +578,30 @@ items:
       requirements: ""
       description: <p>While friendly TZEENTCH DAEMON Troops are within 6m, they may re-roll any die which rolls a 1 on any attack they attempt.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 5bWsw56SYtIP0oUv
+        name: Lord of Tzeentch
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "6"
+            filter: return !this.actor.hasKeyword("TZEENTCH") || !this.actor.hasKeyword("DAEMON") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Lord of Tzeentch
+              trigger: rollTest
+              script: "[Script.LordofTzeJIL1SML]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: LordOfTzeentch
+        _key: "!actors.items.effects!Ig6wrCiECTVwIpLv.4Tg8prjzU4zCGtvm.5bWsw56SYtIP0oUv"
     folder: null
     sort: 0
     ownership:
@@ -555,7 +618,27 @@ items:
       requirements: ""
       description: <p>This Threat is immune to the Fear, Terror, Pinned, and Staggered conditions.</p>
       display: true
-    effects: []
+    effects:
+      - _id: OKjp1MUIGW1y7two
+        name: Monstrous Creature
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Condition Immunity
+              trigger: preUpdateDocument
+              script: "[Script.MonstrousTAZC00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MonstrousTerror
+        _key: "!actors.items.effects!Ig6wrCiECTVwIpLv.nBLHaJvlaVyCPSzG.OKjp1MUIGW1y7two"
     folder: null
     sort: 0
     ownership:
@@ -572,7 +655,27 @@ items:
       requirements: ""
       description: <p>The Threat’s may re-roll any dice which roll a 1 on Psychic Mastery tests.</p>
       display: true
-    effects: []
+    effects:
+      - _id: QXPHwUPeIiREZW2W
+        name: Mastery of Magic
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Mastery of Magic
+              trigger: rollTest
+              script: "[Script.MasteryOfMNj400m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: MasteryOfMagic
+        _key: "!actors.items.effects!Ig6wrCiECTVwIpLv.lL0SHPgsDB95F4EI.QXPHwUPeIiREZW2W"
     folder: null
     sort: 0
     ownership:
@@ -589,7 +692,29 @@ items:
       requirements: ""
       description: <p>The Threat uses Psychic Mastery instead of Ballistic Skill when making ranged attacks.</p>
       display: true
-    effects: []
+    effects:
+      - _id: sG2BojCgLesajFPm
+        name: Flames of Tzeentch
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Use Psychic Mastery
+              trigger: dialog
+              script: "[Script.FlamesOfTzUNB00m]"
+              options:
+                hideScript: "[Script.FlamesOfTzUNB00h]"
+                activateScript: "[Script.FlamesOfTzUNB00a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: FlamesOfTzeentch
+        _key: "!actors.items.effects!Ig6wrCiECTVwIpLv.MwjRUQowCiMr2vEX.sG2BojCgLesajFPm"
     folder: null
     sort: 0
     ownership:
@@ -657,7 +782,27 @@ items:
       requirements: ""
       description: <p>Kairos never suffers Perils of the Warp, and may re-roll any dice which roll 1s on Determination rolls against damage from Psychic powers.</p>
       display: true
-    effects: []
+    effects:
+      - _id: jBij88yogpp2hsva
+        name: Tyrant of the Warp
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Tyrant of the Warp
+              trigger: rollTest
+              script: "[Script.ArmourOfScorn00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ArmourOfScorn
+        _key: "!actors.items.effects!Ig6wrCiECTVwIpLv.YWdLsR64mlAbyaYN.jBij88yogpp2hsva"
     folder: null
     sort: 0
     ownership:
@@ -864,7 +1009,33 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: GNmeAM4lSwZFoDPc
+        name: Determination
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ignore Shock
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDetermi2jU]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DaemonicAuraShock, DetMortalWounds
+        _key: "!actors.items.effects!Ig6wrCiECTVwIpLv.0emPOXgYWyxpEKbG.GNmeAM4lSwZFoDPc"
     folder: null
     sort: 0
     ownership:

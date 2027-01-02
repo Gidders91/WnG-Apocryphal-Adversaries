@@ -34,7 +34,34 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: Bbtpe3Zn7woiLra5
+    name: Gunners, Kill on Sight!
+    img: modules/wng-core/assets/icons/abilities/ability.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Gunners, Kill on Sight!
+          trigger: dialog
+          script: "[Script.GunnersKilVKl00m]"
+          options:
+            hideScript: "[Script.GunnersKilVKl00h]"
+            activateScript: "[Script.GunnersKilVKl00a]"
+        - label: Ends on the Source's Next Turn
+          trigger: updateCombat
+          script: "[Script.UntilSourceTurn0]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: GunnersKillOnSight
+    _key: "!items.effects!TtsIRBoIVcJL5t5d.Bbtpe3Zn7woiLra5"
 ownership:
   default: 0
 flags: {}

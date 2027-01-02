@@ -350,7 +350,40 @@ items:
       traits:
         - name: powerField
       invulnerable: true
-    effects: []
+    effects:
+      - _id: gscZ2Ss4vWEoQY25
+        name: Shadow Field
+        img: modules/wng-core/assets/icons/armour/armour.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+            equipTransfer: true
+          scriptData:
+            - label: Shadow Field
+              trigger: dialog
+              script: "[Script.ShadowField0000m]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+            - label: Ignore Shock
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+            - label: Shadow Field Fails
+              trigger: takeDamage
+              script: "[Script.ShadowFieldFails]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ShadowField
+        _key: "!actors.items.effects!1wthDTHlAKCfZUJU.QWT2bfBdb8dnUxFy.gscZ2Ss4vWEoQY25"
     folder: null
     sort: 0
     ownership:
@@ -372,7 +405,28 @@ items:
       base: 0
       traits: []
       invulnerable: false
-    effects: []
+    effects:
+      - _id: ItaTckfpPvanJvNj
+        name: Ghostplate [2]
+        img: modules/wng-core/assets/icons/armour/armour.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+            equipTransfer: true
+          scriptData:
+            - label: AR that AP Cannot Reduce
+              trigger: preTakeDamage
+              script: "[Script.Ghostplate00000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Ghostplate
+        _key: "!actors.items.effects!1wthDTHlAKCfZUJU.RWrOTz5SaYJ6vYUS.ItaTckfpPvanJvNj"
     folder: null
     sort: 0
     ownership:
@@ -470,7 +524,25 @@ items:
           rating: 3
         - name: paired
       upgrades: []
-    effects: []
+    effects:
+      - _id: xi96ZF3qJoZErkep
+        name: Poisoned [7]
+        img: systems/wrath-and-glory/assets/icons/conditions/poisoned.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+            filter: "if (args.documentName == \"Actor\") return args.addCondition(\"poisoned\", {\"wrath-and-glory\": {value: 7}}).then(() => true);"
+          scriptData: []
+        disabled: false
+        transfer: true
+        statuses:
+          - poisoned
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+        _key: "!actors.items.effects!1wthDTHlAKCfZUJU.u6cukhoB35lK7U6P.xi96ZF3qJoZErkep"
     folder: null
     sort: 0
     ownership:
@@ -487,7 +559,27 @@ items:
       requirements: ""
       description: <p>Even the least of Drukhari are experts with a blade, for any amongst their kind who do not master it are liable to find themselves slain by those who do.</p><p>When a Drukhari threat makes an attack with a melee weapon, increase the weapon’s AP by 1 (i.e., from -1 to -2) if they shift one or more Icons on the attack. This stacks with effects such as the Rending weapon trait.</p>
       display: true
-    effects: []
+    effects:
+      - _id: XGU9UxfwwNEqRUzx
+        name: Blade Artist [1]
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Add AP
+              trigger: preApplyDamage
+              script: "[Script.RendMelee0000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: BladeArtist
+        _key: "!actors.items.effects!1wthDTHlAKCfZUJU.qfakgAvpFxbj5YJu.XGU9UxfwwNEqRUzx"
     folder: null
     sort: 0
     ownership:
@@ -521,7 +613,27 @@ items:
       requirements: ""
       description: <p>Sliscus dines upon poisoned food to build up an immunity to toxins. He cannot be affected by the Poisoned condition.</p>
       display: true
-    effects: []
+    effects:
+      - _id: FoO9O1pnECjOaLHm
+        name: Immunity
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Condition Immunity
+              trigger: preUpdateDocument
+              script: "[Script.Immunity0000000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Immunity
+        _key: "!actors.items.effects!1wthDTHlAKCfZUJU.rRYWTGVoyCPn0FGf.FoO9O1pnECjOaLHm"
     folder: null
     sort: 0
     ownership:
@@ -538,7 +650,30 @@ items:
       requirements: ""
       description: <p>Allied threats from the SKY SERPENTS coterie within 12 metres may re-roll rolls of 1 on all attacks and all Pilot skill tests.</p>
       display: true
-    effects: []
+    effects:
+      - _id: ldw5uPyaHGvqmShH
+        name: Pirate Lord
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "12"
+            filter: return !this.actor.hasKeyword("SKY SERPENTS") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Pirate Lord
+              trigger: rollTest
+              script: "[Script.PirateLord00dBGM]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PirateLord
+        _key: "!actors.items.effects!1wthDTHlAKCfZUJU.aruFmVqJknC4ya9k.ldw5uPyaHGvqmShH"
     folder: null
     sort: 0
     ownership:
@@ -555,7 +690,73 @@ items:
       requirements: ""
       description: "<p>To the Drukhari, the sweet nectar of other thinking beings’ horror and suffering is as pleasing as the act of murder itself. But this is not merely satisfaction in their craft, but a deep metaphysical need, for the Drukhari feed on such anguish and suffering, revitalising themselves and staving off their eventual demise by drinking deep of the pain and despair of others, even as She Who Thirsts gnaws away at their souls.</p><p>Each time a DRUKHARI Threat or Mob kills an enemy, or causes an enemy to become Wounded, Exhausted, Pinned, or suffer the Fear or Terror conditions, gain 1 Pain Token—this is a general pool that can be used by any DRUKHARI Threat or Mob in the scene. They cannot gain Pain Tokens from unliving enemies.</p><p>DRUKHARI Threats and Mobs may spend Pain Tokens to gain various bonuses, listed below.</p><p>Tormentor’s Fury: When the DRUKHARI Threat or Mob charges, spend 1 Pain Token to add +Tier to their Speed and +Tier dice to the attack.</p><p>Tormentor’s Majesty: When the DRUKHARI Threat or Mob makes an Intimidation Interaction Attack, spend 1 Pain Token to add +Tier dice to the attack, and cause the target to suffer the Fear condition in addition to other effects.</p><p>Tormentor’s Might: When the DRUKHARI Threat or Mob makes a melee attack, spend 1 Pain Token to increase their Strength by +Tier. This also increases their melee damage.</p><p>Tormentor’s Supremacy: When the DRUKHARI Threat rolls Determination, spend 1 Pain Token to add +Tier dice, and any wounds negated are ignored rather than converted to Shock.</p><p>Tormentor’s Vigour: At the start of the DRUKHARI Threat’s turn, spend 1 Pain Token to recover 1d3+Tier Wounds and recover all Shock.</p><p>Tormentor’s Will: When the DRUKHARI Threat or Mob attempts a Resolve or Conviction Test, spend 1 Pain Token to automatically succeed.</p>"
       display: true
-    effects: []
+    effects:
+      - _id: f1nP1KVNMtjwsEAr
+        name: Power Through Pain
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Harvesting Pain
+              trigger: applyDamage
+              script: "[Script.HarvestPain00000]"
+              options: {}
+            - label: Tormentor's Vigour
+              trigger: startTurn
+              script: "[Script.TormentorsVigour]"
+              options: {}
+            - label: Tormentor's Fury
+              trigger: dialog
+              script: "[Script.TierDice00000000]"
+              options:
+                hideScript: "[Script.PowerThrouDtr02h]"
+                submissionScript: "[Script.PayPainToken0000]"
+            - label: Tormentor's Majesty
+              trigger: dialog
+              script: "[Script.TierDice00000000]"
+              options:
+                hideScript: "[Script.PowerThrouDtr03h]"
+                submissionScript: "[Script.PayPainToken0000]"
+            - label: Tormentor's Might
+              trigger: dialog
+              script: "[Script.PowerThrouDtr04m]"
+              options:
+                hideScript: "[Script.PowerThrouDtr04h]"
+                submissionScript: "[Script.PayPainToken0000]"
+            - label: Tormentor's Supremacy
+              trigger: dialog
+              script: "[Script.PowerThrouDtr05m]"
+              options:
+                hideScript: "[Script.PowerThrouDtr05h]"
+                submissionScript: "[Script.PayPainToken0000]"
+            - label: Tormentor's Will
+              trigger: dialog
+              script: "[Script.PowerThrouDtr06m]"
+              options:
+                hideScript: "[Script.PowerThrouDtr06h]"
+                submissionScript: "[Script.PayPainToken0000]"
+            - label: Spend Pain Tokens
+              trigger: rollTest
+              script: "[Script.SpendPainTokens0]"
+              options: {}
+            - label: Pain Token Pool
+              trigger: manual
+              script: "[Script.PowerThrouDtr08m]"
+              options: {}
+            - label: Empty the Pool
+              trigger: endCombat
+              script: "[Script.PowerThrouDtr09m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PowerThroughPain
+        _key: "!actors.items.effects!1wthDTHlAKCfZUJU.2xjUezwkZjs9X4MG.f1nP1KVNMtjwsEAr"
     folder: null
     sort: 0
     ownership:
@@ -671,7 +872,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: NsEHMtGTOwxRI0YM
+        name: Recover Shock [Tier]
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Recover Shock on a Wrath Critical
+              trigger: rollWeaponTest
+              script: "[Script.CriticalSheRS00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: CriticalShockRecovery
+        _key: "!actors.items.effects!1wthDTHlAKCfZUJU.UaBS1wGdWCQqjhbJ.NsEHMtGTOwxRI0YM"
     folder: null
     sort: 0
     ownership:
@@ -712,7 +933,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: fSpxYpVMjWT1Y5SB
+        name: Mortal Wounds [1d3 + Tier]
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+          scriptData:
+            - label: Mortal Wounds
+              trigger: immediate
+              script: "[Script.MortalFromName00]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: HypertoxicOnslaught
+        _key: "!actors.items.effects!1wthDTHlAKCfZUJU.MgAzYE8cHaWjmGbY.fSpxYpVMjWT1Y5SB"
     folder: null
     sort: 0
     ownership:
@@ -753,7 +994,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: EjHkaznmIstVzUfE
+        name: Deathless Vendetta
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Slain (2 Ruin)
+              trigger: manual
+              script: "[Script.DeathlessVSYv00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DeathlessVendetta
+        _key: "!actors.items.effects!1wthDTHlAKCfZUJU.GNY8Zm2shBnrVv0G.EjHkaznmIstVzUfE"
     folder: null
     sort: 0
     ownership:

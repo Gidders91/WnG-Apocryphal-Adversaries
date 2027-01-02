@@ -402,7 +402,38 @@ items:
       requirements: ""
       description: <p>T’AU EMPIRE Threats within 12m of an Ethereal may use the Ethereal’s Resolve and Resolve and Conviction instead of their own.</p>
       display: true
-    effects: []
+    effects:
+      - _id: iGdu1NAVsIYmMD9h
+        name: Failure Is Not An Option
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "12"
+            filter: return !this.actor.hasKeyword(["T’AU EMPIRE","T'AU EMPIRE","T’AU","T'AU","KROOT"]) || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Use the Leader's Resolve
+              trigger: dialog
+              script: "[Script.UseLeaderResolve]"
+              options:
+                hideScript: "[Script.HideLeaderResjFJ]"
+                activateScript: "[Script.LeadersResWpe00a]"
+            - label: Use the Leader's Conviction
+              trigger: dialog
+              script: "[Script.UseLeaderConvWS4]"
+              options:
+                hideScript: "[Script.HideLeaderConWic]"
+                activateScript: "[Script.LeadersResWpe01a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: LeadersResolveAndConviction
+        _key: "!actors.items.effects!6raIfmC9BQbKxb1P.ELZpKEdKL2bZuI9B.iGdu1NAVsIYmMD9h"
     folder: null
     sort: 0
     ownership:
@@ -419,7 +450,33 @@ items:
       requirements: ""
       description: <p>At the start of the Threat’s turn, it may select a single Mob of T’AU EMPIRE Troops within 9m, or up to 8 individual T’AU EMPIRE Threats. On their next turn, the selected Threats may re-roll a number of dice on their skill tests equal to the game’s Tier.</p>
       display: true
-    effects: []
+    effects:
+      - _id: H5Q3LJ0RWIcrXwNJ
+        name: Inspire to Greatness
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword(["T’AU EMPIRE","T'AU EMPIRE","T’AU","T'AU"]) || !this.actor.sameSideAs(this.effect.sourceActor);
+            testIndependent: true
+          scriptData:
+            - label: Inspire to Greatness
+              trigger: rollTest
+              script: "[Script.InspireToGhJJ00m]"
+              options: {}
+            - label: Until the End of Its Turn
+              trigger: endTurn
+              script: "[Script.InspireToGhJJ01m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: InspireToGreatness
+        _key: "!actors.items.effects!6raIfmC9BQbKxb1P.xwD9x3Ug14uO9TAI.H5Q3LJ0RWIcrXwNJ"
     folder: null
     sort: 0
     ownership:
@@ -503,7 +560,53 @@ items:
         type: skill
         self: true
         specification: persuasion
-    effects: []
+    effects:
+      - _id: X3664yahUnAqrhri
+        name: Suffer Shock
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Item
+          scriptData:
+            - label: Suffer Shock
+              trigger: rollTest
+              script: "[Script.SufferShock00000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Invocations
+        _key: "!actors.items.effects!6raIfmC9BQbKxb1P.lvlhh8f2xPatNINe.X3664yahUnAqrhri"
+      - _id: ywVP9UnVT2VxQY91
+        name: Storm of Fire
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword(["T’AU EMPIRE","T'AU EMPIRE","T’AU","T'AU"]) || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Multi-Action
+              trigger: dialog
+              script: "[Script.StormOfFire0000m]"
+              options:
+                hideScript: "[Script.StormOfFire0000h]"
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: StormOfFire
+        _key: "!actors.items.effects!6raIfmC9BQbKxb1P.lvlhh8f2xPatNINe.ywVP9UnVT2VxQY91"
     folder: null
     sort: 1
     ownership:
@@ -546,7 +649,54 @@ items:
         type: skill
         self: true
         specification: persuasion
-    effects: []
+    effects:
+      - _id: StdCQDXZu3degghg
+        name: Suffer Shock
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Item
+          scriptData:
+            - label: Suffer Shock
+              trigger: rollTest
+              script: "[Script.SufferShock00000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Invocations
+        _key: "!actors.items.effects!6raIfmC9BQbKxb1P.IcPIVZMzoRrVtIAG.StdCQDXZu3degghg"
+      - _id: sfEUzn2oxCufyP6f
+        name: Sense of Stone
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword(["T’AU EMPIRE","T'AU EMPIRE","T’AU","T'AU"]) || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Ignore Shock
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SenseOfStone
+        _key: "!actors.items.effects!6raIfmC9BQbKxb1P.IcPIVZMzoRrVtIAG.sfEUzn2oxCufyP6f"
     folder: null
     sort: 2
     ownership:
@@ -589,7 +739,54 @@ items:
         type: skill
         self: true
         specification: persuasion
-    effects: []
+    effects:
+      - _id: E6vOl4WSoKP1ULeI
+        name: Suffer Shock
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Item
+          scriptData:
+            - label: Suffer Shock
+              trigger: rollTest
+              script: "[Script.SufferShock00000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Invocations
+        _key: "!actors.items.effects!6raIfmC9BQbKxb1P.RXrL41wdveI8hFfh.E6vOl4WSoKP1ULeI"
+      - _id: RGZxv6FzbDd0vJhr
+        name: Power of Tides
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword(["T’AU AUXILIARIES","T'AU AUXILIARIES"]) || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Power of Tides
+              trigger: dialog
+              script: "[Script.PowerOfTides000m]"
+              options:
+                hideScript: "[Script.PowerOfTides000h]"
+                activateScript: "[Script.PowerOfTides000a]"
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PowerOfTides
+        _key: "!actors.items.effects!6raIfmC9BQbKxb1P.RXrL41wdveI8hFfh.RGZxv6FzbDd0vJhr"
     folder: null
     sort: 3
     ownership:
@@ -632,7 +829,52 @@ items:
         type: skill
         self: true
         specification: persuasion
-    effects: []
+    effects:
+      - _id: lY6N1jvZXrw0gbMc
+        name: Suffer Shock
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Item
+          scriptData:
+            - label: Suffer Shock
+              trigger: rollTest
+              script: "[Script.SufferShock00000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Invocations
+        _key: "!actors.items.effects!6raIfmC9BQbKxb1P.LyDorBArwt5ujQ2N.lY6N1jvZXrw0gbMc"
+      - _id: jXzNE4kylgBiIHIF
+        name: Unifying Mantra
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword(["T’AU EMPIRE","T'AU EMPIRE","T’AU","T'AU"]) || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Resolve and Conviction
+              trigger: prepareBaseData
+              script: "[Script.UnifyingMava900m]"
+              options: {}
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: UnifyingMantra
+        _key: "!actors.items.effects!6raIfmC9BQbKxb1P.LyDorBArwt5ujQ2N.jXzNE4kylgBiIHIF"
     folder: null
     sort: 4
     ownership:
@@ -675,7 +917,54 @@ items:
         type: skill
         self: true
         specification: persuasion
-    effects: []
+    effects:
+      - _id: fNL4mpOxiWw2XjZS
+        name: Suffer Shock
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Item
+          scriptData:
+            - label: Suffer Shock
+              trigger: rollTest
+              script: "[Script.SufferShock00000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Invocations
+        _key: "!actors.items.effects!6raIfmC9BQbKxb1P.ejzLqhqRzaCm4iLa.fNL4mpOxiWw2XjZS"
+      - _id: 0mro6ayy2pjhFke9
+        name: Zephyr’s Grace
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword(["T’AU EMPIRE","T'AU EMPIRE","T’AU","T'AU"]) || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Moved in Its Previous Turn
+              trigger: dialog
+              script: "[Script.ZephyrsGrace000m]"
+              options:
+                hideScript: "[Script.ZephyrsGrace000h]"
+                targeter: true
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ZephyrsGrace
+        _key: "!actors.items.effects!6raIfmC9BQbKxb1P.ejzLqhqRzaCm4iLa.0mro6ayy2pjhFke9"
     folder: null
     sort: 5
     ownership:
@@ -757,7 +1046,40 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: mF3BIcvw5MmaAYu1
+        name: Pinned
+        img: systems/wrath-and-glory/assets/icons/conditions/pinned.svg
+        type: base
+        system:
+          transferData:
+            type: area
+            documentType: Actor
+            area:
+              radius: "12"
+              duration: instantaneous
+            filter: return !this.actor.hasKeyword(["T’AU EMPIRE","T'AU EMPIRE","T’AU","T'AU"]) || !this.actor.sameSideAs(this.effect.sourceActor);
+            avoidTest:
+              value: custom
+              opposed: false
+              prevention: true
+              reversed: false
+              dn: "3"
+              type: resolve
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("pinned");
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Shame
+        _key: "!actors.items.effects!6raIfmC9BQbKxb1P.fBt3nk24SAk1sVNm.mF3BIcvw5MmaAYu1"
     folder: null
     sort: 0
     ownership:

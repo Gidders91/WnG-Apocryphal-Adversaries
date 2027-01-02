@@ -7,7 +7,31 @@ sort: 0
 system:
   description: <p>The Word Bearers march to war for the glory of the Chaos pantheon, stirred into a rapturous state of fanaticism by promises of unholy porter in return for the offering of battlefield sacrifices.</p><p>A WORD BEARERS Threat may reroll any failed dice on an attack made when Charging. Further, they may roll Determination against Mortal Wounds.</p>
   group: LEGION
-effects: []
+effects:
+  - _id: 8Irneev6hohGFk7x
+    name: Word Bearers
+    img: modules/wng-core/assets/factions/chaos.svg
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Word Bearers
+          trigger: rollTest
+          script: "[Script.WordBearers0000m]"
+          options: {}
+        - label: Determination against Mortal Wounds
+          trigger: preTakeDamage
+          script: "[Script.MortalDetermi2jU]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: WordBearers
+    _key: "!items.effects!QkskaM0BN1vyfwEc.8Irneev6hohGFk7x"
 ownership:
   default: 0
 flags: {}

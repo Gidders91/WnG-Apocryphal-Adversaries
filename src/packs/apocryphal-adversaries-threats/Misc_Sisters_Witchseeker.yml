@@ -385,7 +385,42 @@ items:
         - name: inflict
           rating: Pinned 3
       upgrades: []
-    effects: []
+    effects:
+      - _id: xQZg2AExvCRinfVV
+        name: Pinned [3]
+        img: systems/wrath-and-glory/assets/icons/conditions/pinned.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+            filter: "if (args.documentName == \"Actor\") return args.addCondition(\"pinned\", {\"wrath-and-glory\": {value: 3}}).then(() => true);"
+          scriptData: []
+        disabled: false
+        transfer: true
+        statuses:
+          - pinned
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+        _key: "!actors.items.effects!kGmMmSHr7onyP0ZS.OYDSlicAJx03Z9xL.xQZg2AExvCRinfVV"
+      - _id: 0o7UHIjQ2CPzhY5G
+        name: On Fire
+        img: systems/wrath-and-glory/assets/icons/conditions/onfire.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData: []
+        disabled: false
+        transfer: true
+        statuses:
+          - onfire
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+        _key: "!actors.items.effects!kGmMmSHr7onyP0ZS.OYDSlicAJx03Z9xL.0o7UHIjQ2CPzhY5G"
     folder: null
     sort: 0
     ownership:
@@ -482,7 +517,27 @@ items:
           custom: true
           display: Blessed (2)
       upgrades: []
-    effects: []
+    effects:
+      - _id: bfob6QADhIqjEJBC
+        name: Psyk-Out Grenade
+        img: modules/wng-core/assets/icons/weapons/grenade.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Item
+          scriptData:
+            - label: Mortal Wounds to Psykers and Daemons
+              trigger: preApplyDamage
+              script: "[Script.AnathemaMortal00]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PsykOutGrenade
+        _key: "!actors.items.effects!kGmMmSHr7onyP0ZS.aNjTQHQZ44HYUu1J.bfob6QADhIqjEJBC"
     folder: null
     sort: 0
     ownership:
@@ -516,7 +571,61 @@ items:
       requirements: ""
       description: <p>This Threat may not be affected by Psychic Powers, and any PSYKER attempting or targeting a psychic power within 5m add +3 DN.</p>
       display: true
-    effects: []
+    effects:
+      - _id: cJjg42EO5I5AZ70e
+        name: Untouchable
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Targeting an Untouchable
+              trigger: dialog
+              script: "[Script.UntouchablaUw00m]"
+              options:
+                hideScript: "[Script.NotPsychic000000]"
+                activateScript: "[Script.IsPsychic0000000]"
+                targeter: true
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: UntouchableSelf
+        _key: "!actors.items.effects!kGmMmSHr7onyP0ZS.IAp1QHK0SLcx6Cdx.cJjg42EO5I5AZ70e"
+      - _id: V8T7GS60SsNKxcJ7
+        name: Untouchable (Aura)
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "5"
+          scriptData:
+            - label: Untouchable (+3 DN)
+              trigger: dialog
+              script: "[Script.Untouchable30000]"
+              options:
+                hideScript: "[Script.NoPsykerPower000]"
+                activateScript: "[Script.UntouchablNfW00a]"
+            - label: Target near an Untouchable (+3 DN)
+              trigger: dialog
+              script: "[Script.Untouchable30000]"
+              options:
+                hideScript: "[Script.NoPsykerPower000]"
+                activateScript: "[Script.UntouchablNfW01a]"
+                targeter: true
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: UntouchableSisters
+        _key: "!actors.items.effects!kGmMmSHr7onyP0ZS.IAp1QHK0SLcx6Cdx.V8T7GS60SsNKxcJ7"
     folder: null
     sort: 0
     ownership:
@@ -533,7 +642,52 @@ items:
       requirements: ""
       description: <p>Attacks against PSYKERS and DAEMONS gain +3ED. DAEMONS may not roll Determination while within 5m.</p>
       display: true
-    effects: []
+    effects:
+      - _id: U5tGa7LI3PFkN4Aq
+        name: Daughter of the Abyss
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Attacking a Psyker or Daemon
+              trigger: dialog
+              script: "[Script.DaughterOfY0100m]"
+              options:
+                hideScript: "[Script.NotAttack0000000]"
+                activateScript: "[Script.VersusAnathema00]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DaughterOfTheAbyss
+        _key: "!actors.items.effects!kGmMmSHr7onyP0ZS.xrfgJDcB6iCEr1Dz.U5tGa7LI3PFkN4Aq"
+      - _id: 5rmDu7GiHvWeeTrh
+        name: Daughter of the Abyss (Aura)
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "5"
+            filter: return !this.actor.hasKeyword("DAEMON")
+          scriptData:
+            - label: No Determination
+              trigger: preTakeDamage
+              script: "[Script.Daughtero6MPdNah]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DaughterOfTheAbyss
+        _key: "!actors.items.effects!kGmMmSHr7onyP0ZS.xrfgJDcB6iCEr1Dz.5rmDu7GiHvWeeTrh"
     folder: null
     sort: 0
     ownership:
@@ -617,7 +771,29 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: FANkSoxYTMRZuuwh
+        name: Hindered [2]
+        img: systems/wrath-and-glory/assets/icons/conditions/hindered.svg
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+          scriptData:
+            - label: Add Condition
+              trigger: immediate
+              script: |-
+                await this.actor.addCondition("hindered", {"wrath-and-glory": {value: 2}});
+                return false;
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: CreepingDread
+        _key: "!actors.items.effects!kGmMmSHr7onyP0ZS.SqImdOGoJo83Fk30.FANkSoxYTMRZuuwh"
     folder: null
     sort: 0
     ownership:
@@ -658,7 +834,29 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: AtFyrMdEi3uovvqc
+        name: Determination
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Agile (Vratine Armour)
+              trigger: dialog
+              script: "[Script.VratineArmour00m]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: VratineArmour
+        _key: "!actors.items.effects!kGmMmSHr7onyP0ZS.tWTk8Ie8dmxhkfnD.AtFyrMdEi3uovvqc"
     folder: null
     sort: 0
     ownership:

@@ -399,7 +399,24 @@ items:
         - name: inflict
           rating: Blinded
       upgrades: []
-    effects: []
+    effects:
+      - _id: P11hO5OjhaboVjmu
+        name: Blinded
+        img: systems/wrath-and-glory/assets/icons/conditions/blinded.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData: []
+        disabled: false
+        transfer: true
+        statuses:
+          - blinded
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+        _key: "!actors.items.effects!OOlTCvPZ2hz4Mb1S.p3VWdSYWQ0RPjaC7.P11hO5OjhaboVjmu"
     folder: null
     sort: 0
     ownership:
@@ -446,7 +463,27 @@ items:
         - name: parry
         - name: reaping
       upgrades: []
-    effects: []
+    effects:
+      - _id: KSLcgU5phY8AH7Iu
+        name: The Shining Blade
+        img: modules/wng-core/assets/icons/weapons/melee-weapon.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Item
+          scriptData:
+            - label: The Shining Blade
+              trigger: rollTest
+              script: "[Script.WeaponExtrOgC00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: WeaponExtraDie
+        _key: "!actors.items.effects!OOlTCvPZ2hz4Mb1S.eNTLBrgU2sGqfCRQ.KSLcgU5phY8AH7Iu"
     folder: null
     sort: 0
     ownership:
@@ -528,7 +565,32 @@ items:
       requirements: ""
       description: <p>The Aeldari loathe and fear She Who Thirsts above all else, for in Slaanesh they see their doom made manifest.</p><p>When making a melee attack against an enemy with the SLAANESH keyword, the Threat may re-roll any failures. However, the DN of all Resolve tests attempted within 6 metres of an enemy with the SLAANESH keyword is increased by +1.</p>
       display: true
-    effects: []
+    effects:
+      - _id: qX2i9RG2eOEcQsUq
+        name: Ancient Doom
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ancient Doom
+              trigger: rollTest
+              script: "[Script.AncientDoom0000m]"
+              options: {}
+            - label: Within 6m of a SLAANESH Enemy
+              trigger: dialog
+              script: "[Script.AncientDoom0001m]"
+              options:
+                hideScript: "[Script.AncientDoom0001h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AncientDoom
+        _key: "!actors.items.effects!OOlTCvPZ2hz4Mb1S.EoHnRGSIU8C3M0Yv.qX2i9RG2eOEcQsUq"
     folder: null
     sort: 0
     ownership:
@@ -579,7 +641,30 @@ items:
       requirements: ""
       description: <p>Friendly Swooping Hawks within 6m of Baharroth add +2 to Resolve and Conviction.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 3tE9R0OJJrm7WHHe
+        name: Cry of the Wind
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "6"
+            filter: return !/^Swooping Hawk/i.test(this.actor.name) || !this.actor.hasKeyword("ASURYANI") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Resolve and Conviction
+              trigger: prePrepareDerivedData
+              script: "[Script.CryoftheWindiw80]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: PhoenixLordPresence
+        _key: "!actors.items.effects!OOlTCvPZ2hz4Mb1S.VkW8WfMHP9u3ZOxr.3tE9R0OJJrm7WHHe"
     folder: null
     sort: 0
     ownership:
@@ -596,7 +681,31 @@ items:
       requirements: ""
       description: <p>Baharroth can suffer a maximum of 5 Wounds in any single Round of combat and does not suffer Shock damage.</p>
       display: true
-    effects: []
+    effects:
+      - _id: MDRgTHhKdgR4NOp4
+        name: Favoured of Khaine [5]
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Maximum Wounds a Round
+              trigger: takeDamage
+              script: "[Script.MaxWoundsPerR9mB]"
+              options: {}
+            - label: No Shock
+              trigger: takeDamage
+              script: "[Script.NoShock000000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: FavouredOfKhaine
+        _key: "!actors.items.effects!OOlTCvPZ2hz4Mb1S.m7FdLwcESZdSH070.MDRgTHhKdgR4NOp4"
     folder: null
     sort: 0
     ownership:
@@ -613,7 +722,27 @@ items:
       requirements: ""
       description: <p>If this Threat, or another Swooping Hawk within 5m, attacks a flying enemy, they may re-roll all failures on the attack.</p>
       display: true
-    effects: []
+    effects:
+      - _id: PLC9RaYMu0QdKr3M
+        name: Intercept
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Intercept
+              trigger: rollTest
+              script: "[Script.Intercept000000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Intercept
+        _key: "!actors.items.effects!OOlTCvPZ2hz4Mb1S.lVifhMp0vidLLAqV.PLC9RaYMu0QdKr3M"
     folder: null
     sort: 0
     ownership:
@@ -654,7 +783,34 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: HnMRSL0z4tFKuQbt
+        name: Herald of Victory
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            selfOnly: true
+          scriptData:
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+          changes:
+            - key: system.combat.defence.bonus
+              type: add
+              value: 2
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: IntoTheAir
+        _key: "!actors.items.effects!OOlTCvPZ2hz4Mb1S.JWEdQHlt1bt19lxs.HnMRSL0z4tFKuQbt"
     folder: null
     sort: 0
     ownership:
@@ -777,7 +933,28 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: pVNLd0J2tsfNQN7l
+        name: "The Phoenix Reborn [4+: 1d3 + 2]"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            selfOnly: true
+          scriptData:
+            - label: Roll 1d6
+              trigger: immediate
+              script: "[Script.RestoredToLife00]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ThePhoenixReborn
+        _key: "!actors.items.effects!OOlTCvPZ2hz4Mb1S.T3Jl4ocZ7i2bZXf7.pVNLd0J2tsfNQN7l"
     folder: null
     sort: 0
     ownership:
@@ -818,7 +995,33 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: bsEOoAkBlDqhDGtz
+        name: Determination
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDetermi2jU]"
+              options: {}
+            - label: Ignore Shock
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds, DetIgnoreShock
+        _key: "!actors.items.effects!OOlTCvPZ2hz4Mb1S.Xx5JTzaUroHiiVfx.bsEOoAkBlDqhDGtz"
     folder: null
     sort: 0
     ownership:

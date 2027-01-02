@@ -10,7 +10,27 @@ system:
   requirements: ""
   description: <p>[REGIMENT] Threats may re-roll any failures when they make Resolve tests.</p><p>@UUID[Compendium.wng-apocryphal-adversaries.apocryphal-adversaries-items.Item.f4k2cfK3baFIwOWU]{VALHALLAN} regiments tend to have the Grim Demeanour regimental doctrine.</p>
   display: true
-effects: []
+effects:
+  - _id: bOqT23bOyUUHjSuK
+    name: Grim Demeanour
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Grim Demeanour
+          trigger: rollTest
+          script: "[Script.GrimDemeanXi100m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: GrimDemeanourDoctrine
+    _key: "!items.effects!wgexMMA6o5KUYpUe.bOqT23bOyUUHjSuK"
 ownership:
   default: 0
 flags: {}

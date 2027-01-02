@@ -41,7 +41,43 @@ system:
       rating: Poisoned 5, Fear 3
     - name: parry
   upgrades: []
-effects: []
+effects:
+  - _id: SHFaaujZ3ThNMeUf
+    name: Poisoned [5]
+    img: systems/wrath-and-glory/assets/icons/conditions/poisoned.svg
+    type: base
+    system:
+      transferData:
+        type: damage
+        documentType: Actor
+        filter: "if (args.documentName == \"Actor\") return args.addCondition(\"poisoned\", {\"wrath-and-glory\": {value: 5}}).then(() => true);"
+      scriptData: []
+    disabled: false
+    transfer: true
+    statuses:
+      - poisoned
+    flags:
+      wng-apocryphal-adversaries:
+        automation: Inflict
+    _key: "!items.effects!LXfIBYenhfZ6LTEl.SHFaaujZ3ThNMeUf"
+  - _id: BIOwNLtAXjEhxS3l
+    name: Fear [3]
+    img: systems/wrath-and-glory/assets/icons/conditions/fear.svg
+    type: base
+    system:
+      transferData:
+        type: damage
+        documentType: Actor
+        filter: "if (args.documentName == \"Actor\") return args.addCondition(\"fear\", {\"wrath-and-glory\": {value: 3}}).then(() => true);"
+      scriptData: []
+    disabled: false
+    transfer: true
+    statuses:
+      - fear
+    flags:
+      wng-apocryphal-adversaries:
+        automation: Inflict
+    _key: "!items.effects!LXfIBYenhfZ6LTEl.BIOwNLtAXjEhxS3l"
 ownership:
   default: 0
 flags: {}

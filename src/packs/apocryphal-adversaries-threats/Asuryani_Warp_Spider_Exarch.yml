@@ -415,7 +415,24 @@ items:
         - name: rending
           rating: 4
       upgrades: []
-    effects: []
+    effects:
+      - _id: ySKmmS773c9ez6lp
+        name: Restrained
+        img: systems/wrath-and-glory/assets/icons/conditions/restrained.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData: []
+        disabled: false
+        transfer: true
+        statuses:
+          - restrained
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+        _key: "!actors.items.effects!9PL5Z28JTsnAMb5Q.cRmYbq12YwaKPD47.ySKmmS773c9ez6lp"
     folder: null
     sort: 0
     ownership:
@@ -574,7 +591,32 @@ items:
       requirements: ""
       description: <p>The Aeldari loathe and fear She Who Thirsts above all else, for in Slaanesh they see their doom made manifest.</p><p>When making a melee attack against an enemy with the SLAANESH keyword, the Threat may re-roll any failures. However, the DN of all Resolve tests attempted within 6 metres of an enemy with the SLAANESH keyword is increased by +1.</p>
       display: true
-    effects: []
+    effects:
+      - _id: EVaknELUfMTGKXSt
+        name: Ancient Doom
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ancient Doom
+              trigger: rollTest
+              script: "[Script.AncientDoom0000m]"
+              options: {}
+            - label: Within 6m of a SLAANESH Enemy
+              trigger: dialog
+              script: "[Script.AncientDoom0001m]"
+              options:
+                hideScript: "[Script.AncientDoom0001h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AncientDoom
+        _key: "!actors.items.effects!9PL5Z28JTsnAMb5Q.Rk0kJ4xdwfdKlQOn.EVaknELUfMTGKXSt"
     folder: null
     sort: 0
     ownership:
@@ -625,7 +667,50 @@ items:
       requirements: ""
       description: <p>At the start of the Threat’s turn, the Threat and any Warp Spiders within 5m recover Shock equal to the game’s Tier.</p>
       display: true
-    effects: []
+    effects:
+      - _id: FCo7s9OgbrJQcLk4
+        name: Iron Resolve
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "5"
+            filter: return !/^warp spider/i.test(this.actor.name) || !this.actor.hasKeyword("ASURYANI") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Recover Shock
+              trigger: startTurn
+              script: "[Script.IronResolve08uKf]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: IronResolve
+        _key: "!actors.items.effects!9PL5Z28JTsnAMb5Q.u1nBFI5JST2kjQ5H.FCo7s9OgbrJQcLk4"
+      - _id: NZWTis7vdW9fh6V3
+        name: Iron Resolve
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Recover Shock
+              trigger: startTurn
+              script: "[Script.IronResolve08uKf]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: IronResolve
+        _key: "!actors.items.effects!9PL5Z28JTsnAMb5Q.u1nBFI5JST2kjQ5H.NZWTis7vdW9fh6V3"
     folder: null
     sort: 0
     ownership:
@@ -642,7 +727,28 @@ items:
       requirements: ""
       description: <p>If armed with two Death Spinners and/or two Power Blades, this Threat reduces the Multi-Attack Penalty by 2DN, as though they had the Dual Wield Talent.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 1a2hQ2358EZR9Lvb
+        name: Second Strike
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Armed with Two Weapons
+              trigger: dialog
+              script: "[Script.SecondStriRjv00m]"
+              options:
+                hideScript: "[Script.SecondStriRjv00h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SecondStrikeArmed
+        _key: "!actors.items.effects!9PL5Z28JTsnAMb5Q.kOYxL9vrIy9j1x1c.1a2hQ2358EZR9Lvb"
     folder: null
     sort: 0
     ownership:
@@ -758,7 +864,28 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: nSQHIUbmvxHClz9X
+        name: Warp Jump Generator
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            selfOnly: true
+          scriptData:
+            - label: 1d3 Shock
+              trigger: immediate
+              script: "[Script.WarpJumpGemWn00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: WarpJumpGenerator
+        _key: "!actors.items.effects!9PL5Z28JTsnAMb5Q.AZoIkxygmlMl09KF.nSQHIUbmvxHClz9X"
     folder: null
     sort: 0
     ownership:
@@ -799,7 +926,30 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: vwsGlkL9LVUmsBB4
+        name: Flickerjump
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Flickerjump (1d3 Shock)
+              trigger: dialog
+              script: "[Script.TierDN0000000000]"
+              options:
+                hideScript: "[Script.NotRanged0000000]"
+                submissionScript: "[Script.Flickerjump0000s]"
+                targeter: true
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Flickerjump
+        _key: "!actors.items.effects!9PL5Z28JTsnAMb5Q.R0ClpYR8Vq8rQBUz.vwsGlkL9LVUmsBB4"
     folder: null
     sort: 0
     ownership:

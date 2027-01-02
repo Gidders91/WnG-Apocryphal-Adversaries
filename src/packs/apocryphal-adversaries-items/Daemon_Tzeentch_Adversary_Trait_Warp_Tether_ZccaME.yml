@@ -10,7 +10,32 @@ system:
   requirements: ""
   description: <p>Friendly TZEENTCH DAEMONs within 12m may use this Adversary’s Resolve instead of their own.</p>
   display: true
-effects: []
+effects:
+  - _id: 6VKTI7suveOyxMX9
+    name: Warp Tether
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "12"
+        filter: return !this.actor.hasKeyword("TZEENTCH") || !this.actor.hasKeyword("DAEMON") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Use the Daemon's Resolve
+          trigger: dialog
+          script: "[Script.UseLeaderResolve]"
+          options:
+            hideScript: "[Script.HideLeaderResjFJ]"
+            activateScript: "[Script.WarpTether00000a]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: WarpTether
+    _key: "!items.effects!ZccaMEd6h42MOufw.6VKTI7suveOyxMX9"
 ownership:
   default: 0
 flags: {}

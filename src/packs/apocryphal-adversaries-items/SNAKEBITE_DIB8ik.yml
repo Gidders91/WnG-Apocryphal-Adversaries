@@ -7,7 +7,52 @@ sort: 0
 system:
   description: <p>There is no doubting that Snakebites appear somewhat backwards to the other Ork clans. Their technology base and traditional mindsets rarely advance far past the level of Wildboyz, and if a Snakebite can fix a problem with a big stick, a handy squig and a length of old rope, he will gladly do so. However, between their refusal to rely upon ‘newfangled rubbish’ and their bizarre habit of allowing themselves to be bitten by venomous serpents to prove their toughness, the clan’s ways breed remarkably resilient warriors.</p><p>The Threat increases its Determination by +Tier dice. In addition, SQUIGs owned, ridden, or commanded by Threats with this keyword, add +Tier ED to damage rolls for melee attacks after charging.</p>
   group: CLAN
-effects: []
+effects:
+  - _id: 2cqPcVIDbS8F30uP
+    name: Snakebite
+    img: modules/wng-core/assets/factions/orks.svg
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Snakebite
+          trigger: dialog
+          script: "[Script.ClanSnakebSaB00m]"
+          options:
+            hideScript: "[Script.NotDetermination]"
+            activateScript: "[Script.IsDetermination0]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: ClanSnakebites
+    _key: "!items.effects!DIB8ikfqDtyOq5uI.2cqPcVIDbS8F30uP"
+  - _id: sPRnoxyiZruCyKQc
+    name: Snakebite (Squigs)
+    img: modules/wng-core/assets/factions/orks.svg
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return !this.actor.hasKeyword("SQUIG") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Snakebite (Squigs)
+          trigger: dialog
+          script: "[Script.ClanSnakebSaB10m]"
+          options:
+            hideScript: "[Script.ClanSnakebSaB10h]"
+            activateScript: "[Script.ClanSnakebSaB10a]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: ClanSnakebites
+    _key: "!items.effects!DIB8ikfqDtyOq5uI.sPRnoxyiZruCyKQc"
 ownership:
   default: 0
 flags: {}

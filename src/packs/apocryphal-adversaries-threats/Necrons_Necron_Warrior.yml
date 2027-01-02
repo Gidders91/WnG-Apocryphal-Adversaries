@@ -495,7 +495,33 @@ items:
       requirements: ""
       description: <p>The frailties of flesh are a distant memory at best for the Necrons.</p><p>Necrons cannot suffer Shock. When a Necron rolls Determination, negated Wounds are ignored, rather than causing Shock.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 2AqDffoPmeoMMJEs
+        name: Ancient Machines
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ancient Machines
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+            - label: Cannot Suffer Shock
+              trigger: takeDamage
+              script: "[Script.NoShock000000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AncientMachines
+        _key: "!actors.items.effects!WCmzZPA4dGb2uCEa.AeWY5MiwuWvNDRns.2AqDffoPmeoMMJEs"
     folder: null
     sort: 0
     ownership:
@@ -553,7 +579,29 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: bAE8hguSI1nQHv0M
+        name: Disruption Field
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Disruption Field (1 Ruin)
+              trigger: dialog
+              script: "[Script.DisruptionlIt00m]"
+              options:
+                hideScript: "[Script.DisruptionlIt00h]"
+                submissionScript: "[Script.SpendRuin0000000]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DisruptionField
+        _key: "!actors.items.effects!WCmzZPA4dGb2uCEa.9fxeRFVk11ksE0bj.bAE8hguSI1nQHv0M"
     folder: null
     sort: 0
     ownership:
@@ -635,7 +683,28 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: C6lhO3sBFmGkNLlK
+        name: Reanimation [1d6]
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            selfOnly: true
+          scriptData:
+            - label: Reanimate
+              trigger: immediate
+              script: "[Script.Reanimate0000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Reanimation
+        _key: "!actors.items.effects!WCmzZPA4dGb2uCEa.eRJXfGxtTyjHkRUl.C6lhO3sBFmGkNLlK"
     folder: null
     sort: 0
     ownership:
@@ -717,7 +786,29 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: gnHgS0DWrim9Fp93
+        name: Gauss Fusillade
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Gauss Fusillade
+              trigger: dialog
+              script: "[Script.GaussFusilooX00m]"
+              options:
+                hideScript: "[Script.GaussFusilooX00h]"
+                activateScript: "[Script.GaussFusilooX00a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: GaussFusillade
+        _key: "!actors.items.effects!WCmzZPA4dGb2uCEa.XL1F4owLO85Nyisu.gnHgS0DWrim9Fp93"
     folder: null
     sort: 0
     ownership:

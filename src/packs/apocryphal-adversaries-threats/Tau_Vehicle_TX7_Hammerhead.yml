@@ -374,7 +374,31 @@ items:
       value: 0
       keywords: ""
       effect: ""
-    effects: []
+    effects:
+      - _id: m3cF3BzxJYmxFAxR
+        name: Docked
+        img: modules/wng-core/assets/icons/gear/gear.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("DRONE") || !this.actor.sameSideAs(this.effect.sourceActor);
+            testIndependent: true
+          scriptData:
+            - label: Docked
+              trigger: dialog
+              script: "[Script.DroneDock000000m]"
+              options:
+                hideScript: "[Script.DroneDock000000h]"
+                activateScript: "[Script.DroneDock000000a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DroneDock
+        _key: "!actors.items.effects!9ixxgI86lvUrEWjF.zGRWh58CY2R5QLoX.m3cF3BzxJYmxFAxR"
     folder: null
     sort: 0
     ownership:

@@ -10,7 +10,28 @@ system:
   requirements: ""
   description: <p>At the end of this Tyranid’s turn, select an enemy who suffered one or more Wounds from the Tyranid’s shooting attacks. That enemy suffers 1d3 Mortal Wounds.</p>
   display: true
-effects: []
+effects:
+  - _id: nm6T5RI3wIgebEzz
+    name: Mortal Wounds [1d3]
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        testIndependent: true
+      scriptData:
+        - label: Mortal Wounds
+          trigger: immediate
+          script: "[Script.MortalFromName00]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: VoraciousAmmunition
+    _key: "!items.effects!UAXSsmc3V3Yli3Vt.nm6T5RI3wIgebEzz"
 ownership:
   default: 0
 flags: {}

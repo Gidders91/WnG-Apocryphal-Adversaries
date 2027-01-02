@@ -10,7 +10,31 @@ system:
   requirements: THOUSAND SONS Adversary only.
   description: <p>THOUSAND SONS Adversary only. This Adversary’s melee attacks gain the Corrupting and Mortal (1) qualities.</p>
   display: true
-effects: []
+effects:
+  - _id: lkR6fZOIlmRDP7bo
+    name: Touch of Vicissitude
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Corrupting
+          trigger: prepareOwnedItemBaseData
+          script: "[Script.TouchOfVicAGe00m]"
+          options: {}
+        - label: Mortal (1)
+          trigger: prepareOwnedItemBaseData
+          script: "[Script.TouchOfVicAGe01m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: TouchOfVicissitude
+    _key: "!items.effects!JSxDS4hdTQnVLs1k.lkR6fZOIlmRDP7bo"
 ownership:
   default: 0
 flags: {}

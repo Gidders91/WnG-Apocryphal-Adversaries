@@ -7,7 +7,33 @@ sort: 0
 system:
   description: <p>The tenacity of those from Iyanden is the stuff of legends. Their craftworld has suffered much, yet the spirits of both its living and dead remain unbowed.</p><p>This Threat adds +1 to their Resolve. In addition, if an attack is made against the Threat, and the attack has an AP of -1 or -2, count the AP as one lower (so, -1 instead of -2, or 0 instead of -1).</p>
   group: CRAFTWORLD
-effects: []
+effects:
+  - _id: XlOoMJHC6lXG530d
+    name: Iyanden
+    img: modules/wng-core/assets/factions/aeldari.svg
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Count AP as One Lower
+          trigger: preTakeDamage
+          script: "[Script.StoicEndurHKN00m]"
+          options: {}
+      changes:
+        - key: system.combat.resolve.bonus
+          type: add
+          value: 1
+          phase: initial
+          priority: null
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: StoicEndurance, IyandenResolve
+    _key: "!items.effects!zX5cq185pPpGYFfy.XlOoMJHC6lXG530d"
 ownership:
   default: 0
 flags: {}

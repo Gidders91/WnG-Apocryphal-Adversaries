@@ -10,7 +10,34 @@ system:
   requirements: ""
   description: <p>The Adversary’s Willpower is increased by +2. This also increases their Maximum Shock, Conviction, and Resolve, as well as any ratings in Intimidation, Leadership, Psychic Mastery, or Survival, if the Adversary has them. In addition, the Adversary’s Determination is now based on their Willpower rather than their Toughness.</p>
   display: true
-effects: []
+effects:
+  - _id: P89B01PRi0MLz1bG
+    name: Enduring Resolve [Iyanden]
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData: []
+      changes:
+        - key: system.attributes.willpower.bonus
+          type: add
+          value: 2
+          phase: initial
+          priority: null
+        - key: system.combat.determination.attribute
+          type: override
+          value: willpower
+          phase: initial
+          priority: null
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: EnduringResolveTrait
+    _key: "!items.effects!bhvok0fbj7bcj0Or.P89B01PRi0MLz1bG"
 ownership:
   default: 0
 flags: {}

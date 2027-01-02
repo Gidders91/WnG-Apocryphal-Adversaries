@@ -10,7 +10,30 @@ system:
   requirements: ""
   description: <p>Enemies within 6m of this Exalted Daemon fail any Corruption or Resolve test where the Wrath die rolls 1, 2, or 3.</p>
   display: true
-effects: []
+effects:
+  - _id: 3BeckFUGeBlhOzhR
+    name: Hideous Visage
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "6"
+        filter: return this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Hideous Visage
+          trigger: rollTest
+          script: "[Script.HideousViMrijnge]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: HideousVisage
+    _key: "!items.effects!52qdsYEkc6uNaSmX.3BeckFUGeBlhOzhR"
 ownership:
   default: 0
 flags: {}

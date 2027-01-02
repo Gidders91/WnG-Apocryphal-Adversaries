@@ -10,7 +10,27 @@ system:
   requirements: ""
   description: <p>The CREW of a [REGIMENT] vehicle may attempt a DN3 Tech Test as a simple action to repair their vehicle. Success heals 1 Wound, +1 per Exalted Icon shifted.</p>
   display: true
-effects: []
+effects:
+  - _id: dGiWKoLWUwWkm8ZB
+    name: Jury-Rigged Repairs
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Repair the Vehicle
+          trigger: manual
+          script: "[Script.JuryRigged1TN00m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: JuryRiggedRepairs
+    _key: "!items.effects!kZcGy4iOPgGaFAwv.dGiWKoLWUwWkm8ZB"
 ownership:
   default: 0
 flags: {}

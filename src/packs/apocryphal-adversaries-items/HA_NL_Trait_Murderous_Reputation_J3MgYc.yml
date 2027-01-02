@@ -10,7 +10,30 @@ system:
   requirements: ""
   description: <p>NIGHT LORDS only.</p><p>Enemies who start their turn within 6m of this Adversary must pass a Fear test with a DN of 2 + Tier.</p>
   display: true
-effects: []
+effects:
+  - _id: fBtwYMxmjwGot4h6
+    name: Murderous Reputation [Night Lords]
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "6"
+        filter: return this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Fear Test
+          trigger: startTurn
+          script: "[Script.MurderousZj6SGnr]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: MurderousReputation
+    _key: "!items.effects!J3MgYcM6EocEHJS8.fBtwYMxmjwGot4h6"
 ownership:
   default: 0
 flags: {}

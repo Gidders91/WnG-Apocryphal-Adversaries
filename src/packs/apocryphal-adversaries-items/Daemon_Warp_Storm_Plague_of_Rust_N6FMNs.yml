@@ -34,7 +34,34 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: Pi7CjwjZwiXnTsOT
+    name: Plague of Rust
+    img: modules/wng-core/assets/icons/abilities/chaos.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return !this.actor.hasKeyword("NURGLE") || !this.actor.hasKeyword("DAEMON") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Plague of Rust
+          trigger: dialog
+          script: "[Script.WarpPlaguepfP00m]"
+          options:
+            hideScript: "[Script.WarpPlaguepfP00h]"
+            activateScript: "[Script.WarpPlaguepfP00a]"
+        - label: Until the End of the Round
+          trigger: endRound
+          script: "[Script.WarpPlaguepfP01m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: WarpPlagueOfRust
+    _key: "!items.effects!N6FMNsFVTKaaf3tL.Pi7CjwjZwiXnTsOT"
 ownership:
   default: 0
 flags: {}

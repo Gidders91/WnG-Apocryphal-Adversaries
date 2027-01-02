@@ -58,7 +58,33 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: 5EumKDBZCfC630yM
+    name: Drain Magic
+    img: modules/wng-core/assets/icons/powers/power.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+      scriptData:
+        - label: Drain Magic
+          trigger: dialog
+          script: "[Script.DrainMagic00000m]"
+          options:
+            hideScript: "[Script.NotPsychic000000]"
+            activateScript: "[Script.IsPsychic0000000]"
+        - label: Ends on the Slann's Next Turn
+          trigger: updateCombat
+          script: "[Script.UntilSourceTurn0]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: DrainMagic
+    _key: "!items.effects!G8rUV3OqzaAAwK6I.5EumKDBZCfC630yM"
 ownership:
   default: 0
 flags: {}

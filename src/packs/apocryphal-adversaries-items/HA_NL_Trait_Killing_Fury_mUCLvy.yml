@@ -10,7 +10,33 @@ system:
   requirements: ""
   description: <p>NIGHT LORDS only.</p><p>Each time this Adversary Charges, the DN increase for a Multi-Attack is reduced by an amount equal to the game’s Tier. In addition, if attacking an enemy with the IMPERIUM keyword with a melee attack, he gains two additional dice for each Exalted Icon rolled, rather than one.</p>
   display: true
-effects: []
+effects:
+  - _id: Oj4Ikm5zrv1Q7kaR
+    name: Killing Fury [Night Lords]
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Killing Fury
+          trigger: dialog
+          script: "[Script.MultiAttackLeEvL]"
+          options:
+            hideScript: "[Script.KillingFury0000h]"
+            activateScript: "[Script.KillingFury0000a]"
+        - label: Killing Fury [Night Lords]
+          trigger: rollTest
+          script: "[Script.KillingFury0001m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: KillingFury
+    _key: "!items.effects!mUCLvylgvvqJh9BK.Oj4Ikm5zrv1Q7kaR"
 ownership:
   default: 0
 flags: {}

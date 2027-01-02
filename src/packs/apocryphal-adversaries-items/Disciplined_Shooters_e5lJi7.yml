@@ -10,7 +10,29 @@ system:
   requirements: ""
   description: <p>Remaining calm under immense pressure, these soldiers are capable of pouring vast quantities of accurate fire on enemies that draw close enough, demonstrating impressive clarity of thought. [REGIMENT] Infantry gain the benefits of the Rapid Fire (X) quality on attacks at Short or Medium range, rather than just Short Range.</p>
   display: true
-effects: []
+effects:
+  - _id: lZrn61BR9gm4hQn8
+    name: Disciplined Shooters
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Rapid Fire at Medium Range
+          trigger: dialog
+          script: "[Script.DisciplinePGN00m]"
+          options:
+            hideScript: "[Script.DisciplinePGN00h]"
+            activateScript: "[Script.DisciplinePGN00a]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: DisciplinedShooters
+    _key: "!items.effects!e5lJi731C1yn7hqP.lZrn61BR9gm4hQn8"
 ownership:
   default: 0
 flags: {}

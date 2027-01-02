@@ -10,7 +10,57 @@ system:
   requirements: ""
   description: <p>CRIMSON SLAUGHTER only. Enemies within 6m of the Adversary add +1DN to all Resolve tests they must attempt. Further, each time the Adversary kills an enemy, any other enemies within 6m must pass a Fear Test with a DN of 2 +Tier.</p>
   display: true
-effects: []
+effects:
+  - _id: Rfo496BurPtwo751
+    name: Maelstrom of Torment [Crimson Slaughter]
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "6"
+        filter: return this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Maelstrom of Torment [Crimson Slaughter]
+          trigger: dialog
+          script: "[Script.Maelstrom91VVhLZ]"
+          options:
+            hideScript: "[Script.MaelstromOzLh00h]"
+            activateScript: "[Script.MaelstromOzLh00a]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: MaelstromOfTorment
+    _key: "!items.effects!VbfoBZYeXEZsMMsb.Rfo496BurPtwo751"
+  - _id: 9dIKNmGN4HBuWSH9
+    name: Maelstrom of Torment (Enemy Killed)
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: area
+        documentType: Actor
+        area:
+          radius: "6"
+          duration: instantaneous
+        filter: return this.actor.sameSideAs(this.effect.sourceActor);
+        testIndependent: true
+      scriptData:
+        - label: Fear Test
+          trigger: immediate
+          script: "[Script.MaelstromOzLh10m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: MaelstromOfTorment
+    _key: "!items.effects!VbfoBZYeXEZsMMsb.9dIKNmGN4HBuWSH9"
 ownership:
   default: 0
 flags: {}

@@ -12,7 +12,64 @@ system:
   keywords: ""
   equipped: false
   traits: []
-effects: []
+effects:
+  - _id: vfLupEPAJZAyChbj
+    name: Gorget of Eternal Hate
+    img: modules/wng-core/assets/icons/gear/gear.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Additional *4 AR
+          trigger: prepareDerivedData
+          script: "[Script.ExtraInvulNH900m]"
+          options: {}
+      changes:
+        - key: system.combat.resilience.bonus
+          type: add
+          value: 2
+          phase: initial
+          priority: null
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: GorgetOfEternalHate, ExtraInvulnerableArmour
+    _key: "!items.effects!UwQtJeuMHctF4bhH.vfLupEPAJZAyChbj"
+  - _id: 21Zsnw6urjhSLbmb
+    name: Mortal Wounds and On Fire [1d3]
+    img: systems/wrath-and-glory/assets/icons/conditions/onfire.svg
+    type: base
+    system:
+      transferData:
+        type: area
+        documentType: Actor
+        area:
+          radius: "3"
+          duration: instantaneous
+        filter: return this.actor.sameSideAs(this.effect.sourceActor);
+        testIndependent: true
+      scriptData:
+        - label: Add Condition
+          trigger: immediate
+          script: |-
+            await this.actor.addCondition("onfire");
+            return false;
+          options: {}
+        - label: Mortal Wounds
+          trigger: immediate
+          script: "[Script.MortalFromName00]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: GorgetOfEternalHate
+    _key: "!items.effects!UwQtJeuMHctF4bhH.21Zsnw6urjhSLbmb"
 ownership:
   default: 0
 flags: {}

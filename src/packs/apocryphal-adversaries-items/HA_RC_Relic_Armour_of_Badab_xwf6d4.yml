@@ -12,7 +12,30 @@ system:
   keywords: ""
   equipped: false
   traits: []
-effects: []
+effects:
+  - _id: GsP5oIRlQtn9NRxL
+    name: Armour of Badab [Red Corsairs]
+    img: modules/wng-core/assets/icons/gear/gear.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "3"
+        filter: return !this.actor.hasKeyword("RED CORSAIRS") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Resilience
+          trigger: prePrepareDerivedData
+          script: "[Script.ArmourofBRc5m51z]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: ArmourOfBadab
+    _key: "!items.effects!xwf6d4ymVnLmFyZw.GsP5oIRlQtn9NRxL"
 ownership:
   default: 0
 flags: {}

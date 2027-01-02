@@ -10,7 +10,30 @@ system:
   requirements: ""
   description: <p>When an enemy within 6m makes a Resolve test, they treat any Wrath die result of 1, 2, or 3 as a Complication.</p>
   display: true
-effects: []
+effects:
+  - _id: 0xFzs1NFTPqmTBT4
+    name: Lord of Terror
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "6"
+        filter: return this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Lord of Terror
+          trigger: rollTest
+          script: "[Script.LordofTerrortoJG]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: LordOfTerror
+    _key: "!items.effects!od0acoUntO2U4Ibx.0xFzs1NFTPqmTBT4"
 ownership:
   default: 0
 flags: {}

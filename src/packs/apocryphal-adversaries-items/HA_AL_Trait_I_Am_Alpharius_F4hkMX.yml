@@ -10,7 +10,27 @@ system:
   requirements: ""
   description: "<p>ALPHA LEGION only.</p><p>ANNHILATION: I am Alpharius. When this Adversary is slain, add 2 points to Ruin, as the slain foe is revealed to be a decoy.</p>"
   display: true
-effects: []
+effects:
+  - _id: NUjY0wwbJITOhuLH
+    name: Add 2 Ruin
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Slain
+          trigger: manual
+          script: "[Script.IAmAlpharius000m]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: IAmAlpharius
+    _key: "!items.effects!F4hkMXKaQfBBhuoj.NUjY0wwbJITOhuLH"
 ownership:
   default: 0
 flags: {}

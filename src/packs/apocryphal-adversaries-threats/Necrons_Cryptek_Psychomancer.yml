@@ -432,7 +432,24 @@ items:
         - name: inflict
           rating: Pinned
       upgrades: []
-    effects: []
+    effects:
+      - _id: RfWntdKhM7IFUi27
+        name: Pinned
+        img: systems/wrath-and-glory/assets/icons/conditions/pinned.svg
+        type: base
+        system:
+          transferData:
+            type: damage
+            documentType: Actor
+          scriptData: []
+        disabled: false
+        transfer: true
+        statuses:
+          - pinned
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Inflict
+        _key: "!actors.items.effects!5dvx3nKLe0fluFvi.O5uZAduWsuCp0ct8.RfWntdKhM7IFUi27"
     folder: null
     sort: 0
     ownership:
@@ -449,7 +466,33 @@ items:
       requirements: ""
       description: <p>The frailties of flesh are a distant memory at best for the Necrons.</p><p>Necrons cannot suffer Shock. When a Necron rolls Determination, negated Wounds are ignored, rather than causing Shock.</p>
       display: true
-    effects: []
+    effects:
+      - _id: Uuoww3jbccf72F3P
+        name: Ancient Machines
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ancient Machines
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+            - label: Cannot Suffer Shock
+              trigger: takeDamage
+              script: "[Script.NoShock000000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AncientMachines
+        _key: "!actors.items.effects!5dvx3nKLe0fluFvi.ctBnriseGbTbfIAZ.Uuoww3jbccf72F3P"
     folder: null
     sort: 0
     ownership:
@@ -466,7 +509,27 @@ items:
       requirements: ""
       description: <p>The composite materials that comprise this Necron’s skeletal form are all but impervious to destruction, and even reform over time, ensuring that little can lay these ancient beings low.</p><p>When rolling Determination, if this Threat rolls more Icons than are needed to negate the damage dealt, the Threat heals one previously lost Wound for each surplus Icon, up to their normal maximum Wounds.</p>
       display: true
-    effects: []
+    effects:
+      - _id: vsdfOWftAuW6cgYW
+        name: Living Metal
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Surplus Icons Heal
+              trigger: takeDamage
+              script: "[Script.SurplusIconsHeal]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: LivingMetal
+        _key: "!actors.items.effects!5dvx3nKLe0fluFvi.sZJUKwPfKvE3JsKo.vsdfOWftAuW6cgYW"
     folder: null
     sort: 0
     ownership:
@@ -517,7 +580,36 @@ items:
       requirements: ""
       description: <p>While an enemy is within 12m of this Threat, they add +2DN to all Resolve tests, and suffer 1d3 Shock whenever they suffer a Complication on a Resolve test.</p>
       display: true
-    effects: []
+    effects:
+      - _id: mpixyMuTaUM2sith
+        name: Nightmare Shroud
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "12"
+            filter: return this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Nightmare Shroud
+              trigger: dialog
+              script: "[Script.NightmarejVyXdza]"
+              options:
+                hideScript: "[Script.NightmareSjVy00h]"
+                activateScript: "[Script.NightmareSjVy00a]"
+            - label: Complication
+              trigger: rollTest
+              script: "[Script.NightmarejVyb1A7]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: NightmareShroud
+        _key: "!actors.items.effects!5dvx3nKLe0fluFvi.9kXELrVy6P6JZHEq.mpixyMuTaUM2sith"
     folder: null
     sort: 0
     ownership:
@@ -534,7 +626,27 @@ items:
       requirements: ""
       description: <p>Enemies struck by an attack from the Psychomancer’s Abyssal Staff reduce damage with their Resolve, rather than their Resilience.</p>
       display: true
-    effects: []
+    effects:
+      - _id: dXMLNm7IehpmCGld
+        name: Dread Weapon
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Resolve Instead of Resilience
+              trigger: preApplyDamage
+              script: "[Script.DreadWeapon0000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DreadWeapon
+        _key: "!actors.items.effects!5dvx3nKLe0fluFvi.TjFLCSYobMoYHwHI.dXMLNm7IehpmCGld"
     folder: null
     sort: 0
     ownership:
@@ -616,7 +728,28 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: soaT7HfgM0CI3U9O
+        name: Reanimation [4d6]
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            selfOnly: true
+          scriptData:
+            - label: Reanimate
+              trigger: immediate
+              script: "[Script.Reanimate0000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Reanimation
+        _key: "!actors.items.effects!5dvx3nKLe0fluFvi.TFEX2y5SfB5uuQqN.soaT7HfgM0CI3U9O"
     folder: null
     sort: 0
     ownership:

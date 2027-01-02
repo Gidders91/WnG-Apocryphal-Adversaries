@@ -52,7 +52,32 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: Cx6Rada9p1B9ogvy
+    name: Empyric Guidance
+    img: modules/wng-core/assets/icons/powers/power.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return !this.actor.hasKeyword("CHAOS") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Extended Range
+          trigger: prepareOwnedItemBaseData
+          script: "[Script.EmpyricGuidOi00m]"
+          options: {}
+        - label: Ends on the Source's Next Turn
+          trigger: updateCombat
+          script: "[Script.UntilSourceTurn0]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: EmpyricGuidance
+    _key: "!items.effects!kklD9y9rKIQqUaly.Cx6Rada9p1B9ogvy"
 ownership:
   default: 0
 flags: {}

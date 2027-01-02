@@ -42,7 +42,29 @@ system:
     - name: mortal
       rating: 1
   upgrades: []
-effects: []
+effects:
+  - _id: oQwz6PVdP5K2Rf29
+    name: The Emperor's Benediction
+    img: modules/wng-core/assets/icons/weapons/ranged-weapon.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Item
+      scriptData:
+        - label: Ignore Cover
+          trigger: dialog
+          script: "[Script.IgnoreCover00000]"
+          options:
+            hideScript: "[Script.RangedNotInCover]"
+            activateScript: "[Script.InCover000000000]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: WeaponIgnoresCover
+    _key: "!items.effects!hv0AahIwc4ynl8le.oQwz6PVdP5K2Rf29"
 ownership:
   default: 0
 flags: {}

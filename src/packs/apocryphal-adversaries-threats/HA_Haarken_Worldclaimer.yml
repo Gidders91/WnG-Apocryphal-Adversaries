@@ -328,7 +328,35 @@ items:
     system:
       description: <p>When the Threat makes a ranged attack at close range, or a melee attack when Charging, it gains +2 bonus dice. It also has +1 Resolve (included).</p>
       group: LEGION
-    effects: []
+    effects:
+      - _id: qMEft7KOTHHHUmgu
+        name: Black Legion
+        img: modules/wng-core/assets/factions/chaos.svg
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Black Legion
+              trigger: dialog
+              script: "[Script.BlackLegion0000m]"
+              options:
+                hideScript: "[Script.BlackLegion0000h]"
+                activateScript: "[Script.BlackLegion0000a]"
+          changes:
+            - key: system.combat.resolve.bonus
+              type: add
+              value: 1
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: BlackLegion
+        _key: "!actors.items.effects!UBBzZWtyioM9IbFS.weaqcFtySv7nfrOL.qMEft7KOTHHHUmgu"
     folder: null
     sort: 0
     ownership:
@@ -474,7 +502,32 @@ items:
       requirements: ""
       description: <p>While allied BLACK LEGION Threats are within 6m of the Chaos Lord, they add +Tier dice when making an Attack.</p>
       display: true
-    effects: []
+    effects:
+      - _id: 0f5igXbM8ioTRiju
+        name: Lord of Chaos
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "6"
+            filter: return !this.actor.hasKeyword("BLACK LEGION") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Lord of Chaos
+              trigger: dialog
+              script: "[Script.LordofChaos0WD8S]"
+              options:
+                hideScript: "[Script.LordsOfChaos000h]"
+                activateScript: "[Script.LordsOfChaos000a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: LordsOfChaos
+        _key: "!actors.items.effects!UBBzZWtyioM9IbFS.Pf3lzPkcRxAGkvxS.0f5igXbM8ioTRiju"
     folder: null
     sort: 0
     ownership:
@@ -508,7 +561,27 @@ items:
       requirements: ""
       description: <p>The seething hatred that Chaos Space Marines harbour for the Corpse Emperor and his weakling Imperium is a weapon unto itself.</p><p>Each time this Threat rolls an Exalted Icon on an attack against an enemy with the IMPERIUM keyword, it may immediately roll one additional die on that attack. These additional dice may not themselves grant extra dice.</p>
       display: true
-    effects: []
+    effects:
+      - _id: BxDBtwtyOcvTcZXV
+        name: Death to the False Emperor
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Death to the False Emperor
+              trigger: rollTest
+              script: "[Script.DeathToThel1b00m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DeathToTheFalseEmperor
+        _key: "!actors.items.effects!UBBzZWtyioM9IbFS.pzR29uUFSSgKCeHH.BxDBtwtyOcvTcZXV"
     folder: null
     sort: 0
     ownership:
@@ -525,7 +598,27 @@ items:
       requirements: ""
       description: <p>Each time this Threat kills a player character, or an Adversary Threat, he immediately gains 1 personal Ruin, and adds +6m to the range of the Herald of the Apocalypse rule.</p>
       display: true
-    effects: []
+    effects:
+      - _id: tjLJ2FQTxDvUn8JM
+        name: Headtaker
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Enemy Killed
+              trigger: manual
+              script: "[Script.GainRuin00000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: GainsRuinForAKill
+        _key: "!actors.items.effects!UBBzZWtyioM9IbFS.vglo8EZ4YZCUJ1ZY.tjLJ2FQTxDvUn8JM"
     folder: null
     sort: 0
     ownership:
@@ -542,7 +635,32 @@ items:
       requirements: ""
       description: <p>Enemies within 6m of this Threat add +1 to the difficulty of all Resolve tests.</p>
       display: true
-    effects: []
+    effects:
+      - _id: lWhZXudUYLb34DsU
+        name: Herald of the Apocalypse
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "6"
+            filter: return this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Herald of the Apocalypse
+              trigger: dialog
+              script: "[Script.HeraldoftWUBYwPJ]"
+              options:
+                hideScript: "[Script.HeraldOfThpIA00h]"
+                activateScript: "[Script.HeraldOfThpIA00a]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: HeraldOfTheApocalypse
+        _key: "!actors.items.effects!UBBzZWtyioM9IbFS.nePn8shWgaWr5xe5.lWhZXudUYLb34DsU"
     folder: null
     sort: 0
     ownership:
@@ -559,7 +677,30 @@ items:
       requirements: ""
       description: <p>When an enemy within 6m makes a Resolve test, they treat any Wrath die result of 1, 2, or 3 as a Complication.</p>
       display: true
-    effects: []
+    effects:
+      - _id: y4S7HwtjHG61V7VQ
+        name: Lord of Terror
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "6"
+            filter: return this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Lord of Terror
+              trigger: rollTest
+              script: "[Script.LordofTerrortoJG]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: LordOfTerror
+        _key: "!actors.items.effects!UBBzZWtyioM9IbFS.7YV6lmHAgYCS3pTb.y4S7HwtjHG61V7VQ"
     folder: null
     sort: 0
     ownership:
@@ -576,7 +717,33 @@ items:
       requirements: ""
       description: <p>Space Marines have an assortment of additional bioengineered implants and transgenic modifications which enable their superhuman feats.</p><p>As described in the Wrath &amp; Glory core rulebook, the @UUID[Compendium.wng-core.items.Item.aj0A4AgbByfcYXld]{Implants of a Space Marine} may allow them to take unusual actions or gain a bonus die on certain actions.</p>
       display: true
-    effects: []
+    effects:
+      - _id: wSJrwuzJiW5UPxQR
+        name: Space Marine Implants
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Space Marine Implants
+              trigger: dialog
+              script: "[Script.SpaceMarinYje00m]"
+              options:
+                hideScript: "[Script.NotResolve000000]"
+                activateScript: "[Script.IsResolve0000000]"
+            - label: Condition Immunity
+              trigger: preUpdateDocument
+              script: "[Script.SpaceMarinYje01m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: SpaceMarineImplants
+        _key: "!actors.items.effects!UBBzZWtyioM9IbFS.MXs1nv0fj38PucNn.wSJrwuzJiW5UPxQR"
     folder: null
     sort: 0
     ownership:
@@ -617,7 +784,32 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: EoH0CLwwsxQPUZnp
+        name: Lord of Raptors
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            filter: return !this.actor.hasKeyword("HERETIC ASTARTES") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Lord of Raptors
+              trigger: rollTest
+              script: "[Script.LordsCommand000m]"
+              options: {}
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: LordsCommand
+        _key: "!actors.items.effects!UBBzZWtyioM9IbFS.wpjsEHDpd62FUwhB.EoH0CLwwsxQPUZnp"
     folder: null
     sort: 0
     ownership:
@@ -658,7 +850,38 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: 0bE599tuG5WvqpAK
+        name: Chance for Glory
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: area
+            documentType: Actor
+            area:
+              radius: "6"
+              aura:
+                transferred: true
+            filter: return !this.actor.hasKeyword("HERETIC ASTARTES") || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: Chance for Glory
+              trigger: dialog
+              script: "[Script.ChanceForGVs700m]"
+              options:
+                hideScript: "[Script.ChanceForGVs700h]"
+                activateScript: "[Script.ChanceForGVs700a]"
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ChanceForGlory
+        _key: "!actors.items.effects!UBBzZWtyioM9IbFS.eqwcHaM7aavupQh0.0bE599tuG5WvqpAK"
     folder: null
     sort: 0
     ownership:
@@ -699,7 +922,27 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: eX8LwYgcdhi0jnj5
+        name: Determination
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Determination against Mortal Wounds
+              trigger: preTakeDamage
+              script: "[Script.MortalDetermi2jU]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DetMortalWounds
+        _key: "!actors.items.effects!UBBzZWtyioM9IbFS.TeMwRryeoSkSZnmt.eX8LwYgcdhi0jnj5"
     folder: null
     sort: 0
     ownership:
@@ -740,7 +983,171 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: KyP3d5S08KPcKPI4
+        name: Dark Pacts
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Swear a Dark Pact
+              trigger: manual
+              script: "[Script.DarkPacts000000m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DarkPacts
+        description: "<p>Beseeching the Chaos Gods with fanatical fervour, the vile Heretic Astartes pray for diabolic boons, promising the vilest of offerings in return for their power.</p><p>HERETIC ASTARTES Threats may invoke a Dark Pact as a Ruin Action. Choose one of the Pact Boons listed below, and roll 1d6: if the roll is a 1, the Threat suffers 1d3+Tier Mortal Wounds, as the Gods’ favours exact a deadly price. Determination may not be rolled against Mortal Wounds suffered in this way, even if the Threat could normally roll Determination against Mortal Wounds.</p><p>Some of the Boons below grant additional benefits if the Threat possesses a particular [MARK OF CHAOS].</p>"
+        _key: "!actors.items.effects!UBBzZWtyioM9IbFS.XXDLJb27W3LWNKQB.KyP3d5S08KPcKPI4"
+      - _id: 50UworFccw8nv4yQ
+        name: "Dark Pact: Blood for the Blood God"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            selfOnly: true
+          scriptData:
+            - label: The Price
+              trigger: immediate
+              script: "[Script.DarkPactPrice000]"
+              options: {}
+            - label: Dark Pact (KHORNE)
+              trigger: dialog
+              script: "[Script.TierDice00000000]"
+              options:
+                hideScript: "[Script.DarkPacts000011h]"
+                activateScript: "[Script.DarkPacts000011a]"
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DarkPacts
+        description: <p>The Threat makes a Charge action. KHORNE Threats also add +Tier dice to the attack.</p>
+        _key: "!actors.items.effects!UBBzZWtyioM9IbFS.XXDLJb27W3LWNKQB.50UworFccw8nv4yQ"
+      - _id: S1kkOlII9cMGX3DD
+        name: "Dark Pact: Graceful Killer"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            selfOnly: true
+          scriptData:
+            - label: The Price
+              trigger: immediate
+              script: "[Script.DarkPactPrice000]"
+              options: {}
+            - label: Rending (2)
+              trigger: prepareOwnedItemBaseData
+              script: "[Script.DarkPacts000021m]"
+              options: {}
+            - label: Extra Damage (SLAANESH)
+              trigger: preComputeDamage
+              script: "[Script.DarkPacts000022m]"
+              options: {}
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DarkPacts
+        description: <p>The Threat makes a melee attack, and the weapon used gains the Rending (2) trait for this attack. SLAANESH Threats add +2ED to the attack’s damage for each Exalted Icon shifted to increase damage.</p>
+        _key: "!actors.items.effects!UBBzZWtyioM9IbFS.XXDLJb27W3LWNKQB.S1kkOlII9cMGX3DD"
+      - _id: F4LXGm6aC6WrSTwn
+        name: "Dark Pact: Implacable"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            selfOnly: true
+          scriptData:
+            - label: The Price
+              trigger: immediate
+              script: "[Script.DarkPacts000030m]"
+              options: {}
+            - label: Ignore Wounded Penalty
+              trigger: dialog
+              script: "[Script.IgnoreWounded000]"
+              options:
+                hideScript: "[Script.NotWounded000000]"
+                activateScript: "[Script.IsWounded0000000]"
+            - label: Until the End of the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTup3W]"
+              options: {}
+            - label: Condition Immunity
+              trigger: preUpdateDocument
+              script: "[Script.DarkPacts000033m]"
+              options: {}
+            - label: Condition Immunity
+              trigger: immediate
+              script: "[Script.DarkPacts000034m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DarkPacts
+        description: <p>The Threat makes a normal move. Until the end of the Threat’s next turn, they ignore the effects of being Wounded, and cannot suffer the Hindered or Vulnerable conditions. NURGLE Threats also recover 1d3+Tier Wounds.</p>
+        _key: "!actors.items.effects!UBBzZWtyioM9IbFS.XXDLJb27W3LWNKQB.F4LXGm6aC6WrSTwn"
+      - _id: Ygp8vMVvu6ZVTv8Y
+        name: "Dark Pact: Protected by Fate"
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            selfOnly: true
+          scriptData:
+            - label: The Price
+              trigger: immediate
+              script: "[Script.DarkPactPrice000]"
+              options: {}
+            - label: Protected by Fate
+              trigger: dialog
+              script: "[Script.DarkPacts000041m]"
+              options:
+                hideScript: "[Script.DarkPacts000041h]"
+                activateScript: "[Script.DarkPacts000041a]"
+                targeter: true
+            - label: Complication (TZEENTCH)
+              trigger: targeted
+              script: "[Script.DarkPacts000042m]"
+              options: {}
+            - label: Ends on the Source's Next Turn
+              trigger: updateCombat
+              script: "[Script.UntilSourceTurn0]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DarkPacts
+        description: <p>The Threat makes a normal move. Their Defence is increased by +1 against ranged attacks until the start of their next turn. Ranged attacks against TZEENTCH Threats suffer a Complication if the Wrath Die rolls any Failure.</p>
+        _key: "!actors.items.effects!UBBzZWtyioM9IbFS.XXDLJb27W3LWNKQB.Ygp8vMVvu6ZVTv8Y"
     folder: null
     sort: 1
     ownership:

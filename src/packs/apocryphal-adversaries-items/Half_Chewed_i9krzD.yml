@@ -10,7 +10,29 @@ system:
   requirements: ""
   description: <p>When this Adversary rolls Determination, it no longer suffers Shock for each Wound cancelled.</p>
   display: true
-effects: []
+effects:
+  - _id: IGJHCaswb1qyIFBl
+    name: Half-Chewed
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Ignore Shock
+          trigger: dialog
+          script: "[Script.IgnoreShock00000]"
+          options:
+            hideScript: "[Script.NotDetermination]"
+            activateScript: "[Script.IsDetermination0]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: HalfChewed
+    _key: "!items.effects!KayMsBlArz4yBO9O.IGJHCaswb1qyIFBl"
 ownership:
   default: 0
 flags: {}

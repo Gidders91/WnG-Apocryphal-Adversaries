@@ -495,7 +495,33 @@ items:
       requirements: ""
       description: <p>The frailties of flesh are a distant memory at best for the Necrons.</p><p>Necrons cannot suffer Shock. When a Necron rolls Determination, negated Wounds are ignored, rather than causing Shock.</p>
       display: true
-    effects: []
+    effects:
+      - _id: gAVlVdOR8bNgF2EA
+        name: Ancient Machines
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ancient Machines
+              trigger: dialog
+              script: "[Script.IgnoreShock00000]"
+              options:
+                hideScript: "[Script.NotDetermination]"
+                activateScript: "[Script.IsDetermination0]"
+            - label: Cannot Suffer Shock
+              trigger: takeDamage
+              script: "[Script.NoShock000000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AncientMachines
+        _key: "!actors.items.effects!lH2uKfr0pXdENAtq.gNVpqyItFyFtpCcu.gAVlVdOR8bNgF2EA"
     folder: null
     sort: 0
     ownership:
@@ -553,7 +579,29 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: UMDaFPQeuRrF7sz9
+        name: Disruption Field
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Disruption Field (1 Ruin)
+              trigger: dialog
+              script: "[Script.DisruptionlIt00m]"
+              options:
+                hideScript: "[Script.DisruptionlIt00h]"
+                submissionScript: "[Script.SpendRuin0000000]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DisruptionField
+        _key: "!actors.items.effects!lH2uKfr0pXdENAtq.hWsRKgpxcio7LjVx.UMDaFPQeuRrF7sz9"
     folder: null
     sort: 0
     ownership:
@@ -635,7 +683,28 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: naVMSh4gDRY7ufYo
+        name: Reanimation [2d6]
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: target
+            documentType: Actor
+            selfOnly: true
+          scriptData:
+            - label: Reanimate
+              trigger: immediate
+              script: "[Script.Reanimate0000000]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: Reanimation
+        _key: "!actors.items.effects!lH2uKfr0pXdENAtq.VYs77hmhiHWrmNK6.naVMSh4gDRY7ufYo"
     folder: null
     sort: 0
     ownership:
@@ -676,7 +745,33 @@ items:
       test:
         dn: null
         type: ""
-    effects: []
+    effects:
+      - _id: TDEwcTqBTlq81h5f
+        name: Disintegration Capacitors
+        img: modules/wng-core/assets/icons/abilities/ability.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Disintegration Capacitors (1 Ruin)
+              trigger: dialog
+              script: ""
+              options:
+                hideScript: "[Script.DisintegraKqM00h]"
+                submissionScript: "[Script.DisintegraKqM00s]"
+            - label: Mortal (1)
+              trigger: preApplyDamage
+              script: "[Script.DisintegraKqM01m]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: DisintegrationCapacitors
+        _key: "!actors.items.effects!lH2uKfr0pXdENAtq.At6BeO2Tj1gk80eJ.TDEwcTqBTlq81h5f"
     folder: null
     sort: 0
     ownership:

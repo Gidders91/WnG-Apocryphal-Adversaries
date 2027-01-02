@@ -34,7 +34,37 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: s6rlFSgOWpYgG9fl
+    name: Bladed Maelstrom [1d3]
+    img: systems/wrath-and-glory/assets/icons/conditions/pinned.svg
+    type: base
+    system:
+      transferData:
+        type: area
+        documentType: Actor
+        area:
+          radius: "9"
+          duration: instantaneous
+        filter: return this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Add Condition
+          trigger: immediate
+          script: |-
+            await this.actor.addCondition("pinned", {"wrath-and-glory": {value: 3}});
+            return false;
+          options: {}
+        - label: Mortal Wounds
+          trigger: immediate
+          script: "[Script.MortalFromName00]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: BladedMaelstrom
+    _key: "!items.effects!SZGNttHZHyR4Jchy.s6rlFSgOWpYgG9fl"
 ownership:
   default: 0
 flags: {}

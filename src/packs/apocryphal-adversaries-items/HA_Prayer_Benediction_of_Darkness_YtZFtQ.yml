@@ -10,7 +10,46 @@ system:
   requirements: ""
   description: "<p>If this Prayer is successful, the PRIEST and all CHAOS allies within 12m, gain +Tier to Defence against ranged attacks and +Tier dice on Stealth tests while the Prayer remains in effect.</p><p>Invoking a Prayer is a Simple Action and requires a Persuasion test with a DN of 3. Further, invoking a Prayer inflicts 1d3 Shock due to the fervour required. If this test is successful, then the Prayer grants the listed effect. If the Wrath die is a 6 when invoking a Prayer, then the Prayer does not inflict any Shock. If the Wrath die is a 1 when invoking a Chaos Prayer, then the PRIEST suffers 1 Mortal Wound, as the Dark Gods punish their devotee’s insolence. Each Prayer lasts for a single round: until the start of the Priest’s next turn. However, if they have shifted one or more Exalted Icons on your Prayer roll, each one increases the duration by one round, to a maximum number of rounds equal to the game’s Tier.</p>"
   display: true
-effects: []
+effects:
+  - _id: WcgfvMBRrFH0nKOQ
+    name: Benediction of Darkness
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: area
+        documentType: Actor
+        area:
+          radius: "12"
+          aura:
+            transferred: true
+        filter: return !this.actor.hasKeyword("CHAOS") || !this.actor.sameSideAs(this.effect.sourceActor);
+        testIndependent: true
+      scriptData:
+        - label: Benediction of Darkness
+          trigger: dialog
+          script: "[Script.BenedictiowxD00m]"
+          options:
+            hideScript: "[Script.BenedictiowxD00h]"
+            activateScript: "[Script.BenedictiowxD00a]"
+            targeter: true
+        - label: Benediction of Darkness
+          trigger: dialog
+          script: "[Script.BenedictiowxD01m]"
+          options:
+            hideScript: "[Script.BenedictiowxD01h]"
+            activateScript: "[Script.BenedictiowxD01a]"
+        - label: Ends on the Source's Next Turn
+          trigger: updateCombat
+          script: "[Script.UntilSourceTurn0]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: BenedictionOfDarkness
+    _key: "!items.effects!YtZFtQXDli0FeREV.WcgfvMBRrFH0nKOQ"
 ownership:
   default: 0
 flags: {}

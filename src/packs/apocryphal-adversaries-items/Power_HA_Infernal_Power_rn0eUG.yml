@@ -46,7 +46,32 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: HLaZwODDpCsnZXVG
+    name: Infernal Power
+    img: modules/wng-core/assets/icons/powers/power.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return !this.actor.hasKeyword(["DAEMONKIN","DAEMON ENGINE"]) || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Mortal (1)
+          trigger: prepareOwnedItemBaseData
+          script: "[Script.InfernalPower00m]"
+          options: {}
+        - label: Ends on the Source's Next Turn
+          trigger: updateCombat
+          script: "[Script.UntilSourceTurn0]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: InfernalPower
+    _key: "!items.effects!rn0eUGeCxVOcJlmz.HLaZwODDpCsnZXVG"
 ownership:
   default: 0
 flags: {}

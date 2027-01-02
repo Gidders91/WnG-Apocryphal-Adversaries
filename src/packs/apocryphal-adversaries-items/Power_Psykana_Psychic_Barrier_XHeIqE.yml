@@ -58,7 +58,34 @@ system:
   test:
     dn: null
     type: ""
-effects: []
+effects:
+  - _id: puVlShx31200ybw3
+    name: Psychic Barrier
+    img: modules/wng-core/assets/icons/powers/power.webp
+    type: base
+    system:
+      transferData:
+        type: target
+        documentType: Actor
+        filter: return !this.actor.hasKeyword("IMPERIUM") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Determination against Mortal Wounds
+          trigger: preTakeDamage
+          script: "[Script.MortalDetermi2jU]"
+          options: {}
+      changes:
+        - key: system.combat.resilience.bonus
+          type: add
+          value: 2
+          phase: initial
+          priority: null
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: PsychicBarrier
+    _key: "!items.effects!XHeIqEaZDpC0IRDE.puVlShx31200ybw3"
 ownership:
   default: 0
 flags: {}

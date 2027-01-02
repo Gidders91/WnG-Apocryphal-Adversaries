@@ -315,7 +315,33 @@ items:
     system:
       description: "<p>Stoic Endurance: Yriel adds +1 to his Resolve (included). In addition, if an attack is made against Yriel, and the attack has an AP of -1 or -2, count the AP as one lower (so, -1 instead of -2, or 0 instead of -1).</p>"
       group: CRAFTWORLD
-    effects: []
+    effects:
+      - _id: GQz7ULgZApJXbI6e
+        name: Iyanden
+        img: modules/wng-core/assets/factions/aeldari.svg
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Count AP as One Lower
+              trigger: preTakeDamage
+              script: "[Script.StoicEndurHKN00m]"
+              options: {}
+          changes:
+            - key: system.combat.resolve.bonus
+              type: add
+              value: 1
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: StoicEndurance, IyandenResolve
+        _key: "!actors.items.effects!9P46eQ09jEsIhc0s.Omf9zBRY71IXISfG.GQz7ULgZApJXbI6e"
     folder: null
     sort: 0
     ownership:
@@ -498,7 +524,32 @@ items:
       requirements: ""
       description: <p>The Aeldari loathe and fear She Who Thirsts above all else, for in Slaanesh they see their doom made manifest.</p><p>When making a melee attack against an enemy with the SLAANESH keyword, the Threat may re-roll any failures. However, the DN of all Resolve tests attempted within 6 metres of an enemy with the SLAANESH keyword is increased by +1.</p>
       display: true
-    effects: []
+    effects:
+      - _id: J0zp4uvQc83hJdGt
+        name: Ancient Doom
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData:
+            - label: Ancient Doom
+              trigger: rollTest
+              script: "[Script.AncientDoom0000m]"
+              options: {}
+            - label: Within 6m of a SLAANESH Enemy
+              trigger: dialog
+              script: "[Script.AncientDoom0001m]"
+              options:
+                hideScript: "[Script.AncientDoom0001h]"
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: AncientDoom
+        _key: "!actors.items.effects!9P46eQ09jEsIhc0s.xe3LydGtNowng77y.J0zp4uvQc83hJdGt"
     folder: null
     sort: 0
     ownership:
@@ -549,7 +600,29 @@ items:
       requirements: ""
       description: <p>Yriel’s Determination is based on his Willpower rather than Toughness.</p>
       display: true
-    effects: []
+    effects:
+      - _id: qOJm0Gy6BMu09hfx
+        name: Enduring Resolve
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: document
+            documentType: Actor
+          scriptData: []
+          changes:
+            - key: system.combat.determination.attribute
+              type: override
+              value: willpower
+              phase: initial
+              priority: null
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: EnduringResolve
+        _key: "!actors.items.effects!9P46eQ09jEsIhc0s.jdZxQ8qWhO5secD2.qOJm0Gy6BMu09hfx"
     folder: null
     sort: 0
     ownership:
@@ -566,7 +639,30 @@ items:
       requirements: ""
       description: <p>All IYANDEN and ANHRATHE allies within 12 metres may re-roll all 1s rolled on attacks. In addition, whenever an IYANDEN or ANHRATHE Threat spends Ruin, roll 1d6; on a 6, that point of Ruin is refunded.</p>
       display: true
-    effects: []
+    effects:
+      - _id: FzrPB9wxYV4U06me
+        name: The Path of Command
+        img: modules/wng-core/assets/icons/talents/talent.webp
+        type: base
+        system:
+          transferData:
+            type: aura
+            documentType: Actor
+            area:
+              radius: "12"
+            filter: return !this.actor.hasKeyword(["ASURYANI","IYANDEN","ANHRATHE"]) || !this.actor.sameSideAs(this.effect.sourceActor);
+          scriptData:
+            - label: The Path of Command
+              trigger: rollTest
+              script: "[Script.ThePathofrXWw4cN]"
+              options: {}
+        disabled: false
+        transfer: true
+        statuses: []
+        flags:
+          wng-apocryphal-adversaries:
+            automation: ThePathOfCommand
+        _key: "!actors.items.effects!9P46eQ09jEsIhc0s.WmaavqPKCfyBTASf.FzrPB9wxYV4U06me"
     folder: null
     sort: 0
     ownership:

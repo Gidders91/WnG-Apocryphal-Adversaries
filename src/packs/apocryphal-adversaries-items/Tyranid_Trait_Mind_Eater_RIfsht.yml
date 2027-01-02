@@ -10,7 +10,27 @@ system:
   requirements: ""
   description: <p>When this Tyranid kills a Player Character or an NPC Adversary, it gains 1 Ruin.</p>
   display: true
-effects: []
+effects:
+  - _id: sConad2eoa1UzemR
+    name: Mind Eater
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Killed a Player Character or an Adversary
+          trigger: manual
+          script: "[Script.GainRuin00000000]"
+          options: {}
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: MindEater
+    _key: "!items.effects!RIfshttwFUowgUP7.sConad2eoa1UzemR"
 ownership:
   default: 0
 flags: {}

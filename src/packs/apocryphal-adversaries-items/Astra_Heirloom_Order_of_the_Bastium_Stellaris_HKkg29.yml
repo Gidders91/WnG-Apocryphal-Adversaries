@@ -10,7 +10,54 @@ system:
   requirements: ""
   description: <p>The Adversary, and every [REGIMENT] Threat within 3m, may roll Determination without spending Ruin, and do not suffer Shock for Wounds negated.</p>
   display: true
-effects: []
+effects:
+  - _id: osRjmS4GVV0k6Y5F
+    name: Order of the Bastium Stellaris
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: aura
+        documentType: Actor
+        area:
+          radius: "3"
+        filter: return !this.actor.hasKeyword("ASTRA MILITARUM") || !this.actor.sameSideAs(this.effect.sourceActor);
+      scriptData:
+        - label: Ignore Shock
+          trigger: dialog
+          script: "[Script.Orderofth3HDoHMf]"
+          options:
+            hideScript: "[Script.NotDetermination]"
+            activateScript: "[Script.IsDetermination0]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: OrderOfTheBastiumStellaris
+    _key: "!items.effects!HKkg29ntUbHJ3wT4.osRjmS4GVV0k6Y5F"
+  - _id: IkfDLKZWrj9mUMqx
+    name: Order of the Bastium Stellaris
+    img: modules/wng-core/assets/icons/talents/talent.webp
+    type: base
+    system:
+      transferData:
+        type: document
+        documentType: Actor
+      scriptData:
+        - label: Ignore Shock
+          trigger: dialog
+          script: "[Script.Orderofth3HDoHMf]"
+          options:
+            hideScript: "[Script.NotDetermination]"
+            activateScript: "[Script.IsDetermination0]"
+    disabled: false
+    transfer: true
+    statuses: []
+    flags:
+      wng-apocryphal-adversaries:
+        automation: OrderOfTheBastiumStellaris
+    _key: "!items.effects!HKkg29ntUbHJ3wT4.IkfDLKZWrj9mUMqx"
 ownership:
   default: 0
 flags: {}
