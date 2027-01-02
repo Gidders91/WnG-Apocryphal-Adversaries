@@ -359,3 +359,14 @@ the working folder:
 | "Night Lords" typed for [LEGION] on a Legionary | This module's keyword, group LEGION, both effects. An Agent gets the keyword of the world | Pass |
 | Mandrake with Global Illumination on, darkness 0 to 1 | Never in shadow: Foundry counts Global Illumination as light everywhere | Ruled, changed |
 | The same with a rule "from darkness 0.5, outside every lamp" | In shadow at 0.5 and 0.75, not at 0.25 and 0.45, not within the lamp | Pass, so ruled |
+
+The last check before version 1.2.0, in `aoa-v9` at Tier 5 on 1 January 2027, on the packs of `72c8e2d`:
+
+| Test | Observed | Result |
+| --- | --- | --- |
+| All 601 Threats and the pictures, against Gerhart and against the Hammerhead | No problems | Pass |
+| The module in Foundry | Version 1.2.0, with the links of this fork. 223 keywords show the aquila, 193 the symbol of the Astra Militarum | Pass |
+| Mandrake, Global Illumination on, one lamp | Darkness 0.5: Resilience 12 outside the lamp, 7 within it. Darkness 0.45: 7 outside it | Pass |
+| Doombolt from the compendium, 1 Wound, three sixes on the ED | 1 Shock, 3 Corruption | Pass |
+| "Night Lords" typed for LEGION | On a Threat this module's keyword, on an Agent the world's | Pass |
+| Crystal Targeting Matrix on a Hornet, Farseer with Psychic Mastery 6 as pilot | +3 dice on both Pulse Lasers | Pass |
